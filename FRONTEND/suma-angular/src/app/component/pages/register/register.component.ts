@@ -62,8 +62,8 @@ import { AuthService } from '../../../auth.service';
                 <div class="register-input-wrap"><span>▣</span><input name="dni" [(ngModel)]="dni" placeholder="Tu DNI" maxlength="15" required></div>
               </label>
               <label>
-                Gmail
-                <div class="register-input-wrap"><span>✉</span><input type="email" name="email" [(ngModel)]="email" placeholder="usuario@gmail.com" pattern="^[A-Za-z0-9._%+-]+@gmail\\.com$" required></div>
+                Correo electrónico
+                <div class="register-input-wrap"><span>✉</span><input type="email" name="email" [(ngModel)]="email" placeholder="tucorreo@ejemplo.com" required></div>
               </label>
             </div>
 
@@ -115,9 +115,18 @@ export class RegisterComponent {
   constructor(private router: Router, private auth: AuthService) {}
 
   registrar(): void {
+    if (this.cargando) return;
     this.error = '';
     this.mensaje = '';
 
+    if (!this.nombre.trim() || !this.apellido.trim() || !this.dni.trim()) {
+      this.error = 'Completa tus nombres, apellidos y DNI.';
+      return;
+    }
+    if (!this.terminos) {
+      this.error = 'Debes aceptar los términos y la política de privacidad.';
+      return;
+    }
     if (this.password.length < 8) {
       this.error = 'La contraseña debe tener al menos 8 caracteres.';
       return;
@@ -130,8 +139,8 @@ export class RegisterComponent {
 
     const correo = this.email.trim().toLowerCase();
 
-    if (!/^[a-z0-9._%+-]+@gmail\.com$/.test(correo)) {
-      this.error = 'Ingresa un Gmail válido, por ejemplo: usuario@gmail.com';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) {
+      this.error = 'Ingresa un correo electrónico válido.';
       return;
     }
 
@@ -160,6 +169,12 @@ export class RegisterComponent {
   }
 
   private extraerError(err: any, fallback: string): string {
+    if (err?.status === 0) return 'No hay conexión con Laravel. Comprueba el servidor y vuelve a intentar.';
+    const mensaje = String(err?.error?.mensaje || '');
+    if (err?.status >= 500) {
+      return mensaje && !/SQLSTATE|QueryException|stack trace|SQL syntax/i.test(mensaje)
+        ? mensaje : 'Laravel no pudo registrar la cuenta. Revisa la conexión y el esquema de MySQL.';
+    }
     const errors = err?.error?.errors;
     if (errors && typeof errors === 'object') {
       const first = Object.values(errors)[0];
