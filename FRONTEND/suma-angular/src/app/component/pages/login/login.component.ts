@@ -163,7 +163,7 @@ export class LoginComponent implements OnDestroy {
   }
 
   ingresar(): void {
-    if (this.segundosBloqueo > 0) return;
+    if (this.segundosBloqueo > 0 || this.cargando) return;
     this.error = '';
     this.mensaje = '';
 
