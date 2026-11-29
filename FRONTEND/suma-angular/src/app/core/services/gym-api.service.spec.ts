@@ -6,6 +6,24 @@ import { GymApiService } from './gym-api.service';
 describe('GymApiService - integridad de datos entre administrador y cliente', () => {
   let servicio: GymApiService;
   let http: HttpTestingController;
+  const urlPortal = '/api/mi-cuenta/portal';
+
+  const datosPortal = () => ({
+    resumen: { cliente: { id_cliente: 5 } },
+    perfil: { id_cliente: 5, nombres: 'Socio' },
+    membresia: { actual: null, historial: [] },
+    pagos: [{ id_pago: 10, monto: 80 }],
+    rutinas: [],
+    asistencias: [],
+    compras: [],
+    productos: [],
+    reservas: [],
+    clases: [],
+    membresiasDisponibles: [],
+    gymInfo: { nombre_gimnasio: 'Mallqui Gym' },
+    erroresModulos: [] as string[],
+    erroresDetalle: {} as Record<string, { http: number }>
+  });
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -17,61 +35,86 @@ describe('GymApiService - integridad de datos entre administrador y cliente', ()
 
   afterEach(() => http.verify());
 
-  const responderConsultas = (falla: string | null = null, estado = 503) => {
-    const peticiones = http.match(req => req.method === 'GET');
-    expect(peticiones.length).toBe(12);
-    // Resolver primero las peticiones correctas. Un 401 cancela las demás
-    // suscripciones de forkJoin y no deberían quedar peticiones sin responder.
-    peticiones.filter(req => req.request.url !== falla).forEach(req => {
-      const datos: Record<string, any> = {
-        '/api/mi-cuenta/resumen': {cliente: {id_cliente: 5}},
-        '/api/mi-cuenta/perfil': {id_cliente: 5, nombres: 'Socio'},
-        '/api/mi-cuenta/membresia': {actual: null, historial: []},
-        '/api/mi-cuenta/pagos': [{id_pago: 10, monto: 80}],
-        '/api/mi-cuenta/rutinas': [],
-        '/api/mi-cuenta/asistencias': [],
-        '/api/mi-cuenta/compras': [],
-        '/api/mi-cuenta/productos': [],
-        '/api/mi-cuenta/reservas': [],
-        '/api/clases': [],
-        '/api/membresias': [],
-        '/api/informacion-gym': {nombre_gimnasio: 'Mallqui Gym'}
-      };
-      req.flush(datos[req.request.url]);
-    });
-    if (falla) {
-      const error = peticiones.find(req => req.request.url === falla);
-      expect(error).toBeDefined();
-      error!.flush({mensaje: 'Esquema de MySQL incompleto'}, {
-        status: estado, statusText: 'Server Error'
-      });
-    }
-  };
-
-  it('no confunde fallo en pagos con inexistencia de pagos, y conserva lo disponible', () => {
+  it('carga todos los módulos en una única petición al portal nuevo', () => {
     let respuesta: any;
     servicio.cargarPortalCliente().subscribe(r => respuesta = r);
-    responderConsultas('/api/mi-cuenta/pagos');
 
+    const req = http.expectOne(urlPortal);
+    expect(req.request.method).toBe('GET');
+    req.flush(datosPortal());
+    http.expectNone(r => r.method === 'GET' && r.url !== urlPortal);
+
+    expect(respuesta.resumen.cliente.id_cliente).toBe(5);
+    expect(respuesta.perfil.nombres).toBe('Socio');
+    expect(respuesta.pagos[0].id_pago).toBe(10);
+    expect(respuesta.erroresModulos).toEqual([]);
+  });
+
+  it('distingue la falla de pagos de una cuenta sin pagos', () => {
+    let respuesta: any;
+    servicio.cargarPortalCliente().subscribe(r => respuesta = r);
+
+    http.expectOne(urlPortal).flush({
+      ...datosPortal(),
+      pagos: [],
+      erroresModulos: ['Pagos'],
+      erroresDetalle: { Pagos: { http: 500 } }
+    });
+
+    expect(respuesta.pagos).toEqual([]);
+    expect(respuesta.erroresModulos).toEqual(['Pagos']);
+    expect(respuesta.erroresDetalle.Pagos.http).toBe(500);
     expect(respuesta.perfil.nombres).toBe('Socio');
     expect(respuesta.resumen.cliente.id_cliente).toBe(5);
-    expect(respuesta.erroresModulos).toEqual(['Pagos']);
-    expect(respuesta.pagos).toEqual([]);
   });
 
-  it('no muestra errores de MySQL cuando todos los datos están confirmados', () => {
+  it('no disfraza una sesión vencida como lista vacía', () => {
+    let error: any;
+    servicio.cargarPortalCliente().subscribe({ error: e => error = e });
+    http.expectOne(urlPortal).flush({ mensaje: 'Sesión expirada' }, {
+      status: 401, statusText: 'Unauthorized'
+    });
+    expect(error.status).toBe(401);
+  });
+
+  it('usa doce peticiones heredadas solamente cuando la API nueva no existe', () => {
     let respuesta: any;
     servicio.cargarPortalCliente().subscribe(r => respuesta = r);
-    responderConsultas();
 
-    expect(respuesta.erroresModulos).toEqual([]);
-    expect(respuesta.pagos[0].id_pago).toBe(10);
-  });
+    http.expectOne(urlPortal).flush({ mensaje: 'No encontrado' }, {
+      status: 404, statusText: 'Not Found'
+    });
 
-  it('no disfraza el vencimiento de sesión como una lista vacía', () => {
-    let fallo: any;
-    servicio.cargarPortalCliente().subscribe({error: e => fallo = e});
-    responderConsultas('/api/mi-cuenta/perfil', 401);
-    expect(fallo.status).toBe(401);
+    const fuentes: Record<string, unknown> = {
+      '/api/mi-cuenta/resumen': datosPortal().resumen,
+      '/api/mi-cuenta/perfil': datosPortal().perfil,
+      '/api/mi-cuenta/membresia': datosPortal().membresia,
+      '/api/mi-cuenta/pagos': datosPortal().pagos,
+      '/api/mi-cuenta/rutinas': [],
+      '/api/mi-cuenta/asistencias': [],
+      '/api/mi-cuenta/compras': [],
+      '/api/mi-cuenta/productos': [],
+      '/api/mi-cuenta/reservas': [],
+      '/api/clases': [],
+      '/api/membresias': [],
+      '/api/informacion-gym': datosPortal().gymInfo
+    };
+    const peticiones = http.match(req => req.method === 'GET');
+    expect(peticiones.length).toBe(12);
+    peticiones.forEach(req => {
+      if (req.request.url === '/api/mi-cuenta/pagos') {
+        req.flush({ mensaje: 'Base de datos no disponible' }, {
+          status: 503, statusText: 'Service Unavailable'
+        });
+      } else {
+        expect(Object.prototype.hasOwnProperty.call(fuentes, req.request.url)).toBeTrue();
+        req.flush(fuentes[req.request.url]);
+      }
+    });
+
+    expect(respuesta.perfil.nombres).toBe('Socio');
+    expect(respuesta.pagos).toEqual([]);
+    expect(respuesta.erroresModulos).toEqual(['Pagos']);
+    expect(respuesta.erroresDetalle.Pagos.http).toBe(503);
   });
 });
