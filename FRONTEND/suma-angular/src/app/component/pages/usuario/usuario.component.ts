@@ -1819,7 +1819,7 @@ import {
       border:1px solid transparent;
       background:transparent;
       color:#929ca3;
-      font-size:8px;
+      font-size:12px;
       font-weight:900;
       letter-spacing:.45px;
       text-transform:uppercase;
@@ -1868,36 +1868,36 @@ import {
     }
     .member-page .focus-action-card:hover{background:#15191d!important;transform:translateY(-2px)}
     .member-page .focus-action-card:focus-visible{outline:2px solid #ff3150;outline-offset:-2px}
-    .member-page .focus-card-action{display:inline-flex;align-items:center;gap:8px;margin-top:18px;color:#ff3150;font-size:8px;font-weight:950;letter-spacing:.9px;text-transform:uppercase}
+    .member-page .focus-card-action{display:inline-flex;align-items:center;gap:8px;margin-top:18px;color:#ff3150;font-size:12px;font-weight:950;letter-spacing:.9px;text-transform:uppercase}
     .member-page .focus-card-action b{font-size:13px}
     .member-page .focus-selected-notice{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:18px max(28px,2.2vw) 0;padding:16px 18px;border:1px solid rgba(255,49,80,.25);background:#101418;color:#fff}
     .member-page .focus-selected-notice div{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-    .member-page .focus-selected-notice small{color:#ff3150;font-size:7px;font-weight:950;letter-spacing:1.2px}
+    .member-page .focus-selected-notice small{color:#ff3150;font-size:12px;font-weight:950;letter-spacing:1.2px}
     .member-page .focus-selected-notice b{font-size:13px}
-    .member-page .focus-selected-notice span{color:#8f989f;font-size:9px}
-    .member-page .focus-selected-notice button{min-height:40px;padding:0 14px;border:1px solid #ff3150;background:#ff3150;color:#fff;font-size:8px;font-weight:950;cursor:pointer}
+    .member-page .focus-selected-notice span{color:#8f989f;font-size:12px}
+    .member-page .focus-selected-notice button{min-height:40px;padding:0 14px;border:1px solid #ff3150;background:#ff3150;color:#fff;font-size:12px;font-weight:950;cursor:pointer}
     .member-page .module-classes-v34 .portal-stat-action{cursor:pointer;transition:background .18s ease,border-color .18s ease}
     .member-page .module-classes-v34 .portal-stat-action:hover{background:rgba(255,49,80,.06)!important;border-color:rgba(255,49,80,.28)!important}
     .member-page .module-classes-v34 .portal-stat-action:focus-visible{outline:2px solid #ff3150;outline-offset:2px}
     .member-page .training-profile-guide{margin:18px max(28px,2.2vw);padding:28px;border:1px solid rgba(255,255,255,.10);background:#0d1013;color:#fff}
     .member-page .training-profile-guide-head{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,.09)}
-    .member-page .training-profile-guide-head small,.member-page .training-exercise-preview-title small{display:block;color:#ff3150;font-size:8px;font-weight:950;letter-spacing:1.5px}
+    .member-page .training-profile-guide-head small,.member-page .training-exercise-preview-title small{display:block;color:#ff3150;font-size:12px;font-weight:950;letter-spacing:1.5px}
     .member-page .training-profile-guide-head h2{margin:7px 0 5px;color:#fff;font-size:29px;letter-spacing:-.7px}
-    .member-page .training-profile-guide-head p{max-width:720px;margin:0;color:#8f989f;font-size:10.5px;line-height:1.55}
-    .member-page .training-profile-guide-head>span{padding:9px 12px;border:1px solid rgba(255,49,80,.32);background:rgba(255,49,80,.08);color:#ff6b80;font-size:9px;font-weight:950;text-transform:uppercase}
+    .member-page .training-profile-guide-head p{max-width:720px;margin:0;color:#8f989f;font-size:12px;line-height:1.55}
+    .member-page .training-profile-guide-head>span{padding:9px 12px;border:1px solid rgba(255,49,80,.32);background:rgba(255,49,80,.08);color:#ff6b80;font-size:12px;font-weight:950;text-transform:uppercase}
     .member-page .training-level-selector{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:18px 0}
-    .member-page .training-level-selector>span{margin-right:5px;color:#7f8a91;font-size:8px;font-weight:950;letter-spacing:1.4px}
-    .member-page .training-level-selector button{min-height:36px;padding:0 12px;border:1px solid #30363b;background:#14191e;color:#adb5ba;font-size:8px;font-weight:900;cursor:pointer}
+    .member-page .training-level-selector>span{margin-right:5px;color:#7f8a91;font-size:12px;font-weight:950;letter-spacing:1.4px}
+    .member-page .training-level-selector button{min-height:36px;padding:0 12px;border:1px solid #30363b;background:#14191e;color:#adb5ba;font-size:12px;font-weight:900;cursor:pointer}
     .member-page .training-level-selector button.active{border-color:#ff3150;background:#ff3150;color:#fff}
     .member-page .training-profile-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.09);border-left:1px solid rgba(255,255,255,.09)}
     .member-page .training-profile-cards article{min-height:135px;padding:18px;border-right:1px solid rgba(255,255,255,.09);border-bottom:1px solid rgba(255,255,255,.09);background:#101418}
-    .member-page .training-profile-cards small{display:block;color:#ff5d74;font-size:7px;font-weight:950;letter-spacing:1.1px}
+    .member-page .training-profile-cards small{display:block;color:#ff5d74;font-size:12px;font-weight:950;letter-spacing:1.1px}
     .member-page .training-profile-cards b{display:block;margin:9px 0 6px;color:#fff;font-size:15px;line-height:1.15}
-    .member-page .training-profile-cards p{margin:0;color:#828d94;font-size:9px;line-height:1.45}
+    .member-page .training-profile-cards p{margin:0;color:#828d94;font-size:12px;line-height:1.45}
     .member-page .training-exercise-preview{margin-top:18px;border:1px solid rgba(255,255,255,.09);background:#101418}
     .member-page .training-exercise-preview-title{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px;border-bottom:1px solid rgba(255,255,255,.09)}
     .member-page .training-exercise-preview-title h3{margin:5px 0 0;color:#fff;font-size:18px}
-    .member-page .training-exercise-preview-title>b{color:#ff5d74;font-size:9px}
+    .member-page .training-exercise-preview-title>b{color:#ff5d74;font-size:12px}
     .member-page .training-exercise-preview-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
     .member-page .training-exercise-preview-list>div.training-reference-exercise{
       display:grid!important;
@@ -1937,72 +1937,72 @@ import {
       border:1px solid rgba(255,255,255,.18)!important;
       background:#ff3150!important;
       color:#fff!important;
-      font-size:8px!important;
+      font-size:12px!important;
       font-weight:950!important;
       box-shadow:0 3px 10px rgba(0,0,0,.28)!important;
     }
     .member-page .training-reference-copy b{
       display:block!important;
       color:#fff!important;
-      font-size:11px!important;
+      font-size:12px!important;
       line-height:1.25!important;
     }
     .member-page .training-reference-copy small{
       display:block!important;
       margin-top:5px!important;
       color:#7f898f!important;
-      font-size:8px!important;
+      font-size:12px!important;
       line-height:1.4!important;
     }
     .member-page .training-profile-actions{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin-top:18px}
     .member-page .training-profile-primary{min-height:56px;padding:0 16px;border:1px solid #ff3150;background:#ff3150;color:#fff;display:grid;grid-template-columns:32px 1fr auto;gap:12px;align-items:center;text-align:left;cursor:pointer}
-    .member-page .training-profile-primary b{display:block;font-size:10px}.member-page .training-profile-primary small{display:block;margin-top:3px;color:#ffd7dd;font-size:8px}
+    .member-page .training-profile-primary b{display:block;font-size:12px}.member-page .training-profile-primary small{display:block;margin-top:3px;color:#ffd7dd;font-size:12px}
     .member-page .training-profile-primary em{font-style:normal;font-size:18px}
-    .member-page .training-profile-secondary{min-height:56px;padding:0 18px;border:1px solid #30363b;background:#14191e;color:#fff;font-size:8px;font-weight:950;cursor:pointer}
-    .member-page .training-profile-note{margin:14px 0 0;color:#7f898f;font-size:8.5px;line-height:1.5}
+    .member-page .training-profile-secondary{min-height:56px;padding:0 18px;border:1px solid #30363b;background:#14191e;color:#fff;font-size:12px;font-weight:950;cursor:pointer}
+    .member-page .training-profile-note{margin:14px 0 0;color:#7f898f;font-size:12px;line-height:1.5}
     .member-page .mallqui-wellbeing-section{padding:54px max(48px,4vw) 58px;border-top:1px solid rgba(255,255,255,.08);background:#0a0d0f;color:#fff}
     .member-page .mallqui-wellbeing-head{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;margin-bottom:28px}
-    .member-page .mallqui-wellbeing-head>div>span{display:block;margin-bottom:8px;color:#ff3150;font-size:8px;font-weight:950;letter-spacing:1.8px}
+    .member-page .mallqui-wellbeing-head>div>span{display:block;margin-bottom:8px;color:#ff3150;font-size:12px;font-weight:950;letter-spacing:1.8px}
     .member-page .mallqui-wellbeing-head h2{margin:0;color:#fff;font-size:38px;line-height:1;letter-spacing:-1.3px}
-    .member-page .mallqui-wellbeing-head p{max-width:650px;margin:9px 0 0;color:#89939a;font-size:10.5px;line-height:1.55}
-    .member-page .mallqui-wellbeing-head>b{padding:9px 12px;border:1px solid rgba(255,49,80,.28);background:rgba(255,49,80,.06);color:#ff647b;font-size:8px;letter-spacing:1px;white-space:nowrap}
+    .member-page .mallqui-wellbeing-head p{max-width:650px;margin:9px 0 0;color:#89939a;font-size:12px;line-height:1.55}
+    .member-page .mallqui-wellbeing-head>b{padding:9px 12px;border:1px solid rgba(255,49,80,.28);background:rgba(255,49,80,.06);color:#ff647b;font-size:12px;letter-spacing:1px;white-space:nowrap}
     .member-page .mallqui-wellbeing-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.09);border-left:1px solid rgba(255,255,255,.09)}
     .member-page .mallqui-wellbeing-grid article{position:relative;min-height:310px;padding:24px 20px;border-right:1px solid rgba(255,255,255,.09);border-bottom:1px solid rgba(255,255,255,.09);background:#0f1316}
-    .member-page .mallqui-wellbeing-grid .wellbeing-index{position:absolute;top:16px;right:16px;color:#566168;font-size:8px;font-weight:950}
+    .member-page .mallqui-wellbeing-grid .wellbeing-index{position:absolute;top:16px;right:16px;color:#566168;font-size:12px;font-weight:950}
     .member-page .mallqui-wellbeing-grid .wellbeing-icon{width:74px;height:74px;display:block;margin-bottom:22px;border:1px solid rgba(255,49,80,.30);background:#11161b;overflow:hidden;color:#ff3150;font-size:0;font-weight:950}
     .member-page .mallqui-wellbeing-grid .wellbeing-photo img{width:100%;height:100%;display:block;object-fit:cover;object-position:center}
-    .member-page .mallqui-wellbeing-grid article>small{display:block;color:#ff5e75;font-size:7px;font-weight:950;letter-spacing:1.2px}
+    .member-page .mallqui-wellbeing-grid article>small{display:block;color:#ff5e75;font-size:12px;font-weight:950;letter-spacing:1.2px}
     .member-page .mallqui-wellbeing-grid h3{margin:8px 0 9px;color:#fff;font-size:19px;line-height:1.05}
-    .member-page .mallqui-wellbeing-grid p{margin:0;color:#8b959c;font-size:9px;line-height:1.55}
-    .member-page .mallqui-wellbeing-grid button{position:absolute;left:20px;right:20px;bottom:20px;min-height:38px;padding:0 10px;border:1px solid rgba(255,49,80,.28);background:transparent;color:#ff6077;font-size:7.5px;font-weight:950;text-align:left;cursor:pointer}
+    .member-page .mallqui-wellbeing-grid p{margin:0;color:#8b959c;font-size:12px;line-height:1.55}
+    .member-page .mallqui-wellbeing-grid button{position:absolute;left:20px;right:20px;bottom:20px;min-height:38px;padding:0 10px;border:1px solid rgba(255,49,80,.28);background:transparent;color:#ff6077;font-size:12px;font-weight:950;text-align:left;cursor:pointer}
     .member-page .mallqui-wellbeing-grid button:hover{background:rgba(255,49,80,.08)}
     .member-page .mallqui-wellbeing-grid button span{float:right;font-size:13px}
     .member-page .mallqui-wellbeing-note{margin-top:18px;padding:18px 20px;border-left:3px solid #ff3150;background:#101418}
-    .member-page .mallqui-wellbeing-note>span{display:block;margin-bottom:6px;color:#ff3150;font-size:7px;font-weight:950;letter-spacing:1.4px}
-    .member-page .mallqui-wellbeing-note p{margin:0;color:#9aa3a9;font-size:9.5px;line-height:1.55}
+    .member-page .mallqui-wellbeing-note>span{display:block;margin-bottom:6px;color:#ff3150;font-size:12px;font-weight:950;letter-spacing:1.4px}
+    .member-page .mallqui-wellbeing-note p{margin:0;color:#9aa3a9;font-size:12px;line-height:1.55}
     .member-page .mallqui-wellbeing-note b{color:#fff}
     .member-page .attendance-access-panel{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(280px,.6fr);gap:16px;margin:20px max(28px,2.2vw);padding:24px;border:1px solid rgba(255,255,255,.09);background:#0d1013;color:#fff}
-    .member-page .attendance-access-copy>span,.member-page .attendance-how-title>span{display:block;color:#ff3150;font-size:8px;font-weight:950;letter-spacing:1.4px}
+    .member-page .attendance-access-copy>span,.member-page .attendance-how-title>span{display:block;color:#ff3150;font-size:12px;font-weight:950;letter-spacing:1.4px}
     .member-page .attendance-access-copy h2{margin:8px 0 6px;color:#fff;font-size:27px;letter-spacing:-.6px}
-    .member-page .attendance-access-copy>p{max-width:760px;margin:0;color:#8e989f;font-size:10.5px;line-height:1.55}
+    .member-page .attendance-access-copy>p{max-width:760px;margin:0;color:#8e989f;font-size:12px;line-height:1.55}
     .member-page .attendance-access-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
     .member-page .attendance-access-primary{min-height:54px;min-width:290px;padding:0 14px;border:1px solid #ff3150;background:#ff3150;color:#fff;display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;text-align:left;cursor:pointer}
-    .member-page .attendance-access-primary b{display:block;font-size:9px}.member-page .attendance-access-primary small{display:block;margin-top:2px;color:#ffd6dc;font-size:7.5px}.member-page .attendance-access-primary em{font-style:normal;font-size:16px}
-    .member-page .attendance-access-secondary{min-height:54px;padding:0 14px;border:1px solid #30363b;background:#14191e;color:#fff;font-size:8px;font-weight:900;cursor:pointer}
+    .member-page .attendance-access-primary b{display:block;font-size:12px}.member-page .attendance-access-primary small{display:block;margin-top:2px;color:#ffd6dc;font-size:12px}.member-page .attendance-access-primary em{font-style:normal;font-size:16px}
+    .member-page .attendance-access-secondary{min-height:54px;padding:0 14px;border:1px solid #30363b;background:#14191e;color:#fff;font-size:12px;font-weight:900;cursor:pointer}
     .member-page .attendance-access-status{padding:20px;border:1px solid #30363b;background:#11161a}
-    .member-page .attendance-access-status>small{display:block;color:#7f8a91;font-size:7px;font-weight:950;letter-spacing:1.2px}
+    .member-page .attendance-access-status>small{display:block;color:#7f8a91;font-size:12px;font-weight:950;letter-spacing:1.2px}
     .member-page .attendance-access-status>strong{display:block;margin:8px 0 4px;color:#fff;font-size:24px;letter-spacing:-.6px}
-    .member-page .attendance-access-status>span{display:block;color:#8f989f;font-size:9px;line-height:1.45}
+    .member-page .attendance-access-status>span{display:block;color:#8f989f;font-size:12px;line-height:1.45}
     .member-page .attendance-access-status>div{margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.08)}
-    .member-page .attendance-access-status>div b{display:block;color:#fff;font-size:10px}.member-page .attendance-access-status>div small{display:block;margin-top:3px;color:#7f8a91;font-size:8px}
+    .member-page .attendance-access-status>div b{display:block;color:#fff;font-size:12px}.member-page .attendance-access-status>div small{display:block;margin-top:3px;color:#7f8a91;font-size:12px}
     .member-page .attendance-access-status.inside{border-color:rgba(64,199,122,.35);background:rgba(64,199,122,.05)}.member-page .attendance-access-status.inside>strong{color:#73d99f}
     .member-page .attendance-access-status.blocked{border-color:rgba(255,49,80,.28)}.member-page .attendance-access-status.blocked>strong{color:#ff6077}
     .member-page .attendance-how-it-works{margin:0 max(28px,2.2vw) 18px;padding:22px;border:1px solid rgba(255,255,255,.09);background:#101418;color:#fff}
     .member-page .attendance-how-title h2{margin:6px 0 18px;color:#fff;font-size:20px}
     .member-page .attendance-how-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.08);border-left:1px solid rgba(255,255,255,.08)}
     .member-page .attendance-how-grid article{display:grid;grid-template-columns:34px 1fr;gap:10px;min-height:105px;padding:15px;border-right:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08)}
-    .member-page .attendance-how-grid article>span{width:30px;height:30px;display:grid;place-items:center;border:1px solid rgba(255,49,80,.30);background:rgba(255,49,80,.07);color:#ff3150;font-size:8px;font-weight:950}
-    .member-page .attendance-how-grid b{display:block;color:#fff;font-size:9.5px}.member-page .attendance-how-grid p{margin:4px 0 0;color:#7f8a91;font-size:8px;line-height:1.45}
+    .member-page .attendance-how-grid article>span{width:30px;height:30px;display:grid;place-items:center;border:1px solid rgba(255,49,80,.30);background:rgba(255,49,80,.07);color:#ff3150;font-size:12px;font-weight:950}
+    .member-page .attendance-how-grid b{display:block;color:#fff;font-size:12px}.member-page .attendance-how-grid p{margin:4px 0 0;color:#7f8a91;font-size:12px;line-height:1.45}
     .member-page .attendance-timeline .attendance-duration{margin-top:4px!important;color:#ff6077!important;font-weight:800}
     .member-page .client-rf-summary{
       grid-template-columns:repeat(4,minmax(0,1fr))!important;
@@ -2030,7 +2030,7 @@ import {
     .member-page .client-rf-summary article small{
       display:block!important;
       color:#ff5e75!important;
-      font-size:7.5px!important;
+      font-size:12px!important;
       font-weight:950!important;
       letter-spacing:1.2px!important;
     }
@@ -2044,7 +2044,7 @@ import {
     }
     .member-page .client-rf-summary article span{
       color:#7f8a91!important;
-      font-size:8.5px!important;
+      font-size:12px!important;
     }
     .member-page .attendance-timeline{
       margin:0 max(28px,2.2vw) 24px!important;
@@ -2086,7 +2086,7 @@ import {
       max-width:620px!important;
       margin:0!important;
       color:#8c969d!important;
-      font-size:9px!important;
+      font-size:12px!important;
       line-height:1.55!important;
     }
     .member-page .attendance-timeline .empty-actions{
@@ -2100,7 +2100,7 @@ import {
       min-height:44px!important;
       padding:0 16px!important;
       border-radius:0!important;
-      font-size:8px!important;
+      font-size:12px!important;
       font-weight:950!important;
       cursor:pointer!important;
     }
