@@ -85,7 +85,7 @@ describe('GymApiService - integridad de datos entre administrador y cliente', ()
       status: 404, statusText: 'Not Found'
     });
 
-    const fuentes: Record<string, unknown> = {
+    const fuentes: Record<string, any> = {
       '/api/mi-cuenta/resumen': datosPortal().resumen,
       '/api/mi-cuenta/perfil': datosPortal().perfil,
       '/api/mi-cuenta/membresia': datosPortal().membresia,
