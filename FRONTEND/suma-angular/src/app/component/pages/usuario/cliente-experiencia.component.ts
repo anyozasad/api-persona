@@ -439,7 +439,7 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
             <h1>Notificaciones</h1>
             <p>Revisa mensajes del gimnasio, recordatorios de clases, membresía y sesiones programadas.</p>
           </div>
-          <button type="button" (click)="leerTodas()" [disabled]="!notificaciones?.items?.length">✓ Marcar leídas</button>
+          <button type="button" (click)="leerTodas()" [disabled]="!hayAvisosPersistentesSinLeer">✓ Marcar leídas</button>
         </header>
 
         <section class="client-notice-list">
@@ -454,7 +454,9 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
             <em *ngIf="n.leida">Leída</em>
           </article>
           <div class="client-empty-block large" *ngIf="!notificaciones?.items?.length">
-            <b>No tienes notificaciones</b><p>Los avisos importantes aparecerán en este espacio.</p>
+            <b>{{notificacionesConsultadas ? 'No tienes notificaciones' : 'No se pudieron verificar tus notificaciones'}}</b>
+            <p>{{notificacionesConsultadas ? 'Los avisos importantes aparecerán en este espacio.' : 'No se mostrará una lista vacía como si fuese un resultado confirmado.'}}</p>
+            <button type="button" *ngIf="!notificacionesConsultadas" (click)="cargarNotificaciones()">Volver a intentar</button>
           </div>
         </section>
       </ng-container>
@@ -935,6 +937,7 @@ export class ClienteExperienciaComponent implements OnInit, OnChanges, OnDestroy
   opinionForm: any = { categoria: 'Servicio', calificacion: 5, comentario: '' };
   guardandoOpinion = false;
   notificaciones: any = { no_leidas: 0, items: [] };
+  notificacionesConsultadas = false;
   entrenadorInfo: any = null;
   historial: any = null;
   historialTab: 'casa' | 'gym' | 'reservas' | 'pagos' = 'casa';
@@ -943,7 +946,7 @@ export class ClienteExperienciaComponent implements OnInit, OnChanges, OnDestroy
   enviandoSoporte = false;
   categoriaSoporte = '';
   private autoRefreshId: any = null;
-  private readonly autoRefreshMs = 15000;
+  private readonly autoRefreshMs = 30000;
   private onFocus = () => this.sincronizarModuloSilencioso();
   private onVisibility = () => { if (!document.hidden) this.sincronizarModuloSilencioso(); };
 
@@ -988,6 +991,7 @@ export class ClienteExperienciaComponent implements OnInit, OnChanges, OnDestroy
       this.api.notificacionesCliente().subscribe({
         next: r => {
           this.notificaciones = r || { no_leidas: 0, items: [] };
+          this.notificacionesConsultadas = true;
           this.notificacionesCambio.emit(Number(this.notificaciones?.no_leidas || 0));
         },
         error: () => {}
@@ -1047,28 +1051,8 @@ export class ClienteExperienciaComponent implements OnInit, OnChanges, OnDestroy
         if (mostrarAviso) this.mostrarToast('Progreso actualizado.');
       },
       error: e => {
-        if (e?.status === 401 || e?.status === 403) {
-          this.error = this.mensajeError(e);
-        } else {
-          this.progreso = this.progreso || {
-            semana: {
-              meta_sesiones: Number(this.meta?.sesiones_semanales || 3),
-              sesiones_casa: 0,
-              sesiones_gym: 0,
-              asistencias_gimnasio: 0,
-              cumplimiento: 0,
-              dias: []
-            },
-            mes: {
-              sesiones_casa: 0,
-              sesiones_gym: 0,
-              minutos_entrenados: 0,
-              asistencias_gimnasio: 0
-            },
-            ultimas_actividades: []
-          };
-          this.error = '';
-        }
+        // No convertir la falla de MySQL en estadísticas falsas con cero.
+        this.error = 'No se pudo actualizar tu progreso. '+this.mensajeError(e);
         this.cargando = false;
       }
     });
@@ -1080,7 +1064,7 @@ export class ClienteExperienciaComponent implements OnInit, OnChanges, OnDestroy
         sesiones_semanales: Number(r?.sesiones_semanales || 3),
         recordatorios: r?.recordatorios !== false
       },
-      error: () => this.meta = { sesiones_semanales: 3, recordatorios: true }
+      error: () => { if (this.modulo === 'progreso') this.error = 'No se pudo verificar la meta semanal guardada.'; }
     });
   }
 
@@ -1105,6 +1089,7 @@ export class ClienteExperienciaComponent implements OnInit, OnChanges, OnDestroy
   }
 
   guardarMeta(): void {
+    if (this.guardandoMeta) return;
     const sesiones = Math.max(1, Math.min(4, Number(this.meta?.sesiones_semanales || 3)));
     this.guardandoMeta = true;
     this.error = '';
@@ -1432,21 +1417,19 @@ export class ClienteExperienciaComponent implements OnInit, OnChanges, OnDestroy
   }
 
   cargarNotificaciones(): void {
+    if (this.cargando) return;
     this.cargando = true;
+    this.error = '';
     this.api.notificacionesCliente().subscribe({
       next: r => {
         this.notificaciones = r || { no_leidas: 0, items: [] };
+        this.notificacionesConsultadas = true;
         this.notificacionesCambio.emit(Number(this.notificaciones?.no_leidas || 0));
         this.cargando = false;
       },
       error: e => {
-        if (e?.status === 401 || e?.status === 403) {
-          this.error = this.mensajeError(e);
-        } else {
-          this.notificaciones = { no_leidas: 0, items: [] };
-          this.notificacionesCambio.emit(0);
-          this.error = '';
-        }
+        // Mantener avisos y contadores anteriores, sin afirmar que están vacíos.
+        this.error = 'No se pudieron consultar las notificaciones. '+this.mensajeError(e);
         this.cargando = false;
       }
     });
@@ -1579,15 +1562,21 @@ export class ClienteExperienciaComponent implements OnInit, OnChanges, OnDestroy
     });
   }
 
+  get hayAvisosPersistentesSinLeer(): boolean {
+    return (this.notificaciones?.items || []).some((n: any) => n.origen === 'admin' && !n.leida);
+  }
+
   leerTodas(): void {
+    if (!this.hayAvisosPersistentesSinLeer) return;
     this.api.leerTodasNotificacionesCliente().subscribe({
       next: () => {
+        // La API distingue avisos persistentes de recordatorios automáticos.
         (this.notificaciones.items || []).forEach((n: any) => {
           if (n.origen === 'admin') n.leida = true;
         });
-        this.notificaciones.no_leidas = (this.notificaciones.items || []).filter((n: any) => n.origen === 'sistema').length;
+        this.notificaciones.no_leidas = (this.notificaciones.items || []).filter((n: any) => !n.leida).length;
         this.notificacionesCambio.emit(Number(this.notificaciones.no_leidas || 0));
-        this.mostrarToast('Notificaciones actualizadas.');
+        this.mostrarToast('Notificaciones marcadas como leídas.');
       },
       error: e => this.error = this.mensajeError(e)
     });
