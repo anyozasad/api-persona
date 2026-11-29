@@ -53,7 +53,7 @@
   font-size:13px;
 }
 .member-page .profile-photo-overlay small{
-  font-size:7px;
+  font-size:12px;
   font-weight:950;
   letter-spacing:.5px;
   text-transform:uppercase;
@@ -65,18 +65,18 @@
 }
 .member-page .profile-photo-pending>span{
   color:#ff6078;
-  font-size:6.5px;
+  font-size:12px;
   font-weight:950;
   letter-spacing:.8px;
 }
 .member-page .profile-photo-pending button,
 .member-page .profile-photo-remove{
-  min-height:32px;
+  min-height:44px;
   padding:0 10px;
   border:1px solid #ff3150;
   background:#ff3150;
   color:#fff;
-  font-size:7px;
+  font-size:12px;
   font-weight:950;
   cursor:pointer;
 }
@@ -99,7 +99,7 @@
 .member-page .profile-photo-error{
   margin:-6px 0 14px!important;
   color:#ff7a8e!important;
-  font-size:7.5px!important;
+  font-size:12px!important;
   line-height:1.4;
 }
 @media(max-width:650px){
@@ -108,3 +108,7 @@
     height:96px;
   }
 }
+.member-page .profile-photo-picker{border-radius:18px;overflow:hidden}
+.member-page .profile-photo-overlay{border-radius:0 0 16px 16px}
+.member-page .profile-photo-pending button,.member-page .profile-photo-remove{min-height:44px;border-radius:10px;font-size:13px;font-weight:750}
+.member-page .profile-photo-error{font-size:13px!important;line-height:1.55}
