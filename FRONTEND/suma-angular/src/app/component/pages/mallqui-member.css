@@ -537,3 +537,360 @@
 .member-page .home-history-list small{display:block;color:#aebbb4;font-size:11px}
 .member-page .home-history-list em{font-style:normal;color:var(--mq-lime)}
 @media(max-width:650px){.member-page .membership-selected-numbers{grid-template-columns:1fr}.member-page .gym-assigned-routine-head{flex-wrap:wrap}.member-page .gym-assigned-view{width:100%}.member-page .gym-workout-table{overflow-x:auto}}
+
+
+/* ========================================================
+   MALLQUI GYM | NORMALIZACIÓN UI/UX DEL PORTAL (NOV 2026)
+   Corrige secciones cuyo HTML quedó sin maquetación completa:
+   reservas, ejercicios en curso, productos, progreso, avisos.
+   No altera componentes, eventos Angular ni datos del servidor.
+   ======================================================== */
+.member-page{background:#0c1215;color:#f7f9f7;line-height:1.5;overflow-wrap:break-word}
+.member-page :is(button,input,select,textarea){font-family:inherit}
+.member-page button{touch-action:manipulation}
+.member-page button:disabled{cursor:not-allowed;opacity:.6}
+.member-page :is(button,a,input,select,textarea):focus-visible{outline:3px solid #b7e75e;outline-offset:3px}
+.member-page :is(.member-module,.client-extra-shell,.gym-real-info-panel,.mallqui-apex-dashboard,.mallqui-focus-section){box-sizing:border-box;min-width:0}
+.member-page .member-module{width:min(100%,1600px);margin:0 auto;padding:30px clamp(18px,3vw,48px) 50px}
+.member-page .member-module .member-module-card,.member-page .client-extra-shell .client-extra-card{min-width:0;background:#1a2529;color:#eff6f2;border:1px solid #3a4a4e;border-radius:16px;padding:clamp(18px,2vw,26px);box-shadow:none}
+.member-page .member-module h1,.member-page .member-module h2,.member-page .member-module h3,.member-page .client-extra-shell h1,.member-page .client-extra-shell h2,.member-page .client-extra-shell h3{overflow-wrap:break-word}
+.member-page .member-module :is(p,small),.member-page .client-extra-shell :is(p,small){line-height:1.58}
+.member-page .member-module :is(button,input,select,textarea),.member-page .client-extra-shell :is(button,input,select,textarea){font-size:14px}
+.member-page .member-module button,.member-page .client-extra-shell button{min-height:44px;border-radius:10px}
+.member-page .member-module :is(input,select,textarea),.member-page .client-extra-shell :is(input,select,textarea){box-sizing:border-box;max-width:100%}
+.member-page .member-module button:not(:disabled),.member-page .client-extra-shell button:not(:disabled){transition:transform .18s ease,background-color .18s ease,border-color .18s ease,box-shadow .18s ease}
+.member-page .member-module button:hover:not(:disabled),.member-page .client-extra-shell button:hover:not(:disabled){transform:translateY(-1px)}
+.member-page .member-module .card-title-block{display:grid;gap:6px;margin-bottom:20px}
+.member-page .member-module .card-title-block>span{font-size:12px!important;color:#b7e75e;letter-spacing:.9px;font-weight:800}
+.member-page .member-module .card-title-block h2{font-size:23px;margin:0;color:#fff}
+.member-page .member-module .card-title-block p{color:#b9c9c5;font-size:14px;margin:0}
+.member-page .member-module .member-form{display:grid;gap:16px}
+.member-page .member-module .member-form label{display:grid;gap:7px;color:#d9e5df;font-weight:650;font-size:14px}
+.member-page .member-module .member-form :is(input,select,textarea){width:100%;min-height:45px;border-radius:10px;border:1px solid #526660;background:#101a1e;color:#f5f9f6;padding:11px 13px}
+.member-page .member-module .member-form textarea{min-height:110px}
+.member-page .member-module .member-form :is(input,select,textarea):focus{border-color:#b7e75e;outline:2px solid rgba(183,231,94,.22)}
+.member-page .member-module .member-form-submit{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:12px 18px;min-height:46px;border:0;background:#b7e75e;color:#19290d;font-weight:800;border-radius:10px}
+.member-page .member-module :is(.member-empty-card,.member-empty-state){min-width:0;max-width:100%;padding:26px;border:1px dashed #50664f;border-radius:16px;background:#1b2927;color:#f3f8f2}
+.member-page .member-module .home-training-alert{display:flex;align-items:center;gap:10px;background:#4a292b;color:#fff;border:1px solid #b66d6d;border-radius:10px;padding:15px 17px;font-size:14px;line-height:1.5;margin:14px 0}
+/* Inicio: catálogo de productos e información, sin imágenes enormes */
+.member-page .mallqui-products-home-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.member-page .mallqui-products-home-grid>article{position:relative;min-width:0;overflow:hidden;display:flex;flex-direction:column;border-radius:16px;border:1px solid #36494c;background:#1c292c;transition:transform .2s,box-shadow .2s}
+.member-page .mallqui-products-home-grid>article:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.18)}
+.member-page .mallqui-product-home-media{aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden;background:#202c2e}
+.member-page .mallqui-product-home-media img{display:block;width:100%;height:100%;object-fit:cover}
+.member-page .mallqui-product-home-copy{flex:1;padding:16px 17px 20px;display:grid;align-content:start;gap:7px}
+.member-page .mallqui-product-home-copy>span{font-size:11px;color:#b7e75e;font-weight:800;letter-spacing:.6px}
+.member-page .mallqui-product-home-copy h4{font-size:18px;font-weight:800;line-height:1.35;margin:0;color:white}
+.member-page .mallqui-product-home-copy p{font-size:13px;line-height:1.55;color:#b7c7c4;margin:0}
+.member-page .mallqui-product-home-copy>div{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;align-items:center;margin-top:auto;padding-top:12px}
+.member-page .mallqui-product-home-copy>div b{font-size:18px;color:#d5f69f}
+.member-page .mallqui-product-home-copy>div small{font-size:12px;color:#b6c9ba}
+.member-page .mallqui-product-home-status{position:absolute;top:12px;right:12px;z-index:1;background:#34502e;border:1px solid #669f48;color:#e6f9d9;font-size:11px;font-weight:800;border-radius:20px;padding:6px 9px}
+.member-page .mallqui-product-home-status.sin-stock{background:#512e32;border-color:#a96a70;color:#ffe2e2}
+.member-page .mallqui-products-home-empty{grid-column:1/-1;padding:32px;background:#1e2b2f;border:1px dashed #445554;border-radius:14px;color:#d8e7dc}
+.member-page .mallqui-products-home-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:17px;font-size:13px;color:#b6c7bc}
+.member-page .mallqui-products-home-foot button{background:#2c3e2c;border:1px solid #5c8450;color:#e2f7d1;font-weight:800;padding:10px 14px}
+/* Entrenar: bloques con jerarquía clara y botones reconocibles */
+.member-page .membership-unlocked-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.member-page .membership-unlocked-head h2{font-size:23px;margin:0;color:white}
+.member-page .membership-unlocked-head>span{padding:8px 12px;background:#35532e;border-radius:25px;color:#d8f6bd;font-weight:750}
+.member-page .membership-unlocked-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.member-page .membership-unlocked-summary article{display:grid;gap:7px;min-width:0;border:1px solid #496154;background:#23352e;padding:17px;border-radius:12px}
+.member-page .membership-unlocked-summary article small{font-size:11px;color:#b7e75e;font-weight:800}
+.member-page .membership-unlocked-summary article b{font-size:16px;color:#fff;overflow-wrap:anywhere}
+.member-page .membership-unlocked-summary article p{font-size:12px;color:#b6c8c0;margin:0}
+.member-page .membership-unlocked-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin-top:20px}
+.member-page .membership-unlocked-actions button{min-width:0;display:grid;grid-template-columns:30px 1fr;grid-template-rows:auto auto;gap:2px 12px;text-align:left;padding:16px;border:1px solid #526747;background:#25382b;color:white}
+.member-page .membership-unlocked-actions button>span{grid-row:1/span 2;align-self:center;font-size:24px;color:#b7e75e}
+.member-page .membership-unlocked-actions button b{font-size:14px}
+.member-page .membership-unlocked-actions button small{color:#b7c9b9;font-size:12px}
+.member-page .membership-upcoming-card{display:grid;gap:7px;border:1px solid #718c51;border-radius:12px;background:#293b2b;padding:19px;margin-top:14px}
+.member-page .membership-upcoming-card>span{font-size:11px;color:#b7e75e;letter-spacing:.8px;font-weight:800}
+.member-page .membership-upcoming-card>b{font-size:18px}
+.member-page .gym-assigned-routine-real .gym-assigned-actions{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.member-page .gym-assigned-routine-real .gym-assigned-actions>div{display:grid;gap:5px}
+.member-page .gym-assigned-routine-real .gym-assigned-actions small{font-size:11px;color:#b7e75e}
+.member-page .gym-assigned-start{display:inline-flex;align-items:center;gap:9px;min-height:47px;padding:13px 20px;border:0;background:#b7e75e;color:#192a0b;font-weight:850}
+.member-page .training-profile-guide-head{display:flex;justify-content:space-between;align-items:start;flex-wrap:wrap;gap:15px}
+.member-page .training-profile-guide-head h2{font-size:24px;color:white;margin:6px 0}
+.member-page .training-profile-guide-head p{margin:0;color:#b6c4be}
+.member-page .training-profile-guide-head>span{border:1px solid #5f804b;background:#2a452c;border-radius:20px;padding:8px 12px;color:#dff2ca}
+.member-page .training-level-selector{align-items:center}
+.member-page .training-level-selector button{padding:10px 14px;background:#233136;border:1px solid #52655c;color:#fff;font-weight:750}
+.member-page .training-level-selector button.active{background:#b7e75e;border-color:#b7e75e;color:#19290e}
+.member-page .training-profile-cards>article{min-width:0}
+/* Sesión de gimnasio: controles de series y descanso ordenados */
+.member-page .gym-workout-session-head{display:flex;justify-content:space-between;align-items:center;gap:22px;flex-wrap:wrap;margin-bottom:19px}
+.member-page .gym-workout-session-head>div:first-child{min-width:220px;flex:1}
+.member-page .gym-workout-session-head span{color:#b7e75e;font-size:11px;font-weight:800;letter-spacing:.8px}
+.member-page .gym-workout-session-head h2{font-size:clamp(24px,2.7vw,36px);color:white;margin:9px 0}
+.member-page .gym-workout-session-head p{font-size:14px;color:#c4d0ce;margin:0}
+.member-page .gym-workout-head-stats{display:grid;grid-template-columns:repeat(3,minmax(100px,1fr));gap:10px}
+.member-page .gym-workout-head-stats article{display:grid;gap:7px;background:#273835;border:1px solid #4a5e54;border-radius:10px;padding:14px}
+.member-page .gym-workout-head-stats article small{font-size:11px;color:#bed4b9}
+.member-page .gym-workout-head-stats article b{font-size:22px;color:white}
+.member-page .gym-workout-current{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(285px,.7fr);gap:16px}
+.member-page .gym-workout-current>article,.member-page .gym-workout-current>aside{min-width:0}
+.member-page .gym-workout-exercise{grid-template-columns:minmax(180px,.4fr) minmax(0,1fr)!important}
+.member-page .gym-workout-copy{display:grid;gap:11px;align-content:start}
+.member-page .gym-workout-copy>span,.member-page .gym-set-control-head>span{font-size:11px;color:#b7e75e;font-weight:850;letter-spacing:.9px}
+.member-page .gym-workout-copy h3{margin:0;color:#fff;font-size:clamp(23px,2.4vw,32px)}
+.member-page .gym-workout-equipment{display:flex;gap:13px;align-items:center;background:#283a36;border:1px solid #476052;border-radius:12px;padding:13px}
+.member-page .gym-workout-equipment i{font-style:normal;font-size:25px}
+.member-page .gym-workout-equipment div{display:grid;gap:4px}
+.member-page .gym-workout-equipment small{color:#b8ccbb;font-size:11px}
+.member-page .gym-workout-equipment b{font-size:15px}
+.member-page .gym-workout-prescription{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.member-page .gym-workout-prescription article{display:grid;gap:5px;background:#243232;border:1px solid #40594b;border-radius:10px;padding:12px}
+.member-page .gym-workout-prescription small{font-size:11px;color:#b2c7b5}
+.member-page .gym-workout-prescription b{font-size:15px;color:white}
+.member-page .gym-workout-observation{display:grid;gap:7px;background:#35402c;border-left:3px solid #b7e75e;border-radius:10px;padding:13px;color:#e4f6dc}
+.member-page .gym-workout-observation span{color:#c8e9a0;font-size:11px;font-weight:800}
+.member-page .gym-technique-toggle{justify-self:start;padding:10px 17px;border:1px solid #7a9b5e;background:#32452d;color:#e9f9d5;font-weight:800}
+.member-page .gym-live-technique{display:grid;gap:9px}
+.member-page .gym-live-technique p{display:flex;align-items:start;gap:10px;background:#273831;border-radius:9px;padding:12px;margin:0;font-size:13px}
+.member-page .gym-live-technique p span{flex:0 0 28px;height:28px;display:grid;place-items:center;border-radius:50%;background:#43593b;color:white}
+.member-page .gym-set-control{display:grid;gap:14px;align-content:start;border:1px solid #506354;background:#1d302b;border-radius:14px;padding:20px}
+.member-page .gym-set-control-head h3{font-size:23px;color:white;margin:5px 0}
+.member-page .gym-set-control-head p{font-size:13px;color:#c0d2c9;line-height:1.6;margin:0}
+.member-page .gym-set-list{display:grid;gap:10px}
+.member-page .gym-set-list>article{display:flex;gap:10px;align-items:center;background:#283c33;border:1px solid #4b6350;border-radius:10px;padding:12px}
+.member-page .gym-set-list>article>span{display:grid;place-items:center;flex:0 0 34px;height:34px;background:#365535;border-radius:10px;color:white;font-weight:850}
+.member-page .gym-set-list>article.active{border-color:#b7e75e}
+.member-page .gym-set-list>article.done{opacity:.76}
+.member-page .gym-set-list>article>div{display:grid;gap:4px}
+.member-page .gym-set-list small{color:#c0d5c2}
+.member-page .gym-load-input{display:grid;gap:6px;color:#cfe3d0;font-size:13px}
+.member-page .gym-load-input input{background:#101e1b;color:white;border:1px solid #68816c;border-radius:9px;min-height:43px;padding:9px 11px;max-width:100%}
+.member-page .gym-complete-set{display:flex;gap:11px;align-items:center;justify-content:center;background:#b7e75e;color:#19310d;border:0;border-radius:10px;padding:12px 16px;font-weight:800;min-height:54px;width:100%}
+.member-page .gym-complete-set>span{font-size:21px}
+.member-page .gym-complete-set>div{display:grid;gap:3px;text-align:left}
+.member-page .gym-complete-set small{font-size:12px;color:#345127}
+.member-page .gym-workout-rest{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.member-page .gym-workout-rest>article{background:#22302e;border:1px solid #44564f;border-radius:14px;padding:23px}
+.member-page .gym-workout-rest-timer strong{font-size:clamp(44px,5vw,68px);color:#b7e75e;display:block}
+.member-page .gym-workout-rest-timer>span,.member-page .gym-workout-next>small{font-size:11px;color:#b7e75e;font-weight:850}
+.member-page .gym-workout-rest button{padding:11px 16px;background:#b7e75e;color:#172a0f;border:0;font-weight:800}
+.member-page .gym-workout-next h3{font-size:23px;color:white}
+.member-page .gym-workout-next>div{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:9px 0;padding:9px 0;border-bottom:1px solid #3a4f42}
+.member-page .gym-workout-next>div span{color:#b5c8bc}
+.member-page .home-history-card{background:#1c2b2b;border:1px solid #3f564d;border-radius:14px;padding:22px;margin-top:18px}
+.member-page .complete-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.member-page .complete-summary>article{display:grid;gap:6px;background:#284034;border:1px solid #4d6d4c;border-radius:11px;padding:14px}
+.member-page .complete-summary b{font-size:23px;color:#fff}
+.member-page .complete-actions button{padding:11px 17px;border:1px solid #8fad71;border-radius:9px;font-weight:750}
+/* Reservas: hero, lista y estado sin controles diminutos */
+.member-page .apex-reservations-page{padding-top:28px}
+.member-page .apex-reservations-hero{position:relative;isolation:isolate;overflow:hidden;min-height:415px;display:flex;flex-direction:column;justify-content:center;gap:25px;background:#172126;border-radius:18px;border:1px solid #3e514b;padding:clamp(24px,4vw,54px)}
+.member-page .apex-reservations-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;opacity:.45}
+.member-page .apex-reservations-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,22,21,.94) 0%,rgba(12,23,20,.72) 58%,rgba(12,21,20,.35) 100%);z-index:-2}
+.member-page .apex-reservations-copy{max-width:730px;position:relative;z-index:1}
+.member-page .apex-reservations-kicker{color:#b7e75e;font-size:12px;font-weight:800;letter-spacing:1.5px}
+.member-page .apex-reservations-copy h1{font-size:clamp(40px,5vw,70px);line-height:1;margin:16px 0;color:#fff;font-weight:900;letter-spacing:-1.4px}
+.member-page .apex-reservations-copy h1 strong{color:#b7e75e}
+.member-page .apex-reservations-copy p{max-width:580px;font-size:15px;color:#e6f0e8;line-height:1.65}
+.member-page .apex-reservations-refresh{display:inline-flex;align-items:center;gap:17px;padding:12px 19px;min-height:47px;background:#b7e75e;color:#1a2b0e;border:0;font-weight:800}
+.member-page .apex-reservations-refresh em{font-size:18px;font-style:normal}
+.member-page .apex-reservations-side{position:absolute;right:30px;top:28px;display:flex;align-items:center;gap:10px;color:#e4f7de;font-weight:800;letter-spacing:2px}
+.member-page .apex-reservations-side i{display:block;width:25px;height:1px;background:#b7e75e}
+.member-page .apex-reservations-phrase{display:none}
+.member-page .apex-reservations-metrics{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:650px}
+.member-page .apex-reservations-metrics>div{display:grid;gap:4px;background:rgba(23,41,32,.75);border:1px solid rgba(222,251,212,.2);padding:14px 17px;border-radius:10px}
+.member-page .apex-reservations-metrics small{font-size:11px;color:#cee3c5;font-weight:800;letter-spacing:.6px}
+.member-page .apex-reservations-metrics b{color:white;font-size:25px}
+.member-page .apex-reservations-metrics span{font-size:12px;color:#d6e7d0}
+.member-page .apex-reservations-scroll{display:none}
+.member-page .apex-reservations-content{margin-top:21px;min-width:0}
+.member-page .apex-reservations-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:15px;flex-wrap:wrap}
+.member-page .apex-reservations-heading span{color:#b7e75e;font-size:11px;font-weight:800}
+.member-page .apex-reservations-heading h2{font-size:26px;color:#fff;margin:6px 0}
+.member-page .apex-reservations-heading>button{padding:12px 16px;background:#2f462b;color:#ddf4d0;border:1px solid #749c55;font-weight:800}
+.member-page .apex-reservation-list{display:grid;gap:12px}
+.member-page .apex-reservation-list article{display:flex;align-items:center;flex-wrap:wrap;gap:16px;padding:17px 19px;border:1px solid #405751;border-radius:14px;background:#1b292c}
+.member-page .apex-reservation-number{display:grid;place-items:center;flex:0 0 46px;height:46px;border-radius:12px;background:#2f4931;color:#b7e75e;font-size:23px}
+.member-page .apex-reservation-main{display:grid;gap:5px;flex:1;min-width:180px}
+.member-page .apex-reservation-main small{color:#b7e75e;font-size:11px;font-weight:800}
+.member-page .apex-reservation-main h3{color:white;font-size:19px;margin:0}
+.member-page .apex-reservation-main p{color:#b9c9c4;font-size:13px;margin:0}
+.member-page .apex-reservation-list article em{font-style:normal;color:#daf3cb;background:#2d4934;border:1px solid #557f4b;border-radius:20px;padding:6px 11px;font-size:12px}
+.member-page .apex-reservation-list article em.cancelled{background:#42342e;color:#eed9ca;border-color:#846f5c}
+.member-page .apex-reservation-list article>button{padding:11px 17px;color:#f8d1d1;border:1px solid #936263;background:#4c2c32;font-weight:800}
+.member-page .apex-reservations-empty{display:grid;gap:12px;justify-items:start;border:1px dashed #577358;border-radius:14px;background:#1c2925;padding:26px}
+.member-page .apex-reservations-empty>span{color:#b7e75e;font-size:11px;font-weight:800}
+.member-page .apex-reservations-empty h3{color:white;font-size:22px;margin:0}
+.member-page .apex-reservations-empty p{max-width:580px;font-size:14px;color:#c2d2c3;margin:0}
+.member-page .apex-reservations-empty>div{display:flex;flex-wrap:wrap;gap:9px;margin-top:5px}
+.member-page .apex-reservations-empty button{padding:11px 18px;font-weight:800}
+.member-page .apex-reservations-empty .primary{border:0;background:#b7e75e;color:#192c10}
+.member-page .apex-reservations-empty .secondary{border:1px solid #68815a;background:#2b4331;color:#e7f7df}
+/* Avisos, progreso y tarjetas en el componente secundario */
+.member-page .client-extra-shell{width:min(100%,1600px);margin:0 auto;padding:28px clamp(18px,3vw,48px) 50px;background:#0c1215;color:#f5f8f5}
+.member-page .client-extra-shell .client-extra-alert{padding:14px 17px;border-radius:10px;margin:0 0 16px;font-size:14px;line-height:1.5}
+.member-page .client-extra-shell .client-extra-alert.error{background:#472b2c;border:1px solid #a96670;color:#ffe8e8}
+.member-page .client-extra-shell .client-extra-alert.ok{background:#273e2c;border:1px solid #70935d;color:#edfbe3}
+.member-page .client-extra-shell .client-extra-hero{border-radius:18px;min-height:200px;padding:clamp(24px,3vw,43px);background:linear-gradient(115deg,#192826,#162126);display:flex;align-items:center;justify-content:space-between;gap:20px;border:1px solid #3e534a;overflow:hidden}
+.member-page .client-extra-shell .client-extra-hero h1{font-size:clamp(30px,3.5vw,48px);line-height:1.1;color:white;margin:10px 0 12px}
+.member-page .client-extra-shell .client-extra-hero p{font-size:15px;line-height:1.65;color:#c5d4ce;max-width:760px}
+.member-page .client-extra-shell .client-extra-hero>button{font-size:14px;min-height:45px;padding:12px 19px;background:#b7e75e;color:#192b10;border:0;border-radius:10px;font-weight:800}
+.member-page .client-extra-shell .client-extra-hero>button:disabled{background:#61705c;color:#e2eadf}
+.member-page .client-extra-shell .client-extra-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:18px 0}
+.member-page .client-extra-shell .client-extra-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.member-page .client-extra-shell .client-extra-card h2{font-size:21px;margin:5px 0;color:white}
+.member-page .client-extra-shell .client-card-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:12px}
+.member-page .client-extra-shell .client-card-head>div>span{display:block;font-size:11px;font-weight:800;color:#b7e75e;letter-spacing:.7px}
+.member-page .client-extra-shell .client-card-head h2{font-size:22px;margin:6px 0;color:#fff}
+.member-page .client-extra-shell .client-card-head p{color:#bed0c6;font-size:13px}
+.member-page .client-extra-shell .client-empty-block button{padding:11px 18px;border:1px solid #7da75b;background:#b7e75e;color:#182a0e;font-weight:800}
+.member-page .client-extra-shell .client-empty-block.large{min-height:240px}
+.member-page .client-extra-shell .client-notice-list{margin-top:20px;gap:13px}
+.member-page .client-extra-shell .client-notice-list article{background:#1d2b2c;border:1px solid #42564b;border-radius:14px;padding:18px}
+.member-page .client-extra-shell .client-notice-list article h3{font-size:18px;margin:6px 0;color:white}
+.member-page .client-extra-shell .client-notice-list article p{color:#c5d3cb;font-size:14px;line-height:1.65}
+.member-page .client-extra-shell .client-notice-list article button{font-size:13px;min-height:44px;padding:10px 16px}
+.member-page .client-extra-shell .client-notice-list article em{color:#b7e75e;font-size:13px;font-style:normal}
+/* Progreso: indicadores reales con buena jerarquía */
+.member-page .progress-portal-head{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,.65fr);gap:16px}
+.member-page .progress-portal-head>.client-extra-hero{height:100%;min-height:245px}
+.member-page .progress-portal-side{display:grid;gap:16px;padding:25px;background:#1c292b;border:1px solid #40534b;border-radius:18px;color:#f6faf6}
+.member-page .progress-side-head span,.member-page .client-goal-copy>span{color:#b7e75e;font-size:11px;letter-spacing:.9px;font-weight:800}
+.member-page .progress-side-head h2,.member-page .client-goal-copy h2{font-size:25px;color:white;margin:8px 0}
+.member-page .progress-side-head p,.member-page .client-goal-copy p{color:#bdcdc2;font-size:13px;margin:0}
+.member-page .progress-side-score{display:grid;gap:7px}
+.member-page .progress-side-score strong{font-size:40px;color:#b7e75e;line-height:1}
+.member-page .progress-side-score>span{font-size:12px;color:#c5d4ca}
+.member-page .progress-side-score>div,.member-page .client-week-progress{height:8px;border-radius:8px;background:#33473d;overflow:hidden}
+.member-page .progress-side-score i,.member-page .client-week-progress i{height:100%;display:block;background:#b7e75e;border-radius:inherit}
+.member-page .progress-side-mini,.member-page .client-progress-kpis{display:grid;gap:13px}
+.member-page .progress-side-mini{grid-template-columns:repeat(2,minmax(0,1fr))}
+.member-page .progress-side-mini article{display:grid;gap:5px;background:#293b34;border:1px solid #486349;border-radius:9px;padding:11px}
+.member-page .progress-side-mini b{font-size:20px}
+.member-page .progress-side-mini small{font-size:11px;color:#bed2bf}
+.member-page .client-progress-kpis{grid-template-columns:repeat(4,minmax(0,1fr));margin:20px 0}
+.member-page .client-progress-kpis article{display:grid;gap:6px;min-width:0;padding:20px;border-radius:14px;border:1px solid #3f544b;background:#1b2b2b}
+.member-page .client-progress-kpis article>span{font-size:23px;color:#b7e75e}
+.member-page .client-progress-kpis article small{font-size:11px;color:#bcd0bf;font-weight:800}
+.member-page .client-progress-kpis article strong{font-size:32px;color:white;line-height:1.15}
+.member-page .client-progress-kpis article p{color:#bed0c5;font-size:12px;margin:0}
+.member-page .client-goal-card{display:grid;grid-template-columns:1fr minmax(320px,.85fr);gap:20px;padding:25px;border-radius:16px;background:#1d2a2a;border:1px solid #3a5146;margin:18px 0}
+.member-page .client-goal-form{display:grid;gap:14px}
+.member-page .goal-session-control>span{display:block;font-size:12px;color:#e0e9d9;margin-bottom:9px;font-weight:800}
+.member-page .goal-session-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.member-page .goal-session-options button{display:grid;gap:3px;padding:10px;background:#2a3d35;color:white;border:1px solid #607761;border-radius:10px}
+.member-page .goal-session-options button.active{background:#b7e75e;color:#18300d;border-color:#b7e75e}
+.member-page .goal-session-options button b{font-size:20px}
+.member-page .goal-session-options button small{font-size:11px}
+.member-page .goal-form-actions{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.member-page .client-reminder-toggle{display:flex;align-items:center;gap:10px;font-size:13px}
+.member-page .client-reminder-toggle input{accent-color:#b7e75e}
+.member-page .reminder-copy{display:grid;gap:1px}
+.member-page .reminder-copy small{font-size:11px;color:#bdceba}
+.member-page .goal-save-button{padding:11px 18px;background:#b7e75e;color:#142509;border:0;font-weight:800}
+.member-page .client-week-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:14px 0}
+.member-page .client-week-days>div{display:grid;justify-items:center;gap:4px;min-width:0;background:#25382c;border:1px solid #4e6752;padding:10px 5px;border-radius:8px;font-size:12px}
+.member-page .client-week-days>div.active{background:#365a37;border-color:#a5da75}
+.member-page .client-week-days>div span{color:#b7e75e}
+.member-page .client-coach-summary,.member-page .client-activity-list{display:grid;gap:10px}
+.member-page .client-history-tabs{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.member-page .client-history-tabs button{background:#263830;border:1px solid #547451;color:#e0f0df;padding:9px 14px}
+.member-page .client-history-tabs button.active{background:#b7e75e;border-color:#b7e75e;color:#182f0c}
+/* Credencial y soporte */
+.member-page .club-access-grid{display:grid;grid-template-columns:minmax(300px,.9fr) minmax(0,1.1fr);gap:16px;margin:18px 0}
+.member-page .client-digital-card,.member-page .club-access-side,.member-page .support-compose-card,.member-page .support-tracking-card{min-width:0;padding:24px;background:#1a282a;border:1px solid #3c544c;border-radius:16px;color:white}
+.member-page .client-card-brand,.member-page .client-card-person,.member-page .client-card-plan,.member-page .client-card-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:19px}
+.member-page .client-card-brand>span{font-weight:900;font-size:21px}
+.member-page .client-card-brand small{font-size:11px;color:#b7e75e}
+.member-page .client-card-person>span{display:grid;place-items:center;width:62px;height:62px;background:#b7e75e;color:#18290e;border-radius:13px;font-size:26px;font-weight:900}
+.member-page .client-card-person>div{flex:1;min-width:170px}
+.member-page .client-card-person h2{margin:4px 0;color:white;font-size:24px}
+.member-page .client-card-plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.member-page .client-card-plan>div{display:grid;gap:5px;border-radius:9px;background:#25392d;padding:12px;min-width:0}
+.member-page .client-card-plan small,.member-page .club-access-kpis small{font-size:11px;color:#bdd4bf}
+.member-page .client-card-plan b{font-size:14px;overflow-wrap:anywhere}
+.member-page .client-access-status{display:grid;gap:5px;margin:15px 0;padding:14px;border:1px solid #5f8259;border-radius:10px;background:#29482e}
+.member-page .client-access-status.blocked{background:#50312c;border-color:#9d6957}
+.member-page .client-access-status span{font-weight:850}
+.member-page .client-card-barcode-wrap{display:grid;justify-items:center;gap:10px;padding:18px;border-radius:12px;background:#fff;color:#21352c;text-align:center}
+.member-page .client-card-barcode{display:block;max-width:100%;height:auto;object-fit:contain}
+.member-page .client-card-footer{margin:18px 0 0}
+.member-page .client-card-footer button,.member-page .club-access-actions button{padding:11px 16px;border:1px solid #95b878;background:#b7e75e;color:#192e10;font-weight:800}
+.member-page .club-access-side-head h2{font-size:25px;color:#fff}
+.member-page .club-access-side-head p{font-size:14px;color:#bfcfc5}
+.member-page .club-access-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.member-page .club-access-kpis article{display:grid;gap:5px;padding:14px;border-radius:10px;border:1px solid #4a6251;background:#28382f}
+.member-page .club-access-steps{display:grid;gap:9px;margin:18px 0}
+.member-page .club-access-steps>div{display:flex;gap:13px;align-items:center;background:#24372e;padding:12px;border-radius:9px}
+.member-page .club-access-steps>div>span{display:grid;place-items:center;flex:0 0 30px;height:30px;background:#3b5c3b;border-radius:50%;color:#fff;font-weight:800}
+.member-page .club-access-steps>div p{margin:0;display:grid;gap:3px}
+.member-page .club-access-steps>div small{font-size:12px;color:#bfd1c1}
+.member-page .club-access-actions{display:flex;flex-wrap:wrap;gap:9px}
+.member-page .support-quick-help,.member-page .support-workspace,.member-page .support-quick-grid{display:grid;gap:16px;margin:18px 0}
+.member-page .support-section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.member-page .support-section-head h2{font-size:25px;color:white;margin:5px 0}
+.member-page .support-section-head p{color:#b8c9c1;font-size:13px;max-width:420px}
+.member-page .support-quick-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.member-page .support-quick-grid>button{display:flex;gap:14px;align-items:center;text-align:left;background:#22362d;border:1px solid #4c684e;color:white;padding:17px}
+.member-page .support-quick-grid>button>span{flex:0 0 35px;font-size:23px;color:#b7e75e;text-align:center}
+.member-page .support-quick-grid>button>div{display:grid;gap:4px;flex:1;min-width:0}
+.member-page .support-quick-grid>button b{font-size:14px;color:#fff}
+.member-page .support-quick-grid>button small{font-size:12px;color:#bacfbe}
+.member-page .support-quick-grid>button em{font-style:normal;color:#b7e75e}
+.member-page .support-contact-v2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.member-page .support-contact-v2 article{display:flex;gap:12px;border:1px solid #46604e;border-radius:12px;background:#253b30;padding:15px;min-width:0}
+.member-page .support-contact-v2 article>span{font-size:23px;color:#b7e75e}
+.member-page .support-contact-v2 article div{display:grid;gap:5px;min-width:0}
+.member-page .support-contact-v2 article small{font-size:11px;color:#b7e75e}
+.member-page .support-contact-v2 article b{font-size:14px;color:white;overflow-wrap:anywhere}
+.member-page .support-contact-v2 article p{font-size:12px;color:#c1d3c6;margin:0}
+.member-page .support-workspace{grid-template-columns:repeat(2,minmax(0,1fr))}
+.member-page .client-support-form{display:grid;gap:15px}
+.member-page .client-support-form label{display:grid;gap:7px;font-size:14px;color:#e1eddf}
+.member-page .client-support-form :is(input,textarea){background:#101c1b;border:1px solid #557060;border-radius:9px;color:white;padding:12px 14px;min-height:46px;width:100%}
+.member-page .client-support-form textarea{min-height:150px;resize:vertical}
+.member-page .client-support-form>button{padding:12px 17px;background:#b7e75e;border:0;color:#17320c;font-weight:800}
+.member-page .client-support-list{display:grid;gap:12px}
+.member-page .client-support-list>article{border:1px solid #435f52;background:#22352c;border-radius:11px;padding:15px}
+.member-page .support-hero-stats{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.member-page .support-hero-stats article{display:grid;gap:5px;text-align:center;background:#253f31;border:1px solid #5c8259;border-radius:10px;min-width:92px;padding:12px}
+.member-page .support-hero-stats article small{font-size:11px;color:#b7e75e}
+.member-page .support-hero-stats article b{font-size:24px}
+/* Ajustes responsive para laptop, tablet y móvil */
+@media(max-width:1220px){
+ .member-page .mallqui-products-home-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .member-page .membership-unlocked-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .member-page .progress-portal-head,.member-page .client-goal-card{grid-template-columns:1fr}
+ .member-page .gym-workout-current{grid-template-columns:1fr}
+}
+@media(max-width:900px){
+ .member-page .mallqui-products-home-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .member-page .membership-unlocked-actions,.member-page .support-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .member-page .progress-portal-head,.member-page .club-access-grid,.member-page .support-workspace{grid-template-columns:1fr}
+ .member-page .client-progress-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .member-page .support-contact-v2{grid-template-columns:1fr}
+ .member-page .gym-workout-rest{grid-template-columns:1fr}
+}
+@media(max-width:650px){
+ .member-page .member-module,.member-page .client-extra-shell{padding:18px 14px 36px}
+ .member-page .mallqui-products-home-grid,.member-page .membership-unlocked-actions,.member-page .support-quick-grid,.member-page .client-extra-shell .client-extra-grid,.member-page .client-extra-shell .client-extra-grid.two{grid-template-columns:1fr}
+ .member-page .membership-unlocked-summary,.member-page .client-progress-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .member-page .gym-workout-head-stats{grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+ .member-page .gym-workout-head-stats article{padding:11px 8px}
+ .member-page .gym-workout-head-stats article b{font-size:16px}
+ .member-page .gym-workout-exercise{grid-template-columns:1fr!important}
+ .member-page .gym-workout-prescription{grid-template-columns:1fr 1fr}
+ .member-page .apex-reservations-hero{min-height:0;padding:28px 18px}
+ .member-page .apex-reservations-copy h1{font-size:43px}
+ .member-page .apex-reservations-metrics{gap:7px}
+ .member-page .apex-reservations-metrics>div{padding:11px 8px}
+ .member-page .apex-reservations-list article{gap:9px}
+ .member-page .client-extra-shell .client-extra-hero{padding:23px;align-items:flex-start;flex-direction:column}
+ .member-page .client-week-days{gap:3px}
+ .member-page .client-week-days>div{padding:9px 2px;font-size:11px}
+ .member-page .client-card-plan{grid-template-columns:1fr}
+ .member-page .club-access-kpis{grid-template-columns:1fr 1fr}
+ .member-page .progress-side-mini{grid-template-columns:1fr 1fr}
+ .member-page .client-notice-list article{flex-wrap:wrap}
+ .member-page .client-notice-list article>button{margin-left:0;width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+ .member-page .member-module button,.member-page .client-extra-shell button,.member-page .mallqui-products-home-grid>article{transition:none!important;animation:none!important}
+}
