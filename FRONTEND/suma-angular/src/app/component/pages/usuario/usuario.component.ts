@@ -62,10 +62,12 @@ import {
                aria-labelledby="mallqui-logout-titulo" aria-describedby="mallqui-logout-descripcion"
                tabindex="-1" (keydown.escape)="!saliendo && (confirmandoSalida=false)">
         <div class="mallqui-logout-icon" aria-hidden="true">↪</div>
-        <h2 id="mallqui-logout-titulo">¿Deseas cerrar sesión?</h2>
-        <p id="mallqui-logout-descripcion">¿Estás seguro de que deseas salir de tu cuenta?</p>
+        <h2 id="mallqui-logout-titulo">{{cerrarTodasAlSalir ? '¿Cerrar todas tus sesiones?' : '¿Deseas cerrar sesión?'}}</h2>
+        <p id="mallqui-logout-descripcion">
+          {{cerrarTodasAlSalir ? 'Se cerrarán las sesiones de todos tus dispositivos y tendrás que iniciar sesión otra vez.' : '¿Estás seguro de que deseas salir de tu cuenta?'}}
+        </p>
         <div class="mallqui-logout-buttons">
-          <button type="button" class="mallqui-logout-cancel" [disabled]="saliendo" (click)="confirmandoSalida=false">No, cancelar</button>
+          <button type="button" class="mallqui-logout-cancel" [disabled]="saliendo" (click)="confirmandoSalida=false; cerrarTodasAlSalir=false">No, cancelar</button>
           <button type="button" class="mallqui-logout-accept" [disabled]="saliendo" (click)="confirmarCierreSesion()">{{saliendo ? 'Cerrando sesión...' : 'Sí, cerrar sesión'}}</button>
         </div>
       </section>
@@ -2134,6 +2136,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   avisosNoLeidos=0;
   mobileMenuAbierto=false;
   confirmandoSalida=false;
+  cerrarTodasAlSalir=false;
   saliendo=false;
   apiConectada=false;
   dbConectada=false;
@@ -4004,11 +4007,9 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     });
   }
   cerrarTodasSesiones(){
-    if(!confirm('¿Cerrar todas las sesiones activas de tu cuenta?'))return;
-    this.auth.logoutTodos().subscribe({
-      next:()=>{this.auth.limpiarSesion();this.router.navigate(['/login']);},
-      error:()=>{this.auth.limpiarSesion();this.router.navigate(['/login']);}
-    });
+    this.mobileMenuAbierto=false;
+    this.cerrarTodasAlSalir=true;
+    this.confirmandoSalida=true;
   }
   diaSemanaClaseNumero(nombre:any):number{
     const n=String(nombre||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
@@ -4525,13 +4526,22 @@ export class UsuarioComponent implements OnInit, OnDestroy {
       error:e=>this.error=this.errorApi(e)
     });
   }
-  cerrarSesion(){ this.mobileMenuAbierto=false; this.confirmandoSalida=true; }
+  cerrarSesion(){
+    this.mobileMenuAbierto=false;
+    this.cerrarTodasAlSalir=false;
+    this.confirmandoSalida=true;
+  }
   confirmarCierreSesion(){
     if (!this.confirmandoSalida || this.saliendo) return;
     this.saliendo=true;
-    this.auth.logout().subscribe({
-      next:()=>{this.auth.limpiarSesion();this.router.navigate(['/login']);},
-      error:()=>{this.auth.limpiarSesion();this.router.navigate(['/login']);}
+    const peticion=this.cerrarTodasAlSalir ? this.auth.logoutTodos() : this.auth.logout();
+    peticion.subscribe({
+      next:()=>{this.auth.limpiarSesion();void this.router.navigate(['/login']);},
+      error:()=>{
+        // Incluso si el servidor no responde, la sesión local debe finalizar.
+        this.auth.limpiarSesion();
+        void this.router.navigate(['/login']);
+      }
     });
   }
   ok(m:string){this.error='';this.toast='✓ '+m;setTimeout(()=>this.toast='',2600);}
