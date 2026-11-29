@@ -4554,7 +4554,12 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     if(/has already been taken/i.test(crudo)) return 'Este dato ya existe en la base de datos. Ingresa uno diferente.';
     if(/field is required/i.test(crudo)) return 'Completa los campos obligatorios antes de guardar.';
     if(/must be a valid email/i.test(crudo)) return 'Ingresa una dirección de correo válida.';
-    if(e?.status>=500)return 'Laravel no pudo completar la operación. Verifica la conexión y las tablas de MySQL.';
+    if(e?.status>=500){
+      const mensaje=String(e?.error?.mensaje||'').trim();
+      // Mantener diagnósticos de negocio legibles sin exponer SQL o trazas.
+      if(mensaje && mensaje.length<240 && !/SQLSTATE|SQL syntax|QueryException|stack trace|select \*|insert into|update [\w]+ set/i.test(mensaje)) return mensaje;
+      return 'Laravel no pudo completar la operación. Verifica la conexión y las tablas de MySQL.';
+    }
     return crudo;
   }
 }
