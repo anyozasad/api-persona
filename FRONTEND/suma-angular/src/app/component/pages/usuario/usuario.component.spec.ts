@@ -103,4 +103,61 @@ describe('Portal del cliente - sincronización real con MySQL', () => {
     expect(component.guardandoPreferenciaEntrenamiento).toBeFalse();
     expect(component.ok).toHaveBeenCalled();
   });
+  it('muestra todos los planes activos registrados por el administrador', () => {
+    component.membresiasDisponibles = [
+      { id_membresia: 7, nombre: 'Premium', precio: 129, duracion_meses: 3, estado: 'Activo' },
+      { id_membresia: 2, nombre: 'Mensualidad 1 mes', precio: 80, duracion_meses: 1, estado: 'Activo' },
+      { id_membresia: 9, nombre: 'Plan inactivo', precio: 90, duracion_meses: 1, estado: 'Inactivo' },
+      { id_membresia: 10, nombre: '', precio: 10, duracion_meses: 1, estado: 'Activo' }
+    ];
+    expect(component.planesRenovacion.map((x: any) => x.nombre)).toEqual([
+      'Mensualidad 1 mes', 'Premium'
+    ]);
+  });
+
+  it('no permite enviar dos guardados de perfil en un clic repetido', () => {
+    component.perfil = {
+      nombres: 'Ana', apellidos: 'Cliente', correo: 'ANA@MAIL.COM',
+      telefono: '999-888-777', direccion: 'Pucallpa'
+    };
+    const pendiente = new Subject<any>();
+    api.actualizarPerfilCliente.and.returnValue(pendiente.asObservable());
+    spyOn(component, 'ok');
+
+    component.guardarPerfil();
+    component.guardarPerfil();
+
+    expect(api.actualizarPerfilCliente).toHaveBeenCalledTimes(1);
+    expect(component.guardandoPerfil).toBeTrue();
+    pendiente.next({ cliente: { ...component.perfil, correo: 'ana@mail.com' } });
+    pendiente.complete();
+    expect(component.guardandoPerfil).toBeFalse();
+    expect(component.perfil.correo).toBe('ana@mail.com');
+    expect(component.ok).toHaveBeenCalled();
+  });
+
+  it('muestra errores de MySQL en español sin considerar exitosa la operación', () => {
+    expect(component.errorApi({ status: 503, error: { mensaje: 'MySQL sin conexión' } }))
+      .toBe('MySQL sin conexión');
+    expect(component.errorApi({ status: 422, error: {
+      errors: { nombre: ['The name has already been taken.'] }
+    } })).toContain('ya existe');
+    expect(component.errorApi({ status: 500, error: {
+      mensaje: 'SQLSTATE[42S02]: Base table not found'
+    } })).not.toContain('SQLSTATE');
+  });
+
+  it('exige confirmación antes de cerrar la sesión del cliente', () => {
+    component.cerrarSesion();
+    expect(component.confirmandoSalida).toBeTrue();
+    expect(component.cerrarTodasAlSalir).toBeFalse();
+
+    component.confirmandoSalida = false; // El usuario seleccionó «No».
+    expect(component.saliendo).toBeFalse();
+
+    component.cerrarTodasSesiones();
+    expect(component.confirmandoSalida).toBeTrue();
+    expect(component.cerrarTodasAlSalir).toBeTrue();
+  });
+
 });
