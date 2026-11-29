@@ -918,10 +918,10 @@ import {
                 <button type="button"
                         class="gym-complete-set"
                         (click)="completarSerieGym()"
-                        [disabled]="sesionCasaPausada">
+                        [disabled]="sesionCasaPausada || guardandoSerieGym">
                   <span>✓</span>
                   <div>
-                    <b>Completar serie {{serieCasaActual}}</b>
+                    <b>{{guardandoSerieGym ? 'Guardando serie...' : ('Completar serie '+serieCasaActual)}}</b>
                     <small>{{prescripcionEjercicioCasa(ejercicioCasaActual)}} realizadas</small>
                   </div>
                 </button>
@@ -1181,7 +1181,9 @@ import {
                 <div class="classes-live-card-bottom">
                   <span *ngIf="claseAfinObjetivo(c)">Coincide con tu objetivo: {{enfoqueInicioSeleccionado}}</span>
                   <span *ngIf="!claseAfinObjetivo(c)">Horario calculado automáticamente</span>
-                  <button type="button" (click)="reservarProximaClase(c)">Reservar <b>→</b></button>
+                  <button type="button" (click)="reservarProximaClase(c)" [disabled]="reservaCreandoId>0 || modulosConError.includes('Reservas')">
+                    {{reservaCreandoId===c.id_clase ? 'Reservando...' : 'Reservar'}} <b>→</b>
+                  </button>
                 </div>
               </article>
             </div>
@@ -1726,7 +1728,9 @@ import {
                   </select>
                 </label>
                 <label class="full">Dirección<input [(ngModel)]="perfil.direccion" name="direccion"></label>
-                <button class="member-form-submit full" type="submit">Guardar cambios <span>→</span></button>
+                <button class="member-form-submit full" type="submit" [disabled]="guardandoPerfil">
+                  {{guardandoPerfil ? 'Guardando cambios...' : 'Guardar cambios'}} <span>→</span>
+                </button>
               </form>
             </article>
           </section>
@@ -2124,6 +2128,9 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   modulosConError:string[]=[];
   erroresDetallePortal: Record<string,{http:number}>={};
   guardandoPreferenciaEntrenamiento=false;
+  guardandoPerfil=false;
+  guardandoSerieGym=false;
+  reservaCreandoId=0;
   avisosNoLeidos=0;
   mobileMenuAbierto=false;
   confirmandoSalida=false;
@@ -2791,14 +2798,16 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   }
 
   get planesRenovacion():any[]{
-    const nombresOficiales=new Set(['MENSUALIDAD 1 MES','PROMOCIÓN 2 MESES','PROMOCION 2 MESES','PROMOCIÓN 3 MESES','PROMOCION 3 MESES']);
-    return [...(this.membresiasDisponibles||[])]
-      .filter((m:any)=>String(m?.estado||'Activo').toLowerCase()==='activo')
-      .filter((m:any)=>{
-        const nombre=String(m?.nombre||'').trim().toUpperCase();
-        return nombresOficiales.has(nombre);
-      })
-      .sort((a:any,b:any)=>Number(a?.duracion_meses||0)-Number(b?.duracion_meses||0));
+    // El usuario debe ver TODOS los planes activos y válidos que registra el admin,
+    // no solo tres nombres escritos a mano.
+    return safeArray(this.membresiasDisponibles)
+      .filter((m:any)=>String(m?.estado||'Activo').trim().toLowerCase()==='activo')
+      .filter((m:any)=>Number(m?.id_membresia)>0
+        && String(m?.nombre||'').trim().length>0
+        && Number.isFinite(Number(m?.precio)) && Number(m?.precio)>=0
+        && Number.isInteger(Number(m?.duracion_meses)) && Number(m?.duracion_meses)>0)
+      .sort((a:any,b:any)=>Number(a.duracion_meses)-Number(b.duracion_meses)
+        || Number(a.precio)-Number(b.precio));
   }
 
   nombrePlanNormalizado(plan:any):string{
@@ -3198,7 +3207,9 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     this.api.entrenamientoCasaCliente().subscribe({
       next:r=>{
         const rutina=r?.rutina||null;
-        this.membresiaActual=r?.membresia||this.membresiaActual||null;
+        // Un valor null explícito significa membresía vencida o inexistente:
+        // jamás conservar una membresía antigua como si siguiera vigente.
+        this.membresiaActual=r?.membresia??null;
         this.resumen={
           ...(this.resumen||{}),
           rutina_actual:rutina,
@@ -3583,6 +3594,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   }
 
   completarSerieGym():void{
+    if(this.guardandoSerieGym)return;
     if(!this.sesionCasaActiva || this.sesionCasaPausada || this.faseCasa!=='ejercicio')return;
     if(!this.idSesionCasaActiva || !this.ejercicioCasaActual?.id_detalle_rutina){
       this.errorCasa='La sesión no está registrada en la base de datos.';
@@ -3592,6 +3604,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     const e=this.ejercicioCasaActual;
     const peso=Number(this.cargaActualGym(e));
     const completaEjercicio=this.serieCasaActual>=this.seriesCasaTotalActual;
+    this.guardandoSerieGym=true;
     this.api.actualizarSesionCasaCliente(this.idSesionCasaActiva,{
       duracion_segundos:Math.max(0,this.segundosTranscurridosCasa),
       id_detalle_rutina:Number(e.id_detalle_rutina),
@@ -3600,8 +3613,15 @@ export class UsuarioComponent implements OnInit, OnDestroy {
       peso_utilizado:Number.isFinite(peso) && peso>=0 ? peso : null,
       completado:completaEjercicio
     }).subscribe({
-      next:()=>{this.errorCasa='';this.siguienteFaseCasa();},
-      error:err=>this.errorCasa='No se pudo guardar la serie: '+this.errorApi(err)
+      next:()=>{
+        this.guardandoSerieGym=false;
+        this.errorCasa='';
+        this.siguienteFaseCasa();
+      },
+      error:err=>{
+        this.guardandoSerieGym=false;
+        this.errorCasa='No se pudo guardar la serie: '+this.errorApi(err);
+      }
     });
   }
 
@@ -3946,20 +3966,32 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   }
 
   guardarPerfil(){
-    this.perfil={
-      ...this.perfil,
+    if(this.guardandoPerfil)return;
+    const datos={
       nombres:normalizeText(this.perfil?.nombres),
       apellidos:normalizeText(this.perfil?.apellidos),
       correo:normalizeEmail(this.perfil?.correo),
       telefono:normalizePhone(this.perfil?.telefono),
-      direccion:normalizeText(this.perfil?.direccion)
+      direccion:normalizeText(this.perfil?.direccion),
+      fecha_nacimiento:this.perfil?.fecha_nacimiento||null,
+      sexo:this.perfil?.sexo||null
     };
-    this.api.actualizarPerfilCliente(this.perfil).subscribe({
+    if(!datos.nombres || !datos.apellidos || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(datos.correo)){
+      this.error='Completa tus nombres, apellidos y un correo electrónico válido.';
+      return;
+    }
+    this.guardandoPerfil=true;
+    this.error='';
+    this.api.actualizarPerfilCliente(datos).subscribe({
       next:r=>{
-        this.perfil=this.normalizarPerfil(r.cliente);
-        this.ok('Perfil actualizado');
+        this.guardandoPerfil=false;
+        this.perfil=this.normalizarPerfil(r?.cliente||datos);
+        this.ok(r?.mensaje||'Perfil actualizado y guardado.');
       },
-      error:e=>this.error=this.errorApi(e)
+      error:e=>{
+        this.guardandoPerfil=false;
+        this.error=this.errorApi(e);
+      }
     });
   }
   cambiarContrasenaCliente(){
@@ -4037,16 +4069,23 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   }
 
   reservar(c:any){
+    if(this.reservaCreandoId)return;
     const f=this.fechasReserva[c.id_clase];
     if(!f){this.error='Selecciona una fecha para la clase.';return;}
     if(hasDuplicateReservation(this.reservas,c?.id_clase,f)){this.error='Ya tienes una reserva activa para esa clase y fecha.';return;}
+    this.reservaCreandoId=Number(c.id_clase);
+    this.error='';
     this.api.reservarClase(c.id_clase,f).subscribe({
       next:r=>{
+        this.reservaCreandoId=0;
         this.ok(r.mensaje||'Reserva creada');
         this.fechasReserva[c.id_clase]='';
         this.sincronizarDatosCliente(false);
       },
-      error:e=>this.error=this.errorApi(e)
+      error:e=>{
+        this.reservaCreandoId=0;
+        this.error=this.errorApi(e);
+      }
     });
   }
   cancelarReserva(r:any){
@@ -4496,5 +4535,16 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     });
   }
   ok(m:string){this.error='';this.toast='✓ '+m;setTimeout(()=>this.toast='',2600);}
-  errorApi(e:any):string{const er=e?.error?.errors;if(er){const p=Object.values(er)[0];if(Array.isArray(p))return String(p[0]);}return e?.error?.mensaje??e?.error?.message??'No se pudo completar la operación.';}
+  errorApi(e:any):string{
+    if(e?.status===0)return 'No hay conexión con Laravel. Comprueba que esté encendido y vuelve a intentar.';
+    const errores=e?.error?.errors;
+    const primero=errores ? Object.values(errores)[0] : null;
+    const crudo=Array.isArray(primero) ? String(primero[0]||'')
+      : String(e?.error?.mensaje||e?.error?.message||e?.error?.error||e?.message||'No se pudo completar la operación.');
+    if(/has already been taken/i.test(crudo)) return 'Este dato ya existe en la base de datos. Ingresa uno diferente.';
+    if(/field is required/i.test(crudo)) return 'Completa los campos obligatorios antes de guardar.';
+    if(/must be a valid email/i.test(crudo)) return 'Ingresa una dirección de correo válida.';
+    if(e?.status>=500)return 'Laravel no pudo completar la operación. Verifica la conexión y las tablas de MySQL.';
+    return crudo;
+  }
 }
