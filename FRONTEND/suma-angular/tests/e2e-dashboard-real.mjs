@@ -1189,7 +1189,7 @@ try {
       assert.equal(await movil.locator('button').count(),5);
       await movil.getByRole('button',{name:/Clases/}).click();
       await clientePage.locator('.classes-live-page').waitFor({timeout:15000});
-      await movil.getByRole('button',{name:/Cuenta/}).click();
+      await movil.getByRole('button',{name:/Abrir opciones de mi cuenta/i}).click();
       await clientePage.locator('.member-mobile-menu-grid').first().waitFor({timeout:12000});
       await clientePage.screenshot({path:'evidencias-dashboard/16b_Portal_cliente_movil_navegacion.png',
         fullPage:true,animations:'disabled'});
