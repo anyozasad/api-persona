@@ -248,7 +248,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
                una etiqueta grande y otra tarjeta amarilla. La advertencia
                desaparece al verificar la reparación real en MySQL. -->
           <section class="mg-efsrt-data-status mg-operational-diagnostic mg-diagnostic-compact"
-                   *ngIf="estadoOperativoDashboard && !sistemaSincronizado"
+                   *ngIf="mostrarAvisoOperativoInicio"
                    role="status" aria-label="Estado de la base de datos">
             <div class="mg-diagnostic-summary">
               <span class="mg-diagnostic-dot" aria-hidden="true">!</span>
@@ -4465,6 +4465,16 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       && this.ultimaActualizacionTs>0;
   }
 
+  /** Los indicadores del inicio no deben quedar tapados por mantenimiento
+   *  no bloqueante de columnas históricas. La incidencia permanece en
+   *  Administración > Configuración y no se declara la BD verificada.
+   */
+  get mostrarAvisoOperativoInicio(): boolean {
+    return !!this.estadoOperativoDashboard
+      && !this.sistemaSincronizado
+      && !this.soloDatosLegacyPendientes;
+  }
+
   /** Distinguir alias antiguos de tablas realmente ausentes. */
   get soloDatosLegacyPendientes():boolean {
     const faltantes=this.estadoOperativoDashboard?.faltantes;
@@ -6644,7 +6654,14 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     if(this.configCargando) return 'Consultando MySQL';
     if(!this.configDisponible || !this.configEstado) return 'Conexión sin verificar';
     if(this.configEstado?.api!==true || this.configEstado?.mysql!==true) return 'Revisar conexión';
-    if(this.configEstado?.operativo===false) return 'MySQL conectado · esquema pendiente';
+    if(this.configEstado?.operativo===false) {
+      const pendientes=this.configEstado?.faltantes;
+      if(Array.isArray(pendientes) && pendientes.length>0
+          && pendientes.every((v:string)=>String(v).startsWith('integridad:'))) {
+        return 'MySQL conectado · datos antiguos por revisar';
+      }
+      return 'MySQL conectado · esquema pendiente';
+    }
     if(this.configEstado?.operativo===true) return 'Sistema verificado';
     return 'MySQL conectado · módulos sin verificar';
   }
@@ -6796,7 +6813,25 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   consultarEsquemaMysql(): void {
     this.reparacionMysqlError='';
     this.api.diagnosticoEsquema().pipe(timeout(12000)).subscribe({
-      next:r=>{this.diagnosticoMysql=r;},
+      next:r=>{
+        this.diagnosticoMysql=r;
+        // Este GET devuelve el estado real de la misma base que consulta Inicio.
+        // No conservar un aviso anterior después de una verificación exitosa.
+        if(r && typeof r?.operativo==='boolean') {
+          const faltantes=Array.isArray(r.faltantes) ? r.faltantes : [];
+          this.estadoOperativoDashboard={
+            ...(this.estadoOperativoDashboard||{}),
+            api:true,
+            database:true,
+            operativo:r.operativo,
+            faltantes,
+            base_datos:r?.base_datos||this.estadoOperativoDashboard?.base_datos
+          };
+          if(this.configEstado){
+            this.configEstado={...this.configEstado,operativo:r.operativo,faltantes};
+          }
+        }
+      },
       error:e=>{
         this.diagnosticoMysql=null;
         this.reparacionMysqlError=Number(e?.status)===0
