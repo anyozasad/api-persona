@@ -145,7 +145,7 @@
             <div class="trainer-section-head"><div><span>PASO 1</span><h2>{{rutinaEditandoId ? 'Editar rutina' : 'Preparar borrador de rutina'}}</h2></div></div>
             <form (ngSubmit)="crearRutina()" #formRutina="ngForm">
               <label>Socio
-                <select [(ngModel)]="rutinaForm.id_cliente" name="rc" required>
+                <select [(ngModel)]="rutinaForm.id_cliente" name="rc" [disabled]="!!rutinaEditandoId" required>
                   <option [ngValue]="0">Seleccionar socio</option>
                   <option *ngFor="let c of clientes" [ngValue]="c.id_cliente">{{nombre(c)}}</option>
                 </select>
