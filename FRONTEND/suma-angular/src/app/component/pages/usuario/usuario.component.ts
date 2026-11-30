@@ -82,15 +82,20 @@ import {
             <button type="button" (click)="mobileMenuAbierto=false" aria-label="Cerrar menú">×</button>
           </div>
           <div class="member-mobile-menu-grid">
-            <button type="button" (click)="abrirModulo('progreso')"><i>◎</i><span>Progreso</span></button>
-            <button type="button" (click)="abrirModulo('calendario')"><i>◫</i><span>Calendario</span></button>
-            <button type="button" (click)="abrirModulo('reservas')"><i>◷</i><span>Reservas</span></button>
-            <button type="button" (click)="abrirModulo('asistencias')"><i>✓</i><span>Asistencias</span></button>
-            <button type="button" (click)="abrirModulo('club')"><i>★</i><span>Credencial</span></button>
+            <button type="button" (click)="abrirModulo('perfil')"><i>♙</i><span>Mi perfil</span></button>
+            <button type="button" (click)="abrirModulo('reservas')"><i>◷</i><span>Mis reservas</span></button>
+            <button type="button" (click)="abrirModulo('progreso')"><i>◎</i><span>Mi progreso</span></button>
             <button type="button" (click)="abrirModulo('avisos')"><i>●</i><span>Avisos</span></button>
-            <button type="button" (click)="abrirModulo('soporte')"><i>?</i><span>Ayuda</span></button>
-            <button type="button" (click)="abrirModulo('perfil')"><i>♙</i><span>Perfil</span></button>
           </div>
+          <details class="member-mobile-more">
+            <summary>Otras opciones de mi cuenta</summary>
+            <div class="member-mobile-menu-grid">
+              <button type="button" (click)="abrirModulo('calendario')"><i>◫</i><span>Calendario</span></button>
+              <button type="button" (click)="abrirModulo('asistencias')"><i>✓</i><span>Asistencias</span></button>
+              <button type="button" (click)="abrirModulo('club')"><i>★</i><span>Credencial</span></button>
+              <button type="button" (click)="abrirModulo('soporte')"><i>?</i><span>Ayuda</span></button>
+            </div>
+          </details>
           <div class="member-mobile-system" [class.offline]="!dbConectada || !dbOperativa">
             <i></i>
             <div>
