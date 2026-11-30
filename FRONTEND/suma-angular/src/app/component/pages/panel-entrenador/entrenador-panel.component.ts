@@ -114,7 +114,7 @@ export class EntrenadorPanelComponent implements OnInit {
         this.cargando = false;
       },
       error: e => {
-        if ([401, 403].includes(Number(e?.status))) {
+        if ([401, 403, 404].includes(Number(e?.status))) {
           // Una sesión revocada no puede continuar viendo información anterior.
           this.resumen = null;
           this.clientes = [];
@@ -435,6 +435,7 @@ export class EntrenadorPanelComponent implements OnInit {
     if (Number(e?.status) === 0) return 'No hay conexión con Laravel. Revisa el servidor y vuelve a intentar.';
     if (Number(e?.status) === 401) return 'Tu sesión ha vencido. Inicia sesión otra vez.';
     if (Number(e?.status) === 403) return 'Tu cuenta no tiene permiso para realizar esta operación.';
+    if (Number(e?.status) === 404) return 'Tu cuenta no está vinculada a un entrenador activo o la información solicitada ya no existe. Comunícalo al administrador.';
     const errores = e?.error?.errors;
     if (errores && typeof errores === 'object') {
       const primero = Object.values(errores)[0];
