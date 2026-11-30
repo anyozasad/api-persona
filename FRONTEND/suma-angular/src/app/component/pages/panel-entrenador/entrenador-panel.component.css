@@ -233,3 +233,14 @@ button:disabled{opacity:.55;cursor:not-allowed!important}
 @media(max-width:720px){
   .trainer-page .trainer-attendance-filters{grid-template-columns:minmax(0,1fr)}
 }
+
+/* El entrenador ve las solicitudes de rutina recibidas sin añadir menús. */
+.trainer-page .trainer-request-status{
+  display:inline-block;padding:5px 9px;border-radius:8px;
+  background:#ebf7d4;border:1px solid #a9ce79;color:#3e6425;font-size:12px;font-weight:850
+}
+.trainer-page .trainer-request-description{
+  display:block;margin-top:5px;color:#3a5541;font-size:12px;line-height:1.55;
+  overflow-wrap:anywhere;max-width:300px
+}
+.trainer-page .trainer-request-muted{display:block;color:#718075;font-size:12px}
