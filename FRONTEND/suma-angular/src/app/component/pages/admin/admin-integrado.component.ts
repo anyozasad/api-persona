@@ -316,7 +316,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
           <section class="mg-efsrt-optional mg-efsrt-charts-first">
             <section class="mg-premium-analytics" aria-label="Gráficos de actividad e ingresos">
               <div class="mg-premium-analytics-head">
-                <div><span>ANALÍTICA REAL</span><h2>Tendencias del gimnasio</h2><p>Gráficos construidos con información de la base de datos.</p></div>
+                <div><span>ANALÍTICA REAL</span><h2>Tendencias del gimnasio</h2><p>Datos reales de MySQL. Pasa el cursor sobre la línea, las barras o las categorías para consultar cada valor.</p></div>
               </div>
               <div class="mg-premium-analytics-grid">
                 <article class="mg-premium-card mg-revenue-card">
@@ -333,8 +333,8 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
                       (mousemove)="resaltarIngresoConMouse($event)" (mouseleave)="ingresoEnfocado=null">
                       <defs>
                         <linearGradient id="mgRealRevenueFill" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="0" stop-color="#f56e58" stop-opacity=".23"/>
-                          <stop offset="1" stop-color="#f56e58" stop-opacity=".015"/>
+                          <stop offset="0" stop-color="#a1cf55" stop-opacity=".24"/>
+                          <stop offset="1" stop-color="#a1cf55" stop-opacity=".02"/>
                         </linearGradient>
                       </defs>
                       <path d="M50 57H687 M50 107H687 M50 157H687 M50 207H687" class="mg-revenue-grid"/>
