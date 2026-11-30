@@ -25,7 +25,7 @@ export function nextMembershipStart(item:any):string{return item?.fecha_inicio?S
 export function normalizeOperationNumber(value:any):string{return String(value??'').replace(/[^A-Za-z0-9-]/g,'').slice(0,40);}
 export function activeClasses(items:any[]):any[]{return safeArray(items).filter(x=>String(x?.estado||'').toLowerCase()==='activo');}
 export function availableClasses(items:any[]):any[]{return activeClasses(items).filter(x=>safeNumber(x?.cupo_disponible,x?.cupo??1)>0);}
-export function reservationActive(item:any):boolean{return normalizeStatus(item?.estado)==='reservada';}
+export function reservationActive(item:any):boolean{return['reservada','confirmada'].includes(normalizeStatus(item?.estado));}
 export function reservationCancelled(item:any):boolean{return normalizeStatus(item?.estado)==='cancelada';}
 export function reservationAttended(item:any):boolean{return normalizeStatus(item?.estado)==='asistio';}
 export function hasDuplicateReservation(items:any[],classId:any,date:any):boolean{const d=String(date??'').slice(0,10);return safeArray(items).some(x=>reservationActive(x)&&Number(x?.id_clase??x?.clase?.id_clase)===Number(classId)&&String(x?.fecha_clase??'').slice(0,10)===d);}
