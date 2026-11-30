@@ -797,9 +797,9 @@ import {
                 <small>LISTA PARA ENTRENAR</small>
                 <b>{{totalSeriesCasaActuales}} series programadas · {{duracionEstimadaCasa(zonaCasaSeleccionada)}} min aprox.</b>
               </div>
-              <button type="button" class="gym-assigned-start" (click)="iniciarEntrenamientoCasa()" [disabled]="!membresiaActual">
+              <button type="button" class="gym-assigned-start" (click)="iniciarEntrenamientoCasa()" [disabled]="!membresiaActual || iniciandoSesionCasa || procesandoFinSesionCasa">
                 <span>▶</span>
-                {{membresiaActual ? 'Iniciar rutina asignada' : 'Membresía no activa'}}
+                {{iniciandoSesionCasa ? 'Iniciando entrenamiento...' : (membresiaActual ? 'Iniciar rutina asignada' : 'Membresía no activa')}}
               </button>
             </div>
           </section>
@@ -3686,6 +3686,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   }
 
   iniciarEntrenamientoCasa():void{
+    if(this.iniciandoSesionCasa || this.procesandoFinSesionCasa || this.cancelandoSesionCasa)return;
     if(!this.membresiaActual){
       this.errorCasa='No puedes iniciar una sesión porque no tienes una membresía activa registrada.';
       return;
@@ -3714,8 +3715,10 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     }
 
     this.errorCasa='';
+    this.iniciandoSesionCasa=true;
     this.api.iniciarSesionCasaCliente(idRutina).subscribe({
       next:r=>{
+        this.iniciandoSesionCasa=false;
         this.indiceEjercicioCasa=0;
         this.faseCasa='ejercicio';
         this.segundosCasa=0;
@@ -3730,7 +3733,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
           document.querySelector('#sesion-entrenamiento-casa')?.scrollIntoView({behavior:'smooth',block:'start'});
         },80);
       },
-      error:e=>this.errorCasa=this.errorApi(e)
+      error:e=>{this.iniciandoSesionCasa=false;this.errorCasa=this.errorApi(e);}
     });
   }
 
@@ -3795,13 +3798,15 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   }
 
   togglePausaCasa():void{
-    if(!this.idSesionCasaActiva)return;
+    if(!this.idSesionCasaActiva || this.actualizandoPausaCasa || this.procesandoFinSesionCasa || this.cancelandoSesionCasa)return;
     const nuevoEstado=this.sesionCasaPausada?'EnCurso':'Pausada';
+    this.actualizandoPausaCasa=true;
     this.api.actualizarSesionCasaCliente(this.idSesionCasaActiva,{
       duracion_segundos:Math.max(0,this.segundosTranscurridosCasa),
       estado:nuevoEstado
     }).subscribe({
       next:()=>{
+        this.actualizandoPausaCasa=false;
         this.sesionCasaPausada=nuevoEstado==='Pausada';
         if(this.sesionCasaPausada){
           this.detenerTimerCasa();
@@ -3810,7 +3815,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
           this.timerCasa=setInterval(()=>this.tickCasa(),1000);
         }
       },
-      error:e=>this.errorCasa='No se pudo cambiar el estado de la sesión: '+this.errorApi(e)
+      error:e=>{this.actualizandoPausaCasa=false;this.errorCasa='No se pudo cambiar el estado de la sesión: '+this.errorApi(e);}
     });
   }
 
@@ -3828,6 +3833,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   }
 
   cancelarSesionCasa():void{
+    if(this.cancelandoSesionCasa || this.procesandoFinSesionCasa || this.iniciandoSesionCasa)return;
     if(!confirm('¿Terminar esta sesión antes de completarla?'))return;
     if(!this.idSesionCasaActiva){
       this.limpiarSesionCasaLocal();
@@ -3836,23 +3842,27 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     }
 
     const id=this.idSesionCasaActiva;
+    this.cancelandoSesionCasa=true;
     this.api.cancelarSesionCasaCliente(id,Math.max(0,this.segundosTranscurridosCasa)).subscribe({
       next:r=>{
+        this.cancelandoSesionCasa=false;
         if(r?.sesion)this.historialCasa=[r.sesion,...this.historialCasa.filter((x:any)=>Number(x?.id_sesion_casa)!==id)];
         this.limpiarSesionCasaLocal();
         this.sesionCasaTerminada=false;
         this.ok(r?.mensaje||'Sesión cancelada');
       },
-      error:e=>this.errorCasa='No se pudo cancelar la sesión: '+this.errorApi(e)
+      error:e=>{this.cancelandoSesionCasa=false;this.errorCasa='No se pudo cancelar la sesión: '+this.errorApi(e);}
     });
   }
 
   private completarSesionCasa():void{
+    if(this.procesandoFinSesionCasa || this.cancelandoSesionCasa)return;
     if(!this.idSesionCasaActiva){
       this.errorCasa='La sesión no tiene un registro activo en la base de datos.';
       return;
     }
 
+    this.procesandoFinSesionCasa=true;
     this.detenerTimerCasa();
     this.sesionCasaPausada=true;
 
@@ -3877,12 +3887,14 @@ export class UsuarioComponent implements OnInit, OnDestroy {
       ejercicios
     }).subscribe({
       next:r=>{
+        this.procesandoFinSesionCasa=false;
         this.limpiarSesionCasaLocal();
         this.sesionCasaTerminada=true;
         if(r?.sesion)this.historialCasa=[r.sesion,...this.historialCasa.filter((x:any)=>Number(x?.id_sesion_casa)!==idSesion)];
         this.ok(r?.mensaje||'Entrenamiento guardado');
       },
       error:e=>{
+        this.procesandoFinSesionCasa=false;
         this.sesionCasaPausada=false;
         this.sesionCasaActiva=true;
         this.timerCasa=setInterval(()=>this.tickCasa(),1000);
