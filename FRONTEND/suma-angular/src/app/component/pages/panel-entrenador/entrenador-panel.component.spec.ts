@@ -16,7 +16,7 @@ describe('Portal Entrenador - funcionalidad real y acceso seguro', () => {
       estado: 'Activo', detalles: []
     }],
     clases: [{ id_clase: 3, nombre: 'Funcional', dia_semana: 'Lunes', reservas_activas: 1 }],
-    reservas: [{ id_reserva: 30, estado: 'Reservada', clase: { nombre: 'Funcional' } }],
+    reservas: [{ id_reserva: 30, fecha_clase: '2020-01-01', estado: 'Reservada', clase: { nombre: 'Funcional', hora_inicio: '08:00:00', hora_fin: '09:00:00' } }],
     erroresModulos: []
   });
 
@@ -153,4 +153,69 @@ describe('Portal Entrenador - funcionalidad real y acceso seguro', () => {
     component.filtroRutinas = 'fuerza';
     expect(component.rutinasFiltradas.length).toBe(1);
   });
+  it('guarda rutinas nuevas como borrador para no quitar la rutina activa del socio', () => {
+    api.crearRutina.and.returnValue(of({ id_rutina: 44, estado:'Inactivo' }));
+    component.rutinaForm = {
+      ...component.rutinaForm,
+      id_cliente:11,
+      nombre_rutina:'Nueva etapa',
+      fecha_inicio:'2026-11-30',
+      estado:'Activo'
+    };
+    component.crearRutina();
+
+    expect(api.crearRutina).toHaveBeenCalledTimes(1);
+    expect(api.crearRutina.calls.mostRecent().args[0].estado).toBe('Inactivo');
+    expect(component.detalleForm.id_rutina).toBe(44);
+  });
+
+  it('no activa un borrador sin ejercicios', () => {
+    const rutina = { ...component.rutinas[0], estado:'Inactivo', detalles:[] };
+    component.rutinas=[rutina];
+    component.activarRutina(rutina);
+    expect(api.actualizarRutina).not.toHaveBeenCalled();
+    expect(component.error).toContain('ejercicio');
+  });
+
+  it('activa el borrador con ejercicios una sola vez y sincroniza MySQL', () => {
+    const rutina = { ...component.rutinas[0], estado:'Inactivo', detalles:[
+      { id_detalle_rutina:54, id_rutina:21, ejercicio:'Sentadilla', series:3, repeticiones:12 }
+    ] };
+    component.rutinas=[rutina];
+    const pendiente=new Subject<any>();
+    api.actualizarRutina.and.returnValue(pendiente.asObservable());
+    spyOn(window,'confirm').and.returnValue(true);
+
+    component.activarRutina(rutina);
+    component.activarRutina(rutina);
+    expect(api.actualizarRutina).toHaveBeenCalledTimes(1);
+    expect(api.actualizarRutina).toHaveBeenCalledWith(21,{estado:'Activo'});
+    pendiente.next({id_rutina:21,estado:'Activo'});
+    pendiente.complete();
+    expect(component.guardandoRutina).toBeFalse();
+    expect(api.cargarPortalEntrenador).toHaveBeenCalledTimes(2);
+  });
+
+  it('no permite eliminar el último ejercicio de una rutina activa', () => {
+    const detalle={id_detalle_rutina:8,id_rutina:21,ejercicio:'Sentadilla'};
+    component.rutinas[0].detalles=[detalle];
+    component.eliminarEjercicio(detalle);
+    expect(api.eliminarDetalleRutina).not.toHaveBeenCalled();
+    expect(component.error).toContain('sin ejercicios');
+  });
+
+  it('incluye las reservas confirmadas entre las pendientes', () => {
+    component.reservas.push({id_reserva:40,estado:'Confirmada',fecha_clase:'2020-01-01'});
+    component.filtroReservas='Reservada';
+    expect(component.reservasFiltradas.length).toBe(2);
+  });
+
+  it('no deja marcar asistencia antes de que comience la clase', () => {
+    component.reservas[0].fecha_clase='2099-01-01';
+    expect(component.puedeRegistrarAsistencia(component.reservas[0],'Asistio')).toBeFalse();
+    component.estadoReserva(30,'Asistio');
+    expect(api.cambiarEstadoReserva).not.toHaveBeenCalled();
+    expect(component.error).toContain('comenzado');
+  });
+
 });
