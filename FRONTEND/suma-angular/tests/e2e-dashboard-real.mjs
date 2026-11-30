@@ -363,10 +363,11 @@ try {
     });
     try{
       await page.goto(base+'/admin',{waitUntil:'domcontentloaded'});
-      await page.locator('.mg-efsrt-dashboard').waitFor({timeout:18000});
+      await page.locator('.mg-efsrt-kpis article').first().waitFor({timeout:18000});
+      // El backend debe haber completado su resumen antes de evaluar el aviso.
+      await page.waitForLoadState('networkidle',{timeout:20000});
       // Inicio sigue mostrando KPI reales. No abrir un aviso de mantenimiento
       // cuando MySQL responde y solo quedan alias históricos por normalizar.
-      await page.waitForFunction(()=>document.querySelectorAll('.mg-efsrt-dashboard').length>0);
       assert.ok(consultado>0,'La prueba debe consultar el estado operativo.');
       assert.equal(await page.locator('.mg-operational-diagnostic').count(),0,
         'Inicio debe quedar libre de avisos no bloqueantes de columnas históricas.');
