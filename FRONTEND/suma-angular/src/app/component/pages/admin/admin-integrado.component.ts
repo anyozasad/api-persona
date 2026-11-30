@@ -2334,36 +2334,59 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
               <h2>Administra Mallqui Gym desde un solo lugar</h2>
               <p>Datos reales del gimnasio, mensualidades, horarios, contacto, reglas operativas y estado del sistema.</p>
             </div>
-            <div class="config-health" [class.ok]="configDisponible && configEstado?.mysql && configEstado?.operativo===true" [class.warning]="configEstado?.mysql && configEstado?.operativo!==true">
-              <span></span>
-              <div><b>{{estadoConfiguracionTexto}}</b><small>{{configEstado?.operativo===false ? 'Hay requisitos de estructura pendientes' : 'Consulta en Laravel y MySQL'}}</small></div>
-            </div>
+
           </div>
 
-          <section class="config-card" aria-label="Reparación de base de datos">
-            <div class="config-card-head simple">
-              <div><span>BD</span><div>
-                <h3>Estado y reparación de MySQL</h3>
-                <p>Comprueba todas las tablas del administrador y del cliente. La reparación conserva registros y exige respaldo SQL.</p>
-              </div></div>
+          <!-- Mantenimiento no ocupa una tarjeta enorme al abrir Configuración.
+               El estado queda visible sin duplicados. Abrir para revisar o reparar.
+               Solo se declara completo cuando Laravel verifica la base REAL. -->
+          <details class="config-maintenance" aria-label="Mantenimiento de la base de datos">
+            <summary class="config-maintenance-summary">
+              <span class="config-maintenance-icon" aria-hidden="true">BD</span>
+              <span class="config-maintenance-title">
+                <strong>Estado de la base de datos</strong>
+                <small>Revisa las tablas y realiza mantenimiento cuando sea necesario.</small>
+              </span>
+              <span class="config-maintenance-state"
+                    [class.is-ok]="configDisponible && configEstado?.operativo===true"
+                    [class.is-warning]="configDisponible && configEstado?.operativo===false"
+                    [class.is-error]="!configDisponible && !configCargando">
+                {{estadoConfiguracionTexto}}
+              </span>
+              <span class="config-maintenance-toggle" aria-hidden="true">Ver revisión</span>
+            </summary>
+            <div class="config-maintenance-body">
+              <p class="config-maintenance-explainer" *ngIf="soloDatosLegacyPendientes">
+                MySQL está conectado. Hay datos históricos de caja o ventas por sincronizar.
+                La configuración del gimnasio sigue disponible; esta corrección requiere un respaldo SQL.
+              </p>
+              <p class="config-maintenance-explainer" *ngIf="!soloDatosLegacyPendientes">
+                Comprueba que las tablas, columnas y vistas de administrador y socios estén completas.
+                La reparación solo puede ejecutarse tras confirmar un respaldo de la base.
+              </p>
+              <div class="config-maintenance-report" *ngIf="diagnosticoMysql" role="status">
+                <span>Base: <strong>{{diagnosticoMysql.base_datos}}</strong></span>
+                <span>Tablas revisadas: <strong>{{diagnosticoMysql.total_tablas}}</strong></span>
+                <span>{{diagnosticoMysql.operativo ? 'Estructura verificada' : 'Pendientes: '+(diagnosticoMysql.faltantes?.length || 0)}}</span>
+              </div>
+              <div class="config-maintenance-items" *ngIf="diagnosticoMysql && !diagnosticoMysql.operativo && diagnosticoMysql.faltantes?.length">
+                <strong>Elementos pendientes:</strong>
+                <span>{{diagnosticoMysql.faltantes.join(', ')}}</span>
+              </div>
+              <div class="config-recovery-actions">
+                <button type="button" class="admin-secondary" [disabled]="reparandoMysql" (click)="consultarEsquemaMysql()">
+                  Comprobar tablas
+                </button>
+                <button type="button" class="admin-primary"
+                        [disabled]="reparandoMysql || diagnosticoMysql?.operativo===true || !configDisponible"
+                        (click)="repararEsquemaMysql()">
+                  {{reparandoMysql ? 'Respaldando y verificando...' : 'Respaldar y reparar'}}
+                </button>
+              </div>
             </div>
-            <p *ngIf="diagnosticoMysql" role="status">
-              Base: <strong>{{diagnosticoMysql.base_datos}}</strong> ·
-              Tablas comprobadas: <strong>{{diagnosticoMysql.total_tablas}}</strong> ·
-              {{diagnosticoMysql.operativo ? 'Estructura completa' : 'Estructura pendiente de completar'}}
-            </p>
-            <p *ngIf="diagnosticoMysql && !diagnosticoMysql.operativo" role="status">
-              Componentes faltantes: {{diagnosticoMysql.faltantes?.length || 0}}
-            </p>
-            <p *ngIf="reparacionMysqlError" role="alert">{{reparacionMysqlError}}</p>
-            <p *ngIf="reparacionMysqlMensaje" role="status">{{reparacionMysqlMensaje}}</p>
-            <div class="config-recovery-actions">
-              <button type="button" class="admin-secondary" [disabled]="reparandoMysql" (click)="consultarEsquemaMysql()">Comprobar tablas</button>
-              <button type="button" class="admin-primary" [disabled]="reparandoMysql || diagnosticoMysql?.operativo===true" (click)="repararEsquemaMysql()">
-                {{reparandoMysql ? 'Respaldando y comprobando...' : 'Respaldar y reparar MySQL'}}
-              </button>
-            </div>
-          </section>
+          </details>
+          <p class="config-maintenance-result" *ngIf="reparacionMysqlMensaje" role="status">{{reparacionMysqlMensaje}}</p>
+          <p class="config-maintenance-error" *ngIf="reparacionMysqlError" role="alert">{{reparacionMysqlError}}</p>
 
           <div class="config-fetch-status" *ngIf="configCargando">
             Consultando la configuración del gimnasio desde MySQL...
