@@ -193,4 +193,61 @@ class ComunicacionClienteAdminFlowTest extends TestCase
             'leida' => 1,
         ]);
     }
+    public function test_administrador_puede_enviar_mensaje_breve_y_verlo_en_historial(): void
+    {
+        $this->actingAs(Usuario::findOrFail(1), 'sanctum');
+
+        $this->postJson('/api/notificaciones-clientes', [
+            'id_cliente' => 1,
+            'titulo' => 'Aviso de membresía',
+            'mensaje' => 'ok',
+            'tipo' => 'Membresia',
+        ])->assertCreated()->assertJsonPath('enviadas', 1);
+
+        $this->assertDatabaseHas('notificaciones_cliente', [
+            'id_cliente' => 1,
+            'mensaje' => 'ok',
+            'titulo' => 'Aviso de membresía',
+            'leida' => 0,
+        ]);
+
+        $this->getJson('/api/notificaciones-clientes')
+            ->assertOk()->assertJsonCount(1);
+    }
+
+    public function test_no_registra_avisos_vacios_en_mysql(): void
+    {
+        $this->actingAs(Usuario::findOrFail(1), 'sanctum');
+
+        $this->postJson('/api/notificaciones-clientes', [
+            'id_cliente' => 1,
+            'titulo' => 'Aviso',
+            'mensaje' => '',
+            'tipo' => 'Informacion',
+        ])->assertUnprocessable()->assertJsonValidationErrors(['mensaje']);
+
+        $this->assertDatabaseCount('notificaciones_cliente', 0);
+    }
+
+    public function test_difusion_envia_un_aviso_por_cliente_activo_sin_duplicar(): void
+    {
+        DB::table('clientes')->insert([
+            ['id_cliente' => 2, 'dni' => '70000052', 'nombres' => 'Cliente', 'apellidos' => 'Dos', 'estado' => 'Activo'],
+            ['id_cliente' => 3, 'dni' => '70000053', 'nombres' => 'Cliente', 'apellidos' => 'Inactivo', 'estado' => 'Inactivo'],
+        ]);
+        $this->actingAs(Usuario::findOrFail(1), 'sanctum');
+
+        $this->postJson('/api/notificaciones-clientes', [
+            'id_cliente' => null,
+            'titulo' => 'Cambio de horario',
+            'mensaje' => 'Atenderemos de lunes a sábado.',
+            'tipo' => 'Informacion',
+        ])->assertCreated()->assertJsonPath('enviadas', 2);
+
+        $this->assertDatabaseCount('notificaciones_cliente', 2);
+        $this->assertDatabaseHas('notificaciones_cliente', ['id_cliente' => 1]);
+        $this->assertDatabaseHas('notificaciones_cliente', ['id_cliente' => 2]);
+        $this->assertDatabaseMissing('notificaciones_cliente', ['id_cliente' => 3]);
+    }
+
 }
