@@ -149,7 +149,7 @@ import { normalizeStatus, parseLocalDate, safeTime } from './portal-cliente-qual
     .profile-copy-grid b{font-size:14px;overflow-wrap:anywhere}
     @media(max-width:1000px){.tools-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.tools-controls>button{width:100%}}
     @media(max-width:650px){.tools-controls,.profile-copy-grid{grid-template-columns:1fr}.tools-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.tools-foot{align-items:stretch;flex-direction:column}.tools-foot button{width:100%}.client-tools{padding:15px}}
-  `
+  `]
 })
 export class ClienteHerramientasComponent {
   @Input() modulo='';
