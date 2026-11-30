@@ -7,6 +7,7 @@ use App\Models\Rutina;
 use App\Models\SolicitudSoporte;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 
@@ -188,6 +189,10 @@ class RutinaController extends Controller
 
     private function responderSolicitudesRutina(int $idCliente): void
     {
+        // Compatibilidad con instalaciones XAMPP aún sin esta migración.
+        // Activar una rutina nunca debe fallar por una tabla secundaria.
+        if (!Schema::hasTable('solicitudes_soporte')) return;
+
         // La solicitud la creó el socio desde su pantalla Entrenar.
         // Responderla solo al publicarse una rutina, nunca al guardar un borrador.
         SolicitudSoporte::query()
