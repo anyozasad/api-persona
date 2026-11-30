@@ -1269,7 +1269,7 @@ import {
                   <p>{{fecha(r.fecha_clase)}} · {{r.clase?.hora_inicio}}</p>
                 </div>
                 <em [class.cancelled]="r.estado!=='Reservada'">{{r.estado}}</em>
-                <button *ngIf="r.estado==='Reservada'" type="button" [disabled]="reservaCancelandoId!==0"
+                <button *ngIf="r.estado==='Reservada' || r.estado==='Confirmada'" type="button" [disabled]="reservaCancelandoId!==0"
                   (click)="cancelarReserva(r)">
                   {{reservaCancelandoId===r.id_reserva ? 'Cancelando...' : 'Cancelar'}} <span>→</span>
                 </button>
