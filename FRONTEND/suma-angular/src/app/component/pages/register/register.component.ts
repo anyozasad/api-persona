@@ -1,7 +1,7 @@
 import { Component, ViewEncapsulation } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../auth.service';
 
 @Component({
@@ -31,7 +31,7 @@ import { AuthService } from '../../../auth.service';
       </section>
 
       <section class="register-panel">
-        <a routerLink="/login" class="register-back">← Volver a iniciar sesión</a>
+        <a routerLink="/login" [queryParams]="parametrosRegreso" class="register-back">← Volver a iniciar sesión</a>
         <div id="register-reference" class="register-card">
           <div class="register-heading">
             <span class="register-icon">
@@ -86,14 +86,14 @@ import { AuthService } from '../../../auth.service';
             <div *ngIf="error" class="register-error register-error-help">
               <b>No pudimos crear la cuenta</b>
               <span>{{ error }}</span>
-              <a *ngIf="error.toLowerCase().includes('registrado')" routerLink="/login">Ir a iniciar sesión →</a>
+              <a *ngIf="error.toLowerCase().includes('registrado')" routerLink="/login" [queryParams]="parametrosRegreso">Ir a iniciar sesión →</a>
             </div>
             <p *ngIf="mensaje" class="register-success">{{ mensaje }}</p>
 
             <button class="register-submit" type="submit" [disabled]="registerForm.invalid || cargando">{{ cargando ? 'Creando cuenta...' : 'Crear mi cuenta →' }}</button>
           </form>
 
-          <p class="register-login-link">¿Ya tienes cuenta? <a routerLink="/login">Inicia sesión</a></p>
+          <p class="register-login-link">¿Ya tienes cuenta? <a routerLink="/login" [queryParams]="parametrosRegreso">Inicia sesión</a></p>
         </div>
       </section>
     </div>
@@ -112,7 +112,15 @@ export class RegisterComponent {
   error = '';
   mensaje = '';
 
-  constructor(private router: Router, private auth: AuthService) {}
+  parametrosRegreso:Record<string,string>={};
+
+  constructor(private router: Router, private auth: AuthService, private route: ActivatedRoute) {
+    // La inscripción no debe perder el plan o la clase seleccionada antes del registro.
+    for(const clave of ['plan','destino','clase','fecha','servicio']){
+      const valor=String(this.route.snapshot.queryParamMap.get(clave)||'').trim();
+      if(valor)this.parametrosRegreso[clave]=valor;
+    }
+  }
 
   registrar(): void {
     if (this.cargando) return;
@@ -159,7 +167,22 @@ export class RegisterComponent {
       next: () => {
         this.cargando = false;
         this.mensaje = 'Cuenta creada correctamente. Ingresando a tu panel...';
-        setTimeout(() => void this.router.navigate(['/usuario']), 650);
+        setTimeout(() => {
+          const destino=this.parametrosRegreso['destino']||'';
+          if(destino==='reservar' && (this.parametrosRegreso['clase'] || this.parametrosRegreso['servicio'])){
+            const queryParams:Record<string,string>={};
+            for(const clave of ['clase','fecha','servicio']){
+              if(this.parametrosRegreso[clave])queryParams[clave]=this.parametrosRegreso[clave];
+            }
+            void this.router.navigate(['/reservar'],{queryParams});
+            return;
+          }
+          const queryParams:Record<string,string>={};
+          if(destino && destino!=='reservar')queryParams['modulo']=destino;
+          if(this.parametrosRegreso['plan'])queryParams['plan']=this.parametrosRegreso['plan'];
+          void this.router.navigate(['/usuario'],
+            Object.keys(queryParams).length ? {queryParams} : undefined);
+        }, 650);
       },
       error: err => {
         this.cargando = false;
