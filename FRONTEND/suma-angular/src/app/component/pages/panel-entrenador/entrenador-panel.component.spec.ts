@@ -346,4 +346,23 @@ describe('Portal Entrenador - funcionalidad real y acceso seguro', () => {
     expect(component.error).toContain('ya no aparece asignada');
   });
 
+  it('Atender solicitud selecciona socio y prepara objetivo y nivel sin cambiar otras rutinas', () => {
+    const cliente={
+      id_cliente:11,nombres:'Luis',apellidos:'Socio',dni:'75123456',estado:'Activo',
+      solicitud_rutina:{
+        id_soporte:88,estado:'Pendiente',
+        asunto:'Solicitud de rutina - Cardiovascular',
+        mensaje:'Nivel: Principiante. Objetivo: Cardiovascular. Tipo: Aeróbico.'
+      }
+    };
+    component.clientes=[cliente];
+    component.prepararRutinaSocio(cliente);
+    expect(component.rutinaForm.id_cliente).toBe(11);
+    expect(component.rutinaForm.objetivo).toBe('Cardiovascular');
+    expect(component.rutinaForm.nombre_rutina).toContain('Cardiovascular');
+    expect(component.rutinaForm.descripcion).toContain('Principiante');
+    expect(component.rutinaForm.estado).toBe('Inactivo');
+    expect(component.seccion).toBe('rutinas');
+  });
+
 });
