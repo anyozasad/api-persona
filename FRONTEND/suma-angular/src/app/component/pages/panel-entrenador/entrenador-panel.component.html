@@ -86,13 +86,13 @@
               <button type="button" class="trainer-link-button" (click)="cambiar('clases')">Ver clases</button>
             </div>
             <div class="trainer-list">
-              <article *ngFor="let c of clases.slice(0,5)" class="trainer-list-row">
+              <article *ngFor="let c of proximasClases" class="trainer-list-row">
                 <span class="trainer-list-icon" aria-hidden="true">◷</span>
-                <div><b>{{c.nombre}}</b><small>{{c.dia_semana}} · {{horaCorta(c.hora_inicio)}} - {{horaCorta(c.hora_fin)}}</small></div>
+                <div><b>{{c.nombre}}</b><small>{{fechaCorta(c.fechaProxima)}} · {{c.dia_semana}} · {{horaCorta(c.hora_inicio)}} - {{horaCorta(c.hora_fin)}}</small></div>
                 <span class="trainer-pill">{{c.reservas_activas || 0}} reservas</span>
               </article>
             </div>
-            <div class="trainer-empty" *ngIf="!clases.length && !erroresModulos.includes('clases')">Todavía no tienes clases asignadas.</div>
+            <div class="trainer-empty" *ngIf="!proximasClases.length && !erroresModulos.includes('clases')">No hay próximas clases activas con horario definido.</div>
           </section>
           <section class="trainer-card">
             <div class="trainer-section-head">
