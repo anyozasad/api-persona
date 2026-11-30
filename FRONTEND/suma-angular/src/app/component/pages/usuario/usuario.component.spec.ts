@@ -292,4 +292,25 @@ describe('Portal del cliente - sincronización real con MySQL', () => {
     expect(cliente.seguridadForm.actual).toBe('');
   });
 
+  it('rechaza una fecha que no coincide con el día programado sin enviar datos a MySQL', () => {
+    const fecha=new Date();
+    fecha.setDate(fecha.getDate()+14);
+    const y=fecha.getFullYear(),m=String(fecha.getMonth()+1).padStart(2,'0'),d=String(fecha.getDate()).padStart(2,'0');
+    const dias=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+    const diaErroneo=dias[(fecha.getDay()+1)%7];
+    const idClase=15;
+    component.fechasReserva[idClase]=`${y}-${m}-${d}`;
+    spyOn(component, 'ok').and.stub();
+
+    component.reservar({id_clase:idClase,dia_semana:diaErroneo,hora_inicio:'18:00'});
+    expect(component.error).toContain('no coincide');
+    expect(component.reservaCreandoId).toBe(0);
+  });
+
+  it('no envía reservas con identificadores inválidos', () => {
+    component.reservar({id_clase:0,dia_semana:'Lunes'});
+    expect(component.error).toContain('no es válida');
+    expect(component.reservaCreandoId).toBe(0);
+  });
+
 });
