@@ -67,14 +67,15 @@ describe('GymApiService - integridad de datos entre administrador y cliente', ()
     servicio.cargarPortalEntrenador().subscribe({ error: e => error = e });
     const peticiones = http.match(req => req.url.startsWith('/api/mi-entrenador/'));
     expect(peticiones.length).toBe(5);
-    peticiones.forEach(req => {
-      if (req.request.url.endsWith('/resumen')) {
-        req.flush({ mensaje: 'Sesión vencida' }, {
-          status: 401, statusText: 'Unauthorized'
-        });
-      } else {
-        req.flush([]);
-      }
+    // Primero completar las consultas paralelas. El 401 de resumen debe
+    // cancelar la combinación: no se puede enviar una respuesta a un request
+    // ya cancelado por forkJoin.
+    peticiones.filter(req => !req.request.url.endsWith('/resumen'))
+      .forEach(req => req.flush([]));
+    const resumen = peticiones.find(req => req.request.url.endsWith('/resumen'));
+    expect(resumen).toBeDefined();
+    resumen!.flush({ mensaje: 'Sesión vencida' }, {
+      status: 401, statusText: 'Unauthorized'
     });
     expect(error.status).toBe(401);
   });
