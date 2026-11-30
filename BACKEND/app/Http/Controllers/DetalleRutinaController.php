@@ -6,6 +6,7 @@ use App\Models\DetalleRutina;
 use App\Models\Entrenador;
 use App\Models\Rutina;
 use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
 
 class DetalleRutinaController extends Controller
 {
@@ -33,6 +34,7 @@ class DetalleRutinaController extends Controller
             'equipo' => 'nullable|string|max:120',
         ]);
         $this->autorizarRutina($request, (int) $datos['id_rutina']);
+        $this->validarRutinaEditable($request, (int) $datos['id_rutina']);
         return response()->json(DetalleRutina::create($datos)->load('rutina'), 201);
     }
 
@@ -56,14 +58,37 @@ class DetalleRutinaController extends Controller
             'equipo' => 'sometimes|nullable|string|max:120',
         ]);
         if (isset($datos['id_rutina'])) $this->autorizarRutina($request, (int) $datos['id_rutina']);
+        $this->validarRutinaEditable($request, (int) $detalle->id_rutina);
+        if (isset($datos['id_rutina'])) $this->validarRutinaEditable($request, (int) $datos['id_rutina']);
         $detalle->update($datos);
         return response()->json($detalle->fresh('rutina'));
     }
 
     public function destroy(Request $request, string $id)
     {
-        $this->detalleAutorizado($request, $id)->delete();
+        $detalle = $this->detalleAutorizado($request, $id);
+        $this->validarRutinaEditable($request, (int) $detalle->id_rutina);
+        if ($this->idEntrenadorActual($request)) {
+            $rutina = Rutina::findOrFail($detalle->id_rutina);
+            if ($rutina->estado === 'Activo' && $rutina->detalles()->count() <= 1) {
+                throw ValidationException::withMessages([
+                    'ejercicio' => ['No puedes dejar una rutina activa sin ejercicios. Añade otro o finaliza la rutina primero.'],
+                ]);
+            }
+        }
+        $detalle->delete();
         return response()->json(null, 204);
+    }
+
+    private function validarRutinaEditable(Request $request, int $idRutina): void
+    {
+        if (!$this->idEntrenadorActual($request)) return;
+        $rutina = Rutina::findOrFail($idRutina);
+        if ($rutina->estado === 'Finalizado') {
+            throw ValidationException::withMessages([
+                'ejercicio' => ['No se pueden cambiar los ejercicios de una rutina finalizada.'],
+            ]);
+        }
     }
 
     private function detalleAutorizado(Request $request, string $id): DetalleRutina
