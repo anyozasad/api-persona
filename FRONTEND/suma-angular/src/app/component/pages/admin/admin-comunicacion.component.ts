@@ -213,6 +213,46 @@ import { AdminApiService } from './admin-api.service';
     .admin-comm-alert.error{background:#fff8f7!important;color:#a84a3b!important;border-color:#efd8d3!important}
     .admin-comm-field-help{display:block;margin-top:6px;font-size:12px;color:#64736a;line-height:1.45}
     .admin-comm-form button:disabled{cursor:not-allowed!important;opacity:.6}
+    /* Legibilidad del historial: la tabla global tenía min-width 780px y
+       obligaba a desplazar una tarjeta de solo ~700px en laptops. */
+    .admin-comm-grid{grid-template-columns:minmax(320px,.8fr) minmax(0,1.2fr)!important}
+    .admin-comm-card{min-width:0!important;padding:19px!important}
+    .admin-comm-table-wrap{max-width:100%;overflow-x:auto!important}
+    .admin-comm-table{min-width:0!important;width:100%!important;table-layout:fixed!important}
+    .admin-comm-table :is(th,td){white-space:normal!important;overflow-wrap:anywhere!important}
+    .admin-comm-table th{padding:11px 8px!important;font-size:12px!important}
+    .admin-comm-table td{padding:12px 8px!important;font-size:12px!important;line-height:1.5}
+    .admin-comm-table td b{font-size:13px!important}
+    .admin-comm-table td small{font-size:12px!important;line-height:1.5}
+    .admin-comm-table th:nth-child(1){width:16%}
+    .admin-comm-table th:nth-child(2){width:19%}
+    .admin-comm-table th:nth-child(3){width:13%}
+    .admin-comm-table th:nth-child(4){width:27%}
+    .admin-comm-table th:nth-child(5){width:13%}
+    .admin-comm-table th:nth-child(6){width:12%}
+    .admin-comm-type,.admin-comm-state,.admin-comm-delete{font-size:12px!important}
+    .admin-comm-delete{min-height:40px!important;padding:8px!important}
+    .admin-comm-card-head>div>span{font-size:12px!important}
+    .admin-comm-card-head p{font-size:13px!important}
+    .admin-comm-form label{font-size:13px!important;line-height:1.55}
+    .admin-comm-form :is(input,select,textarea){font-size:14px!important;min-height:44px!important}
+    .admin-comm-form textarea{min-height:120px!important}
+    .admin-comm-form>button{font-size:14px!important;min-height:46px!important}
+    .admin-comm-hero>button{font-size:14px!important;min-height:44px!important}
+    @media(max-width:1179px){.admin-comm-grid{grid-template-columns:1fr!important}}
+    @media(max-width:720px){
+      .admin-comm-table{table-layout:auto!important}
+      .admin-comm-table thead{display:none}
+      .admin-comm-table tbody tr:not(:has(td[colspan])){display:grid;border:1px solid #e3eadf;border-radius:11px;padding:10px;margin:10px 0}
+      .admin-comm-table tbody tr:not(:has(td[colspan])) td{display:grid;grid-template-columns:90px minmax(0,1fr);gap:10px;padding:9px!important;border:0!important}
+      .admin-comm-table tbody tr:not(:has(td[colspan])) td::before{font-weight:800;color:#647a2d;font-size:12px}
+      .admin-comm-table tbody tr td:nth-child(1)::before{content:'Fecha'}
+      .admin-comm-table tbody tr td:nth-child(2)::before{content:'Cliente'}
+      .admin-comm-table tbody tr td:nth-child(3)::before{content:'Tipo'}
+      .admin-comm-table tbody tr td:nth-child(4)::before{content:'Mensaje'}
+      .admin-comm-table tbody tr td:nth-child(5)::before{content:'Estado'}
+      .admin-comm-table tbody tr td:nth-child(6)::before{content:'Acción'}
+    }
   `]
 })
 export class AdminComunicacionComponent implements OnInit, OnChanges, OnDestroy {
