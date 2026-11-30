@@ -1164,3 +1164,137 @@
 .member-page .member-form input:disabled,
 .member-page .member-form select:disabled,
 .member-page .member-form textarea:disabled{opacity:.65;cursor:not-allowed}
+
+
+/* FIX UI 2026-11-30: bienestar y pasos de entrenamiento.
+   El diseño usa alturas dinámicas: nunca superponer botones sobre párrafos. */
+.member-page .mallqui-wellbeing-section{background:#0b0f12;min-width:0}
+.member-page .mallqui-wellbeing-head>div{min-width:0;flex:1}
+.member-page .mallqui-wellbeing-head>div>span{display:block;color:#ff6078;font-weight:850;letter-spacing:1.3px}
+.member-page .mallqui-wellbeing-head>div>p{max-width:720px;line-height:1.65;margin-top:10px}
+.member-page .mallqui-wellbeing-head>b{
+  flex:0 1 auto;border:1px solid #66313d;background:#281b21;color:#ff8090;
+  padding:12px 15px;border-radius:9px;font-size:12px;line-height:1.4;letter-spacing:.7px;
+  white-space:normal;text-align:center
+}
+.member-page .mallqui-wellbeing-grid{
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:14px;align-items:stretch;width:100%
+}
+.member-page .mallqui-wellbeing-grid>article{
+  position:relative;display:flex;flex-direction:column;align-items:stretch;gap:0;
+  min-width:0;height:auto!important;min-height:0!important;
+  overflow:visible;padding:18px!important;
+  border:1px solid #303a3c;border-radius:14px;
+  background:#141b1f;color:#f7f7f6
+}
+.member-page .mallqui-wellbeing-grid .wellbeing-index{
+  position:absolute;right:16px;top:15px;color:#84928e;font-weight:800;font-size:12px
+}
+.member-page .mallqui-wellbeing-grid .wellbeing-photo{
+  display:block;width:100%;height:138px;flex:0 0 138px;max-width:none;
+  border-radius:9px;overflow:hidden;background:#26312d;margin:0 0 17px
+}
+.member-page .mallqui-wellbeing-grid .wellbeing-photo img{
+  display:block;width:100%;height:100%;object-fit:cover
+}
+.member-page .mallqui-wellbeing-grid>article>small{
+  display:block;min-height:0;color:#ff677d;font-size:12px;font-weight:850;
+  letter-spacing:.7px;line-height:1.5;margin:0 0 6px
+}
+.member-page .mallqui-wellbeing-grid>article>h3{
+  display:block;position:static;height:auto;min-height:0;
+  color:#fff;font-size:clamp(17px,1.28vw,20px);line-height:1.25;
+  overflow-wrap:break-word;margin:0 0 10px
+}
+.member-page .mallqui-wellbeing-grid>article>p{
+  display:block;position:static!important;flex:1 1 auto;
+  min-height:0!important;height:auto!important;max-height:none!important;
+  margin:0 0 18px;color:#bcc9c7;font-size:13px;line-height:1.65;
+  overflow:visible!important;overflow-wrap:anywhere
+}
+.member-page .mallqui-wellbeing-grid>article>button{
+  position:static!important;inset:auto!important;transform:none;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  width:100%;min-height:46px;height:auto!important;max-height:none;
+  flex:0 0 auto;margin-top:auto;padding:12px 13px;
+  border:1px solid #814553;border-radius:9px;background:#2c2028;
+  color:#ff96a4;font:inherit;font-size:13px;font-weight:800;
+  line-height:1.4;text-align:left;white-space:normal;cursor:pointer
+}
+.member-page .mallqui-wellbeing-grid>article>button span{flex:0 0 auto}
+.member-page .mallqui-wellbeing-grid>article>button:hover{
+  background:#3b2831;border-color:#fe6a81;color:#fff
+}
+.member-page .mallqui-wellbeing-note{
+  display:grid;gap:9px;margin-top:22px;padding:20px 22px;border-left:3px solid #fa4c66;
+  border-radius:0 12px 12px 0;background:#141a1e
+}
+.member-page .mallqui-wellbeing-note>span{color:#ff647c;font-size:12px;font-weight:850;letter-spacing:1px}
+.member-page .mallqui-wellbeing-note>p{
+  max-width:none;margin:0;color:#bfc9c6;font-size:13px;line-height:1.7
+}
+.member-page .mallqui-wellbeing-note b{color:#f5f7f1}
+
+/* Pasos de la sesión: evitar que los botones adopten el fondo blanco nativo.
+   Cada uno conserva su acción original y una sola superficie clicable. */
+.member-page .gym-session-flow{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;
+  align-items:stretch;background:#172425;padding:22px
+}
+.member-page .gym-session-flow>button{
+  appearance:none;display:grid;grid-template-columns:42px minmax(0,1fr);
+  align-items:start;gap:12px;min-width:0;min-height:152px;height:auto;
+  padding:18px;border:1px solid #44594b;border-radius:13px;
+  background:#21312d;color:#f8faf4;text-align:left;font:inherit;
+  cursor:pointer;transition:background .18s,border-color .18s,transform .18s
+}
+.member-page .gym-session-flow>button:hover{
+  background:#2a4034;border-color:#addd68;transform:translateY(-2px)
+}
+.member-page .gym-session-flow>button:focus-visible{
+  outline:3px solid #b7e75e;outline-offset:3px
+}
+.member-page .gym-session-flow>button>span{
+  display:grid;place-items:center;width:38px;height:38px;
+  border-radius:11px;background:#405a35;color:#d7ffa1;
+  font-size:18px;font-weight:900;line-height:1
+}
+.member-page .gym-session-flow>button>div{display:flex;flex-direction:column;gap:7px;min-width:0}
+.member-page .gym-session-flow>button small{
+  display:block;margin:0;color:#b7e75e;font-size:11px;
+  font-weight:850;letter-spacing:.9px;line-height:1.4
+}
+.member-page .gym-session-flow>button b{
+  display:block;color:#fff;font-size:17px;font-weight:850;
+  line-height:1.28;overflow-wrap:anywhere
+}
+.member-page .gym-session-flow>button p{
+  display:block;margin:0!important;color:#c1d0c6;font-size:13px;
+  line-height:1.55;overflow-wrap:anywhere
+}
+.member-page .empty-routines-panel .empty-actions{display:flex;flex-wrap:wrap;gap:12px;width:100%}
+.member-page .empty-routines-panel .empty-actions button{
+  flex:0 1 auto;min-height:48px;width:auto;max-width:100%;
+  padding:13px 18px;white-space:normal
+}
+@media(max-width:1390px){
+  .member-page .mallqui-wellbeing-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:1100px){
+  .member-page .gym-session-flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .member-page .mallqui-wellbeing-head{align-items:flex-start;flex-wrap:wrap}
+}
+@media(max-width:760px){
+  .member-page .mallqui-wellbeing-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .member-page .mallqui-wellbeing-section{padding-left:16px;padding-right:16px}
+  .member-page .gym-session-flow{padding:16px;gap:10px}
+  .member-page .gym-session-flow>button{padding:14px;min-height:146px}
+}
+@media(max-width:570px){
+  .member-page .mallqui-wellbeing-grid,.member-page .gym-session-flow{grid-template-columns:minmax(0,1fr)}
+  .member-page .mallqui-wellbeing-grid .wellbeing-photo{height:168px;flex-basis:168px}
+  .member-page .gym-session-flow>button{min-height:0}
+  .member-page .mallqui-wellbeing-head>b{width:100%}
+  .member-page .empty-routines-panel .empty-actions button{width:100%;flex:1 1 100%}
+}
