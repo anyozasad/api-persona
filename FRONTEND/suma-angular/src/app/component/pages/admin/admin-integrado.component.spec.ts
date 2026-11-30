@@ -69,6 +69,9 @@ describe('AdminIntegradoComponent - pruebas funcionales del dashboard', () => {
       api:true,database:true,operativo:false,base_datos:'gym_system',
       faltantes:['integridad:cajas','integridad:ventas']
     };
+    component.dashboard={clientes:{activos:7},ingresos:{total_mes:311}};
+    component.dashboardError='';
+    component.erroresSincronizacion=[];
     expect(component.soloDatosLegacyPendientes).toBeTrue();
     // Solo se oculta el aviso que bloqueaba la vista Inicio; no se cambia
     // el diagnóstico ni se dice que MySQL está reparado.
@@ -76,6 +79,9 @@ describe('AdminIntegradoComponent - pruebas funcionales del dashboard', () => {
     expect(component.estadoConexionDashboard).toBe('Datos por sincronizar');
     expect(component.mensajeSincronizacion).toContain('identificadores o fechas antiguos');
     expect(component.mensajeSincronizacion).not.toContain('faltan 2 tablas');
+    component.dashboardError='El resumen no respondió';
+    expect(component.mostrarAvisoOperativoInicio).toBeTrue();
+    component.dashboardError='';
     component.estadoOperativoDashboard={api:true,database:true,operativo:false,faltantes:['tabla:reservas']};
     expect(component.mostrarAvisoOperativoInicio).toBeTrue();
     component.estadoOperativoDashboard={api:true,database:true,operativo:true,faltantes:[]};
