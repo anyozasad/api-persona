@@ -1227,6 +1227,107 @@ try {
       'El formulario no debe borrar el DNI cuando Laravel rechaza un duplicado.');
   });
 
+  await paso('Entrenador usa sus botones para crear rutina real y el socio la recupera desde MySQL',async()=>{
+    const contextoCoach=await browser.newContext({
+      viewport:{width:1280,height:800},locale:'es-PE',timezoneId:'America/Lima'
+    });
+    try{
+      const coach=await contextoCoach.newPage();
+      coach.on('dialog',dialog=>dialog.accept());
+      await coach.goto(base+'/login',{waitUntil:'domcontentloaded'});
+      await coach.locator('input[name=email]').fill('entrenador_pruebas_e2e');
+      await coach.locator('input[name=password]').fill(clave);
+      await coach.locator('.mq-login-submit').click();
+      await coach.waitForURL('**/entrenador',{timeout:25000});
+      await coach.locator('.trainer-overview').waitFor({timeout:25000});
+
+      const menu=coach.locator('.trainer-menu');
+      for(const destino of ['Socios','Mis clases','Asistencia','Rutinas']){
+        await menu.getByRole('button',{name:destino,exact:true}).click();
+        await coach.locator('.trainer-content h1').filter({hasText:destino==='Rutinas'?'Rutinas':
+          destino==='Socios'?'Socios disponibles':destino==='Asistencia'?'Control de asistencia':'Mis clases'})
+          .waitFor({timeout:12000});
+      }
+
+      await menu.getByRole('button',{name:'Socios',exact:true}).click();
+      const fila=coach.locator('.trainer-table-wrap tbody tr')
+        .filter({hasText:'Cuenta Portal Verificado'}).first();
+      await fila.waitFor({timeout:15000});
+      await fila.getByRole('button',{name:'Preparar rutina'}).click();
+
+      const formRutina=coach.locator('form').filter({has:coach.locator('input[name=rn]')});
+      const nombreRutina='Rutina compartida cliente entrenador E2E';
+      await formRutina.locator('input[name=rn]').fill(nombreRutina);
+      await formRutina.locator('input[name=ro]').fill('Seguimiento compartido');
+      const creando=coach.waitForResponse(r=>
+        new URL(r.url()).pathname==='/api/rutinas' &&
+        r.request().method()==='POST',{timeout:25000});
+      await formRutina.getByRole('button',{name:'Guardar borrador'}).click();
+      const creada=await creando;
+      assert.equal(creada.status(),201,'Entrenador no pudo guardar borrador en MySQL.');
+      const rutina=await creada.json();
+      assert.equal(rutina.estado,'Inactivo','La rutina nueva debe ser borrador.');
+      assert.ok(Number(rutina.id_rutina)>0,'Falta el ID de la rutina de MySQL.');
+
+      const formEjercicio=coach.locator('form').filter({has:coach.locator('input[name=de]')});
+      await coach.waitForFunction(nombre=>
+        [...(document.querySelector('select[name=dr]')?.options||[])]
+          .some(o=>o.selected && o.textContent.includes(nombre)),
+        nombreRutina,{timeout:20000});
+      await formEjercicio.locator('input[name=de]').fill('Sentadilla guiada E2E');
+      const creandoDetalle=coach.waitForResponse(r=>
+        new URL(r.url()).pathname==='/api/detalle-rutinas' &&
+        r.request().method()==='POST',{timeout:25000});
+      await formEjercicio.getByRole('button',{name:'Agregar ejercicio'}).click();
+      const detalle=await creandoDetalle;
+      assert.equal(detalle.status(),201,'El ejercicio no se guardó en MySQL.');
+
+      const tarjeta=coach.locator('.trainer-routine').filter({hasText:nombreRutina}).first();
+      await tarjeta.waitFor({timeout:20000});
+      const activando=coach.waitForResponse(r=>
+        /\/api\/rutinas\/\d+$/.test(new URL(r.url()).pathname) &&
+        r.request().method()==='PUT',{timeout:25000});
+      await tarjeta.getByRole('button',{name:'Activar para el socio'}).click();
+      const activada=await activando;
+      assert.equal(activada.status(),200,'No se pudo activar la rutina con ejercicios.');
+      assert.equal((await activada.json()).estado,'Activo');
+      await coach.reload({waitUntil:'domcontentloaded'});
+      await coach.locator('.trainer-overview').waitFor({timeout:25000});
+      await coach.locator('.trainer-menu').getByRole('button',{name:'Rutinas',exact:true}).click();
+      await coach.locator('.trainer-routine').filter({hasText:nombreRutina})
+        .getByText('Sentadilla guiada E2E').waitFor({timeout:15000});
+      await coach.screenshot({
+        path:'evidencias-dashboard/50_Entrenador_rutina_ejercicio_y_activacion_MySQL.png',
+        fullPage:true,animations:'disabled'
+      });
+
+      // Abrir otro navegador con la cuenta del socio. La rutina recién
+      // activada debe aparecer SIN compartir el token del entrenador.
+      const contextoSocio=await browser.newContext({viewport:{width:390,height:844},
+        locale:'es-PE',timezoneId:'America/Lima'});
+      try{
+        const socio=await contextoSocio.newPage();
+        await socio.goto(base+'/login',{waitUntil:'domcontentloaded'});
+        await socio.locator('input[name=email]').fill('portal-cliente-e2e');
+        await socio.locator('input[name=password]').fill('AccesoPortalTemporal2026!');
+        await socio.locator('.mq-login-submit').click();
+        await socio.waitForURL('**/usuario',{timeout:25000});
+        await socio.locator('.member-mobile-bottom-nav').getByRole('button',{name:/Entrenar/}).click();
+        await socio.locator('.member-main').waitFor({timeout:15000});
+        await socio.goto(base+'/usuario?modulo=rutinas',{waitUntil:'domcontentloaded'});
+        await socio.getByText(nombreRutina).first().waitFor({timeout:25000});
+        await socio.screenshot({
+          path:'evidencias-dashboard/51_Socio_recibe_rutina_guardada_por_entrenador.png',
+          fullPage:true,animations:'disabled'
+        });
+      }finally{
+        await contextoSocio.close();
+      }
+    }finally{
+      await contextoCoach.close();
+    }
+  });
+
   await paso('Planes, notificaciones, eventos y noticias funcionan y persisten en MySQL',async()=>{
     await page.goto(base+'/admin?modulo=planes',{waitUntil:'domcontentloaded'});
     const plan=page.locator('input[name="plan_nombre"]');
