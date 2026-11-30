@@ -342,10 +342,9 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
                       <text x="4" y="211">0</text>
                       <path [attr.d]="areaIngresosDashboard()" fill="url(#mgRealRevenueFill)" class="mg-revenue-area"/>
                       <polyline [attr.points]="lineaIngresosDashboard()" class="mg-revenue-line"/>
-                      <line *ngIf="ingresoEnfocado!==null && puntosIngresosDashboard()[ingresoEnfocado]"
-                        [attr.x1]="puntosIngresosDashboard()[ingresoEnfocado].x"
-                        [attr.x2]="puntosIngresosDashboard()[ingresoEnfocado].x"
-                        [attr.y1]="puntosIngresosDashboard()[ingresoEnfocado].y"
+                      <line *ngIf="puntoIngresoHover as punto"
+                        [attr.x1]="punto.x" [attr.x2]="punto.x"
+                        [attr.y1]="punto.y"
                         y2="207" class="mg-revenue-crosshair"/>
                       <circle *ngFor="let punto of puntosIngresosDashboard(); let i=index"
                         [attr.cx]="punto.x" [attr.cy]="punto.y"
@@ -357,11 +356,11 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
                         (blur)="ingresoEnfocado=null" (click)="ingresoEnfocado=i"/>
                     </svg>
                     <div class="mg-chart-hover mg-revenue-tooltip" role="status"
-                      *ngIf="ingresoEnfocado!==null && ingresosMensualesDashboard()[ingresoEnfocado]"
+                      *ngIf="ingresoHoverDato as dato"
                       [style.left.%]="posicionTooltipIngresoX()"
                       [style.top.%]="posicionTooltipIngresoY()">
-                      <span>{{ingresosMensualesDashboard()[ingresoEnfocado].mes}}</span>
-                      <strong>S/ {{ingresosMensualesDashboard()[ingresoEnfocado].total | number:'1.2-2'}}</strong>
+                      <span>{{dato.mes}}</span>
+                      <strong>S/ {{dato.total | number:'1.2-2'}}</strong>
                       <small>Ingresos registrados en MySQL</small>
                     </div>
                     </div>
@@ -4207,6 +4206,17 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   ingresoEnfocado: number|null = null;
   asistenciaEnfocada: number|null = null;
   operacionEnfocada: 'asistencias'|'reservas'|'ventas'|null = null;
+
+  /** No deja índices nulos en la plantilla estricta de Angular. */
+  get ingresoHoverDato(): {mes:string,total:number}|null {
+    if(this.ingresoEnfocado===null)return null;
+    return this.ingresosMensualesDashboard()[this.ingresoEnfocado]||null;
+  }
+
+  get puntoIngresoHover(): {x:number,y:number}|null {
+    if(this.ingresoEnfocado===null)return null;
+    return this.puntosIngresosDashboard()[this.ingresoEnfocado]||null;
+  }
 
   /** Cada punto procede de Laravel; jamás genera números de ejemplo. */
   resaltarIngresoConMouse(event: MouseEvent): void {
