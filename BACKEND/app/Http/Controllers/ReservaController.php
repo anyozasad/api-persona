@@ -297,7 +297,7 @@ class ReservaController extends Controller
             ->where('id_cliente', $cliente->id_cliente)
             ->firstOrFail();
 
-        if ($reserva->estado !== 'Reservada') {
+        if (!in_array((string) $reserva->estado, ['Reservada', 'Confirmada'], true)) {
             throw ValidationException::withMessages(['reserva' => ['Solo se pueden cancelar reservas activas.']]);
         }
 
