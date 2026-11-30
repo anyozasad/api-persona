@@ -322,4 +322,28 @@ describe('Portal Entrenador - funcionalidad real y acceso seguro', () => {
     expect(api.crearRutina).not.toHaveBeenCalled();
   });
 
+  it('el botón Ver asistencia de esta clase filtra solo sus socios y reservas', () => {
+    component.clases=[
+      {id_clase:3,nombre:'Funcional',dia_semana:'Lunes'},
+      {id_clase:4,nombre:'Pilates',dia_semana:'Jueves'}
+    ];
+    component.reservas=[
+      {...respuesta().reservas[0],id_reserva:30,id_clase:3},
+      {...respuesta().reservas[0],id_reserva:31,id_clase:4}
+    ];
+    component.irAsistenciaClase(component.clases[1]);
+    expect(component.seccion).toBe('reservas');
+    expect(component.filtroClaseId).toBe(4);
+    expect(component.reservasFiltradas.map(r=>r.id_reserva)).toEqual([31]);
+    component.cambiar('reservas');
+    expect(component.filtroClaseId).toBe(0);
+    expect(component.reservasFiltradas.length).toBe(2);
+  });
+
+  it('Ver asistencia no acepta una clase que no pertenece al entrenador', () => {
+    component.irAsistenciaClase({id_clase:900});
+    expect(component.seccion).toBe('resumen');
+    expect(component.error).toContain('ya no aparece asignada');
+  });
+
 });
