@@ -229,6 +229,12 @@ class PortalEntrenadorFlowTest extends TestCase
             'fecha_inicio' => today()->toDateString(),
             'fecha_fin' => today()->addWeeks(4)->toDateString(),
             'estado' => 'Activo',
+            'detalles' => [[
+                'ejercicio' => 'Plancha',
+                'series' => 3,
+                'repeticiones' => 10,
+                'descanso_segundos' => 60,
+            ]],
         ])->assertCreated()->assertJsonPath('id_entrenador', 1);
 
         $nuevo = (int) $respuesta->json('id_rutina');
@@ -282,6 +288,9 @@ class PortalEntrenadorFlowTest extends TestCase
 
     public function test_entrenador_registra_asistencia_sin_poder_reescribir_historial(): void
     {
+        DB::table('reservas')->where('id_reserva', 1)->update([
+            'fecha_clase' => today()->subDay()->toDateString(),
+        ]);
         $this->putJson('/api/reservas/1/estado', ['estado' => 'Asistio'])
             ->assertOk()->assertJsonPath('reserva.estado', 'Asistio');
         $this->assertDatabaseHas('reservas', [
@@ -293,6 +302,65 @@ class PortalEntrenadorFlowTest extends TestCase
         $this->assertDatabaseHas('reservas', [
             'id_reserva' => 1, 'estado' => 'Asistio'
         ]);
+    }
+
+    public function test_no_se_puede_activar_una_rutina_vacia_desde_el_entrenador(): void
+    {
+        $this->postJson('/api/rutinas', [
+            'id_cliente' => 1,
+            'nombre_rutina' => 'Rutina sin ejercicios',
+            'fecha_inicio' => today()->toDateString(),
+            'estado' => 'Activo',
+        ])->assertUnprocessable()->assertJsonValidationErrors(['detalles']);
+
+        $this->assertDatabaseHas('rutinas', [
+            'id_rutina' => 1,
+            'estado' => 'Activo',
+        ]);
+    }
+
+    public function test_borrador_no_reemplaza_rutina_actual_hasta_activarse_con_ejercicios(): void
+    {
+        $borrador = $this->postJson('/api/rutinas', [
+            'id_cliente' => 1,
+            'nombre_rutina' => 'Siguiente etapa',
+            'fecha_inicio' => today()->toDateString(),
+            'estado' => 'Inactivo',
+        ])->assertCreated()->json();
+
+        $id = (int) $borrador['id_rutina'];
+        $this->assertDatabaseHas('rutinas', ['id_rutina' => 1, 'estado' => 'Activo']);
+        $this->putJson('/api/rutinas/'.$id, ['estado' => 'Activo'])
+            ->assertUnprocessable()->assertJsonValidationErrors(['detalles']);
+
+        $this->postJson('/api/detalle-rutinas', [
+            'id_rutina' => $id,
+            'ejercicio' => 'Remo',
+            'series' => 3,
+            'repeticiones' => 12,
+        ])->assertCreated();
+        $this->putJson('/api/rutinas/'.$id, ['estado' => 'Activo'])
+            ->assertOk()->assertJsonPath('estado', 'Activo');
+        $this->assertDatabaseHas('rutinas', ['id_rutina' => 1, 'estado' => 'Finalizado']);
+    }
+
+    public function test_entrenador_no_marca_asistencia_antes_de_comenzar_la_clase(): void
+    {
+        DB::table('reservas')->where('id_reserva', 1)->update([
+            'fecha_clase' => today()->addWeeks(2)->toDateString(),
+        ]);
+        $this->putJson('/api/reservas/1/estado', ['estado' => 'Asistio'])
+            ->assertUnprocessable()->assertJsonValidationErrors(['estado']);
+        $this->putJson('/api/reservas/1/estado', ['estado' => 'NoAsistio'])
+            ->assertUnprocessable()->assertJsonValidationErrors(['estado']);
+        $this->assertDatabaseHas('reservas', ['id_reserva' => 1, 'estado' => 'Reservada']);
+    }
+
+    public function test_no_se_puede_eliminar_el_unico_ejercicio_de_rutina_activa(): void
+    {
+        $this->deleteJson('/api/detalle-rutinas/1')
+            ->assertUnprocessable()->assertJsonValidationErrors(['ejercicio']);
+        $this->assertDatabaseHas('detalle_rutina', ['id_detalle_rutina' => 1]);
     }
 
 }
