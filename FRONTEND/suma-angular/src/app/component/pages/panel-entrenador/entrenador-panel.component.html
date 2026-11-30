@@ -124,7 +124,7 @@
                 <td data-label="DNI">{{c.dni || '—'}}</td>
                 <td data-label="Estado"><span class="trainer-pill">{{c.estado || 'Activo'}}</span></td>
                 <td data-label="Acción">
-                  <button type="button" class="trainer-secondary" (click)="prepararRutinaSocio(c)" [disabled]="guardandoRutina || guardandoEjercicio || cargando">Preparar rutina</button>
+                  <button type="button" class="trainer-secondary" (click)="prepararRutinaSocio(c)" [disabled]="gestionRutinasBloqueada">Preparar rutina</button>
                 </td>
               </tr>
             </tbody>
@@ -158,7 +158,7 @@
                 <label>Fecha de fin<input type="date" [(ngModel)]="rutinaForm.fecha_fin" name="rf"></label>
               </div>
               <p class="trainer-form-hint" role="note">{{rutinaEditandoId ? 'Los cambios se guardan en MySQL. Para activar o finalizar, utiliza las acciones de la rutina.' : 'La rutina se guarda como borrador. Solo se activará después de agregar ejercicios y pulsar «Activar para el socio».'}}</p>
-              <button class="trainer-primary" type="submit" [disabled]="guardandoRutina || cargando || !rutinaForm.id_cliente || !rutinaForm.nombre_rutina.trim() || !rutinaForm.fecha_inicio">
+              <button class="trainer-primary" type="submit" [disabled]="gestionRutinasBloqueada || !rutinaForm.id_cliente || !rutinaForm.nombre_rutina.trim() || !rutinaForm.fecha_inicio">
                 {{guardandoRutina ? 'Guardando rutina...' : rutinaEditandoId ? 'Guardar cambios' : 'Guardar borrador'}}
               </button>
               <button *ngIf="rutinaEditandoId" type="button" class="trainer-secondary" (click)="cancelarEdicionRutina()" [disabled]="guardandoRutina">Cancelar edición</button>
@@ -183,7 +183,7 @@
                 <label>Descanso (segundos)<input type="number" min="0" max="3600" [(ngModel)]="detalleForm.descanso_segundos" name="dd"></label>
               </div>
               <label>Indicaciones<textarea [(ngModel)]="detalleForm.observaciones" name="dob" maxlength="500" rows="3" placeholder="Ej.: Mantener la espalda recta"></textarea></label>
-              <button type="submit" class="trainer-primary" [disabled]="guardandoEjercicio || cargando || !detalleForm.id_rutina || !detalleForm.ejercicio.trim()">
+              <button type="submit" class="trainer-primary" [disabled]="gestionRutinasBloqueada || !detalleForm.id_rutina || !detalleForm.ejercicio.trim()">
                 {{guardandoEjercicio ? 'Guardando ejercicio...' : detalleEditandoId ? 'Guardar ejercicio' : 'Agregar ejercicio'}}
               </button>
               <button *ngIf="detalleEditandoId" type="button" class="trainer-secondary" (click)="cancelarEdicionEjercicio(detalleForm.id_rutina)" [disabled]="guardandoEjercicio">Cancelar edición</button>
@@ -211,16 +211,16 @@
                 <li *ngFor="let d of r.detalles">
                   <div><b>{{d.ejercicio}}</b><small>{{d.series}} series × {{d.repeticiones}} repeticiones · {{d.peso_recomendado ?? 0}} kg · {{d.descanso_segundos ?? 0}} s</small><small *ngIf="d.observaciones">{{d.observaciones}}</small></div>
                   <div class="trainer-actions">
-                    <button *ngIf="r.estado!=='Finalizado'" type="button" class="trainer-secondary" (click)="editarEjercicio(d)" [disabled]="guardandoEjercicio">Editar</button>
-                    <button *ngIf="r.estado!=='Finalizado'" type="button" class="trainer-danger" (click)="eliminarEjercicio(d)" [disabled]="guardandoEjercicio || (r.estado==='Activo' && r.detalles?.length===1)">Eliminar</button>
+                    <button *ngIf="r.estado!=='Finalizado'" type="button" class="trainer-secondary" (click)="editarEjercicio(d)" [disabled]="gestionRutinasBloqueada">Editar</button>
+                    <button *ngIf="r.estado!=='Finalizado'" type="button" class="trainer-danger" (click)="eliminarEjercicio(d)" [disabled]="gestionRutinasBloqueada || (r.estado==='Activo' && r.detalles?.length===1)">Eliminar</button>
                   </div>
                 </li>
               </ul>
               <p *ngIf="!r.detalles?.length" class="trainer-empty trainer-empty-inline">Sin ejercicios. Selecciona esta rutina en el paso 2 para agregarlos antes de activarla.</p>
               <div class="trainer-actions trainer-routine-bottom">
-                <button *ngIf="r.estado!=='Finalizado'" type="button" class="trainer-secondary" (click)="editarRutina(r)" [disabled]="guardandoRutina || guardandoEjercicio">Editar rutina</button>
-                <button type="button" class="trainer-primary" *ngIf="r.estado==='Inactivo'" (click)="activarRutina(r)" [disabled]="guardandoRutina || !r.detalles?.length">{{r.detalles?.length ? 'Activar para el socio' : 'Agrega ejercicios primero'}}</button>
-                <button type="button" class="trainer-primary" *ngIf="r.estado==='Activo'" (click)="finalizarRutina(r)" [disabled]="guardandoRutina">Finalizar rutina</button>
+                <button *ngIf="r.estado!=='Finalizado'" type="button" class="trainer-secondary" (click)="editarRutina(r)" [disabled]="gestionRutinasBloqueada">Editar rutina</button>
+                <button type="button" class="trainer-primary" *ngIf="r.estado==='Inactivo'" (click)="activarRutina(r)" [disabled]="gestionRutinasBloqueada || !r.detalles?.length">{{r.detalles?.length ? 'Activar para el socio' : 'Agrega ejercicios primero'}}</button>
+                <button type="button" class="trainer-primary" *ngIf="r.estado==='Activo'" (click)="finalizarRutina(r)" [disabled]="gestionRutinasBloqueada">Finalizar rutina</button>
               </div>
             </article>
           </div>
