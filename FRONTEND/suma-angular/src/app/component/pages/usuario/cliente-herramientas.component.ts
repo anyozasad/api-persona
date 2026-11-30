@@ -178,8 +178,8 @@ export class ClienteHerramientasComponent {
   resumenProximaClase():string{const c=this.filtrarClases()[0];return c?('Próxima opción: '+c.nombre+' · '+(c.dia_semana||'')+' '+this.hora(c.hora_inicio)):'No hay una clase disponible con estos filtros.';}
   copiarResumenClase():void{this.copiarTexto(this.resumenProximaClase());}
 
-  filtrarReservas():any[]{let x=[...(this.reservas||[])];const q=this.busquedaReserva.trim().toLowerCase();if(q)x=x.filter(r=>String(r?.clase?.nombre||'').toLowerCase().includes(q));if(this.estadoReserva)x=x.filter(r=>normalizeStatus(r?.estado)===normalizeStatus(this.estadoReserva));return this.ordenReserva==='antigua'?this.ordenarReservasAntiguas(x):this.ordenarReservasRecientes(x);}
-  mostrarReservasActivas():any[]{return (this.reservas||[]).filter(r=>normalizeStatus(r?.estado)==='reservada');}
+  filtrarReservas():any[]{let x=[...(this.reservas||[])];const q=this.busquedaReserva.trim().toLowerCase();if(q)x=x.filter(r=>String(r?.clase?.nombre||'').toLowerCase().includes(q));if(this.estadoReserva)x=x.filter(r=>this.estadoReserva==='Reservada'?['reservada','confirmada'].includes(normalizeStatus(r?.estado)):normalizeStatus(r?.estado)===normalizeStatus(this.estadoReserva));return this.ordenReserva==='antigua'?this.ordenarReservasAntiguas(x):this.ordenarReservasRecientes(x);}
+  mostrarReservasActivas():any[]{return (this.reservas||[]).filter(r=>['reservada','confirmada'].includes(normalizeStatus(r?.estado)));}
   mostrarReservasAsistidas():any[]{return (this.reservas||[]).filter(r=>normalizeStatus(r?.estado)==='asistio');}
   mostrarReservasCanceladas():any[]{return (this.reservas||[]).filter(r=>normalizeStatus(r?.estado)==='cancelada');}
   ordenarReservasRecientes(items:any[]=this.reservas):any[]{return [...(items||[])].sort((a,b)=>this.time(b?.fecha_clase)-this.time(a?.fecha_clase));}
