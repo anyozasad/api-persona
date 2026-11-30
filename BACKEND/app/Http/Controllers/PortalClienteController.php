@@ -312,6 +312,9 @@ class PortalClienteController extends Controller
         return response()->json(
             Rutina::with(['entrenador', 'detalles'])
                 ->where('id_cliente', $cliente->id_cliente)
+                // El entrenador puede preparar borradores (Inactivo), pero el
+                // socio solo debe ver planes publicados y su historial.
+                ->whereIn('estado', ['Activo', 'Finalizado'])
                 ->orderByDesc('fecha_inicio')
                 ->get()
         );
