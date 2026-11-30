@@ -215,6 +215,30 @@ class PortalEntrenadorFlowTest extends TestCase
         $this->assertCount(1, $cliente['rutinas']);
     }
 
+    public function test_entrenador_sigue_usando_socios_y_publica_rutinas_si_falta_tabla_de_solicitudes(): void
+    {
+        // Compatibilidad XAMPP: el dashboard no debe caer con error 503 por
+        // una migración secundaria, aunque se necesite aplicar la migración.
+        Schema::dropIfExists('solicitudes_soporte');
+
+        $this->getJson('/api/mi-entrenador/clientes')
+            ->assertOk()->assertJsonCount(1)
+            ->assertJsonPath('0.id_cliente', 1)
+            ->assertJsonPath('0.solicitud_rutina', null);
+
+        $this->postJson('/api/rutinas', [
+            'id_cliente' => 1,
+            'nombre_rutina' => 'Rutina sin dependencia del soporte',
+            'fecha_inicio' => today()->toDateString(),
+            'estado' => 'Activo',
+            'detalles' => [[
+                'ejercicio' => 'Sentadilla guiada',
+                'series' => 3,
+                'repeticiones' => 12,
+            ]],
+        ])->assertCreated()->assertJsonPath('estado', 'Activo');
+    }
+
     public function test_solicitud_rutina_del_socio_llega_al_entrenador_y_se_responde_al_publicar(): void
     {
         DB::table('solicitudes_soporte')->insert([
