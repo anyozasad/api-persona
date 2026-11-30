@@ -1004,6 +1004,36 @@ try {
     assert.equal(await inicio.locator('.mg-premium-analytics-grid .mg-premium-card').count(),3);
     assert.equal(await inicio.locator('button').count(),0,
       'Inicio es un resumen operativo, no debe tener controles duplicados.');
+
+    // Comprobar hover en navegador: valores visibles y cifras recibidas
+    // de Laravel; no hay series falsas ni dependencia de bibliotecas externas.
+    const curva=inicio.locator('.mg-revenue-canvas svg');
+    await curva.waitFor({timeout:15000});
+    assert.equal(await inicio.locator('.mg-revenue-dot').count(),6,
+      'El gráfico debe representar seis meses reales.');
+    await curva.hover({position:{x:150,y:80}});
+    const ingresoHover=inicio.locator('.mg-revenue-tooltip');
+    await ingresoHover.waitFor({timeout:6000});
+    assert.match(await ingresoHover.innerText(),/S\/\s*[\d,.]+/,
+      'Al apuntar los ingresos debe mostrarse su importe exacto.');
+    await page.screenshot({
+      path:'evidencias-dashboard/33b_Ingresos_tooltip_activado.png',
+      fullPage:false,animations:'disabled'
+    });
+    const primeraBarra=inicio.locator('.mg-real-day').first();
+    await primeraBarra.hover();
+    await inicio.locator('.mg-bar-tooltip').waitFor({timeout:6000});
+    assert.match(await inicio.locator('.mg-bar-tooltip').innerText(),/asistencia/i,
+      'Al señalar cada día debe mostrarse su número de asistencias.');
+    await inicio.locator('.mg-operation-legend-row').nth(1).hover();
+    const countReserva=(await inicio.locator('.mg-operation-legend-row').nth(1).locator('b').innerText()).trim();
+    const countCentro=(await inicio.locator('.mg-operations-center strong').innerText()).trim();
+    assert.equal(countCentro,countReserva,
+      'El anillo no mostró la misma cantidad real de reservas que la leyenda.');
+    await page.screenshot({
+      path:'evidencias-dashboard/33c_Graficas_interactivas_MySQL.png',
+      fullPage:false,animations:'disabled'
+    });
     await page.goto(base+'/reportes',{waitUntil:'domcontentloaded'});
     const herramientas=page.locator('.mg-advanced-tools-shell');
     await herramientas.waitFor({timeout:15000});
