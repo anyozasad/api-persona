@@ -47,6 +47,11 @@ class RutinaController extends Controller
             throw ValidationException::withMessages(['id_entrenador' => ['Selecciona un entrenador.']]);
         }
         $datos['estado'] = $datos['estado'] ?? 'Activo';
+        if ($idEntrenador && $datos['estado'] === 'Activo' && empty($datos['detalles'])) {
+            throw ValidationException::withMessages([
+                'detalles' => ['Agrega al menos un ejercicio antes de activar la rutina del socio.'],
+            ]);
+        }
         if ($datos['estado'] === 'Activo') {
             $this->validarEntrenadorActivo((int) $datos['id_entrenador']);
         }
@@ -81,6 +86,12 @@ class RutinaController extends Controller
     public function update(Request $request, string $id)
     {
         $rutina = $this->rutinaAutorizada($request, $id);
+        $idEntrenadorActual = $this->idEntrenadorActual($request);
+        if ($idEntrenadorActual && $rutina->estado === 'Finalizado') {
+            throw ValidationException::withMessages([
+                'estado' => ['La rutina finalizada pertenece al historial y no se puede modificar.'],
+            ]);
+        }
         $datos = $request->validate([
             'id_cliente' => 'sometimes|integer|exists:clientes,id_cliente',
             'id_entrenador' => 'sometimes|integer|exists:entrenadores,id_entrenador',
@@ -104,6 +115,12 @@ class RutinaController extends Controller
         $estadoFinal = (string) ($datos['estado'] ?? $rutina->estado);
         if ($estadoFinal === 'Activo') {
             $this->validarEntrenadorActivo($entrenadorFinal);
+            if ($idEntrenadorActual && $rutina->estado !== 'Activo'
+                && !isset($datos['detalles']) && !$rutina->detalles()->exists()) {
+                throw ValidationException::withMessages([
+                    'detalles' => ['La rutina necesita al menos un ejercicio para activarse.'],
+                ]);
+            }
         }
 
         $fechaInicio = $datos['fecha_inicio'] ?? optional($rutina->fecha_inicio)->toDateString();
