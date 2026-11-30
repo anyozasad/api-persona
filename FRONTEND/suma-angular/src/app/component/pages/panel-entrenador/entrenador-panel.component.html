@@ -239,6 +239,10 @@
             <p>{{horaCorta(c.hora_inicio)}} - {{horaCorta(c.hora_fin)}}</p>
             <div><span>Cupo: {{c.cupo_maximo}}</span><span>Reservas: {{c.reservas_activas || 0}}</span></div>
             <span class="trainer-pill" [class.trainer-pill-muted]="c.estado!=='Activo'">{{c.estado}}</span>
+            <button type="button" class="trainer-secondary trainer-class-attendance"
+              (click)="irAsistenciaClase(c)" [disabled]="cargando || erroresModulos.includes('clases') || erroresModulos.includes('reservas')">
+              Ver asistencia de esta clase
+            </button>
           </article>
         </div>
         <p *ngIf="!clases.length && !erroresModulos.includes('clases')" class="trainer-empty">No tienes clases asignadas. El administrador puede asignarte una clase.</p>
@@ -249,7 +253,14 @@
           <div><span>CONTROL DE ASISTENCIA</span><h2>Reservas de mis clases</h2><p>Confirma la asistencia una sola vez. Los estados finalizados quedan guardados en el historial.</p></div>
           <strong class="trainer-count">{{reservasFiltradas.length}} registros</strong>
         </div>
-        <label class="trainer-search">Ver estado
+        <div class="trainer-attendance-filters">
+          <label class="trainer-search">Filtrar por clase
+            <select [(ngModel)]="filtroClaseId">
+              <option [ngValue]="0">Todas mis clases</option>
+              <option *ngFor="let c of clases" [ngValue]="c.id_clase">{{c.nombre}} · {{c.dia_semana}}</option>
+            </select>
+          </label>
+          <label class="trainer-search">Ver estado
           <select [(ngModel)]="filtroReservas">
             <option value="Todas">Todas las reservas</option>
             <option value="Reservada">Pendientes y confirmadas</option>
@@ -257,7 +268,8 @@
             <option value="NoAsistio">No asistieron</option>
             <option value="Cancelada">Canceladas</option>
           </select>
-        </label>
+          </label>
+        </div>
         <div class="trainer-table-wrap">
           <table>
             <thead><tr><th>Socio</th><th>Clase</th><th>Fecha</th><th>Estado</th><th>Acciones</th></tr></thead>
