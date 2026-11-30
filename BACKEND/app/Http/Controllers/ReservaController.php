@@ -358,6 +358,25 @@ class ReservaController extends Controller
                 ]);
             }
 
+            // El entrenador no puede marcar asistencia antes de que comience la clase,
+            // ni declarar ausencia antes de que finalice. Evita falsos registros.
+            if (mb_strtolower((string) $request->user()?->rol) === 'entrenador'
+                && in_array($nuevo, ['Asistio', 'NoAsistio'], true)) {
+                $fechaClase = $reserva->fecha_clase->toDateString();
+                $inicio = Carbon::parse($fechaClase.' '.$reserva->clase->hora_inicio);
+                $fin = Carbon::parse($fechaClase.' '.$reserva->clase->hora_fin);
+                if ($nuevo === 'Asistio' && now()->lt($inicio)) {
+                    throw ValidationException::withMessages([
+                        'estado' => ['No puedes registrar asistencia antes del inicio de la clase.'],
+                    ]);
+                }
+                if ($nuevo === 'NoAsistio' && now()->lt($fin)) {
+                    throw ValidationException::withMessages([
+                        'estado' => ['La ausencia solo puede confirmarse cuando termine la clase.'],
+                    ]);
+                }
+            }
+
             $reserva->update(['estado' => $nuevo]);
             return $reserva;
         });
