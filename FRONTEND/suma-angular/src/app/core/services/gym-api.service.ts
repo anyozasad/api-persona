@@ -245,13 +245,22 @@ export class GymApiService {
   reservasEntrenador(): Observable<any[]> { return this.http.get<any[]>('/api/mi-entrenador/reservas'); }
 
   cargarPortalEntrenador(): Observable<any> {
+    // Una consulta fallida no debe vaciar los demás módulos que sí responden.
+    // 401/403 se propagan para que el portal no muestre datos con una sesión inválida.
+    const errores: string[] = [];
+    const segura = (nombre: string, origen: Observable<any>, porDefecto: any) =>
+      origen.pipe(catchError(error => {
+        if ([401, 403].includes(Number(error?.status))) return throwError(() => error);
+        errores.push(nombre);
+        return of(porDefecto);
+      }));
     return forkJoin({
-      resumen: this.resumenEntrenador(),
-      clientes: this.clientesEntrenador(),
-      rutinas: this.rutinasEntrenador(),
-      clases: this.clasesEntrenador(),
-      reservas: this.reservasEntrenador(),
-    });
+      resumen: segura('resumen', this.resumenEntrenador(), null),
+      clientes: segura('clientes', this.clientesEntrenador(), null),
+      rutinas: segura('rutinas', this.rutinasEntrenador(), null),
+      clases: segura('clases', this.clasesEntrenador(), null),
+      reservas: segura('reservas', this.reservasEntrenador(), null),
+    }).pipe(map(datos => ({ ...datos, erroresModulos: [...errores] })));
   }
 
   // =========================================================
