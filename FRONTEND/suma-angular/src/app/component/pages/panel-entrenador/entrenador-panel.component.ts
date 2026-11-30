@@ -108,6 +108,15 @@ export class EntrenadorPanelComponent implements OnInit {
         this.cargando = false;
       },
       error: e => {
+        if ([401, 403].includes(Number(e?.status))) {
+          // Una sesión revocada no puede continuar viendo información anterior.
+          this.resumen = null;
+          this.clientes = [];
+          this.rutinas = [];
+          this.clases = [];
+          this.reservas = [];
+          this.erroresModulos = ['resumen'];
+        }
         this.error = this.err(e);
         this.cargadoUnaVez = true;
         this.cargando = false;
