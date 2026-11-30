@@ -130,6 +130,21 @@ export class EntrenadorPanelComponent implements OnInit {
     this.error = '';
   }
 
+  prepararRutinaSocio(socio: any): void {
+    if (this.guardandoRutina || this.guardandoEjercicio || this.cargando) return;
+    const id=Number(socio?.id_cliente||0);
+    if (!this.clientes.some(c=>Number(c.id_cliente)===id)) {
+      this.error='Selecciona un socio activo de la lista.';
+      return;
+    }
+    // «Preparar» siempre inicia una nueva rutina: nunca cambia a otro socio
+    // una rutina que se estuviera editando.
+    this.cancelarEdicionRutina();
+    this.cancelarEdicionEjercicio();
+    this.rutinaForm.id_cliente=id;
+    this.cambiar('rutinas');
+  }
+
   crearRutina(): void {
     if (this.guardandoRutina || this.cargando) return;
     const datos: any = {
@@ -184,7 +199,11 @@ export class EntrenadorPanelComponent implements OnInit {
   }
 
   editarRutina(r: any): void {
-    if (this.guardandoRutina) return;
+    if (this.guardandoRutina || this.guardandoEjercicio) return;
+    if (r?.estado === 'Finalizado') {
+      this.error='La rutina ya finalizó. Crea un borrador nuevo para continuar con el socio.';
+      return;
+    }
     this.rutinaEditandoId = Number(r?.id_rutina || 0);
     this.rutinaForm = {
       id_cliente: Number(r?.id_cliente || 0),
@@ -227,7 +246,7 @@ export class EntrenadorPanelComponent implements OnInit {
     this.guardandoRutina=true;
     this.error='';
     this.api.actualizarRutina(id,{estado:'Activo'}).subscribe({
-      next:()=>{this.guardandoRutina=false;this.ok('Rutina activada para el socio');this.cargar();},
+      next:()=>{this.guardandoRutina=false;if(this.rutinaEditandoId===id)this.cancelarEdicionRutina();this.ok('Rutina activada para el socio');this.cargar();},
       error:e=>{this.guardandoRutina=false;this.error=this.err(e);}
     });
   }
@@ -239,6 +258,7 @@ export class EntrenadorPanelComponent implements OnInit {
     this.api.actualizarRutina(Number(r.id_rutina), { estado: 'Finalizado' }).subscribe({
       next: () => {
         this.guardandoRutina = false;
+        if (this.rutinaEditandoId===Number(r.id_rutina)) this.cancelarEdicionRutina();
         this.ok('Rutina finalizada');
         this.cargar();
       },
