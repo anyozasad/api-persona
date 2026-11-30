@@ -346,3 +346,12 @@
 .member-page .classes-live-card h3{font-size:21px}
 @media(max-width:980px){.member-page .classes-live-head,.member-page .classes-live-empty{grid-template-columns:1fr}.member-page .classes-live-status{border-left:0;border-top:1px solid #35454a}.member-page .classes-live-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:580px){.member-page .classes-live-grid{grid-template-columns:1fr}.member-page .classes-live-copy,.member-page .classes-live-status,.member-page .classes-live-content{padding:20px}.member-page .classes-live-actions{flex-wrap:wrap}.member-page .classes-live-mini{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Cuando la reserva ya existe, el enlace navega al comprobante en vez de
+   intentar crear un segundo registro. */
+.member-page .classes-live-card-bottom button.reserva-existente{
+  background:#29412c;color:#d6f6be;border:1px solid #6a935a
+}
+.member-page .classes-live-card-bottom button.reserva-existente:hover{
+  background:#365b36;border-color:#b7e75e;color:#fff
+}
