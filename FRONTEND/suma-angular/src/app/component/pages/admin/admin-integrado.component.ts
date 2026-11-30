@@ -4489,9 +4489,13 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
    *  Administración > Configuración y no se declara la BD verificada.
    */
   get mostrarAvisoOperativoInicio(): boolean {
+    const soloMantenimiento = this.soloDatosLegacyPendientes
+      && !!this.dashboard
+      && !this.dashboardError
+      && this.erroresSincronizacion.length === 0;
     return !!this.estadoOperativoDashboard
       && !this.sistemaSincronizado
-      && !this.soloDatosLegacyPendientes;
+      && !soloMantenimiento;
   }
 
   /** Distinguir alias antiguos de tablas realmente ausentes. */
