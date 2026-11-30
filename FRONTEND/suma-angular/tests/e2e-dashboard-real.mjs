@@ -1322,6 +1322,32 @@ try {
         .getByText('Sentadilla actualizada por entrenador').waitFor({timeout:15000});
       await coach.locator('.trainer-routine').filter({hasText:nombreRutina})
         .getByText('Objetivo actualizado desde entrenador').waitFor({timeout:15000});
+      // Los botones Agregar y Eliminar ejercicio también deben afectar la
+      // base real: no basta con cambiar la vista. El ejercicio final se conserva.
+      await formEjercicio.locator('input[name=de]').fill('Ejercicio temporal para eliminar E2E');
+      const creandoSegundo=coach.waitForResponse(r=>
+        new URL(r.url()).pathname==='/api/detalle-rutinas' &&
+        r.request().method()==='POST',{timeout:25000});
+      await formEjercicio.getByRole('button',{name:'Agregar ejercicio'}).click();
+      assert.equal((await creandoSegundo).status(),201,
+        'No se pudo agregar el segundo ejercicio desde el entrenador.');
+      const temporal=coach.locator('.trainer-routine').filter({hasText:nombreRutina})
+        .locator('.trainer-exercises li').filter({hasText:'Ejercicio temporal para eliminar E2E'});
+      await temporal.waitFor({timeout:15000});
+      const eliminando=coach.waitForResponse(r=>
+        /\/api\/detalle-rutinas\/\d+$/.test(new URL(r.url()).pathname)
+        && r.request().method()==='DELETE',{timeout:25000});
+      await temporal.getByRole('button',{name:'Eliminar'}).click();
+      assert.equal((await eliminando).status(),204,
+        'Eliminar ejercicio no afectó a MySQL.');
+      await coach.reload({waitUntil:'domcontentloaded'});
+      await coach.locator('.trainer-overview').waitFor({timeout:25000});
+      await coach.locator('.trainer-menu').getByRole('button',{name:'Rutinas',exact:true}).click();
+      const listaPersistida=coach.locator('.trainer-routine').filter({hasText:nombreRutina});
+      await listaPersistida.getByText('Sentadilla actualizada por entrenador')
+        .waitFor({timeout:15000});
+      assert.equal(await listaPersistida.getByText('Ejercicio temporal para eliminar E2E').count(),0,
+        'El ejercicio eliminado reapareció al recargar la BD.');
       await coach.screenshot({
         path:'evidencias-dashboard/50_Entrenador_rutina_ejercicio_y_activacion_MySQL.png',
         fullPage:true,animations:'disabled'
