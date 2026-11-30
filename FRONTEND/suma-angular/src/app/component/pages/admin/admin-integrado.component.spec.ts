@@ -70,11 +70,32 @@ describe('AdminIntegradoComponent - pruebas funcionales del dashboard', () => {
       faltantes:['integridad:cajas','integridad:ventas']
     };
     expect(component.soloDatosLegacyPendientes).toBeTrue();
+    // Solo se oculta el aviso que bloqueaba la vista Inicio; no se cambia
+    // el diagnóstico ni se dice que MySQL está reparado.
+    expect(component.mostrarAvisoOperativoInicio).toBeFalse();
     expect(component.estadoConexionDashboard).toBe('Datos por sincronizar');
     expect(component.mensajeSincronizacion).toContain('identificadores o fechas antiguos');
     expect(component.mensajeSincronizacion).not.toContain('faltan 2 tablas');
+    component.estadoOperativoDashboard={api:true,database:true,operativo:false,faltantes:['tabla:reservas']};
+    expect(component.mostrarAvisoOperativoInicio).toBeTrue();
     component.estadoOperativoDashboard={api:true,database:true,operativo:true,faltantes:[]};
     expect(component.soloDatosLegacyPendientes).toBeFalse();
+  });
+
+  it('Comprobar tablas actualiza Inicio y Configuración con el estado real', () => {
+    api.diagnosticoEsquema = jasmine.createSpy('diagnosticoEsquema').and.returnValue(of({
+      operativo:true, faltantes:[], base_datos:'gym_system'
+    }));
+    component.estadoOperativoDashboard={
+      api:true,database:true,operativo:false,faltantes:['integridad:cajas']
+    };
+    component.configEstado={api:true,mysql:true,operativo:false,faltantes:['integridad:cajas']};
+    expect(component.estadoConfiguracionTexto).toContain('datos antiguos');
+    component.consultarEsquemaMysql();
+    expect(component.estadoOperativoDashboard.operativo).toBeTrue();
+    expect(component.estadoOperativoDashboard.faltantes).toEqual([]);
+    expect(component.configEstado.operativo).toBeTrue();
+    expect(component.diagnosticoMysql.base_datos).toBe('gym_system');
   });
 
   it('Planes no guarda si el nombre dice 2 meses pero la duración dice 1', () => {
