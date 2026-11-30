@@ -32,6 +32,7 @@ export class EntrenadorPanelComponent implements OnInit {
   filtroClientes = '';
   filtroRutinas = '';
   filtroReservas = 'Todas';
+  filtroClaseId = 0;
   rutinaEditandoId = 0;
   detalleEditandoId = 0;
   rutinaForm: any = this.nuevaRutina();
@@ -74,9 +75,11 @@ export class EntrenadorPanelComponent implements OnInit {
         .toLocaleLowerCase('es').includes(buscar));
   }
   get reservasFiltradas(): any[] {
-    return this.reservas.filter(r => this.filtroReservas === 'Todas'
-      || (this.filtroReservas === 'Reservada' && ['Reservada','Confirmada'].includes(String(r.estado)))
-      || String(r.estado || '') === this.filtroReservas);
+    return this.reservas.filter(r =>
+      (!this.filtroClaseId || Number(r?.id_clase ?? r?.clase?.id_clase) === this.filtroClaseId)
+      && (this.filtroReservas === 'Todas'
+        || (this.filtroReservas === 'Reservada' && ['Reservada','Confirmada'].includes(String(r.estado)))
+        || String(r.estado || '') === this.filtroReservas));
   }
 
   // La agenda es cronológica: 'Viernes' no puede aparecer antes que 'Lunes'
@@ -181,7 +184,19 @@ export class EntrenadorPanelComponent implements OnInit {
 
   cambiar(seccion: 'resumen' | 'clientes' | 'rutinas' | 'clases' | 'reservas'): void {
     this.seccion = seccion;
+    if (seccion === 'reservas') this.filtroClaseId = 0;
     this.error = '';
+  }
+
+  irAsistenciaClase(clase: any): void {
+    const id = Number(clase?.id_clase || 0);
+    if (!id || !this.clases.some(c => Number(c.id_clase) === id)) {
+      this.error = 'La clase ya no aparece asignada. Actualiza los datos.';
+      return;
+    }
+    this.cambiar('reservas');
+    this.filtroClaseId = id;
+    this.filtroReservas = 'Todas';
   }
 
   prepararRutinaSocio(socio: any): void {
