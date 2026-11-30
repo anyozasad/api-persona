@@ -1193,6 +1193,7 @@ try {
       await clientePage.locator('.member-mobile-menu-grid').first().waitFor({timeout:12000});
       await clientePage.screenshot({path:'evidencias-dashboard/16b_Portal_cliente_movil_navegacion.png',
         fullPage:true,animations:'disabled'});
+      await clientePage.locator('.member-mobile-menu-head button').click();
       await clientePage.setViewportSize({width:1280,height:800});
       await clientePage.locator('.mallqui-apex-menu').getByRole('button',{name:'Inicio',exact:true}).click();
       await clientePage.locator('.mallqui-apex-home').waitFor({timeout:15000});
