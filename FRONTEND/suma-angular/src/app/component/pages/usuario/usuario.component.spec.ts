@@ -313,4 +313,33 @@ describe('Portal del cliente - sincronización real con MySQL', () => {
     expect(component.reservaCreandoId).toBe(0);
   });
 
+  it('el botón completar compra recupera el mismo plan y método del pago pendiente', () => {
+    component.membresiasDisponibles=[
+      {id_membresia:2,nombre:'Mensualidad 1 mes',duracion_meses:1,precio:80,estado:'Activo'}
+    ];
+    component.pagoForm={id_membresia:0,fecha_inicio:'2026-11-30',metodo_pago:'Yape',numero_operacion:''};
+    component.usarPagoPendiente({
+      estado_pago:'Pendiente',metodo_pago:'Plin',numero_operacion:'OP123',
+      cliente_membresia:{id_membresia:2}
+    });
+    expect(component.pagoForm.id_membresia).toBe(2);
+    expect(component.pagoForm.metodo_pago).toBe('Plin');
+    expect(component.pagoForm.numero_operacion).toBe('OP123');
+    expect(component.planPagoSeleccionado?.id_membresia).toBe(2);
+  });
+
+  it('completar compra no dice guardado cuando el plan pendiente está inactivo', () => {
+    component.membresiasDisponibles=[
+      {id_membresia:2,nombre:'Mensualidad 1 mes',duracion_meses:1,precio:80,estado:'Inactivo'}
+    ];
+    component.pagoForm.id_membresia=0;
+    component.usarPagoPendiente({
+      estado_pago:'Pendiente',metodo_pago:'Yape',
+      cliente_membresia:{id_membresia:2}
+    });
+    expect(component.pagoForm.id_membresia).toBe(0);
+    expect(component.error).toContain('ya no está disponible');
+    expect(component.toast).toBe('');
+  });
+
 });
