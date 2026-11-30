@@ -119,6 +119,35 @@ class ReservaClienteFlowTest extends TestCase
         ]);
     }
 
+    public function test_clases_contabilizan_las_reservas_confirmadas_y_no_las_canceladas(): void
+    {
+        // Es el mismo listado que utiliza el usuario; el entrenador también
+        // debe mostrar el mismo cupo real cuando una reserva fue confirmada.
+        DB::table('reservas')->insert([
+            [
+                'id_reserva' => 21, 'id_cliente' => 1, 'id_clase' => 1,
+                'fecha_clase' => today()->addDays(1)->toDateString(),
+                'fecha_reserva' => now(), 'estado' => 'Reservada',
+            ],
+            [
+                'id_reserva' => 22, 'id_cliente' => 1, 'id_clase' => 1,
+                'fecha_clase' => today()->addDays(1)->toDateString(),
+                'fecha_reserva' => now(), 'estado' => 'Confirmada',
+            ],
+            [
+                'id_reserva' => 23, 'id_cliente' => 1, 'id_clase' => 1,
+                'fecha_clase' => today()->addDays(1)->toDateString(),
+                'fecha_reserva' => now(), 'estado' => 'Cancelada',
+            ],
+        ]);
+
+        $this->actingAs(Usuario::findOrFail(1), 'sanctum');
+        $this->getJson('/api/clases')
+            ->assertOk()
+            ->assertJsonPath('0.id_clase', 1)
+            ->assertJsonPath('0.reservas_activas', 2);
+    }
+
     public function test_cliente_sin_membresia_no_puede_reservar(): void
     {
         $this->expectException(ValidationException::class);
