@@ -439,7 +439,7 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
             <h1>Notificaciones</h1>
             <p>Revisa mensajes del gimnasio, recordatorios de clases, membresía y sesiones programadas.</p>
           </div>
-          <button type="button" (click)="leerTodas()" [disabled]="!hayAvisosPersistentesSinLeer">✓ Marcar leídas</button>
+          <button type="button" (click)="leerTodas()" [disabled]="!hayAvisosPersistentesSinLeer || marcandoTodosAvisos || !!marcandoAvisoId">✓ Marcar leídas</button>
         </header>
 
         <section class="client-notice-list">
@@ -450,7 +450,7 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
               <h3>{{n.titulo}}</h3>
               <p>{{n.mensaje}}</p>
             </div>
-            <button *ngIf="n.id_notificacion && !n.leida" type="button" (click)="leerNotificacion(n)">Marcar leída</button>
+            <button *ngIf="n.id_notificacion && !n.leida" type="button" [disabled]="!!marcandoAvisoId || marcandoTodosAvisos" (click)="leerNotificacion(n)">Marcar leída</button>
             <em *ngIf="n.leida">Leída</em>
           </article>
           <div class="client-empty-block large" *ngIf="!notificaciones?.items?.length">
@@ -559,7 +559,7 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
             </div>
             <div class="client-favorite-list">
               <article *ngFor="let c of clasesClub">
-                <button type="button" [class.active]="c.favorita" (click)="toggleFavorita(c)" [attr.aria-label]="c.favorita ? 'Quitar de favoritos' : 'Agregar a favoritos'">★</button>
+                <button type="button" [class.active]="c.favorita" [disabled]="!!favoritaPendienteId" (click)="toggleFavorita(c)" [attr.aria-label]="c.favorita ? 'Quitar de favoritos' : 'Agregar a favoritos'">★</button>
                 <div><b>{{c.nombre}}</b><small>{{c.dia_semana}} · {{hora(c.hora_inicio)}} - {{hora(c.hora_fin)}}</small></div>
                 <span>{{c.entrenador ? (c.entrenador.nombres+' '+c.entrenador.apellidos) : 'Sin entrenador'}}</span>
               </article>
@@ -928,6 +928,9 @@ export class ClienteExperienciaComponent implements OnInit, OnChanges, OnDestroy
   guardandoMeta = false;
   calendario: any[] = [];
   reservandoClaseRecomendada = 0;
+  favoritaPendienteId = 0;
+  marcandoAvisoId = 0;
+  marcandoTodosAvisos = false;
   mesCalendario = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
   fechaAgenda = new Date();
   eventoSeleccionado: any = null;
@@ -1161,7 +1164,7 @@ export class ClienteExperienciaComponent implements OnInit, OnChanges, OnDestroy
   reservarRecomendada(e:any): void {
     const idClase = Number(e?.id_clase || 0);
     const fecha = String(e?.fecha || '');
-    if (!idClase || !fecha || this.reservandoClaseRecomendada === idClase) return;
+    if (!idClase || !fecha || this.reservandoClaseRecomendada) return;
 
     this.error = '';
     this.reservandoClaseRecomendada = idClase;
@@ -1310,7 +1313,8 @@ export class ClienteExperienciaComponent implements OnInit, OnChanges, OnDestroy
 
   toggleFavorita(clase: any): void {
     const id = Number(clase?.id_clase || 0);
-    if (!id) return;
+    if (!id || this.favoritaPendienteId) return;
+    this.favoritaPendienteId = id;
 
     const req = clase.favorita
       ? this.api.quitarClaseFavorita(id)
@@ -1318,14 +1322,16 @@ export class ClienteExperienciaComponent implements OnInit, OnChanges, OnDestroy
 
     req.subscribe({
       next: r => {
+        this.favoritaPendienteId = 0;
         clase.favorita = !clase.favorita;
         this.mostrarToast(r?.mensaje || 'Favoritos actualizados.');
       },
-      error: e => this.error = this.mensajeError(e)
+      error: e => { this.favoritaPendienteId = 0; this.error = this.mensajeError(e); }
     });
   }
 
   enviarOpinion(): void {
+    if (this.guardandoOpinion) return;
     if (String(this.opinionForm?.comentario || '').trim().length < 5) {
       this.error = 'Escribe un comentario de al menos 5 caracteres.';
       return;
@@ -1513,6 +1519,7 @@ export class ClienteExperienciaComponent implements OnInit, OnChanges, OnDestroy
   }
 
   enviarSoporte(): void {
+    if (this.enviandoSoporte) return;
     if (!this.soporteForm.asunto.trim() || this.soporteForm.mensaje.trim().length < 5) {
       this.error = 'Completa el asunto y escribe un mensaje de al menos 5 caracteres.';
       return;
@@ -1551,14 +1558,16 @@ export class ClienteExperienciaComponent implements OnInit, OnChanges, OnDestroy
   }
 
   leerNotificacion(n: any): void {
-    if (!n?.id_notificacion) return;
+    if (!n?.id_notificacion || n.leida || this.marcandoAvisoId || this.marcandoTodosAvisos) return;
+    this.marcandoAvisoId=Number(n.id_notificacion);
     this.api.leerNotificacionCliente(Number(n.id_notificacion)).subscribe({
       next: () => {
+        this.marcandoAvisoId=0;
         n.leida = true;
         this.notificaciones.no_leidas = Math.max(0, Number(this.notificaciones.no_leidas || 0) - 1);
         this.notificacionesCambio.emit(Number(this.notificaciones.no_leidas || 0));
       },
-      error: e => this.error = this.mensajeError(e)
+      error: e => { this.marcandoAvisoId=0; this.error = this.mensajeError(e); }
     });
   }
 
@@ -1567,9 +1576,11 @@ export class ClienteExperienciaComponent implements OnInit, OnChanges, OnDestroy
   }
 
   leerTodas(): void {
-    if (!this.hayAvisosPersistentesSinLeer) return;
+    if (!this.hayAvisosPersistentesSinLeer || this.marcandoTodosAvisos || this.marcandoAvisoId) return;
+    this.marcandoTodosAvisos=true;
     this.api.leerTodasNotificacionesCliente().subscribe({
       next: () => {
+        this.marcandoTodosAvisos=false;
         // La API distingue avisos persistentes de recordatorios automáticos.
         (this.notificaciones.items || []).forEach((n: any) => {
           if (n.origen === 'admin') n.leida = true;
@@ -1578,7 +1589,7 @@ export class ClienteExperienciaComponent implements OnInit, OnChanges, OnDestroy
         this.notificacionesCambio.emit(Number(this.notificaciones.no_leidas || 0));
         this.mostrarToast('Notificaciones marcadas como leídas.');
       },
-      error: e => this.error = this.mensajeError(e)
+      error: e => { this.marcandoTodosAvisos=false; this.error = this.mensajeError(e); }
     });
   }
 
