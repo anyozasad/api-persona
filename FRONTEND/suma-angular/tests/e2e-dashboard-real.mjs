@@ -1166,6 +1166,43 @@ try {
           'La navegación del socio no abrió '+secciones[i]);
       }
 
+      // Comprobar visualmente en Chromium los defectos señalados por el socio:
+      // el texto nunca pisa el botón y los pasos mantienen fondo oscuro.
+      const tarjetas=await clientePage.locator('.mallqui-wellbeing-grid>article')
+        .evaluateAll(cards=>cards.map(card=>{
+          const p=card.querySelector('p'),boton=card.querySelector('button');
+          return {solapamiento:!p||!boton||boton.getBoundingClientRect().top<
+            p.getBoundingClientRect().bottom-1,
+            botonVisible:!!boton&&boton.getBoundingClientRect().height>=44,
+            color:getComputedStyle(card).backgroundColor};
+        }));
+      assert.equal(tarjetas.length,5,'Deben existir cinco tarjetas de bienestar.');
+      assert.ok(tarjetas.every(t=>!t.solapamiento&&t.botonVisible),
+        'Bienestar: los textos o botones siguen superpuestos.');
+      await clientePage.locator('.mallqui-wellbeing-grid').scrollIntoViewIfNeeded();
+      await clientePage.screenshot({
+        path:'evidencias-dashboard/16c_Bienestar_usuario_sin_texto_superpuesto.png',
+        fullPage:false,animations:'disabled'
+      });
+      await clientePage.locator('.mallqui-apex-menu').getByRole('button',{name:'Entrenar',exact:true}).click();
+      await clientePage.locator('.gym-session-flow>button').first().waitFor({timeout:20000});
+      const pasos=await clientePage.locator('.gym-session-flow>button')
+        .evaluateAll(botones=>botones.map(b=>{
+          const color=getComputedStyle(b).backgroundColor;
+          const t=b.querySelector('b'),p=b.querySelector('p');
+          return {color,alto:b.getBoundingClientRect().height,
+            texto:!!t&&!!p&&t.getBoundingClientRect().bottom<=p.getBoundingClientRect().top+1};
+        }));
+      assert.equal(pasos.length,4,'Entrenar debe tener cuatro pasos.');
+      assert.ok(pasos.every(p=>p.alto>=44&&p.texto&&p.color!=='rgb(255, 255, 255)'&&
+        p.color!=='rgb(240, 240, 240)'),
+        'Los pasos de entrenamiento se ven blancos o tienen textos superpuestos.');
+      await clientePage.locator('.gym-session-flow').scrollIntoViewIfNeeded();
+      await clientePage.screenshot({
+        path:'evidencias-dashboard/16d_Pasos_de_entrenamiento_ordenados.png',
+        fullPage:false,animations:'disabled'
+      });
+
       // Guardar un dato desde el botón y confirmar que persiste después de F5.
       await clientePage.locator('.mallqui-apex-profile').click();
       const perfil=clientePage.locator('.profile-edit-card form');
