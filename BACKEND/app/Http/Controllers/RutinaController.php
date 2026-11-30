@@ -110,6 +110,12 @@ class RutinaController extends Controller
             'detalles.*.observaciones' => 'nullable|string|max:500',
         ]);
 
+        if ($idEntrenadorActual && isset($datos['id_cliente'])
+            && (int) $datos['id_cliente'] !== (int) $rutina->id_cliente) {
+            throw ValidationException::withMessages([
+                'id_cliente' => ['No puedes cambiar el socio de una rutina existente. Prepara una nueva rutina para el otro socio.'],
+            ]);
+        }
         if ($idEntrenador = $this->idEntrenadorActual($request)) $datos['id_entrenador'] = $idEntrenador;
         $entrenadorFinal = (int) ($datos['id_entrenador'] ?? $rutina->id_entrenador);
         $estadoFinal = (string) ($datos['estado'] ?? $rutina->estado);
