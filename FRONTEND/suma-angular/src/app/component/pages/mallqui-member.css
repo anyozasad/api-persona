@@ -1128,3 +1128,39 @@
  .member-page .member-tools-summary-action{font-size:12px}
  .member-page .member-mobile-bottom-nav button{min-height:57px}
 }
+
+/* Ajustes finales de accesibilidad móvil del portal de socios.
+   Conservan la identidad oscura, el verde de Mallqui Gym y el diseño existente. */
+@media (max-width:850px){
+  /* La barra inferior ya contiene las acciones principales: no duplicarlas arriba. */
+  .member-page .mallqui-apex-menu{display:none!important}
+  .member-page .mallqui-apex-nav{grid-template-columns:minmax(0,1fr) auto;gap:10px}
+  .member-page .mallqui-apex-brand{max-width:100%;overflow:hidden}
+  .member-page .mallqui-apex-user{min-width:0}
+  .member-page{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+  .member-page .member-mobile-bottom-nav button{min-width:0;line-height:1.25}
+  .member-page .member-mobile-bottom-nav button span{
+    display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap
+  }
+  .member-page .member-mobile-menu-grid button.active{
+    border-color:#a9dc61;background:#2b432b;color:#e8ffca
+  }
+}
+@media (max-width:390px){
+  .member-page .mallqui-apex-brand span small{font-size:11px!important;letter-spacing:.4px}
+  .member-page .mallqui-apex-brand img{width:38px!important;height:38px!important}
+  .member-page .mallqui-apex-bell,.member-page .mallqui-apex-logout{
+    width:37px!important;height:37px!important
+  }
+  .member-page .mallqui-apex-user{gap:5px}
+  .member-page .member-mobile-bottom-nav{gap:0;padding-left:2px;padding-right:2px}
+  .member-page .member-mobile-bottom-nav button span{font-size:11px!important}
+}
+.member-page .member-mobile-menu-grid button.active span{font-weight:850}
+.member-page :is(.mallqui-apex-menu button,.member-mobile-bottom-nav button,.member-mobile-menu-grid button,
+ .member-form input,.member-form select,.member-form textarea):focus-visible{
+  outline:3px solid #a9dc61;outline-offset:2px
+}
+.member-page .member-form input:disabled,
+.member-page .member-form select:disabled,
+.member-page .member-form textarea:disabled{opacity:.65;cursor:not-allowed}
