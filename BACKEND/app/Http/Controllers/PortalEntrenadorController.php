@@ -9,6 +9,7 @@ use App\Models\Reserva;
 use App\Models\Rutina;
 use App\Models\SolicitudSoporte;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Schema;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 class PortalEntrenadorController extends Controller
@@ -57,14 +58,19 @@ class PortalEntrenadorController extends Controller
         // El socio envía la solicitud desde Entrenar. Mostrarla directamente
         // al entrenador para que 'Preparar rutina' tenga un destinatario real,
         // sin exponer datos de pagos, dirección u otros tickets de soporte.
-        $solicitudes = SolicitudSoporte::query()
-            ->select(['id_soporte', 'id_cliente', 'asunto', 'mensaje', 'estado', 'fecha'])
-            ->whereIn('id_cliente', $clientes->pluck('id_cliente'))
-            ->where('estado', 'Pendiente')
-            ->whereRaw('LOWER(asunto) LIKE ?', ['%rutina%'])
-            ->orderByDesc('fecha')
-            ->get()
-            ->groupBy('id_cliente');
+        // La BD local puede estar todavía en un esquema anterior a la
+        // migración de solicitudes. No tumbar la lista de socios por una
+        // tabla opcional: el estado del esquema se comprueba por separado.
+        $solicitudes = Schema::hasTable('solicitudes_soporte')
+            ? SolicitudSoporte::query()
+                ->select(['id_soporte', 'id_cliente', 'asunto', 'mensaje', 'estado', 'fecha'])
+                ->whereIn('id_cliente', $clientes->pluck('id_cliente'))
+                ->where('estado', 'Pendiente')
+                ->whereRaw('LOWER(asunto) LIKE ?', ['%rutina%'])
+                ->orderByDesc('fecha')
+                ->get()
+                ->groupBy('id_cliente')
+            : collect();
 
         foreach ($clientes as $cliente) {
             $cliente->setAttribute(
