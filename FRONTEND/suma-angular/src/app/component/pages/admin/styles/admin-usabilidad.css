@@ -1013,3 +1013,234 @@
 @media(prefers-reduced-motion:reduce){
  .admin-shell.admin-home-redesign .config-maintenance-toggle::after{transition:none}
 }
+
+
+/* INICIO ANALÍTICO · 2026-11-30
+   Gráficos nativos interactivos, alimentados por MySQL. Sin datos inventados,
+   sin librerías nuevas y sin alterar la navegación del administrador. */
+.admin-shell.admin-home-redesign .mg-efsrt-dashboard .mg-premium-analytics{
+  padding:20px 22px!important;
+  background:linear-gradient(180deg,#fff 0%,#fbfdf9 100%)!important;
+}
+.admin-shell.admin-home-redesign .mg-efsrt-dashboard .mg-premium-analytics-head{
+  margin-bottom:15px!important
+}
+.admin-shell.admin-home-redesign .mg-efsrt-dashboard .mg-premium-analytics-head h2{
+  font-size:22px!important;line-height:1.25!important
+}
+.admin-shell.admin-home-redesign .mg-efsrt-dashboard .mg-premium-analytics-grid{
+  display:grid!important;gap:16px!important;align-items:stretch!important
+}
+.admin-shell.admin-home-redesign .mg-efsrt-dashboard .mg-premium-card{
+  position:relative!important;overflow:visible!important;
+  display:flex!important;flex-direction:column!important;
+  min-width:0!important;min-height:355px!important;
+  padding:21px!important;border-radius:17px!important;
+  border:1px solid #dce7dc!important;background:#fff!important;
+  box-shadow:0 10px 28px rgba(36,62,40,.06)!important;
+  transition:transform .23s ease,box-shadow .23s ease,border-color .23s ease!important;
+}
+.admin-shell.admin-home-redesign .mg-efsrt-dashboard .mg-premium-card:hover{
+  transform:translateY(-3px);border-color:#aed46f!important;
+  box-shadow:0 17px 38px rgba(39,68,42,.12)!important;
+}
+.admin-shell.admin-home-redesign .mg-efsrt-dashboard .mg-revenue-card{
+  grid-row:auto!important;
+  min-height:355px!important;
+  padding:21px!important
+}
+.admin-shell.admin-home-redesign .mg-efsrt-dashboard .mg-revenue-overview{
+  margin:12px 0 9px!important
+}
+.admin-shell.admin-home-redesign .mg-revenue-chart{
+  position:relative!important;overflow:visible!important;
+  justify-content:center!important;
+}
+.admin-shell.admin-home-redesign .mg-revenue-canvas{
+  position:relative!important;width:100%!important;
+  min-height:205px!important;flex:1!important;
+}
+.admin-shell.admin-home-redesign .mg-revenue-canvas svg{
+  display:block!important;width:100%!important;
+  height:205px!important;overflow:visible!important;cursor:crosshair
+}
+.admin-shell.admin-home-redesign .mg-revenue-line{
+  stroke-dasharray:1400;stroke-dashoffset:1400;
+  animation:mg-revenue-draw 1.25s cubic-bezier(.2,.8,.25,1) forwards;
+}
+.admin-shell.admin-home-redesign .mg-revenue-area{
+  transform-origin:center bottom;
+  animation:mg-revenue-area-in .95s ease-out both
+}
+.admin-shell.admin-home-redesign .mg-revenue-dot{
+  cursor:crosshair;transition:r .16s ease,stroke-width .16s ease,fill .16s ease;
+  outline:none
+}
+.admin-shell.admin-home-redesign .mg-revenue-dot.mg-chart-dot-selected,
+.admin-shell.admin-home-redesign .mg-revenue-dot:focus-visible{
+  fill:#628e2a!important;stroke:#e9f9d2!important;
+  stroke-width:5!important
+}
+.admin-shell.admin-home-redesign .mg-revenue-crosshair{
+  stroke:#83b245!important;stroke-width:2!important;
+  stroke-dasharray:5 6;opacity:.75;pointer-events:none
+}
+.admin-shell.admin-home-redesign .mg-chart-hover{
+  position:absolute!important;z-index:20!important;
+  display:flex!important;flex-direction:column!important;gap:4px!important;
+  padding:11px 13px!important;pointer-events:none!important;
+  color:#f8fff4!important;background:#203625!important;
+  border:1px solid #4d7744!important;border-radius:11px!important;
+  box-shadow:0 12px 25px rgba(10,24,15,.22)!important;
+  text-align:left!important;white-space:nowrap!important;
+  animation:mg-tooltip-in .16s ease-out both!important;
+}
+.admin-shell.admin-home-redesign .mg-chart-hover span{
+  color:#c8edb4!important;font-size:11px!important;font-weight:700!important
+}
+.admin-shell.admin-home-redesign .mg-chart-hover strong{
+  color:#fff!important;font-size:17px!important;font-weight:850!important;
+  font-variant-numeric:tabular-nums!important
+}
+.admin-shell.admin-home-redesign .mg-chart-hover small{
+  color:#c4d2c0!important;font-size:10px!important;font-weight:600!important
+}
+.admin-shell.admin-home-redesign .mg-revenue-tooltip{
+  min-width:160px;transform:translate(-50%,-114%)!important
+}
+.admin-shell.admin-home-redesign .mg-revenue-labels{
+  padding-left:5%!important;
+}
+.admin-shell.admin-home-redesign .mg-attendance-card,
+.admin-shell.admin-home-redesign .mg-operations-card{
+  min-height:355px!important
+}
+.admin-shell.admin-home-redesign .mg-real-bars{
+  position:relative!important;overflow:visible!important;
+  margin-top:24px!important;gap:6px!important
+}
+.admin-shell.admin-home-redesign .mg-real-day{
+  position:relative!important;padding:5px 2px!important;
+  cursor:crosshair!important;border-radius:8px!important;
+  outline-offset:2px!important;
+  transition:background .2s ease!important
+}
+.admin-shell.admin-home-redesign .mg-real-day.mg-chart-bar-selected,
+.admin-shell.admin-home-redesign .mg-real-day:focus-visible{
+  background:#eff7e9!important;outline:2px solid #8fbd55!important
+}
+.admin-shell.admin-home-redesign .mg-real-track{
+  max-width:34px!important;background:#edf2ee!important;
+}
+.admin-shell.admin-home-redesign .mg-real-track i{
+  background:linear-gradient(180deg,#b8e76e 0%,#74aa3d 100%)!important;
+  transform-origin:center bottom;animation:mg-bar-grow .85s ease-out both
+}
+.admin-shell.admin-home-redesign .mg-bar-tooltip{
+  left:50%!important;top:-10px!important;
+  transform:translate(-50%,-100%)!important;
+  min-width:113px!important;padding:8px 11px!important
+}
+.admin-shell.admin-home-redesign .mg-bar-tooltip strong{font-size:13px!important}
+.admin-shell.admin-home-redesign .mg-chart-no-activity{
+  color:#657866!important;font-size:12px!important;line-height:1.55!important;
+  text-align:center!important;padding:11px 9px!important;margin-top:7px!important;
+  background:#f3f8ef!important;border-radius:8px!important;
+}
+.admin-shell.admin-home-redesign .mg-operations-ring svg{
+  animation:mg-donut-arrive 1s cubic-bezier(.2,.8,.24,1) both
+}
+.admin-shell.admin-home-redesign .mg-operations-segment{
+  cursor:crosshair!important;outline:none!important;
+  transition:stroke-width .22s ease,opacity .22s ease!important
+}
+.admin-shell.admin-home-redesign .mg-operations-segment:hover,
+.admin-shell.admin-home-redesign .mg-operations-segment:focus-visible{
+  stroke-width:21!important;opacity:1!important
+}
+.admin-shell.admin-home-redesign .mg-operations-ring .mg-operations-center{
+  overflow:hidden;max-width:125px;text-align:center
+}
+.admin-shell.admin-home-redesign .mg-operations-ring .mg-operations-center span{
+  max-width:112px;overflow-wrap:anywhere
+}
+.admin-shell.admin-home-redesign .mg-operation-legend-row{
+  padding:8px 9px!important;border-radius:8px!important;
+  outline-offset:1px!important;cursor:crosshair!important;
+  transition:background .17s ease!important
+}
+.admin-shell.admin-home-redesign .mg-operation-legend-row:hover,
+.admin-shell.admin-home-redesign .mg-operation-legend-row:focus-visible,
+.admin-shell.admin-home-redesign .mg-operation-legend-row.mg-operation-selected{
+  background:#eff7e9!important;outline:1px solid #9fcd70!important
+}
+.admin-shell.admin-home-redesign .mg-operations-breakdown b{
+  font-variant-numeric:tabular-nums!important
+}
+@keyframes mg-revenue-draw{
+  to{stroke-dashoffset:0}
+}
+@keyframes mg-revenue-area-in{
+  from{opacity:0;transform:scaleY(.05)}
+  to{opacity:1;transform:scaleY(1)}
+}
+@keyframes mg-bar-grow{
+  from{transform:scaleY(.04);opacity:.45}
+  to{transform:scaleY(1);opacity:1}
+}
+@keyframes mg-tooltip-in{
+  from{opacity:.25;translate:0 5px}
+  to{opacity:1;translate:0 0}
+}
+@keyframes mg-donut-arrive{
+  from{opacity:.15;scale:.84}
+  to{opacity:1;scale:1}
+}
+@media(min-width:1500px){
+  .admin-shell.admin-home-redesign .mg-efsrt-dashboard .mg-premium-analytics-grid{
+    grid-template-columns:repeat(3,minmax(0,1fr))!important
+  }
+}
+@media(min-width:1200px) and (max-width:1499px){
+  .admin-shell.admin-home-redesign .mg-efsrt-dashboard .mg-premium-analytics-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important
+  }
+  .admin-shell.admin-home-redesign .mg-efsrt-dashboard .mg-revenue-card{
+    grid-column:span 2!important
+  }
+}
+@media(max-width:1199px){
+  .admin-shell.admin-home-redesign .mg-efsrt-dashboard .mg-premium-analytics-grid{
+    grid-template-columns:minmax(0,1fr)!important
+  }
+}
+@media(max-width:650px){
+  .admin-shell.admin-home-redesign .mg-efsrt-dashboard .mg-premium-analytics{
+    padding:15px!important
+  }
+  .admin-shell.admin-home-redesign .mg-efsrt-dashboard .mg-premium-card{
+    padding:15px!important;min-height:300px!important
+  }
+  .admin-shell.admin-home-redesign .mg-revenue-canvas svg{
+    height:190px!important
+  }
+  .admin-shell.admin-home-redesign .mg-operations-visual{
+    grid-template-columns:118px minmax(0,1fr)!important;
+  }
+  .admin-shell.admin-home-redesign .mg-operations-ring,
+  .admin-shell.admin-home-redesign .mg-operations-ring svg{
+    width:118px!important;height:118px!important
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .admin-shell.admin-home-redesign .mg-premium-card,
+  .admin-shell.admin-home-redesign .mg-revenue-line,
+  .admin-shell.admin-home-redesign .mg-revenue-area,
+  .admin-shell.admin-home-redesign .mg-real-track i,
+  .admin-shell.admin-home-redesign .mg-operations-ring svg,
+  .admin-shell.admin-home-redesign .mg-chart-hover{
+    animation:none!important;transition:none!important;
+    stroke-dashoffset:0!important;transform:none!important;
+    opacity:1!important
+  }
+}
