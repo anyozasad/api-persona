@@ -1361,6 +1361,13 @@ try {
         .getByText('Objetivo actualizado desde entrenador').waitFor({timeout:15000});
       // Los botones Agregar y Eliminar ejercicio también deben afectar la
       // base real: no basta con cambiar la vista. El ejercicio final se conserva.
+      // Al pulsar F5 el formulario vuelve a no tener rutina seleccionada.
+      // Seleccionarla explícitamente es el mismo paso que sigue el usuario.
+      const opcionRutina=coach.locator('select[name=dr] option').filter({hasText:nombreRutina});
+      await opcionRutina.waitFor({timeout:15000});
+      const valorRutina=await opcionRutina.getAttribute('value');
+      assert.ok(valorRutina,'La rutina guardada debe aparecer en el selector.');
+      await coach.locator('select[name=dr]').selectOption(valorRutina);
       await formEjercicio.locator('input[name=de]').fill('Ejercicio temporal para eliminar E2E');
       const creandoSegundo=coach.waitForResponse(r=>
         new URL(r.url()).pathname==='/api/detalle-rutinas' &&
