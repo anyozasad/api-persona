@@ -327,7 +327,10 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
                     <span>{{nombreIngresoSeleccionado}} · Mes actual</span>
                   </div>
                   <div class="mg-revenue-chart" *ngIf="fuenteKpiDisponible('ingresos') && ingresosMensualesDashboard().length; else sinDatosIngresos">
-                    <svg viewBox="0 0 720 245" preserveAspectRatio="none" role="img" aria-label="Evolución de ingresos mensuales en soles">
+                    <div class="mg-revenue-canvas">
+                    <svg viewBox="0 0 720 245" preserveAspectRatio="none" role="group"
+                      aria-label="Ingresos mensuales en soles. Pasa el mouse sobre la curva o selecciona un punto con Tab."
+                      (mousemove)="resaltarIngresoConMouse($event)" (mouseleave)="ingresoEnfocado=null">
                       <defs>
                         <linearGradient id="mgRealRevenueFill" x1="0" y1="0" x2="0" y2="1">
                           <stop offset="0" stop-color="#f56e58" stop-opacity=".23"/>
@@ -337,10 +340,31 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
                       <path d="M50 57H687 M50 107H687 M50 157H687 M50 207H687" class="mg-revenue-grid"/>
                       <text x="4" y="62">{{maxIngresoGrafico() | number:'1.0-0'}}</text>
                       <text x="4" y="211">0</text>
-                      <path [attr.d]="areaIngresosDashboard()" fill="url(#mgRealRevenueFill)"/>
+                      <path [attr.d]="areaIngresosDashboard()" fill="url(#mgRealRevenueFill)" class="mg-revenue-area"/>
                       <polyline [attr.points]="lineaIngresosDashboard()" class="mg-revenue-line"/>
-                      <circle *ngFor="let punto of puntosIngresosDashboard()" [attr.cx]="punto.x" [attr.cy]="punto.y" r="6" class="mg-revenue-dot"/>
+                      <line *ngIf="ingresoEnfocado!==null && puntosIngresosDashboard()[ingresoEnfocado]"
+                        [attr.x1]="puntosIngresosDashboard()[ingresoEnfocado].x"
+                        [attr.x2]="puntosIngresosDashboard()[ingresoEnfocado].x"
+                        [attr.y1]="puntosIngresosDashboard()[ingresoEnfocado].y"
+                        y2="207" class="mg-revenue-crosshair"/>
+                      <circle *ngFor="let punto of puntosIngresosDashboard(); let i=index"
+                        [attr.cx]="punto.x" [attr.cy]="punto.y"
+                        [attr.r]="ingresoEnfocado===i ? 10 : 7"
+                        class="mg-revenue-dot" [class.mg-chart-dot-selected]="ingresoEnfocado===i"
+                        tabindex="0" role="img"
+                        [attr.aria-label]="ingresosMensualesDashboard()[i].mes + ': S/ ' + ingresosMensualesDashboard()[i].total.toFixed(2)"
+                        (mouseenter)="ingresoEnfocado=i" (focus)="ingresoEnfocado=i"
+                        (blur)="ingresoEnfocado=null" (click)="ingresoEnfocado=i"/>
                     </svg>
+                    <div class="mg-chart-hover mg-revenue-tooltip" role="status"
+                      *ngIf="ingresoEnfocado!==null && ingresosMensualesDashboard()[ingresoEnfocado]"
+                      [style.left.%]="posicionTooltipIngresoX()"
+                      [style.top.%]="posicionTooltipIngresoY()">
+                      <span>{{ingresosMensualesDashboard()[ingresoEnfocado].mes}}</span>
+                      <strong>S/ {{ingresosMensualesDashboard()[ingresoEnfocado].total | number:'1.2-2'}}</strong>
+                      <small>Ingresos registrados en MySQL</small>
+                    </div>
+                    </div>
                     <div class="mg-revenue-labels"><span *ngFor="let mes of ingresosMensualesDashboard()">{{mes.mes}}</span></div>
                   </div>
                   <ng-template #sinDatosIngresos><div class="mg-no-chart-data" role="status">{{dashboardCargando ? 'Consultando ingresos mensuales de MySQL...' : (dashboardError || (fuenteKpiDisponible('ingresos') ? 'Aún no hay ingresos mensuales para graficar.' : 'Los ingresos no están disponibles. Revisa la conexión y las tablas de MySQL.'))}}</div></ng-template>
@@ -350,13 +374,24 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
                 <article class="mg-premium-card mg-attendance-card">
                   <header><div><span>ASISTENCIA</span><h3>Últimos 7 días</h3></div><i>↗</i></header>
                   <div class="mg-attendance-total"><strong>{{fuenteKpiDisponible('asistencias') && dashboard?.tendencias?.asistencias_7_dias?.length ? totalActividadSemanal() : '—'}}</strong><span>asistencias registradas</span></div>
-                  <div class="mg-real-bars" *ngIf="fuenteKpiDisponible('asistencias') && dashboard?.tendencias?.asistencias_7_dias?.length; else faltanAsistenciasGrafica" role="img" aria-label="Cantidad de asistencias registradas cada día de los últimos siete días">
-                    <div class="mg-real-day" *ngFor="let d of diasActividadDashboard()">
+                  <div class="mg-real-bars" *ngIf="fuenteKpiDisponible('asistencias') && dashboard?.tendencias?.asistencias_7_dias?.length; else faltanAsistenciasGrafica"
+                    role="group" aria-label="Asistencias reales de los últimos siete días. Pasa el mouse sobre una barra o usa Tab.">
+                    <div class="mg-real-day" *ngFor="let d of diasActividadDashboard(); let i=index"
+                      [class.mg-chart-bar-selected]="asistenciaEnfocada===i"
+                      tabindex="0" role="img"
+                      [attr.aria-label]="d.dia + ': ' + (d.total ?? 0) + ' asistencias'"
+                      (mouseenter)="asistenciaEnfocada=i" (mouseleave)="asistenciaEnfocada=null"
+                      (focus)="asistenciaEnfocada=i" (blur)="asistenciaEnfocada=null">
+                      <div *ngIf="asistenciaEnfocada===i" class="mg-chart-hover mg-bar-tooltip" role="status">
+                        <span>{{d.dia}}{{d.fecha ? ' · ' + d.fecha : ''}}</span>
+                        <strong>{{d.total ?? 0}} {{Number(d.total)===1 ? 'asistencia' : 'asistencias'}}</strong>
+                      </div>
                       <b>{{d.total ?? 0}}</b>
                       <div class="mg-real-track"><i [style.height.%]="alturaAsistenciaSemana(d.total)"></i></div>
                       <span>{{d.dia}}</span>
                     </div>
                   </div>
+                  <div class="mg-chart-no-activity" *ngIf="fuenteKpiDisponible('asistencias') && dashboard?.tendencias?.asistencias_7_dias?.length && totalActividadSemanal()===0">Sin asistencias registradas en los últimos 7 días.</div>
                   <ng-template #faltanAsistenciasGrafica><div class="mg-no-chart-data" role="status">{{dashboardCargando ? 'Consultando asistencias de los últimos siete días...' : (dashboardError || (fuenteKpiDisponible('asistencias') ? 'Todavía no hay asistencias de esta semana para graficar.' : 'Las asistencias no están disponibles en MySQL.'))}}</div></ng-template>
                   <footer>Registros de asistencia recuperados del servidor.</footer>
                 </article>
@@ -367,21 +402,45 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
                     <div class="mg-operations-ring">
                       <svg viewBox="0 0 180 180" role="img" aria-label="Distribución entre asistencias, reservas y ventas de hoy">
                         <circle cx="90" cy="90" r="62" pathLength="100" class="mg-operations-track"/>
-                        <circle cx="90" cy="90" r="62" pathLength="100" class="mg-operations-att"
+                        <circle cx="90" cy="90" r="62" pathLength="100" class="mg-operations-att mg-operations-segment"
+                          tabindex="0" role="img" [attr.aria-label]="'Asistencias: '+cantidadActividadOperativa('asistencias')"
+                          (mouseenter)="operacionEnfocada='asistencias'" (mouseleave)="operacionEnfocada=null"
+                          (focus)="operacionEnfocada='asistencias'" (blur)="operacionEnfocada=null"
                           [attr.stroke-dasharray]="porcentajeActividadOperativa('asistencias') + ' ' + (100-porcentajeActividadOperativa('asistencias'))"/>
-                        <circle cx="90" cy="90" r="62" pathLength="100" class="mg-operations-res"
+                        <circle cx="90" cy="90" r="62" pathLength="100" class="mg-operations-res mg-operations-segment"
+                          tabindex="0" role="img" [attr.aria-label]="'Reservas: '+cantidadActividadOperativa('reservas')"
+                          (mouseenter)="operacionEnfocada='reservas'" (mouseleave)="operacionEnfocada=null"
+                          (focus)="operacionEnfocada='reservas'" (blur)="operacionEnfocada=null"
                           [attr.stroke-dasharray]="porcentajeActividadOperativa('reservas') + ' ' + (100-porcentajeActividadOperativa('reservas'))"
                           [attr.stroke-dashoffset]="-porcentajeActividadOperativa('asistencias')"/>
-                        <circle cx="90" cy="90" r="62" pathLength="100" class="mg-operations-ven"
+                        <circle cx="90" cy="90" r="62" pathLength="100" class="mg-operations-ven mg-operations-segment"
+                          tabindex="0" role="img" [attr.aria-label]="'Ventas: '+cantidadActividadOperativa('ventas')"
+                          (mouseenter)="operacionEnfocada='ventas'" (mouseleave)="operacionEnfocada=null"
+                          (focus)="operacionEnfocada='ventas'" (blur)="operacionEnfocada=null"
                           [attr.stroke-dasharray]="porcentajeActividadOperativa('ventas') + ' ' + (100-porcentajeActividadOperativa('ventas'))"
                           [attr.stroke-dashoffset]="-(porcentajeActividadOperativa('asistencias')+porcentajeActividadOperativa('reservas'))"/>
                       </svg>
-                      <div><strong>{{totalActividadOperativa()}}</strong><span>movimientos</span></div>
+                      <div class="mg-operations-center" aria-live="polite">
+                        <strong>{{operacionEnfocada ? cantidadActividadOperativa(operacionEnfocada) : totalActividadOperativa()}}</strong>
+                        <span>{{operacionEnfocada ? etiquetaActividadOperativa(operacionEnfocada) : (totalActividadOperativa()===1 ? 'movimiento hoy' : 'movimientos hoy')}}</span>
+                      </div>
                     </div>
                     <div class="mg-operations-breakdown">
-                      <div><span><i class="a"></i>Asistencias</span><b>{{fuenteKpiDisponible('asistencias') ? (dashboard?.asistencias?.hoy ?? 0) : '—'}}</b></div>
-                      <div><span><i class="r"></i>Reservas</span><b>{{fuenteKpiDisponible('reservas') ? (dashboard?.reservas?.hoy ?? 0) : '—'}}</b></div>
-                      <div><span><i class="v"></i>Ventas</span><b>{{fuenteKpiDisponible('ingresos') ? (dashboard?.ventas?.hoy_cantidad ?? 0) : '—'}}</b></div>
+                      <div class="mg-operation-legend-row" tabindex="0" [class.mg-operation-selected]="operacionEnfocada==='asistencias'"
+                        (mouseenter)="operacionEnfocada='asistencias'" (mouseleave)="operacionEnfocada=null"
+                        (focus)="operacionEnfocada='asistencias'" (blur)="operacionEnfocada=null">
+                        <span><i class="a"></i>Asistencias</span><b>{{fuenteKpiDisponible('asistencias') ? (dashboard?.asistencias?.hoy ?? 0) : '—'}}</b>
+                      </div>
+                      <div class="mg-operation-legend-row" tabindex="0" [class.mg-operation-selected]="operacionEnfocada==='reservas'"
+                        (mouseenter)="operacionEnfocada='reservas'" (mouseleave)="operacionEnfocada=null"
+                        (focus)="operacionEnfocada='reservas'" (blur)="operacionEnfocada=null">
+                        <span><i class="r"></i>Reservas</span><b>{{fuenteKpiDisponible('reservas') ? (dashboard?.reservas?.hoy ?? 0) : '—'}}</b>
+                      </div>
+                      <div class="mg-operation-legend-row" tabindex="0" [class.mg-operation-selected]="operacionEnfocada==='ventas'"
+                        (mouseenter)="operacionEnfocada='ventas'" (mouseleave)="operacionEnfocada=null"
+                        (focus)="operacionEnfocada='ventas'" (blur)="operacionEnfocada=null">
+                        <span><i class="v"></i>Ventas</span><b>{{fuenteKpiDisponible('ingresos') ? (dashboard?.ventas?.hoy_cantidad ?? 0) : '—'}}</b>
+                      </div>
                     </div>
                   </div>
                   <ng-template #faltaOperacionGrafica><div class="mg-no-chart-data" role="status">{{dashboardCargando ? 'Consultando la operación diaria...' : (dashboardError || 'No hay actividad operativa disponible por ahora.')}}</div></ng-template>
@@ -4143,6 +4202,44 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
         ? Number(this.dashboard?.reservas?.hoy||0)
         : Number(this.dashboard?.ventas?.hoy_cantidad||0);
     return Math.max(0,Math.min(100,Math.round((valor/total)*1000)/10));
+  }
+
+  ingresoEnfocado: number|null = null;
+  asistenciaEnfocada: number|null = null;
+  operacionEnfocada: 'asistencias'|'reservas'|'ventas'|null = null;
+
+  /** Cada punto procede de Laravel; jamás genera números de ejemplo. */
+  resaltarIngresoConMouse(event: MouseEvent): void {
+    const svg=event.currentTarget as SVGSVGElement|null;
+    const rect=svg?.getBoundingClientRect();
+    const largo=this.ingresosMensualesDashboard().length;
+    if(!rect?.width || !largo) return;
+    const x=Math.max(0,Math.min(1,(event.clientX-rect.left)/rect.width));
+    const indice=Math.round(((x*720-50)/637)*Math.max(0,largo-1));
+    this.ingresoEnfocado=Math.max(0,Math.min(largo-1,indice));
+  }
+
+  posicionTooltipIngresoX(): number {
+    if(this.ingresoEnfocado===null) return 50;
+    const p=this.puntosIngresosDashboard()[this.ingresoEnfocado];
+    return p ? Math.max(17,Math.min(83,p.x/720*100)) : 50;
+  }
+
+  posicionTooltipIngresoY(): number {
+    if(this.ingresoEnfocado===null) return 35;
+    const p=this.puntosIngresosDashboard()[this.ingresoEnfocado];
+    return p ? Math.max(34,Math.min(88,p.y/245*100)) : 35;
+  }
+
+  cantidadActividadOperativa(tipo:'asistencias'|'reservas'|'ventas'):number{
+    const valor=tipo==='asistencias' ? this.dashboard?.asistencias?.hoy :
+      tipo==='reservas' ? this.dashboard?.reservas?.hoy :
+      this.dashboard?.ventas?.hoy_cantidad;
+    return Number.isFinite(Number(valor)) ? Math.max(0,Number(valor)) : 0;
+  }
+
+  etiquetaActividadOperativa(tipo:'asistencias'|'reservas'|'ventas'):string{
+    return tipo==='asistencias' ? 'asistencias' : tipo==='reservas' ? 'reservas' : 'ventas';
   }
 
   tipoIngresoDashboard: 'total'|'membresias'|'ventas' = 'total';
