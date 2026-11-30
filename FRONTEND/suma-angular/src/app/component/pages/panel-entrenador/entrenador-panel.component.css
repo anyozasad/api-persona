@@ -28,6 +28,7 @@ button:disabled{opacity:.55;cursor:not-allowed!important}
 .trainer-refresh,.trainer-secondary,.trainer-link-button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:10px 16px;border-radius:10px;border:1px solid #d1dfcc;background:#fff;color:#27412c;font-size:13px;font-weight:800;white-space:normal}
 .trainer-refresh:hover:not(:disabled),.trainer-secondary:hover:not(:disabled){border-color:#8ebc64;background:#f1f9ec}
 .trainer-refresh>span{font-size:20px;font-weight:400}
+.trainer-form-hint{margin:4px 0 12px;padding:13px 15px;border:1px solid #cfdfc6;border-radius:11px;background:#f3f9ed;color:#38563d;font-size:13px;line-height:1.6}
 .trainer-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:12px 17px;background:#b6e75d;color:#21330f;border:1px solid #92c744;border-radius:10px;font-size:14px;font-weight:850}
 .trainer-primary:hover:not(:disabled){background:#a7da4c}
 .trainer-danger{min-height:42px;padding:9px 13px;background:#fff7f4;border:1px solid #eebdb5;border-radius:10px;color:#a4382d;font-size:13px;font-weight:750}
