@@ -1739,4 +1739,64 @@ describe('AdminIntegradoComponent - pruebas funcionales del dashboard', () => {
     expect(component.reservaForm.fecha_clase).toBe(component.fechaSugeridaReserva);
   });
 
+  it('Inicio muestra el importe exacto de MySQL al pasar sobre cada punto de ingresos', () => {
+    component.dashboard={
+      tendencias:{ingresos_6_meses:[
+        {mes:'Jun.',total:0},{mes:'Jul.',total:85.5},{mes:'Ago.',total:311}
+      ]}
+    };
+    component.tipoIngresoDashboard='total';
+    const rect={left:0,width:720};
+    component.resaltarIngresoConMouse({
+      currentTarget:{getBoundingClientRect:()=>rect},
+      clientX:50
+    } as any);
+    expect(component.ingresoEnfocado).toBe(0);
+    expect(component.ingresosMensualesDashboard()[component.ingresoEnfocado!].total).toBe(0);
+    component.resaltarIngresoConMouse({
+      currentTarget:{getBoundingClientRect:()=>rect},
+      clientX:368.5
+    } as any);
+    expect(component.ingresoEnfocado).toBe(1);
+    expect(component.ingresosMensualesDashboard()[component.ingresoEnfocado!].total).toBe(85.5);
+    component.resaltarIngresoConMouse({
+      currentTarget:{getBoundingClientRect:()=>rect},
+      clientX:687
+    } as any);
+    expect(component.ingresoEnfocado).toBe(2);
+    expect(component.ingresosMensualesDashboard()[component.ingresoEnfocado!].total).toBe(311);
+    expect(component.posicionTooltipIngresoX()).toBeLessThan(85);
+    expect(component.posicionTooltipIngresoY()).toBeGreaterThan(0);
+  });
+
+  it('Inicio usa exactamente las asistencias, reservas y ventas de Laravel en el anillo', () => {
+    component.dashboard={
+      asistencias:{hoy:2},
+      reservas:{hoy:3},
+      ventas:{hoy_cantidad:1}
+    };
+    expect(component.totalActividadOperativa()).toBe(6);
+    expect(component.cantidadActividadOperativa('asistencias')).toBe(2);
+    expect(component.cantidadActividadOperativa('reservas')).toBe(3);
+    expect(component.cantidadActividadOperativa('ventas')).toBe(1);
+    expect(component.porcentajeActividadOperativa('reservas')).toBe(50);
+    component.operacionEnfocada='ventas';
+    expect(component.etiquetaActividadOperativa(component.operacionEnfocada)).toBe('ventas');
+    component.dashboard={asistencias:{hoy:0},reservas:{hoy:0},ventas:{hoy_cantidad:0}};
+    expect(component.totalActividadOperativa()).toBe(0);
+    expect(component.cantidadActividadOperativa('ventas')).toBe(0);
+  });
+
+  it('Inicio no inventa ingresos cuando el servidor no entrega tendencias', () => {
+    component.dashboard={ingresos:{total_mes:0},tendencias:null};
+    component.ingresoEnfocado=0;
+    expect(component.ingresosMensualesDashboard()).toEqual([]);
+    expect(component.posicionTooltipIngresoX()).toBe(50);
+    expect(component.posicionTooltipIngresoY()).toBe(35);
+    component.dashboard={tendencias:{ingresos_6_meses:[
+      {mes:'Nov.',total:0}
+    ]}};
+    expect(component.ingresosMensualesDashboard()[0].total).toBe(0);
+  });
+
 });
