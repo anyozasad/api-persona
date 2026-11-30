@@ -200,7 +200,7 @@
             <article *ngFor="let r of rutinasFiltradas" class="trainer-routine">
               <div class="trainer-routine-title">
                 <div><small>{{nombre(r.cliente)}}</small><h3>{{r.nombre_rutina}}</h3><p>{{r.objetivo || 'Sin objetivo especificado'}}</p></div>
-                <span class="trainer-pill" [class.trainer-pill-muted]="r.estado!=='Activo'">{{r.estado}}</span>
+                <span class="trainer-pill" [class.trainer-pill-muted]="r.estado!=='Activo'">{{r.estado==='Inactivo' ? 'Borrador' : r.estado}}</span>
               </div>
               <div class="trainer-routine-meta">
                 <span>Desde {{fechaCorta(r.fecha_inicio)}}</span>
@@ -269,8 +269,10 @@
                 <td data-label="Estado"><span class="trainer-pill" [class.trainer-pill-muted]="r.estado!=='Reservada' && r.estado!=='Confirmada'">{{r.estado}}</span></td>
                 <td data-label="Acciones">
                   <div class="trainer-actions" *ngIf="r.estado==='Reservada' || r.estado==='Confirmada'; else reservaCompletada">
-                    <button type="button" class="trainer-primary" [disabled]="!!actualizandoReservaId" (click)="estadoReserva(r.id_reserva,'Asistio')">{{actualizandoReservaId===r.id_reserva ? 'Guardando...' : 'Asistió'}}</button>
-                    <button type="button" class="trainer-secondary" [disabled]="!!actualizandoReservaId" (click)="estadoReserva(r.id_reserva,'NoAsistio')">No asistió</button>
+                    <button type="button" class="trainer-primary" [disabled]="!!actualizandoReservaId || !puedeRegistrarAsistencia(r,'Asistio')" (click)="estadoReserva(r.id_reserva,'Asistio')">{{actualizandoReservaId===r.id_reserva ? 'Guardando...' : 'Asistió'}}</button>
+                    <button type="button" class="trainer-secondary" [disabled]="!!actualizandoReservaId || !puedeRegistrarAsistencia(r,'NoAsistio')" (click)="estadoReserva(r.id_reserva,'NoAsistio')">No asistió</button>
+                    <small *ngIf="!puedeRegistrarAsistencia(r,'Asistio')">Asistencia disponible al comenzar la clase</small>
+                    <small *ngIf="puedeRegistrarAsistencia(r,'Asistio') && !puedeRegistrarAsistencia(r,'NoAsistio')">La inasistencia se registra cuando finalice la clase</small>
                   </div>
                   <ng-template #reservaCompletada><small>Sin cambios pendientes</small></ng-template>
                 </td>
