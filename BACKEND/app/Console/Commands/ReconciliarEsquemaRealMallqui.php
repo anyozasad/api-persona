@@ -141,7 +141,16 @@ class ReconciliarEsquemaRealMallqui extends Command
             }
             $desajuste = DB::table($tabla)->where(function ($q) use ($paresExistentes) {
                 foreach ($paresExistentes as $nuevo => $origen) {
-                    $q->orWhereNull($nuevo)->orWhereColumn($nuevo, '<>', $origen);
+                    // Si el dato original es NULL, el alias moderno puede estar
+                    // vacío legítimamente. No mostrar una alerta imposible de
+                    // resolver; solo sincronizamos valores originales existentes.
+                    $q->orWhere(function ($pareja) use ($nuevo, $origen) {
+                        $pareja->whereNotNull($origen)
+                            ->where(function ($dif) use ($nuevo, $origen) {
+                                $dif->whereNull($nuevo)
+                                    ->orWhereColumn($nuevo, '<>', $origen);
+                            });
+                    });
                 }
             })->exists();
             if ($desajuste) {
@@ -317,6 +326,7 @@ class ReconciliarEsquemaRealMallqui extends Command
                 // Nombre y código antiguos pueden ser obligatorios; solo
                 // rellenar la copia nueva cuando aún está sin contenido.
                 DB::table($tabla)
+                    ->whereNotNull($anterior)
                     ->where(function ($q) use ($nuevo, $anterior) {
                         $q->whereNull($nuevo)->orWhereColumn($nuevo, '<>', $anterior);
                     })
