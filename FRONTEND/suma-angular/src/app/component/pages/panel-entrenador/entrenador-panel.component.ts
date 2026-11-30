@@ -81,6 +81,11 @@ export class EntrenadorPanelComponent implements OnInit {
   get hayErrorCritico(): boolean {
     return this.erroresModulos.includes('resumen') || !this.resumen?.entrenador?.id_entrenador;
   }
+  get mostrarReintento(): boolean {
+    // Los mensajes de validación de formularios no se solucionan recargando el panel.
+    return this.erroresModulos.length > 0 || this.hayErrorCritico ||
+      /no hay conexión|sesión ha vencido/i.test(this.error);
+  }
   get resumenEntrenamiento(): string {
     const nombre = this.nombreEntrenador;
     return nombre && nombre !== '-' ? nombre : 'Entrenador de Mallqui Gym';
