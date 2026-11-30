@@ -121,7 +121,7 @@ import { AuthService } from '../../../auth.service';
               <strong>¿Aún no tienes cuenta?</strong>
               <span>Crea tu cuenta y empieza a entrenar.</span>
             </div>
-            <a routerLink="/registro">Crear cuenta →</a>
+            <a routerLink="/registro" [queryParams]="registroQueryParams">Crear cuenta →</a>
           </div>
 
           <a routerLink="/" class="mq-login-back">← Volver al inicio</a>
@@ -160,6 +160,18 @@ export class LoginComponent implements OnDestroy {
     this.claseSeleccionada = this.route.snapshot.queryParamMap.get('clase') ?? '';
     this.fechaSeleccionada = this.route.snapshot.queryParamMap.get('fecha') ?? '';
     this.servicioSeleccionado = this.route.snapshot.queryParamMap.get('servicio') ?? '';
+  }
+
+  get registroQueryParams(): Record<string,string> {
+    // Mantener el plan o la clase al crear una cuenta desde el acceso.
+    const campos: Record<string,string> = {
+      plan: this.planSeleccionado,
+      destino: this.destinoSeleccionado,
+      clase: this.claseSeleccionada,
+      fecha: this.fechaSeleccionada,
+      servicio: this.servicioSeleccionado
+    };
+    return Object.fromEntries(Object.entries(campos).filter(([,valor])=>Boolean(valor)));
   }
 
   ingresar(): void {
