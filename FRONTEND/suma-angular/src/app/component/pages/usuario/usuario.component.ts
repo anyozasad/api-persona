@@ -808,14 +808,15 @@ import {
                    class="member-empty-card member-empty-guided empty-routines-panel">
             <span class="empty-state-icon" aria-hidden="true">🏋</span>
             <small class="empty-state-kicker">RUTINA DEL CLIENTE</small>
-            <h3>Aún no tienes una rutina activa asignada</h3>
-            <p>Ya puedes definir tu nivel y objetivo en la guía superior. Después envía esos datos al personal para que el entrenador registre la rutina final con ejercicios, series, repeticiones, carga, descanso e indicaciones.</p>
+            <h3>{{solicitudRutinaPendiente ? 'Tu solicitud de rutina está en revisión' : 'Aún no tienes una rutina activa asignada'}}</h3>
+             <p *ngIf="solicitudRutinaPendiente">El personal recibió tu solicitud. El entrenador prepara tu rutina y, cuando la active, aquí aparecerán sus ejercicios, series y descansos.</p>
+             <p *ngIf="!solicitudRutinaPendiente">Ya puedes definir tu nivel y objetivo en la guía superior. Después envía esos datos al personal para que el entrenador registre la rutina final con ejercicios, series, repeticiones, carga, descanso e indicaciones.</p>
             <div class="empty-actions">
               <button type="button" class="empty-primary" (click)="abrirModulo('rutinas')">
                 <span>🏋</span><b>Revisar mis rutinas</b>
               </button>
-              <button type="button" class="empty-secondary" (click)="solicitarRutinaConPerfil()" [disabled]="procesandoSolicitudRutina">
-                <span>?</span><b>{{procesandoSolicitudRutina ? 'Enviando...' : 'Solicitar rutina con mi objetivo'}}</b>
+              <button type="button" class="empty-secondary" (click)="solicitudRutinaPendiente ? abrirModulo('soporte') : solicitarRutinaConPerfil()" [disabled]="procesandoSolicitudRutina">
+                <span>✓</span><b>{{solicitudRutinaPendiente ? 'Ver estado de mi solicitud' : (procesandoSolicitudRutina ? 'Enviando...' : 'Solicitar rutina con mi objetivo')}}</b>
               </button>
             </div>
           </section>
@@ -1113,13 +1114,13 @@ import {
                 <svg viewBox="0 0 24 24"><path d="M5 8v8M3 10v4M19 8v8M21 10v4M7 12h10"/></svg>
               </span>
               <small class="empty-state-kicker">RUTINAS PERSONALIZADAS</small>
-              <h3>Aún no tienes una rutina asignada</h3>
-              <p>Mientras tu entrenador prepara tu rutina, puedes continuar con una sesión guiada dentro del gimnasio o volver a consultar si ya fue publicada.</p>
+              <h3>{{solicitudRutinaPendiente ? 'Tu solicitud está pendiente de atención' : 'Aún no tienes una rutina asignada'}}</h3>
+              <p>{{solicitudRutinaPendiente ? 'El entrenador ya puede consultar tu solicitud en el panel de socios. Al publicar tu plan, los ejercicios aparecerán aquí automáticamente.' : 'El entrenador puede prepararte una rutina personalizada. Envía tu nivel y objetivo desde Entrenar y vuelve a consultar cuando esté publicada.'}}</p>
               <div class="empty-actions">
                 <button type="button" class="empty-primary" (click)="abrirModulo('casa')">
                   <span>⚡</span><b>Entrenar en el gym</b>
                 </button>
-                <button type="button" class="empty-secondary" (click)="actualizarSeccion('rutinas')">
+                <button type="button" class="empty-secondary" (click)="actualizarSeccion('rutinas'); cargarSolicitudRutina()">
                   <span>↻</span><b>Actualizar rutinas</b>
                 </button>
               </div>
