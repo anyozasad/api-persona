@@ -304,6 +304,33 @@ class PortalEntrenadorFlowTest extends TestCase
         ]);
     }
 
+    public function test_asistencia_guardada_por_el_entrenador_aparece_en_mis_reservas_del_socio(): void
+    {
+        DB::table('usuarios')->insert([
+            'id_usuario' => 2, 'nombre_usuario' => 'cliente.asistencia',
+            'contrasena' => bcrypt('Password123'),
+            'nombres' => 'Socio', 'apellidos' => 'Rutina',
+            'dni' => '70000041', 'correo' => 'socio-asistencia@example.test',
+            'rol' => 'Cliente', 'estado' => 'Activo', 'id_cliente' => 1,
+            'fecha_registro' => now(),
+        ]);
+        DB::table('reservas')->where('id_reserva', 1)->update([
+            'fecha_clase' => today()->subDay()->toDateString(),
+        ]);
+
+        $this->putJson('/api/reservas/1/estado', ['estado' => 'Asistio'])
+            ->assertOk()->assertJsonPath('reserva.estado', 'Asistio');
+        $this->actingAs(Usuario::findOrFail(2), 'sanctum');
+        $this->getJson('/api/mi-cuenta/reservas')
+            ->assertOk()
+            ->assertJsonPath('0.id_reserva', 1)
+            ->assertJsonPath('0.estado', 'Asistio')
+            ->assertJsonPath('0.clase.nombre', 'Funcional');
+        $this->assertDatabaseHas('reservas', [
+            'id_reserva' => 1, 'id_cliente' => 1, 'estado' => 'Asistio',
+        ]);
+    }
+
     public function test_no_se_puede_activar_una_rutina_vacia_desde_el_entrenador(): void
     {
         $this->postJson('/api/rutinas', [
