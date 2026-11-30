@@ -1291,11 +1291,37 @@ try {
       const activada=await activando;
       assert.equal(activada.status(),200,'No se pudo activar la rutina con ejercicios.');
       assert.equal((await activada.json()).estado,'Activo');
+
+      // Probar también los botones Editar rutina y Editar ejercicio sobre
+      // MySQL real; los cambios tienen que sobrevivir a la recarga.
+      await tarjeta.getByRole('button',{name:'Editar rutina'}).click();
+      await formRutina.locator('input[name=ro]').fill('Objetivo actualizado desde entrenador');
+      const guardadoRutina=coach.waitForResponse(r=>
+        /\/api\/rutinas\/\d+$/.test(new URL(r.url()).pathname)
+        && r.request().method()==='PUT',{timeout:25000});
+      await formRutina.getByRole('button',{name:'Guardar cambios'}).click();
+      assert.equal((await guardadoRutina).status(),200,
+        'Editar rutina no guardó los cambios del entrenador en MySQL.');
+      await tarjeta.getByText('Objetivo actualizado desde entrenador')
+        .waitFor({timeout:20000});
+
+      const ejercicio=tarjeta.locator('.trainer-exercises li').first();
+      await ejercicio.getByRole('button',{name:'Editar',exact:true}).click();
+      await formEjercicio.locator('input[name=de]').fill('Sentadilla actualizada por entrenador');
+      const editandoDetalle=coach.waitForResponse(r=>
+        /\/api\/detalle-rutinas\/\d+$/.test(new URL(r.url()).pathname)
+        && r.request().method()==='PUT',{timeout:25000});
+      await formEjercicio.getByRole('button',{name:'Guardar ejercicio'}).click();
+      assert.equal((await editandoDetalle).status(),200,
+        'Editar ejercicio no guardó los cambios del entrenador en MySQL.');
+
       await coach.reload({waitUntil:'domcontentloaded'});
       await coach.locator('.trainer-overview').waitFor({timeout:25000});
       await coach.locator('.trainer-menu').getByRole('button',{name:'Rutinas',exact:true}).click();
       await coach.locator('.trainer-routine').filter({hasText:nombreRutina})
-        .getByText('Sentadilla guiada E2E').waitFor({timeout:15000});
+        .getByText('Sentadilla actualizada por entrenador').waitFor({timeout:15000});
+      await coach.locator('.trainer-routine').filter({hasText:nombreRutina})
+        .getByText('Objetivo actualizado desde entrenador').waitFor({timeout:15000});
       await coach.screenshot({
         path:'evidencias-dashboard/50_Entrenador_rutina_ejercicio_y_activacion_MySQL.png',
         fullPage:true,animations:'disabled'
@@ -1316,6 +1342,8 @@ try {
         await socio.locator('.member-main').waitFor({timeout:15000});
         await socio.goto(base+'/usuario?modulo=rutinas',{waitUntil:'domcontentloaded'});
         await socio.getByText(nombreRutina).first().waitFor({timeout:25000});
+        await socio.getByText('Sentadilla actualizada por entrenador')
+          .first().waitFor({timeout:15000});
         await socio.screenshot({
           path:'evidencias-dashboard/51_Socio_recibe_rutina_guardada_por_entrenador.png',
           fullPage:true,animations:'disabled'
