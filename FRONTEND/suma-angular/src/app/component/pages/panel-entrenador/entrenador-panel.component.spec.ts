@@ -218,4 +218,20 @@ describe('Portal Entrenador - funcionalidad real y acceso seguro', () => {
     expect(component.error).toContain('comenzado');
   });
 
+  it('preparar rutina desde socios no cambia a otro cliente una rutina que se editaba', () => {
+    component.editarRutina(component.rutinas[0]);
+    expect(component.rutinaEditandoId).toBe(21);
+    component.prepararRutinaSocio({id_cliente:11});
+    expect(component.rutinaEditandoId).toBe(0);
+    expect(component.rutinaForm.id_cliente).toBe(11);
+    expect(component.rutinaForm.estado).toBe('Inactivo');
+    expect(component.seccion).toBe('rutinas');
+  });
+
+  it('no permite modificar la rutina finalizada desde el formulario', () => {
+    component.editarRutina({...component.rutinas[0],estado:'Finalizado'});
+    expect(component.rutinaEditandoId).toBe(0);
+    expect(component.error).toContain('finalizó');
+  });
+
 });
