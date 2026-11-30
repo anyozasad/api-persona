@@ -35,10 +35,10 @@
     <header class="trainer-topbar">
       <div>
         <span class="trainer-eyebrow">MALLQUI GYM · PORTAL DEL ENTRENADOR</span>
-        <h1>{{seccion==='resumen' ? 'Mi panel' : seccion==='clientes' ? 'Mis socios' : seccion==='rutinas' ? 'Rutinas' : seccion==='clases' ? 'Mis clases' : 'Control de asistencia'}}</h1>
+        <h1>{{seccion==='resumen' ? 'Mi panel' : seccion==='clientes' ? 'Socios disponibles' : seccion==='rutinas' ? 'Rutinas' : seccion==='clases' ? 'Mis clases' : 'Control de asistencia'}}</h1>
         <p>{{resumenEntrenamiento}}<span *ngIf="resumen?.entrenador?.especialidad"> · {{resumen.entrenador.especialidad}}</span></p>
       </div>
-      <button type="button" class="trainer-refresh" (click)="cargar()" [disabled]="cargando || guardandoRutina || guardandoEjercicio || !!actualizandoReservaId">
+      <button type="button" class="trainer-refresh" (click)="cargar()" [disabled]="cargando || guardandoRutina || guardandoEjercicio || !!actualizandoReservaId" aria-label="Actualizar información del entrenador desde MySQL">
         <span aria-hidden="true">↻</span> {{cargando ? 'Actualizando...' : 'Actualizar datos'}}
       </button>
     </header>
@@ -46,9 +46,9 @@
     <div *ngIf="error" class="trainer-alert" role="alert">
       <span aria-hidden="true">!</span>
       <p>{{error}}</p>
-      <button type="button" (click)="cargar()" [disabled]="cargando">Reintentar</button>
+      <button *ngIf="mostrarReintento" type="button" (click)="cargar()" [disabled]="cargando || guardandoRutina || guardandoEjercicio || !!actualizandoReservaId">Reintentar consulta</button>
     </div>
-    <div *ngIf="toast" class="trainer-toast" role="status">
+    <div *ngIf="toast" class="trainer-toast" role="status" aria-live="polite">
       <span>{{toast}}</span>
       <button type="button" (click)="toast=''" aria-label="Cerrar mensaje">×</button>
     </div>
@@ -109,7 +109,7 @@
 
       <section *ngIf="seccion==='clientes'" class="trainer-card trainer-section">
         <div class="trainer-section-head">
-          <div><span>MIS SOCIOS</span><h2>Socios disponibles</h2><p>Selecciona un socio para preparar su primera rutina o actualizarla.</p></div>
+          <div><span>MIS SOCIOS</span><h2>Socios disponibles</h2><p>Selecciona un socio activo para preparar una nueva rutina. Sus entrenamientos anteriores se conservan.</p></div>
           <strong class="trainer-count">{{clientesFiltrados.length}} socios</strong>
         </div>
         <label class="trainer-search">Buscar por nombre o DNI
