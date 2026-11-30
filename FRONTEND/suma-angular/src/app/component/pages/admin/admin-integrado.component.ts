@@ -2356,11 +2356,11 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
               <span class="config-maintenance-toggle" aria-hidden="true">Ver revisión</span>
             </summary>
             <div class="config-maintenance-body">
-              <p class="config-maintenance-explainer" *ngIf="soloDatosLegacyPendientes">
+              <p class="config-maintenance-explainer" *ngIf="soloDatosLegacyConfiguracion">
                 MySQL está conectado. Hay datos históricos de caja o ventas por sincronizar.
                 La configuración del gimnasio sigue disponible; esta corrección requiere un respaldo SQL.
               </p>
-              <p class="config-maintenance-explainer" *ngIf="!soloDatosLegacyPendientes">
+              <p class="config-maintenance-explainer" *ngIf="!soloDatosLegacyConfiguracion">
                 Comprueba que las tablas, columnas y vistas de administrador y socios estén completas.
                 La reparación solo puede ejecutarse tras confirmar un respaldo de la base.
               </p>
@@ -2378,7 +2378,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
                   Comprobar tablas
                 </button>
                 <button type="button" class="admin-primary"
-                        [disabled]="reparandoMysql || diagnosticoMysql?.operativo===true || !configDisponible"
+                        [disabled]="reparandoMysql || diagnosticoMysql?.operativo===true"
                         (click)="repararEsquemaMysql()">
                   {{reparandoMysql ? 'Respaldando y verificando...' : 'Respaldar y reparar'}}
                 </button>
@@ -6701,14 +6701,20 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     };
   }
 
+  /** No depender del dashboard para explicar la configuración: usar su diagnóstico. */
+  get soloDatosLegacyConfiguracion(): boolean {
+    const faltantes = this.configEstado?.faltantes;
+    return Array.isArray(faltantes) && faltantes.length > 0
+      && faltantes.every((f:string) => String(f).startsWith('integridad:'));
+  }
+
   get estadoConfiguracionTexto():string {
     if(this.configCargando) return 'Consultando MySQL';
     if(!this.configDisponible || !this.configEstado) return 'Conexión sin verificar';
     if(this.configEstado?.api!==true || this.configEstado?.mysql!==true) return 'Revisar conexión';
     if(this.configEstado?.operativo===false) {
       const pendientes=this.configEstado?.faltantes;
-      if(Array.isArray(pendientes) && pendientes.length>0
-          && pendientes.every((v:string)=>String(v).startsWith('integridad:'))) {
+      if(this.soloDatosLegacyConfiguracion) {
         return 'MySQL conectado · datos antiguos por revisar';
       }
       return 'MySQL conectado · esquema pendiente';
