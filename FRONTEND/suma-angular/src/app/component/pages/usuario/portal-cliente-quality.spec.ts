@@ -43,6 +43,10 @@ describe('calidad funcional del portal cliente',()=>{
     expect(activeClasses(clases).length).toBe(1);
     expect(availableClasses(clases).length).toBe(1);
     expect(reservationActive({estado:'Reservada'})).toBeTrue();
+    expect(reservationActive({estado:'Confirmada'})).toBeTrue();
+    expect(reservationActive({estado:'Cancelada'})).toBeFalse();
+    expect(hasDuplicateReservation([{estado:'Confirmada',id_clase:4,fecha_clase:'2026-10-20'}],4,'2026-10-20')).toBeTrue();
+    expect(reservationSummary([{estado:'Confirmada'},{estado:'Reservada'}]).activas).toBe(2);
     expect(reservationCancelled({estado:'Cancelada'})).toBeTrue();
     expect(reservationAttended({estado:'Asistio'})).toBeTrue();
     expect(reservationAttended({estado:'ASISTIÓ'})).toBeTrue();
