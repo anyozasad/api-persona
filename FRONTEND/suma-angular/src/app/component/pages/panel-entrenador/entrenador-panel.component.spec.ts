@@ -253,4 +253,15 @@ describe('Portal Entrenador - funcionalidad real y acceso seguro', () => {
     expect(component.reservas.length).toBe(1);
   });
 
+  it('borra los datos anteriores cuando la cuenta ya no tiene ficha de entrenador', () => {
+    api.cargarPortalEntrenador.and.returnValue(throwError(() => ({status:404})));
+    component.cargar();
+    expect(component.resumen).toBeNull();
+    expect(component.clientes).toEqual([]);
+    expect(component.rutinas).toEqual([]);
+    expect(component.reservas).toEqual([]);
+    expect(component.hayErrorCritico).toBeTrue();
+    expect(component.error).toContain('vinculada');
+  });
+
 });
