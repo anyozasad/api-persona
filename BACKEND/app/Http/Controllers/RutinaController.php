@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Entrenador;
 use App\Models\Rutina;
+use App\Models\SolicitudSoporte;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
@@ -70,6 +71,10 @@ class RutinaController extends Controller
 
             foreach ($detalles as $detalle) {
                 $rutina->detalles()->create($detalle);
+            }
+
+            if ($datos['estado'] === 'Activo') {
+                $this->responderSolicitudesRutina((int) $rutina->id_cliente);
             }
 
             return $rutina;
@@ -149,7 +154,12 @@ class RutinaController extends Controller
                     ->update(['estado' => 'Finalizado']);
             }
 
+            $eraBorrador = $rutina->estado === 'Inactivo';
             $rutina->update($datos);
+
+            if ($estadoFinal === 'Activo' && $eraBorrador) {
+                $this->responderSolicitudesRutina((int) $clienteFinal);
+            }
 
             if (is_array($detalles)) {
                 $rutina->detalles()->delete();
@@ -174,6 +184,21 @@ class RutinaController extends Controller
         $query = Rutina::where('id_rutina', $id);
         if ($idEntrenador = $this->idEntrenadorActual($request)) $query->where('id_entrenador', $idEntrenador);
         return $query->firstOrFail();
+    }
+
+    private function responderSolicitudesRutina(int $idCliente): void
+    {
+        // La solicitud la creó el socio desde su pantalla Entrenar.
+        // Responderla solo al publicarse una rutina, nunca al guardar un borrador.
+        SolicitudSoporte::query()
+            ->where('id_cliente', $idCliente)
+            ->where('estado', 'Pendiente')
+            ->whereRaw('LOWER(asunto) LIKE ?', ['%rutina%'])
+            ->update([
+                'estado' => 'Respondido',
+                'respuesta' => 'Tu entrenador publicó una rutina para ti. Puedes revisar los ejercicios en Mis rutinas.',
+                'fecha_respuesta' => now(),
+            ]);
     }
 
     private function validarEntrenadorActivo(int $idEntrenador): void
