@@ -606,9 +606,11 @@
    TABLET / LAPTOP PEQUEÑA
    ========================= */
 @media (min-width: 900px) and (max-width:1199px){
-  .member-page .mallqui-apex-menu button{font-size:10px}
-  .member-page .member-desktop-actions button{font-size:9px}
+  /* Antes el menú medía entre 9 y 10 px y resultaba difícil de leer. */
+  .member-page .mallqui-apex-menu button{font-size:13px!important;min-height:44px}
+  .member-page .member-desktop-actions button{font-size:13px!important;min-height:44px}
   .member-page .member-page-context h2{font-size:30px}
+  .member-page :is(.member-form input,.member-form select,.member-form textarea){font-size:14px;min-height:44px}
   .admin-shell .admin-content{padding:22px}
   .admin-shell .admin-title-block h1{font-size:29px}
 }
