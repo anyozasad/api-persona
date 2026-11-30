@@ -348,7 +348,7 @@ try {
     }
   });
 
-  await paso('Inicio muestra un solo aviso compacto para integridad de cajas y ventas',async()=>{
+  await paso('Inicio no confunde al socio con mantenimiento legacy y Configuración conserva la reparación',async()=>{
     let consultado=0;
     await page.route('**/api/estado-sistema**',async ruta=>{
       consultado++;
@@ -363,21 +363,28 @@ try {
     });
     try{
       await page.goto(base+'/admin',{waitUntil:'domcontentloaded'});
-      const diagnostico=page.locator('.mg-diagnostic-compact');
-      await diagnostico.waitFor({timeout:15000});
-      assert.ok(consultado>0);
+      await page.locator('.mg-efsrt-dashboard').waitFor({timeout:18000});
+      // Inicio sigue mostrando KPI reales. No abrir un aviso de mantenimiento
+      // cuando MySQL responde y solo quedan alias históricos por normalizar.
+      await page.waitForFunction(()=>document.querySelectorAll('.mg-efsrt-dashboard').length>0);
+      assert.ok(consultado>0,'La prueba debe consultar el estado operativo.');
+      assert.equal(await page.locator('.mg-operational-diagnostic').count(),0,
+        'Inicio debe quedar libre de avisos no bloqueantes de columnas históricas.');
       assert.equal(await page.locator('.mg-efsrt-connection').count(),0,
-        'No duplicar el mismo estado con una segunda etiqueta en el hero.');
-      assert.equal(await page.locator('.mg-operational-diagnostic').count(),1);
-      const texto=await diagnostico.innerText();
-      assert.match(texto,/Datos por sincronizar/);
-      assert.doesNotMatch(texto,/Esquema MySQL incompleto/);
-      assert.match(texto,/MySQL funciona/);
-      assert.equal(await diagnostico.locator('details[open]').count(),0,
-        'Los detalles técnicos deben permanecer plegados.');
-      await diagnostico.getByRole('button',{name:'Corregir y verificar'}).waitFor();
+        'No duplicar el estado como una segunda insignia.');
+
+      await page.goto(base+'/admin?modulo=configuracion',{waitUntil:'domcontentloaded'});
+      const mantenimiento=page.locator('.config-maintenance');
+      await mantenimiento.waitFor({timeout:20000});
+      await page.getByText(/datos antiguos por revisar/i).first().waitFor({timeout:16000});
+      assert.equal(await mantenimiento.locator('.config-maintenance-body').isVisible(),false,
+        'Los detalles de respaldo SQL solo deben abrirse a petición del administrador.');
+      await mantenimiento.locator('summary').click();
+      assert.equal(await mantenimiento.locator('.config-maintenance-body').isVisible(),true);
+      await mantenimiento.getByRole('button',{name:'Comprobar tablas'}).waitFor();
+      await mantenimiento.getByRole('button',{name:'Respaldar y reparar'}).waitFor();
       await page.screenshot({
-        path:'evidencias-dashboard/44_Aviso_MySQL_compacto_sin_duplicados.png',
+        path:'evidencias-dashboard/44_Mantenimiento_MySQL_en_Configuracion.png',
         fullPage:true,animations:'disabled'
       });
     }finally{
