@@ -4076,7 +4076,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
 
   proximaFechaClaseISO(c:any):string{
     const dia=this.diaSemanaClaseNumero(c?.dia_semana);
-    if(dia<0)return localDateIso();
+    if(dia<0)return '';
 
     const ahora=new Date();
     const fecha=new Date(ahora.getFullYear(),ahora.getMonth(),ahora.getDate());
@@ -4122,18 +4122,56 @@ export class UsuarioComponent implements OnInit, OnDestroy {
 
   reservarProximaClase(c:any):void{
     const fecha=this.proximaFechaClaseISO(c);
+    if(!fecha){
+      this.error='La clase no tiene un día válido configurado. Consulta al gimnasio antes de reservar.';
+      return;
+    }
     this.fechasReserva[c.id_clase]=fecha;
     this.reservar(c);
   }
 
   reservar(c:any){
     if(this.reservaCreandoId)return;
-    const f=this.fechasReserva[c.id_clase];
-    if(!f){this.error='Selecciona una fecha para la clase.';return;}
-    if(hasDuplicateReservation(this.reservas,c?.id_clase,f)){this.error='Ya tienes una reserva activa para esa clase y fecha.';return;}
-    this.reservaCreandoId=Number(c.id_clase);
+    const idClase=Number(c?.id_clase||0);
+    if(!Number.isInteger(idClase) || idClase<1){
+      this.error='La clase seleccionada no es válida.';
+      return;
+    }
+    const f=String(this.fechasReserva[idClase]||'').trim();
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(f)){
+      this.error='Selecciona una fecha válida para la clase.';
+      return;
+    }
+    const fechaClase=parseLocalDate(f);
+    if(!fechaClase || localDateIso(fechaClase)!==f || f<localDateIso()){
+      this.error='Selecciona una fecha de hoy en adelante.';
+      return;
+    }
+    const dia=this.diaSemanaClaseNumero(c?.dia_semana);
+    if(dia<0 || fechaClase.getDay()!==dia){
+      this.error='La fecha no coincide con el día programado para esta clase.';
+      return;
+    }
+    if(f===localDateIso()){
+      const hora=String(c?.hora_inicio||'').slice(0,5).split(':').map(Number);
+      if(hora.length!==2 || !Number.isFinite(hora[0]) || !Number.isFinite(hora[1])){
+        this.error='La clase no tiene un horario válido configurado.';
+        return;
+      }
+      const inicio=new Date(fechaClase);
+      inicio.setHours(hora[0],hora[1],0,0);
+      if(inicio.getTime()<=Date.now()){
+        this.error='La clase de hoy ya comenzó. Elige la próxima fecha disponible.';
+        return;
+      }
+    }
+    if(hasDuplicateReservation(this.reservas,idClase,f)){
+      this.error='Ya tienes una reserva activa para esa clase y fecha.';
+      return;
+    }
+    this.reservaCreandoId=idClase;
     this.error='';
-    this.api.reservarClase(c.id_clase,f).subscribe({
+    this.api.reservarClase(idClase,f).subscribe({
       next:r=>{
         this.reservaCreandoId=0;
         this.ok(r.mensaje||'Reserva creada');
