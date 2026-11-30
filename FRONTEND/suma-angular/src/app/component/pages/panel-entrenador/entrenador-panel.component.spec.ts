@@ -264,4 +264,19 @@ describe('Portal Entrenador - funcionalidad real y acceso seguro', () => {
     expect(component.error).toContain('vinculada');
   });
 
+  it('ordena agenda por próxima fecha y oculta clases inactivas', () => {
+    const dias=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+    const hoy=new Date();
+    component.clases=[
+      {id_clase:3,nombre:'Tercera',dia_semana:dias[(hoy.getDay()+3)%7],
+       hora_inicio:'10:00:00',estado:'Activo'},
+      {id_clase:2,nombre:'Inactiva',dia_semana:dias[(hoy.getDay()+2)%7],
+       hora_inicio:'10:00:00',estado:'Inactivo'},
+      {id_clase:1,nombre:'Mañana',dia_semana:dias[(hoy.getDay()+1)%7],
+       hora_inicio:'10:00:00',estado:'Activo'}
+    ];
+    expect(component.proximasClases.map(c=>c.id_clase)).toEqual([1,3]);
+    expect(component.proximasClases[0].fechaProxima).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+  });
+
 });
