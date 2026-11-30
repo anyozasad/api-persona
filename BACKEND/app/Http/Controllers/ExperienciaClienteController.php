@@ -490,7 +490,7 @@ class ExperienciaClienteController extends Controller
 
         $reservaProxima = Reserva::with('clase')
             ->where('id_cliente', $cliente->id_cliente)
-            ->where('estado', 'Reservada')
+            ->whereIn('estado', ['Reservada', 'Confirmada'])
             ->whereBetween('fecha_clase', [today(), today()->copy()->addDays(2)])
             ->orderBy('fecha_clase')
             ->first();
