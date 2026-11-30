@@ -1153,6 +1153,49 @@ try {
       assert.equal(autenticado?.usuario?.rol,'Cliente','La sesión debe tener rol Cliente.');
       assert.equal(Number(autenticado?.usuario?.id_cliente),Number(datos.cliente.id_cliente),
         'El portal debe usar la ficha creada por administración.');
+      // Probar los botones del cliente como persona real, no solo el token.
+      await clientePage.locator('.mallqui-apex-home').waitFor({timeout:25000});
+      const secciones=['Entrenar','Rutina','Clases','Membresía','Inicio'];
+      const destinos=['casa','rutinas','clases','pagos','inicio'];
+      for(let i=0;i<secciones.length;i++){
+        await clientePage.locator('.mallqui-apex-menu').getByRole('button',{name:secciones[i],exact:true}).click();
+        await clientePage.waitForFunction(modulo=>
+          new URLSearchParams(location.search).get('modulo')===modulo,
+          destinos[i],{timeout:15000});
+        assert.ok(await clientePage.locator('.member-main').isVisible(),
+          'La navegación del socio no abrió '+secciones[i]);
+      }
+
+      // Guardar un dato desde el botón y confirmar que persiste después de F5.
+      await clientePage.locator('.mallqui-apex-profile').click();
+      const perfil=clientePage.locator('.profile-edit-card form');
+      await perfil.locator('input[name=telefono]').waitFor({timeout:15000});
+      await perfil.locator('input[name=telefono]').fill('912345678');
+      const guardando=clientePage.waitForResponse(r=>
+        /\/api\/mi-cuenta\/perfil$/.test(new URL(r.url()).pathname) &&
+        r.request().method()==='PUT',{timeout:25000});
+      await perfil.getByRole('button',{name:/Guardar cambios/}).click();
+      const guardado=await guardando;
+      assert.equal(guardado.status(),200,'El perfil del socio no se guardó en MySQL.');
+      await clientePage.reload({waitUntil:'domcontentloaded'});
+      await clientePage.locator('.profile-edit-card input[name=telefono]').waitFor({timeout:25000});
+      assert.equal(await clientePage.locator('.profile-edit-card input[name=telefono]').inputValue(),
+        '912345678','El perfil perdió el teléfono después de F5.');
+
+      // La interfaz móvil conserva solo los cinco accesos principales.
+      await clientePage.setViewportSize({width:390,height:844});
+      const movil=clientePage.locator('.member-mobile-bottom-nav');
+      await movil.waitFor({timeout:12000});
+      assert.equal(await movil.locator('button').count(),5);
+      await movil.getByRole('button',{name:/Clases/}).click();
+      await clientePage.locator('.classes-live-page').waitFor({timeout:15000});
+      await movil.getByRole('button',{name:/Cuenta/}).click();
+      await clientePage.locator('.member-mobile-menu-grid').first().waitFor({timeout:12000});
+      await clientePage.screenshot({path:'evidencias-dashboard/16b_Portal_cliente_movil_navegacion.png',
+        fullPage:true,animations:'disabled'});
+      await clientePage.setViewportSize({width:1280,height:800});
+      await clientePage.locator('.mallqui-apex-menu').getByRole('button',{name:'Inicio',exact:true}).click();
+      await clientePage.locator('.mallqui-apex-home').waitFor({timeout:15000});
       await clientePage.screenshot({path:'evidencias-dashboard/16_Portal_cliente_nuevo_real.png',
         fullPage:true,animations:'disabled'});
     }finally{
