@@ -175,4 +175,17 @@ describe('GymApiService - integridad de datos entre administrador y cliente', ()
     http.expectNone(req => req.method==='GET' && req.url!==urlPortal);
   });
 
+  it('detiene el portal del entrenador cuando no hay ficha vinculada aunque otros modulos respondan', () => {
+    let error: any;
+    servicio.cargarPortalEntrenador().subscribe({error: e => error=e});
+    const peticiones=http.match(req=>req.method==='GET' && req.url.startsWith('/api/mi-entrenador/'));
+    expect(peticiones.length).toBe(5);
+    peticiones.filter(req=>!req.request.url.endsWith('/resumen')).forEach(req=>req.flush([]));
+    peticiones.find(req=>req.request.url.endsWith('/resumen'))!.flush(
+      {message:'No existe un entrenador asociado a esta cuenta.'},
+      {status:404,statusText:'Not Found'}
+    );
+    expect(error?.status).toBe(404);
+  });
+
 });
