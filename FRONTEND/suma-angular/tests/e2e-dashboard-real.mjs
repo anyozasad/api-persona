@@ -1394,7 +1394,10 @@ try {
       // Al pulsar F5 el formulario vuelve a no tener rutina seleccionada.
       // Seleccionarla explícitamente es el mismo paso que sigue el usuario.
       const opcionRutina=coach.locator('select[name=dr] option').filter({hasText:nombreRutina});
-      await opcionRutina.waitFor({timeout:15000});
+      // Los <option> nativos están adjuntos al DOM pero Chromium puede
+      // considerarlos ocultos hasta abrir el <select>; exigir visible
+      // generaba un falso fallo de 15 segundos en el flujo de rutinas.
+      await opcionRutina.waitFor({state:'attached',timeout:15000});
       const valorRutina=await opcionRutina.getAttribute('value');
       assert.ok(valorRutina,'La rutina guardada debe aparecer en el selector.');
       await coach.locator('select[name=dr]').selectOption(valorRutina);
