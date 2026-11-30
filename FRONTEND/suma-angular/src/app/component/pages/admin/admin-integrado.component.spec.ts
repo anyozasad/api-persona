@@ -110,14 +110,12 @@ describe('AdminIntegradoComponent - pruebas funcionales del dashboard', () => {
     expect(template).toBeTruthy();
     // Estado y acciones deben estar en un único bloque consultable,
     // sin ejecutar reparaciones solo por abrir Configuración.
-    const source = AdminIntegradoComponent.toString();
     expect(component.estadoConfiguracionTexto).toBe('Conexión sin verificar');
     expect(component.soloDatosLegacyConfiguracion).toBeFalse();
     component.configDisponible = true;
     component.configEstado = {api:true,mysql:true,operativo:false,faltantes:['integridad:ventas']};
     expect(component.soloDatosLegacyConfiguracion).toBeTrue();
     expect(component.estadoConfiguracionTexto).toContain('datos antiguos por revisar');
-    expect(source.length).toBeGreaterThan(0);
   });
 
   it('Membresías muestra solo los tres planes publicados en la pantalla principal', () => {
