@@ -44,7 +44,12 @@ export class GymApiService {
     return this.http.get<any>('/api/mi-cuenta/portal').pipe(
       timeout(30000),
       catchError((error: any) => {
-        if (Number(error?.status) === 404 || Number(error?.status) === 405) {
+        // Un 404 del controlador puede indicar que la cuenta no tiene
+        // ficha de cliente; no es una ruta antigua. En ese caso evitar
+        // doce consultas adicionales que solo duplican el error.
+        const detalle = String(error?.error?.mensaje || error?.error?.message || '');
+        const clienteSinVinculo = /cliente asociado a tu cuenta/i.test(detalle);
+        if ((Number(error?.status) === 404 || Number(error?.status) === 405) && !clienteSinVinculo) {
           return this.cargarPortalClienteLegacy();
         }
         return throwError(() => error);
