@@ -98,6 +98,32 @@ describe('AdminIntegradoComponent - pruebas funcionales del dashboard', () => {
     expect(component.diagnosticoMysql.base_datos).toBe('gym_system');
   });
 
+  it('Membresías muestra solo los tres planes publicados en la pantalla principal', () => {
+    component.membresiasDisponibles=[
+      {id_membresia:4,nombre:'Plan Dummy 10',duracion_meses:10,precio:231,estado:'Activo'},
+      {id_membresia:5,nombre:'Promoción 3 meses',duracion_meses:3,precio:150,estado:'Activo'},
+      {id_membresia:2,nombre:'Mensualidad 1 mes',duracion_meses:1,precio:80,estado:'Activo'},
+      {id_membresia:3,nombre:'Promoción 2 meses',duracion_meses:2,precio:120,estado:'Activo'},
+      {id_membresia:6,nombre:'Plan Dummy 1',duracion_meses:11,precio:194,estado:'Activo'}
+    ];
+    expect(component.planesOfertaPrincipal.map(p=>p.nombre)).toEqual([
+      'Mensualidad 1 mes','Promoción 2 meses','Promoción 3 meses'
+    ]);
+    // Solo filtra el formulario: los datos y las contrataciones antiguas no se borran.
+    expect(component.membresiasDisponibles.length).toBe(5);
+  });
+
+  it('Membresías impide contratar un plan Dummy oculto sin modificar MySQL', () => {
+    component.membresiasDisponibles=[
+      {id_membresia:7,nombre:'Plan Dummy 9',duracion_meses:10,precio:224,estado:'Activo'},
+      {id_membresia:2,nombre:'Mensualidad 1 mes',duracion_meses:1,precio:80,estado:'Activo'}
+    ];
+    component.membresiaForm={id_cliente:10,id_membresia:7,metodo_pago:'Yape',numero_operacion:'123456'};
+    component.contratarMembresia();
+    expect(component.error).toContain('tres planes publicados');
+    expect(component.planesOfertaPrincipal.length).toBe(1);
+  });
+
   it('Planes no guarda si el nombre dice 2 meses pero la duración dice 1', () => {
     component.planForm={nombre:'Promoción 2 meses',duracion_meses:1,precio:85.50,
       descripcion:'',beneficios_texto:'',permite_reservas:true,estado:'Activo'};
