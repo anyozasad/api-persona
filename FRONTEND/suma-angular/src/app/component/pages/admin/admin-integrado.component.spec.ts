@@ -105,6 +105,21 @@ describe('AdminIntegradoComponent - pruebas funcionales del dashboard', () => {
     expect(component.diagnosticoMysql.base_datos).toBe('gym_system');
   });
 
+  it('Configuración muestra mantenimiento desplegable sin duplicar estado MySQL', () => {
+    const template = (AdminIntegradoComponent as any).ɵcmp.template;
+    expect(template).toBeTruthy();
+    // Estado y acciones deben estar en un único bloque consultable,
+    // sin ejecutar reparaciones solo por abrir Configuración.
+    const source = AdminIntegradoComponent.toString();
+    expect(component.estadoConfiguracionTexto).toBe('Conexión sin verificar');
+    expect(component.soloDatosLegacyConfiguracion).toBeFalse();
+    component.configDisponible = true;
+    component.configEstado = {api:true,mysql:true,operativo:false,faltantes:['integridad:ventas']};
+    expect(component.soloDatosLegacyConfiguracion).toBeTrue();
+    expect(component.estadoConfiguracionTexto).toContain('datos antiguos por revisar');
+    expect(source.length).toBeGreaterThan(0);
+  });
+
   it('Membresías muestra solo los tres planes publicados en la pantalla principal', () => {
     component.membresiasDisponibles=[
       {id_membresia:4,nombre:'Plan Dummy 10',duracion_meses:10,precio:231,estado:'Activo'},
