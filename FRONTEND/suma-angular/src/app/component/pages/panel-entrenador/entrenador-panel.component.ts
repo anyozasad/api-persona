@@ -44,7 +44,7 @@ export class EntrenadorPanelComponent implements OnInit {
   private nuevaRutina() {
     return {
       id_cliente: 0, id_entrenador: 0, nombre_rutina: '', objetivo: '',
-      descripcion: '', fecha_inicio: this.fechaLocal(), fecha_fin: '', estado: 'Activo'
+      descripcion: '', fecha_inicio: this.fechaLocal(), fecha_fin: '', estado: 'Inactivo'
     };
   }
 
@@ -75,6 +75,7 @@ export class EntrenadorPanelComponent implements OnInit {
   }
   get reservasFiltradas(): any[] {
     return this.reservas.filter(r => this.filtroReservas === 'Todas'
+      || (this.filtroReservas === 'Reservada' && ['Reservada','Confirmada'].includes(String(r.estado)))
       || String(r.estado || '') === this.filtroReservas);
   }
   get hayErrorCritico(): boolean {
@@ -86,7 +87,7 @@ export class EntrenadorPanelComponent implements OnInit {
   }
 
   cargar(): void {
-    if (this.cargando) return;
+    if (this.cargando || this.guardandoRutina || this.guardandoEjercicio || this.actualizandoReservaId) return;
     this.cargando = true;
     this.error = '';
     this.api.cargarPortalEntrenador().subscribe({
@@ -139,7 +140,9 @@ export class EntrenadorPanelComponent implements OnInit {
       descripcion: String(this.rutinaForm.descripcion || '').trim(),
       fecha_inicio: String(this.rutinaForm.fecha_inicio || '').trim(),
       fecha_fin: String(this.rutinaForm.fecha_fin || '').trim() || null,
-      estado: String(this.rutinaForm.estado || 'Activo')
+      // Las rutinas nuevas son borradores hasta tener ejercicios: no reemplazan
+      // inmediatamente la rutina activa del socio.
+      estado: this.rutinaEditandoId ? String(this.rutinaForm.estado || 'Inactivo') : 'Inactivo'
     };
     if (!datos.id_entrenador) {
       this.error = 'No se pudo verificar tu cuenta de entrenador. Actualiza el panel antes de guardar.';
@@ -173,7 +176,7 @@ export class EntrenadorPanelComponent implements OnInit {
         const id = Number(r?.id_rutina || this.rutinaEditandoId || 0);
         this.cancelarEdicionRutina();
         if (id) this.detalleForm.id_rutina = id;
-        this.ok(eraEdicion ? 'Rutina guardada en el servidor' : 'Rutina registrada en el servidor');
+        this.ok(eraEdicion ? 'Cambios de la rutina guardados en MySQL' : 'Borrador guardado. Añade ejercicios y después activa la rutina para el socio.');
         this.cargar();
       },
       error: e => { this.guardandoRutina = false; this.error = this.err(e); }
@@ -204,6 +207,31 @@ export class EntrenadorPanelComponent implements OnInit {
     };
   }
 
+  activarRutina(r: any): void {
+    const id=Number(r?.id_rutina||0);
+    if (this.guardandoRutina || this.cargando || !id || this.hayErrorCritico) return;
+    if (!this.rutinas.some(x=>Number(x.id_rutina)===id && Number(x.id_entrenador)===Number(this.resumen?.entrenador?.id_entrenador))) {
+      this.error='La rutina no está asignada a tu cuenta de entrenador.';
+      return;
+    }
+    if (r.estado==='Activo') return;
+    if (r.estado==='Finalizado') {
+      this.error='Una rutina finalizada es historial. Crea un nuevo borrador para el socio.';
+      return;
+    }
+    if (!Array.isArray(r.detalles) || r.detalles.length===0) {
+      this.error='Primero añade al menos un ejercicio para activar esta rutina.';
+      return;
+    }
+    if (!confirm('¿Activar esta rutina para el socio? Reemplazará su rutina activa anterior.')) return;
+    this.guardandoRutina=true;
+    this.error='';
+    this.api.actualizarRutina(id,{estado:'Activo'}).subscribe({
+      next:()=>{this.guardandoRutina=false;this.ok('Rutina activada para el socio');this.cargar();},
+      error:e=>{this.guardandoRutina=false;this.error=this.err(e);}
+    });
+  }
+
   finalizarRutina(r: any): void {
     if (this.guardandoRutina || !r?.id_rutina || r?.estado !== 'Activo') return;
     if (!confirm('¿Finalizar esta rutina? Se conservará su historial.')) return;
@@ -230,8 +258,14 @@ export class EntrenadorPanelComponent implements OnInit {
       descanso_segundos: Number(this.detalleForm.descanso_segundos),
       observaciones: String(this.detalleForm.observaciones || '').trim()
     };
-    if (!this.rutinas.some(r => Number(r.id_rutina) === datos.id_rutina)) {
+    const rutinaDestino=this.rutinas.find(r=>Number(r.id_rutina)===datos.id_rutina
+      && Number(r.id_entrenador)===Number(this.resumen?.entrenador?.id_entrenador));
+    if (!rutinaDestino) {
       this.error = 'Selecciona una rutina que esté registrada y sea tuya.';
+      return;
+    }
+    if (rutinaDestino.estado==='Finalizado') {
+      this.error='Esta rutina ya finalizó. Sus ejercicios forman parte del historial.';
       return;
     }
     if (!datos.ejercicio || datos.ejercicio.length > 150
@@ -262,6 +296,11 @@ export class EntrenadorPanelComponent implements OnInit {
 
   editarEjercicio(d: any): void {
     if (this.guardandoEjercicio) return;
+    const rutina=this.rutinas.find(r=>Number(r.id_rutina)===Number(d?.id_rutina));
+    if (!rutina || rutina.estado==='Finalizado') {
+      this.error='No puedes editar ejercicios de una rutina finalizada o ajena.';
+      return;
+    }
     this.detalleEditandoId = Number(d?.id_detalle_rutina || 0);
     this.detalleForm = {
       id_rutina: Number(d?.id_rutina || 0),
@@ -282,6 +321,15 @@ export class EntrenadorPanelComponent implements OnInit {
 
   eliminarEjercicio(d: any): void {
     if (this.guardandoEjercicio || !d?.id_detalle_rutina) return;
+    const rutina=this.rutinas.find(r=>Number(r.id_rutina)===Number(d?.id_rutina));
+    if (!rutina || rutina.estado==='Finalizado') {
+      this.error='No puedes eliminar ejercicios del historial de rutinas.';
+      return;
+    }
+    if (rutina.estado==='Activo' && (rutina.detalles?.length||0)<=1) {
+      this.error='No puedes dejar una rutina activa sin ejercicios. Añade otro o finaliza la rutina primero.';
+      return;
+    }
     if (!confirm('¿Eliminar este ejercicio? La rutina se conservará.')) return;
     this.guardandoEjercicio = true;
     this.api.eliminarDetalleRutina(Number(d.id_detalle_rutina)).subscribe({
