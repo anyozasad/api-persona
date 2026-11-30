@@ -170,3 +170,58 @@ button:disabled{opacity:.55;cursor:not-allowed!important}
 @media(prefers-reduced-motion:reduce){
  .trainer-menu button{transition:none}
 }
+
+/* Ajustes de legibilidad y responsive: conserva el diseño verde y blanco existente. */
+.trainer-page :is(.trainer-card,.trainer-routine,.trainer-class-card){overflow-wrap:anywhere}
+.trainer-page :is(button,input,select,textarea){max-width:100%}
+.trainer-page :is(.trainer-primary,.trainer-secondary,.trainer-danger,.trainer-refresh){
+  line-height:1.35;white-space:normal;text-align:center
+}
+.trainer-page .trainer-form-hint{
+  display:block;overflow-wrap:anywhere;line-height:1.55
+}
+.trainer-page .trainer-routine-bottom .trainer-primary{
+  background:#b6e75d;color:#21330f
+}
+.trainer-page .trainer-search :is(input,select){
+  font-size:14px;line-height:1.4
+}
+.trainer-page .trainer-table-wrap td .trainer-actions{min-width:0}
+.trainer-page .trainer-table-wrap td .trainer-actions button{
+  min-height:44px
+}
+.trainer-page .trainer-section-head p{font-size:14px;line-height:1.6}
+.trainer-page .trainer-exercises small{font-size:13px}
+.trainer-page .trainer-action-list small{font-size:13px}
+.trainer-page .trainer-actions>small{font-size:12px;color:#60765f;line-height:1.5}
+.trainer-page :is(.trainer-empty,.trainer-alert,.trainer-toast){
+  overflow-wrap:anywhere
+}
+@media(max-width:980px){
+  .trainer-page .trainer-menu{scrollbar-width:thin;scroll-padding-inline:12px}
+  .trainer-page .trainer-menu button{font-size:14px;min-height:46px}
+  .trainer-page .trainer-menu button.active{box-shadow:inset 0 -3px #b6e75d}
+  .trainer-page .trainer-content{max-width:100%;overflow-x:clip}
+}
+@media(max-width:720px){
+  .trainer-page .trainer-table-wrap td{grid-template-columns:78px minmax(0,1fr)}
+  .trainer-page .trainer-table-wrap td[data-label="Acciones"]{
+    grid-template-columns:1fr;gap:7px
+  }
+  .trainer-page .trainer-table-wrap td[data-label="Acciones"]::before{
+    display:block
+  }
+  .trainer-page .trainer-routine-bottom{display:grid;grid-template-columns:1fr}
+  .trainer-page .trainer-routine-bottom>button{width:100%;justify-content:center}
+  .trainer-page .trainer-exercises li>div:first-child{min-width:0;width:100%}
+  .trainer-page .trainer-exercises .trainer-actions{width:100%}
+  .trainer-page .trainer-exercises .trainer-actions>button{flex:1 1 120px}
+}
+@media(max-width:480px){
+  .trainer-page .trainer-menu{margin-inline:-3px}
+  .trainer-page .trainer-menu button{font-size:13px;padding-inline:12px}
+  .trainer-page .trainer-brand{min-width:0}
+  .trainer-page .trainer-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .trainer-page .trainer-kpis article{min-width:0}
+  .trainer-page .trainer-kpis strong{font-size:clamp(22px,7vw,30px)}
+}
