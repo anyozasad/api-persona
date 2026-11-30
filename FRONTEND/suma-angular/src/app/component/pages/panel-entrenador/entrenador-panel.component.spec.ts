@@ -234,4 +234,23 @@ describe('Portal Entrenador - funcionalidad real y acceso seguro', () => {
     expect(component.error).toContain('finalizó');
   });
 
+  it('solo muestra Reintentar si falla una consulta, no cuando el formulario tiene errores', () => {
+    component.error='Selecciona un socio activo de la lista.';
+    expect(component.mostrarReintento).toBeFalse();
+    component.erroresModulos=['clientes'];
+    expect(component.mostrarReintento).toBeTrue();
+    component.erroresModulos=[];
+    component.error='No hay conexión con Laravel.';
+    expect(component.mostrarReintento).toBeTrue();
+  });
+
+  it('cambiar de sección conserva datos y selecciona una sola pantalla', () => {
+    component.cambiar('clases');
+    expect(component.seccion).toBe('clases');
+    expect(component.clases.length).toBe(1);
+    component.cambiar('reservas');
+    expect(component.seccion).toBe('reservas');
+    expect(component.reservas.length).toBe(1);
+  });
+
 });
