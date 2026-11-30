@@ -6,7 +6,7 @@ describe('Portal del cliente - sincronización real con MySQL', () => {
   let api: jasmine.SpyObj<any>;
 
   beforeEach(() => {
-    api = jasmine.createSpyObj('GymApiService', ['actualizarPerfilCliente']);
+    api = jasmine.createSpyObj('GymApiService', ['actualizarPerfilCliente', 'cargarPortalCliente', 'cancelarReserva']);
     component = new UsuarioComponent(api, {} as any, {} as any, {} as any);
     component.perfil = {
       nombres: 'Socio',
@@ -113,6 +113,52 @@ describe('Portal del cliente - sincronización real con MySQL', () => {
     expect(component.planesRenovacion.map((x: any) => x.nombre)).toEqual([
       'Mensualidad 1 mes', 'Premium'
     ]);
+  });
+
+  it('muestra solo los tres planes de 1, 2 y 3 meses confirmados en MySQL', () => {
+    component.membresiasDisponibles = [
+      {id_membresia:1,nombre:'Mensual',precio:80,duracion_meses:1,estado:'Activo'},
+      {id_membresia:2,nombre:'Promoción 2 meses',precio:120,duracion_meses:2,estado:'Activo'},
+      {id_membresia:3,nombre:'Promoción 3 meses',precio:150,duracion_meses:3,estado:'Activo'},
+      {id_membresia:4,nombre:'Plan anual',precio:900,duracion_meses:12,estado:'Activo'},
+      {id_membresia:5,nombre:'Duplicado mensual',precio:70,duracion_meses:1,estado:'Activo'}
+    ];
+    expect(component.planesRenovacion.map((p:any)=>p.id_membresia)).toEqual([1,2,3]);
+  });
+
+  it('repite la consulta cuando una operación termina mientras ya se estaba sincronizando', () => {
+    const primera = new Subject<any>();
+    api.cargarPortalCliente.and.returnValues(
+      primera.asObservable(),
+      of({erroresModulos:[],perfil:{nombres:'Socio'},reservas:[{id_reserva:7,estado:'Reservada'}]})
+    );
+    component.sincronizarDatosCliente(false);
+    component.sincronizarDatosCliente(false);
+    expect(api.cargarPortalCliente).toHaveBeenCalledTimes(1);
+
+    primera.next({erroresModulos:[],perfil:{nombres:'Socio'},reservas:[]});
+    primera.complete();
+
+    expect(api.cargarPortalCliente).toHaveBeenCalledTimes(2);
+    expect(component.reservas.length).toBe(1);
+    expect(component.actualizandoModulo).toBeFalse();
+  });
+
+  it('bloquea cancelaciones repetidas mientras Laravel guarda la reserva', () => {
+    const pendiente = new Subject<any>();
+    api.cancelarReserva.and.returnValue(pendiente.asObservable());
+    spyOn(window,'confirm').and.returnValue(true);
+    spyOn(component,'sincronizarDatosCliente').and.stub();
+
+    component.cancelarReserva({id_reserva:7});
+    component.cancelarReserva({id_reserva:7});
+    expect(api.cancelarReserva).toHaveBeenCalledTimes(1);
+    expect(component.reservaCancelandoId).toBe(7);
+
+    pendiente.next({mensaje:'Reserva cancelada'});
+    pendiente.complete();
+    expect(component.reservaCancelandoId).toBe(0);
+    expect(component.sincronizarDatosCliente).toHaveBeenCalledWith(false);
   });
 
   it('no permite enviar dos guardados de perfil en un clic repetido', () => {
