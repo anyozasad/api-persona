@@ -456,10 +456,12 @@ class GymSystemAdminController extends Controller
         abort_if($this->db->table('cajas')->where('estado','abierta')->exists(),422,'Ya existe una caja abierta.');
         $uid=$this->usuarioGymId($request);
         abort_if(!$uid,422,'No existe un usuario administrativo en gym_system.');
-        $id=$this->db->table('cajas')->insertGetId(['usuario_id'=>$uid,'monto_inicial'=>$d['monto_inicial'],'monto_final'=>0,'total_ventas'=>0,'total_gastos'=>0,'diferencia'=>0,'fecha_apertura'=>now(),'estado'=>'abierta']);
-        // Mantener los IDs compatibles con el esquema moderno en la misma operación.
-        $this->sincronizarAliasLegacy('cajas',(int)$id,['id_caja'=>$id,'id_usuario_apertura'=>$uid]);
-        return response()->json(['mensaje'=>'Caja abierta correctamente.','id_caja'=>$id],201);
+        return $this->db->transaction(function () use ($d, $uid) {
+            $id=$this->db->table('cajas')->insertGetId(['usuario_id'=>$uid,'monto_inicial'=>$d['monto_inicial'],'monto_final'=>0,'total_ventas'=>0,'total_gastos'=>0,'diferencia'=>0,'fecha_apertura'=>now(),'estado'=>'abierta']);
+            // Si falla la sincronización, no dejar una caja abierta a medias.
+            $this->sincronizarAliasLegacy('cajas',(int)$id,['id_caja'=>$id,'id_usuario_apertura'=>$uid]);
+            return response()->json(['mensaje'=>'Caja abierta correctamente.','id_caja'=>$id],201);
+        });
     }
 
     public function movimientoCaja(Request $request)
@@ -467,10 +469,12 @@ class GymSystemAdminController extends Controller
         $d=$request->validate(['tipo'=>'required|string|in:Ingreso,Egreso','origen'=>'nullable|string|max:50','descripcion'=>'required|string|max:255','monto'=>'required|numeric|min:0.01']);
         $c=$this->db->table('cajas')->where('estado','abierta')->orderByDesc('id')->first();
         abort_if(!$c,422,'No hay una caja abierta.');
-        if($d['tipo']==='Egreso')$this->db->table('gastos')->insert(['descripcion'=>$d['descripcion'],'monto'=>$d['monto'],'fecha'=>today()->toDateString(),'estado'=>'creado']);
-        $id=$this->db->table('movimientos_caja')->insertGetId(['caja_id'=>$c->id,'tipo'=>$d['tipo'],'origen'=>$d['origen']??'Manual','descripcion'=>$d['descripcion'],'monto'=>$d['monto'],'fecha_movimiento'=>now(),'estado'=>'Registrado']);
-        $this->sincronizarAliasLegacy('movimientos_caja',(int)$id,['id_movimiento'=>$id,'id_caja'=>$c->id]);
-        return response()->json(['mensaje'=>'Movimiento registrado.','id_movimiento'=>$id],201);
+        return $this->db->transaction(function () use ($d, $c) {
+            if($d['tipo']==='Egreso')$this->db->table('gastos')->insert(['descripcion'=>$d['descripcion'],'monto'=>$d['monto'],'fecha'=>today()->toDateString(),'estado'=>'creado']);
+            $id=$this->db->table('movimientos_caja')->insertGetId(['caja_id'=>$c->id,'tipo'=>$d['tipo'],'origen'=>$d['origen']??'Manual','descripcion'=>$d['descripcion'],'monto'=>$d['monto'],'fecha_movimiento'=>now(),'estado'=>'Registrado']);
+            $this->sincronizarAliasLegacy('movimientos_caja',(int)$id,['id_movimiento'=>$id,'id_caja'=>$c->id]);
+            return response()->json(['mensaje'=>'Movimiento registrado.','id_movimiento'=>$id],201);
+        });
     }
 
     public function cerrarCaja(Request $request)
