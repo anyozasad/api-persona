@@ -1989,21 +1989,8 @@ import {
     .member-page .mallqui-wellbeing-head h2{margin:0;color:#fff;font-size:38px;line-height:1;letter-spacing:-1.3px}
     .member-page .mallqui-wellbeing-head p{max-width:650px;margin:9px 0 0;color:#89939a;font-size:12px;line-height:1.55}
     .member-page .mallqui-wellbeing-head>b{padding:9px 12px;border:1px solid rgba(255,49,80,.28);background:rgba(255,49,80,.06);color:#ff647b;font-size:12px;letter-spacing:1px;white-space:nowrap}
-    .member-page .mallqui-wellbeing-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.09);border-left:1px solid rgba(255,255,255,.09)}
-    .member-page .mallqui-wellbeing-grid article{position:relative;min-height:310px;padding:24px 20px;border-right:1px solid rgba(255,255,255,.09);border-bottom:1px solid rgba(255,255,255,.09);background:#0f1316}
-    .member-page .mallqui-wellbeing-grid .wellbeing-index{position:absolute;top:16px;right:16px;color:#566168;font-size:12px;font-weight:950}
-    .member-page .mallqui-wellbeing-grid .wellbeing-icon{width:74px;height:74px;display:block;margin-bottom:22px;border:1px solid rgba(255,49,80,.30);background:#11161b;overflow:hidden;color:#ff3150;font-size:0;font-weight:950}
-    .member-page .mallqui-wellbeing-grid .wellbeing-photo img{width:100%;height:100%;display:block;object-fit:cover;object-position:center}
-    .member-page .mallqui-wellbeing-grid article>small{display:block;color:#ff5e75;font-size:12px;font-weight:950;letter-spacing:1.2px}
-    .member-page .mallqui-wellbeing-grid h3{margin:8px 0 9px;color:#fff;font-size:19px;line-height:1.05}
-    .member-page .mallqui-wellbeing-grid p{margin:0;color:#8b959c;font-size:12px;line-height:1.55}
-    .member-page .mallqui-wellbeing-grid button{position:absolute;left:20px;right:20px;bottom:20px;min-height:38px;padding:0 10px;border:1px solid rgba(255,49,80,.28);background:transparent;color:#ff6077;font-size:12px;font-weight:950;text-align:left;cursor:pointer}
-    .member-page .mallqui-wellbeing-grid button:hover{background:rgba(255,49,80,.08)}
-    .member-page .mallqui-wellbeing-grid button span{float:right;font-size:13px}
-    .member-page .mallqui-wellbeing-note{margin-top:18px;padding:18px 20px;border-left:3px solid #ff3150;background:#101418}
-    .member-page .mallqui-wellbeing-note>span{display:block;margin-bottom:6px;color:#ff3150;font-size:12px;font-weight:950;letter-spacing:1.4px}
-    .member-page .mallqui-wellbeing-note p{margin:0;color:#9aa3a9;font-size:12px;line-height:1.55}
-    .member-page .mallqui-wellbeing-note b{color:#fff}
+    /* Bienestar: estilos unificados en mallqui-member.css para evitar solapamientos. */
+
     .member-page .attendance-access-panel{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(280px,.6fr);gap:16px;margin:20px max(28px,2.2vw);padding:24px;border:1px solid rgba(255,255,255,.09);background:#0d1013;color:#fff}
     .member-page .attendance-access-copy>span,.member-page .attendance-how-title>span{display:block;color:#ff3150;font-size:12px;font-weight:950;letter-spacing:1.4px}
     .member-page .attendance-access-copy h2{margin:8px 0 6px;color:#fff;font-size:27px;letter-spacing:-.6px}
