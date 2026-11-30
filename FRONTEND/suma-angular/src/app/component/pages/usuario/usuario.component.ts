@@ -1264,7 +1264,10 @@ import {
                   <p>{{fecha(r.fecha_clase)}} · {{r.clase?.hora_inicio}}</p>
                 </div>
                 <em [class.cancelled]="r.estado!=='Reservada'">{{r.estado}}</em>
-                <button *ngIf="r.estado==='Reservada'" type="button" (click)="cancelarReserva(r)">Cancelar <span>→</span></button>
+                <button *ngIf="r.estado==='Reservada'" type="button" [disabled]="reservaCancelandoId!==0"
+                  (click)="cancelarReserva(r)">
+                  {{reservaCancelandoId===r.id_reserva ? 'Cancelando...' : 'Cancelar'}} <span>→</span>
+                </button>
               </article>
             </div>
 
@@ -2142,6 +2145,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   guardandoPerfil=false;
   guardandoSerieGym=false;
   reservaCreandoId=0;
+  reservaCancelandoId=0;
   avisosNoLeidos=0;
   mobileMenuAbierto=false;
   confirmandoSalida=false;
@@ -2212,6 +2216,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   private autoSyncPortal:any=null;
   private readonly autoSyncCadaMs=30000;
   private consultaPortalEnCurso=false;
+  private sincronizacionPendiente=false;
   private onWindowFocus=()=>this.sincronizarPortalAutomatico();
   private onVisibilityChange=()=>{ if(!document.hidden)this.sincronizarPortalAutomatico(); };
 
@@ -2349,7 +2354,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   }
 
   preseleccionarPlanActual():void{
-    if(Number(this.pagoForm?.id_membresia||0)>0)return;
+    if(this.planesRenovacion.some((m:any)=>Number(m.id_membresia)===Number(this.pagoForm?.id_membresia||0)))return;
 
     const idActual=Number(this.membresiaActual?.membresia?.id_membresia||this.membresiaActual?.id_membresia||0);
     const actual=this.planesRenovacion.find((m:any)=>Number(m?.id_membresia)===idActual);
@@ -2723,7 +2728,11 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   }
 
   sincronizarDatosCliente(mostrarAviso=true):void{
-    if(this.actualizandoModulo)return;
+    if(this.actualizandoModulo){
+      // No perder los cambios recién guardados mientras una consulta sigue activa.
+      this.sincronizacionPendiente=true;
+      return;
+    }
     this.actualizandoModulo=true;
     this.error='';
 
@@ -2744,15 +2753,23 @@ export class UsuarioComponent implements OnInit, OnDestroy {
         if(disponible('Compras')) this.compras=safeArray(r.compras);
         if(disponible('Productos')) this.productosDisponibles=this.normalizarProductosPortal(r.productos);
         this.preseleccionarPlanActual();
-        this.actualizandoModulo=false;
         if(mostrarAviso && !this.modulosConError.length)this.ok('Información actualizada');
         else if(mostrarAviso)this.ok('Se actualizaron los módulos disponibles. Revisa los pendientes.');
+        this.finalizarSincronizacionCliente();
       },
       error:e=>{
-        this.actualizandoModulo=false;
         this.error=this.errorApi(e);
+        this.finalizarSincronizacionCliente();
       }
     });
+  }
+
+  private finalizarSincronizacionCliente():void{
+    this.actualizandoModulo=false;
+    if(this.sincronizacionPendiente){
+      this.sincronizacionPendiente=false;
+      this.sincronizarDatosCliente(false);
+    }
   }
 
   irConfigCasa():void{
@@ -2810,16 +2827,18 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   }
 
   get planesRenovacion():any[]{
-    // El usuario debe ver TODOS los planes activos y válidos que registra el admin,
-    // no solo tres nombres escritos a mano.
-    return safeArray(this.membresiasDisponibles)
+    // Las mismas tres opciones de la pantalla pública, tomadas de MySQL.
+    // No inventar precios ni mostrar planes duplicados o inactivos.
+    const validos=safeArray(this.membresiasDisponibles)
       .filter((m:any)=>String(m?.estado||'Activo').trim().toLowerCase()==='activo')
       .filter((m:any)=>Number(m?.id_membresia)>0
         && String(m?.nombre||'').trim().length>0
         && Number.isFinite(Number(m?.precio)) && Number(m?.precio)>=0
-        && Number.isInteger(Number(m?.duracion_meses)) && Number(m?.duracion_meses)>0)
+        && [1,2,3].includes(Number(m?.duracion_meses)))
       .sort((a:any,b:any)=>Number(a.duracion_meses)-Number(b.duracion_meses)
-        || Number(a.precio)-Number(b.precio));
+        || Number(a.id_membresia)-Number(b.id_membresia));
+    return [1,2,3].map(meses=>validos.find((m:any)=>Number(m.duracion_meses)===meses))
+      .filter((m:any)=>Boolean(m));
   }
 
   nombrePlanNormalizado(plan:any):string{
@@ -2864,7 +2883,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
         const meses=Number(m?.duracion_meses||1);
         return `${meses} mes${meses===1?'':'es'} S/ ${Number(m?.precio||0).toFixed(0)}`;
       });
-    return opciones.length ? opciones.join(' · ') : '1 mes S/ 80 · 2 meses S/ 120 · 3 meses S/ 150';
+    return opciones.length ? opciones.join(' · ') : 'Consulta las mensualidades disponibles';
   }
 
   seleccionarPlanRenovacion(plan:any):void{
@@ -4099,13 +4118,20 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     });
   }
   cancelarReserva(r:any){
+    if(this.reservaCancelandoId || !Number(r?.id_reserva))return;
     if(!confirm('¿Cancelar esta reserva?'))return;
+    this.reservaCancelandoId=Number(r.id_reserva);
+    this.error='';
     this.api.cancelarReserva(r.id_reserva).subscribe({
       next:x=>{
-        this.ok(x.mensaje||'Reserva cancelada');
+        this.reservaCancelandoId=0;
+        this.ok(x?.mensaje||'Reserva cancelada');
         this.sincronizarDatosCliente(false);
       },
-      error:e=>this.error=this.errorApi(e)
+      error:e=>{
+        this.reservaCancelandoId=0;
+        this.error=this.errorApi(e);
+      }
     });
   }
   cargarReservas(){
