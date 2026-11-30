@@ -131,7 +131,9 @@ button:disabled{opacity:.55;cursor:not-allowed!important}
  .brand img{height:44px;width:44px}
  .trainer-menu{display:flex;overflow-x:auto;gap:6px;padding-bottom:4px}
  .trainer-menu button{white-space:nowrap;width:auto;min-height:44px;flex:none;padding:9px 13px;font-size:13px}
- .trainer-sidebar-bottom{display:none}
+ .trainer-sidebar-bottom{display:flex;align-items:center;justify-content:flex-end;gap:9px;margin-top:0}
+ .trainer-sidebar-bottom .trainer-role{display:none}
+ .trainer-sidebar-bottom .logout{width:auto;min-height:43px;padding:9px 14px;font-size:13px}
  .trainer-content{padding:22px clamp(14px,3vw,28px) 40px}
 }
 @media(max-width:720px){
