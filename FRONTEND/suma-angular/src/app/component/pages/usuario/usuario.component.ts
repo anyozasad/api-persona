@@ -1188,8 +1188,11 @@ import {
                 <div class="classes-live-card-bottom">
                   <span *ngIf="claseAfinObjetivo(c)">Coincide con tu objetivo: {{enfoqueInicioSeleccionado}}</span>
                   <span *ngIf="!claseAfinObjetivo(c)">Horario calculado automáticamente</span>
-                  <button type="button" (click)="reservarProximaClase(c)" [disabled]="reservaCreandoId>0 || modulosConError.includes('Reservas')">
-                    {{reservaCreandoId===c.id_clase ? 'Reservando...' : 'Reservar'}} <b>→</b>
+                  <button type="button"
+                          (click)="reservaActivaParaClase(c) ? abrirModulo('reservas') : reservarProximaClase(c)"
+                          [class.reserva-existente]="!!reservaActivaParaClase(c)"
+                          [disabled]="reservaCreandoId>0 || modulosConError.includes('Reservas') || modulosConError.includes('Clases')">
+                    {{reservaActivaParaClase(c) ? 'Ver mi reserva' : (reservaCreandoId===c.id_clase ? 'Reservando...' : 'Reservar clase')}} <b>→</b>
                   </button>
                 </div>
               </article>
@@ -4120,6 +4123,16 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     return (palabras[objetivo]||[]).some(x=>nombre.includes(x));
   }
 
+  reservaActivaParaClase(c:any):any|null{
+    const id=Number(c?.id_clase||0);
+    if(!id)return null;
+    const proxima=this.proximaFechaClaseISO(c);
+    return (this.reservas||[]).find((r:any)=>
+      Number(r?.id_clase||0)===id &&
+      ['Reservada','Confirmada'].includes(String(r?.estado||'')) &&
+      String(r?.fecha_clase||'').slice(0,10)===proxima) || null;
+  }
+
   reservarProximaClase(c:any):void{
     const fecha=this.proximaFechaClaseISO(c);
     if(!fecha){
@@ -4166,7 +4179,9 @@ export class UsuarioComponent implements OnInit, OnDestroy {
       }
     }
     if(hasDuplicateReservation(this.reservas,idClase,f)){
-      this.error='Ya tienes una reserva activa para esa clase y fecha.';
+      this.error='';
+      this.ok('Esta clase ya está reservada. Puedes ver el detalle en Mis reservas.');
+      this.abrirModulo('reservas');
       return;
     }
     this.reservaCreandoId=idClase;
