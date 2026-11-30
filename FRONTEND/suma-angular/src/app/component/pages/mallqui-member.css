@@ -1298,3 +1298,47 @@
   .member-page .mallqui-wellbeing-head>b{width:100%}
   .member-page .empty-routines-panel .empty-actions button{width:100%;flex:1 1 100%}
 }
+
+
+/* Solicitar rutina: el texto secundario debe contrastar con el verde lima. */
+.member-page .training-profile-actions .training-profile-primary{
+  min-height:70px!important;background:#b7e75e!important;
+  border-color:#b7e75e!important;color:#1a2a14!important;border-radius:11px;
+  padding:12px 17px!important
+}
+.member-page .training-profile-actions .training-profile-primary b{
+  font-size:14px!important;line-height:1.35;color:#172811!important
+}
+.member-page .training-profile-actions .training-profile-primary small{
+  color:#2e4a24!important;font-size:12px!important;line-height:1.5;
+  font-weight:650;opacity:1
+}
+.member-page .training-profile-actions .training-profile-primary em{color:#243d16!important}
+/* La cabecera de Mis rutinas conserva espacio visual, sin un bloque vacío de 500px. */
+.member-page .module-portal-routines .module-portal-routines-hero{
+  min-height:275px!important;padding:30px!important
+}
+.member-page .module-portal-routines .module-portal-side{padding:21px}
+.member-page .module-portal-routines .portal-mini-stats{gap:9px}
+.member-page .module-portal-routines .portal-mini-stats article{min-width:0;padding:12px}
+.member-page .module-portal-routines .portal-mini-stats article div{min-width:0}
+@media(min-width:1080px){
+  .member-page .module-portal-routines .portal-mini-stats{
+    grid-template-columns:repeat(2,minmax(0,1fr))
+  }
+}
+@media(min-width:1450px){
+  .member-page .module-portal-routines .portal-mini-stats{
+    grid-template-columns:repeat(3,minmax(0,1fr))
+  }
+  .member-page .module-portal-routines .portal-mini-stats article{
+    display:grid;grid-template-columns:32px minmax(0,1fr);gap:8px;align-items:center
+  }
+  .member-page .module-portal-routines .portal-mini-stats article i{
+    grid-row:span 2
+  }
+}
+@media(max-width:620px){
+  .member-page .module-portal-routines .module-portal-routines-hero{padding:22px!important}
+  .member-page .module-portal-routines .portal-mini-stats{grid-template-columns:1fr}
+}
