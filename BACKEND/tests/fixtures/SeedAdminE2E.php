@@ -36,6 +36,30 @@ try {
         ]
     );
     echo "E2E admin creado en BD temporal: id=".$usuario->getKey()."\n";
+
+    // Cuenta ficticia del entrenador para verificar en navegador el circuito
+    // Socio -> rutina -> ejercicios -> activación en el MISMO MySQL temporal.
+    $entrenador=\App\Models\Entrenador::updateOrCreate(
+        ['dni'=>'88990012'],
+        [
+            'nombres'=>'Entrenador','apellidos'=>'Pruebas CI',
+            'especialidad'=>'Entrenamiento funcional',
+            'fecha_contratacion'=>today()->toDateString(),
+            'estado'=>'Activo'
+        ]
+    );
+    Usuario::updateOrCreate(
+        ['nombre_usuario'=>'entrenador_pruebas_e2e'],
+        [
+            'nombres'=>'Entrenador','apellidos'=>'Pruebas CI',
+            'dni'=>'88990012','correo'=>'e2e-entrenador@example.test',
+            'contrasena'=>Hash::make($password),
+            'rol'=>'Entrenador','estado'=>'Activo',
+            'id_entrenador'=>$entrenador->id_entrenador,
+            'fecha_registro'=>now()
+        ]
+    );
+    echo "E2E entrenador vinculado en BD temporal: id=".$entrenador->id_entrenador."\n";
 } catch(Throwable $e) {
     fwrite(STDERR,"Falló preparación E2E: ".$e->getMessage()."\n");
     exit(1);
