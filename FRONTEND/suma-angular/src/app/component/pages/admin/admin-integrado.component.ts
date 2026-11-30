@@ -384,7 +384,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
                       (focus)="asistenciaEnfocada=i" (blur)="asistenciaEnfocada=null">
                       <div *ngIf="asistenciaEnfocada===i" class="mg-chart-hover mg-bar-tooltip" role="status">
                         <span>{{d.dia}}{{d.fecha ? ' · ' + d.fecha : ''}}</span>
-                        <strong>{{d.total ?? 0}} {{Number(d.total)===1 ? 'asistencia' : 'asistencias'}}</strong>
+                        <strong>{{d.total ?? 0}} {{(d.total ?? 0)===1 ? 'asistencia' : 'asistencias'}}</strong>
                       </div>
                       <b>{{d.total ?? 0}}</b>
                       <div class="mg-real-track"><i [style.height.%]="alturaAsistenciaSemana(d.total)"></i></div>
