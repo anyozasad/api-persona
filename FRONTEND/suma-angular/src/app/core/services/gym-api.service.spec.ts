@@ -162,4 +162,17 @@ describe('GymApiService - integridad de datos entre administrador y cliente', ()
     expect(respuesta.erroresModulos).toEqual(['Pagos']);
     expect(respuesta.erroresDetalle.Pagos.http).toBe(503);
   });
+  it('muestra el error real de ficha del cliente sin doce llamadas que ocultan el problema', () => {
+    let error: any;
+    servicio.cargarPortalCliente().subscribe({error: e => error=e});
+    http.expectOne(urlPortal).flush(
+      {message:'No se encontró el cliente asociado a tu cuenta.'},
+      {status:404,statusText:'Not Found'}
+    );
+
+    expect(error?.status).toBe(404);
+    expect(String(error?.error?.message)).toContain('cliente asociado');
+    http.expectNone(req => req.method==='GET' && req.url!==urlPortal);
+  });
+
 });
