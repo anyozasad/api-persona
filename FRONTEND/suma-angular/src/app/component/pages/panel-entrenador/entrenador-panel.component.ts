@@ -5,144 +5,345 @@ import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../auth.service';
 import { GymApiService } from '../../../core/services/gym-api.service';
 
+/** Portal exclusivo del entrenador: edición de rutinas, sus ejercicios y reservas de sus clases. */
 @Component({
-  selector:'app-entrenador-panel',
-  standalone:true,
-  imports:[CommonModule,FormsModule,RouterLink],
-  templateUrl:'./entrenador-panel.component.html',
-  styleUrl:'./entrenador-panel.component.css'
+  selector: 'app-entrenador-panel',
+  standalone: true,
+  imports: [CommonModule, FormsModule, RouterLink],
+  templateUrl: './entrenador-panel.component.html',
+  styleUrl: './entrenador-panel.component.css'
 })
-export class EntrenadorPanelComponent implements OnInit{
-  seccion='resumen'; cargando=true; error=''; toast=''; resumen:any=null;
-  clientes:any[]=[];rutinas:any[]=[];clases:any[]=[];reservas:any[]=[];
-  rutinaEditandoId=0;
-  detalleEditandoId=0;
-  rutinaForm:any={id_cliente:0,id_entrenador:0,nombre_rutina:'',objetivo:'',descripcion:'',fecha_inicio:new Date().toISOString().slice(0,10),fecha_fin:'',estado:'Activo'};
-  detalleForm:any={id_rutina:0,ejercicio:'',series:3,repeticiones:12,peso_recomendado:null,descanso_segundos:60,observaciones:''};
+export class EntrenadorPanelComponent implements OnInit {
+  seccion: 'resumen' | 'clientes' | 'rutinas' | 'clases' | 'reservas' = 'resumen';
+  cargando = false;
+  cargadoUnaVez = false;
+  guardandoRutina = false;
+  guardandoEjercicio = false;
+  actualizandoReservaId = 0;
+  cerrandoSesion = false;
+  error = '';
+  toast = '';
+  erroresModulos: string[] = [];
+  resumen: any = null;
+  clientes: any[] = [];
+  rutinas: any[] = [];
+  clases: any[] = [];
+  reservas: any[] = [];
+  filtroClientes = '';
+  filtroRutinas = '';
+  filtroReservas = 'Todas';
+  rutinaEditandoId = 0;
+  detalleEditandoId = 0;
+  rutinaForm: any = this.nuevaRutina();
+  detalleForm: any = this.nuevoEjercicio();
 
-  constructor(private api:GymApiService,private auth:AuthService,private router:Router){}
-  ngOnInit(){this.cargar();}
-  cargar(){this.cargando=true;this.api.cargarPortalEntrenador().subscribe({next:r=>{this.resumen=r.resumen;this.clientes=r.clientes||[];this.rutinas=r.rutinas||[];this.clases=r.clases||[];this.reservas=r.reservas||[];this.rutinaForm.id_entrenador=this.resumen?.entrenador?.id_entrenador||0;this.cargando=false;},error:e=>{this.error=this.err(e);this.cargando=false;}});}
-  cambiar(s:string){this.seccion=s;this.error='';}
-  crearRutina(){
-    if(!this.rutinaForm.id_cliente){this.error='Selecciona un cliente.';return;}
-    const d={...this.rutinaForm};
-    if(!d.fecha_fin)d.fecha_fin=null;
-    const req=this.rutinaEditandoId
-      ? this.api.actualizarRutina(this.rutinaEditandoId,d)
-      : this.api.crearRutina(d);
+  constructor(private api: GymApiService, private auth: AuthService, private router: Router) {}
 
-    req.subscribe({
-      next:r=>{
-        const id=Number(r?.id_rutina||this.rutinaEditandoId||0);
-        this.ok(this.rutinaEditandoId?'Rutina actualizada':'Rutina creada');
-        this.cancelarEdicionRutina();
-        if(id)this.detalleForm.id_rutina=id;
-        this.cargar();
+  ngOnInit(): void { this.cargar(); }
+
+  private nuevaRutina() {
+    return {
+      id_cliente: 0, id_entrenador: 0, nombre_rutina: '', objetivo: '',
+      descripcion: '', fecha_inicio: this.fechaLocal(), fecha_fin: '', estado: 'Activo'
+    };
+  }
+
+  private nuevoEjercicio(idRutina = 0) {
+    return {
+      id_rutina: idRutina, ejercicio: '', series: 3, repeticiones: 12,
+      peso_recomendado: null, descanso_segundos: 60, observaciones: ''
+    };
+  }
+
+  private fechaLocal(): string {
+    const hoy = new Date();
+    return [hoy.getFullYear(), String(hoy.getMonth() + 1).padStart(2, '0'),
+      String(hoy.getDate()).padStart(2, '0')].join('-');
+  }
+
+  get nombreEntrenador(): string { return this.nombre(this.resumen?.entrenador); }
+  get clientesFiltrados(): any[] {
+    const buscar = this.filtroClientes.trim().toLocaleLowerCase('es');
+    return this.clientes.filter(c =>
+      !buscar || `${this.nombre(c)} ${c.dni || ''}`.toLocaleLowerCase('es').includes(buscar));
+  }
+  get rutinasFiltradas(): any[] {
+    const buscar = this.filtroRutinas.trim().toLocaleLowerCase('es');
+    return this.rutinas.filter(r => !buscar ||
+      `${r.nombre_rutina || ''} ${this.nombre(r.cliente)} ${r.objetivo || ''}`
+        .toLocaleLowerCase('es').includes(buscar));
+  }
+  get reservasFiltradas(): any[] {
+    return this.reservas.filter(r => this.filtroReservas === 'Todas'
+      || String(r.estado || '') === this.filtroReservas);
+  }
+  get hayErrorCritico(): boolean {
+    return this.erroresModulos.includes('resumen') || !this.resumen?.entrenador?.id_entrenador;
+  }
+  get resumenEntrenamiento(): string {
+    const nombre = this.nombreEntrenador;
+    return nombre && nombre !== '-' ? nombre : 'Entrenador de Mallqui Gym';
+  }
+
+  cargar(): void {
+    if (this.cargando) return;
+    this.cargando = true;
+    this.error = '';
+    this.api.cargarPortalEntrenador().subscribe({
+      next: r => {
+        const errores: string[] = Array.isArray(r?.erroresModulos) ? r.erroresModulos : [];
+        this.erroresModulos = errores;
+        // Conservar la última lectura válida: un 500 no significa que no haya datos.
+        if (!errores.includes('resumen') && r?.resumen) this.resumen = r.resumen;
+        if (!errores.includes('clientes') && Array.isArray(r?.clientes)) this.clientes = r.clientes;
+        if (!errores.includes('rutinas') && Array.isArray(r?.rutinas)) this.rutinas = r.rutinas;
+        if (!errores.includes('clases') && Array.isArray(r?.clases)) this.clases = r.clases;
+        if (!errores.includes('reservas') && Array.isArray(r?.reservas)) this.reservas = r.reservas;
+        this.rutinaForm.id_entrenador = Number(this.resumen?.entrenador?.id_entrenador || 0);
+        if (errores.length) {
+          this.error = 'No se pudo consultar: ' + errores.join(', ') +
+            '. Los módulos disponibles conservan sus registros. Pulsa Actualizar para reintentar.';
+        }
+        this.cargadoUnaVez = true;
+        this.cargando = false;
       },
-      error:e=>this.error=this.err(e)
+      error: e => {
+        this.error = this.err(e);
+        this.cargadoUnaVez = true;
+        this.cargando = false;
+      }
     });
   }
 
-  editarRutina(r:any){
-    this.rutinaEditandoId=Number(r?.id_rutina||0);
-    this.rutinaForm={
-      id_cliente:Number(r?.id_cliente||0),
-      id_entrenador:Number(r?.id_entrenador||this.resumen?.entrenador?.id_entrenador||0),
-      nombre_rutina:String(r?.nombre_rutina||''),
-      objetivo:String(r?.objetivo||''),
-      descripcion:String(r?.descripcion||''),
-      fecha_inicio:String(r?.fecha_inicio||'').slice(0,10),
-      fecha_fin:r?.fecha_fin?String(r.fecha_fin).slice(0,10):'',
-      estado:String(r?.estado||'Activo')
+  cambiar(seccion: 'resumen' | 'clientes' | 'rutinas' | 'clases' | 'reservas'): void {
+    this.seccion = seccion;
+    this.error = '';
+  }
+
+  crearRutina(): void {
+    if (this.guardandoRutina || this.cargando) return;
+    const datos: any = {
+      id_cliente: Number(this.rutinaForm.id_cliente),
+      id_entrenador: Number(this.resumen?.entrenador?.id_entrenador || 0),
+      nombre_rutina: String(this.rutinaForm.nombre_rutina || '').trim(),
+      objetivo: String(this.rutinaForm.objetivo || '').trim(),
+      descripcion: String(this.rutinaForm.descripcion || '').trim(),
+      fecha_inicio: String(this.rutinaForm.fecha_inicio || '').trim(),
+      fecha_fin: String(this.rutinaForm.fecha_fin || '').trim() || null,
+      estado: String(this.rutinaForm.estado || 'Activo')
     };
-    this.seccion='rutinas';
-    window.scrollTo({top:0,behavior:'smooth'});
-  }
-
-  cancelarEdicionRutina(){
-    this.rutinaEditandoId=0;
-    this.rutinaForm={
-      id_cliente:0,
-      id_entrenador:this.resumen?.entrenador?.id_entrenador||0,
-      nombre_rutina:'',
-      objetivo:'',
-      descripcion:'',
-      fecha_inicio:new Date().toISOString().slice(0,10),
-      fecha_fin:'',
-      estado:'Activo'
-    };
-  }
-
-  finalizarRutina(r:any){
-    if(!r?.id_rutina)return;
-    if(!confirm('¿Marcar esta rutina como finalizada?'))return;
-    this.api.actualizarRutina(Number(r.id_rutina),{estado:'Finalizado'}).subscribe({
-      next:()=>{this.ok('Rutina finalizada');this.cargar();},
-      error:e=>this.error=this.err(e)
-    });
-  }
-
-  agregarEjercicio(){
-    if(!this.detalleForm.id_rutina||!String(this.detalleForm.ejercicio||'').trim()){
-      this.error='Selecciona rutina y escribe el ejercicio.';
+    if (!datos.id_entrenador) {
+      this.error = 'No se pudo verificar tu cuenta de entrenador. Actualiza el panel antes de guardar.';
       return;
     }
-
-    const req=this.detalleEditandoId
-      ? this.api.actualizarDetalleRutina(this.detalleEditandoId,this.detalleForm)
-      : this.api.crearDetalleRutina(this.detalleForm);
-
+    if (!this.clientes.some(c => Number(c.id_cliente) === datos.id_cliente)) {
+      this.error = 'Selecciona un socio activo de la lista.';
+      return;
+    }
+    if (!datos.nombre_rutina || datos.nombre_rutina.length > 150) {
+      this.error = 'Escribe un nombre de rutina de 1 a 150 caracteres.';
+      return;
+    }
+    if (!datos.fecha_inicio || (datos.fecha_fin && datos.fecha_fin < datos.fecha_inicio)) {
+      this.error = 'Revisa las fechas: el fin no puede ser anterior al inicio.';
+      return;
+    }
+    if (datos.objetivo.length > 150 || datos.descripcion.length > 1000) {
+      this.error = 'El objetivo o la descripción superan el tamaño permitido.';
+      return;
+    }
+    this.guardandoRutina = true;
+    this.error = '';
+    const eraEdicion = this.rutinaEditandoId > 0;
+    const req = eraEdicion
+      ? this.api.actualizarRutina(this.rutinaEditandoId, datos)
+      : this.api.crearRutina(datos);
     req.subscribe({
-      next:()=>{
-        this.ok(this.detalleEditandoId?'Ejercicio actualizado':'Ejercicio agregado');
-        const idRutina=this.detalleForm.id_rutina;
-        this.cancelarEdicionEjercicio(idRutina);
+      next: r => {
+        this.guardandoRutina = false;
+        const id = Number(r?.id_rutina || this.rutinaEditandoId || 0);
+        this.cancelarEdicionRutina();
+        if (id) this.detalleForm.id_rutina = id;
+        this.ok(eraEdicion ? 'Rutina guardada en el servidor' : 'Rutina registrada en el servidor');
         this.cargar();
       },
-      error:e=>this.error=this.err(e)
+      error: e => { this.guardandoRutina = false; this.error = this.err(e); }
     });
   }
 
-  editarEjercicio(d:any){
-    this.detalleEditandoId=Number(d?.id_detalle_rutina||0);
-    this.detalleForm={
-      id_rutina:Number(d?.id_rutina||0),
-      ejercicio:String(d?.ejercicio||''),
-      series:Number(d?.series||1),
-      repeticiones:Number(d?.repeticiones||1),
-      peso_recomendado:d?.peso_recomendado??null,
-      descanso_segundos:Number(d?.descanso_segundos||0),
-      observaciones:String(d?.observaciones||'')
+  editarRutina(r: any): void {
+    if (this.guardandoRutina) return;
+    this.rutinaEditandoId = Number(r?.id_rutina || 0);
+    this.rutinaForm = {
+      id_cliente: Number(r?.id_cliente || 0),
+      id_entrenador: Number(this.resumen?.entrenador?.id_entrenador || 0),
+      nombre_rutina: String(r?.nombre_rutina || ''),
+      objetivo: String(r?.objetivo || ''),
+      descripcion: String(r?.descripcion || ''),
+      fecha_inicio: String(r?.fecha_inicio || '').slice(0, 10),
+      fecha_fin: r?.fecha_fin ? String(r.fecha_fin).slice(0, 10) : '',
+      estado: String(r?.estado || 'Activo')
     };
-    window.scrollTo({top:0,behavior:'smooth'});
+    this.cambiar('rutinas');
   }
 
-  cancelarEdicionEjercicio(idRutina?:number){
-    this.detalleEditandoId=0;
-    this.detalleForm={
-      id_rutina:Number(idRutina||0),
-      ejercicio:'',
-      series:3,
-      repeticiones:12,
-      peso_recomendado:null,
-      descanso_segundos:60,
-      observaciones:''
+  cancelarEdicionRutina(): void {
+    this.rutinaEditandoId = 0;
+    this.rutinaForm = {
+      ...this.nuevaRutina(),
+      id_entrenador: Number(this.resumen?.entrenador?.id_entrenador || 0)
     };
   }
 
-  eliminarEjercicio(d:any){
-    if(!d?.id_detalle_rutina)return;
-    if(!confirm('¿Eliminar este ejercicio de la rutina?'))return;
+  finalizarRutina(r: any): void {
+    if (this.guardandoRutina || !r?.id_rutina || r?.estado !== 'Activo') return;
+    if (!confirm('¿Finalizar esta rutina? Se conservará su historial.')) return;
+    this.guardandoRutina = true;
+    this.api.actualizarRutina(Number(r.id_rutina), { estado: 'Finalizado' }).subscribe({
+      next: () => {
+        this.guardandoRutina = false;
+        this.ok('Rutina finalizada');
+        this.cargar();
+      },
+      error: e => { this.guardandoRutina = false; this.error = this.err(e); }
+    });
+  }
+
+  agregarEjercicio(): void {
+    if (this.guardandoEjercicio || this.cargando) return;
+    const datos = {
+      id_rutina: Number(this.detalleForm.id_rutina || 0),
+      ejercicio: String(this.detalleForm.ejercicio || '').trim(),
+      series: Number(this.detalleForm.series),
+      repeticiones: Number(this.detalleForm.repeticiones),
+      peso_recomendado: this.detalleForm.peso_recomendado === '' ||
+        this.detalleForm.peso_recomendado === null ? null : Number(this.detalleForm.peso_recomendado),
+      descanso_segundos: Number(this.detalleForm.descanso_segundos),
+      observaciones: String(this.detalleForm.observaciones || '').trim()
+    };
+    if (!this.rutinas.some(r => Number(r.id_rutina) === datos.id_rutina)) {
+      this.error = 'Selecciona una rutina que esté registrada y sea tuya.';
+      return;
+    }
+    if (!datos.ejercicio || datos.ejercicio.length > 150
+      || !Number.isInteger(datos.series) || datos.series < 1 || datos.series > 20
+      || !Number.isInteger(datos.repeticiones) || datos.repeticiones < 1 || datos.repeticiones > 200
+      || (datos.peso_recomendado !== null && (!Number.isFinite(datos.peso_recomendado) || datos.peso_recomendado < 0))
+      || !Number.isInteger(datos.descanso_segundos) || datos.descanso_segundos < 0
+      || datos.descanso_segundos > 3600 || datos.observaciones.length > 500) {
+      this.error = 'Revisa el ejercicio: nombre, series (1-20), repeticiones (1-200), peso y descanso (0-3600 s).';
+      return;
+    }
+    this.guardandoEjercicio = true;
+    this.error = '';
+    const eraEdicion = this.detalleEditandoId > 0;
+    const req = eraEdicion
+      ? this.api.actualizarDetalleRutina(this.detalleEditandoId, datos)
+      : this.api.crearDetalleRutina(datos);
+    req.subscribe({
+      next: () => {
+        this.guardandoEjercicio = false;
+        this.cancelarEdicionEjercicio(datos.id_rutina);
+        this.ok(eraEdicion ? 'Ejercicio actualizado' : 'Ejercicio registrado');
+        this.cargar();
+      },
+      error: e => { this.guardandoEjercicio = false; this.error = this.err(e); }
+    });
+  }
+
+  editarEjercicio(d: any): void {
+    if (this.guardandoEjercicio) return;
+    this.detalleEditandoId = Number(d?.id_detalle_rutina || 0);
+    this.detalleForm = {
+      id_rutina: Number(d?.id_rutina || 0),
+      ejercicio: String(d?.ejercicio || ''),
+      series: Number(d?.series ?? 1),
+      repeticiones: Number(d?.repeticiones ?? 1),
+      peso_recomendado: d?.peso_recomendado ?? null,
+      descanso_segundos: Number(d?.descanso_segundos ?? 60),
+      observaciones: String(d?.observaciones || '')
+    };
+    this.cambiar('rutinas');
+  }
+
+  cancelarEdicionEjercicio(idRutina?: number): void {
+    this.detalleEditandoId = 0;
+    this.detalleForm = this.nuevoEjercicio(Number(idRutina || 0));
+  }
+
+  eliminarEjercicio(d: any): void {
+    if (this.guardandoEjercicio || !d?.id_detalle_rutina) return;
+    if (!confirm('¿Eliminar este ejercicio? La rutina se conservará.')) return;
+    this.guardandoEjercicio = true;
     this.api.eliminarDetalleRutina(Number(d.id_detalle_rutina)).subscribe({
-      next:()=>{this.ok('Ejercicio eliminado');this.cargar();},
-      error:e=>this.error=this.err(e)
+      next: () => {
+        this.guardandoEjercicio = false;
+        this.ok('Ejercicio eliminado');
+        this.cargar();
+      },
+      error: e => { this.guardandoEjercicio = false; this.error = this.err(e); }
     });
   }
 
-  estadoReserva(id:number,estado:string){this.api.cambiarEstadoReserva(id,estado).subscribe({next:()=>{this.ok('Reserva actualizada');this.cargar();},error:e=>this.error=this.err(e)});}
-  cerrarSesion(){this.auth.logout().subscribe({next:()=>{this.auth.limpiarSesion();this.router.navigate(['/login']);},error:()=>{this.auth.limpiarSesion();this.router.navigate(['/login']);}});}
-  nombre(p:any){return p?`${p.nombres||''} ${p.apellidos||''}`.trim():'-';}
-  ok(m:string){this.error='';this.toast='✓ '+m;setTimeout(()=>this.toast='',2500);}
-  err(e:any){const er=e?.error?.errors;if(er){const p=Object.values(er)[0];if(Array.isArray(p))return String(p[0]);}return e?.error?.mensaje??e?.error?.message??'No se pudo completar la operación.';}
+  estadoReserva(id: number, estado: 'Asistio' | 'NoAsistio'): void {
+    if (this.actualizandoReservaId || !id) return;
+    const reserva = this.reservas.find(r => Number(r.id_reserva) === Number(id));
+    if (!reserva || !['Reservada', 'Confirmada'].includes(reserva.estado)) {
+      this.error = 'Esta reserva ya fue atendida o cancelada. Actualiza la lista.';
+      return;
+    }
+    const accion = estado === 'Asistio' ? 'asistió' : 'no asistió';
+    if (!confirm('¿Confirmas que el socio ' + accion + ' a la clase?')) return;
+    this.actualizandoReservaId = id;
+    this.api.cambiarEstadoReserva(id, estado).subscribe({
+      next: () => {
+        this.actualizandoReservaId = 0;
+        this.ok('Asistencia de la reserva registrada');
+        this.cargar();
+      },
+      error: e => { this.actualizandoReservaId = 0; this.error = this.err(e); }
+    });
+  }
+
+  cerrarSesion(): void {
+    if (this.cerrandoSesion || !confirm('¿Cerrar tu sesión de entrenador?')) return;
+    this.cerrandoSesion = true;
+    this.auth.logout().subscribe({
+      next: () => { this.auth.limpiarSesion(); this.router.navigate(['/login']); },
+      error: () => { this.auth.limpiarSesion(); this.router.navigate(['/login']); }
+    });
+  }
+
+  nombre(p: any): string {
+    return p ? `${p.nombres || ''} ${p.apellidos || ''}`.trim() || '-' : '-';
+  }
+
+  fechaCorta(v: unknown): string {
+    const fecha = String(v || '').slice(0, 10);
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(fecha);
+    return match ? `${match[3]}/${match[2]}/${match[1]}` : (fecha || '-');
+  }
+
+  horaCorta(v: unknown): string {
+    return String(v || '').slice(0, 5) || '--:--';
+  }
+
+  ok(m: string): void {
+    this.error = '';
+    this.toast = '✓ ' + m;
+  }
+
+  err(e: any): string {
+    if (Number(e?.status) === 0) return 'No hay conexión con Laravel. Revisa el servidor y vuelve a intentar.';
+    if (Number(e?.status) === 401) return 'Tu sesión ha vencido. Inicia sesión otra vez.';
+    if (Number(e?.status) === 403) return 'Tu cuenta no tiene permiso para realizar esta operación.';
+    const errores = e?.error?.errors;
+    if (errores && typeof errores === 'object') {
+      const primero = Object.values(errores)[0];
+      if (Array.isArray(primero) && primero.length) return String(primero[0]);
+    }
+    const mensaje = String(e?.error?.mensaje || e?.error?.message || '');
+    if (mensaje && !/SQLSTATE|QueryException|stack trace|SQL syntax/i.test(mensaje)) return mensaje;
+    return 'No se pudo completar la operación. Comprueba la información y la conexión MySQL.';
+  }
 }
