@@ -76,8 +76,10 @@ class PortalEntrenadorFlowTest extends TestCase
             $table->unsignedInteger('series')->nullable();
             $table->unsignedInteger('repeticiones')->nullable();
             $table->decimal('peso', 8, 2)->nullable();
+            $table->decimal('peso_recomendado', 8, 2)->nullable();
             $table->unsignedInteger('descanso_segundos')->nullable();
             $table->text('indicaciones')->nullable();
+            $table->text('observaciones')->nullable();
         });
 
         Schema::create('clases', function (Blueprint $table) {
@@ -217,4 +219,80 @@ class PortalEntrenadorFlowTest extends TestCase
             ->assertJsonPath('0.cliente.dni', '70000041')
             ->assertJsonPath('0.clase.nombre', 'Funcional');
     }
+    public function test_entrenador_crea_rutina_y_conserva_historial_anterior(): void
+    {
+        $respuesta = $this->postJson('/api/rutinas', [
+            'id_cliente' => 1,
+            'id_entrenador' => 1,
+            'nombre_rutina' => 'Plan resistencia',
+            'objetivo' => 'Resistencia',
+            'fecha_inicio' => today()->toDateString(),
+            'fecha_fin' => today()->addWeeks(4)->toDateString(),
+            'estado' => 'Activo',
+        ])->assertCreated()->assertJsonPath('id_entrenador', 1);
+
+        $nuevo = (int) $respuesta->json('id_rutina');
+        $this->assertGreaterThan(1, $nuevo);
+        $this->assertDatabaseHas('rutinas', [
+            'id_rutina' => $nuevo,
+            'id_cliente' => 1,
+            'nombre_rutina' => 'Plan resistencia',
+            'estado' => 'Activo',
+        ]);
+        $this->assertDatabaseHas('rutinas', [
+            'id_rutina' => 1,
+            'estado' => 'Finalizado',
+        ]);
+        $this->getJson('/api/mi-entrenador/rutinas')
+            ->assertOk()->assertJsonCount(2);
+    }
+
+    public function test_entrenador_agrega_edita_y_elimina_un_ejercicio_persistente(): void
+    {
+        $respuesta = $this->postJson('/api/detalle-rutinas', [
+            'id_rutina' => 1,
+            'ejercicio' => 'Press de banca',
+            'series' => 4,
+            'repeticiones' => 8,
+            'peso_recomendado' => 25,
+            'descanso_segundos' => 90,
+            'observaciones' => 'Cuidar la técnica',
+        ])->assertCreated()->assertJsonPath('ejercicio', 'Press de banca');
+
+        $id = (int) $respuesta->json('id_detalle_rutina');
+        $this->assertDatabaseHas('detalle_rutina', [
+            'id_detalle_rutina' => $id,
+            'ejercicio' => 'Press de banca',
+            'series' => 4,
+        ]);
+
+        $this->putJson('/api/detalle-rutinas/'.$id, [
+            'series' => 5, 'observaciones' => 'Pausar al bajar',
+        ])->assertOk()->assertJsonPath('series', 5);
+
+        $this->assertDatabaseHas('detalle_rutina', [
+            'id_detalle_rutina' => $id,
+            'series' => 5,
+            'observaciones' => 'Pausar al bajar',
+        ]);
+        $this->deleteJson('/api/detalle-rutinas/'.$id)->assertNoContent();
+        $this->assertDatabaseMissing('detalle_rutina', ['id_detalle_rutina' => $id]);
+        $this->assertDatabaseHas('rutinas', ['id_rutina' => 1]);
+    }
+
+    public function test_entrenador_registra_asistencia_sin_poder_reescribir_historial(): void
+    {
+        $this->putJson('/api/reservas/1/estado', ['estado' => 'Asistio'])
+            ->assertOk()->assertJsonPath('reserva.estado', 'Asistio');
+        $this->assertDatabaseHas('reservas', [
+            'id_reserva' => 1, 'estado' => 'Asistio'
+        ]);
+
+        $this->putJson('/api/reservas/1/estado', ['estado' => 'NoAsistio'])
+            ->assertUnprocessable()->assertJsonValidationErrors(['estado']);
+        $this->assertDatabaseHas('reservas', [
+            'id_reserva' => 1, 'estado' => 'Asistio'
+        ]);
+    }
+
 }
