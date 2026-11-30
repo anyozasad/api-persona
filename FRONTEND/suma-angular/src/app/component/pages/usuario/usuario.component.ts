@@ -4244,21 +4244,32 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     });
   }
   usarPagoPendiente(p:any){
-    if(!p || p.estado_pago!=='Pendiente')return;
+    if(this.procesandoCompra || !p || p.estado_pago!=='Pendiente')return;
     const idPlan=Number(
       p?.cliente_membresia?.membresia?.id_membresia||
       p?.cliente_membresia?.id_membresia||
       0
     );
-    if(idPlan){
-      this.pagoForm={
-        ...this.pagoForm,
-        id_membresia:idPlan,
-        numero_operacion:String(p?.numero_operacion||'')
-      };
+    if(!this.planesRenovacion.some((plan:any)=>Number(plan.id_membresia)===idPlan)){
+      this.error='La membresía de este pago pendiente ya no está disponible. Consulta al administrador.';
+      return;
     }
+    const metodos=['Yape','Plin','Transferencia','Tarjeta','Efectivo'];
+    const metodo=String(p?.metodo_pago||'').trim();
+    if(!metodos.includes(metodo) || metodo==='Efectivo'){
+      this.error='Este pago pendiente no se puede completar desde este formulario. Consulta en recepción.';
+      return;
+    }
+    // Recuperar también el método original: reutilizar otro método crea una
+    // solicitud distinta y puede confundir el número de operación.
+    this.pagoForm={
+      ...this.pagoForm,
+      id_membresia:idPlan,
+      metodo_pago:metodo,
+      numero_operacion:String(p?.numero_operacion||'')
+    };
     this.error='';
-    this.toast='✓ Pago anterior cargado. Pulsa Comprar y generar boleta.';
+    this.toast='✓ Solicitud recuperada. Verifica el número de operación antes de confirmar.';
     setTimeout(()=>this.toast='',2600);
     setTimeout(()=>{
       document.querySelector('.membership-checkout-card')?.scrollIntoView({behavior:'smooth',block:'start'});
