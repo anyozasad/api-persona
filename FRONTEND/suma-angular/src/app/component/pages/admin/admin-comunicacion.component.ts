@@ -49,10 +49,10 @@ import { AdminApiService } from './admin-api.service';
                 <input [(ngModel)]="notificacionForm.titulo" name="notif_titulo" maxlength="150" required placeholder="Ejemplo: horario especial">
               </label>
               <label>Mensaje
-                <textarea [(ngModel)]="notificacionForm.mensaje" name="notif_mensaje" minlength="3" maxlength="2000" required placeholder="Escribe el mensaje para el cliente..."></textarea>
-                <small class="admin-comm-field-help">Escribe por lo menos 3 caracteres. El aviso se guardará y aparecerá en la cuenta del socio.</small>
+                <textarea [(ngModel)]="notificacionForm.mensaje" name="notif_mensaje" minlength="2" maxlength="2000" required placeholder="Escribe el mensaje para el cliente..."></textarea>
+                <small class="admin-comm-field-help">Escribe por lo menos 2 caracteres. El aviso se guardará y aparecerá en la cuenta del socio.</small>
               </label>
-              <button type="submit" [disabled]="guardando || !notificacionForm.titulo.trim() || notificacionForm.mensaje.trim().length < 3">{{guardando ? 'Enviando...' : 'Enviar notificación'}}</button>
+              <button type="submit" [disabled]="guardando || !notificacionForm.titulo.trim() || notificacionForm.mensaje.trim().length < 2">{{guardando ? 'Enviando...' : 'Enviar notificación'}}</button>
             </form>
           </article>
 
@@ -287,8 +287,8 @@ export class AdminComunicacionComponent implements OnInit, OnChanges, OnDestroy 
       this.error = 'Escribe el título de la notificación.';
       return;
     }
-    if (mensaje.length < 3) {
-      this.error = 'El mensaje debe tener por lo menos 3 caracteres. Por ejemplo: Aviso de horario.';
+    if (mensaje.length < 2) {
+      this.error = 'El mensaje debe tener por lo menos 2 caracteres.';
       return;
     }
 
@@ -417,7 +417,7 @@ export class AdminComunicacionComponent implements OnInit, OnChanges, OnDestroy 
       const primero = Object.values(errores)[0] as any;
       if (Array.isArray(primero) && primero[0]) {
         const mensaje = String(primero[0]);
-        if (/mensaje.*at least 3 characters/i.test(mensaje)) return 'El mensaje debe tener por lo menos 3 caracteres.';
+        if (/mensaje.*at least 2 characters/i.test(mensaje)) return 'El mensaje debe tener por lo menos 2 caracteres.';
         return mensaje;
       }
     }
