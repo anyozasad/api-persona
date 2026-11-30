@@ -17,7 +17,7 @@ class PortalEntrenadorFlowTest extends TestCase
 
         $this->withoutMiddleware(AuditLogMiddleware::class);
 
-        foreach (['detalle_rutina','reservas','clases','rutinas','clientes','entrenadores','usuarios'] as $tabla) {
+        foreach (['solicitudes_soporte','detalle_rutina','reservas','clases','rutinas','clientes','entrenadores','usuarios'] as $tabla) {
             Schema::dropIfExists($tabla);
         }
 
@@ -55,6 +55,18 @@ class PortalEntrenadorFlowTest extends TestCase
             $table->string('nombres');
             $table->string('apellidos');
             $table->string('estado')->default('Activo');
+        });
+
+        Schema::create('solicitudes_soporte', function (Blueprint $table) {
+            $table->id('id_soporte');
+            $table->unsignedBigInteger('id_cliente');
+            $table->string('asunto');
+            $table->text('mensaje');
+            $table->text('respuesta')->nullable();
+            $table->string('estado')->default('Pendiente');
+            $table->dateTime('fecha');
+            $table->dateTime('fecha_respuesta')->nullable();
+            $table->timestamps();
         });
 
         Schema::create('rutinas', function (Blueprint $table) {
@@ -201,6 +213,43 @@ class PortalEntrenadorFlowTest extends TestCase
         $this->assertArrayNotHasKey('correo', $cliente);
         $this->assertArrayNotHasKey('telefono', $cliente);
         $this->assertCount(1, $cliente['rutinas']);
+    }
+
+    public function test_solicitud_rutina_del_socio_llega_al_entrenador_y_se_responde_al_publicar(): void
+    {
+        DB::table('solicitudes_soporte')->insert([
+            'id_soporte'=>1,'id_cliente'=>1,
+            'asunto'=>'Solicitud de rutina - Cardiovascular',
+            'mensaje'=>'Nivel: Principiante. Objetivo: Cardiovascular. Tipo: Aeróbico.',
+            'estado'=>'Pendiente','fecha'=>now(),
+            'created_at'=>now(),'updated_at'=>now(),
+        ]);
+
+        $this->getJson('/api/mi-entrenador/clientes')
+            ->assertOk()
+            ->assertJsonPath('0.solicitud_rutina.asunto', 'Solicitud de rutina - Cardiovascular')
+            ->assertJsonPath('0.solicitud_rutina.estado', 'Pendiente');
+
+        $borrador=$this->postJson('/api/rutinas', [
+            'id_cliente'=>1,'nombre_rutina'=>'Cardio inicial',
+            'fecha_inicio'=>today()->toDateString(),'estado'=>'Inactivo',
+        ])->assertCreated()->json();
+        $id=(int)$borrador['id_rutina'];
+        $this->assertDatabaseHas('solicitudes_soporte', [
+            'id_soporte'=>1,'estado'=>'Pendiente',
+        ]);
+        $this->postJson('/api/detalle-rutinas', [
+            'id_rutina'=>$id,'ejercicio'=>'Caminata',
+            'series'=>3,'repeticiones'=>15,
+        ])->assertCreated();
+        $this->putJson('/api/rutinas/'.$id, ['estado'=>'Activo'])
+            ->assertOk()->assertJsonPath('estado','Activo');
+
+        $this->assertDatabaseHas('solicitudes_soporte', [
+            'id_soporte'=>1,'estado'=>'Respondido',
+        ]);
+        $this->getJson('/api/mi-entrenador/clientes')
+            ->assertOk()->assertJsonPath('0.solicitud_rutina', null);
     }
 
     public function test_entrenador_ve_sus_rutinas_clases_y_reservas(): void
