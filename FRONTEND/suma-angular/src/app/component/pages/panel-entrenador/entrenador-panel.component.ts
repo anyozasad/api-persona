@@ -342,11 +342,27 @@ export class EntrenadorPanelComponent implements OnInit {
     });
   }
 
+  puedeRegistrarAsistencia(reserva: any, estado: 'Asistio' | 'NoAsistio'): boolean {
+    if (!['Reservada', 'Confirmada'].includes(String(reserva?.estado || ''))) return false;
+    const fecha = String(reserva?.fecha_clase || '').slice(0, 10);
+    const campo = estado === 'Asistio' ? 'hora_inicio' : 'hora_fin';
+    const hora = String(reserva?.clase?.[campo] || '').slice(0, 8);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha) || !/^\d{2}:\d{2}(:\d{2})?$/.test(hora)) return false;
+    const instante = new Date(fecha + 'T' + (hora.length === 5 ? hora + ':00' : hora));
+    return !Number.isNaN(instante.getTime()) && Date.now() >= instante.getTime();
+  }
+
   estadoReserva(id: number, estado: 'Asistio' | 'NoAsistio'): void {
     if (this.actualizandoReservaId || !id) return;
     const reserva = this.reservas.find(r => Number(r.id_reserva) === Number(id));
     if (!reserva || !['Reservada', 'Confirmada'].includes(reserva.estado)) {
       this.error = 'Esta reserva ya fue atendida o cancelada. Actualiza la lista.';
+      return;
+    }
+    if (!this.puedeRegistrarAsistencia(reserva, estado)) {
+      this.error=estado === 'Asistio'
+        ? 'Registra la asistencia cuando haya comenzado la clase.'
+        : 'La inasistencia se registra después de finalizar la clase.';
       return;
     }
     const accion = estado === 'Asistio' ? 'asistió' : 'no asistió';
