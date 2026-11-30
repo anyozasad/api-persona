@@ -132,6 +132,10 @@
 .member-page .member-mobile-menu-head{display:flex;justify-content:space-between;align-items:center}
 .member-page .member-mobile-menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:20px 0}
 .member-page .member-mobile-menu-grid button{background:#232e32;color:#fff;border:1px solid #405052;min-height:54px;border-radius:10px}
+.member-page .member-mobile-more{margin:0 0 20px;border-top:1px solid #405052;padding-top:15px}
+.member-page .member-mobile-more summary{cursor:pointer;color:#fff;background:#232e32;border:1px solid #405052;border-radius:10px;padding:14px 16px;font-weight:600;list-style-position:inside}
+.member-page .member-mobile-more summary:focus-visible{outline:3px solid #b4dc9a;outline-offset:2px}
+.member-page .member-mobile-more .member-mobile-menu-grid{margin:12px 0 0}
 .member-page .member-mobile-logout{padding:12px 16px;background:#b9e75e;color:#1b2b13;border:0;border-radius:9px;font-weight:800}
 @keyframes mallqui-hero-cycle{0%,2%{opacity:0}5%,22%{opacity:1}25%,100%{opacity:0}}
 @keyframes member-rise{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
