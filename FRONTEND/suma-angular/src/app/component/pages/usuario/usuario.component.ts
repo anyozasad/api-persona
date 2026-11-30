@@ -44,9 +44,9 @@ import {
               <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Z"/><path d="M10 21h4"/></svg>
               <b *ngIf="avisosNoLeidos>0">{{avisosNoLeidos>9 ? '9+' : avisosNoLeidos}}</b>
             </button>
-            <button type="button" class="mallqui-apex-profile" (click)="abrirModulo('perfil')">
+            <button type="button" class="mallqui-apex-profile" (click)="abrirModulo('perfil')" aria-label="Abrir mi perfil">
               <span>{{nombreCorto.charAt(0).toUpperCase()}}</span>
-              <div><b>{{nombreCorto}}</b><small>{{membresiaActual ? 'Miembro activo' : 'Cliente Mallqui'}}</small></div>
+              <div><b>{{nombreCorto}}</b><small>{{membresiaActual?.estado || (membresiaActual ? 'Membresía registrada' : 'Socio Mallqui')}}</small></div>
             </button>
             <button type="button" class="mallqui-apex-logout" (click)="cerrarSesion()" aria-label="Cerrar sesión">
               <svg viewBox="0 0 24 24"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5"/><path d="M14 8l4 4-4 4M18 12H9"/></svg>
@@ -1765,8 +1765,16 @@ import {
           (notificacionesCambio)="avisosNoLeidos=$event">
         </app-cliente-experiencia>
 
+        <!-- Herramientas opcionales: se mantienen disponibles pero no saturan
+             el formulario principal ni la navegación del socio. -->
+        <details class="member-tools-disclosure"
+          *ngIf="['clases','reservas','asistencias','pagos','perfil'].includes(moduloActivo)">
+          <summary>
+            <span class="member-tools-summary-icon" aria-hidden="true">+</span>
+            <span><b>Herramientas adicionales</b><small>Filtros, consultas y exportación de tus registros</small></span>
+            <span class="member-tools-summary-action">Mostrar opciones</span>
+          </summary>
         <app-cliente-herramientas
-          *ngIf="['clases','reservas','asistencias','pagos','perfil'].includes(moduloActivo)"
           [modulo]="moduloActivo"
           [clases]="clases"
           [reservas]="reservas"
@@ -1776,6 +1784,7 @@ import {
           [membresiaActual]="membresiaActual"
           [enfoque]="enfoqueInicioSeleccionado">
         </app-cliente-herramientas>
+        </details>
       </main>
 
       <nav class="member-mobile-bottom-nav" aria-label="Navegación móvil">
