@@ -9,7 +9,7 @@ import { AdminApiService } from './admin-api.service';
   imports: [CommonModule, FormsModule],
   template: `
     <section class="admin-comm-shell">
-      <div *ngIf="error" class="admin-comm-alert error">⚠ {{error}}</div>
+      <div *ngIf="error" class="admin-comm-alert error" role="alert">⚠ {{error}}</div>
       <div *ngIf="toast" class="admin-comm-alert ok">{{toast}}</div>
 
       <ng-container *ngIf="modo==='comunicacion'">
@@ -49,9 +49,10 @@ import { AdminApiService } from './admin-api.service';
                 <input [(ngModel)]="notificacionForm.titulo" name="notif_titulo" maxlength="150" required placeholder="Ejemplo: horario especial">
               </label>
               <label>Mensaje
-                <textarea [(ngModel)]="notificacionForm.mensaje" name="notif_mensaje" maxlength="2000" required placeholder="Escribe el mensaje para el cliente..."></textarea>
+                <textarea [(ngModel)]="notificacionForm.mensaje" name="notif_mensaje" minlength="3" maxlength="2000" required placeholder="Escribe el mensaje para el cliente..."></textarea>
+                <small class="admin-comm-field-help">Escribe por lo menos 3 caracteres. El aviso se guardará y aparecerá en la cuenta del socio.</small>
               </label>
-              <button type="submit" [disabled]="guardando">{{guardando ? 'Enviando...' : 'Enviar notificación'}}</button>
+              <button type="submit" [disabled]="guardando || !notificacionForm.titulo.trim() || notificacionForm.mensaje.trim().length < 3">{{guardando ? 'Enviando...' : 'Enviar notificación'}}</button>
             </form>
           </article>
 
@@ -72,7 +73,7 @@ import { AdminApiService } from './admin-api.service';
                     <td><span [class.read]="n.leida" class="admin-comm-state">{{n.leida ? 'Leída' : 'Pendiente'}}</span></td>
                     <td><button type="button" class="admin-comm-delete" (click)="eliminarNotificacion(n)">Eliminar</button></td>
                   </tr>
-                  <tr *ngIf="!notificaciones.length"><td colspan="6"><div class="admin-comm-empty">Aún no hay notificaciones enviadas.</div></td></tr>
+                  <tr *ngIf="!notificaciones.length"><td colspan="6"><div class="admin-comm-empty">{{notificacionesConsultadas ? 'Aún no hay notificaciones enviadas.' : 'No se pudo verificar el historial. Pulsa Actualizar para intentarlo de nuevo.'}}</div></td></tr>
                 </tbody>
               </table>
             </div>
@@ -210,6 +211,8 @@ import { AdminApiService } from './admin-api.service';
     .admin-routine-request p{margin:0;color:#7f867c!important;line-height:1.5}
     .admin-comm-alert.ok{background:#111311!important;color:#c9f45a!important;border-color:#111311!important}
     .admin-comm-alert.error{background:#fff8f7!important;color:#a84a3b!important;border-color:#efd8d3!important}
+    .admin-comm-field-help{display:block;margin-top:6px;font-size:12px;color:#64736a;line-height:1.45}
+    .admin-comm-form button:disabled{cursor:not-allowed!important;opacity:.6}
   `]
 })
 export class AdminComunicacionComponent implements OnInit, OnChanges, OnDestroy {
@@ -218,6 +221,7 @@ export class AdminComunicacionComponent implements OnInit, OnChanges, OnDestroy 
 
   clientes: any[] = [];
   notificaciones: any[] = [];
+  notificacionesConsultadas = false;
   soporte: any[] = [];
   soporteSeleccionado: any = null;
   respuestaSoporte = '';
@@ -264,14 +268,27 @@ export class AdminComunicacionComponent implements OnInit, OnChanges, OnDestroy 
 
   cargarNotificaciones(): void {
     this.api.notificacionesClientes().subscribe({
-      next: r => this.notificaciones = r || [],
-      error: e => this.error = this.mensajeError(e)
+      next: r => {
+        this.notificaciones = Array.isArray(r) ? r : [];
+        this.notificacionesConsultadas = true;
+      },
+      error: e => {
+        // Conservar el historial anterior: un error HTTP no significa cero avisos.
+        this.error = this.mensajeError(e);
+      }
     });
   }
 
   enviarNotificacion(): void {
-    if (!this.notificacionForm.titulo.trim() || !this.notificacionForm.mensaje.trim()) {
-      this.error = 'Completa el título y el mensaje.';
+    if (this.guardando) return;
+    const titulo = String(this.notificacionForm.titulo || '').trim();
+    const mensaje = String(this.notificacionForm.mensaje || '').trim();
+    if (!titulo) {
+      this.error = 'Escribe el título de la notificación.';
+      return;
+    }
+    if (mensaje.length < 3) {
+      this.error = 'El mensaje debe tener por lo menos 3 caracteres. Por ejemplo: Aviso de horario.';
       return;
     }
 
@@ -280,8 +297,8 @@ export class AdminComunicacionComponent implements OnInit, OnChanges, OnDestroy 
     this.api.enviarNotificacionCliente({
       id_cliente: this.notificacionForm.id_cliente,
       tipo: this.notificacionForm.tipo,
-      titulo: this.notificacionForm.titulo.trim(),
-      mensaje: this.notificacionForm.mensaje.trim()
+      titulo,
+      mensaje
     }).subscribe({
       next: r => {
         this.guardando = false;
@@ -398,7 +415,11 @@ export class AdminComunicacionComponent implements OnInit, OnChanges, OnDestroy 
     const errores = e?.error?.errors;
     if (errores) {
       const primero = Object.values(errores)[0] as any;
-      if (Array.isArray(primero) && primero[0]) return String(primero[0]);
+      if (Array.isArray(primero) && primero[0]) {
+        const mensaje = String(primero[0]);
+        if (/mensaje.*at least 3 characters/i.test(mensaje)) return 'El mensaje debe tener por lo menos 3 caracteres.';
+        return mensaje;
+      }
     }
     if(Number(e?.status)>=500) {
       return e?.error?.codigo==='TABLA_MODULO_AUSENTE'
