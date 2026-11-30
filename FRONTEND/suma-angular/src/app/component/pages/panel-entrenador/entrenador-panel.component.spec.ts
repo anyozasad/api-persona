@@ -279,4 +279,47 @@ describe('Portal Entrenador - funcionalidad real y acceso seguro', () => {
     expect(component.proximasClases[0].fechaProxima).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
 
+  it('bloquea todos los guardados de rutinas si socios o rutinas no se pudieron consultar', () => {
+    component.rutinaForm={
+      ...component.rutinaForm,id_cliente:11,nombre_rutina:'Seguridad MySQL'
+    };
+    component.detalleForm={
+      ...component.detalleForm,id_rutina:21,ejercicio:'Sentadilla'
+    };
+    component.erroresModulos=['rutinas'];
+    expect(component.gestionRutinasBloqueada).toBeTrue();
+    component.crearRutina();
+    component.agregarEjercicio();
+    component.activarRutina({...component.rutinas[0],estado:'Inactivo',detalles:[{ejercicio:'Sentadilla'}]});
+    expect(api.crearRutina).not.toHaveBeenCalled();
+    expect(api.crearDetalleRutina).not.toHaveBeenCalled();
+    expect(api.actualizarRutina).not.toHaveBeenCalled();
+    expect(component.error).toContain('Actualizar datos');
+
+    component.erroresModulos=['clientes'];
+    component.prepararRutinaSocio(component.clientes[0]);
+    expect(component.rutinaForm.id_cliente).toBe(11);
+    expect(component.seccion).toBe('resumen');
+  });
+
+  it('desactiva asistencia mientras falla la consulta de reservas', () => {
+    component.erroresModulos=['reservas'];
+    expect(component.puedeRegistrarAsistencia(component.reservas[0],'Asistio')).toBeFalse();
+    component.estadoReserva(30,'Asistio');
+    expect(api.cambiarEstadoReserva).not.toHaveBeenCalled();
+    expect(component.error).toContain('verificar las reservas');
+  });
+
+  it('no permite activar o finalizar durante el guardado de un ejercicio', () => {
+    const rutina={...component.rutinas[0],estado:'Inactivo',detalles:[
+      {id_detalle_rutina:7,ejercicio:'Plancha',id_rutina:21}
+    ]};
+    component.rutinas=[rutina];
+    component.guardandoEjercicio=true;
+    component.activarRutina(rutina);
+    expect(api.actualizarRutina).not.toHaveBeenCalled();
+    component.crearRutina();
+    expect(api.crearRutina).not.toHaveBeenCalled();
+  });
+
 });
