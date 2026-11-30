@@ -97,6 +97,8 @@ export class EntrenadorPanelComponent implements OnInit {
     return fecha;
   }
 
+  trackClase(_indice:number,clase:any):number { return Number(clase?.id_clase||_indice); }
+
   get proximasClases():any[]{
     const hoy=new Date();
     return this.clases.filter(c=>String(c?.estado||'').toLowerCase()==='activo')
