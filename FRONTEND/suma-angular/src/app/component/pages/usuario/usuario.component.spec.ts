@@ -6,7 +6,7 @@ describe('Portal del cliente - sincronización real con MySQL', () => {
   let api: jasmine.SpyObj<any>;
 
   beforeEach(() => {
-    api = jasmine.createSpyObj('GymApiService', ['actualizarPerfilCliente', 'cargarPortalCliente', 'cancelarReserva']);
+    api = jasmine.createSpyObj('GymApiService', ['actualizarPerfilCliente', 'cargarPortalCliente', 'cancelarReserva', 'comprarMembresiaCliente', 'cancelarSolicitudPago', 'iniciarSesionCasaCliente']);
     component = new UsuarioComponent(api, {} as any, {} as any, {} as any);
     component.perfil = {
       nombres: 'Socio',
@@ -204,6 +204,92 @@ describe('Portal del cliente - sincronización real con MySQL', () => {
     component.cerrarTodasSesiones();
     expect(component.confirmandoSalida).toBeTrue();
     expect(component.cerrarTodasAlSalir).toBeTrue();
+  });
+
+  it('conserva los cambios del perfil durante las sincronizaciones y recupera el servidor al dejar de editar', () => {
+    component.perfil={nombres:'María',apellidos:'Socio',correo:'maria@example.com'};
+    api.cargarPortalCliente.and.returnValue(of({
+      erroresModulos:[], perfil:{nombres:'Registro anterior',apellidos:'Socio',correo:'maria@example.com'}
+    }));
+    component.perfilEnEdicion=true;
+    component.sincronizarDatosCliente(false);
+    expect(component.perfil.nombres).toBe('María');
+
+    component.perfilEnEdicion=false;
+    component.sincronizarDatosCliente(false);
+    expect(component.perfil.nombres).toBe('Registro anterior');
+  });
+
+  it('recarga en una sola sincronización al guardar la compra de una membresía', () => {
+    component.membresiasDisponibles=[
+      {id_membresia:2,nombre:'Mensualidad',precio:80,duracion_meses:1,estado:'Activo'}
+    ];
+    component.pagoForm={id_membresia:2,fecha_inicio:'2026-12-01',metodo_pago:'Yape',numero_operacion:'OP-889'};
+    api.comprarMembresiaCliente.and.returnValue(of({mensaje:'Pago registrado',comprobante:{id_pago:8}}));
+    spyOn(component,'sincronizarDatosCliente').and.stub();
+    spyOn(component,'ok').and.stub();
+
+    component.comprarMembresia();
+    expect(api.comprarMembresiaCliente).toHaveBeenCalledTimes(1);
+    expect(component.ultimaBoleta.id_pago).toBe(8);
+    expect(component.sincronizarDatosCliente).toHaveBeenCalledOnceWith(false);
+    expect(component.procesandoCompra).toBeFalse();
+  });
+
+  it('no duplica la cancelación de pago pendiente y recarga el estado confirmado', () => {
+    const pendiente=new Subject<any>();
+    api.cancelarSolicitudPago.and.returnValue(pendiente.asObservable());
+    spyOn(window,'confirm').and.returnValue(true);
+    spyOn(component,'sincronizarDatosCliente').and.stub();
+    spyOn(component,'ok').and.stub();
+
+    const pago={id_pago:44,estado_pago:'Pendiente'};
+    component.cancelarSolicitudPago(pago);
+    component.cancelarSolicitudPago(pago);
+    expect(api.cancelarSolicitudPago).toHaveBeenCalledTimes(1);
+    expect(component.cancelandoSolicitudPagoId).toBe(44);
+
+    pendiente.next({mensaje:'Solicitud cancelada'});
+    pendiente.complete();
+    expect(component.cancelandoSolicitudPagoId).toBe(0);
+    expect(component.sincronizarDatosCliente).toHaveBeenCalledOnceWith(false);
+  });
+
+  it('bloquea iniciar dos sesiones de entrenamiento mientras el servidor responde', () => {
+    component.membresiaActual={id_cliente_membresia:3};
+    component.resumen={rutina_actual:{
+      id_rutina:20,detalles:[{id_detalle_rutina:22,ejercicio:'Sentadillas',series:3,repeticiones:12}]
+    }};
+    const pendiente=new Subject<any>();
+    api.iniciarSesionCasaCliente.and.returnValue(pendiente.asObservable());
+
+    component.iniciarEntrenamientoCasa();
+    component.iniciarEntrenamientoCasa();
+    expect(api.iniciarSesionCasaCliente).toHaveBeenCalledTimes(1);
+    expect(component.iniciandoSesionCasa).toBeTrue();
+
+    pendiente.error({status:503,error:{mensaje:'MySQL no disponible'}});
+    expect(component.iniciandoSesionCasa).toBeFalse();
+    expect(component.errorCasa).toContain('MySQL no disponible');
+  });
+
+  it('impide cambiar la contraseña dos veces y libera el formulario al terminar', () => {
+    const pendiente=new Subject<any>();
+    const auth=jasmine.createSpyObj('AuthService',['cambiarContrasena']);
+    auth.cambiarContrasena.and.returnValue(pendiente.asObservable());
+    const cliente=new UsuarioComponent(api,auth,{} as any,{} as any);
+    cliente.seguridadForm={actual:'anterior123',nueva:'nuevoSecreto123',confirmacion:'nuevoSecreto123'};
+    spyOn(cliente,'ok').and.stub();
+
+    cliente.cambiarContrasenaCliente();
+    cliente.cambiarContrasenaCliente();
+    expect(auth.cambiarContrasena).toHaveBeenCalledTimes(1);
+    expect(cliente.guardandoContrasena).toBeTrue();
+
+    pendiente.next({mensaje:'Contraseña actualizada'});
+    pendiente.complete();
+    expect(cliente.guardandoContrasena).toBeFalse();
+    expect(cliente.seguridadForm.actual).toBe('');
   });
 
 });
