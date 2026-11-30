@@ -82,18 +82,18 @@ import {
             <button type="button" (click)="mobileMenuAbierto=false" aria-label="Cerrar menú">×</button>
           </div>
           <div class="member-mobile-menu-grid">
-            <button type="button" (click)="abrirModulo('perfil')"><i>♙</i><span>Mi perfil</span></button>
-            <button type="button" (click)="abrirModulo('reservas')"><i>◷</i><span>Mis reservas</span></button>
-            <button type="button" (click)="abrirModulo('progreso')"><i>◎</i><span>Mi progreso</span></button>
-            <button type="button" (click)="abrirModulo('avisos')"><i>●</i><span>Avisos</span></button>
+            <button type="button" [class.active]="moduloActivo==='perfil'" [attr.aria-current]="moduloActivo==='perfil' ? 'page' : null" (click)="abrirModulo('perfil')"><i>♙</i><span>Mi perfil</span></button>
+            <button type="button" [class.active]="moduloActivo==='reservas'" [attr.aria-current]="moduloActivo==='reservas' ? 'page' : null" (click)="abrirModulo('reservas')"><i>◷</i><span>Mis reservas</span></button>
+            <button type="button" [class.active]="moduloActivo==='progreso'" [attr.aria-current]="moduloActivo==='progreso' ? 'page' : null" (click)="abrirModulo('progreso')"><i>◎</i><span>Mi progreso</span></button>
+            <button type="button" [class.active]="moduloActivo==='avisos'" [attr.aria-current]="moduloActivo==='avisos' ? 'page' : null" (click)="abrirModulo('avisos')"><i>●</i><span>Avisos</span></button>
           </div>
           <details class="member-mobile-more">
             <summary>Otras opciones de mi cuenta</summary>
             <div class="member-mobile-menu-grid">
-              <button type="button" (click)="abrirModulo('calendario')"><i>◫</i><span>Calendario</span></button>
-              <button type="button" (click)="abrirModulo('asistencias')"><i>✓</i><span>Asistencias</span></button>
-              <button type="button" (click)="abrirModulo('club')"><i>★</i><span>Credencial</span></button>
-              <button type="button" (click)="abrirModulo('soporte')"><i>?</i><span>Ayuda</span></button>
+              <button type="button" [class.active]="moduloActivo==='calendario'" [attr.aria-current]="moduloActivo==='calendario' ? 'page' : null" (click)="abrirModulo('calendario')"><i>◫</i><span>Calendario</span></button>
+              <button type="button" [class.active]="moduloActivo==='asistencias'" [attr.aria-current]="moduloActivo==='asistencias' ? 'page' : null" (click)="abrirModulo('asistencias')"><i>✓</i><span>Asistencias</span></button>
+              <button type="button" [class.active]="moduloActivo==='club'" [attr.aria-current]="moduloActivo==='club' ? 'page' : null" (click)="abrirModulo('club')"><i>★</i><span>Credencial</span></button>
+              <button type="button" [class.active]="moduloActivo==='soporte'" [attr.aria-current]="moduloActivo==='soporte' ? 'page' : null" (click)="abrirModulo('soporte')"><i>?</i><span>Ayuda</span></button>
             </div>
           </details>
           <div class="member-mobile-system" [class.offline]="!dbConectada || !dbOperativa">
@@ -1802,7 +1802,7 @@ import {
         <button type="button" [class.active]="moduloActivo==='casa' || moduloActivo==='rutinas'" (click)="abrirModulo('casa')"><i>⚡</i><span>Entrenar</span></button>
         <button type="button" [class.active]="moduloActivo==='clases' || moduloActivo==='reservas' || moduloActivo==='calendario'" (click)="abrirModulo('clases')"><i>▣</i><span>Clases</span></button>
         <button type="button" [class.active]="moduloActivo==='pagos'" (click)="abrirModulo('pagos')"><i>▤</i><span>Membresía</span></button>
-        <button type="button" [class.active]="mobileMenuAbierto" (click)="mobileMenuAbierto=!mobileMenuAbierto"><i>♙</i><span>Cuenta</span></button>
+        <button type="button" [class.active]="mobileMenuAbierto || ['perfil','progreso','avisos','asistencias','club','soporte'].includes(moduloActivo)" [attr.aria-expanded]="mobileMenuAbierto" aria-label="Abrir opciones de mi cuenta" (click)="mobileMenuAbierto=!mobileMenuAbierto"><i>♙</i><span>Cuenta</span></button>
       </nav>
 
       <ng-template #cargandoTpl>
