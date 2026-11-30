@@ -1114,7 +1114,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
               <label>Tarifa
                 <select [(ngModel)]="membresiaForm.id_membresia" name="mplan" required>
                   <option [ngValue]="0">Seleccionar</option>
-                  <option *ngFor="let m of membresiasDisponibles" [ngValue]="m.id_membresia">{{m.nombre}} · {{m.duracion_meses}} mes(es) · S/ {{m.precio}}</option>
+                  <option *ngFor="let m of planesOfertaPrincipal" [ngValue]="m.id_membresia">{{m.nombre}} · {{m.duracion_meses}} mes(es) · S/ {{m.precio}}</option>
                 </select>
               </label>
               <div class="form-row">
@@ -1129,8 +1129,8 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
               </div>
               <p *ngIf="planesCargando" role="status">Consultando tarifas en MySQL...</p>
               <p *ngIf="!planesCargando && planesError" role="alert">{{planesError}}</p>
-              <p *ngIf="!planesCargando && !planesError && !membresiasDisponibles.length" role="status">Todavía no hay tarifas activas. Entra en Administrar tarifas para crear una.</p>
-              <button class="admin-primary" type="submit" [disabled]="planesCargando || !!planesError || !membresiasDisponibles.length">Asignar membresía</button>
+              <p *ngIf="!planesCargando && !planesError && !planesOfertaPrincipal.length" role="status">No hay tarifas de la portada habilitadas para asignar. Ve a Administrar tarifas y revisa Mensualidad 1 mes, Promoción 2 meses y Promoción 3 meses.</p>
+              <button class="admin-primary" type="submit" [disabled]="planesCargando || !!planesError || !planesOfertaPrincipal.length">Asignar membresía</button>
               <button class="admin-secondary" type="button" (click)="cambiarSegcion('planes')">Administrar tarifas</button>
             </form>
           </article>
@@ -3068,6 +3068,25 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
 
   clientes: any[] = [];
   membresiasDisponibles: any[] = [];
+  /** Las mismas tres tarifas de la portada; los contratos antiguos permanecen intactos. */
+  get planesOfertaPrincipal(): any[] {
+    const oferta: Array<[string, number]> = [
+      ['mensualidad 1 mes', 1],
+      ['promocion 2 meses', 2],
+      ['promocion 3 meses', 3]
+    ];
+    const normalizar = (nombre: unknown) => String(nombre ?? '').trim()
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    return oferta
+      .map(([nombre, duracion]) => this.membresiasDisponibles.find((plan: any) =>
+        normalizar(plan?.nombre) === nombre &&
+        Number(plan?.duracion_meses) === duracion &&
+        Number(plan?.id_membresia) > 0 &&
+        Number(plan?.precio) > 0
+      ))
+      .filter((plan: any) => !!plan);
+  }
+
   planesMembresia: any[] = [];
   planesCargando = false;
   planesError = '';
@@ -5782,6 +5801,11 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
 
   contratarMembresia(){
     if(!this.membresiaForm.id_cliente || !this.membresiaForm.id_membresia){this.error='Selecciona cliente y membresía.';return;}
+    if(!this.planesOfertaPrincipal.some((p:any) =>
+        Number(p.id_membresia) === Number(this.membresiaForm.id_membresia))) {
+      this.error='La tarifa seleccionada no pertenece a los tres planes publicados. Selecciona una tarifa de la portada.';
+      return;
+    }
     if(this.membresiaForm.metodo_pago==='Efectivo' && !this.caja?.caja_abierta){
       this.error='Abre Caja antes de cobrar una membresía en efectivo. Los pagos digitales no requieren Caja abierta.';
       return;
