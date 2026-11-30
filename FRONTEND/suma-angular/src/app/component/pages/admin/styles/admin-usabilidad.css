@@ -744,3 +744,272 @@
     width:100%!important;
   }
 }
+
+
+/* Mallqui Gym: Configuración como formulario de negocio, no pantalla de soporte.
+   El mantenimiento de MySQL conserva diagnóstico y reparación bajo demanda. */
+.admin-shell.admin-home-redesign .config-page {
+  display:grid!important;
+  gap:14px!important;
+  min-width:0!important;
+}
+.admin-shell.admin-home-redesign .config-maintenance{
+  display:block;
+  width:100%;
+  box-sizing:border-box;
+  background:#ffffff;
+  color:#233527;
+  border:1px solid #dde8d9;
+  border-radius:14px;
+  box-shadow:0 3px 16px rgba(28,55,28,.045);
+  overflow:hidden;
+  margin:0 0 4px!important;
+}
+.admin-shell.admin-home-redesign .config-maintenance summary{
+  list-style:none;
+  cursor:pointer;
+}
+.admin-shell.admin-home-redesign .config-maintenance summary::-webkit-details-marker{
+  display:none;
+}
+.admin-shell.admin-home-redesign .config-maintenance-summary{
+  box-sizing:border-box;
+  display:grid;
+  grid-template-columns:40px minmax(0,1fr) auto auto;
+  align-items:center;
+  gap:14px;
+  padding:14px 18px;
+  min-height:73px;
+}
+.admin-shell.admin-home-redesign .config-maintenance-summary:focus-visible{
+  outline:3px solid #abd85e;
+  outline-offset:-3px;
+}
+.admin-shell.admin-home-redesign .config-maintenance-icon{
+  width:40px;
+  height:40px;
+  display:grid;
+  place-items:center;
+  flex:none;
+  background:#edf4ea;
+  border-radius:11px;
+  color:#446630;
+  font-size:13px;
+  font-weight:900;
+}
+.admin-shell.admin-home-redesign .config-maintenance-title{
+  min-width:0;
+  display:grid;
+  gap:5px;
+}
+.admin-shell.admin-home-redesign .config-maintenance-title strong{
+  color:#1f3325;
+  font-size:16px;
+  line-height:1.25;
+  font-weight:800;
+}
+.admin-shell.admin-home-redesign .config-maintenance-title small{
+  color:#607461;
+  font-size:13px;
+  line-height:1.45;
+}
+.admin-shell.admin-home-redesign .config-maintenance-state{
+  display:inline-flex;
+  align-items:center;
+  max-width:310px;
+  border:1px solid #dce3dc;
+  border-radius:20px;
+  padding:8px 12px;
+  font-size:12px;
+  line-height:1.4;
+  font-weight:750;
+  color:#435546;
+  background:#f5f7f4;
+  white-space:normal;
+}
+.admin-shell.admin-home-redesign .config-maintenance-state.is-ok{
+  border-color:#c9e6c4;
+  color:#236534;
+  background:#edf8ec;
+}
+.admin-shell.admin-home-redesign .config-maintenance-state.is-warning{
+  border-color:#ecdaa0;
+  color:#846018;
+  background:#fff9e8;
+}
+.admin-shell.admin-home-redesign .config-maintenance-state.is-error{
+  border-color:#eec8bf;
+  color:#993a2c;
+  background:#fff0eb;
+}
+.admin-shell.admin-home-redesign .config-maintenance-toggle{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  color:#37682d;
+  font-size:13px;
+  font-weight:800;
+  white-space:nowrap;
+}
+.admin-shell.admin-home-redesign .config-maintenance-toggle::after{
+  content:'⌄';
+  display:inline-block;
+  font-size:20px;
+  line-height:1;
+  transform-origin:center;
+  transition:transform .18s;
+}
+.admin-shell.admin-home-redesign .config-maintenance[open] .config-maintenance-toggle::after{
+  transform:rotate(180deg);
+}
+.admin-shell.admin-home-redesign .config-maintenance-body{
+  box-sizing:border-box;
+  display:grid;
+  align-content:start;
+  gap:13px;
+  padding:17px 19px 19px;
+  border-top:1px solid #e0e9df;
+  background:#fbfdfb;
+}
+.admin-shell.admin-home-redesign .config-maintenance-explainer{
+  color:#465c4a!important;
+  font-size:14px!important;
+  line-height:1.6!important;
+  margin:0!important;
+}
+.admin-shell.admin-home-redesign .config-maintenance-report{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px 20px;
+  font-size:13px;
+  color:#435b46;
+}
+.admin-shell.admin-home-redesign .config-maintenance-report strong{
+  color:#182f23;
+}
+.admin-shell.admin-home-redesign .config-maintenance-items{
+  display:grid;
+  gap:5px;
+  padding:12px 14px;
+  color:#6e572f;
+  border:1px solid #ebdeb7;
+  background:#fff8e9;
+  border-radius:10px;
+  font-size:13px;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+.admin-shell.admin-home-redesign .config-maintenance-body .config-recovery-actions{
+  display:flex!important;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px!important;
+  margin:2px 0 0!important;
+}
+.admin-shell.admin-home-redesign .config-maintenance-body .config-recovery-actions button{
+  min-height:44px!important;
+  border-radius:10px!important;
+  padding:10px 17px!important;
+  font-size:13px!important;
+  font-weight:800!important;
+  cursor:pointer;
+}
+.admin-shell.admin-home-redesign .config-maintenance-result,
+.admin-shell.admin-home-redesign .config-maintenance-error{
+  margin:0!important;
+  padding:12px 15px!important;
+  border-radius:10px!important;
+  line-height:1.6!important;
+  font-size:13px!important;
+  overflow-wrap:anywhere;
+}
+.admin-shell.admin-home-redesign .config-maintenance-result{
+  color:#255b31!important;
+  background:#eef8ed!important;
+  border:1px solid #cbe4c6!important;
+}
+.admin-shell.admin-home-redesign .config-maintenance-error{
+  color:#8f3027!important;
+  background:#fff1ee!important;
+  border:1px solid #f0c8bf!important;
+}
+.admin-shell.admin-home-redesign .config-source-info{
+  font-size:13px!important;
+  line-height:1.5!important;
+  padding:0!important;
+  margin:0!important;
+  display:flex!important;
+  align-items:center!important;
+  flex-wrap:wrap!important;
+  justify-content:space-between!important;
+  gap:8px 16px!important;
+}
+.admin-shell.admin-home-redesign .config-card-head h3{
+  font-size:18px!important;
+  line-height:1.35!important;
+}
+.admin-shell.admin-home-redesign .config-card-head p{
+  font-size:13px!important;
+  line-height:1.55!important;
+}
+.admin-shell.admin-home-redesign .config-card label{
+  font-size:13px!important;
+  line-height:1.55!important;
+}
+.admin-shell.admin-home-redesign .config-card :is(input:not([type="checkbox"]),select,textarea){
+  font-size:14px!important;
+  min-height:44px!important;
+}
+.admin-shell.admin-home-redesign .config-card textarea{
+  line-height:1.5!important;
+}
+.admin-shell.admin-home-redesign .config-card .config-days button{
+  font-size:13px!important;
+  min-height:43px!important;
+}
+.admin-shell.admin-home-redesign .config-health{
+  display:none!important;
+}
+@media(max-width:1050px){
+ .admin-shell.admin-home-redesign .config-maintenance-summary{
+   grid-template-columns:40px minmax(0,1fr) auto;
+ }
+ .admin-shell.admin-home-redesign .config-maintenance-state{
+   grid-column:2;
+   grid-row:2;
+   justify-self:start;
+ }
+ .admin-shell.admin-home-redesign .config-maintenance-toggle{
+   grid-column:3;
+   grid-row:1 / 3;
+ }
+}
+@media(max-width:620px){
+ .admin-shell.admin-home-redesign .config-maintenance-summary{
+   grid-template-columns:36px minmax(0,1fr);
+   gap:9px 11px;
+   padding:12px;
+ }
+ .admin-shell.admin-home-redesign .config-maintenance-icon{width:36px;height:36px}
+ .admin-shell.admin-home-redesign .config-maintenance-state{
+   grid-column:1 / -1;
+   grid-row:auto;
+   justify-self:start;
+   max-width:100%;
+ }
+ .admin-shell.admin-home-redesign .config-maintenance-toggle{
+   grid-column:1 / -1;
+   grid-row:auto;
+ }
+ .admin-shell.admin-home-redesign .config-maintenance-body{padding:14px}
+ .admin-shell.admin-home-redesign .config-maintenance-body .config-recovery-actions button{
+   flex:1 1 100%;
+ }
+ .admin-shell.admin-home-redesign .config-main-grid,
+ .admin-shell.admin-home-redesign .config-secondary-grid{
+   grid-template-columns:minmax(0,1fr)!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .admin-shell.admin-home-redesign .config-maintenance-toggle::after{transition:none}
+}
