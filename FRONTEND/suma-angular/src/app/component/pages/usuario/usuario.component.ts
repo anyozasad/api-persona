@@ -1636,7 +1636,8 @@ import {
                   <button *ngIf="p.estado_pago==='Pendiente' && p.metodo_pago==='Efectivo'"
                           type="button"
                           class="payment-cancel"
-                          (click)="cancelarSolicitudPago(p)">
+                          [disabled]="!!cancelandoSolicitudPagoId"
+                           (click)="cancelarSolicitudPago(p)">
                     Cancelar solicitud
                   </button>
                 </div>
@@ -1724,20 +1725,21 @@ import {
               <form class="member-form profile-form-grid" (ngSubmit)="guardarPerfil()">
                 <label>DNI<input [value]="perfil.dni || ''" name="dni" disabled></label>
                 <label>Estado<input [value]="perfil.estado || 'Activo'" name="estadoCliente" disabled></label>
-                <label>Nombres<input [(ngModel)]="perfil.nombres" name="nombres" required></label>
-                <label>Apellidos<input [(ngModel)]="perfil.apellidos" name="apellidos" required></label>
-                <label>Correo<input type="email" [(ngModel)]="perfil.correo" name="correo" required></label>
-                <label>Teléfono<input [(ngModel)]="perfil.telefono" name="telefono"></label>
-                <label>Fecha de nacimiento<input type="date" [(ngModel)]="perfil.fecha_nacimiento" name="fechaNacimiento"></label>
+                <label>Nombres<input [(ngModel)]="perfil.nombres" (ngModelChange)="perfilEnEdicion=true" name="nombres" required></label>
+                <label>Apellidos<input [(ngModel)]="perfil.apellidos" (ngModelChange)="perfilEnEdicion=true" name="apellidos" required></label>
+                <label>Correo<input type="email" [(ngModel)]="perfil.correo" (ngModelChange)="perfilEnEdicion=true" name="correo" required></label>
+                <label>Teléfono<input [(ngModel)]="perfil.telefono" (ngModelChange)="perfilEnEdicion=true" name="telefono"></label>
+                <label>Fecha de nacimiento<input type="date" [(ngModel)]="perfil.fecha_nacimiento" (ngModelChange)="perfilEnEdicion=true" name="fechaNacimiento"></label>
                 <label>Sexo
-                  <select [(ngModel)]="perfil.sexo" name="sexo">
+                  <select [(ngModel)]="perfil.sexo" (ngModelChange)="perfilEnEdicion=true" name="sexo">
                     <option value="">No especificado</option>
                     <option value="Masculino">Masculino</option>
                     <option value="Femenino">Femenino</option>
                     <option value="Otro">Otro</option>
                   </select>
                 </label>
-                <label class="full">Dirección<input [(ngModel)]="perfil.direccion" name="direccion"></label>
+                <label class="full">Dirección<input [(ngModel)]="perfil.direccion" (ngModelChange)="perfilEnEdicion=true" name="direccion"></label>
+                <p class="full" *ngIf="perfilEnEdicion" role="status">Tienes cambios sin guardar. Pulsa «Guardar cambios» para registrarlos en MySQL.</p>
                 <button class="member-form-submit full" type="submit" [disabled]="guardandoPerfil">
                   {{guardandoPerfil ? 'Guardando cambios...' : 'Guardar cambios'}} <span>→</span>
                 </button>
@@ -1752,7 +1754,7 @@ import {
                 <label>Contraseña actual<input type="password" [(ngModel)]="seguridadForm.actual" name="seg_actual" autocomplete="current-password" required></label>
                 <label>Nueva contraseña<input type="password" [(ngModel)]="seguridadForm.nueva" name="seg_nueva" minlength="8" autocomplete="new-password" required></label>
                 <label>Confirmar contraseña<input type="password" [(ngModel)]="seguridadForm.confirmacion" name="seg_confirmacion" minlength="8" autocomplete="new-password" required></label>
-                <button class="member-form-submit" type="submit">Actualizar contraseña <span>→</span></button>
+                <button class="member-form-submit" type="submit" [disabled]="guardandoContrasena">{{guardandoContrasena ? 'Actualizando contraseña...' : 'Actualizar contraseña'}} <span>→</span></button>
               </form>
             </article>
 
@@ -2148,7 +2150,14 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   erroresDetallePortal: Record<string,{http:number}>={};
   guardandoPreferenciaEntrenamiento=false;
   guardandoPerfil=false;
+  perfilEnEdicion=false;
+  guardandoContrasena=false;
   guardandoSerieGym=false;
+  iniciandoSesionCasa=false;
+  procesandoFinSesionCasa=false;
+  cancelandoSesionCasa=false;
+  actualizandoPausaCasa=false;
+  cancelandoSolicitudPagoId=0;
   reservaCreandoId=0;
   reservaCancelandoId=0;
   avisosNoLeidos=0;
@@ -2285,7 +2294,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
         this.erroresDetallePortal=r?.erroresDetalle||{};
         const disponible=(nombre:string)=>!this.modulosConError.includes(nombre);
         if(disponible('Resumen')) this.resumen=r.resumen;
-        if(disponible('Perfil') && this.moduloActivo!=='perfil'){
+        if(disponible('Perfil') && this.moduloActivo!=='perfil' && !this.perfilEnEdicion && !this.guardandoPerfil){
           this.perfil=this.normalizarPerfil(r.perfil||{});
           this.aplicarPreferenciasPerfil();
         }
@@ -2746,16 +2755,16 @@ export class UsuarioComponent implements OnInit, OnDestroy {
         this.modulosConError=Array.isArray(r?.erroresModulos) ? r.erroresModulos : [];this.erroresDetallePortal=r?.erroresDetalle||{};
         const disponible=(nombre:string)=>!this.modulosConError.includes(nombre);
         if(disponible('Resumen')) this.resumen=r.resumen;
-        if(disponible('Perfil')){this.perfil=this.normalizarPerfil(r.perfil||{});this.aplicarPreferenciasPerfil();}
+        if(disponible('Perfil') && !this.perfilEnEdicion && !this.guardandoPerfil){this.perfil=this.normalizarPerfil(r.perfil||{});this.aplicarPreferenciasPerfil();}
         if(disponible('Membresía')){this.membresiaActual=r.membresia?.actual||null;this.membresiaProxima=r.membresia?.proxima||null;}
         if(disponible('Planes')) this.membresiasDisponibles=safeArray(r.membresiasDisponibles);
         if(disponible('Configuración')) this.gymInfo=r.gymInfo||{};
-        if(disponible('Pagos')) this.pagos=safeArray(r.pagos);
-        if(disponible('Rutinas')) this.rutinas=safeArray(r.rutinas);
-        if(disponible('Asistencias')) this.asistencias=safeArray(r.asistencias);
-        if(disponible('Reservas')) this.reservas=safeArray(r.reservas);
+        if(disponible('Pagos')) this.pagos=sortNewest(uniqueById(safeArray(r.pagos),['id_pago']),'fecha_pago');
+        if(disponible('Rutinas')) this.rutinas=sortNewest(uniqueById(safeArray(r.rutinas),['id_rutina']),'fecha_inicio');
+        if(disponible('Asistencias')) this.asistencias=sortNewest(uniqueById(safeArray(r.asistencias),['id_asistencia']),'fecha_hora_entrada');
+        if(disponible('Reservas')) this.reservas=sortNewest(uniqueById(safeArray(r.reservas),['id_reserva']),'fecha_clase');
         if(disponible('Clases')) this.clases=activeClasses(uniqueById(safeArray(r.clases),['id_clase']));
-        if(disponible('Compras')) this.compras=safeArray(r.compras);
+        if(disponible('Compras')) this.compras=sortNewest(uniqueById(safeArray(r.compras),['id_venta']),'fecha_venta');
         if(disponible('Productos')) this.productosDisponibles=this.normalizarProductosPortal(r.productos);
         this.preseleccionarPlanActual();
         if(mostrarAviso && !this.modulosConError.length)this.ok('Información actualizada');
@@ -4022,6 +4031,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
       next:r=>{
         this.guardandoPerfil=false;
         this.perfil=this.normalizarPerfil(r?.cliente||datos);
+        this.perfilEnEdicion=false;
         this.ok(r?.mensaje||'Perfil actualizado y guardado.');
       },
       error:e=>{
@@ -4031,12 +4041,14 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     });
   }
   cambiarContrasenaCliente(){
+    if(this.guardandoContrasena)return;
     if(!this.seguridadForm.actual||!this.seguridadForm.nueva){this.error='Completa la contraseña actual y la nueva.';return;}
     if(String(this.seguridadForm.nueva).length<8){this.error='La nueva contraseña debe tener mínimo 8 caracteres.';return;}
     if(this.seguridadForm.nueva!==this.seguridadForm.confirmacion){this.error='Las contraseñas nuevas no coinciden.';return;}
+    this.guardandoContrasena=true;
     this.auth.cambiarContrasena(this.seguridadForm.actual,this.seguridadForm.nueva).subscribe({
-      next:r=>{this.seguridadForm={actual:'',nueva:'',confirmacion:''};this.ok(r.mensaje||'Contraseña actualizada');},
-      error:e=>this.error=this.errorApi(e)
+      next:r=>{this.guardandoContrasena=false;this.seguridadForm={actual:'',nueva:'',confirmacion:''};this.ok(r.mensaje||'Contraseña actualizada');},
+      error:e=>{this.guardandoContrasena=false;this.error=this.errorApi(e);}
     });
   }
   cerrarTodasSesiones(){
@@ -4172,16 +4184,8 @@ export class UsuarioComponent implements OnInit, OnDestroy {
         this.ultimaBoleta=r?.comprobante||null;
         this.ok(r.mensaje||'Operación registrada');
         this.pagoForm.numero_operacion='';
-        this.api.pagosCliente().subscribe(x=>this.pagos=x);
-        this.api.membresiaCliente().subscribe(x=>{
-          this.membresiaActual=x?.actual||this.membresiaActual;
-          this.membresiaProxima=x?.proxima||null;
-          this.resumen={
-            ...(this.resumen||{}),
-            membresia_actual:this.membresiaActual,
-            membresia_proxima:this.membresiaProxima
-          };
-        });
+        // Sincronizar todos los módulos desde Laravel sin peticiones sueltas que fallen en silencio.
+        this.sincronizarDatosCliente(false);
       },
       error:e=>{
         this.procesandoCompra=false;
@@ -4211,11 +4215,12 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     },0);
   }
   cancelarSolicitudPago(p:any){
-    if(!p?.id_pago||p.estado_pago!=='Pendiente')return;
+    if(this.cancelandoSolicitudPagoId || !p?.id_pago || p.estado_pago!=='Pendiente')return;
     if(!confirm('¿Cancelar esta solicitud de pago pendiente?'))return;
+    this.cancelandoSolicitudPagoId=Number(p.id_pago);
     this.api.cancelarSolicitudPago(Number(p.id_pago)).subscribe({
-      next:r=>{this.ok(r.mensaje||'Registro cancelado');this.api.pagosCliente().subscribe(x=>this.pagos=x);},
-      error:e=>this.error=this.errorApi(e)
+      next:r=>{this.cancelandoSolicitudPagoId=0;this.ok(r.mensaje||'Registro cancelado');this.sincronizarDatosCliente(false);},
+      error:e=>{this.cancelandoSolicitudPagoId=0;this.error=this.errorApi(e);}
     });
   }
   imprimirBoleta(c:any){
