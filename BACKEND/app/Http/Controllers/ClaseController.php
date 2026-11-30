@@ -17,7 +17,7 @@ class ClaseController extends Controller
         return response()->json(
             Clase::with('entrenador')
                 ->withCount(['reservas as reservas_activas' => function ($q) {
-                    $q->where('estado', 'Reservada')->whereDate('fecha_clase', '>=', today());
+                    $q->whereIn('estado', ['Reservada', 'Confirmada'])->whereDate('fecha_clase', '>=', today());
                 }])
                 ->orderBy('dia_semana')
                 ->orderBy('hora_inicio')
