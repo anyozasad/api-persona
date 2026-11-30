@@ -78,6 +78,39 @@ export class EntrenadorPanelComponent implements OnInit {
       || (this.filtroReservas === 'Reservada' && ['Reservada','Confirmada'].includes(String(r.estado)))
       || String(r.estado || '') === this.filtroReservas);
   }
+
+  // La agenda es cronológica: 'Viernes' no puede aparecer antes que 'Lunes'
+  // solo porque la BD ordena los días alfabéticamente.
+  private proximaOcurrenciaClase(clase:any, ahora=new Date()): Date | null {
+    const dias:Record<string,number>={
+      domingo:0,lunes:1,martes:2,miercoles:3,jueves:4,viernes:5,sabado:6
+    };
+    const nombre=String(clase?.dia_semana||'').normalize('NFD')
+      .replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+    const dia=dias[nombre];
+    const hora=String(clase?.hora_inicio||'').slice(0,5).split(':').map(Number);
+    if(dia===undefined || hora.length!==2 || hora.some(h=>!Number.isInteger(h))
+       || hora[0]<0 || hora[0]>23 || hora[1]<0 || hora[1]>59) return null;
+    const fecha=new Date(ahora.getFullYear(),ahora.getMonth(),ahora.getDate(),hora[0],hora[1]);
+    fecha.setDate(fecha.getDate()+(dia-fecha.getDay()+7)%7);
+    if(fecha.getTime()<=ahora.getTime()) fecha.setDate(fecha.getDate()+7);
+    return fecha;
+  }
+
+  get proximasClases():any[]{
+    const hoy=new Date();
+    return this.clases.filter(c=>String(c?.estado||'').toLowerCase()==='activo')
+      .map(c=>{
+        const proxima=this.proximaOcurrenciaClase(c,hoy);
+        if(!proxima)return null;
+        return {...c,ordenProximo:proxima.getTime(),fechaProxima:
+          [proxima.getFullYear(),String(proxima.getMonth()+1).padStart(2,'0'),
+            String(proxima.getDate()).padStart(2,'0')].join('-')};
+      })
+      .filter((c):c is any=>c!==null)
+      .sort((a,b)=>a.ordenProximo-b.ordenProximo)
+      .slice(0,5);
+  }
   get hayErrorCritico(): boolean {
     return this.erroresModulos.includes('resumen') || !this.resumen?.entrenador?.id_entrenador;
   }
