@@ -90,6 +90,7 @@ describe('AdminIntegradoComponent - pruebas funcionales del dashboard', () => {
       api:true,database:true,operativo:false,faltantes:['integridad:cajas']
     };
     component.configEstado={api:true,mysql:true,operativo:false,faltantes:['integridad:cajas']};
+    component.configDisponible=true;
     expect(component.estadoConfiguracionTexto).toContain('datos antiguos');
     component.consultarEsquemaMysql();
     expect(component.estadoOperativoDashboard.operativo).toBeTrue();
