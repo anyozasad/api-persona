@@ -225,3 +225,11 @@ button:disabled{opacity:.55;cursor:not-allowed!important}
   .trainer-page .trainer-kpis article{min-width:0}
   .trainer-page .trainer-kpis strong{font-size:clamp(22px,7vw,30px)}
 }
+
+/* Navegación directa desde Mis clases hacia la asistencia, sin submenús nuevos. */
+.trainer-page .trainer-class-attendance{width:100%;justify-content:center;min-height:44px;margin-top:5px}
+.trainer-page .trainer-attendance-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:960px;margin-bottom:18px}
+.trainer-page .trainer-attendance-filters .trainer-search{margin:0;max-width:none}
+@media(max-width:720px){
+  .trainer-page .trainer-attendance-filters{grid-template-columns:minmax(0,1fr)}
+}
