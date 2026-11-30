@@ -2187,6 +2187,8 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   ultimaBoleta:any=null;
   procesandoCompra=false;
   procesandoSolicitudRutina=false;
+  solicitudRutinaPendiente:any=null;
+  consultaSolicitudRutinaEnCurso=false;
   actualizandoModulo=false;
   seguridadForm:any={actual:'',nueva:'',confirmacion:''};
   enfoqueInicioSeleccionado='';
@@ -2258,6 +2260,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     }catch{this.moduloActivo=moduloRuta ? safeModule(moduloRuta) : 'inicio';}
     this.cargarEstadoSistema();
     this.cargar();
+    if(['casa','rutinas'].includes(this.moduloActivo))this.cargarSolicitudRutina();
 
     // Al retroceder o avanzar en el navegador, restaurar la sección visible.
     // La primera carga sin ?modulo sigue respetando la pestaña guardada.
@@ -2416,6 +2419,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     document.title='Mallqui Gym · '+this.tituloModuloActual;
     this.error='';
 
+    if(m==='casa' || m==='rutinas')this.cargarSolicitudRutina();
     if(m==='casa'){
       // Entrenar siempre vuelve a consultar rutina y membresía para reflejar
       // asignaciones hechas por el personal sin obligar al cliente a recargar la página.
@@ -2575,6 +2579,21 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     img.src='assets/mallqui/mallqui-hero-interior-4k.webp';
   }
 
+  cargarSolicitudRutina():void{
+    if(this.consultaSolicitudRutinaEnCurso)return;
+    this.consultaSolicitudRutinaEnCurso=true;
+    this.api.soporteCliente().subscribe({
+      next:(items:any[])=>{
+        this.consultaSolicitudRutinaEnCurso=false;
+        this.solicitudRutinaPendiente=(items||[]).find((s:any)=>
+          String(s?.estado||'').toLowerCase()==='pendiente' &&
+          String(s?.asunto||'').toLowerCase().includes('rutina')
+        )||null;
+      },
+      error:()=>{this.consultaSolicitudRutinaEnCurso=false;}
+    });
+  }
+
   solicitarRutinaConPerfil():void{
     if(!this.membresiaActual){
       this.abrirModulo('pagos');
@@ -2605,8 +2624,9 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     }).subscribe({
       next:r=>{
         this.procesandoSolicitudRutina=false;
+        this.solicitudRutinaPendiente=r?.solicitud||this.solicitudRutinaPendiente;
         this.ok(r?.mensaje||'Solicitud de rutina enviada con tu nivel y objetivo.');
-        this.abrirModulo('soporte');
+        this.abrirModulo('rutinas');
       },
       error:e=>{
         this.procesandoSolicitudRutina=false;
@@ -3210,8 +3230,9 @@ export class UsuarioComponent implements OnInit, OnDestroy {
       }).subscribe({
         next:r=>{
           this.procesandoSolicitudRutina=false;
+          this.solicitudRutinaPendiente=r?.solicitud||this.solicitudRutinaPendiente;
           this.ok(r?.mensaje||'Solicitud de rutina enviada al personal del gimnasio.');
-          this.abrirModulo('soporte');
+          this.abrirModulo('rutinas');
         },
         error:e=>{
           this.procesandoSolicitudRutina=false;
@@ -3228,8 +3249,9 @@ export class UsuarioComponent implements OnInit, OnDestroy {
         );
         if(pendiente){
           this.procesandoSolicitudRutina=false;
+          this.solicitudRutinaPendiente=pendiente;
           this.ok('Ya tienes una solicitud de rutina pendiente con el gimnasio.');
-          this.abrirModulo('soporte');
+          this.abrirModulo('rutinas');
           return;
         }
         crear();
