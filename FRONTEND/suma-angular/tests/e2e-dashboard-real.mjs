@@ -1374,6 +1374,26 @@ try {
           path:'evidencias-dashboard/51_Socio_recibe_rutina_guardada_por_entrenador.png',
           fullPage:true,animations:'disabled'
         });
+
+        // Finalizar no debe borrar el historial: el entrenador deja de
+        // editar y el cliente conserva el registro de su entrenamiento.
+        const finalizando=coach.waitForResponse(r=>
+          /\/api\/rutinas\/\d+$/.test(new URL(r.url()).pathname)
+          && r.request().method()==='PUT',{timeout:25000});
+        const rutinaVisible=coach.locator('.trainer-routine').filter({hasText:nombreRutina});
+        await rutinaVisible.getByRole('button',{name:'Finalizar rutina'}).click();
+        const finalizada=await finalizando;
+        assert.equal(finalizada.status(),200,'Finalizar rutina no guardó el historial.');
+        assert.equal((await finalizada.json()).estado,'Finalizado');
+        await coach.reload({waitUntil:'domcontentloaded'});
+        await coach.locator('.trainer-overview').waitFor({timeout:20000});
+        await coach.locator('.trainer-menu').getByRole('button',{name:'Rutinas',exact:true}).click();
+        const historial=coach.locator('.trainer-routine').filter({hasText:nombreRutina});
+        await historial.getByText('Finalizado',{exact:true}).waitFor({timeout:15000});
+        assert.equal(await historial.getByRole('button',{name:'Editar rutina'}).count(),0,
+          'Una rutina finalizada no debe tener botón Editar rutina.');
+        await socio.reload({waitUntil:'domcontentloaded'});
+        await socio.getByText(nombreRutina).first().waitFor({timeout:20000});
       }finally{
         await contextoSocio.close();
       }
