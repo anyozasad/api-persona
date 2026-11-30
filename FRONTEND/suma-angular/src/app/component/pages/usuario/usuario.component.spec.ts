@@ -6,8 +6,9 @@ describe('Portal del cliente - sincronización real con MySQL', () => {
   let api: jasmine.SpyObj<any>;
 
   beforeEach(() => {
-    api = jasmine.createSpyObj('GymApiService', ['actualizarPerfilCliente', 'cargarPortalCliente', 'cancelarReserva', 'comprarMembresiaCliente', 'cancelarSolicitudPago', 'iniciarSesionCasaCliente']);
+    api = jasmine.createSpyObj('GymApiService', ['actualizarPerfilCliente', 'cargarPortalCliente', 'cancelarReserva', 'comprarMembresiaCliente', 'cancelarSolicitudPago', 'iniciarSesionCasaCliente', 'soporteCliente', 'crearSoporteCliente']);
     component = new UsuarioComponent(api, {} as any, {} as any, {} as any);
+    api.soporteCliente.and.returnValue(of([]));
     component.perfil = {
       nombres: 'Socio',
       enfoque_entrenamiento: 'Cardiovascular',
@@ -340,6 +341,47 @@ describe('Portal del cliente - sincronización real con MySQL', () => {
     expect(component.pagoForm.id_membresia).toBe(0);
     expect(component.error).toContain('ya no está disponible');
     expect(component.toast).toBe('');
+  });
+
+  it('ofrece ver una reserva existente y no envía una reserva duplicada', () => {
+    const dias=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+    const dia=dias[(new Date().getDay()+2)%7];
+    const clase={id_clase:7,dia_semana:dia,hora_inicio:'18:00:00'};
+    const fecha=component.proximaFechaClaseISO(clase);
+    component.reservas=[{id_reserva:14,id_clase:7,fecha_clase:fecha,estado:'Reservada'}];
+    expect(component.reservaActivaParaClase(clase)?.id_reserva).toBe(14);
+    spyOn(component,'abrirModulo').and.stub();
+    spyOn(component,'ok').and.stub();
+    component.reservarProximaClase(clase);
+    expect(component.ok).toHaveBeenCalledWith(jasmine.stringMatching(/ya está reservada/));
+    expect(component.abrirModulo).toHaveBeenCalledWith('reservas');
+    expect(component.error).toBe('');
+  });
+
+  it('al abrir Mis rutinas carga la solicitud pendiente real desde el servidor', () => {
+    api.soporteCliente.and.returnValue(of([{
+      id_soporte:44,asunto:'Solicitud de rutina - Cardiovascular',estado:'Pendiente'
+    }]));
+    component.cargarSolicitudRutina();
+    expect(component.solicitudRutinaPendiente?.id_soporte).toBe(44);
+    api.soporteCliente.and.returnValue(of([{
+      id_soporte:44,asunto:'Solicitud de rutina - Cardiovascular',estado:'Respondido'
+    }]));
+    component.cargarSolicitudRutina();
+    expect(component.solicitudRutinaPendiente).toBeNull();
+  });
+
+  it('enviar rutina con objetivo guarda solicitud y muestra su estado, no inventa ejercicios', () => {
+    component.membresiaActual={id_cliente_membresia:9,estado:'Activo'};
+    const solicitud={id_soporte:30,asunto:'Solicitud de rutina - Cardiovascular',estado:'Pendiente'};
+    api.crearSoporteCliente.and.returnValue(of({mensaje:'Solicitud registrada',solicitud}));
+    spyOn(component,'abrirModulo').and.stub();
+    spyOn(component,'ok').and.stub();
+    component.solicitarRutinaConPerfil();
+    expect(api.crearSoporteCliente).toHaveBeenCalledTimes(1);
+    expect(component.solicitudRutinaPendiente?.id_soporte).toBe(30);
+    expect(component.rutinas).toEqual([]);
+    expect(component.abrirModulo).toHaveBeenCalledWith('rutinas');
   });
 
 });
