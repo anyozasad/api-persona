@@ -117,14 +117,21 @@
         </label>
         <div class="trainer-table-wrap">
           <table>
-            <thead><tr><th>Socio</th><th>DNI</th><th>Estado</th><th>Acción</th></tr></thead>
+            <thead><tr><th>Socio</th><th>DNI</th><th>Solicitud de rutina</th><th>Estado</th><th>Acción</th></tr></thead>
             <tbody>
               <tr *ngFor="let c of clientesFiltrados">
                 <td data-label="Socio"><strong>{{nombre(c)}}</strong></td>
                 <td data-label="DNI">{{c.dni || '—'}}</td>
+                <td data-label="Solicitud de rutina">
+                  <ng-container *ngIf="c.solicitud_rutina; else sinSolicitudRutina">
+                    <span class="trainer-request-status">Solicitud pendiente</span>
+                    <small class="trainer-request-description">{{c.solicitud_rutina.asunto}}</small>
+                  </ng-container>
+                  <ng-template #sinSolicitudRutina><small class="trainer-request-muted">Sin solicitud pendiente</small></ng-template>
+                </td>
                 <td data-label="Estado"><span class="trainer-pill">{{c.estado || 'Activo'}}</span></td>
                 <td data-label="Acción">
-                  <button type="button" class="trainer-secondary" (click)="prepararRutinaSocio(c)" [disabled]="gestionRutinasBloqueada">Preparar rutina</button>
+                  <button type="button" class="trainer-secondary" (click)="prepararRutinaSocio(c)" [disabled]="gestionRutinasBloqueada">{{c.solicitud_rutina ? 'Atender solicitud' : 'Preparar rutina'}}</button>
                 </td>
               </tr>
             </tbody>
