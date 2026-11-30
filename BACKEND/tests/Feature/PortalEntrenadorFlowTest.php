@@ -344,6 +344,44 @@ class PortalEntrenadorFlowTest extends TestCase
         $this->assertDatabaseHas('rutinas', ['id_rutina' => 1, 'estado' => 'Finalizado']);
     }
 
+
+    public function test_socio_solo_recibe_rutina_publicada_y_no_borradores_del_entrenador(): void
+    {
+        DB::table('usuarios')->insert([
+            'id_usuario'=>2,
+            'nombre_usuario'=>'socio.rutina.ci',
+            'contrasena'=>bcrypt('Password123'),
+            'nombres'=>'Socio','apellidos'=>'Rutina',
+            'dni'=>'70000041','rol'=>'Cliente','estado'=>'Activo',
+            'id_cliente'=>1,'fecha_registro'=>now(),
+        ]);
+
+        $borrador=$this->postJson('/api/rutinas', [
+            'id_cliente'=>1,'nombre_rutina'=>'Borrador no publicado',
+            'fecha_inicio'=>today()->toDateString(),'estado'=>'Inactivo',
+        ])->assertCreated()->json();
+        $id=(int)$borrador['id_rutina'];
+
+        $this->actingAs(Usuario::findOrFail(2), 'sanctum');
+        $this->getJson('/api/mi-cuenta/rutinas')
+            ->assertOk()->assertJsonCount(1)
+            ->assertJsonMissing(['nombre_rutina'=>'Borrador no publicado']);
+
+        $this->actingAs(Usuario::findOrFail(1), 'sanctum');
+        $this->postJson('/api/detalle-rutinas', [
+            'id_rutina'=>$id,'ejercicio'=>'Prensa de piernas',
+            'series'=>3,'repeticiones'=>12,
+        ])->assertCreated();
+        $this->putJson('/api/rutinas/'.$id, ['estado'=>'Activo'])
+            ->assertOk()->assertJsonPath('estado','Activo');
+
+        $this->actingAs(Usuario::findOrFail(2), 'sanctum');
+        $this->getJson('/api/mi-cuenta/rutinas')
+            ->assertOk()->assertJsonCount(2)
+            ->assertJsonFragment(['nombre_rutina'=>'Borrador no publicado'])
+            ->assertJsonFragment(['ejercicio'=>'Prensa de piernas']);
+    }
+
     public function test_entrenador_no_marca_asistencia_antes_de_comenzar_la_clase(): void
     {
         DB::table('reservas')->where('id_reserva', 1)->update([
