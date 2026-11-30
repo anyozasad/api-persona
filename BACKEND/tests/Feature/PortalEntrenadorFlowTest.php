@@ -363,4 +363,18 @@ class PortalEntrenadorFlowTest extends TestCase
         $this->assertDatabaseHas('detalle_rutina', ['id_detalle_rutina' => 1]);
     }
 
+    public function test_no_puede_reasignar_una_rutina_a_otro_socio_por_error(): void
+    {
+        DB::table('clientes')->insert([
+            'id_cliente' => 2,
+            'dni' => '70000042',
+            'nombres' => 'Nuevo',
+            'apellidos' => 'Socio',
+            'estado' => 'Activo',
+        ]);
+        $this->putJson('/api/rutinas/1', ['id_cliente' => 2])
+            ->assertUnprocessable()->assertJsonValidationErrors(['id_cliente']);
+        $this->assertDatabaseHas('rutinas', ['id_rutina' => 1, 'id_cliente' => 1]);
+    }
+
 }
