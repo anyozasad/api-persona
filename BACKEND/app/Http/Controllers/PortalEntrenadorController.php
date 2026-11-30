@@ -28,7 +28,7 @@ class PortalEntrenadorController extends Controller
             'clases_activas' => Clase::where('id_entrenador', $entrenador->id_entrenador)->where('estado', 'Activo')->count(),
             'reservas_hoy' => Reserva::whereDate('fecha_clase', today())
                 ->whereHas('clase', fn ($q) => $q->where('id_entrenador', $entrenador->id_entrenador))
-                ->whereIn('estado', ['Reservada', 'Asistio'])
+                ->whereIn('estado', ['Reservada', 'Confirmada', 'Asistio'])
                 ->count(),
         ]);
     }
@@ -74,7 +74,7 @@ class PortalEntrenadorController extends Controller
 
         return response()->json(
             Clase::withCount(['reservas as reservas_activas' => function ($q) {
-                $q->where('estado', 'Reservada')->whereDate('fecha_clase', '>=', today());
+                $q->whereIn('estado', ['Reservada', 'Confirmada'])->whereDate('fecha_clase', '>=', today());
             }])
                 ->where('id_entrenador', $entrenador->id_entrenador)
                 ->orderBy('dia_semana')
