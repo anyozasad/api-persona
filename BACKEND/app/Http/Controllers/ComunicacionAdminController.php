@@ -8,6 +8,7 @@ use App\Models\OpinionCliente;
 use App\Models\SolicitudSoporte;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\DB;
 
 class ComunicacionAdminController extends Controller
 {
@@ -28,7 +29,7 @@ class ComunicacionAdminController extends Controller
         $datos = $request->validate([
             'id_cliente' => 'nullable|integer|exists:clientes,id_cliente',
             'titulo' => 'required|string|max:150',
-            'mensaje' => 'required|string|min:3|max:2000',
+            'mensaje' => 'required|string|min:2|max:2000',
             'tipo' => 'nullable|string|max:30',
         ]);
 
@@ -44,18 +45,23 @@ class ComunicacionAdminController extends Controller
             ], 422);
         }
 
-        $creadas = 0;
-        foreach ($clientes as $cliente) {
-            NotificacionCliente::create([
-                'id_cliente' => $cliente->id_cliente,
-                'titulo' => $datos['titulo'],
-                'mensaje' => $datos['mensaje'],
-                'tipo' => $tipo,
-                'leida' => false,
-                'fecha' => now(),
-            ]);
-            $creadas++;
-        }
+        // Una difusión a varios socios se guarda completa o se revierte;
+        // nunca se informa "enviado" si alguno de los registros falló.
+        $creadas = DB::transaction(function () use ($clientes, $datos, $tipo): int {
+            $enviadas = 0;
+            foreach ($clientes as $cliente) {
+                NotificacionCliente::create([
+                    'id_cliente' => $cliente->id_cliente,
+                    'titulo' => $datos['titulo'],
+                    'mensaje' => $datos['mensaje'],
+                    'tipo' => $tipo,
+                    'leida' => false,
+                    'fecha' => now(),
+                ]);
+                $enviadas++;
+            }
+            return $enviadas;
+        });
 
         return response()->json([
             'mensaje' => $creadas === 1
