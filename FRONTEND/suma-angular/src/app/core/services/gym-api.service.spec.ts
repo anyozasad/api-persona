@@ -35,6 +35,50 @@ describe('GymApiService - integridad de datos entre administrador y cliente', ()
 
   afterEach(() => http.verify());
 
+  it('entrenador mantiene sus módulos si la consulta de rutinas falla parcialmente', () => {
+    let respuesta: any;
+    servicio.cargarPortalEntrenador().subscribe(r => respuesta = r);
+    const origenes: Record<string, any> = {
+      '/api/mi-entrenador/resumen': { entrenador: { id_entrenador: 1 } },
+      '/api/mi-entrenador/clientes': [{ id_cliente: 1 }],
+      '/api/mi-entrenador/clases': [{ id_clase: 2 }],
+      '/api/mi-entrenador/reservas': [{ id_reserva: 3 }],
+    };
+    const peticiones = http.match(req => req.method === 'GET' && req.url.startsWith('/api/mi-entrenador/'));
+    expect(peticiones.length).toBe(5);
+    peticiones.forEach(req => {
+      if (req.request.url.endsWith('/rutinas')) {
+        req.flush({ mensaje: 'No fue posible consultar rutinas' }, {
+          status: 503, statusText: 'Service Unavailable'
+        });
+      } else {
+        req.flush(origenes[req.request.url]);
+      }
+    });
+    expect(respuesta.erroresModulos).toEqual(['rutinas']);
+    expect(respuesta.rutinas).toBeNull();
+    expect(respuesta.clientes[0].id_cliente).toBe(1);
+    expect(respuesta.clases[0].id_clase).toBe(2);
+    expect(respuesta.reservas[0].id_reserva).toBe(3);
+  });
+
+  it('entrenador no disfraza un permiso denegado como respuesta vacía', () => {
+    let error: any;
+    servicio.cargarPortalEntrenador().subscribe({ error: e => error = e });
+    const peticiones = http.match(req => req.url.startsWith('/api/mi-entrenador/'));
+    expect(peticiones.length).toBe(5);
+    peticiones.forEach(req => {
+      if (req.request.url.endsWith('/resumen')) {
+        req.flush({ mensaje: 'Sesión vencida' }, {
+          status: 401, statusText: 'Unauthorized'
+        });
+      } else {
+        req.flush([]);
+      }
+    });
+    expect(error.status).toBe(401);
+  });
+
   it('carga todos los módulos en una única petición al portal nuevo', () => {
     let respuesta: any;
     servicio.cargarPortalCliente().subscribe(r => respuesta = r);
