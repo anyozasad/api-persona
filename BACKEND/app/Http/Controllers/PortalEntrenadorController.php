@@ -7,6 +7,7 @@ use App\Models\Cliente;
 use App\Models\Entrenador;
 use App\Models\Reserva;
 use App\Models\Rutina;
+use App\Models\SolicitudSoporte;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
@@ -39,21 +40,40 @@ class PortalEntrenadorController extends Controller
 
         // Lista mínima de clientes activos para poder asignar la PRIMERA rutina.
         // No se exponen correo, teléfono, dirección, pagos ni otra información sensible.
-        return response()->json(
-            Cliente::query()
-                ->select(['id_cliente', 'dni', 'nombres', 'apellidos', 'estado'])
-                ->where('estado', 'Activo')
-                ->with(['rutinas' => function ($q) use ($entrenador) {
-                    $q->select([
-                        'id_rutina', 'id_cliente', 'id_entrenador',
-                        'nombre_rutina', 'objetivo', 'fecha_inicio', 'fecha_fin', 'estado',
-                    ])->where('id_entrenador', $entrenador->id_entrenador)
-                      ->orderByDesc('fecha_inicio');
-                }])
-                ->orderBy('nombres')
-                ->orderBy('apellidos')
-                ->get()
-        );
+        $clientes = Cliente::query()
+            ->select(['id_cliente', 'dni', 'nombres', 'apellidos', 'estado'])
+            ->where('estado', 'Activo')
+            ->with(['rutinas' => function ($q) use ($entrenador) {
+                $q->select([
+                    'id_rutina', 'id_cliente', 'id_entrenador',
+                    'nombre_rutina', 'objetivo', 'fecha_inicio', 'fecha_fin', 'estado',
+                ])->where('id_entrenador', $entrenador->id_entrenador)
+                  ->orderByDesc('fecha_inicio');
+            }])
+            ->orderBy('nombres')
+            ->orderBy('apellidos')
+            ->get();
+
+        // El socio envía la solicitud desde Entrenar. Mostrarla directamente
+        // al entrenador para que 'Preparar rutina' tenga un destinatario real,
+        // sin exponer datos de pagos, dirección u otros tickets de soporte.
+        $solicitudes = SolicitudSoporte::query()
+            ->select(['id_soporte', 'id_cliente', 'asunto', 'mensaje', 'estado', 'fecha'])
+            ->whereIn('id_cliente', $clientes->pluck('id_cliente'))
+            ->where('estado', 'Pendiente')
+            ->whereRaw('LOWER(asunto) LIKE ?', ['%rutina%'])
+            ->orderByDesc('fecha')
+            ->get()
+            ->groupBy('id_cliente');
+
+        foreach ($clientes as $cliente) {
+            $cliente->setAttribute(
+                'solicitud_rutina',
+                $solicitudes->get($cliente->id_cliente)?->first()
+            );
+        }
+
+        return response()->json($clientes);
     }
 
     public function rutinas(Request $request)
