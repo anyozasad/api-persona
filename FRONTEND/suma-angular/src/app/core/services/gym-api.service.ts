@@ -255,7 +255,12 @@ export class GymApiService {
     const errores: string[] = [];
     const segura = (nombre: string, origen: Observable<any>, porDefecto: any) =>
       origen.pipe(catchError(error => {
-        if ([401, 403].includes(Number(error?.status))) return throwError(() => error);
+        // Si no se encuentra la ficha del entrenador, ninguna función del
+        // panel debe conservar datos o habilitar guardados de una sesión anterior.
+        if ([401, 403].includes(Number(error?.status)) ||
+            (nombre === 'resumen' && Number(error?.status) === 404)) {
+          return throwError(() => error);
+        }
         errores.push(nombre);
         return of(porDefecto);
       }));
