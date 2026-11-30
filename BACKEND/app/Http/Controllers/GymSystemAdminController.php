@@ -457,6 +457,8 @@ class GymSystemAdminController extends Controller
         $uid=$this->usuarioGymId($request);
         abort_if(!$uid,422,'No existe un usuario administrativo en gym_system.');
         $id=$this->db->table('cajas')->insertGetId(['usuario_id'=>$uid,'monto_inicial'=>$d['monto_inicial'],'monto_final'=>0,'total_ventas'=>0,'total_gastos'=>0,'diferencia'=>0,'fecha_apertura'=>now(),'estado'=>'abierta']);
+        // Mantener los IDs compatibles con el esquema moderno en la misma operación.
+        $this->sincronizarAliasLegacy('cajas',(int)$id,['id_caja'=>$id,'id_usuario_apertura'=>$uid]);
         return response()->json(['mensaje'=>'Caja abierta correctamente.','id_caja'=>$id],201);
     }
 
@@ -467,6 +469,7 @@ class GymSystemAdminController extends Controller
         abort_if(!$c,422,'No hay una caja abierta.');
         if($d['tipo']==='Egreso')$this->db->table('gastos')->insert(['descripcion'=>$d['descripcion'],'monto'=>$d['monto'],'fecha'=>today()->toDateString(),'estado'=>'creado']);
         $id=$this->db->table('movimientos_caja')->insertGetId(['caja_id'=>$c->id,'tipo'=>$d['tipo'],'origen'=>$d['origen']??'Manual','descripcion'=>$d['descripcion'],'monto'=>$d['monto'],'fecha_movimiento'=>now(),'estado'=>'Registrado']);
+        $this->sincronizarAliasLegacy('movimientos_caja',(int)$id,['id_movimiento'=>$id,'id_caja'=>$c->id]);
         return response()->json(['mensaje'=>'Movimiento registrado.','id_movimiento'=>$id],201);
     }
 
@@ -708,6 +711,7 @@ class GymSystemAdminController extends Controller
             $subtotal=$factor>0?round($total/$factor,2):$total;
             $igv=round($total-$subtotal,2);
 
+            $fechaVenta=now();
             $id=$this->db->table('ventas')->insertGetId([
                 'caja_id'=>$c->id,
                 'socio_id'=>!empty($d['id_cliente'])?(int)$d['id_cliente']:null,
@@ -717,7 +721,7 @@ class GymSystemAdminController extends Controller
                 'total'=>$total,
                 'descuento'=>0,
                 'metodo_pago'=>$d['metodo_pago'],
-                'fecha'=>now(),
+                'fecha'=>$fechaVenta,
                 'tipo_comprobante'=>$d['tipo_comprobante']??'Boleta',
                 'numero_comprobante'=>null,
                 'numero_operacion'=>$d['metodo_pago']==='Efectivo'?null:($d['numero_operacion']??null),
@@ -727,6 +731,7 @@ class GymSystemAdminController extends Controller
             // El número nace del ID real de la venta: no se repite y no depende del usuario.
             $numero=str_pad((string)$id,6,'0',STR_PAD_LEFT);
             $this->db->table('ventas')->where('id',$id)->update(['numero_comprobante'=>$numero]);
+            $this->sincronizarAliasLegacy('ventas',(int)$id,['id_venta'=>$id,'fecha_venta'=>$fechaVenta]);
 
             foreach($detalle as [$p,$cant,$sub]){
                 $this->db->table('detalle_ventas')->insert([
