@@ -1,35 +1,290 @@
 <div class="trainer-page">
-  <aside class="trainer-sidebar">
-    <a routerLink="/" class="brand"><img src="assets/mallqui-logo.png" alt="Mallqui Gym"></a>
-    <button [class.active]="seccion==='resumen'" (click)="cambiar('resumen')">▦ Resumen</button>
-    <button [class.active]="seccion==='clientes'" (click)="cambiar('clientes')">♙ Mis clientes</button>
-    <button [class.active]="seccion==='rutinas'" (click)="cambiar('rutinas')">🏋 Rutinas</button>
-    <button [class.active]="seccion==='clases'" (click)="cambiar('clases')">◉ Mis clases</button>
-    <button [class.active]="seccion==='reservas'" (click)="cambiar('reservas')">◷ Reservas</button>
-    <button class="logout" (click)="cerrarSesion()">↪ Cerrar sesión</button>
+  <aside class="trainer-sidebar" aria-label="Navegación del entrenador">
+    <a routerLink="/" class="brand" aria-label="Mallqui Gym, volver a la portada">
+      <img src="assets/mallqui-logo.svg" alt="Mallqui Gym">
+      <span><b>ENTRENADOR</b><small>Mi espacio de trabajo</small></span>
+    </a>
+
+    <nav class="trainer-menu" aria-label="Mis herramientas">
+      <button type="button" [class.active]="seccion==='resumen'" [attr.aria-current]="seccion==='resumen' ? 'page' : null" (click)="cambiar('resumen')">
+        <span aria-hidden="true">▦</span> Inicio
+      </button>
+      <button type="button" [class.active]="seccion==='clientes'" [attr.aria-current]="seccion==='clientes' ? 'page' : null" (click)="cambiar('clientes')">
+        <span aria-hidden="true">♙</span> Socios
+      </button>
+      <button type="button" [class.active]="seccion==='rutinas'" [attr.aria-current]="seccion==='rutinas' ? 'page' : null" (click)="cambiar('rutinas')">
+        <span aria-hidden="true">▤</span> Rutinas
+      </button>
+      <button type="button" [class.active]="seccion==='clases'" [attr.aria-current]="seccion==='clases' ? 'page' : null" (click)="cambiar('clases')">
+        <span aria-hidden="true">◷</span> Mis clases
+      </button>
+      <button type="button" [class.active]="seccion==='reservas'" [attr.aria-current]="seccion==='reservas' ? 'page' : null" (click)="cambiar('reservas')">
+        <span aria-hidden="true">✓</span> Asistencia
+      </button>
+    </nav>
+
+    <div class="trainer-sidebar-bottom">
+      <span class="trainer-role">Acceso limitado a tus clases y rutinas</span>
+      <button type="button" class="logout" [disabled]="cerrandoSesion" (click)="cerrarSesion()">
+        <span aria-hidden="true">↪</span> {{cerrandoSesion ? 'Cerrando sesión...' : 'Cerrar sesión'}}
+      </button>
+    </div>
   </aside>
+
   <main class="trainer-content">
-    <header><div><h1>Panel del Entrenador</h1><p>{{nombre(resumen?.entrenador)}} · {{resumen?.entrenador?.especialidad}}</p></div><button (click)="cargar()">↻ Actualizar</button></header>
-    <div *ngIf="error" class="alert">{{error}}</div><div *ngIf="toast" class="toast">{{toast}}</div>
-    <section *ngIf="cargando" class="card"><h2>Cargando datos...</h2></section>
+    <header class="trainer-topbar">
+      <div>
+        <span class="trainer-eyebrow">MALLQUI GYM · PORTAL DEL ENTRENADOR</span>
+        <h1>{{seccion==='resumen' ? 'Mi panel' : seccion==='clientes' ? 'Mis socios' : seccion==='rutinas' ? 'Rutinas' : seccion==='clases' ? 'Mis clases' : 'Control de asistencia'}}</h1>
+        <p>{{resumenEntrenamiento}}<span *ngIf="resumen?.entrenador?.especialidad"> · {{resumen.entrenador.especialidad}}</span></p>
+      </div>
+      <button type="button" class="trainer-refresh" (click)="cargar()" [disabled]="cargando || guardandoRutina || guardandoEjercicio || !!actualizandoReservaId">
+        <span aria-hidden="true">↻</span> {{cargando ? 'Actualizando...' : 'Actualizar datos'}}
+      </button>
+    </header>
 
-    <ng-container *ngIf="!cargando && seccion==='resumen'">
-      <section class="kpis"><article><span>Clientes</span><b>{{resumen?.clientes||0}}</b></article><article><span>Rutinas activas</span><b>{{resumen?.rutinas_activas||0}}</b></article><article><span>Clases activas</span><b>{{resumen?.clases_activas||0}}</b></article><article><span>Reservas hoy</span><b>{{resumen?.reservas_hoy||0}}</b></article></section>
-      <section class="card"><h2>Próximas clases</h2><div class="row" *ngFor="let c of clases.slice(0,6)"><b>{{c.nombre}}</b><span>{{c.dia_semana}} {{c.hora_inicio}} - {{c.hora_fin}}</span><em>{{c.reservas_activas||0}} reservas</em></div></section>
-    </ng-container>
+    <div *ngIf="error" class="trainer-alert" role="alert">
+      <span aria-hidden="true">!</span>
+      <p>{{error}}</p>
+      <button type="button" (click)="cargar()" [disabled]="cargando">Reintentar</button>
+    </div>
+    <div *ngIf="toast" class="trainer-toast" role="status">
+      <span>{{toast}}</span>
+      <button type="button" (click)="toast=''" aria-label="Cerrar mensaje">×</button>
+    </div>
+    <div *ngIf="cargando && !cargadoUnaVez" class="trainer-loading" role="status">
+      Consultando tus datos en el gimnasio...
+    </div>
+    <div *ngIf="!cargando && hayErrorCritico" class="trainer-critical" role="alert">
+      <h2>Tu cuenta necesita verificación</h2>
+      <p>No se pudo confirmar qué entrenador está asociado a esta sesión. Por seguridad, no se pueden crear rutinas ni cambiar asistencias hasta recuperar esa información.</p>
+      <button type="button" (click)="cargar()">Volver a comprobar</button>
+    </div>
 
-    <section *ngIf="!cargando && seccion==='clientes'" class="card"><h2>Mis clientes</h2><table><thead><tr><th>Cliente</th><th>DNI</th><th>Correo</th><th>Estado</th></tr></thead><tbody><tr *ngFor="let c of clientes"><td>{{nombre(c)}}</td><td>{{c.dni}}</td><td>{{c.correo}}</td><td>{{c.estado}}</td></tr></tbody></table></section>
+    <ng-container *ngIf="cargadoUnaVez && !hayErrorCritico">
+      <section *ngIf="seccion==='resumen'" class="trainer-overview">
+        <div class="trainer-welcome">
+          <div>
+            <span>ORGANIZA TUS SESIONES</span>
+            <h2>Tu trabajo, más sencillo.</h2>
+            <p>Consulta tus clases, prepara rutinas para tus socios y confirma las asistencias desde un solo lugar.</p>
+          </div>
+          <button type="button" (click)="cambiar('rutinas')">Preparar rutina</button>
+        </div>
 
-    <ng-container *ngIf="!cargando && seccion==='rutinas'">
-      <section class="grid">
-        <article class="card"><h2>{{rutinaEditandoId ? 'Editar rutina' : 'Nueva rutina'}}</h2><form (ngSubmit)="crearRutina()"><label>Cliente<select [(ngModel)]="rutinaForm.id_cliente" name="rc"><option [ngValue]="0">Seleccionar</option><option *ngFor="let c of clientes" [ngValue]="c.id_cliente">{{nombre(c)}}</option></select></label><label>Nombre<input [(ngModel)]="rutinaForm.nombre_rutina" name="rn" required></label><label>Objetivo<input [(ngModel)]="rutinaForm.objetivo" name="ro"></label><label>Descripción<textarea [(ngModel)]="rutinaForm.descripcion" name="rd"></textarea></label><div class="two"><label>Inicio<input type="date" [(ngModel)]="rutinaForm.fecha_inicio" name="ri"></label><label>Fin<input type="date" [(ngModel)]="rutinaForm.fecha_fin" name="rf"></label></div><label>Estado<select [(ngModel)]="rutinaForm.estado" name="re"><option>Activo</option><option>Finalizado</option><option>Inactivo</option></select></label><button class="primary">{{rutinaEditandoId ? 'Guardar cambios' : 'Guardar rutina'}}</button><button *ngIf="rutinaEditandoId" type="button" (click)="cancelarEdicionRutina()">Cancelar edición</button></form></article>
-        <article class="card"><h2>{{detalleEditandoId ? 'Editar ejercicio' : 'Agregar ejercicio'}}</h2><form (ngSubmit)="agregarEjercicio()"><label>Rutina<select [(ngModel)]="detalleForm.id_rutina" name="dr"><option [ngValue]="0">Seleccionar</option><option *ngFor="let r of rutinas" [ngValue]="r.id_rutina">{{r.nombre_rutina}} - {{nombre(r.cliente)}}</option></select></label><label>Ejercicio<input [(ngModel)]="detalleForm.ejercicio" name="de" required></label><div class="two"><label>Series<input type="number" min="1" [(ngModel)]="detalleForm.series" name="ds"></label><label>Repeticiones<input type="number" min="1" [(ngModel)]="detalleForm.repeticiones" name="dp"></label></div><div class="two"><label>Peso recomendado<input type="number" min="0" step="0.5" [(ngModel)]="detalleForm.peso_recomendado" name="dw"></label><label>Descanso (s)<input type="number" min="0" [(ngModel)]="detalleForm.descanso_segundos" name="dd"></label></div><label>Indicaciones<textarea [(ngModel)]="detalleForm.observaciones" name="dob"></textarea></label><button class="primary">{{detalleEditandoId ? 'Guardar ejercicio' : 'Agregar ejercicio'}}</button><button *ngIf="detalleEditandoId" type="button" (click)="cancelarEdicionEjercicio(detalleForm.id_rutina)">Cancelar edición</button></form></article>
+        <div class="trainer-kpis">
+          <article><span>Socios con rutina</span><strong>{{resumen?.clientes ?? '—'}}</strong><small>Asignados a ti</small></article>
+          <article><span>Rutinas activas</span><strong>{{resumen?.rutinas_activas ?? '—'}}</strong><small>Planes en curso</small></article>
+          <article><span>Mis clases activas</span><strong>{{resumen?.clases_activas ?? '—'}}</strong><small>Clases asignadas</small></article>
+          <article><span>Reservas de hoy</span><strong>{{resumen?.reservas_hoy ?? '—'}}</strong><small>Pendientes o asistidas</small></article>
+        </div>
+
+        <div class="trainer-home-grid">
+          <section class="trainer-card">
+            <div class="trainer-section-head">
+              <div><span>AGENDA</span><h2>Próximas clases</h2></div>
+              <button type="button" class="trainer-link-button" (click)="cambiar('clases')">Ver clases</button>
+            </div>
+            <div class="trainer-list">
+              <article *ngFor="let c of clases.slice(0,5)" class="trainer-list-row">
+                <span class="trainer-list-icon" aria-hidden="true">◷</span>
+                <div><b>{{c.nombre}}</b><small>{{c.dia_semana}} · {{horaCorta(c.hora_inicio)}} - {{horaCorta(c.hora_fin)}}</small></div>
+                <span class="trainer-pill">{{c.reservas_activas || 0}} reservas</span>
+              </article>
+            </div>
+            <div class="trainer-empty" *ngIf="!clases.length && !erroresModulos.includes('clases')">Todavía no tienes clases asignadas.</div>
+          </section>
+          <section class="trainer-card">
+            <div class="trainer-section-head">
+              <div><span>PRÓXIMOS PASOS</span><h2>Acciones principales</h2></div>
+            </div>
+            <div class="trainer-action-list">
+              <button type="button" (click)="cambiar('clientes')"><b>Ver mis socios</b><small>Consulta quién necesita una rutina</small><span aria-hidden="true">›</span></button>
+              <button type="button" (click)="cambiar('rutinas')"><b>Preparar una rutina</b><small>Asigna ejercicios y descansos</small><span aria-hidden="true">›</span></button>
+              <button type="button" (click)="cambiar('reservas')"><b>Controlar asistencia</b><small>Confirma quién asistió a tu clase</small><span aria-hidden="true">›</span></button>
+            </div>
+          </section>
+        </div>
       </section>
-      <section class="card"><h2>Rutinas asignadas</h2><div class="routine" *ngFor="let r of rutinas"><div><b>{{r.nombre_rutina}}</b><span>{{nombre(r.cliente)}} · {{r.objetivo}}</span></div><small>{{r.estado}}</small><p><button type="button" (click)="editarRutina(r)">Editar rutina</button> <button *ngIf="r.estado==='Activo'" type="button" (click)="finalizarRutina(r)">Finalizar</button></p><ul><li *ngFor="let d of r.detalles">{{d.ejercicio}} — {{d.series}}×{{d.repeticiones}} · {{d.peso_recomendado || 0}} kg · {{d.descanso_segundos || 0}} s <button type="button" (click)="editarEjercicio(d)">Editar</button> <button type="button" (click)="eliminarEjercicio(d)">Eliminar</button></li></ul><p *ngIf="!r.detalles?.length">Aún no hay ejercicios registrados.</p></div></section>
+
+      <section *ngIf="seccion==='clientes'" class="trainer-card trainer-section">
+        <div class="trainer-section-head">
+          <div><span>MIS SOCIOS</span><h2>Socios disponibles</h2><p>Selecciona un socio para preparar su primera rutina o actualizarla.</p></div>
+          <strong class="trainer-count">{{clientesFiltrados.length}} socios</strong>
+        </div>
+        <label class="trainer-search">Buscar por nombre o DNI
+          <input type="search" [(ngModel)]="filtroClientes" placeholder="Escribe un nombre o DNI">
+        </label>
+        <div class="trainer-table-wrap">
+          <table>
+            <thead><tr><th>Socio</th><th>DNI</th><th>Estado</th><th>Acción</th></tr></thead>
+            <tbody>
+              <tr *ngFor="let c of clientesFiltrados">
+                <td data-label="Socio"><strong>{{nombre(c)}}</strong></td>
+                <td data-label="DNI">{{c.dni || '—'}}</td>
+                <td data-label="Estado"><span class="trainer-pill">{{c.estado || 'Activo'}}</span></td>
+                <td data-label="Acción">
+                  <button type="button" class="trainer-secondary" (click)="rutinaForm.id_cliente=c.id_cliente; cambiar('rutinas')">Preparar rutina</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p *ngIf="!clientesFiltrados.length && !erroresModulos.includes('clientes')" class="trainer-empty">
+          {{filtroClientes ? 'No hay socios que coincidan con tu búsqueda.' : 'Todavía no hay socios activos disponibles.'}}
+        </p>
+      </section>
+
+      <ng-container *ngIf="seccion==='rutinas'">
+        <section class="trainer-section-head trainer-heading-outside">
+          <div><span>ENTRENAMIENTO</span><h2>Rutinas de mis socios</h2><p>Primero guarda la rutina. Después agrega los ejercicios correspondientes.</p></div>
+          <strong class="trainer-count">{{rutinas.length}} rutinas</strong>
+        </section>
+        <div class="trainer-forms-grid">
+          <section class="trainer-card">
+            <div class="trainer-section-head"><div><span>PASO 1</span><h2>{{rutinaEditandoId ? 'Editar rutina' : 'Asignar nueva rutina'}}</h2></div></div>
+            <form (ngSubmit)="crearRutina()" #formRutina="ngForm">
+              <label>Socio
+                <select [(ngModel)]="rutinaForm.id_cliente" name="rc" required>
+                  <option [ngValue]="0">Seleccionar socio</option>
+                  <option *ngFor="let c of clientes" [ngValue]="c.id_cliente">{{nombre(c)}}</option>
+                </select>
+              </label>
+              <label>Nombre de la rutina<input [(ngModel)]="rutinaForm.nombre_rutina" name="rn" maxlength="150" required placeholder="Ej.: Fuerza para principiantes"></label>
+              <label>Objetivo<input [(ngModel)]="rutinaForm.objetivo" name="ro" maxlength="150" placeholder="Ej.: Ganar resistencia"></label>
+              <label>Indicaciones generales<textarea [(ngModel)]="rutinaForm.descripcion" name="rd" maxlength="1000" rows="3" placeholder="Recomendaciones para el entrenamiento"></textarea></label>
+              <div class="trainer-two">
+                <label>Fecha de inicio<input type="date" [(ngModel)]="rutinaForm.fecha_inicio" name="ri" required></label>
+                <label>Fecha de fin<input type="date" [(ngModel)]="rutinaForm.fecha_fin" name="rf"></label>
+              </div>
+              <label>Estado
+                <select [(ngModel)]="rutinaForm.estado" name="re">
+                  <option>Activo</option><option>Finalizado</option><option>Inactivo</option>
+                </select>
+              </label>
+              <button class="trainer-primary" type="submit" [disabled]="guardandoRutina || cargando || !rutinaForm.id_cliente || !rutinaForm.nombre_rutina.trim() || !rutinaForm.fecha_inicio">
+                {{guardandoRutina ? 'Guardando rutina...' : rutinaEditandoId ? 'Guardar cambios' : 'Guardar rutina'}}
+              </button>
+              <button *ngIf="rutinaEditandoId" type="button" class="trainer-secondary" (click)="cancelarEdicionRutina()" [disabled]="guardandoRutina">Cancelar edición</button>
+            </form>
+          </section>
+          <section class="trainer-card">
+            <div class="trainer-section-head"><div><span>PASO 2</span><h2>{{detalleEditandoId ? 'Editar ejercicio' : 'Agregar ejercicio'}}</h2></div></div>
+            <form (ngSubmit)="agregarEjercicio()">
+              <label>Rutina registrada
+                <select [(ngModel)]="detalleForm.id_rutina" name="dr" required>
+                  <option [ngValue]="0">Seleccionar rutina</option>
+                  <option *ngFor="let r of rutinas" [ngValue]="r.id_rutina">{{r.nombre_rutina}} · {{nombre(r.cliente)}}</option>
+                </select>
+              </label>
+              <label>Nombre del ejercicio<input [(ngModel)]="detalleForm.ejercicio" name="de" required maxlength="150" placeholder="Ej.: Sentadilla"></label>
+              <div class="trainer-two">
+                <label>Series<input type="number" min="1" max="20" [(ngModel)]="detalleForm.series" name="ds"></label>
+                <label>Repeticiones<input type="number" min="1" max="200" [(ngModel)]="detalleForm.repeticiones" name="dp"></label>
+              </div>
+              <div class="trainer-two">
+                <label>Peso recomendado (kg)<input type="number" min="0" step="0.5" [(ngModel)]="detalleForm.peso_recomendado" name="dw" placeholder="Opcional"></label>
+                <label>Descanso (segundos)<input type="number" min="0" max="3600" [(ngModel)]="detalleForm.descanso_segundos" name="dd"></label>
+              </div>
+              <label>Indicaciones<textarea [(ngModel)]="detalleForm.observaciones" name="dob" maxlength="500" rows="3" placeholder="Ej.: Mantener la espalda recta"></textarea></label>
+              <button type="submit" class="trainer-primary" [disabled]="guardandoEjercicio || cargando || !detalleForm.id_rutina || !detalleForm.ejercicio.trim()">
+                {{guardandoEjercicio ? 'Guardando ejercicio...' : detalleEditandoId ? 'Guardar ejercicio' : 'Agregar ejercicio'}}
+              </button>
+              <button *ngIf="detalleEditandoId" type="button" class="trainer-secondary" (click)="cancelarEdicionEjercicio(detalleForm.id_rutina)" [disabled]="guardandoEjercicio">Cancelar edición</button>
+            </form>
+          </section>
+        </div>
+
+        <section class="trainer-card trainer-section">
+          <div class="trainer-section-head"><div><span>HISTORIAL</span><h2>Rutinas registradas</h2><p>Las rutinas finalizadas se conservan para el seguimiento del socio.</p></div></div>
+          <label class="trainer-search">Buscar rutina o socio
+            <input type="search" [(ngModel)]="filtroRutinas" placeholder="Nombre, objetivo o socio">
+          </label>
+          <div class="trainer-routines">
+            <article *ngFor="let r of rutinasFiltradas" class="trainer-routine">
+              <div class="trainer-routine-title">
+                <div><small>{{nombre(r.cliente)}}</small><h3>{{r.nombre_rutina}}</h3><p>{{r.objetivo || 'Sin objetivo especificado'}}</p></div>
+                <span class="trainer-pill" [class.trainer-pill-muted]="r.estado!=='Activo'">{{r.estado}}</span>
+              </div>
+              <div class="trainer-routine-meta">
+                <span>Desde {{fechaCorta(r.fecha_inicio)}}</span>
+                <span *ngIf="r.fecha_fin">Hasta {{fechaCorta(r.fecha_fin)}}</span>
+                <span>{{r.detalles?.length || 0}} ejercicios</span>
+              </div>
+              <ul class="trainer-exercises" *ngIf="r.detalles?.length">
+                <li *ngFor="let d of r.detalles">
+                  <div><b>{{d.ejercicio}}</b><small>{{d.series}} series × {{d.repeticiones}} repeticiones · {{d.peso_recomendado ?? 0}} kg · {{d.descanso_segundos ?? 0}} s</small><small *ngIf="d.observaciones">{{d.observaciones}}</small></div>
+                  <div class="trainer-actions">
+                    <button type="button" class="trainer-secondary" (click)="editarEjercicio(d)" [disabled]="guardandoEjercicio">Editar</button>
+                    <button type="button" class="trainer-danger" (click)="eliminarEjercicio(d)" [disabled]="guardandoEjercicio">Eliminar</button>
+                  </div>
+                </li>
+              </ul>
+              <p *ngIf="!r.detalles?.length" class="trainer-empty trainer-empty-inline">Sin ejercicios. Selecciona esta rutina en el paso 2 para agregarlos.</p>
+              <div class="trainer-actions trainer-routine-bottom">
+                <button type="button" class="trainer-secondary" (click)="editarRutina(r)" [disabled]="guardandoRutina">Editar rutina</button>
+                <button type="button" class="trainer-primary" *ngIf="r.estado==='Activo'" (click)="finalizarRutina(r)" [disabled]="guardandoRutina">Finalizar rutina</button>
+              </div>
+            </article>
+          </div>
+          <p *ngIf="!rutinasFiltradas.length && !erroresModulos.includes('rutinas')" class="trainer-empty">
+            {{filtroRutinas ? 'No se encontraron rutinas con ese filtro.' : 'Todavía no has creado rutinas. Utiliza el formulario del paso 1.'}}
+          </p>
+        </section>
+      </ng-container>
+
+      <section *ngIf="seccion==='clases'" class="trainer-card trainer-section">
+        <div class="trainer-section-head"><div><span>AGENDA</span><h2>Clases asignadas</h2><p>Estas clases las configura el administrador. Aquí puedes revisar sus horarios y reservas.</p></div><strong class="trainer-count">{{clases.length}} clases</strong></div>
+        <div class="trainer-class-grid">
+          <article *ngFor="let c of clases" class="trainer-class-card">
+            <span class="trainer-class-kicker">{{c.dia_semana}}</span>
+            <h3>{{c.nombre}}</h3>
+            <p>{{horaCorta(c.hora_inicio)}} - {{horaCorta(c.hora_fin)}}</p>
+            <div><span>Cupo: {{c.cupo_maximo}}</span><span>Reservas: {{c.reservas_activas || 0}}</span></div>
+            <span class="trainer-pill" [class.trainer-pill-muted]="c.estado!=='Activo'">{{c.estado}}</span>
+          </article>
+        </div>
+        <p *ngIf="!clases.length && !erroresModulos.includes('clases')" class="trainer-empty">No tienes clases asignadas. El administrador puede asignarte una clase.</p>
+      </section>
+
+      <section *ngIf="seccion==='reservas'" class="trainer-card trainer-section">
+        <div class="trainer-section-head">
+          <div><span>CONTROL DE ASISTENCIA</span><h2>Reservas de mis clases</h2><p>Confirma la asistencia una sola vez. Los estados finalizados quedan guardados en el historial.</p></div>
+          <strong class="trainer-count">{{reservasFiltradas.length}} registros</strong>
+        </div>
+        <label class="trainer-search">Ver estado
+          <select [(ngModel)]="filtroReservas">
+            <option value="Todas">Todas las reservas</option>
+            <option value="Reservada">Pendientes</option>
+            <option value="Asistio">Asistieron</option>
+            <option value="NoAsistio">No asistieron</option>
+            <option value="Cancelada">Canceladas</option>
+          </select>
+        </label>
+        <div class="trainer-table-wrap">
+          <table>
+            <thead><tr><th>Socio</th><th>Clase</th><th>Fecha</th><th>Estado</th><th>Acciones</th></tr></thead>
+            <tbody>
+              <tr *ngFor="let r of reservasFiltradas">
+                <td data-label="Socio"><strong>{{nombre(r.cliente)}}</strong></td>
+                <td data-label="Clase">{{r.clase?.nombre || '—'}}</td>
+                <td data-label="Fecha">{{fechaCorta(r.fecha_clase)}}</td>
+                <td data-label="Estado"><span class="trainer-pill" [class.trainer-pill-muted]="r.estado!=='Reservada'">{{r.estado}}</span></td>
+                <td data-label="Acciones">
+                  <div class="trainer-actions" *ngIf="r.estado==='Reservada' || r.estado==='Confirmada'; else reservaCompletada">
+                    <button type="button" class="trainer-primary" [disabled]="!!actualizandoReservaId" (click)="estadoReserva(r.id_reserva,'Asistio')">{{actualizandoReservaId===r.id_reserva ? 'Guardando...' : 'Asistió'}}</button>
+                    <button type="button" class="trainer-secondary" [disabled]="!!actualizandoReservaId" (click)="estadoReserva(r.id_reserva,'NoAsistio')">No asistió</button>
+                  </div>
+                  <ng-template #reservaCompletada><small>Sin cambios pendientes</small></ng-template>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p *ngIf="!reservasFiltradas.length && !erroresModulos.includes('reservas')" class="trainer-empty">
+          {{filtroReservas==='Todas' ? 'Todavía no hay reservas en tus clases.' : 'No hay reservas con ese estado.'}}
+        </p>
+      </section>
     </ng-container>
-
-    <section *ngIf="!cargando && seccion==='clases'" class="card"><h2>Mis clases</h2><table><thead><tr><th>Clase</th><th>Día</th><th>Horario</th><th>Cupo</th><th>Reservas</th></tr></thead><tbody><tr *ngFor="let c of clases"><td>{{c.nombre}}</td><td>{{c.dia_semana}}</td><td>{{c.hora_inicio}} - {{c.hora_fin}}</td><td>{{c.cupo_maximo}}</td><td>{{c.reservas_activas||0}}</td></tr></tbody></table></section>
-
-    <section *ngIf="!cargando && seccion==='reservas'" class="card"><h2>Reservas de mis clases</h2><table><thead><tr><th>Cliente</th><th>Clase</th><th>Fecha</th><th>Estado</th><th>Acciones</th></tr></thead><tbody><tr *ngFor="let r of reservas"><td>{{nombre(r.cliente)}}</td><td>{{r.clase?.nombre}}</td><td>{{r.fecha_clase}}</td><td>{{r.estado}}</td><td><button (click)="estadoReserva(r.id_reserva,'Asistio')">Asistió</button><button (click)="estadoReserva(r.id_reserva,'NoAsistio')">No asistió</button></td></tr></tbody></table></section>
   </main>
 </div>
