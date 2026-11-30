@@ -66,7 +66,7 @@ export class EntrenadorPanelComponent implements OnInit {
   get clientesFiltrados(): any[] {
     const buscar = this.filtroClientes.trim().toLocaleLowerCase('es');
     return this.clientes.filter(c =>
-      !buscar || `${this.nombre(c)} ${c.dni || ''}`.toLocaleLowerCase('es').includes(buscar));
+      !buscar || `${this.nombre(c)} ${c.dni || ''} ${c?.solicitud_rutina?.asunto || ''}`.toLocaleLowerCase('es').includes(buscar));
   }
   get rutinasFiltradas(): any[] {
     const buscar = this.filtroRutinas.trim().toLocaleLowerCase('es');
@@ -211,6 +211,14 @@ export class EntrenadorPanelComponent implements OnInit {
     this.cancelarEdicionRutina();
     this.cancelarEdicionEjercicio();
     this.rutinaForm.id_cliente=id;
+    const solicitud=String(socio?.solicitud_rutina?.mensaje || '');
+    const objetivo=/Objetivo:\s*([^\.\n]+)/i.exec(solicitud)?.[1]?.trim() || '';
+    const nivel=/Nivel:\s*([^\.\n]+)/i.exec(solicitud)?.[1]?.trim() || '';
+    if (objetivo) {
+      this.rutinaForm.nombre_rutina='Rutina de '+objetivo;
+      this.rutinaForm.objetivo=objetivo.slice(0,150);
+    }
+    if (nivel) this.rutinaForm.descripcion='Nivel solicitado: '+nivel;
     this.cambiar('rutinas');
   }
 
