@@ -101,6 +101,21 @@ describe('Portal Entrenador - funcionalidad real y acceso seguro', () => {
     expect(component.mostrarEstadoTranquilo).toBeTrue();
   });
 
+  it('el botón principal continúa el borrador más reciente propio en lugar de abrir un formulario vacío', () => {
+    const datos=respuesta();
+    const borradorAntiguo={id_rutina:31,id_cliente:11,id_entrenador:7,
+      nombre_rutina:'Plan anterior',estado:'Inactivo',detalles:[]};
+    const borradorNuevo={id_rutina:52,id_cliente:11,id_entrenador:7,
+      nombre_rutina:'Plan actual',estado:'Inactivo',detalles:[]};
+    api.cargarPortalEntrenador.and.returnValue(of({
+      ...datos,rutinas:[...datos.rutinas,borradorAntiguo,borradorNuevo]
+    }));
+    component.cargar();
+    component.abrirTrabajoDeRutinas();
+    expect(component.seccion).toBe('rutinas');
+    expect(component.detalleForm.id_rutina).toBe(52);
+  });
+
   it('el seguimiento permite continuar solo un borrador propio sin abrir la página pública', () => {
     const datos=respuesta();
     const rutina={id_rutina:35,id_cliente:11,id_entrenador:7,
