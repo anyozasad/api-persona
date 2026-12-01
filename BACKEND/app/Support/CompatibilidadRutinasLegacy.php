@@ -5,6 +5,7 @@ namespace App\Support;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use RuntimeException;
+use Illuminate\Validation\ValidationException;
 
 /**
  * Diagnóstico y recuperación ADITIVA de rutinas en instalaciones MySQL antiguas.
@@ -34,6 +35,7 @@ final class CompatibilidadRutinasLegacy
     private const ALIAS = [
         'rutinas' => [
             'cliente_id' => 'id_cliente',
+            'socio_id' => 'id_cliente',
             'entrenador_id' => 'id_entrenador',
             'nombre' => 'nombre_rutina',
         ],
@@ -57,6 +59,12 @@ final class CompatibilidadRutinasLegacy
                 continue;
             }
             $valor = $datos[$actual];
+            // Algunas bases antiguas almacenan socios y clientes en tablas
+            // distintas, con IDs diferentes. Asociar por DNI real para no
+            // asignar una rutina a otra persona.
+            if ($tabla === 'rutinas' && $legado === 'socio_id' && $valor !== null) {
+                $valor = self::resolverSocioLegado((int) $valor);
+            }
             // No inventar un peso ni una indicación cuando el usuario no lo definió.
             if ($valor === null) {
                 continue;
@@ -64,6 +72,65 @@ final class CompatibilidadRutinasLegacy
             $extra[$legado] = $valor;
         }
         return $extra;
+    }
+
+    /**
+     * Resuelve el socio heredado desde el cliente actual usando el DNI.
+     *
+     * Nunca se asume que el ID de clientes equivale al ID de socios si la
+     * columna posee una FK hacia socios. Si no existe ese vínculo en el esquema,
+     * el alias socio_id conserva el identificador moderno del cliente.
+     */
+    private static function resolverSocioLegado(int $idCliente): int
+    {
+        if ($idCliente <= 0) {
+            throw ValidationException::withMessages([
+                'id_cliente' => ['Selecciona un socio válido antes de guardar la rutina.'],
+            ]);
+        }
+
+        $referencia = null;
+        if (in_array(DB::connection()->getDriverName(), ['mysql', 'mariadb'], true)) {
+            $fk = DB::selectOne(
+                'SELECT REFERENCED_TABLE_NAME AS tabla FROM information_schema.KEY_COLUMN_USAGE '
+                .'WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND COLUMN_NAME = ? '
+                .'AND REFERENCED_TABLE_NAME IS NOT NULL LIMIT 1',
+                ['rutinas', 'socio_id']
+            );
+            $referencia = strtolower((string) ($fk->tabla ?? ''));
+        }
+
+        // Si la relación heredada enlaza directamente con clientes,
+        // el ID del formulario ya es el identificador correcto.
+        if ($referencia === 'clientes') {
+            return $idCliente;
+        }
+
+        if (Schema::hasTable('socios')
+            && Schema::hasColumn('socios', 'id')
+            && Schema::hasColumn('socios', 'dni')
+            && Schema::hasTable('clientes')
+            && Schema::hasColumn('clientes', 'dni')) {
+            $dni = trim((string) DB::table('clientes')->where('id_cliente', $idCliente)->value('dni'));
+            if ($dni !== '') {
+                $ids = DB::table('socios')->where('dni', $dni)->pluck('id');
+                if ($ids->count() === 1) {
+                    return (int) $ids->first();
+                }
+            }
+        }
+
+        // Con FK a socios no utilizar un ID que podría pertenecer a
+        // otra persona ni fabricar un registro.
+        if ($referencia === 'socios') {
+            throw ValidationException::withMessages([
+                'id_cliente' => ['Este cliente no tiene un socio histórico vinculado por DNI. '
+                    .'Solicita al administrador revisar la vinculación entre clientes y socios.'],
+            ]);
+        }
+
+        // Columna legacy sin FK: actuar como alias compatible de id_cliente.
+        return $idCliente;
     }
 
     /**
