@@ -1508,6 +1508,10 @@ try {
     await page.getByText('Tarifa creada y verificada en MySQL',{exact:false})
       .first().waitFor({timeout:15000});
     await page.reload({waitUntil:'domcontentloaded'});
+    // Las tarifas no publicadas se conservan en MySQL y ahora se consultan
+    // desde «Otras tarifas» para no confundirlas con los tres planes oficiales.
+    await page.getByRole('button',{name:/Ver otras tarifas guardadas/}).waitFor({timeout:15000});
+    await page.getByRole('button',{name:/Ver otras tarifas guardadas/}).click();
     await page.getByText('Plan prueba funcional 2026',{exact:true}).first().waitFor({timeout:15000});
     await page.screenshot({path:'evidencias-dashboard/45_Planes_registro_confirmado.png',
       fullPage:true,animations:'disabled'});
