@@ -7,11 +7,13 @@ button:disabled{opacity:.55;cursor:not-allowed!important}
 :where(button,input,select,textarea,a):focus-visible{outline:3px solid #a9db5f;outline-offset:3px}
 .trainer-page{display:grid;grid-template-columns:255px minmax(0,1fr);min-height:100vh;background:#f5f8f4}
 .trainer-sidebar{position:fixed;top:0;left:0;width:255px;overflow-y:auto;overflow-x:hidden;height:100dvh;display:flex;flex-direction:column;gap:26px;padding:26px 17px 20px;background:#18201f;color:#eef5ed;z-index:12}
-.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:#fff;padding:6px 10px 25px;border-bottom:1px solid #36453c}
+.brand{appearance:none;display:flex;align-items:center;gap:11px;text-decoration:none;color:#fff;padding:6px 10px 25px;border:0;border-bottom:1px solid #36453c;background:transparent;width:100%;min-width:0;text-align:left;cursor:pointer;font:inherit}
 .brand img{width:57px;height:57px;object-fit:contain;border-radius:12px;background:#fff}
 .brand span{display:grid;gap:4px;min-width:0}
 .brand b{font-weight:900;letter-spacing:.8px;color:#b9ed6b;font-size:15px}
 .brand small{color:#cfdbcf;font-size:12px;line-height:1.3}
+.brand:hover{background:#27342e;border-radius:10px 10px 0 0}
+.brand:focus-visible{outline:3px solid #b9ed6b;outline-offset:2px;border-radius:10px}
 .trainer-menu{display:grid;gap:6px}
 .trainer-menu button,.trainer-sidebar-bottom .logout{display:flex;align-items:center;gap:13px;width:100%;padding:13px 14px;min-height:48px;border:1px solid transparent;border-radius:11px;text-align:left;color:#edf3ec;background:transparent;font-weight:750;font-size:14px;transition:background-color .18s,border-color .18s}
 .trainer-menu button>span,.logout>span{width:23px;text-align:center;font-size:20px;font-weight:500;color:#b9ed6b}
