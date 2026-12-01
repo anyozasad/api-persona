@@ -117,6 +117,7 @@ export class EntrenadorPanelComponent implements OnInit {
       .sort((a,b)=>Number(b?.id_rutina||0)-Number(a?.id_rutina||0))[0];
     if (borrador && !this.gestionRutinasBloqueada) {
       this.filtroRutinas='';
+      this.filtroEstadoRutinas='Todas';
       this.seleccionarRutinaParaEjercicios(borrador);
     } else {
       this.cambiar('rutinas');
@@ -129,6 +130,7 @@ export class EntrenadorPanelComponent implements OnInit {
       return;
     }
     this.filtroRutinas = String(r?.nombre_rutina || '');
+    this.filtroEstadoRutinas = 'Todas';
     this.cambiar('rutinas');
   }
   get mostrarEstadoTranquilo(): boolean {
@@ -324,6 +326,7 @@ export class EntrenadorPanelComponent implements OnInit {
       return;
     }
     this.cancelarEdicionEjercicio(id);
+    this.filtroEstadoRutinas='Todas';
     this.cambiar('rutinas');
     this.enfocarPasoEjercicio();
   }
