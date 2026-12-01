@@ -18,6 +18,23 @@ describe('Portal del cliente - sincronización real con MySQL', () => {
     component.nivelEntrenamiento = 'Principiante';
   });
 
+  it('muestra el porcentaje de datos del perfil sin confundirlo con el progreso del gimnasio', () => {
+    component.perfil={
+      nombres:'Marcos',apellidos:'Zumaran',correo:'marcos@example.test',
+      telefono:'999888777',direccion:'Pucallpa'
+    };
+    expect(component.perfilCompleto).toBeTrue();
+    expect(component.porcentajePerfil).toBe(100);
+    // La actividad general incluye membresía, clases, rutina y asistencias;
+    // no es lo mismo que el porcentaje de datos del perfil.
+    expect(component.porcentajeInicio).toBe(20);
+
+    component.perfil={nombres:'Marcos',apellidos:'Zumaran',correo:'',
+      telefono:'',direccion:''};
+    expect(component.porcentajePerfil).toBe(40);
+    expect(component.perfilCompleto).toBeFalse();
+  });
+
   it('los botones del socio guardan el destino correcto en la URL', () => {
     const router={navigate:jasmine.createSpy('navigate').and.returnValue(Promise.resolve(true))} as any;
     const route={snapshot:{queryParamMap:{get:()=>null}}} as any;
