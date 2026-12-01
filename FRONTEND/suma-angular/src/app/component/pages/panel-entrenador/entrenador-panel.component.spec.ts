@@ -302,6 +302,19 @@ describe('Portal Entrenador - funcionalidad real y acceso seguro', () => {
     expect(component.mostrarReintento).toBeTrue();
   });
 
+  it('el logo del entrenador vuelve a Mi panel sin navegar a la página pública ni cerrar sesión', () => {
+    const router = (component as any).router;
+    const auth = (component as any).auth;
+    component.cambiar('rutinas');
+    const rutinasPrevias = component.rutinas;
+    component.cambiar('resumen');
+    expect(component.seccion).toBe('resumen');
+    expect(component.rutinas).toBe(rutinasPrevias);
+    expect(router.navigate).not.toHaveBeenCalled();
+    expect(auth.logout).not.toHaveBeenCalled();
+    expect(auth.limpiarSesion).not.toHaveBeenCalled();
+  });
+
   it('cambiar de sección conserva datos y selecciona una sola pantalla', () => {
     component.cambiar('clases');
     expect(component.seccion).toBe('clases');
