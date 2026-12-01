@@ -1199,6 +1199,36 @@ try {
           'La navegación del socio no abrió '+secciones[i]);
       }
 
+      // "No me hagas pensar": el socio ve su siguiente paso y un único botón.
+      const guia=clientePage.locator('.mg-guide-simple');
+      await guia.waitFor({timeout:15000});
+      const contenido=await guia.innerText();
+      assert.match(contenido,/TU SIGUIENTE PASO/);
+      assert.match(contenido,/Membresía/);
+      assert.match(contenido,/Rutina/);
+      assert.match(contenido,/Clases/);
+      const accion=guia.locator('button.mg-guide-simple-action');
+      assert.equal(await accion.count(),1,'Inicio debe tener una sola acción principal guiada.');
+      const legibilidad=await guia.evaluate(el=>{
+        const b=el.querySelector('button.mg-guide-simple-action');
+        const p=el.querySelector('.mg-guide-simple-main p');
+        return {alto:b?.getBoundingClientRect().height||0,
+          boton:parseFloat(getComputedStyle(b).fontSize)||0,
+          texto:parseFloat(getComputedStyle(p).fontSize)||0};
+      });
+      assert.ok(legibilidad.alto>=44 && legibilidad.boton>=14 && legibilidad.texto>=14,
+        'La guía del cliente sigue pequeña o difícil de pulsar: '+JSON.stringify(legibilidad));
+      await accion.click();
+      await clientePage.waitForFunction(()=>
+        ['perfil','pagos','casa','soporte','clases','progreso'].includes(
+          new URLSearchParams(location.search).get('modulo')),null,{timeout:15000});
+      await clientePage.locator('.mallqui-apex-menu').getByRole('button',{name:'Inicio',exact:true}).click();
+      await guia.waitFor({timeout:15000});
+      await clientePage.screenshot({
+        path:'evidencias-dashboard/16e_Guia_socio_con_siguiente_paso.png',
+        fullPage:false,animations:'disabled'
+      });
+
       // Comprobar visualmente en Chromium los defectos señalados por el socio:
       // el texto nunca pisa el botón y los pasos mantienen fondo oscuro.
       const tarjetas=await clientePage.locator('.mallqui-wellbeing-grid>article')
