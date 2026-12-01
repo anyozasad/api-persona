@@ -254,3 +254,33 @@ button:disabled{opacity:.55;cursor:not-allowed!important}
 /* El segundo paso solo se completa después de guardar en MySQL. */
 .trainer-page .trainer-step-hint{margin:0 0 4px;background:#f4faec;border-color:#cfe2bd}
 .trainer-page .trainer-card form :is(input,textarea):disabled{background:#f2f5ee;color:#657468;opacity:.75}
+
+/* Flujo guiado: seleccionar una rutina desde el historial y ver el socio antes
+   de añadir ejercicios. Sin inventar datos ni duplicar formularios. */
+.trainer-page .trainer-exercise-panel{scroll-margin-top:24px}
+.trainer-page .trainer-selected-routine{
+  display:grid;grid-template-columns:minmax(0,1fr);gap:4px;min-width:0;
+  padding:13px 16px;margin:0 0 2px;border:1px solid #a9ce87;
+  border-left:4px solid #8cbd49;border-radius:10px;
+  background:#eef8e5;color:#28462c;
+}
+.trainer-page .trainer-selected-routine>span{
+  font-size:11px;letter-spacing:1px;font-weight:850;color:#507738
+}
+.trainer-page .trainer-selected-routine>b{
+  font-size:16px;line-height:1.35;overflow-wrap:anywhere
+}
+.trainer-page .trainer-selected-routine>small{
+  font-size:13px;line-height:1.5;color:#516854
+}
+.trainer-page .trainer-routine-bottom{gap:9px}
+.trainer-page .trainer-routine-bottom>button{min-height:46px}
+.trainer-page .trainer-count{white-space:normal;text-align:center;line-height:1.4}
+.trainer-page .trainer-class-card .trainer-secondary{white-space:normal}
+@media(max-width:720px){
+  .trainer-page .trainer-exercise-panel{scroll-margin-top:16px}
+  .trainer-page .trainer-count{flex:none;max-width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  .trainer-page .trainer-exercise-panel{scroll-behavior:auto}
+}
