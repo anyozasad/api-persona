@@ -165,8 +165,8 @@ import {
               <p>Hola, <b>{{nombreCorto}}</b>. Organiza tu entrenamiento, revisa tu progreso y sigue construyendo una mejor versión de ti.</p>
 
               <div class="mallqui-apex-actions">
-                <button type="button" class="apex-primary" (click)="accionInicioPrincipal()">
-                  <span>{{!membresiaActual ? 'Elegir membresía' : (tieneRutinaAsignadaGym ? 'Ver entrenamiento' : (solicitudRutinaPendiente ? 'Ver mi solicitud' : 'Solicitar mi rutina'))}}</span><em>→</em>
+                <button type="button" class="apex-primary" (click)="irSiguientePaso()">
+                  <span>{{siguientePasoBoton}}</span><em>→</em>
                 </button>
                 <button type="button" class="apex-secondary" (click)="abrirModulo(tieneRutinaAsignadaGym ? 'rutinas' : 'clases')">
                   <span>{{tieneRutinaAsignadaGym ? 'Mis ejercicios' : 'Ver clases'}}</span><em>↗</em>
@@ -3055,12 +3055,6 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     return '◎';
   }
   irSiguientePaso(){this.abrirModulo(this.siguientePasoModulo);}
-  accionInicioPrincipal():void {
-    if(!this.membresiaActual){this.abrirModulo('pagos');return;}
-    if(this.tieneRutinaAsignadaGym){this.abrirModulo('casa');return;}
-    if(this.solicitudRutinaPendiente){this.abrirModulo('soporte');return;}
-    this.abrirModulo('casa');
-  }
 
   get rutinaActual():any{return this.resumen?.rutina_actual||activeRoutine(this.rutinas);}
   get nombreEntrenador():string{return this.nombrePersona(this.rutinaActual?.entrenador) || 'Personal de Mallqui Gym';}
