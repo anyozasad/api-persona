@@ -20,7 +20,7 @@ import {
   selector: 'app-usuario',
   standalone: true,
   imports: [CommonModule, FormsModule, ClienteExperienciaComponent, ClienteHerramientasComponent],
-  styleUrls: ['../mallqui-member.css', '../ui-readable.css', './usuario-productos.css', './usuario-clases.css', './usuario-perfil.css', './usuario-ux-claro.css', './usuario-ux-final.css'],
+  styleUrls: ['../mallqui-member.css', '../ui-readable.css', './usuario-productos.css', './usuario-clases.css', './usuario-perfil.css', './usuario-ux-claro.css', './usuario-ux-final.css', './usuario-ux-compacto.css'],
   encapsulation: ViewEncapsulation.None,
   template: `
     <div class="member-page">
@@ -37,6 +37,7 @@ import {
             <button type="button" [class.active]="moduloActivo==='rutinas'" (click)="abrirModulo('rutinas')">Mis rutinas</button>
             <button type="button" [class.active]="moduloActivo==='clases' || moduloActivo==='reservas' || moduloActivo==='calendario'" (click)="abrirModulo('clases')">Clases</button>
             <button type="button" [class.active]="moduloActivo==='pagos'" (click)="abrirModulo('pagos')">Membresía</button>
+            <button type="button" [class.active]="moduloActivo==='productos'" (click)="abrirModulo('productos')">Productos</button>
           </nav>
 
           <div class="mallqui-apex-user">
@@ -90,6 +91,8 @@ import {
           <details class="member-mobile-more">
             <summary>Otras opciones de mi cuenta</summary>
             <div class="member-mobile-menu-grid">
+              <button type="button" [class.active]="moduloActivo==='productos'" [attr.aria-current]="moduloActivo==='productos' ? 'page' : null" (click)="abrirModulo('productos')"><i>▧</i><span>Productos</span></button>
+              <button type="button" [class.active]="moduloActivo==='bienestar'" [attr.aria-current]="moduloActivo==='bienestar' ? 'page' : null" (click)="abrirModulo('bienestar')"><i>♡</i><span>Bienestar</span></button>
               <button type="button" [class.active]="moduloActivo==='calendario'" [attr.aria-current]="moduloActivo==='calendario' ? 'page' : null" (click)="abrirModulo('calendario')"><i>◫</i><span>Calendario</span></button>
               <button type="button" [class.active]="moduloActivo==='asistencias'" [attr.aria-current]="moduloActivo==='asistencias' ? 'page' : null" (click)="abrirModulo('asistencias')"><i>✓</i><span>Asistencias</span></button>
               <button type="button" [class.active]="moduloActivo==='club'" [attr.aria-current]="moduloActivo==='club' ? 'page' : null" (click)="abrirModulo('club')"><i>★</i><span>Credencial</span></button>
@@ -132,8 +135,47 @@ import {
           </button>
         </div>
         <div *ngIf="toast" class="member-toast member-toast-success"><span aria-hidden="true">✓</span><b>{{toast}}</b></div>
+        <!-- Diálogo fuera de las tarjetas animadas para evitar que se corte en la parte superior. -->
+        <section *ngIf="pedidoProducto" class="mallqui-order-overlay" role="presentation" (keydown.escape)="!pedidoProcesando && cerrarPedidoProducto()">
+                <div class="mallqui-order-dialog" role="dialog" aria-modal="true" aria-labelledby="mallqui-order-heading" tabindex="-1">
+                  <div class="mallqui-order-heading">
+                    <div><span>PEDIDO DEL SOCIO</span><h3 id="mallqui-order-heading">{{pedidoConfirmado ? 'Pedido enviado' : 'Confirmar producto'}}</h3></div>
+                    <button type="button" (click)="cerrarPedidoProducto()" [disabled]="pedidoProcesando" aria-label="Cerrar pedido">×</button>
+                  </div>
+                  <div *ngIf="!pedidoConfirmado; else pedidoEnviado" class="mallqui-order-details">
+                    <div class="mallqui-order-product">
+                      <img *ngIf="pedidoProducto.foto" [src]="pedidoProducto.foto" alt="" (error)="imagenProductoError(pedidoProducto)">
+                      <div><b>{{pedidoProducto.nombre_producto}}</b><small>Disponible: {{pedidoProducto.stock}} unidades</small><strong>S/ {{pedidoProducto.precio_venta | number:'1.2-2'}} por unidad</strong></div>
+                    </div>
+                    <label for="mallqui-product-quantity">¿Cuántas unidades necesitas?</label>
+                    <div class="mallqui-order-quantity">
+                      <button type="button" aria-label="Quitar una unidad" [disabled]="pedidoCantidad<=1" (click)="pedidoCantidad=pedidoCantidad-1">−</button>
+                      <input id="mallqui-product-quantity" type="number" [min]="1" [max]="cantidadMaximaPedido" [(ngModel)]="pedidoCantidad" inputmode="numeric">
+                      <button type="button" aria-label="Agregar una unidad" [disabled]="pedidoCantidad>=cantidadMaximaPedido" (click)="pedidoCantidad=pedidoCantidad+1">+</button>
+                    </div>
+                    <div class="mallqui-order-total"><span>Total estimado</span><strong>S/ {{pedidoProducto.precio_venta * pedidoCantidad | number:'1.2-2'}}</strong></div>
+                    <p class="mallqui-order-note">El pedido se envía a recepción. <b>No se cobra automáticamente</b> ni se descuenta el inventario hasta que el personal confirme la compra.</p>
+                    <p *ngIf="pedidoError" class="mallqui-order-error" role="alert">{{pedidoError}}</p>
+                    <div class="mallqui-order-buttons">
+                      <button type="button" class="mallqui-order-cancel" (click)="cerrarPedidoProducto()" [disabled]="pedidoProcesando">Cancelar</button>
+                      <button type="button" class="mallqui-order-confirm" (click)="enviarPedidoProducto()" [disabled]="pedidoProcesando || pedidoCantidad<1 || pedidoCantidad>cantidadMaximaPedido || pedidoCantidad%1!==0">{{pedidoProcesando ? 'Enviando…' : 'Enviar pedido a recepción'}}</button>
+                    </div>
+                  </div>
+                  <ng-template #pedidoEnviado>
+                    <div class="mallqui-order-success" role="status">
+                      <span>✓</span><h4>Pedido registrado</h4>
+                      <p>N.º {{pedidoConfirmado?.id_pedido}} · {{pedidoConfirmado?.cantidad}} unidad(es) de {{pedidoConfirmado?.producto?.nombre_producto}}</p>
+                      <p>Recepción confirmará el pago y la entrega. Sigue la respuesta en Ayuda y soporte.</p>
+                      <div class="mallqui-order-buttons">
+                        <button type="button" class="mallqui-order-cancel" (click)="cerrarPedidoProducto()">Cerrar</button>
+                        <button type="button" class="mallqui-order-confirm" (click)="cerrarPedidoProducto(); abrirModulo('soporte')">Ver mi pedido</button>
+                      </div>
+                    </div>
+                  </ng-template>
+                </div>
+              </section>
 
-        <section *ngIf="!['inicio','casa','rutinas','clases','progreso','reservas','pagos','avisos'].includes(moduloActivo)" class="member-page-context">
+        <section *ngIf="!['inicio','casa','rutinas','clases','progreso','reservas','pagos','avisos','productos','bienestar'].includes(moduloActivo)" class="member-page-context">
           <div>
             <span>MI ESPACIO · MALLQUI GYM</span>
             <h2>{{tituloModuloActual}}</h2>
@@ -289,6 +331,73 @@ import {
             </div>
           </section>
 
+          <section class="mg-home-shortcuts" aria-label="Accesos rápidos de mi cuenta">
+            <div class="mg-home-shortcuts-title"><span>ACCESOS RÁPIDOS</span><h2>¿Qué deseas hacer?</h2><p>Elige una opción. Cada pantalla tiene una tarea clara.</p></div>
+            <div class="mg-home-shortcuts-grid">
+              <button type="button" (click)="abrirModulo('casa')"><span class="mg-shortcut-icon">🏋</span><b>Entrenar</b><small>Solicitar o comenzar mi rutina</small><em>→</em></button>
+              <button type="button" (click)="abrirModulo('clases')"><span class="mg-shortcut-icon">▣</span><b>Clases</b><small>Reservar y consultar horarios</small><em>→</em></button>
+              <button type="button" (click)="abrirModulo('pagos')"><span class="mg-shortcut-icon">▤</span><b>Membresía</b><small>Elegir plan y ver pagos</small><em>→</em></button>
+              <button type="button" (click)="abrirModulo('productos')"><span class="mg-shortcut-icon">▧</span><b>Productos</b><small>Pedir suplementos y accesorios</small><em>→</em></button>
+            </div>
+            <button type="button" class="mg-home-extra-link" (click)="abrirModulo('bienestar')">Ver consejos de bienestar <span aria-hidden="true">→</span></button>
+          </section>
+        </section>
+
+        <section *ngIf="moduloActivo==='productos'" class="member-shop-page member-enter-up" aria-label="Productos del gimnasio">
+          <header class="mg-subpage-heading"><div><small>TIENDA · MALLQUI GYM</small><h1>Productos del gimnasio</h1><p>Busca lo que necesitas y pulsa «Pedir producto». Recepción confirmará el pago y la entrega.</p></div><button type="button" (click)="abrirModulo('inicio')">Volver al inicio</button></header>
+            <section class="mallqui-products-home" [class.order-open]="!!pedidoProducto">
+              <header class="mallqui-products-home-head">
+                <div>
+                  <span>PRODUCTOS DEL GIMNASIO</span>
+                  <h3>Elige un producto y pídelo</h3>
+                  <p>Selecciona un producto, elige la cantidad y envía tu pedido. Recepción confirmará el pago y la entrega.</p>
+                </div>
+                <div class="mallqui-products-home-meta">
+                  <b>{{productosDisponibles.length}}</b>
+                  <span>en catálogo</span>
+                </div>
+              </header>
+
+              <div class="mg-shop-search"><label for="mg-product-search">Buscar un producto</label><input id="mg-product-search" type="search" name="busquedaProducto" [(ngModel)]="busquedaProducto" placeholder="Ej.: correas, proteína, bebidas…" autocomplete="off"><span>{{productosInicioVisibles.length}} de {{productosDisponibles.length}} productos</span></div>
+              <div class="mallqui-products-home-grid" *ngIf="productosDisponibles.length && productosInicioVisibles.length; else sinProductosInicio">
+                <article *ngFor="let p of productosInicioVisibles" class="mallqui-product-purchase-card">
+                  <div class="mallqui-product-home-media" [class.has-photo]="!!p.foto">
+                    <img *ngIf="p.foto" [src]="p.foto" [alt]="p.nombre_producto" loading="lazy" decoding="async" (error)="imagenProductoError(p)">
+                    <img *ngIf="!p.foto" class="mallqui-product-home-fallback" src="assets/mallqui/producto-sin-imagen.svg" [alt]="'Imagen no disponible para '+(p.nombre_producto || 'producto')">
+                  </div>
+                  <div class="mallqui-product-home-copy">
+                    <span>{{nombreCategoriaProductoInicio(p)}}</span>
+                    <h4>{{p.nombre_producto}}</h4>
+                    <p>{{p.descripcion || 'Producto disponible en recepción de Mallqui Gym.'}}</p>
+                    <div>
+                      <b>S/ {{p.precio_venta | number:'1.2-2'}}</b>
+                      <small>{{p.stock>0 ? (p.stock+' '+(p.unidad_medida || 'unidad')+(p.stock===1 ? '' : 'es')+' disponibles') : 'Temporalmente agotado'}}</small>
+                    </div>
+                  </div>
+                  <span class="mallqui-product-home-status" [class.sin-stock]="p.stock<=0">{{p.stock>0 ? 'DISPONIBLE' : 'AGOTADO'}}</span>
+                   <button type="button" class="mallqui-product-order-button" [disabled]="p.stock<=0 || p.precio_venta<=0 || pedidoProcesando" (click)="abrirPedidoProducto(p)">
+                     {{p.stock>0 && p.precio_venta>0 ? 'Pedir este producto' : 'No disponible'}} <span>→</span>
+                   </button>
+                </article>
+              </div>
+
+              <ng-template #sinProductosInicio>
+                <div class="mallqui-products-home-empty">
+                  <b>{{busquedaProducto ? 'No encontramos ese producto' : 'No hay productos publicados'}}</b>
+                  <p>{{busquedaProducto ? 'Prueba con otro nombre o borra la búsqueda.' : 'Cuando administración publique productos, aparecerán aquí con precio y stock.'}}</p>
+                  <button *ngIf="busquedaProducto" type="button" class="mg-shop-clear" (click)="busquedaProducto=''">Borrar búsqueda</button>
+                </div>
+              </ng-template>
+
+
+              
+
+            </section>
+
+        </section>
+
+        <section *ngIf="moduloActivo==='bienestar'" class="member-wellbeing-page member-enter-up" aria-label="Bienestar y entrenamiento">
+          <header class="mg-subpage-heading"><div><small>GUÍA · MALLQUI GYM</small><h1>Consejos para entrenar</h1><p>Información y enfoques de actividad física. Para empezar una rutina, utiliza Entrenar.</p></div><button type="button" (click)="abrirModulo('inicio')">Volver al inicio</button></header>
           <section class="mallqui-focus-section">
             <div class="mallqui-focus-head">
               <div>
@@ -360,95 +469,6 @@ import {
               </article>
             </div>
 
-            <section class="mallqui-products-home" [class.order-open]="!!pedidoProducto">
-              <header class="mallqui-products-home-head">
-                <div>
-                  <span>PRODUCTOS DEL GIMNASIO</span>
-                  <h3>Elige un producto y pídelo</h3>
-                  <p>Selecciona un producto, elige la cantidad y envía tu pedido. Recepción confirmará el pago y la entrega.</p>
-                </div>
-                <div class="mallqui-products-home-meta">
-                  <b>{{productosDisponibles.length}}</b>
-                  <span>en catálogo</span>
-                </div>
-              </header>
-
-              <div class="mallqui-products-home-grid" *ngIf="productosDisponibles.length; else sinProductosInicio">
-                <article *ngFor="let p of productosInicioVisibles" class="mallqui-product-purchase-card">
-                  <div class="mallqui-product-home-media" [class.has-photo]="!!p.foto">
-                    <img *ngIf="p.foto" [src]="p.foto" [alt]="p.nombre_producto" loading="lazy" decoding="async" (error)="imagenProductoError(p)">
-                    <img *ngIf="!p.foto" class="mallqui-product-home-fallback" src="assets/mallqui/producto-sin-imagen.svg" [alt]="'Imagen no disponible para '+(p.nombre_producto || 'producto')">
-                  </div>
-                  <div class="mallqui-product-home-copy">
-                    <span>{{nombreCategoriaProductoInicio(p)}}</span>
-                    <h4>{{p.nombre_producto}}</h4>
-                    <p>{{p.descripcion || 'Producto disponible en recepción de Mallqui Gym.'}}</p>
-                    <div>
-                      <b>S/ {{p.precio_venta | number:'1.2-2'}}</b>
-                      <small>{{p.stock>0 ? (p.stock+' '+(p.unidad_medida || 'unidad')+(p.stock===1 ? '' : 'es')+' disponibles') : 'Temporalmente agotado'}}</small>
-                    </div>
-                  </div>
-                  <span class="mallqui-product-home-status" [class.sin-stock]="p.stock<=0">{{p.stock>0 ? 'DISPONIBLE' : 'AGOTADO'}}</span>
-                   <button type="button" class="mallqui-product-order-button" [disabled]="p.stock<=0 || p.precio_venta<=0 || pedidoProcesando" (click)="abrirPedidoProducto(p)">
-                     {{p.stock>0 && p.precio_venta>0 ? 'Pedir este producto' : 'No disponible'}} <span>→</span>
-                   </button>
-                </article>
-              </div>
-
-              <ng-template #sinProductosInicio>
-                <div class="mallqui-products-home-empty">
-                  <b>No hay productos publicados.</b>
-                  <p>Cuando el administrador registre productos activos, aparecerán aquí con su fotografía, precio y stock.</p>
-                </div>
-              </ng-template>
-
-              <footer *ngIf="productosDisponibles.length>4" class="mallqui-products-home-foot">
-                <span>{{productosInicioVisibles.length}} de {{productosDisponibles.length}} productos · Pulsa Pedir para solicitar uno.</span>
-                <button type="button" (click)="mostrarTodosProductosInicio=!mostrarTodosProductosInicio">
-                  {{mostrarTodosProductosInicio ? 'Ver menos' : 'Ver todos los productos'}}
-                  <b>{{mostrarTodosProductosInicio ? '↑' : '↓'}}</b>
-                </button>
-              </footer>
-              <section *ngIf="pedidoProducto" class="mallqui-order-overlay" role="presentation" (keydown.escape)="!pedidoProcesando && cerrarPedidoProducto()">
-                <div class="mallqui-order-dialog" role="dialog" aria-modal="true" aria-labelledby="mallqui-order-heading" tabindex="-1">
-                  <div class="mallqui-order-heading">
-                    <div><span>PEDIDO DEL SOCIO</span><h3 id="mallqui-order-heading">{{pedidoConfirmado ? 'Pedido enviado' : 'Confirmar producto'}}</h3></div>
-                    <button type="button" (click)="cerrarPedidoProducto()" [disabled]="pedidoProcesando" aria-label="Cerrar pedido">×</button>
-                  </div>
-                  <div *ngIf="!pedidoConfirmado; else pedidoEnviado" class="mallqui-order-details">
-                    <div class="mallqui-order-product">
-                      <img *ngIf="pedidoProducto.foto" [src]="pedidoProducto.foto" alt="" (error)="imagenProductoError(pedidoProducto)">
-                      <div><b>{{pedidoProducto.nombre_producto}}</b><small>Disponible: {{pedidoProducto.stock}} unidades</small><strong>S/ {{pedidoProducto.precio_venta | number:'1.2-2'}} por unidad</strong></div>
-                    </div>
-                    <label for="mallqui-product-quantity">¿Cuántas unidades necesitas?</label>
-                    <div class="mallqui-order-quantity">
-                      <button type="button" aria-label="Quitar una unidad" [disabled]="pedidoCantidad<=1" (click)="pedidoCantidad=pedidoCantidad-1">−</button>
-                      <input id="mallqui-product-quantity" type="number" [min]="1" [max]="cantidadMaximaPedido" [(ngModel)]="pedidoCantidad" inputmode="numeric">
-                      <button type="button" aria-label="Agregar una unidad" [disabled]="pedidoCantidad>=cantidadMaximaPedido" (click)="pedidoCantidad=pedidoCantidad+1">+</button>
-                    </div>
-                    <div class="mallqui-order-total"><span>Total estimado</span><strong>S/ {{pedidoProducto.precio_venta * pedidoCantidad | number:'1.2-2'}}</strong></div>
-                    <p class="mallqui-order-note">El pedido se envía a recepción. <b>No se cobra automáticamente</b> ni se descuenta el inventario hasta que el personal confirme la compra.</p>
-                    <p *ngIf="pedidoError" class="mallqui-order-error" role="alert">{{pedidoError}}</p>
-                    <div class="mallqui-order-buttons">
-                      <button type="button" class="mallqui-order-cancel" (click)="cerrarPedidoProducto()" [disabled]="pedidoProcesando">Cancelar</button>
-                      <button type="button" class="mallqui-order-confirm" (click)="enviarPedidoProducto()" [disabled]="pedidoProcesando || pedidoCantidad<1 || pedidoCantidad>cantidadMaximaPedido || pedidoCantidad%1!==0">{{pedidoProcesando ? 'Enviando…' : 'Enviar pedido a recepción'}}</button>
-                    </div>
-                  </div>
-                  <ng-template #pedidoEnviado>
-                    <div class="mallqui-order-success" role="status">
-                      <span>✓</span><h4>Pedido registrado</h4>
-                      <p>N.º {{pedidoConfirmado?.id_pedido}} · {{pedidoConfirmado?.cantidad}} unidad(es) de {{pedidoConfirmado?.producto?.nombre_producto}}</p>
-                      <p>Recepción confirmará el pago y la entrega. Sigue la respuesta en Ayuda y soporte.</p>
-                      <div class="mallqui-order-buttons">
-                        <button type="button" class="mallqui-order-cancel" (click)="cerrarPedidoProducto()">Cerrar</button>
-                        <button type="button" class="mallqui-order-confirm" (click)="cerrarPedidoProducto(); abrirModulo('soporte')">Ver mi pedido</button>
-                      </div>
-                    </div>
-                  </ng-template>
-                </div>
-              </section>
-
-            </section>
           </section>
 
           <section class="mallqui-wellbeing-section">
@@ -513,6 +533,7 @@ import {
               <p>El afiche original relaciona la inactividad física con distintas enfermedades. En el sistema esta información se usa solo como educación y prevención: <b>el ejercicio no diagnostica ni cura enfermedades</b>. La rutina final debe adaptarse al usuario y ser registrada por el entrenador.</p>
             </div>
           </section>
+
         </section>
 
         <section *ngIf="moduloActivo==='inicio'" class="gym-real-info-panel member-enter-up">
@@ -2198,6 +2219,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   resumen:any=null; perfil:any={}; membresiaActual:any=null; membresiaProxima:any=null; membresiasDisponibles:any[]=[]; gymInfo:any={};
   pagos:any[]=[]; rutinas:any[]=[]; asistencias:any[]=[]; reservas:any[]=[]; clases:any[]=[]; compras:any[]=[]; productosDisponibles:any[]=[];
   mostrarTodosProductosInicio=false;
+  busquedaProducto='';
   pedidoProducto:any=null;
   pedidoCantidad=1;
   pedidoProcesando=false;
@@ -2876,7 +2898,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   }
   get tituloModuloActual():string{
     const titulos:Record<string,string>={
-      casa:'Entrenamiento en el gimnasio',rutinas:'Mis rutinas',clases:'Clases del gimnasio',
+      casa:'Entrenamiento en el gimnasio',rutinas:'Mis rutinas',clases:'Clases del gimnasio',productos:'Productos del gimnasio',bienestar:'Consejos para entrenar',
       reservas:'Mis reservas',asistencias:'Mis asistencias',progreso:'Mi progreso',
       calendario:'Mi calendario',club:'Acceso al gimnasio',avisos:'Avisos',pagos:'Membresía y pagos',
       soporte:'Ayuda y soporte',perfil:'Mi perfil'
@@ -3064,9 +3086,11 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   get reservasCanceladas():number{return this.reservas.filter(reservationCancelled).length;}
   get asistenciasMesActual():number{return attendanceThisMonth(this.asistencias).length;}
   get productosInicioVisibles(): any[] {
-    return this.mostrarTodosProductosInicio
-      ? this.productosDisponibles
-      : this.productosDisponibles.slice(0,4);
+    const q=String(this.busquedaProducto||'').trim().toLocaleLowerCase('es');
+    return this.productosDisponibles.filter((p:any)=>
+      !q || String(p?.nombre_producto||'').toLocaleLowerCase('es').includes(q) ||
+      String(p?.descripcion||'').toLocaleLowerCase('es').includes(q) ||
+      this.nombreCategoriaProductoInicio(p).toLocaleLowerCase('es').includes(q));
   }
 
   get cantidadMaximaPedido():number {
