@@ -457,3 +457,13 @@
   .member-page :is(button,a,input,select,textarea){transition:none!important}
   .member-page .mallqui-apex-copy{animation:none!important}
 }
+
+/* Estado sin rutina: una sola columna útil y sin panel vacío a la derecha. */
+.member-page .module-routines-v34 .module-portal-head.mg-routines-empty{
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+  gap:0!important;max-width:100%!important;
+}
+.member-page .module-routines-v34 .mg-routines-empty>.module-portal-hero{
+  width:100%!important;max-width:none!important;
+}
+.member-page .module-routines-v34 .mg-routines-empty .module-portal-copy{max-width:780px!important}
