@@ -1810,7 +1810,8 @@ import {
           *ngIf="moduloActivo==='progreso' || moduloActivo==='calendario' || moduloActivo==='club' || moduloActivo==='avisos' || moduloActivo==='soporte'"
           [modulo]="moduloActivo"
           [gymInfo]="gymInfo"
-          (notificacionesCambio)="avisosNoLeidos=$event">
+          (notificacionesCambio)="avisosNoLeidos=$event"
+          (navegar)="abrirModulo($event)">
         </app-cliente-experiencia>
 
         <!-- Herramientas opcionales: se mantienen disponibles pero no saturan
