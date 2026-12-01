@@ -2,10 +2,10 @@
    ÚNICO alcance: .member-page. No modifica administrador ni entrenador.
    Jerarquía: 1 acción por pantalla, formularios legibles y estados verificables. */
 .member-page{
-  --member-red:#ff5971;--mg-ux-lime:#ff5971;--mg-ux-line:#53323a;
+  --member-red:#F0445E;--mg-ux-lime:#F0445E;--mg-ux-line:#53323a;
   --mg-ux-bg:#101114;--mg-ux-card:#1d1c21;--mg-ux-card-2:#292128;
   --mg-ux-text:#f9f7f8;--mg-ux-muted:#cfc5c9;
-  --mg-red:#ff5971;--mg-red-bright:#ff778a;--mg-red-soft:rgba(255,89,113,.13);
+  --mg-red:#F0445E;--mg-red-bright:#ff778a;--mg-red-soft:rgba(240,68,94,.13);
   --mg-red-line:#71404b;--mg-red-text:#fff0f2;--mg-ink:#19181c;
   --mg-surface:#1c1c21;--mg-surface-2:#242126;--mg-outline:#4e3a41;
   background:#101114!important;color:#f9f7f8!important;
@@ -13,7 +13,7 @@
   color-scheme:dark;
 }
 .member-page *{box-sizing:border-box}
-.member-page :is(button,a,input,select,textarea,summary){-webkit-tap-highlight-color:rgba(255,89,113,.15)}
+.member-page :is(button,a,input,select,textarea,summary){-webkit-tap-highlight-color:rgba(240,68,94,.15)}
 .member-page :is(button,a,summary,input,select,textarea):focus-visible{
   outline:3px solid var(--mg-red-bright)!important;outline-offset:3px!important;
 }
@@ -244,7 +244,7 @@
 }
 .member-page .member-shop-page .mg-shop-search input:focus{
   border-color:var(--mg-red)!important;
-  box-shadow:0 0 0 3px rgba(255,89,113,.16)!important;
+  box-shadow:0 0 0 3px rgba(240,68,94,.16)!important;
 }
 .member-page .member-shop-page .mallqui-product-purchase-card{
   background:#211f24!important;border-color:#533b43!important;
@@ -297,7 +297,7 @@
 }
 .member-page .membership-real-module .membership-real-plan.selected{
   border:2px solid var(--mg-red)!important;background:#3c2731!important;
-  box-shadow:0 0 0 2px rgba(255,89,113,.12)!important;
+  box-shadow:0 0 0 2px rgba(240,68,94,.12)!important;
 }
 .member-page .membership-real-module .membership-plan-selected,
 .member-page .membership-real-module .membership-plan-recommended{
@@ -327,7 +327,7 @@
 }
 .member-page .membership-real-module .membership-payment-form :is(input,select,textarea):focus-visible{
   border-color:var(--mg-red)!important;
-  box-shadow:0 0 0 3px rgba(255,89,113,.18)!important;
+  box-shadow:0 0 0 3px rgba(240,68,94,.18)!important;
 }
 .member-page .membership-real-module .membership-payment-form button[type=submit]{
   min-height:50px!important;background:var(--mg-red)!important;
@@ -347,7 +347,7 @@
 
 /* Ayuda: todos los botones, tarjetas y formularios usan rojo, no verde. */
 .member-page app-cliente-experiencia .support-center-v2{
-  --support-lime:#ff5971!important;--support-ink:#241218!important;
+  --support-lime:#F0445E!important;--support-ink:#241218!important;
   --support-line:#74424f!important;--support-card:#211d23!important;
   background:#101114!important;color:#fff!important;
 }
@@ -513,7 +513,7 @@
 }
 .member-page .mallqui-apex-proof{display:none!important}
 .member-page .mallqui-apex-bottom{
-  border-top:1px solid rgba(255,82,108,.23)!important;
+  border-top:1px solid rgba(240,68,94,.23)!important;
   background:rgba(19,16,21,.89)!important;
 }
 .member-page .mallqui-apex-bottom>div{border-color:#57404a!important}
@@ -558,7 +558,7 @@
   font-size:14px!important;
 }
 .member-page .mg-guide-simple-status>div.done>span{
-  color:#211319!important;background:#ff647c!important;border-color:#ff647c!important;
+  color:#211319!important;background:#FF6B81!important;border-color:#FF6B81!important;
 }
 .member-page .mg-guide-simple-status>div p{display:grid!important;gap:3px!important;margin:0!important}
 .member-page .mg-guide-simple-status>div b{
