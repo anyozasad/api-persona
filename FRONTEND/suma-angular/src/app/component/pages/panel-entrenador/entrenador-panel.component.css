@@ -6,7 +6,7 @@ button{cursor:pointer;touch-action:manipulation}
 button:disabled{opacity:.55;cursor:not-allowed!important}
 :where(button,input,select,textarea,a):focus-visible{outline:3px solid #a9db5f;outline-offset:3px}
 .trainer-page{display:grid;grid-template-columns:255px minmax(0,1fr);min-height:100vh;background:#f5f8f4}
-.trainer-sidebar{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:26px;padding:26px 17px 20px;background:#18201f;color:#eef5ed;z-index:12}
+.trainer-sidebar{position:fixed;top:0;left:0;width:255px;overflow-y:auto;overflow-x:hidden;height:100dvh;display:flex;flex-direction:column;gap:26px;padding:26px 17px 20px;background:#18201f;color:#eef5ed;z-index:12}
 .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:#fff;padding:6px 10px 25px;border-bottom:1px solid #36453c}
 .brand img{width:57px;height:57px;object-fit:contain;border-radius:12px;background:#fff}
 .brand span{display:grid;gap:4px;min-width:0}
@@ -20,7 +20,7 @@ button:disabled{opacity:.55;cursor:not-allowed!important}
 .trainer-sidebar-bottom{display:grid;gap:16px;margin-top:auto}
 .trainer-role{display:block;padding:15px 13px;border-top:1px solid #35463b;color:#b7c9b5;font-size:12px;line-height:1.5}
 .trainer-sidebar-bottom .logout{border-color:#526452;justify-content:center}
-.trainer-content{width:100%;min-width:0;max-width:1560px;margin:0 auto;padding:32px clamp(18px,3vw,45px) 62px}
+.trainer-content{grid-column:2;width:100%;min-width:0;max-width:1560px;margin:0 auto;padding:32px clamp(18px,3vw,45px) 62px}
 .trainer-topbar{display:flex;align-items:center;justify-content:space-between;gap:17px;margin-bottom:23px}
 .trainer-eyebrow,.trainer-section-head>div>span,.trainer-welcome>div>span{font-size:12px;letter-spacing:1.1px;font-weight:850;color:#527638}
 .trainer-topbar h1{font-size:clamp(27px,3vw,38px);line-height:1.15;letter-spacing:-.8px;margin:8px 0 7px;color:#1d3022;font-weight:880}
@@ -56,7 +56,7 @@ button:disabled{opacity:.55;cursor:not-allowed!important}
 .trainer-kpis strong{color:#1b3927;font-size:clamp(29px,3.5vw,39px);line-height:1;font-weight:900}
 .trainer-kpis small{font-size:12px;color:#718171}
 .trainer-home-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(300px,.8fr);gap:18px}
-.trainer-card{min-width:0;background:white;border:1px solid #dfe8d9;border-radius:16px;padding:clamp(18px,2.3vw,26px);box-shadow:0 6px 20px rgba(30,65,36,.035)}
+.trainer-card{display:block;min-width:0;background:white;border:1px solid #dfe8d9;border-radius:16px;padding:clamp(18px,2.3vw,26px);box-shadow:0 6px 20px rgba(30,65,36,.035)}
 .trainer-section{margin-top:15px}
 .trainer-section-head{display:flex;align-items:start;justify-content:space-between;gap:16px;margin-bottom:22px}
 .trainer-section-head h2{font-size:23px;color:#203527;letter-spacing:-.3px;margin:7px 0 6px}
@@ -83,7 +83,7 @@ button:disabled{opacity:.55;cursor:not-allowed!important}
 .trainer-search{display:grid;gap:8px;max-width:470px;color:#506a53;font-size:13px;font-weight:800;margin-bottom:20px}
 .trainer-search input,.trainer-search select{display:block;width:100%;min-height:46px;padding:11px 13px;border:1px solid #d4e0d0;background:#fff;border-radius:10px;color:#21382a;font-size:14px}
 .trainer-table-wrap{min-width:0;width:100%;overflow-x:auto}
-.trainer-table-wrap table{width:100%;border-collapse:collapse;font-size:14px;table-layout:auto}
+.trainer-table-wrap table{width:100%;min-width:760px;border-collapse:collapse;font-size:14px;table-layout:auto}
 .trainer-table-wrap th{background:#f5f9f2;padding:14px;text-align:left;color:#576a58;font-size:12px;letter-spacing:.3px;white-space:nowrap}
 .trainer-table-wrap td{padding:14px;border-bottom:1px solid #e7eee3;line-height:1.5;color:#354936}
 .trainer-table-wrap td strong{font-size:14px;color:#1d3523}
@@ -127,7 +127,7 @@ button:disabled{opacity:.55;cursor:not-allowed!important}
 }
 @media(max-width:980px){
  .trainer-page{grid-template-columns:minmax(0,1fr)}
- .trainer-sidebar{position:static;height:auto;padding:14px 17px;gap:12px}
+ .trainer-sidebar{position:static;width:auto;overflow:visible;height:auto;padding:14px 17px;gap:12px}
  .brand{padding:5px 0 12px}
  .brand img{height:44px;width:44px}
  .trainer-menu{display:flex;overflow-x:auto;gap:6px;padding-bottom:4px}
@@ -135,7 +135,7 @@ button:disabled{opacity:.55;cursor:not-allowed!important}
  .trainer-sidebar-bottom{display:flex;align-items:center;justify-content:flex-end;gap:9px;margin-top:0}
  .trainer-sidebar-bottom .trainer-role{display:none}
  .trainer-sidebar-bottom .logout{width:auto;min-height:43px;padding:9px 14px;font-size:13px}
- .trainer-content{padding:22px clamp(14px,3vw,28px) 40px}
+ .trainer-content{grid-column:1;padding:22px clamp(14px,3vw,28px) 40px}
 }
 @media(max-width:720px){
  .trainer-forms-grid,.trainer-class-grid{grid-template-columns:1fr}
@@ -145,7 +145,7 @@ button:disabled{opacity:.55;cursor:not-allowed!important}
  .trainer-topbar h1{font-size:27px}
  .trainer-refresh{flex:none;padding:10px;font-size:12px}
  .trainer-section-head{flex-wrap:wrap}
- .trainer-table-wrap table,.trainer-table-wrap tbody,.trainer-table-wrap tr,.trainer-table-wrap td{display:block;width:100%}
+ .trainer-table-wrap table,.trainer-table-wrap tbody,.trainer-table-wrap tr,.trainer-table-wrap td{display:block;width:100%;min-width:0}
  .trainer-table-wrap thead{display:none}
  .trainer-table-wrap tbody{display:grid;gap:13px}
  .trainer-table-wrap tbody tr{display:grid;gap:6px;border:1px solid #e1eadc;border-radius:12px;padding:12px}
@@ -244,3 +244,9 @@ button:disabled{opacity:.55;cursor:not-allowed!important}
   overflow-wrap:anywhere;max-width:300px
 }
 .trainer-page .trainer-request-muted{display:block;color:#718075;font-size:12px}
+
+/* Las tarjetas de entrenador son paneles normales: nunca usan la cuadrícula de la ficha de entrenador del administrador. */
+.trainer-page .trainer-card{display:block;grid-template-columns:none;align-items:initial;gap:0;min-width:0}
+.trainer-page .trainer-table-wrap td[data-label='DNI']{white-space:nowrap}
+.trainer-page .trainer-table-wrap td[data-label='Socio'] strong{overflow-wrap:break-word;word-break:normal}
+@media(max-width:720px){.trainer-page .trainer-table-wrap td[data-label='DNI']{white-space:normal}}
