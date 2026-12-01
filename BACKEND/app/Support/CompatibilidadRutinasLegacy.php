@@ -149,6 +149,29 @@ final class CompatibilidadRutinasLegacy
         return $cambiadas;
     }
 
+    /**
+     * Algunas instalaciones heredaron una PK auto-incremental llamada «id»
+     * y añadieron «id_rutina»/«id_detalle_rutina» como alias nullable. Tras
+     * crear, sincronizar el identificador, sin modificar filas ajenas.
+     */
+    public static function sincronizarIdLegado(string $tabla, string $clave, int $id): void
+    {
+        if ($id <= 0 || !isset(self::CAMPOS_MODERNOS[$tabla])
+            || !in_array($clave, ['id_rutina', 'id_detalle_rutina'], true)
+            || !in_array(DB::connection()->getDriverName(), ['mysql', 'mariadb'], true)
+            || !Schema::hasTable($tabla)) {
+            return;
+        }
+        foreach (self::columnas($tabla) as $columna) {
+            $nombre = (string) ($columna->Field ?? '');
+            if ($nombre !== $clave && preg_match('/^[a-z][a-z0-9_]*$/i', $nombre)
+                && str_contains(strtolower((string) ($columna->Extra ?? '')), 'auto_increment')) {
+                DB::table($tabla)->where($nombre, $id)->whereNull($clave)->update([$clave => $id]);
+                return;
+            }
+        }
+    }
+
     private static function columnas(string $tabla): array
     {
         if (!isset(self::CAMPOS_MODERNOS[$tabla])) {
