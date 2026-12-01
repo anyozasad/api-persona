@@ -28,6 +28,7 @@ export class EntrenadorPanelComponent implements OnInit {
   seccion: 'resumen' | 'clientes' | 'rutinas' | 'clases' | 'reservas' = 'resumen';
   cargando = false;
   cargadoUnaVez = false;
+  ultimaActualizacion = '';
   guardandoRutina = false;
   guardandoEjercicio = false;
   actualizandoReservaId = 0;
@@ -75,6 +76,17 @@ export class EntrenadorPanelComponent implements OnInit {
   }
 
   get nombreEntrenador(): string { return this.nombre(this.resumen?.entrenador); }
+  get fechaDeHoy(): string {
+    return new Intl.DateTimeFormat('es-PE', {
+      weekday: 'long', day: '2-digit', month: 'long', year: 'numeric'
+    }).format(new Date());
+  }
+  get sociosConSolicitud(): any[] {
+    return this.clientes.filter(c => Boolean(c?.solicitud_rutina)).slice(0, 4);
+  }
+  get borradoresDeRutina(): number {
+    return this.rutinas.filter(r => r?.estado === 'Inactivo').length;
+  }
   get clientesFiltrados(): any[] {
     const buscar = this.filtroClientes.trim().toLocaleLowerCase('es');
     return this.clientes.filter(c =>
@@ -191,6 +203,11 @@ export class EntrenadorPanelComponent implements OnInit {
         if (errores.length) {
           this.error = 'No se pudo consultar: ' + errores.join(', ') +
             '. Los módulos disponibles conservan sus registros. Pulsa Actualizar para reintentar.';
+        }
+        if (!errores.length) {
+          this.ultimaActualizacion = new Intl.DateTimeFormat('es-PE', {
+            hour: '2-digit', minute: '2-digit'
+          }).format(new Date());
         }
         this.cargadoUnaVez = true;
         this.cargando = false;
