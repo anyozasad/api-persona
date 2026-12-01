@@ -138,3 +138,6 @@
 .member-page .mg-routine-next-tip p{font-size:14px;line-height:1.65;color:#d3e3d2;margin:8px 0 0}
 .member-page .mg-support-first-time{margin:20px 0;padding:17px 20px;border:1px solid #52734a;border-radius:12px;color:#e5f3df;background:#294434;font-size:15px;line-height:1.6}
 .member-page .training-profile-guide,.member-page .membership-unlocked-panel,.member-page .train-more-steps{margin-top:14px!important}
+
+/* El diálogo de pedido no debe quedar recortado por las tarjetas del catálogo. */
+.member-page .mallqui-products-home.order-open{overflow:visible!important}
