@@ -1905,6 +1905,58 @@ try {
     });
   });
 
+  await paso('Usuario pide producto, Laravel guarda solicitud MySQL y administración la recibe',async()=>{
+    const socio=await browser.newContext({viewport:{width:1280,height:800},locale:'es-PE'});
+    try{
+      const cliente=await socio.newPage();
+      await cliente.goto(base+'/login',{waitUntil:'domcontentloaded'});
+      await cliente.locator('input[name=email]').fill('portal-cliente-e2e');
+      await cliente.locator('input[name=password]').fill('AccesoPortalTemporal2026!');
+      await cliente.locator('.mq-login-submit').click();
+      await cliente.waitForURL('**/usuario',{timeout:25000});
+      const tarjeta=cliente.locator('.mallqui-product-purchase-card')
+        .filter({hasText:'Producto de prueba con fotografía'}).first();
+      await tarjeta.waitFor({timeout:25000});
+      const pedir=tarjeta.getByRole('button',{name:/Pedir este producto/});
+      assert.equal(await pedir.isEnabled(),true,'Un producto disponible debe permitir pedirlo.');
+      await pedir.click();
+      const dialogo=cliente.getByRole('dialog',{name:'Confirmar producto'});
+      await dialogo.waitFor({timeout:12000});
+      await dialogo.locator('input[type=number]').fill('2');
+      const guardado=cliente.waitForResponse(r=>
+        new URL(r.url()).pathname==='/api/mi-cuenta/productos/solicitar'
+        && r.request().method()==='POST',{timeout:25000});
+      await dialogo.getByRole('button',{name:'Enviar pedido a recepción'}).click();
+      const respuesta=await guardado;
+      assert.equal(respuesta.status(),201,'El pedido no se registró en MySQL.');
+      const pedido=await respuesta.json();
+      assert.ok(Number(pedido.id_pedido)>0,'Falta número de pedido real.');
+      assert.equal(pedido.estado,'Pendiente');
+      await cliente.getByText('Pedido registrado',{exact:true}).waitFor({timeout:12000});
+      await cliente.getByRole('button',{name:'Ver mi pedido'}).click();
+      await cliente.waitForFunction(()=>new URLSearchParams(location.search).get('modulo')==='soporte',
+        null,{timeout:12000});
+      const evidencia=await cliente.evaluate(async()=>{
+        const token=localStorage.getItem('mallqui_token')||sessionStorage.getItem('mallqui_token');
+        const res=await fetch('/api/mi-cuenta/soporte',{headers:{Authorization:'Bearer '+token}});
+        return res.ok?res.json():[];
+      });
+      assert.ok(Array.isArray(evidencia)&&evidencia.some(p=>Number(p.id_soporte)===Number(pedido.id_pedido)),
+        'El socio no puede consultar el pedido enviado.');
+      const admin=await page.evaluate(async()=>{
+        const token=localStorage.getItem('mallqui_token')||sessionStorage.getItem('mallqui_token');
+        const res=await fetch('/api/soporte-clientes',{headers:{Authorization:'Bearer '+token}});
+        return res.ok?res.json():[];
+      });
+      assert.ok(Array.isArray(admin)&&admin.some(p=>Number(p.id_soporte)===Number(pedido.id_pedido)),
+        'Administración no recibió el pedido del cliente.');
+      await cliente.screenshot({path:'evidencias-dashboard/52_Cliente_pedido_producto_en_soporte.png',
+        fullPage:true,animations:'disabled'});
+    }finally{
+      await socio.close();
+    }
+  });
+
   await paso('Semana 11: respaldo SQL real conserva el producto y su fotografía',async()=>{
     await page.goto(base+'/mantenimiento-sistema',{waitUntil:'domcontentloaded'});
     const guardar=page.getByRole('button',{name:'Descargar backup'});
