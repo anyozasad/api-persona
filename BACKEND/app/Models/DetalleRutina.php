@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Support\CompatibilidadRutinasLegacy;
 
 class DetalleRutina extends Model
 {
@@ -21,6 +22,18 @@ class DetalleRutina extends Model
         'peso_recomendado' => 'decimal:2',
         'descanso_segundos' => 'integer',
     ];
+
+    protected static function booted(): void
+    {
+        static::saving(function (self $detalle): void {
+            foreach (CompatibilidadRutinasLegacy::datosCompatibles('detalle_rutina', $detalle->getAttributes()) as $columna => $valor) {
+                $detalle->setAttribute($columna, $valor);
+            }
+        });
+        static::created(function (self $detalle): void {
+            CompatibilidadRutinasLegacy::sincronizarIdLegado('detalle_rutina', 'id_detalle_rutina', (int) $detalle->getKey());
+        });
+    }
 
     public function rutina()
     {
