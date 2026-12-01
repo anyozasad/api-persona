@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Support\CompatibilidadRutinasLegacy;
 
 class Rutina extends Model
 {
@@ -19,6 +20,18 @@ class Rutina extends Model
         'fecha_inicio' => 'date',
         'fecha_fin' => 'date',
     ];
+
+    protected static function booted(): void
+    {
+        static::saving(function (self $rutina): void {
+            foreach (CompatibilidadRutinasLegacy::datosCompatibles('rutinas', $rutina->getAttributes()) as $columna => $valor) {
+                $rutina->setAttribute($columna, $valor);
+            }
+        });
+        static::created(function (self $rutina): void {
+            CompatibilidadRutinasLegacy::sincronizarIdLegado('rutinas', 'id_rutina', (int) $rutina->getKey());
+        });
+    }
 
     public function cliente()
     {
