@@ -91,6 +91,13 @@ describe('Portal Entrenador - funcionalidad real y acceso seguro', () => {
     component.crearRutina();
     expect(api.crearRutina).toHaveBeenCalledTimes(1);
     expect(component.guardandoRutina).toBeTrue();
+    api.cargarPortalEntrenador.and.returnValue(of({
+      ...respuesta(), rutinas:[...respuesta().rutinas, {
+        id_rutina:33, id_cliente:11, id_entrenador:7,
+        nombre_rutina:'Plan de fuerza', estado:'Inactivo', detalles:[],
+        cliente:{nombres:'Luis',apellidos:'Socio'}
+      }]
+    }));
     pendiente.next({ id_rutina: 33 });
     pendiente.complete();
     expect(component.guardandoRutina).toBeFalse();
@@ -155,6 +162,13 @@ describe('Portal Entrenador - funcionalidad real y acceso seguro', () => {
   });
   it('guarda rutinas nuevas como borrador para no quitar la rutina activa del socio', () => {
     api.crearRutina.and.returnValue(of({ id_rutina: 44, estado:'Inactivo' }));
+    api.cargarPortalEntrenador.and.returnValue(of({
+      ...respuesta(), rutinas:[...respuesta().rutinas,{
+        id_rutina:44,id_cliente:11,id_entrenador:7,
+        nombre_rutina:'Nueva etapa',estado:'Inactivo',detalles:[],
+        cliente:{nombres:'Luis',apellidos:'Socio'}
+      }]
+    }));
     component.rutinaForm = {
       ...component.rutinaForm,
       id_cliente:11,
@@ -363,6 +377,55 @@ describe('Portal Entrenador - funcionalidad real y acceso seguro', () => {
     expect(component.rutinaForm.descripcion).toContain('Principiante');
     expect(component.rutinaForm.estado).toBe('Inactivo');
     expect(component.seccion).toBe('rutinas');
+  });
+
+  it('muestra cuántas solicitudes de rutina están pendientes sin inventar socios', () => {
+    expect(component.solicitudesRutinaPendientes).toBe(0);
+    component.clientes=[...component.clientes,{
+      id_cliente:12, nombres:'Ana',apellidos:'García',
+      solicitud_rutina:{id_soporte:96,estado:'Pendiente',asunto:'Solicitud de rutina'}
+    }];
+    expect(component.solicitudesRutinaPendientes).toBe(1);
+  });
+
+  it('permite seleccionar desde el historial únicamente una rutina propia editable', () => {
+    const rutina={...component.rutinas[0],estado:'Inactivo',
+      cliente:{nombres:'Luis',apellidos:'Socio'}};
+    component.rutinas=[rutina];
+    component.seleccionarRutinaParaEjercicios(rutina);
+    expect(component.seccion).toBe('rutinas');
+    expect(component.detalleForm.id_rutina).toBe(21);
+    expect(component.rutinaParaEjercicio?.nombre_rutina).toBe('Fuerza inicial');
+    expect(component.rutinaParaEjercicio?.cliente?.nombres).toBe('Luis');
+
+    component.seleccionarRutinaParaEjercicios({
+      id_rutina:77,id_entrenador:99,estado:'Inactivo'
+    });
+    expect(component.detalleForm.id_rutina).toBe(21);
+    expect(component.error).toContain('ya no se puede editar');
+    component.seleccionarRutinaParaEjercicios({...rutina,estado:'Finalizado'});
+    expect(component.detalleForm.id_rutina).toBe(21);
+  });
+
+  it('descarta una selección antigua si MySQL ya no ofrece la rutina editable', () => {
+    component.detalleForm={...component.detalleForm,id_rutina:21,ejercicio:'Sentadilla'};
+    api.cargarPortalEntrenador.and.returnValue(of({
+      ...respuesta(),rutinas:[{...respuesta().rutinas[0],estado:'Finalizado'}]
+    }));
+    component.cargar();
+    expect(component.detalleForm.id_rutina).toBe(0);
+    expect(component.detalleForm.ejercicio).toBe('');
+  });
+
+  it('no inicia la edición de ejercicios que pertenezcan a un entrenador distinto', () => {
+    component.rutinas=[{
+      id_rutina:21,id_entrenador:99,estado:'Inactivo',detalles:[]
+    }];
+    component.editarEjercicio({
+      id_detalle_rutina:8,id_rutina:21,ejercicio:'Planchas',series:3,repeticiones:12
+    });
+    expect(component.detalleEditandoId).toBe(0);
+    expect(component.error).toContain('ajena');
   });
 
 });
