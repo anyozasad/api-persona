@@ -36,6 +36,9 @@ export class GymApiService {
   asistenciasCliente(): Observable<any[]> { return this.http.get<any[]>('/api/mi-cuenta/asistencias'); }
   comprasCliente(): Observable<any[]> { return this.http.get<any[]>('/api/mi-cuenta/compras'); }
   productosCliente(): Observable<any[]> { return this.http.get<any[]>('/api/mi-cuenta/productos'); }
+  solicitarProductoCliente(id_producto:number,cantidad:number):Observable<any> {
+    return this.http.post('/api/mi-cuenta/productos/solicitar',{id_producto,cantidad});
+  }
   reservasCliente(): Observable<any[]> { return this.http.get<any[]>('/api/mi-cuenta/reservas'); }
 
   cargarPortalCliente(): Observable<any> {
