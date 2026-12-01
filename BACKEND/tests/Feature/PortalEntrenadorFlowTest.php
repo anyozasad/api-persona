@@ -3,6 +3,8 @@
 namespace Tests\Feature;
 
 use App\Http\Middleware\AuditLogMiddleware;
+use App\Support\CompatibilidadRutinasLegacy;
+use App\Console\Commands\ReconciliarEsquemaRealMallqui;
 use App\Models\Usuario;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
@@ -513,6 +515,110 @@ class PortalEntrenadorFlowTest extends TestCase
         $this->putJson('/api/rutinas/1', ['id_cliente' => 2])
             ->assertUnprocessable()->assertJsonValidationErrors(['id_cliente']);
         $this->assertDatabaseHas('rutinas', ['id_rutina' => 1, 'id_cliente' => 1]);
+    }
+
+    public function test_mysql_legado_repara_campos_obligatorios_de_rutinas_sin_perder_registros(): void
+    {
+        if (!in_array(DB::connection()->getDriverName(), ['mysql', 'mariadb'], true)) {
+            $this->markTestSkipped('Reproduce el error MySQL 1364 (requiere MySQL/MariaDB).');
+        }
+
+        // Imitar la base XAMPP antigua: columnas no utilizadas por la app
+        // moderna que siguen siendo NOT NULL sin DEFAULT.
+        Schema::table('rutinas', function (Blueprint $t) {
+            $t->string('campo_legacy')->nullable();
+        });
+        DB::table('rutinas')->update(['campo_legacy' => 'Valor anterior']);
+        DB::statement('ALTER TABLE `rutinas` MODIFY COLUMN `campo_legacy` VARCHAR(255) NOT NULL');
+
+        Schema::table('detalle_rutina', function (Blueprint $t) {
+            $t->string('grupo_legacy')->nullable();
+        });
+        DB::table('detalle_rutina')->update(['grupo_legacy' => 'Dato anterior']);
+        DB::statement('ALTER TABLE `detalle_rutina` MODIFY COLUMN `grupo_legacy` VARCHAR(255) NOT NULL');
+
+        $pendientes = ReconciliarEsquemaRealMallqui::integridadCatalogoPendiente();
+        $this->assertContains('integridad:rutinas.campo_legacy', $pendientes);
+        $this->assertContains('integridad:detalle_rutina.grupo_legacy', $pendientes);
+
+        $fallo = $this->postJson('/api/rutinas', [
+            'id_cliente' => 1, 'nombre_rutina' => 'Rutina bloqueada',
+            'fecha_inicio' => today()->toDateString(), 'estado' => 'Inactivo',
+        ]);
+        $fallo->assertStatus(503)->assertJsonPath('codigo', 'RUTINAS_ESQUEMA_LEGADO');
+        $this->assertStringContainsString('rutina', mb_strtolower((string) $fallo->json('mensaje')));
+        $this->assertStringNotContainsString('cobro', mb_strtolower((string) $fallo->json('mensaje')));
+        $this->assertDatabaseMissing('rutinas', ['nombre_rutina' => 'Rutina bloqueada']);
+
+        // La función se invoca solo después del respaldo administrativo
+        // confirmado; aquí es BD aislada de pruebas.
+        $this->assertSame(2, CompatibilidadRutinasLegacy::reparar());
+        $this->assertSame(0, CompatibilidadRutinasLegacy::reparar());
+        $this->assertSame([], CompatibilidadRutinasLegacy::pendientes());
+        $this->assertDatabaseHas('rutinas', ['id_rutina' => 1, 'campo_legacy' => 'Valor anterior']);
+        $this->assertDatabaseHas('detalle_rutina', ['id_detalle_rutina' => 1, 'grupo_legacy' => 'Dato anterior']);
+
+        $rutina = $this->postJson('/api/rutinas', [
+            'id_cliente' => 1, 'nombre_rutina' => 'Piernas de prueba',
+            'fecha_inicio' => today()->toDateString(), 'estado' => 'Inactivo',
+        ])->assertCreated()->json();
+        $id = (int) $rutina['id_rutina'];
+
+        $this->postJson('/api/detalle-rutinas', [
+            'id_rutina' => $id, 'ejercicio' => 'Sentadilla',
+            'series' => 3, 'repeticiones' => 12, 'descanso_segundos' => 60,
+        ])->assertCreated();
+        $this->putJson('/api/rutinas/'.$id, ['estado' => 'Activo'])
+            ->assertOk()->assertJsonPath('estado', 'Activo');
+
+        $this->assertDatabaseHas('rutinas', [
+            'id_rutina' => $id, 'nombre_rutina' => 'Piernas de prueba', 'estado' => 'Activo',
+        ]);
+        $this->assertDatabaseHas('rutinas', ['id_rutina' => 1, 'estado' => 'Finalizado']);
+        $this->assertDatabaseHas('detalle_rutina', ['id_rutina' => $id, 'ejercicio' => 'Sentadilla']);
+    }
+
+    public function test_rutinas_compatibles_con_alias_obligatorios_antiguos(): void
+    {
+        if (!in_array(DB::connection()->getDriverName(), ['mysql', 'mariadb'], true)) {
+            $this->markTestSkipped('Requiere MySQL/MariaDB.');
+        }
+        Schema::table('rutinas', function (Blueprint $t) {
+            $t->unsignedBigInteger('cliente_id')->nullable();
+            $t->string('nombre')->nullable();
+        });
+        DB::table('rutinas')->update(['cliente_id' => 1, 'nombre' => 'Nombre histórico']);
+        DB::statement('ALTER TABLE `rutinas` MODIFY COLUMN `cliente_id` BIGINT UNSIGNED NOT NULL');
+        DB::statement('ALTER TABLE `rutinas` MODIFY COLUMN `nombre` VARCHAR(255) NOT NULL');
+
+        $rutina = $this->postJson('/api/rutinas', [
+            'id_cliente' => 1, 'nombre_rutina' => 'Nueva rutina real',
+            'fecha_inicio' => today()->toDateString(), 'estado' => 'Inactivo',
+        ])->assertCreated()->json();
+
+        $this->assertDatabaseHas('rutinas', [
+            'id_rutina' => $rutina['id_rutina'],
+            'cliente_id' => 1,
+            'nombre' => 'Nueva rutina real',
+        ]);
+
+        Schema::table('detalle_rutina', function (Blueprint $t) {
+            $t->unsignedBigInteger('rutina_id')->nullable();
+            $t->string('nombre')->nullable();
+        });
+        DB::table('detalle_rutina')->update(['rutina_id' => 1, 'nombre' => 'Ejercicio antiguo']);
+        DB::statement('ALTER TABLE `detalle_rutina` MODIFY COLUMN `rutina_id` BIGINT UNSIGNED NOT NULL');
+        DB::statement('ALTER TABLE `detalle_rutina` MODIFY COLUMN `nombre` VARCHAR(255) NOT NULL');
+
+        $this->postJson('/api/detalle-rutinas', [
+            'id_rutina' => (int) $rutina['id_rutina'],
+            'ejercicio' => 'Zancadas', 'series' => 3, 'repeticiones' => 12,
+        ])->assertCreated();
+        $this->assertDatabaseHas('detalle_rutina', [
+            'id_rutina' => (int) $rutina['id_rutina'],
+            'rutina_id' => (int) $rutina['id_rutina'],
+            'nombre' => 'Zancadas',
+        ]);
     }
 
 }
