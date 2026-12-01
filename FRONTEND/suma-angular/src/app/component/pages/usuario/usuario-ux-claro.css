@@ -1,0 +1,247 @@
+/* SOLO portal del socio Mallqui Gym. No modifica el dashboard administrativo.
+   UX: jerarquía visual, una acción principal, estados claros y controles accesibles. */
+.member-page button:focus-visible,
+.member-page summary:focus-visible,
+.member-page input:focus-visible,
+.member-page select:focus-visible{
+  outline:3px solid #b7ea65!important;
+  outline-offset:3px;
+}
+.member-page button:disabled{cursor:not-allowed;opacity:.65}
+.member-page .mallqui-apex-menu button{white-space:nowrap;font-size:15px}
+.member-page .train-ux-shell{
+  display:block!important;
+  width:100%;
+}
+.member-page .train-ux-intro{
+  display:grid!important;
+  grid-template-columns:minmax(0,1.22fr) minmax(320px,.78fr)!important;
+  gap:18px;
+  align-items:stretch;
+}
+.member-page .train-ux-copy-card{
+  padding:clamp(22px,2.4vw,36px)!important;
+  min-width:0;
+}
+.member-page .train-ux-copy-card h1{
+  font-size:clamp(30px,2.8vw,43px)!important;
+  line-height:1.15;
+  margin:12px 0 12px;
+}
+.member-page .train-ux-copy-card>p{
+  font-size:15px!important;
+  line-height:1.65!important;
+  max-width:680px;
+  margin-bottom:14px!important;
+}
+.member-page .train-gym-statusbar{margin:15px 0!important}
+.member-page .train-gym-statusbar>div{padding:12px!important}
+.member-page .train-gym-statusbar b{font-size:14px!important}
+.member-page .train-ux-summary{margin-bottom:16px!important}
+.member-page .train-ux-summary>div{padding:12px!important}
+.member-page .train-ux-summary b{font-size:14px!important}
+.member-page .train-ux-visual-card{
+  min-height:350px!important;
+  height:auto;
+}
+.member-page .train-ux-visual-info h2{font-size:25px!important}
+.member-page .train-ux-stepbar{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:12px!important;
+  margin:18px 0 0!important;
+  align-items:stretch;
+}
+.member-page .train-ux-stepbar .train-steps-heading{
+  grid-column:1/-1;
+  color:#f4faf5;
+  margin:2px 0 0;
+  font-size:19px;
+  font-weight:800;
+  letter-spacing:0;
+}
+.member-page .train-ux-stepbar .train-step{
+  display:flex!important;
+  align-items:center!important;
+  width:100%;
+  min-width:0!important;
+  min-height:90px!important;
+  padding:15px!important;
+  margin:0!important;
+  gap:12px!important;
+  border-radius:13px;
+  text-align:left;
+  box-sizing:border-box;
+}
+.member-page .train-step>span{
+  display:grid;
+  place-items:center;
+  flex:0 0 38px;
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  background:#354449;
+  color:#fff;
+  font-weight:850;
+  font-size:17px;
+}
+.member-page .train-step.active>span{background:#b7e75e;color:#192b10}
+.member-page .train-step>div{min-width:0;flex:1}
+.member-page .train-step b{
+  display:block;
+  color:#f2f8f2;
+  font-size:16px!important;
+  line-height:1.4!important;
+  overflow-wrap:anywhere;
+}
+.member-page .train-step p{
+  color:#bbcac7;
+  font-size:14px!important;
+  line-height:1.45!important;
+  margin:4px 0 0!important;
+  overflow-wrap:anywhere;
+}
+.member-page .train-step em{flex:0 0 auto;color:#b7e75e;font-style:normal;font-size:19px}
+.member-page .train-ux-actions .train-ux-primary{min-height:62px!important;max-width:100%}
+.member-page .train-ux-actions button small{font-size:13px!important}
+.member-page .train-ux-actions button b{font-size:16px!important}
+.member-page .train-ux-actions .train-ux-secondary{min-height:62px!important}
+.member-page .member-extra-details{
+  display:block!important;
+  margin-top:16px!important;
+  border-radius:15px!important;
+  background:#172227!important;
+  border:1px solid #3a4c4c!important;
+  padding:0!important;
+  overflow:hidden;
+}
+.member-page .member-extra-details>summary{
+  list-style:none;
+  display:flex;
+  align-items:center;
+  gap:8px 18px;
+  flex-wrap:wrap;
+  padding:18px 22px;
+  cursor:pointer;
+  font-size:16px;
+  font-weight:800;
+  color:#fff;
+  background:#1b2a2b;
+}
+.member-page .member-extra-details>summary::-webkit-details-marker{display:none}
+.member-page .member-extra-details>summary span{flex:1 1 190px}
+.member-page .member-extra-details>summary small{
+  flex:1 1 220px;
+  color:#c1d0c9;
+  font-size:13px;
+  font-weight:500;
+  line-height:1.4;
+}
+.member-page .member-extra-details>summary::after{
+  content:"⌄";
+  font-size:22px;
+  color:#b7e75e;
+  line-height:1;
+  margin-left:auto;
+}
+.member-page .member-extra-details[open]>summary::after{transform:rotate(180deg)}
+.member-page .member-extra-details[open]>.membership-unlocked-head,
+.member-page .member-extra-details[open]>.training-profile-guide-head,
+.member-page .member-extra-details[open]>.training-level-selector{
+  margin:17px 20px;
+}
+.member-page .member-extra-details[open]>.membership-unlocked-summary,
+.member-page .member-extra-details[open]>.membership-unlocked-actions,
+.member-page .member-extra-details[open]>.training-profile-cards,
+.member-page .member-extra-details[open]>.training-exercise-preview,
+.member-page .member-extra-details[open]>.training-profile-actions,
+.member-page .member-extra-details[open]>.training-profile-note,
+.member-page .member-extra-details[open]>.membership-upcoming-card,
+.member-page .member-extra-details[open]>.gym-session-flow{
+  margin:16px 20px;
+}
+.member-page .train-more-steps .gym-session-flow{margin:0}
+.member-page .module-portal-routines .module-portal-head{align-items:start}
+.member-page .module-portal-routines .module-portal-routines-hero{min-height:245px!important}
+.member-page .module-portal-routines .module-portal-copy h1{font-size:clamp(32px,3vw,44px)!important}
+.member-page .module-portal-routines .module-portal-copy>p{font-size:15px!important;line-height:1.55}
+.member-page .module-portal-routines .portal-mini-stats{
+  grid-template-columns:1fr!important;
+  gap:9px!important;
+}
+.member-page .module-portal-routines .portal-mini-stats article{
+  display:flex!important;
+  align-items:center;
+  min-height:55px;
+  padding:10px 14px!important;
+  gap:14px!important;
+}
+.member-page .module-portal-routines .portal-mini-stats article i{
+  grid-row:auto!important;
+  font-size:23px;
+}
+.member-page .module-portal-routines .portal-mini-stats article div{
+  display:flex;flex-direction:row;align-items:center;gap:12px;flex-wrap:wrap;
+}
+.member-page .module-portal-routines .portal-mini-stats article strong{font-size:23px!important}
+.member-page .module-portal-routines .portal-mini-stats article small{font-size:14px!important;color:#cfdbd7}
+.member-page .module-routines-v34 .module-window-title h2{font-size:26px!important}
+.member-page .module-routines-v34 .module-window-title p{font-size:14px!important}
+.member-page .module-routines-v34 .module-portal-actions button{min-height:52px}
+.member-page .module-routines-v34 .member-empty-card p{font-size:15px!important}
+.member-page .classes-live-copy>p{font-size:15px!important;color:#ccd4d6!important;line-height:1.65!important}
+.member-page .classes-live-copy h1{font-size:clamp(28px,2.7vw,40px)!important}
+.member-page .classes-live-head{min-height:220px!important}
+.member-page .classes-live-actions button{min-height:44px!important;padding:0 18px!important;font-size:14px!important;border-radius:9px}
+.member-page .classes-live-actions .primary{
+  background:#243927!important;
+  color:#e7ffdc!important;
+  border-color:#506c43!important;
+}
+.member-page .classes-live-status{padding:24px!important}
+.member-page .classes-live-status>p{font-size:14px!important;color:#b9c5c8!important}
+.member-page .classes-live-card h3{font-size:21px!important;line-height:1.35}
+.member-page .classes-live-date strong{font-size:15px!important}
+.member-page .classes-live-card button{min-height:46px;font-size:14px!important}
+.member-page .membership-real-plan h3{font-size:19px!important;line-height:1.35}
+.member-page .membership-selected-summary{padding:20px!important}
+.member-page .membership-selected-summary h3{font-size:22px!important;overflow-wrap:anywhere}
+.member-page .membership-payment-instruction{display:flex!important;align-items:center;gap:15px}
+.member-page .membership-payment-instruction div{min-width:0}
+.member-page .membership-payment-instruction small{
+  display:block;font-size:13px!important;line-height:1.35;color:#cbd8d1;
+}
+.member-page .membership-payment-instruction b{
+  display:block;margin-top:7px;font-size:24px!important;line-height:1.3;color:#f0f9dc;
+}
+.member-page .membership-payment-instruction p{font-size:14px!important;line-height:1.5;margin:6px 0 0}
+.member-page .membership-checkout-card label{font-size:15px!important;line-height:1.4}
+.member-page .membership-checkout-card label small{font-size:13px!important;line-height:1.5}
+.member-page .membership-checkout-card .member-form-submit{font-size:16px!important;min-height:52px}
+.member-page .member-payment-item{gap:12px!important;min-width:0}
+.member-page .member-payment-item>*{overflow-wrap:anywhere}
+@media(max-width:1150px){
+  .member-page .train-ux-intro{grid-template-columns:1fr!important}
+  .member-page .train-ux-visual-card{min-height:250px!important;max-height:320px}
+  .member-page .train-ux-stepbar{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .member-page .module-portal-routines .portal-mini-stats{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .member-page .module-portal-routines .portal-mini-stats article div{display:block}
+}
+@media(max-width:780px){
+  .member-page .train-ux-stepbar{grid-template-columns:1fr!important}
+  .member-page .train-ux-stepbar .train-step{min-height:66px!important}
+  .member-page .train-ux-copy-card h1{font-size:31px!important}
+  .member-page .train-gym-statusbar,.member-page .train-ux-summary{grid-template-columns:1fr!important}
+  .member-page .train-gym-statusbar>div{border-right:0;border-bottom:1px solid #324148}
+  .member-page .train-ux-actions{flex-direction:column}
+  .member-page .train-ux-actions button{width:100%;flex:none!important}
+  .member-page .module-portal-routines .portal-mini-stats{grid-template-columns:1fr!important}
+  .member-page .member-extra-details>summary{padding:16px}
+  .member-page .member-extra-details>summary small{flex-basis:100%}
+  .member-page .classes-live-head{grid-template-columns:1fr!important}
+  .member-page .classes-live-status{border-left:0!important;border-top:1px solid #343e41}
+}
+@media(prefers-reduced-motion:reduce){
+  .member-page .train-ux-actions button,
+  .member-page .membership-real-plan{transition:none!important}
+}
