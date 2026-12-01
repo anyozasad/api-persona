@@ -148,7 +148,7 @@
           <strong class="trainer-count">{{rutinas.length}} rutinas</strong>
         </section>
         <div class="trainer-forms-grid">
-          <section class="trainer-card">
+          <section class="trainer-card trainer-routine-panel" id="trainer-create-routine">
             <div class="trainer-section-head"><div><span>PASO 1</span><h2>{{rutinaEditandoId ? 'Editar rutina' : 'Preparar borrador de rutina'}}</h2></div></div>
             <form (ngSubmit)="crearRutina()" #formRutina="ngForm" [attr.aria-busy]="guardandoRutina">
               <label>Socio
