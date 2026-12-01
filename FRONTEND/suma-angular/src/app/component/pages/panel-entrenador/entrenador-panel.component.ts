@@ -269,11 +269,11 @@ export class EntrenadorPanelComponent implements OnInit {
     // Usar únicamente lo que el socio escribió al solicitar su rutina.
     // El entrenador decide los ejercicios reales y no se fabrican planes.
     const campo=(clave:string):string => {
-      const lineas=solicitud.split(/[\r\n]+/);
-      const linea=lineas.find(l=>l.trim().toLocaleLowerCase('es').startsWith(clave.toLocaleLowerCase('es')+':'));
-      if (linea) return linea.slice(linea.indexOf(':')+1).trim().replace(/\.$/,'');
-      const re=new RegExp(clave+':\\s*([^\\.\\n]+)','i');
-      return re.exec(solicitud)?.[1]?.trim() || '';
+      const etiqueta=(clave+':').toLocaleLowerCase('es');
+      const posicion=solicitud.toLocaleLowerCase('es').indexOf(etiqueta);
+      if (posicion < 0) return '';
+      return solicitud.slice(posicion+clave.length+1).trim()
+        .split(/[.\r\n]/, 1)[0].trim();
     };
     const objetivo=campo('Objetivo');
     const nivel=campo('Nivel');
