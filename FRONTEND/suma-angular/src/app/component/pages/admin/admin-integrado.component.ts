@@ -1744,23 +1744,48 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
               <p class="mg-plan-help">Después de guardar, comprueba el registro en «Planes disponibles».</p>
             </form>
           </article>
-          <article class="admin-list-card wide-card">
-            <div class="management-heading"><div><h2>Planes disponibles</h2><p *ngIf="planesCargando">Consultando tarifas en MySQL...</p><p *ngIf="!planesCargando && !planesError">{{planesMembresia.length}} planes configurados.</p></div></div>
-            <p *ngIf="!planesCargando && planesError" role="alert">{{planesError}} <button type="button" class="admin-secondary" (click)="cargarMembresias(false)">Volver a consultar</button></p>
-            <div class="table-wrap" *ngIf="!planesCargando && !planesError">
-              <table class="management-table">
-                <thead><tr><th>Membresía</th><th>Duración</th><th>Precio</th><th>Estado</th><th>Acciones</th></tr></thead>
-                <tbody>
-                  <tr *ngIf="planesMembresia.length === 0"><td colspan="5">No hay planes registrados en la base de datos.</td></tr>
-                  <tr *ngFor="let p of planesMembresia">
-                    <td><b>{{p.nombre}}</b><br><small>{{p.descripcion}}</small></td>
-                    <td>{{p.duracion_meses}} mes(es)</td>
-                    <td>S/ {{p.precio}}</td>
-                    <td>{{p.estado}}</td>
-                    <td><button class="table-action" type="button" (click)="editarPlan(p)">Editar</button> <button *ngIf="p.estado==='Activo'" class="table-danger" type="button" (click)="desactivarPlan(p.id_membresia)">Desactivar</button></td>
-                  </tr>
-                </tbody>
-              </table>
+          <article class="admin-list-card wide-card mg-plan-list">
+            <div class="management-heading">
+              <div><h2>Planes publicados</h2>
+                <p *ngIf="planesCargando">Consultando tarifas de MySQL...</p>
+                <p *ngIf="!planesCargando && !planesError">Las tres tarifas que puede elegir el socio desde la portada.</p></div>
+              <button type="button" class="admin-secondary" (click)="cargarMembresias(false)" [disabled]="planesCargando">Actualizar planes</button>
+            </div>
+            <p *ngIf="!planesCargando && planesError" role="alert">{{planesError}} <button class="admin-secondary" type="button" (click)="cargarMembresias(false)">Reintentar</button></p>
+            <div class="mg-plans-readable" *ngIf="!planesCargando && !planesError">
+              <p class="mg-plan-publication-warning" role="status" *ngIf="planesOfertaPrincipal.length!==3">Hay {{planesOfertaPrincipal.length}} de 3 planes oficiales activos. Revisa los registros anteriores para recuperar la tarifa que falta.</p>
+              <div class="mg-published-plans">
+                <article class="mg-published-plan" *ngFor="let p of planesOfertaPrincipal">
+                  <div class="mg-plan-card-top"><h3>{{p.nombre}}</h3><span class="mg-readable-status is-active">Publicado</span></div>
+                  <p>{{p.descripcion || 'Plan de entrenamiento de Mallqui Gym'}}</p>
+                  <div class="mg-plan-card-details"><span>{{p.duracion_meses}} {{p.duracion_meses===1 ? 'mes' : 'meses'}}</span><b>S/ {{p.precio | number:'1.2-2'}}</b></div>
+                  <div class="mg-table-actions"><button type="button" class="table-action" (click)="editarPlan(p)">Editar</button>
+                    <button type="button" class="table-danger" (click)="desactivarPlan(p.id_membresia)">Desactivar</button></div>
+                </article>
+              </div>
+              <p class="mg-empty-public-plans" *ngIf="!planesOfertaPrincipal.length">No hay tarifas oficiales activas para mostrar.</p>
+              <div class="mg-other-plans">
+                <button type="button" class="mg-other-plan-toggle" (click)="mostrarOtrosPlanes=!mostrarOtrosPlanes" [attr.aria-expanded]="mostrarOtrosPlanes">
+                  {{mostrarOtrosPlanes ? 'Ocultar otras tarifas' : 'Ver otras tarifas guardadas'}} ({{planesOtrosAdmin.length}})
+                </button>
+                <div *ngIf="mostrarOtrosPlanes">
+                  <p>Estos registros siguen en MySQL para conservar pagos y membresías anteriores. No se publican entre los tres planes de la portada.</p>
+                  <div class="table-wrap"><table class="management-table mg-legacy-plan-table">
+                    <thead><tr><th>Tarifa</th><th>Duración</th><th>Precio</th><th>Estado</th><th>Acciones</th></tr></thead>
+                    <tbody>
+                      <tr *ngFor="let p of planesOtrosAdmin">
+                        <td class="mg-cell-name"><b>{{p.nombre}}</b><small>{{p.descripcion}}</small></td>
+                        <td>{{p.duracion_meses}} {{p.duracion_meses===1 ? 'mes' : 'meses'}}</td>
+                        <td>S/ {{p.precio | number:'1.2-2'}}</td>
+                        <td><span class="mg-readable-status" [class.is-active]="p.estado==='Activo'">{{p.estado}}</span></td>
+                        <td><div class="mg-table-actions"><button type="button" class="table-action" (click)="editarPlan(p)">Editar</button>
+                          <button type="button" *ngIf="p.estado==='Activo'" class="table-danger" (click)="desactivarPlan(p.id_membresia)">Desactivar</button></div></td>
+                      </tr>
+                      <tr *ngIf="!planesOtrosAdmin.length"><td colspan="5">No existen otras tarifas.</td></tr>
+                    </tbody>
+                  </table></div>
+                </div>
+              </div>
             </div>
           </article>
         </section>
@@ -3183,6 +3208,11 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     return this.entrenadores.find((e:any)=>String(e?.estado||'').toLowerCase()==='activo')||null;
   }
   horaCorta(v:unknown):string { return String(v||'').slice(0,5)||'--:--'; }
+  mostrarOtrosPlanes = false;
+  get planesOtrosAdmin(): any[] {
+    const idsPublicados = new Set(this.planesOfertaPrincipal.map((p:any)=>Number(p.id_membresia)));
+    return this.planesMembresia.filter((p:any)=>!idsPublicados.has(Number(p.id_membresia)));
+  }
   planesMembresia: any[] = [];
   planesCargando = false;
   planesError = '';
@@ -6047,6 +6077,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
               return;
             }
             this.cancelarEdicionPlan();
+            this.mostrarOtrosPlanes=true;
             this.ok(eraEdicion?'Cambios de tarifa guardados y verificados en MySQL':'Tarifa creada y verificada en MySQL');
             this.cargarDashboard();
           },
