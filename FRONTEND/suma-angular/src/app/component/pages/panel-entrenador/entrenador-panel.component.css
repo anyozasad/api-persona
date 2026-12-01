@@ -801,3 +801,275 @@ button:disabled{opacity:.55;cursor:not-allowed!important}
 @media(prefers-reduced-motion:reduce){
  .trainer-menu button,.trainer-hero-actions button{transition:none!important}
 }
+
+
+/* ==============================================================
+   MALLQUI GYM | Centro de operaciones real del entrenador
+   Datos renderizados desde las consultas existentes de Laravel.
+   Reduce estados vacíos y diferencia trabajo pendiente de historial.
+   ============================================================== */
+.trainer-page{
+  background:linear-gradient(180deg,#f3f7f5 0%,#edf2ef 100%);
+}
+.trainer-content{max-width:1640px;padding-top:31px}
+.trainer-welcome{
+  min-height:225px;gap:clamp(20px,3.5vw,52px);
+  padding:clamp(23px,3vw,36px) clamp(23px,3.5vw,45px);
+  margin-bottom:15px;border-radius:18px;
+  background:
+    radial-gradient(ellipse 350px 250px at 98% 0%,rgba(179,221,164,.15),transparent 75%),
+    linear-gradient(105deg,#143729 0%,#1b4533 55%,#2c533c 100%);
+  border:1px solid rgba(58,111,70,.65);
+  box-shadow:0 12px 32px rgba(25,54,36,.12);
+}
+.trainer-welcome::after{
+  width:250px;height:250px;right:16%;top:-170px;
+  border:38px solid rgba(220,247,205,.04);
+}
+.trainer-welcome h2{
+  max-width:680px;font-size:clamp(26px,2.9vw,38px);
+  line-height:1.15;letter-spacing:-.95px;margin:13px 0 9px;
+}
+.trainer-welcome-copy>p{
+  max-width:610px;font-size:14px;color:#e0ede2;line-height:1.62;
+}
+.trainer-hero-date{font-size:11px;color:#d7eadc}
+.trainer-hero-actions{margin-top:21px}
+.trainer-hero-actions>button{min-height:43px;border-radius:10px}
+.trainer-hero-primary{background:#cef0a6;color:#1c3b24}
+.trainer-hero-primary:hover{background:#e0fac3}
+.trainer-welcome-today{
+  min-height:175px;max-width:270px;justify-self:end;width:100%;
+  padding:22px 24px;border:1px solid rgba(226,246,215,.26);
+  background:rgba(12,39,26,.42);border-radius:13px;
+  box-shadow:inset 0 1px rgba(255,255,255,.06);
+}
+.trainer-welcome-today strong{font-size:46px;line-height:1.02}
+.trainer-welcome-today p{font-size:12px}
+.trainer-welcome-today button{margin-top:5px}
+.trainer-kpis{gap:12px;margin-bottom:25px}
+.trainer-kpis article{
+  position:relative;overflow:hidden;
+  min-height:139px;padding:19px 21px 18px;
+  gap:8px;border-radius:13px;
+  border:1px solid #dde7e1;background:#fff;
+  box-shadow:0 5px 15px rgba(30,64,42,.035);
+}
+.trainer-kpis article::after{
+  content:"";position:absolute;bottom:0;left:0;right:0;
+  height:3px;background:linear-gradient(90deg,#a7cc9c,#e0eee0);
+  opacity:.8;
+}
+.trainer-kpis article strong{font-size:clamp(29px,3vw,35px)}
+.trainer-kpi-head>span:first-child{font-weight:770;font-size:12px}
+.trainer-kpi-symbol{width:34px;height:34px;border-radius:10px;background:#edf5ee;border-color:#d9e9de}
+.trainer-kpi-symbol svg{width:19px;height:19px;color:#3d7453}
+.trainer-kpis small{font-size:11.5px;line-height:1.45;color:#74867a}
+.trainer-workspace-head{
+  display:flex;align-items:end;justify-content:space-between;
+  gap:10px 24px;flex-wrap:wrap;
+  margin:0 2px 15px;
+}
+.trainer-workspace-head>div>span{
+  display:block;color:#5c876a;font-size:10px;
+  font-weight:850;letter-spacing:1.55px;
+}
+.trainer-workspace-head h2{
+  margin:6px 0 0;color:#213b2c;font-size:clamp(22px,2.2vw,27px);
+  letter-spacing:-.65px;line-height:1.24;font-weight:840;
+}
+.trainer-workspace-head>p{color:#768b7c;font-size:12px;margin:0 0 3px;line-height:1.45}
+.trainer-operations-grid{
+  display:grid;grid-template-columns:minmax(0,1.4fr) minmax(300px,.76fr);
+  gap:15px;margin-bottom:27px;align-items:start;
+}
+.trainer-operations-grid .trainer-card{
+  border:1px solid #d8e4dc;background:#fff;
+  box-shadow:0 6px 19px rgba(31,72,42,.033);
+  border-radius:16px;padding:22px 23px;min-width:0;
+}
+.trainer-operations-grid .trainer-section-head{margin-bottom:14px}
+.trainer-operations-grid .trainer-section-head h2{font-size:21px}
+.trainer-plan-list{display:grid}
+.trainer-plan-item{
+  display:flex;align-items:center;gap:13px;min-width:0;
+  padding:14px 0;border-bottom:1px solid #e8eee9;
+}
+.trainer-plan-item:first-child{padding-top:6px}
+.trainer-plan-item:last-child{border-bottom:0;padding-bottom:4px}
+.trainer-plan-avatar{
+  display:grid;place-items:center;flex:0 0 45px;width:45px;height:45px;
+  border:1px solid #cbdfd1;border-radius:13px;
+  background:linear-gradient(140deg,#eaf5ec,#dbeee0);
+  color:#2e6342;font-size:17px;font-weight:850;
+}
+.trainer-plan-content{min-width:0;flex:1;display:grid;gap:5px}
+.trainer-plan-content h3{
+  margin:0;color:#20382c;font-size:14px;
+  line-height:1.35;font-weight:820;overflow-wrap:anywhere;
+}
+.trainer-plan-content p{
+  margin:0;color:#77867b;font-size:12px;line-height:1.45;
+  overflow-wrap:anywhere;
+}
+.trainer-plan-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}
+.trainer-plan-meta>span:first-child{
+  color:#597762;font-size:11px;font-weight:760;
+  overflow-wrap:anywhere;
+}
+.trainer-plan-state{
+  display:inline-flex;align-items:center;flex:none;gap:5px;
+  padding:4px 8px;border-radius:999px;
+  border:1px solid #e4d9b2;background:#fff6de;
+  color:#916d21;font-weight:780;font-size:10px;line-height:1.1;
+}
+.trainer-plan-state::before{
+  content:"";display:inline-block;width:6px;height:6px;
+  border-radius:50%;background:currentColor;
+}
+.trainer-plan-state.active{color:#226f46;background:#e6f6eb;border-color:#c6e6d0}
+.trainer-plan-state.finished{color:#617481;background:#edf1f3;border-color:#d9e1e5}
+.trainer-plan-action{
+  display:inline-flex;align-items:center;justify-content:center;gap:12px;
+  flex:none;min-height:38px;padding:8px 13px;
+  border-radius:9px;border:1px solid #bddcc4;
+  background:#edf8ef;color:#2d6542;font-size:12px;
+  font-weight:800;white-space:nowrap;
+}
+.trainer-plan-action:hover:not(:disabled){background:#dff1e3;border-color:#8ebca0}
+.trainer-plan-action:disabled{opacity:.5}
+.trainer-plan-action span{font-size:17px}
+.trainer-plans-empty{
+  display:flex;align-items:center;flex-wrap:wrap;gap:14px;
+  background:#f7faf8;border:1px dashed #cadcce;
+  padding:20px;border-radius:12px;
+}
+.trainer-plans-empty>span{
+  display:grid;place-items:center;width:44px;height:44px;flex:none;
+  color:#4c855a;font-size:24px;background:#e6f4e8;border-radius:11px;
+}
+.trainer-plans-empty>div{display:grid;gap:4px;min-width:170px;flex:1}
+.trainer-plans-empty b{font-size:13px;color:#294b34}
+.trainer-plans-empty p{font-size:12px;color:#788b7d;margin:0}
+.trainer-plans-empty>button{
+  display:inline-flex;align-items:center;gap:9px;min-height:40px;
+  background:#dff1dc;color:#254f34;border:1px solid #b6d2b2;
+  border-radius:9px;font-size:12px;font-weight:800;padding:9px 12px;
+}
+.trainer-plans-breakdown{display:grid;align-content:start;min-height:0}
+.trainer-plan-total{
+  display:flex;align-items:center;gap:17px;
+  padding:15px 0 17px;border-bottom:1px solid #e6eee8;
+}
+.trainer-plan-total>strong{
+  color:#173f2a;font-size:clamp(42px,4vw,57px);
+  font-weight:850;line-height:1;letter-spacing:-2px;
+}
+.trainer-plan-total>div{display:grid;gap:6px}
+.trainer-plan-total b{font-size:13px;color:#274735}
+.trainer-plan-total span{color:#74877b;font-size:12px;line-height:1.48}
+.trainer-status-meter{
+  display:flex;width:100%;height:11px;
+  margin:19px 0 18px;border-radius:100px;
+  background:#eff3f0;overflow:hidden;
+}
+.trainer-status-meter>span{display:block;height:100%;min-width:0}
+.trainer-meter-active{background:#4a9f6a}
+.trainer-meter-draft{background:#e9b759}
+.trainer-meter-completed{background:#a4b5b0}
+.trainer-status-breakdown{display:grid;gap:0}
+.trainer-status-breakdown>div{
+  display:flex;align-items:center;justify-content:space-between;
+  min-height:40px;gap:16px;
+  border-bottom:1px solid #eef2ef;
+}
+.trainer-status-breakdown>div:last-child{border-bottom:0}
+.trainer-status-breakdown>div>span{
+  display:inline-flex;align-items:center;gap:9px;
+  color:#5b7062;font-size:13px;
+}
+.trainer-status-breakdown strong{color:#203b2a;font-size:15px;font-weight:800}
+.trainer-status-breakdown i{
+  display:inline-block;width:9px;height:9px;flex:none;
+  border-radius:3px;
+}
+.trainer-dot-active{background:#4a9f6a}
+.trainer-dot-draft{background:#e9b759}
+.trainer-dot-completed{background:#a4b5b0}
+.trainer-breakdown-foot{
+  display:flex;align-items:flex-start;gap:10px;
+  margin-top:14px;padding:12px;
+  background:#f1f7f2;border-radius:9px;color:#54715b;
+  font-size:11.5px;line-height:1.58;
+}
+.trainer-breakdown-foot>span{font-size:17px;line-height:1.3;color:#6a9b76}
+.trainer-next-heading{margin-bottom:14px}
+.trainer-compact-state{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;min-height:0;
+}
+.trainer-compact-state>div{
+  display:flex;align-items:center;gap:13px;min-width:0;
+  background:#fff;border:1px solid #d9e5dd;border-radius:13px;
+  padding:17px 19px;box-shadow:0 4px 12px rgba(37,75,44,.025);
+}
+.trainer-quiet-icon{
+  display:grid;place-items:center;flex:0 0 39px;
+  width:39px;height:39px;border-radius:10px;
+  background:#edf6ee;border:1px solid #d5e8d9;
+  color:#438458;font-size:19px;
+}
+.trainer-compact-state p{display:grid;gap:4px;min-width:0;margin:0}
+.trainer-compact-state b{font-size:13px;color:#254532}
+.trainer-compact-state small{font-size:11.5px;color:#718878;line-height:1.45}
+.trainer-home-grid{align-items:start;gap:15px}
+.trainer-home-grid.single{grid-template-columns:1fr}
+.trainer-home-grid>.trainer-card{min-width:0}
+.trainer-home-grid .trainer-section-head{margin-bottom:13px}
+.trainer-home-grid .trainer-list-row{padding:11px 0}
+.trainer-home-grid .trainer-pending-person{padding:10px 0}
+.trainer-home-grid .trainer-view-members{margin-top:11px}
+
+/* Evitar paneles alargados en pantallas reducidas. */
+@media(max-width:1300px){
+  .trainer-operations-grid{grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr)}
+  .trainer-workspace-head>p{display:none}
+}
+@media(max-width:1100px){
+  .trainer-operations-grid{grid-template-columns:1fr}
+  .trainer-plan-list{grid-template-columns:1fr}
+  .trainer-plans-breakdown{min-height:0}
+}
+@media(max-width:980px){
+  .trainer-content{padding-top:24px}
+  .trainer-welcome-today{max-width:300px}
+  .trainer-operations-grid{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+  .trainer-welcome{grid-template-columns:1fr;gap:17px}
+  .trainer-welcome-today{max-width:none;justify-self:stretch;min-height:0}
+  .trainer-kpis article{min-height:130px;padding:16px}
+  .trainer-kpi-symbol{width:31px;height:31px}
+  .trainer-compact-state{grid-template-columns:1fr}
+  .trainer-workspace-head{margin-top:3px}
+}
+@media(max-width:510px){
+  .trainer-welcome{padding:23px 18px;border-radius:15px}
+  .trainer-welcome h2{font-size:27px}
+  .trainer-welcome-copy>p{font-size:13px}
+  .trainer-kpis{gap:9px}
+  .trainer-kpis article{padding:15px;min-height:122px;gap:9px}
+  .trainer-kpi-head>span:first-child{font-size:11px}
+  .trainer-kpis article strong{font-size:29px}
+  .trainer-operations-grid .trainer-card{padding:18px 15px}
+  .trainer-plan-item{gap:9px;align-items:flex-start}
+  .trainer-plan-avatar{flex-basis:35px;width:35px;height:35px;border-radius:9px}
+  .trainer-plan-content h3{font-size:13px}
+  .trainer-plan-action{padding:8px;gap:5px;font-size:11px}
+  .trainer-plan-action span{font-size:15px}
+  .trainer-compact-state>div{padding:15px}
+  .trainer-home-grid>.trainer-card{padding:18px 15px}
+}
+@media(prefers-reduced-motion:reduce){
+  .trainer-plan-action,.trainer-plans-empty>button{transition:none!important}
+}
