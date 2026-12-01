@@ -2361,7 +2361,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
           <article class="audit-filter-card">
             <div class="audit-filter-head">
               <div><h3>Buscar eventos</h3><p>Filtra por usuario, ruta, método, estado y rango de fechas.</p></div>
-              <button type="button" class="audit-mode" [class.active]="auditoriaSoloImportantes" [attr.aria-pressed]="auditoriaSoloImportantes" (click)="auditoriaSoloImportantes=!auditoriaSoloImportantes;auditoriaPagina=1">{{auditoriaSoloImportantes ? '✓ Cambios y errores' : 'Mostrar cambios y errores'}}</button>
+              <button type="button" class="audit-mode" [class.active]="auditoriaSoloImportantes" [attr.aria-pressed]="auditoriaSoloImportantes" (click)="auditoriaSoloImportantes=!auditoriaSoloImportantes;cargarAuditoria()">{{auditoriaSoloImportantes ? '✓ Cambios y errores' : 'Mostrar cambios y errores'}}</button>
             </div>
             <div class="audit-filters">
               <label class="audit-search-field"><span>⌕</span><input [(ngModel)]="auditoriaBusqueda" (ngModelChange)="auditoriaPagina=1" placeholder="Usuario, ruta, IP o estado"></label>
@@ -5780,6 +5780,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     if(this.auditoriaFiltros.ruta)f.ruta=this.auditoriaFiltros.ruta;
     if(this.auditoriaFiltros.desde)f.desde=this.auditoriaFiltros.desde;
     if(this.auditoriaFiltros.hasta)f.hasta=this.auditoriaFiltros.hasta;
+    if(this.auditoriaSoloImportantes)f.solo_importantes=true;
     this.auditoriaCargando=true;
     this.auditoriaError='';
     this.api.auditorias(f).subscribe({
