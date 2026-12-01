@@ -1215,6 +1215,9 @@ try {
         fullPage:false,animations:'disabled'
       });
       await clientePage.locator('.mallqui-apex-menu').getByRole('button',{name:'Entrenar',exact:true}).click();
+      // «Otras acciones de mi visita» es un acordeón cerrado por defecto:
+      // abrirlo como usuario antes de comprobar los botones interiores.
+      await clientePage.locator('details.train-more-steps > summary').click();
       await clientePage.locator('.gym-session-flow>button').first().waitFor({timeout:20000});
       const pasos=await clientePage.locator('.gym-session-flow>button')
         .evaluateAll(botones=>botones.map(b=>{
