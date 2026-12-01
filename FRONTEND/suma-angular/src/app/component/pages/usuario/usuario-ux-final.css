@@ -141,3 +141,48 @@
 
 /* El diálogo de pedido no debe quedar recortado por las tarjetas del catálogo. */
 .member-page .mallqui-products-home.order-open{overflow:visible!important}
+
+/* UX del socio: una sola acción recomendada, tres estados y textos legibles. */
+.member-page .mg-guide-simple{
+  display:grid;grid-template-columns:minmax(0,1.15fr) minmax(290px,.85fr);
+  gap:26px;align-items:center;margin:18px auto 22px;padding:25px 30px;
+  border:1px solid rgba(175,224,105,.32);border-radius:18px;
+  background:linear-gradient(115deg,#1a3026 0%,#17271f 60%,#172321 100%);
+  color:#f6f9ed;box-sizing:border-box;box-shadow:0 8px 30px rgba(0,0,0,.11)
+}
+.member-page .mg-guide-simple-kicker{display:block;color:#b8e85a;font-size:12px;font-weight:850;letter-spacing:.09em}
+.member-page .mg-guide-simple-main h2{margin:8px 0;font-size:clamp(22px,2.5vw,29px);line-height:1.25;color:#fff;letter-spacing:-.025em}
+.member-page .mg-guide-simple-main p{margin:0 0 17px;color:#d0ded1;font-size:15px;line-height:1.65;max-width:650px}
+.member-page .mg-guide-simple-action{display:inline-flex;align-items:center;justify-content:space-between;gap:26px;min-height:48px;max-width:100%;padding:12px 18px;background:#b8e85a;color:#16251d;border:0;border-radius:11px;font-size:15px;font-weight:850;cursor:pointer;text-align:left;transition:transform .15s,background .15s}
+.member-page .mg-guide-simple-action:hover{background:#c5ef79;transform:translateY(-1px)}
+.member-page .mg-guide-simple-action:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.member-page .mg-guide-simple-status{display:grid;gap:9px}
+.member-page .mg-guide-simple-status>div{display:flex;gap:13px;align-items:center;min-height:62px;padding:11px 13px;border:1px solid #3b5145;border-radius:11px;background:#24372e;box-sizing:border-box}
+.member-page .mg-guide-simple-status>div>span{display:grid;place-items:center;flex:0 0 33px;width:33px;height:33px;border-radius:50%;border:1px solid #688368;background:#33463a;color:#fff;font-size:16px;font-weight:850}
+.member-page .mg-guide-simple-status>div.done>span{background:#b8e85a;border-color:#b8e85a;color:#17301b}
+.member-page .mg-guide-simple-status p{display:grid;gap:4px;min-width:0;margin:0}
+.member-page .mg-guide-simple-status b{font-size:15px;color:#f7fbf5;line-height:1.25}
+.member-page .mg-guide-simple-status small{font-size:13px;color:#c6d6cb;line-height:1.3}
+.member-page .mg-empty-next-hint{margin:14px 0 0!important;padding:13px 16px!important;border-radius:10px;border:1px solid #4a674d;background:#263c2f;color:#ecf5e9!important;font-size:15px!important;line-height:1.55!important;max-width:790px}
+.member-page .mg-empty-compact{min-height:0!important;margin-bottom:20px!important;padding:24px!important}
+.member-page .mg-empty-compact .empty-state-icon{width:50px;height:50px}
+.member-page .mg-empty-compact p{font-size:15px!important;line-height:1.55!important}
+.member-page .mg-go-train{display:block;width:max-content;max-width:100%;min-height:44px;margin-top:13px;padding:10px 16px;border:0;border-radius:9px;background:#b8e85a;color:#192d1a;font-size:14px;font-weight:850;cursor:pointer}
+.member-page .mg-go-train:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.member-page .mallqui-apex-actions .apex-primary,.member-page .mallqui-apex-actions .apex-secondary{min-height:48px!important;font-size:15px!important;line-height:1.4!important}
+@media(max-width:950px){
+  .member-page .mg-guide-simple{grid-template-columns:minmax(0,1fr);padding:23px;gap:22px}
+  .member-page .mg-guide-simple-status{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+  .member-page .mg-guide-simple-status>div{align-items:flex-start;gap:8px}
+  .member-page .mg-guide-simple-status>div>span{width:29px;height:29px;flex-basis:29px;font-size:13px}
+}
+@media(max-width:650px){
+  .member-page .mg-guide-simple{padding:19px 16px;border-radius:13px;margin:13px 12px 18px}
+  .member-page .mg-guide-simple-main h2{font-size:23px}
+  .member-page .mg-guide-simple-main p{font-size:14px}
+  .member-page .mg-guide-simple-action{display:flex;width:100%;font-size:14px}
+  .member-page .mg-guide-simple-status{grid-template-columns:1fr}
+  .member-page .mg-guide-simple-status>div{min-height:55px}
+  .member-page .mg-empty-compact{padding:18px!important}
+}
+@media(prefers-reduced-motion:reduce){.member-page .mg-guide-simple-action{transition:none}.member-page .mg-guide-simple-action:hover{transform:none}}
