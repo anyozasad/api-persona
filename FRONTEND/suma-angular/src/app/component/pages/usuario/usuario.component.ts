@@ -585,11 +585,15 @@ import {
 
         <section *ngIf="moduloActivo==='casa'" class="member-module home-training-module module-training-v34 member-enter-up">
           <section class="train-ux-shell" *ngIf="!sesionCasaActiva && !sesionCasaTerminada">
-            <section class="train-ux-intro">
+            <section class="train-ux-intro" [class.no-routine]="!tieneRutinaAsignadaGym">
               <article class="train-ux-copy-card">
                 <div class="train-ux-kicker"><i></i> ENTRENAMIENTO DENTRO DE MALLQUI GYM</div>
                 <h1>{{tieneRutinaAsignadaGym ? 'Tu ' : 'Prepara tu '}}<strong>entrenamiento</strong></h1>
-                <p>{{tieneRutinaAsignadaGym ? 'Tu entrenador ya registró los ejercicios. Puedes empezar cuando estés en el gimnasio.' : 'Tu membresía está lista. Solicita una rutina y el entrenador te indicará los ejercicios.'}}</p>
+                <p>{{tieneRutinaAsignadaGym ? 'Tu entrenador ya registró los ejercicios. Puedes empezar cuando estés en el gimnasio.' : (!membresiaActual ? 'Antes de empezar, elige tu membresía.' : (solicitudRutinaPendiente ? 'Ya recibimos tu solicitud. El entrenador la revisará y te asignará los ejercicios.' : 'Solicita tu rutina al entrenador para saber qué ejercicios hacer.'))}}</p>
+                <div class="mg-training-pending" *ngIf="!tieneRutinaAsignadaGym && solicitudRutinaPendiente" role="status">
+                  <strong>Tu solicitud está en revisión</strong>
+                  <p>No necesitas enviarla otra vez. En «Ver mi solicitud» puedes revisar la respuesta del gimnasio.</p>
+                </div>
 
                 <div class="train-gym-statusbar">
                   <div>
@@ -606,7 +610,7 @@ import {
                   </div>
                 </div>
 
-                <div class="train-ux-summary">
+                <div class="train-ux-summary" *ngIf="tieneRutinaAsignadaGym">
                   <div><span>◎</span><p><small>OBJETIVO</small><b>{{rutinaActual?.objetivo || 'Por definir'}}</b></p></div>
                   <div><span>◷</span><p><small>DURACIÓN ESTIMADA</small><b>{{tieneRutinaAsignadaGym ? (duracionEstimadaCasa(zonaCasaSeleccionada)+' min') : '-'}}</b></p></div>
                   <div><span>▦</span><p><small>EJERCICIOS</small><b>{{ejerciciosCasaActuales.length}}</b></p></div>
@@ -624,13 +628,13 @@ import {
                     </div>
                     <em>→</em>
                   </button>
-                  <button type="button" class="train-ux-secondary" (click)="abrirModulo(tieneRutinaAsignadaGym ? 'rutinas' : 'soporte')">
+                  <button *ngIf="tieneRutinaAsignadaGym" type="button" class="train-ux-secondary" (click)="abrirModulo('rutinas')">
                     <span>🏋</span><b>{{tieneRutinaAsignadaGym ? 'Ver mi rutina registrada' : 'Hablar con el gimnasio'}}</b>
                   </button>
                 </div>
               </article>
 
-              <article class="train-ux-visual-card">
+              <article class="train-ux-visual-card" *ngIf="tieneRutinaAsignadaGym">
                 <div class="train-ux-carousel" aria-hidden="true">
                   <img class="train-ux-slide train-ux-slide-1"
                        src="assets/mallqui/mallqui-referencia-gym-equipos-4k.webp"
@@ -657,7 +661,7 @@ import {
               </article>
             </section>
 
-            <section class="train-ux-stepbar" aria-label="Pasos para entrenar">
+            <section class="train-ux-stepbar" aria-label="Pasos para entrenar" *ngIf="tieneRutinaAsignadaGym">
               <h2 class="train-steps-heading">Tu preparación, en 3 pasos</h2>
               <div class="train-step" [class.active]="!!membresiaActual">
                 <span>1</span><div><b>Membresía</b><p>{{membresiaActual ? 'Activa' : 'Debes elegir un plan'}}</p></div>
@@ -672,16 +676,6 @@ import {
                 <em *ngIf="puedeEntrenarRutinaGym">✓</em>
               </div>
             </section>
-          </section>
-
-          <section *ngIf="!sesionCasaActiva && !sesionCasaTerminada && !tieneRutinaAsignadaGym"
-                   class="member-empty-card member-empty-guided empty-routines-panel">
-            <span class="empty-state-icon" aria-hidden="true">🏋</span>
-            <small class="empty-state-kicker">RUTINA DEL CLIENTE</small>
-            <h3>{{solicitudRutinaPendiente ? 'Tu solicitud de rutina está en revisión' : 'Aún no tienes una rutina activa asignada'}}</h3>
-             <p *ngIf="solicitudRutinaPendiente">El personal recibió tu solicitud. El entrenador prepara tu rutina y, cuando la active, aquí aparecerán sus ejercicios, series y descansos.</p>
-             <p *ngIf="!solicitudRutinaPendiente">Si deseas personalizar la solicitud, abre «Elegir nivel y objetivo» más abajo. Después envíala y el entrenador preparará tus ejercicios.</p>
-            <p class="mg-empty-next-hint">{{solicitudRutinaPendiente ? 'Consulta la respuesta en Ayuda y soporte; no necesitas enviar otra solicitud.' : 'Pulsa «Solicitar mi rutina» en la tarjeta superior. Solo tienes que enviar la solicitud una vez.'}}</p>
           </section>
 
           <details *ngIf="membresiaActual && !sesionCasaActiva && !sesionCasaTerminada" class="membership-unlocked-panel member-extra-details">
@@ -1187,7 +1181,7 @@ import {
           <section class="classes-live-head">
             <div class="classes-live-copy">
               <span>CLASES · MALLQUI GYM</span>
-              <h1>Encuentra tu próxima clase</h1>
+              <h1>Elige tu próxima clase</h1>
               <p>Elige una clase, revisa su horario y pulsa <b>Reservar clase</b>. Tu reserva aparecerá en Mis reservas.</p>
               <div class="classes-live-actions">
                 <button type="button" class="primary" (click)="abrirModulo('reservas')">Ver mis reservas <span>→</span></button>
@@ -1195,16 +1189,7 @@ import {
               </div>
             </div>
 
-            <aside class="classes-live-status">
-              <div class="classes-live-indicator"><i></i><span>ACTUALIZACIÓN AUTOMÁTICA</span></div>
-              <strong>Consulta automática</strong>
-              <p>Los horarios se consultan desde tu cuenta.</p>
-              <div class="classes-live-mini">
-                <article><b>{{modulosConError.includes('Clases') ? '—' : clases.length}}</b><span>clases activas</span></article>
-                <article><b>{{modulosConError.includes('Reservas') ? '—' : reservasActivas.length}}</b><span>reservas</span></article>
-                <article><b>{{modulosConError.includes('Asistencias') ? '—' : showcaseAsistencias}}</b><span>asistencias mes</span></article>
-              </div>
-            </aside>
+
           </section>
 
           <section class="classes-live-content">
@@ -1450,7 +1435,7 @@ import {
           <div class="member-module-hero hero-photo hero-photo-pagos">
             <div>
               <span>MEMBRESÍA</span>
-              <h1>Mensualidades y promociones</h1>
+              <h1>Mi membresía y pagos</h1>
               <p>Primero elige un plan disponible. Después registra el pago y consulta tu comprobante aquí mismo.</p>
             </div>
             <button type="button" class="module-refresh-btn" (click)="sincronizarDatosCliente()" [disabled]="actualizandoModulo">
@@ -1494,7 +1479,7 @@ import {
             <div class="membership-section-head">
               <div>
                 <span>MENSUALIDADES Y PROMOCIONES</span>
-                <h2>Elige cuántos meses entrenar</h2>
+                <h2>Paso 1 · Elige tu plan</h2>
                 <p>Tarifas reales del gimnasio: 1 mes, 2 meses o 3 meses.</p>
               </div>
               <span class="membership-data-live"><i></i> Datos del sistema</span>
@@ -1547,8 +1532,8 @@ import {
             <article class="member-module-card membership-checkout-card">
               <div class="card-title-block">
                 <span>COMPRA DE MEMBRESÍA</span>
-                <h2>{{membresiaActual ? 'Renovar mensualidad' : 'Comprar mensualidad'}}</h2>
-                <p>Completa los datos de la operación. El pago corresponde al tiempo elegido y se registra automáticamente.</p>
+                <h2>Paso 2 · {{membresiaActual ? 'Renovar membresía' : 'Registrar mi pago'}}</h2>
+                <p>Ingresa los datos de pago del plan elegido. Después podrás revisar tu comprobante en Mis pagos.</p>
               </div>
 
               <div class="membership-selected-summary" *ngIf="planPagoSeleccionado; else seleccionaPlanPago">
