@@ -366,7 +366,7 @@ describe('Portal Entrenador - funcionalidad real y acceso seguro', () => {
       solicitud_rutina:{
         id_soporte:88,estado:'Pendiente',
         asunto:'Solicitud de rutina - Cardiovascular',
-        mensaje:'Nivel: Principiante. Objetivo: Cardiovascular. Tipo: Aeróbico.'
+        mensaje:'Nivel: Principiante. Objetivo: Cardiovascular. Tipo de entrenamiento: Aeróbico + anaeróbico. Clase de sesión: Cardio.'
       }
     };
     component.clientes=[cliente];
@@ -375,6 +375,8 @@ describe('Portal Entrenador - funcionalidad real y acceso seguro', () => {
     expect(component.rutinaForm.objetivo).toBe('Cardiovascular');
     expect(component.rutinaForm.nombre_rutina).toContain('Cardiovascular');
     expect(component.rutinaForm.descripcion).toContain('Principiante');
+    expect(component.rutinaForm.descripcion).toContain('Aeróbico + anaeróbico');
+    expect(component.rutinaForm.descripcion).toContain('Cardio');
     expect(component.rutinaForm.estado).toBe('Inactivo');
     expect(component.seccion).toBe('rutinas');
   });
