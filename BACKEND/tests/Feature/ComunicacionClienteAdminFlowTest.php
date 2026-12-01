@@ -250,4 +250,58 @@ class ComunicacionClienteAdminFlowTest extends TestCase
         $this->assertDatabaseMissing('notificaciones_cliente', ['id_cliente' => 3]);
     }
 
+    public function test_pedido_de_producto_valida_stock_y_registra_solicitud_para_recepcion(): void
+    {
+        // Datos aislados de compra: precio y stock deben venir del servidor.
+        Schema::dropIfExists('productos');
+        Schema::create('productos', function (Blueprint $table) {
+            $table->id('id_producto');
+            $table->unsignedBigInteger('id_categoria')->nullable();
+            $table->string('codigo_producto')->nullable();
+            $table->string('nombre_producto');
+            $table->text('descripcion')->nullable();
+            $table->string('foto')->nullable();
+            $table->decimal('precio_venta', 10, 2);
+            $table->integer('stock');
+            $table->string('unidad_medida')->default('Unidad');
+            $table->string('estado')->default('Activo');
+        });
+        DB::table('productos')->insert([
+            'id_producto' => 9001,
+            'codigo_producto' => 'PED-9001',
+            'nombre_producto' => 'Bebida de prueba',
+            'precio_venta' => 27.50,
+            'stock' => 3,
+            'estado' => 'Activo',
+        ]);
+        $this->actingAs(Usuario::findOrFail(2), 'sanctum');
+
+        $this->postJson('/api/mi-cuenta/productos/solicitar', [
+            'id_producto' => 9001, 'cantidad' => 4,
+        ])->assertStatus(422);
+
+        $this->postJson('/api/mi-cuenta/productos/solicitar', [
+            'id_producto' => 99999, 'cantidad' => 1,
+        ])->assertStatus(422);
+
+        $id = $this->postJson('/api/mi-cuenta/productos/solicitar', [
+            'id_producto' => 9001, 'cantidad' => 2, 'precio_venta' => 0.01,
+        ])->assertCreated()
+            ->assertJsonPath('total_referencial', 55)
+            ->assertJsonPath('estado', 'Pendiente')
+            ->json('id_pedido');
+
+        $this->assertDatabaseHas('solicitudes_soporte', [
+            'id_soporte' => $id, 'id_cliente' => 1,
+            'estado' => 'Pendiente',
+        ]);
+        // No simular un pago ni un descuento de stock.
+        $this->assertSame(3, (int) DB::table('productos')->where('id_producto', 9001)->value('stock'));
+
+        $this->actingAs(Usuario::findOrFail(1), 'sanctum');
+        $this->getJson('/api/soporte-clientes')
+            ->assertOk()
+            ->assertJsonFragment(['id_soporte' => $id]);
+    }
+
 }
