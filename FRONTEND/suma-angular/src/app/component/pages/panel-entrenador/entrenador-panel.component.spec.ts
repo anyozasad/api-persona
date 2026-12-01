@@ -341,8 +341,11 @@ describe('Portal Entrenador - funcionalidad real y acceso seguro', () => {
     component.filtroEstadoRutinas='Finalizado';
     expect(component.rutinasFiltradas.map(r=>r.id_rutina)).toEqual([32]);
     component.filtroEstadoRutinas='Todas';
+    // Los tres planes comparten el objetivo Fuerza; el filtro busca también objetivos.
     component.filtroRutinas='fuerza';
-    expect(component.rutinasFiltradas.map(r=>r.id_rutina)).toEqual([21]);
+    expect(component.rutinasFiltradas.map(r=>r.id_rutina)).toEqual([21,31,32]);
+    component.filtroRutinas='movilidad';
+    expect(component.rutinasFiltradas.map(r=>r.id_rutina)).toEqual([32]);
     expect(component.rutinas.map(r=>r.estado)).toEqual(['Activo','Inactivo','Finalizado']);
   });
 
