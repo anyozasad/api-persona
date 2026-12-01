@@ -962,6 +962,9 @@ try {
       && r.request().method()==='DELETE',{timeout:20000});
     await planilla.getByRole('button',{name:'Eliminar registro'}).click();
     assert.equal((await eliminando).status(),200);
+    // El DELETE confirma persistencia, pero Angular actualiza el listado
+    // en el siguiente ciclo: no comprobar count() antes de renderizar.
+    await fila.waitFor({state:'detached',timeout:15000});
     assert.equal(await planilla.locator('.gym-suite-table tbody tr').filter({hasText:nombre}).count(),0);
     await page.screenshot({path:'evidencias-dashboard/38_Salarios_filtro_y_CRUD_real.png',
       fullPage:true,animations:'disabled'});
