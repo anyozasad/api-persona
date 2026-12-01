@@ -66,6 +66,67 @@ describe('Portal Entrenador - funcionalidad real y acceso seguro', () => {
     expect(component.borradoresDeRutina).toBe(1);
   });
 
+  it('muestra el seguimiento solo a partir de las rutinas reales de MySQL', () => {
+    const datos = respuesta();
+    api.cargarPortalEntrenador.and.returnValue(of({
+      ...datos,
+      rutinas: [
+        {...datos.rutinas[0], estado:'Activo', cliente:datos.clientes[0],
+          detalles:[{id_detalle_rutina:3,ejercicio:'Sentadilla'}]},
+        {id_rutina:35,id_cliente:11,id_entrenador:7,nombre_rutina:'Piernas',
+          estado:'Inactivo',detalles:[],cliente:datos.clientes[0]},
+        {id_rutina:38,id_cliente:11,id_entrenador:7,nombre_rutina:'Plan anterior',
+          estado:'Finalizado',detalles:[],cliente:datos.clientes[0]}
+      ]
+    }));
+    component.cargar();
+    expect(component.rutinasActivas).toBe(1);
+    expect(component.borradoresDeRutina).toBe(1);
+    expect(component.rutinasFinalizadas).toBe(1);
+    expect(component.porcentajeEstadoRutina('Activo')).toBe(33);
+    expect(component.porcentajeEstadoRutina('Inactivo')).toBe(33);
+    expect(component.porcentajeEstadoRutina('Finalizado')).toBe(33);
+    expect(component.rutinasSeguimiento.map(r=>r.id_rutina)).toEqual([38,35,21]);
+    expect(component.nombreSocioDeRutina(component.rutinasSeguimiento[0])).toBe('Luis Socio');
+  });
+
+  it('no fabrica gráficas ni tarjetas vacías cuando aún no hay registros', () => {
+    api.cargarPortalEntrenador.and.returnValue(of({
+      ...respuesta(), rutinas:[], clientes:[], clases:[], reservas:[]
+    }));
+    component.cargar();
+    expect(component.rutinasSeguimiento).toEqual([]);
+    expect(component.porcentajeEstadoRutina('Activo')).toBe(0);
+    expect(component.rutinasFinalizadas).toBe(0);
+    expect(component.mostrarEstadoTranquilo).toBeTrue();
+  });
+
+  it('el seguimiento permite continuar solo un borrador propio sin abrir la página pública', () => {
+    const datos=respuesta();
+    const rutina={id_rutina:35,id_cliente:11,id_entrenador:7,
+      nombre_rutina:'Plan nuevo',estado:'Inactivo',detalles:[]};
+    api.cargarPortalEntrenador.and.returnValue(of({
+      ...datos, rutinas:[...datos.rutinas,rutina]
+    }));
+    component.cargar();
+    component.verRutinaDesdeInicio(rutina);
+    expect(component.seccion).toBe('rutinas');
+    expect(component.detalleForm.id_rutina).toBe(35);
+    expect(component.error).toBe('');
+  });
+
+  it('la sección de agenda y solicitudes se expande cuando aparece una clase asignada', () => {
+    expect(component.mostrarEstadoTranquilo).toBeTrue();
+    api.cargarPortalEntrenador.and.returnValue(of({
+      ...respuesta(),
+      clases:[{id_clase:3,nombre:'Funcional',estado:'Activo',
+        dia_semana:'Lunes',hora_inicio:'08:00:00',hora_fin:'09:00:00'}]
+    }));
+    component.cargar();
+    expect(component.proximasClases.length).toBe(1);
+    expect(component.mostrarEstadoTranquilo).toBeFalse();
+  });
+
   it('una consulta parcial fallida no presenta una sincronización nueva como si todo estuviera actualizado', () => {
     component.ultimaActualizacion = '';
     api.cargarPortalEntrenador.and.returnValue(of({
