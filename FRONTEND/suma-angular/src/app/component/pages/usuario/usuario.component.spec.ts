@@ -75,6 +75,46 @@ describe('Portal del cliente - sincronización real con MySQL', () => {
     expect(component.perfilCompleto).toBeFalse();
   });
 
+  it('Entrenar abre la configuración del plan antes de enviar cualquier solicitud', () => {
+    const panel=document.createElement('details');
+    panel.id='perfil-entrenamiento';
+    document.body.appendChild(panel);
+    const scroll=spyOn(panel,'scrollIntoView').and.stub();
+    try {
+      component.mostrarFormularioRutina();
+      expect(panel.open).toBeTrue();
+      expect(scroll).toHaveBeenCalled();
+      expect(api.crearSoporteCliente).not.toHaveBeenCalled();
+    } finally {
+      panel.remove();
+    }
+  });
+
+  it('cambiar el objetivo dentro de Entrenar guarda en Laravel sin sacarlo de la pantalla', () => {
+    component.moduloActivo='casa';
+    api.actualizarPerfilCliente.and.returnValue(of({
+      cliente:{...component.perfil,enfoque_entrenamiento:'Masa muscular'}
+    }));
+    spyOn(component,'abrirModulo').and.stub();
+    spyOn(component,'ok').and.stub();
+
+    component.abrirEnfoqueEntrenamiento('Masa muscular');
+    expect(api.actualizarPerfilCliente).toHaveBeenCalledWith({enfoque_entrenamiento:'Masa muscular'});
+    expect(component.enfoqueInicioSeleccionado).toBe('Masa muscular');
+    expect(component.moduloActivo).toBe('casa');
+    expect(component.abrirModulo).not.toHaveBeenCalled();
+  });
+
+  it('no registra una solicitud duplicada mientras la anterior continúa pendiente', () => {
+    component.solicitudRutinaPendiente={id_soporte:30,estado:'Pendiente'};
+    component.membresiaActual={id_cliente_membresia:8,estado:'Activo'};
+    spyOn(component,'abrirModulo').and.stub();
+    spyOn(component,'ok').and.stub();
+    component.solicitarRutinaConPerfil();
+    expect(api.crearSoporteCliente).not.toHaveBeenCalled();
+    expect(component.abrirModulo).toHaveBeenCalledWith('rutinas');
+  });
+
   it('los botones del socio guardan el destino correcto en la URL', () => {
     const router={navigate:jasmine.createSpy('navigate').and.returnValue(Promise.resolve(true))} as any;
     const route={snapshot:{queryParamMap:{get:()=>null}}} as any;
