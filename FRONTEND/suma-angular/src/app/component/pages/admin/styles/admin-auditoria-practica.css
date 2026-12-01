@@ -163,3 +163,112 @@
  .admin-shell.admin-home-redesign .audit-detail-panel{animation:none!important}
  .admin-shell.admin-home-redesign .client360-panel{animation:none!important}
 }
+
+
+/* Dashboard 2026: ventanas reales a nivel raíz, visibles completas y sin recortes. */
+.admin-shell.admin-home-redesign > .audit-detail-overlay,
+.admin-shell.admin-home-redesign .client360-backdrop{
+  position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;
+  z-index:15000!important;overflow:hidden!important;display:flex!important;
+  justify-content:flex-end!important;align-items:stretch!important;
+}
+.admin-shell.admin-home-redesign > .audit-detail-overlay .audit-detail-panel{
+  box-sizing:border-box;width:min(540px,100vw)!important;height:100dvh!important;
+  min-height:0!important;max-height:100dvh!important;
+  overflow-y:auto!important;overscroll-behavior:contain;scrollbar-gutter:stable;
+  padding:22px!important;background:#f8fbf7!important;
+}
+.admin-shell.admin-home-redesign > .audit-detail-overlay .audit-detail-head{
+  position:sticky!important;top:-22px!important;margin:-22px -22px 20px!important;
+  padding:20px 22px!important;background:#183227!important;z-index:6!important;
+}
+.admin-shell.admin-home-redesign > .audit-detail-overlay .audit-detail-head h3{
+  overflow-wrap:anywhere!important;font-size:21px!important;
+}
+.admin-shell.admin-home-redesign > .audit-detail-overlay .audit-detail-grid{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+}
+.admin-shell.admin-home-redesign > .audit-detail-overlay .audit-detail-grid>div{
+  min-width:0!important;overflow-wrap:anywhere!important;
+}
+.admin-shell.admin-home-redesign > .audit-detail-overlay .audit-detail-grid .span-2{grid-column:1/-1!important}
+.admin-shell.admin-home-redesign > .audit-detail-overlay .audit-detail-note{
+  margin-top:15px!important;padding:17px!important;background:#f0f7e9!important;
+  border:1px solid #cce2bd!important;border-radius:12px!important;
+}
+.admin-shell.admin-home-redesign > .audit-detail-overlay .audit-detail-next{
+  display:grid!important;gap:9px!important;margin-top:16px!important;
+}
+.admin-shell.admin-home-redesign > .audit-detail-overlay .audit-detail-next button{
+  width:100%!important;min-height:46px!important;padding:11px 14px!important;
+  border:1px solid #b8d29f!important;border-radius:10px!important;font-size:14px!important;
+  font-weight:750!important;white-space:normal!important;overflow-wrap:anywhere;
+}
+.admin-shell.admin-home-redesign > .audit-detail-overlay .audit-detail-next button:first-child{
+  background:#b8e85a!important;color:#20371e!important;
+}
+.admin-shell.admin-home-redesign > .audit-detail-overlay .audit-detail-next .audit-close-detail{
+  background:#fff!important;color:#324635!important;
+}
+.admin-shell.admin-home-redesign .audit-guide{
+  padding:12px 15px!important;margin:0!important;border-radius:10px!important;
+  border:1px solid #dbe9d0!important;background:#f7fbf3!important;
+  font-size:14px!important;line-height:1.6!important;color:#3e5840!important;
+}
+.admin-shell.admin-home-redesign .client360-backdrop .client360-panel{
+  height:100dvh!important;min-height:0!important;max-height:100dvh!important;
+  scrollbar-gutter:stable;overscroll-behavior:contain;
+}
+.admin-shell.admin-home-redesign .client360-backdrop .client360-head{z-index:6!important}
+.admin-shell.admin-home-redesign .client360-backdrop .client360-head>button{
+  min-width:42px;min-height:42px;font-size:23px!important;
+  background:#e8f5d7!important;color:#1e3925!important;border-radius:10px!important;
+}
+.admin-shell.admin-home-redesign app-admin-comunicacion .admin-support-layout > *{min-width:0!important}
+.admin-shell.admin-home-redesign app-admin-comunicacion .admin-support-list{
+  width:100%!important;min-width:0!important;box-sizing:border-box!important;
+  overflow-x:hidden!important;scrollbar-width:thin;
+}
+.admin-shell.admin-home-redesign app-admin-comunicacion .admin-support-list>button{
+  display:block!important;width:100%!important;min-width:0!important;overflow:hidden!important;
+  text-align:left!important;box-sizing:border-box!important;
+}
+.admin-shell.admin-home-redesign app-admin-comunicacion .admin-support-list>button>div{
+  display:flex!important;flex-wrap:wrap!important;gap:8px!important;min-width:0!important;
+}
+.admin-shell.admin-home-redesign app-admin-comunicacion .admin-support-list>button b,
+.admin-shell.admin-home-redesign app-admin-comunicacion .admin-support-list>button p{
+  display:block;max-width:100%!important;min-width:0!important;overflow-wrap:anywhere!important;
+  word-break:normal!important;white-space:normal!important;
+}
+.admin-shell.admin-home-redesign app-admin-comunicacion .support-detail-card{overflow-wrap:anywhere!important}
+.admin-shell.admin-home-redesign app-admin-comunicacion .admin-routine-request button{
+  line-height:1.4!important;white-space:normal!important;
+}
+.admin-shell.admin-home-redesign .config-system-info .config-tech-grid{
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+}
+.admin-shell.admin-home-redesign .config-system-info .config-tech-grid>div{
+  display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:9px!important;
+}
+.admin-shell.admin-home-redesign .config-system-info .config-tech-grid p{
+  flex:1 1 110px!important;min-width:0!important;
+}
+.admin-shell.admin-home-redesign .config-system-info .config-tech-grid em{
+  width:100%!important;margin-left:17px!important;flex-basis:100%!important;
+}
+.admin-shell.admin-home-redesign .config-page button,
+.admin-shell.admin-home-redesign .config-page input{
+  font-size:max(14px,1rem)!important;line-height:1.35!important;
+}
+.admin-shell.admin-home-redesign .config-page button{min-height:44px!important}
+@media(max-width:1180px){
+  .admin-shell.admin-home-redesign .config-system-info .config-tech-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:720px){
+  .admin-shell.admin-home-redesign .config-system-info .config-tech-grid{grid-template-columns:1fr!important}
+  .admin-shell.admin-home-redesign > .audit-detail-overlay .audit-detail-grid{grid-template-columns:1fr!important}
+  .admin-shell.admin-home-redesign > .audit-detail-overlay .audit-detail-head h3{font-size:18px!important}
+  .admin-shell.admin-home-redesign > .audit-detail-overlay .audit-detail-panel{padding:16px!important}
+  .admin-shell.admin-home-redesign > .audit-detail-overlay .audit-detail-head{top:-16px!important;margin:-16px -16px 18px!important;padding:17px!important}
+}
