@@ -78,7 +78,7 @@
             <h2>Tu entrenamiento, bien organizado.</h2>
             <p>Desde aquí puedes gestionar los planes de tus socios, sus solicitudes y tus próximas clases con información del gimnasio.</p>
             <div class="trainer-hero-actions">
-              <button type="button" class="trainer-hero-primary" (click)="cambiar('rutinas')">
+              <button type="button" class="trainer-hero-primary" (click)="abrirTrabajoDeRutinas()">
                 {{borradoresDeRutina ? 'Continuar mis rutinas' : 'Preparar una rutina'}}
                 <span aria-hidden="true">→</span>
               </button>
@@ -91,7 +91,7 @@
             <span class="trainer-today-label">{{solicitudesRutinaPendientes ? 'SOLICITUDES POR ATENDER' : (borradoresDeRutina ? 'PLANES EN BORRADOR' : 'SOCIOS ASIGNADOS')}}</span>
             <strong>{{solicitudesRutinaPendientes || borradoresDeRutina || clientes.length}}</strong>
             <p>{{solicitudesRutinaPendientes ? 'Socios que esperan una rutina.' : (borradoresDeRutina ? 'Planes que puedes terminar y publicar.' : 'Personas disponibles para tu seguimiento.')}}</p>
-            <button type="button" (click)="cambiar(solicitudesRutinaPendientes ? 'clientes' : (borradoresDeRutina ? 'rutinas' : 'clientes'))">
+            <button type="button" (click)="solicitudesRutinaPendientes ? cambiar('clientes') : (borradoresDeRutina ? abrirTrabajoDeRutinas() : cambiar('clientes'))">
               {{solicitudesRutinaPendientes ? 'Atender solicitudes' : (borradoresDeRutina ? 'Revisar borradores' : 'Ver mis socios')}}
               <span aria-hidden="true">↗</span>
             </button>
