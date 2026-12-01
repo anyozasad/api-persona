@@ -173,9 +173,9 @@ class ReparacionEsquemaController extends Controller
                     static fn (string $item): bool => !str_starts_with($item, 'integridad:')
                 )) === 0;
             if ($soloIntegridad) {
-                DB::transaction(static function (): void {
-                    ReconciliarEsquemaRealMallqui::sincronizarAliasesLegados();
-                });
+                // ALTER TABLE implícitamente confirma transacciones MySQL.
+                // Ya existe respaldo SQL comprobado antes de esta llamada.
+                ReconciliarEsquemaRealMallqui::sincronizarAliasesLegados();
                 $codigo = 0;
                 $salida = 'Sincronización de columnas legacy de cajas y ventas completada.';
             } else {
