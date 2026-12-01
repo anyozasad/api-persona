@@ -43,7 +43,9 @@ export class EntrenadorPanelComponent implements OnInit {
   clases: any[] = [];
   reservas: any[] = [];
   filtroClientes = '';
+  filtroEstadoSocios: 'Todos' | 'Pendientes' = 'Todos';
   filtroRutinas = '';
+  filtroEstadoRutinas: 'Todas' | 'Inactivo' | 'Activo' | 'Finalizado' = 'Todas';
   filtroReservas = 'Todas';
   filtroClaseId = 0;
   rutinaEditandoId = 0;
@@ -133,23 +135,48 @@ export class EntrenadorPanelComponent implements OnInit {
     return !this.proximasClases.length && !this.sociosConSolicitud.length
       && !this.erroresModulos.includes('clases') && !this.erroresModulos.includes('clientes');
   }
+  get sociosConRutinaActiva(): number {
+    const ids = new Set(this.rutinas.filter(r => r?.estado === 'Activo')
+      .map(r => Number(r?.id_cliente)).filter(id => id > 0));
+    return this.clientes.filter(c => ids.has(Number(c.id_cliente))).length;
+  }
   get clientesFiltrados(): any[] {
     const buscar = this.filtroClientes.trim().toLocaleLowerCase('es');
     return this.clientes.filter(c =>
-      !buscar || `${this.nombre(c)} ${c.dni || ''} ${c?.solicitud_rutina?.asunto || ''}`.toLocaleLowerCase('es').includes(buscar));
+      (this.filtroEstadoSocios !== 'Pendientes' || Boolean(c?.solicitud_rutina)) &&
+      (!buscar || `${this.nombre(c)} ${c.dni || ''} ${c?.solicitud_rutina?.asunto || ''}`.toLocaleLowerCase('es').includes(buscar)));
   }
   get rutinasFiltradas(): any[] {
     const buscar = this.filtroRutinas.trim().toLocaleLowerCase('es');
-    return this.rutinas.filter(r => !buscar ||
-      `${r.nombre_rutina || ''} ${this.nombre(r.cliente)} ${r.objetivo || ''}`
-        .toLocaleLowerCase('es').includes(buscar));
+    return this.rutinas.filter(r =>
+      (this.filtroEstadoRutinas === 'Todas' || String(r?.estado) === this.filtroEstadoRutinas)
+      && (!buscar || `${r.nombre_rutina || ''} ${this.nombre(r.cliente)} ${r.objetivo || ''}`
+        .toLocaleLowerCase('es').includes(buscar)));
+  }
+  get reservasDeClaseSeleccionada(): any[] {
+    return this.reservas.filter(r =>
+      !this.filtroClaseId || Number(r?.id_clase ?? r?.clase?.id_clase) === this.filtroClaseId);
+  }
+  get reservasPendientes(): number {
+    return this.reservasDeClaseSeleccionada.filter(r => ['Reservada','Confirmada'].includes(String(r?.estado))).length;
+  }
+  get reservasAsistidas(): number {
+    return this.reservasDeClaseSeleccionada.filter(r => r?.estado === 'Asistio').length;
+  }
+  get reservasNoAsistidas(): number {
+    return this.reservasDeClaseSeleccionada.filter(r => r?.estado === 'NoAsistio').length;
   }
   get reservasFiltradas(): any[] {
-    return this.reservas.filter(r =>
-      (!this.filtroClaseId || Number(r?.id_clase ?? r?.clase?.id_clase) === this.filtroClaseId)
-      && (this.filtroReservas === 'Todas'
-        || (this.filtroReservas === 'Reservada' && ['Reservada','Confirmada'].includes(String(r.estado)))
-        || String(r.estado || '') === this.filtroReservas));
+    return this.reservasDeClaseSeleccionada.filter(r =>
+      this.filtroReservas === 'Todas'
+      || (this.filtroReservas === 'Reservada' && ['Reservada','Confirmada'].includes(String(r.estado)))
+      || String(r.estado || '') === this.filtroReservas);
+  }
+  porcentajeOcupacionClase(c: any): number {
+    const cupo = Number(c?.cupo_maximo);
+    const reservas = Number(c?.reservas_activas);
+    if (!Number.isFinite(cupo) || cupo <= 0 || !Number.isFinite(reservas)) return 0;
+    return Math.max(0, Math.min(100, Math.round(reservas / cupo * 100)));
   }
 
   // La agenda es cronológica: 'Viernes' no puede aparecer antes que 'Lunes'
