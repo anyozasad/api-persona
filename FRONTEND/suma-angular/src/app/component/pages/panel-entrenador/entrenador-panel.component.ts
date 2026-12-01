@@ -107,6 +107,18 @@ export class EntrenadorPanelComponent implements OnInit {
     const nombre = this.nombre(socio);
     return nombre !== '-' ? nombre : 'Socio asignado';
   }
+  abrirTrabajoDeRutinas(): void {
+    // Continuar realmente el borrador más reciente en lugar de abrir un formulario vacío.
+    const idEntrenador=Number(this.resumen?.entrenador?.id_entrenador || 0);
+    const borrador=this.rutinasSeguimiento.find(r=>r?.estado==='Inactivo'
+      && Number(r?.id_entrenador)===idEntrenador);
+    if (borrador && !this.gestionRutinasBloqueada) {
+      this.filtroRutinas='';
+      this.seleccionarRutinaParaEjercicios(borrador);
+    } else {
+      this.cambiar('rutinas');
+    }
+  }
   verRutinaDesdeInicio(r: any): void {
     // Usa los mismos permisos y formularios del módulo Rutinas; no duplica operaciones.
     if (r?.estado === 'Inactivo') {
