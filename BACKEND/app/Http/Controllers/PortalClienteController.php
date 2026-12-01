@@ -10,6 +10,7 @@ use App\Models\PagoMembresia;
 use App\Models\PlanEntrenamientoCasa;
 use App\Models\Producto;
 use App\Models\Rutina;
+use App\Models\SolicitudSoporte;
 use App\Models\SesionEntrenamientoCasa;
 use App\Models\Venta;
 use App\Services\ComprobanteMembresiaService;
@@ -398,6 +399,57 @@ class PortalClienteController extends Controller
                 ])
                 ->values()
         );
+    }
+
+    /**
+     * Pedido real para recoger en recepción: se registra en solicitudes_soporte,
+     * visible para Administración > Atención al socio, sin cobrar ni descontar
+     * inventario antes de que el personal confirme la entrega.
+     * El precio y stock se revalidan en el servidor, nunca desde Angular.
+     */
+    public function solicitarProducto(Request $request)
+    {
+        $cliente = $this->clienteDelUsuario($request);
+        $datos = $request->validate([
+            'id_producto' => 'required|integer|min:1',
+            'cantidad' => 'required|integer|min:1|max:10',
+        ]);
+        $producto = collect($this->productos($request)->getData(true))
+            ->first(fn ($p) => (int) ($p['id_producto'] ?? 0) === (int) $datos['id_producto']);
+
+        if (!$producto) {
+            return response()->json(['mensaje' => 'Este producto ya no está disponible. Actualiza el catálogo.'], 422);
+        }
+        $cantidad = (int) $datos['cantidad'];
+        $stock = (int) ($producto['stock'] ?? 0);
+        $precio = (float) ($producto['precio_venta'] ?? 0);
+        if ($stock < $cantidad || $precio <= 0) {
+            return response()->json(['mensaje' => 'La cantidad supera el stock disponible o el producto no tiene precio válido.'], 422);
+        }
+        $id = (int) $producto['id_producto'];
+        $nombre = (string) $producto['nombre_producto'];
+        $total = round($precio * $cantidad, 2);
+        $solicitud = SolicitudSoporte::create([
+            'id_cliente' => $cliente->id_cliente,
+            'asunto' => mb_substr('Pedido de producto #'.$id.' - '.$nombre, 0, 150),
+            'mensaje' => 'PEDIDO PARA RECEPCIÓN - Producto: '.$nombre.' (ID '.$id.'). '
+                .'Cantidad: '.$cantidad.'. Precio unitario: S/ '.number_format($precio, 2, '.', '').'. '
+                .'Total referencial: S/ '.number_format($total, 2, '.', '').'. '
+                .'El socio solicita reservar la compra en recepción. '
+                .'PENDIENTE de confirmación, cobro y entrega por el administrador. '
+                .'No se ha cobrado ni descontado stock automáticamente.',
+            'estado' => 'Pendiente',
+            'fecha' => now(),
+        ]);
+
+        return response()->json([
+            'mensaje' => 'Pedido enviado a recepción. El personal confirmará el pago y la entrega.',
+            'id_pedido' => $solicitud->id_soporte,
+            'estado' => 'Pendiente',
+            'producto' => ['id_producto' => $id, 'nombre_producto' => $nombre],
+            'cantidad' => $cantidad,
+            'total_referencial' => $total,
+        ], 201);
     }
 
     public function entrenamientoCasa(Request $request)
