@@ -272,3 +272,6 @@
   .admin-shell.admin-home-redesign > .audit-detail-overlay .audit-detail-panel{padding:16px!important}
   .admin-shell.admin-home-redesign > .audit-detail-overlay .audit-detail-head{top:-16px!important;margin:-16px -16px 18px!important;padding:17px!important}
 }
+
+/* El host Angular del panel lateral no debe crear filas vacías en la cuadrícula principal. */
+.admin-shell.admin-home-redesign > app-admin-cliente-ficha{display:contents!important}
