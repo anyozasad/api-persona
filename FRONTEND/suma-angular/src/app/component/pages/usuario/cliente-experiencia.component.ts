@@ -47,7 +47,9 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
         </div>
 
         <p class="progress-empty-guidance" *ngIf="!(progreso?.mes?.sesiones_casa || progreso?.mes?.asistencias_gimnasio || progreso?.mes?.minutos_entrenados)" role="status">
-           Aún no hay actividad registrada este mes. Cuando completes entrenamientos o asistencias, tu progreso aparecerá aquí.
+           <strong>Tu progreso comienza con el primer entrenamiento.</strong>
+           Cuando completes una sesión o registres una asistencia, verás tus resultados aquí.
+           <button type="button" class="mg-go-train" (click)="navegar.emit('casa')">Ir a Entrenar →</button>
          </p>
          <section class="client-progress-kpis">
           <article>
@@ -219,7 +221,7 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
             <div class="calendar-v4-copy">
               <span><i></i> AGENDA PERSONAL</span>
               <h1>Tu agenda de entrenamiento</h1>
-              <p>El sistema detecta tu rutina activa y organiza automáticamente tus próximos días de entrenamiento. También muestra reservas, clases sugeridas y fechas importantes.</p>
+              <p>Elige un día del calendario para ver qué tienes programado. Si una clase te interesa, pulsa Reservar.</p>
               <div>
                 <button type="button" class="calendar-v4-primary" (click)="cargarCalendario()">↻ Actualizar agenda</button>
                 <button type="button" class="calendar-v4-secondary" (click)="irMesActual()">Ir a hoy</button>
@@ -616,7 +618,7 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
             <div>
               <span>CENTRO DE AYUDA · MALLQUI GYM</span>
               <h1>¿Necesitas ayuda?</h1>
-              <p>Elige el tipo de consulta, envíala al gimnasio y revisa el estado y la respuesta desde tu cuenta.</p>
+              <p>Elige el motivo de tu consulta, escribe un mensaje y envíalo. Verás la respuesta aquí mismo.</p>
             </div>
 
             <div class="support-hero-stats" *ngIf="soporte.length">
@@ -926,6 +928,7 @@ export class ClienteExperienciaComponent implements OnInit, OnChanges, OnDestroy
   @Input() modulo = 'progreso';
   @Input() gymInfo: any = {};
   @Output() notificacionesCambio = new EventEmitter<number>();
+  @Output() navegar = new EventEmitter<string>();
 
   cargando = false;
   error = '';
