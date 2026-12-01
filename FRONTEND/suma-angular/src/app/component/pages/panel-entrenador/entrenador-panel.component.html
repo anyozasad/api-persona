@@ -25,7 +25,7 @@
 
     <div class="trainer-sidebar-bottom">
       <span class="trainer-role">Acceso limitado a tus clases y rutinas</span>
-      <button type="button" class="logout" [disabled]="cerrandoSesion" (click)="cerrarSesion()">
+      <button type="button" class="logout" [disabled]="cerrandoSesion || cargando || guardandoRutina || guardandoEjercicio || !!actualizandoReservaId" (click)="cerrarSesion()">
         <span aria-hidden="true">↪</span> {{cerrandoSesion ? 'Cerrando sesión...' : 'Cerrar sesión'}}
       </button>
     </div>
