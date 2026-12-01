@@ -73,7 +73,7 @@
   display:flex;
   align-items:center;
   gap:8px;
-  color:#69d39a;
+  color:#ff8397;
   font-size:12px;
   font-weight:950;
   letter-spacing:1px;
@@ -83,7 +83,7 @@
   width:7px;
   height:7px;
   border-radius:50%;
-  background:#51cf8a;
+  background:#d96d83;
   box-shadow:0 0 0 5px rgba(81,207,138,.10);
 }
 .member-page .classes-live-status>strong{
@@ -146,7 +146,7 @@
   padding:7px 10px;
   border:1px solid rgba(81,207,138,.22);
   background:rgba(81,207,138,.05);
-  color:#76d8a4;
+  color:#ff8ba0;
   font-size:12px;
   font-weight:900;
 }
@@ -350,8 +350,8 @@
 /* Cuando la reserva ya existe, el enlace navega al comprobante en vez de
    intentar crear un segundo registro. */
 .member-page .classes-live-card-bottom button.reserva-existente{
-  background:#29412c;color:#d6f6be;border:1px solid #6a935a
+  background:#49313a;color:#ffe2e8;border:1px solid #a35b6c
 }
 .member-page .classes-live-card-bottom button.reserva-existente:hover{
-  background:#365b36;border-color:#b7e75e;color:#fff
+  background:#693844;border-color:#ff5971;color:#fff
 }
