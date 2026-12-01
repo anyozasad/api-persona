@@ -132,3 +132,9 @@
 .member-page .progress-empty-guidance{margin:14px 0 20px;padding:18px;border:1px solid #5b754f;border-radius:12px;background:#233d2d;color:#f0f9e9;font-size:15px;line-height:1.6}
 @media(max-width:750px){.member-page .calendar-v4-list article{grid-template-columns:52px minmax(0,1fr)!important}.member-page .calendar-v4-list article>button{grid-column:2;justify-self:start}.member-page .calendar-v4-list .client-event-day{display:none}}
 @media(max-width:600px){.member-page .calendar-month-grid .calendar-v4-day{min-height:55px!important}.member-page .calendar-month-grid .calendar-v4-day>span{font-size:12px!important}}
+
+.member-page .mg-routine-next-tip{margin:14px 0 20px;padding:18px;border-radius:12px;border:1px solid rgba(181,230,93,.28);background:#263b30;color:#edf9e8}
+.member-page .mg-routine-next-tip strong{display:block;font-size:17px;line-height:1.4;color:#b8e85a}
+.member-page .mg-routine-next-tip p{font-size:14px;line-height:1.65;color:#d3e3d2;margin:8px 0 0}
+.member-page .mg-support-first-time{margin:20px 0;padding:17px 20px;border:1px solid #52734a;border-radius:12px;color:#e5f3df;background:#294434;font-size:15px;line-height:1.6}
+.member-page .training-profile-guide,.member-page .membership-unlocked-panel,.member-page .train-more-steps{margin-top:14px!important}
