@@ -11,6 +11,15 @@ class AuditoriaController extends Controller
     {
         $query = Auditoria::query()->orderByDesc('fecha');
 
+        // Filtrar en MySQL antes del límite: las consultas automáticas GET
+        // no deben ocultar cambios o errores de la bitácora.
+        if ($request->boolean('solo_importantes')) {
+            $query->where(function ($q) {
+                $q->whereIn('metodo', ['POST', 'PUT', 'PATCH', 'DELETE'])
+                  ->orWhere('status', '>=', 400);
+            });
+        }
+
         if ($request->filled('id_usuario')) {
             $query->where('id_usuario', $request->integer('id_usuario'));
         }
