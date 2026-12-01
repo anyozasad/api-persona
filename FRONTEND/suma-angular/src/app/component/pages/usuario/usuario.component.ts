@@ -639,8 +639,25 @@ import {
             </section>
           </section>
 
+          <section *ngIf="!sesionCasaActiva && !sesionCasaTerminada && !tieneRutinaAsignadaGym"
+                   class="member-empty-card member-empty-guided empty-routines-panel">
+            <span class="empty-state-icon" aria-hidden="true">🏋</span>
+            <small class="empty-state-kicker">RUTINA DEL CLIENTE</small>
+            <h3>{{solicitudRutinaPendiente ? 'Tu solicitud de rutina está en revisión' : 'Aún no tienes una rutina activa asignada'}}</h3>
+             <p *ngIf="solicitudRutinaPendiente">El personal recibió tu solicitud. El entrenador prepara tu rutina y, cuando la active, aquí aparecerán sus ejercicios, series y descansos.</p>
+             <p *ngIf="!solicitudRutinaPendiente">Si deseas personalizar la solicitud, abre «Elegir nivel y objetivo» más abajo. Después envíala y el entrenador preparará tus ejercicios.</p>
+            <div class="empty-actions">
+              <button type="button" class="empty-primary" (click)="abrirModulo('rutinas')">
+                <span>🏋</span><b>Revisar mis rutinas</b>
+              </button>
+              <button type="button" class="empty-secondary" (click)="solicitudRutinaPendiente ? abrirModulo('soporte') : solicitarRutinaConPerfil()" [disabled]="procesandoSolicitudRutina">
+                <span>✓</span><b>{{solicitudRutinaPendiente ? 'Ver estado de mi solicitud' : (procesandoSolicitudRutina ? 'Enviando...' : 'Solicitar rutina con mi objetivo')}}</b>
+              </button>
+            </div>
+          </section>
+
           <details *ngIf="membresiaActual && !sesionCasaActiva && !sesionCasaTerminada" class="membership-unlocked-panel member-extra-details">
-            <summary><span>Mi membresía y otros accesos</span><small>{{diasRestantesMembresia}} días restantes · Ver credencial, pagos y asistencias</small></summary>
+            <summary><span>Más opciones de mi membresía</span><small>Credencial, pagos y asistencias (opcional)</small></summary>
             <div class="membership-unlocked-head">
               <div>
                 <small>MEMBRESÍA HABILITADA</small>
@@ -674,7 +691,7 @@ import {
           </details>
 
           <details class="training-profile-guide member-extra-details" *ngIf="!sesionCasaActiva && !sesionCasaTerminada">
-            <summary><span>Elegir nivel y objetivo (opcional)</span><small>Personaliza los datos de la solicitud al entrenador</small></summary>
+            <summary><span>Elegir nivel y objetivo</span><small>Opcional: ayuda al entrenador a preparar tu rutina</small></summary>
             <div class="training-profile-guide-head">
               <div>
                 <small>ORIENTACIÓN DEL ENTRENAMIENTO</small>
@@ -777,7 +794,7 @@ import {
           </details>
 
           <details class="member-extra-details train-more-steps" *ngIf="!sesionCasaActiva && !sesionCasaTerminada">
-            <summary><span>Otras acciones de mi visita</span><small>Asistencia, historial y progreso</small></summary>
+            <summary><span>Historial y otras opciones</span><small>Asistencias, progreso y guías (opcional)</small></summary>
             <section class="gym-session-flow">
             <button type="button" (click)="abrirModulo('asistencias')">
               <span>1</span>
@@ -834,23 +851,6 @@ import {
               <button type="button" class="gym-assigned-start" (click)="iniciarEntrenamientoCasa()" [disabled]="!membresiaActual || iniciandoSesionCasa || procesandoFinSesionCasa">
                 <span>▶</span>
                 {{iniciandoSesionCasa ? 'Iniciando entrenamiento...' : (membresiaActual ? 'Iniciar rutina asignada' : 'Membresía no activa')}}
-              </button>
-            </div>
-          </section>
-
-          <section *ngIf="!sesionCasaActiva && !sesionCasaTerminada && !tieneRutinaAsignadaGym"
-                   class="member-empty-card member-empty-guided empty-routines-panel">
-            <span class="empty-state-icon" aria-hidden="true">🏋</span>
-            <small class="empty-state-kicker">RUTINA DEL CLIENTE</small>
-            <h3>{{solicitudRutinaPendiente ? 'Tu solicitud de rutina está en revisión' : 'Aún no tienes una rutina activa asignada'}}</h3>
-             <p *ngIf="solicitudRutinaPendiente">El personal recibió tu solicitud. El entrenador prepara tu rutina y, cuando la active, aquí aparecerán sus ejercicios, series y descansos.</p>
-             <p *ngIf="!solicitudRutinaPendiente">Ya puedes definir tu nivel y objetivo en la guía superior. Después envía esos datos al personal para que el entrenador registre la rutina final con ejercicios, series, repeticiones, carga, descanso e indicaciones.</p>
-            <div class="empty-actions">
-              <button type="button" class="empty-primary" (click)="abrirModulo('rutinas')">
-                <span>🏋</span><b>Revisar mis rutinas</b>
-              </button>
-              <button type="button" class="empty-secondary" (click)="solicitudRutinaPendiente ? abrirModulo('soporte') : solicitarRutinaConPerfil()" [disabled]="procesandoSolicitudRutina">
-                <span>✓</span><b>{{solicitudRutinaPendiente ? 'Ver estado de mi solicitud' : (procesandoSolicitudRutina ? 'Enviando...' : 'Solicitar rutina con mi objetivo')}}</b>
               </button>
             </div>
           </section>
@@ -1089,7 +1089,7 @@ import {
               <div class="module-portal-copy">
                 <span>ENTRENAMIENTO PERSONAL</span>
                 <h1>Mis rutinas</h1>
-                <p>Revisa tu planificación, ejercicios y objetivos sin salir de tu espacio Mallqui Gym.</p>
+                <p>{{rutinas.length ? 'Aquí están los ejercicios asignados por tu entrenador.' : 'Cuando el entrenador te asigne una rutina, podrás verla y empezar desde aquí.'}}</p>
                 <div class="module-portal-actions">
                   <button type="button" class="portal-action-primary"
                           (click)="tieneRutinaAsignadaGym ? abrirModulo('casa') : solicitarRutinaConPerfil()"
@@ -1114,19 +1114,23 @@ import {
                 <span>RESUMEN</span>
                 <b>Tu entrenamiento</b>
               </div>
-              <div class="portal-mini-stats">
+              <div class="portal-mini-stats" *ngIf="rutinas.length">
                 <article><i>🏋</i><div><strong>{{rutinas.length}}</strong><small>rutinas asignadas</small></div></article>
                 <article><i>✓</i><div><strong>{{rutinaActual?.detalles?.length || 0}}</strong><small>ejercicios activos</small></div></article>
                 <article><i>◎</i><div><strong>{{rutinaActual?.entrenador ? '1' : '0'}}</strong><small>entrenador asignado</small></div></article>
               </div>
-              <button type="button" class="portal-side-link" (click)="abrirModulo('progreso')">
+              <div class="mg-routine-next-tip" *ngIf="!rutinas.length">
+                 <strong>{{solicitudRutinaPendiente ? 'Solicitud enviada al entrenador' : 'Tu siguiente paso: solicitar una rutina'}}</strong>
+                 <p>{{solicitudRutinaPendiente ? 'Consulta el estado desde Ayuda y soporte. Los ejercicios aparecerán aquí cuando el entrenador los publique.' : 'Presiona «Solicitar una rutina». El entrenador preparará tus ejercicios según tu nivel y objetivo.'}}</p>
+               </div>
+               <button type="button" class="portal-side-link" (click)="abrirModulo('progreso')">
                 <span>Ver mi progreso</span><b>→</b>
               </button>
             </aside>
           </section>
 
           <div class="module-window-title">
-            <div><span>RUTINAS ASIGNADAS</span><h2>Tu plan de entrenamiento</h2><p>Cada rutina aparece en una ventana independiente con sus ejercicios.</p></div>
+            <div><span>RUTINAS ASIGNADAS</span><h2>{{rutinas.length ? 'Tu plan de entrenamiento' : 'Tu rutina estará aquí'}}</h2><p>{{rutinas.length ? 'Revisa ejercicios, series y descansos.' : 'Solicita una rutina para comenzar con tu entrenador.'}}</p></div>
           </div>
 
           <div class="module-grid routine-grid">
