@@ -1914,6 +1914,8 @@ try {
       await cliente.locator('input[name=password]').fill('AccesoPortalTemporal2026!');
       await cliente.locator('.mq-login-submit').click();
       await cliente.waitForURL('**/usuario',{timeout:25000});
+      const expandir=cliente.getByRole('button',{name:/Ver todos los productos/});
+      if(await expandir.count()) await expandir.click();
       const tarjeta=cliente.locator('.mallqui-product-purchase-card')
         .filter({hasText:'Producto de prueba con fotografía'}).first();
       await tarjeta.waitFor({timeout:25000});
