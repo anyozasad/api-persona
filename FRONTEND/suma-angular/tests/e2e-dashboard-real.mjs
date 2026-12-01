@@ -1229,8 +1229,15 @@ try {
         fullPage:false,animations:'disabled'
       });
 
-      // Comprobar visualmente en Chromium los defectos señalados por el socio:
-      // el texto nunca pisa el botón y los pasos mantienen fondo oscuro.
+      // El Inicio debe ser simple: tienda y bienestar van en pantallas propias.
+      assert.equal(await clientePage.locator('.mallqui-products-home').count(),0);
+      assert.equal(await clientePage.locator('.mallqui-wellbeing-grid>article').count(),0);
+      const atajos=clientePage.locator('.mg-home-shortcuts-grid>button');
+      assert.equal(await atajos.count(),4,'Inicio necesita exactamente cuatro accesos claros.');
+      await clientePage.getByRole('button',{name:/Ver consejos de bienestar/}).click();
+      await clientePage.waitForFunction(()=>
+        new URLSearchParams(location.search).get('modulo')==='bienestar',null,{timeout:15000});
+      // Los cinco consejos permanecen disponibles, sin saturar la portada.
       const tarjetas=await clientePage.locator('.mallqui-wellbeing-grid>article')
         .evaluateAll(cards=>cards.map(card=>{
           const p=card.querySelector('p'),boton=card.querySelector('button');
@@ -1947,8 +1954,12 @@ try {
       await cliente.locator('input[name=password]').fill('AccesoPortalTemporal2026!');
       await cliente.locator('.mq-login-submit').click();
       await cliente.waitForURL('**/usuario',{timeout:25000});
-      const expandir=cliente.getByRole('button',{name:/Ver todos los productos/});
-      if(await expandir.count()) await expandir.click();
+      await cliente.locator('.mallqui-apex-menu').getByRole('button',{name:'Productos',exact:true}).click();
+      await cliente.waitForFunction(()=>
+        new URLSearchParams(location.search).get('modulo')==='productos',null,{timeout:15000});
+      const buscar=cliente.locator('#mg-product-search');
+      await buscar.waitFor({timeout:15000});
+      await buscar.fill('Producto de prueba con fotografía');
       const tarjeta=cliente.locator('.mallqui-product-purchase-card')
         .filter({hasText:'Producto de prueba con fotografía'}).first();
       await tarjeta.waitFor({timeout:25000});
