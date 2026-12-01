@@ -18,6 +18,46 @@ describe('Portal del cliente - sincronización real con MySQL', () => {
     component.nivelEntrenamiento = 'Principiante';
   });
 
+  it('filtra productos por categorías reales del catálogo de MySQL sin inventar registros', () => {
+    component.productosDisponibles=[
+      {id_producto:1,nombre_producto:'Proteína de suero',descripcion:'Para entrenar',
+        categoria:{nombre_categoria:'Suplementos'},precio_venta:55,stock:12},
+      {id_producto:2,nombre_producto:'Cuerda de saltar',descripcion:'Entrenamiento',
+        categoria:{nombre_categoria:'Accesorios'},precio_venta:18,stock:4},
+      {id_producto:3,nombre_producto:'Agua mineral',descripcion:'Botella',
+        categoria:{nombre_categoria:'Bebidas'},precio_venta:3,stock:0}
+    ];
+    expect(component.categoriasProductoInicio).toEqual(['ACCESORIOS','BEBIDAS','SUPLEMENTOS']);
+    expect(component.productosInicioVisibles.length).toBe(3);
+
+    component.categoriaProductoSeleccionada='SUPLEMENTOS';
+    expect(component.productosInicioVisibles.map(p=>p.id_producto)).toEqual([1]);
+    component.busquedaProducto='agua';
+    expect(component.productosInicioVisibles).toEqual([]);
+    component.categoriaProductoSeleccionada='Todas';
+    expect(component.productosInicioVisibles.map(p=>p.id_producto)).toEqual([3]);
+    expect(component.productosDisponibles.length).toBe(3);
+  });
+
+  it('no muestra categorías ficticias cuando el catálogo todavía está vacío', () => {
+    component.productosDisponibles=[];
+    expect(component.categoriasProductoInicio).toEqual([]);
+    component.categoriaProductoSeleccionada='SUPLEMENTOS';
+    expect(component.productosInicioVisibles).toEqual([]);
+  });
+
+  it('solo presenta un entrenamiento disponible cuando existe un plan con ejercicios reales', () => {
+    expect(component.tieneRutinaAsignadaGym).toBeFalse();
+    expect(component.rutinaActual).toBeFalsy();
+    component.rutinas=[{
+      id_rutina:21,estado:'Activo',nombre_rutina:'Plan personalizado',
+      detalles:[{id_detalle_rutina:91,ejercicio:'Sentadilla',series:3,repeticiones:12}]
+    }];
+    expect(component.tieneRutinaAsignadaGym).toBeTrue();
+    expect(component.rutinaActual.nombre_rutina).toBe('Plan personalizado');
+    expect(component.rutinaActual.detalles.length).toBe(1);
+  });
+
   it('muestra el porcentaje de datos del perfil sin confundirlo con el progreso del gimnasio', () => {
     component.perfil={
       nombres:'Marcos',apellidos:'Zumaran',correo:'marcos@example.test',
