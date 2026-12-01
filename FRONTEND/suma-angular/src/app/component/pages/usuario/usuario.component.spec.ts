@@ -127,6 +127,49 @@ describe('Portal del cliente - sincronización real con MySQL', () => {
     expect(component.planesRenovacion.map((p:any)=>p.id_membresia)).toEqual([1,2,3]);
   });
 
+  it('oculta planes Dummy, precios cero y registros de prueba sin borrar el historial del socio', () => {
+    component.membresiasDisponibles = [
+      {id_membresia:1,nombre:'Plan Dummy 5',precio:0,duracion_meses:1,estado:'Activo'},
+      {id_membresia:2,nombre:'Mensualidad 1 mes',precio:80,duracion_meses:1,estado:'Activo'},
+      {id_membresia:3,nombre:'Plan Dummy 3',precio:109,duracion_meses:2,estado:'Activo'},
+      {id_membresia:4,nombre:'Promoción 2 meses',precio:120,duracion_meses:2,estado:'Activo'},
+      {id_membresia:5,nombre:'Promoción 3 meses',precio:170,duracion_meses:3,estado:'Activo'},
+      {id_membresia:6,nombre:'Plan prueba CI',precio:150,duracion_meses:3,estado:'Activo'}
+    ];
+    expect(component.planesRenovacion.map((p:any) => p.id_membresia)).toEqual([2,4,5]);
+  });
+
+  it('exige elegir un plan nuevo si el que estaba seleccionado ya fue eliminado o desactivado', () => {
+    component.membresiasDisponibles=[
+      {id_membresia:2,nombre:'Mensualidad 1 mes',precio:80,duracion_meses:1,estado:'Activo'}
+    ];
+    component.pagoForm={id_membresia:99,fecha_inicio:'2026-11-30',metodo_pago:'Yape',numero_operacion:'123'};
+    component.membresiaActual=null;
+    component.pagos=[];
+    component.preseleccionarPlanActual();
+    expect(component.planPagoSeleccionado).toBeNull();
+    expect(component.pagoForm.id_membresia).toBe(0);
+    expect(component.pagoForm.numero_operacion).toBe('');
+    component.seleccionarPlanRenovacion(component.planesRenovacion[0]);
+    expect(component.planPagoSeleccionado?.id_membresia).toBe(2);
+  });
+
+  it('envía nivel y objetivo al entrenador desde el botón principal de Entrenar', () => {
+    component.membresiaActual={id_cliente_membresia:3,estado:'Activo'};
+    component.rutinas=[];
+    component.resumen={rutina_actual:null};
+    api.crearSoporteCliente.and.returnValue(of({solicitud:{id_soporte:11,estado:'Pendiente'}}));
+    spyOn(component,'abrirModulo').and.stub();
+    component.accionEntrenamientoPrincipal();
+    expect(api.crearSoporteCliente).toHaveBeenCalledTimes(1);
+    const cuerpo=api.crearSoporteCliente.calls.mostRecent().args[0];
+    expect(cuerpo.mensaje).toContain('Nivel: Principiante');
+    expect(cuerpo.mensaje).toContain('Objetivo: Cardiovascular');
+    expect(component.solicitudRutinaPendiente?.id_soporte).toBe(11);
+    component.solicitarRutinaConPerfil();
+    expect(api.crearSoporteCliente).toHaveBeenCalledTimes(1);
+  });
+
   it('repite la consulta cuando una operación termina mientras ya se estaba sincronizando', () => {
     const primera = new Subject<any>();
     api.cargarPortalCliente.and.returnValues(
