@@ -123,6 +123,46 @@ import { FormsModule } from '@angular/forms';
     .list{display:grid;gap:6px}.list>button{display:grid;grid-template-columns:24px 1fr auto;gap:9px;align-items:center;width:100%;padding:9px;border:1px solid #edf0f2;border-radius:10px;background:#fbfcfd;text-align:left;cursor:pointer}.list>button:hover{background:#f6f8fa}.list small{font-size:7px;font-weight:900;color:#8a959e}.list b{display:block;margin:2px 0;font-size:10px;color:#293d4f}.list p{margin:0;font-size:8px;color:#7b8791;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:340px}.list em{font-size:8px;font-style:normal;color:#677580;white-space:nowrap}.level{width:10px;height:10px;border-radius:999px;background:#9aa6af}.level[data-level="alto"]{background:#d6364e}.level[data-level="medio"]{background:#d99a2b}.level[data-level="bajo"]{background:#419966}.activity-icon{font-size:15px}.empty{padding:14px;text-align:center;color:#89959e;font-size:9px;background:#fafbfc;border-radius:10px}
     @media(max-width:1100px){.metric-grid{grid-template-columns:repeat(2,1fr)}.tools-columns{grid-template-columns:1fr}.activity-filters,.filters{grid-template-columns:1fr 1fr}}
     @media(max-width:650px){.tools-title{flex-direction:column}.health{width:100%;box-sizing:border-box}.metric-grid{grid-template-columns:1fr}.consistency{grid-template-columns:32px 1fr}.consistency button{grid-column:1/-1}.activity-filters,.filters{grid-template-columns:1fr}.list p{max-width:190px}}
+    /* Lectura real en monitores de laptop, sin microtexto de 7 a 11 px */
+    :host{font-size:15px}
+    .dashboard-tools{padding:clamp(18px,2.2vw,28px);margin:20px 0 28px;overflow:hidden}
+    .tools-title{gap:24px;margin-bottom:22px}
+    .tools-title span,.tools-card header span{font-size:12px!important;letter-spacing:.08em}
+    .tools-title h3{font-size:clamp(25px,2.4vw,31px)!important;line-height:1.25}
+    .tools-title p{font-size:15px!important;line-height:1.5;max-width:780px}
+    .health{min-width:160px;padding:16px}
+    .health small{font-size:11px!important}
+    .health b{font-size:18px!important}
+    .health em{font-size:13px!important}
+    .metric-grid{gap:14px}
+    .metric-grid article{padding:18px 17px;min-height:122px;align-content:center;gap:8px;overflow-wrap:anywhere}
+    .metric-grid small{font-size:12px!important;line-height:1.45;letter-spacing:.025em}
+    .metric-grid b{font-size:clamp(23px,2.2vw,29px)!important;line-height:1.15;font-variant-numeric:tabular-nums}
+    .metric-grid span{font-size:13px!important;line-height:1.4}
+    .consistency{margin:18px 0;padding:15px 16px;grid-template-columns:40px minmax(0,1fr) auto}
+    .consistency>span{width:38px;height:38px;font-size:20px}
+    .consistency b{font-size:15px!important}
+    .consistency p{font-size:13px!important;line-height:1.4}
+    .consistency button,.filters button{font-size:13px!important;min-height:40px;padding:9px 12px}
+    .tools-columns{gap:18px}
+    .tools-card{padding:19px;min-width:0}
+    .tools-card h4{font-size:21px!important;line-height:1.3}
+    .tools-card header>b{min-width:34px;height:34px;font-size:14px!important}
+    .filters{gap:10px;align-items:end;margin-bottom:15px}
+    .filters label{font-size:12px!important;line-height:1.45}
+    .filters input,.filters select{height:44px;font-size:14px!important;padding:0 10px;min-width:0;width:100%;box-sizing:border-box}
+    .list{gap:10px}
+    .list>button{grid-template-columns:30px minmax(0,1fr) auto;padding:14px;gap:12px}
+    .list small{font-size:11px!important}
+    .list b{font-size:15px!important;line-height:1.4}
+    .list p{font-size:13px!important;line-height:1.5;white-space:normal;overflow-wrap:anywhere;max-width:none}
+    .list em{font-size:12px!important}
+    .activity-icon{font-size:21px}
+    .empty{font-size:14px!important;padding:25px}
+    @media(max-width:1380px){.tools-columns{grid-template-columns:minmax(0,1fr)}.activity-filters{grid-template-columns:1.3fr 1fr 1fr auto auto}}
+    @media(max-width:1050px){.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:740px){.tools-title{flex-direction:column}.health{width:100%;box-sizing:border-box}.filters,.activity-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.list>button{grid-template-columns:26px minmax(0,1fr)}.list em{grid-column:2}}
+    @media(max-width:500px){.metric-grid{grid-template-columns:minmax(0,1fr)}.filters,.activity-filters{grid-template-columns:minmax(0,1fr)}.consistency{grid-template-columns:38px minmax(0,1fr)}.consistency button{grid-column:1/-1}}
   `]
 })
 export class AdminDashboardToolsComponent {
