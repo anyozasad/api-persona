@@ -120,3 +120,20 @@
  .member-page .membership-payment-history-card .member-payment-item>button{grid-column:2;grid-row:auto;justify-self:start}
  .member-page .train-ux-intro.no-routine .train-gym-statusbar{grid-template-columns:1fr!important}
 }
+
+/* La portada mantiene su foto, pero no obliga a recorrer indicadores repetidos. */
+.member-page .mallqui-apex-home .mallqui-apex-bottom,
+.member-page .mallqui-apex-home .mallqui-apex-scroll{display:none!important}
+.member-page .mallqui-apex-home .mallqui-apex-hero{min-height:420px!important}
+.member-page .mallqui-apex-home .mallqui-apex-copy{padding-bottom:24px!important}
+.member-page .mallqui-apex-home .mallqui-apex-copy h1{font-size:clamp(38px,4.7vw,68px)!important;line-height:1.05!important}
+.member-page .mallqui-apex-home .mallqui-apex-copy p{font-size:16px!important;line-height:1.55!important}
+.member-page .mg-home-gym-details{box-sizing:border-box;margin:14px clamp(15px,3vw,48px) 36px;border:1px solid #3e5d48;border-radius:14px;overflow:hidden;color:#eff7ea;background:#15251f}
+.member-page .mg-home-gym-details>summary{display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;min-height:58px;padding:16px 21px;font-size:15px;list-style:none;line-height:1.45}
+.member-page .mg-home-gym-details>summary::-webkit-details-marker{display:none}
+.member-page .mg-home-gym-details>summary strong{font-weight:800}
+.member-page .mg-home-gym-details>summary span{color:#c8ef94;font-size:13px;white-space:nowrap}
+.member-page .mg-home-gym-details[open]>summary{border-bottom:1px solid #385341}
+.member-page .mg-home-gym-details .gym-real-info-panel{margin:0!important;background:#162720!important;border:0!important;max-width:none!important}
+.member-page .mg-home-gym-details>summary:focus-visible{outline:3px solid #b8e85a;outline-offset:-3px}
+@media(max-width:720px){.member-page .mallqui-apex-home .mallqui-apex-hero{min-height:340px!important}.member-page .mallqui-apex-home .mallqui-apex-copy h1{font-size:36px!important}.member-page .mg-home-gym-details{margin:14px 14px 28px}.member-page .mg-home-gym-details>summary{flex-direction:column;align-items:flex-start}}
