@@ -324,7 +324,10 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
                         class="calendar-day calendar-v4-day"
                         [class.outside]="!d.actual"
                         [class.today]="d.hoy"
+                        [class.selected]="diaSeleccionadoCalendario(d.fecha)"
                         [class.has-events]="d.eventos.length>0"
+                        [attr.aria-pressed]="diaSeleccionadoCalendario(d.fecha)"
+                        [attr.aria-label]="'Ver actividades del '+d.fecha.toLocaleDateString('es-PE')"
                         (click)="seleccionarDiaCalendario(d)">
                   <span>{{d.numero}}</span>
                   <div class="calendar-day-dots" *ngIf="d.eventos.length">
@@ -1254,6 +1257,11 @@ export class ClienteExperienciaComponent implements OnInit, OnChanges, OnDestroy
     this.eventoSeleccionado = null;
   }
 
+  diaSeleccionadoCalendario(fecha:Date): boolean {
+    return !!fecha && fecha.getFullYear()===this.fechaAgenda.getFullYear()
+      && fecha.getMonth()===this.fechaAgenda.getMonth()
+      && fecha.getDate()===this.fechaAgenda.getDate();
+  }
   seleccionarDiaCalendario(d:any): void {
     if (!d?.fecha) return;
     this.fechaAgenda = new Date(d.fecha);
