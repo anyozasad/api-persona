@@ -131,6 +131,31 @@ describe('Portal Entrenador - funcionalidad real y acceso seguro', () => {
     expect(component.detalleForm.id_rutina).toBe(21);
   });
 
+  it('al guardar ejercicio muestra inmediatamente los datos confirmados por MySQL', () => {
+    const borrador={...component.rutinas[0],estado:'Inactivo',detalles:[]};
+    component.rutinas=[borrador];
+    const pendiente=new Subject<any>();
+    api.crearDetalleRutina.and.returnValue(pendiente.asObservable());
+    component.detalleForm={
+      ...component.detalleForm,id_rutina:21,ejercicio:'Prensa de piernas',
+      series:3,repeticiones:12,peso_recomendado:30,descanso_segundos:60
+    };
+    component.agregarEjercicio();
+    expect(component.rutinas[0].detalles.length).toBe(0);
+    const ejercicio={id_detalle_rutina:99,id_rutina:21,ejercicio:'Prensa de piernas',
+      series:3,repeticiones:12,peso_recomendado:30,descanso_segundos:60};
+    api.cargarPortalEntrenador.and.returnValue(of({
+      ...respuesta(),rutinas:[{...borrador,detalles:[ejercicio]}]
+    }));
+    pendiente.next(ejercicio);
+    pendiente.complete();
+    expect(component.guardandoEjercicio).toBeFalse();
+    expect(component.rutinas[0].detalles.length).toBe(1);
+    expect(component.rutinas[0].detalles[0].ejercicio).toBe('Prensa de piernas');
+    expect(component.rutinas[0].detalles[0].peso_recomendado).toBe(30);
+    expect(component.detalleForm.id_rutina).toBe(21);
+  });
+
   it('no permite alterar una reserva que ya está finalizada', () => {
     component.reservas[0].estado = 'Asistio';
     component.estadoReserva(30, 'NoAsistio');
