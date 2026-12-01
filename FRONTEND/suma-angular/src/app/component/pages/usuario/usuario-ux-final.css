@@ -85,3 +85,50 @@
  .member-page .mallqui-order-buttons{display:grid;grid-template-columns:1fr;}
 }
 @media(prefers-reduced-motion:reduce){.member-page .mallqui-product-order-button{transition:none!important;transform:none!important}}
+
+/* Calendario unificado: fondo oscuro, números claramente visibles, acentos verde lima. */
+.member-page .calendar-v4{color:#f5faef}
+.member-page .calendar-v4-head,.member-page .calendar-v4-copy,.member-page .calendar-v4-next{background:#172723!important;border-color:#42604b!important;color:#f5faef!important}
+.member-page .calendar-v4-copy>span,.member-page .calendar-v4-next>small{color:#b8e85a!important}
+.member-page .calendar-v4-copy p,.member-page .calendar-v4-next-copy p{color:#c7d6ca!important;font-size:15px!important;line-height:1.55}
+.member-page .calendar-v4-primary,.member-page .calendar-v4-next-copy button,.member-page .calendar-v4-list article.recommended>button{background:#b8e85a!important;color:#1b2b1c!important;border-color:#b8e85a!important;min-height:42px!important;font-size:14px!important;border-radius:9px}
+.member-page .calendar-v4-secondary,.member-page .calendar-v4-nav button,.member-page .calendar-v4-upcoming>header>button{color:#eff9e7!important;background:#284036!important;border:1px solid #627c63!important;border-radius:8px!important;min-height:42px;font-size:14px!important}
+.member-page .calendar-v4-month,.member-page .calendar-v4-agenda,.member-page .calendar-v4-upcoming,.member-page .calendar-v4-recommended{background:#192823!important;color:#f6f9ef!important;border:1px solid #446148!important;border-radius:15px;min-width:0}
+.member-page .calendar-v4-month>header span,.member-page .calendar-v4-agenda>header span,.member-page .calendar-v4-upcoming>header span,.member-page .calendar-v4-recommended>header span{color:#b8e85a!important}
+.member-page .calendar-v4-month>header h2,.member-page .calendar-v4-agenda>header h2,.member-page .calendar-v4-upcoming>header h2,.member-page .calendar-v4-recommended>header h2{color:#fff!important;font-size:24px!important}
+.member-page .calendar-v4-month>header,.member-page .calendar-v4-agenda>header,.member-page .calendar-v4-upcoming>header{border-color:#49604d!important}
+.member-page .calendar-v4-upcoming>header p,.member-page .calendar-v4-recommended>header p{color:#c6d9ca!important;font-size:15px!important;line-height:1.5}
+.member-page .calendar-week-head span{color:#e5f3df!important;font-size:13px!important;font-weight:850}
+.member-page .calendar-month-grid .calendar-v4-day{background:#243a30!important;border:1px solid #527053!important;min-height:72px!important;border-radius:8px!important;color:#f6faef!important;transition:background-color .15s}
+.member-page .calendar-month-grid .calendar-v4-day>span{color:#f7fbee!important;font-size:15px!important;font-weight:750!important;opacity:1!important}
+.member-page .calendar-month-grid .calendar-v4-day.outside{opacity:.48!important}
+.member-page .calendar-month-grid .calendar-v4-day.today{background:#375c38!important;border-color:#b8e85a!important}
+.member-page .calendar-month-grid .calendar-v4-day.today>span{background:#b8e85a!important;color:#17301c!important}
+.member-page .calendar-month-grid .calendar-v4-day.has-events{border-color:#a1cf70!important}
+.member-page .calendar-month-grid .calendar-v4-day:hover{background:#375740!important}
+.member-page .calendar-month-grid .calendar-v4-day:focus-visible{outline:3px solid #b8e85a;outline-offset:1px}
+.member-page .calendar-v4-legend{color:#e3eede!important;font-size:14px!important}
+.member-page .calendar-v4-legend i.home,.member-page .calendar-day-dots i.home{background:#b8e85a!important}
+.member-page .calendar-v4-agenda>header>b{background:#b8e85a!important;color:#1c3222!important}
+.member-page .calendar-agenda-list button{border-color:#4c6852!important;border-radius:10px!important;background:#24372e!important}
+.member-page .calendar-agenda-list button b,.member-page .calendar-agenda-list button small{color:#f2faed!important;font-size:14px!important}
+.member-page .calendar-agenda-list button p{color:#c0d5c9!important;font-size:13px!important;line-height:1.5}
+.member-page .calendar-agenda-empty{background:#273f30!important;color:#f2f8ee!important;border-radius:11px!important}
+.member-page .calendar-agenda-empty b{color:#f3faeb!important;font-size:17px!important}
+.member-page .calendar-agenda-empty p{color:#d1e2d3!important;font-size:14px!important;line-height:1.5}
+.member-page .calendar-v4-list article{border-color:#3c5845!important;grid-template-columns:64px minmax(0,1fr) 85px 110px!important;padding:15px 10px!important;gap:14px!important}
+.member-page .calendar-v4-list article.recommended{background:#26372e!important}
+.member-page .calendar-v4-list-copy small{color:#b8e85a!important;font-size:12px!important}
+.member-page .calendar-v4-list-copy b{color:#f2f9ed!important;font-size:16px!important;line-height:1.4}
+.member-page .calendar-v4-list-copy p{color:#bdcfc5!important;font-size:13px!important;line-height:1.5}
+.member-page .calendar-v4-list-copy em{color:#d3e89f!important;font-size:13px!important}
+.member-page .calendar-v4-list article>button{min-height:44px!important;font-size:13px!important;color:#f0f8e9!important;background:#294338!important;border:1px solid #617d60!important;border-radius:9px!important}
+.member-page .calendar-v4-list article.recommended>button{background:#b8e85a!important;color:#20341d!important;border-color:#b8e85a!important}
+.member-page .calendar-v4-list .client-event-day{color:#e0eee1!important;font-size:13px!important}
+.member-page .calendar-v4-recommend-grid article,.member-page .calendar-v4-stats article{background:#24382e!important;color:#f2f9ed!important;border-color:#4c6c51!important}
+.member-page .calendar-v4-recommend-grid article h3,.member-page .calendar-v4-stats b{color:#f5faed!important}
+.member-page .calendar-v4-recommend-grid article p,.member-page .calendar-v4-stats p{color:#c8dacb!important;font-size:13px!important}
+.member-page .calendar-v4-recommend-grid article>button{background:#b8e85a!important;color:#21371c!important;font-size:14px!important;min-height:42px!important}
+.member-page .progress-empty-guidance{margin:14px 0 20px;padding:18px;border:1px solid #5b754f;border-radius:12px;background:#233d2d;color:#f0f9e9;font-size:15px;line-height:1.6}
+@media(max-width:750px){.member-page .calendar-v4-list article{grid-template-columns:52px minmax(0,1fr)!important}.member-page .calendar-v4-list article>button{grid-column:2;justify-self:start}.member-page .calendar-v4-list .client-event-day{display:none}}
+@media(max-width:600px){.member-page .calendar-month-grid .calendar-v4-day{min-height:55px!important}.member-page .calendar-month-grid .calendar-v4-day>span{font-size:12px!important}}
