@@ -1,0 +1,459 @@
+/* Mallqui Gym | Portal del socio, versión roja.
+   ÚNICO alcance: .member-page. No modifica administrador ni entrenador.
+   Jerarquía: 1 acción por pantalla, formularios legibles y estados verificables. */
+.member-page{
+  --member-red:#ff5971;--mg-ux-lime:#ff5971;--mg-ux-line:#53323a;
+  --mg-ux-bg:#101114;--mg-ux-card:#1d1c21;--mg-ux-card-2:#292128;
+  --mg-ux-text:#f9f7f8;--mg-ux-muted:#cfc5c9;
+  --mg-red:#ff5971;--mg-red-bright:#ff778a;--mg-red-soft:rgba(255,89,113,.13);
+  --mg-red-line:#71404b;--mg-red-text:#fff0f2;--mg-ink:#19181c;
+  --mg-surface:#1c1c21;--mg-surface-2:#242126;--mg-outline:#4e3a41;
+  background:#101114!important;color:#f9f7f8!important;
+  font-size:15px;line-height:1.55;
+  color-scheme:dark;
+}
+.member-page *{box-sizing:border-box}
+.member-page :is(button,a,input,select,textarea,summary){-webkit-tap-highlight-color:rgba(255,89,113,.15)}
+.member-page :is(button,a,summary,input,select,textarea):focus-visible{
+  outline:3px solid var(--mg-red-bright)!important;outline-offset:3px!important;
+}
+.member-page :is(button,a){transition:background-color .17s,border-color .17s,color .17s}
+.member-page :is(button):disabled{opacity:.65;cursor:not-allowed!important}
+.member-page button{touch-action:manipulation}
+.member-page :is(input,select,textarea){font-size:15px;min-height:46px}
+.member-page :is(p,small,label){overflow-wrap:break-word}
+.member-page :is(.member-main,.member-module,.member-dashboard,.client-extra-shell){background-color:#101114!important;color:#f5f1f3}
+.member-page :is(.member-main,.member-content,.member-module){min-width:0!important}
+.member-page :is(.member-subpage-head,.module-portal-head,.module-portal-hero,.module-portal-side,
+  .member-module-hero,.member-module-card,.member-empty-card,.member-empty-state,
+  .member-tools-disclosure,.member-profile-section,.classes-live-head){
+  min-width:0!important;overflow-wrap:anywhere;
+}
+.member-page :is(.member-main,.member-shop-page,.member-module){scroll-margin-top:108px}
+
+/* Navegación primaria: rojo y estado activo inequívoco. */
+.member-page .member-topbar.mallqui-apex-header{
+  background:#161419!important;border-color:#432e36!important;
+  box-shadow:0 4px 20px rgba(0,0,0,.22)!important;
+}
+.member-page .mallqui-apex-brand strong{color:var(--mg-red-bright)!important}
+.member-page .mallqui-apex-menu{gap:2px!important}
+.member-page .mallqui-apex-menu button{
+  font-size:14px!important;min-height:46px!important;padding:0 11px!important;
+  color:#e5d9de!important;border:1px solid transparent!important;
+  border-radius:10px!important;white-space:nowrap!important;
+}
+.member-page .mallqui-apex-menu button:hover:not(.active){
+  color:#fff!important;background:#32242b!important;
+  border-color:#61404b!important;transform:none!important;
+}
+.member-page .mallqui-apex-menu button.active{
+  color:#fff7f8!important;background:#602d3a!important;
+  border-color:#db6276!important;box-shadow:inset 0 -2px #ff8291!important;
+}
+.member-page .mallqui-apex-bell,.member-page .mallqui-apex-logout,
+.member-page .mallqui-apex-profile{
+  background:#211e24!important;border-color:#5b3a45!important;color:#fff!important;
+}
+.member-page .mallqui-apex-profile>span{
+  background:var(--mg-red)!important;color:#1b1216!important;
+}
+.member-page .mallqui-apex-bell b{background:var(--mg-red)!important}
+.member-page .member-mobile-bottom-nav{
+  background:#17151a!important;border-color:#5b323d!important;
+}
+.member-page .member-mobile-bottom-nav>button.active{
+  color:var(--mg-red-bright)!important;background:#40242e!important;
+}
+.member-page .member-mobile-bottom-nav>button.active :is(span,i){color:var(--mg-red-bright)!important}
+.member-page .member-mobile-menu-sheet{
+  background:#1a171e!important;border-color:#71404b!important;
+}
+.member-page .member-mobile-menu-head>div>span,
+.member-page .member-mobile-menu-grid button.active{color:var(--mg-red-bright)!important}
+
+/* Inicio: fondo sobrio, UNA sola acción principal por bloque. */
+.member-page .mallqui-apex-home .mallqui-apex-hero{
+  min-height:400px!important;background:#161419!important;
+}
+.member-page .mallqui-apex-home .mallqui-apex-shade{
+  background:linear-gradient(90deg,rgba(13,13,18,.92) 0%,rgba(21,16,21,.76) 49%,rgba(21,16,21,.20) 100%)!important;
+}
+.member-page .mallqui-apex-kicker,
+.member-page .mallqui-apex-copy h1 strong,
+.member-page .mallqui-apex-proof i,
+.member-page .mallqui-apex-social span{color:var(--mg-red-bright)!important}
+.member-page .mallqui-apex-copy h1{
+  max-width:760px!important;font-size:clamp(35px,4.2vw,60px)!important;
+  line-height:1.09!important;letter-spacing:-.025em!important;
+}
+.member-page .mallqui-apex-copy>h2{
+  font-size:clamp(16px,1.45vw,21px)!important;line-height:1.4!important;
+  font-weight:600!important;color:#f8ecf0!important;
+}
+.member-page .mallqui-apex-copy>p{
+  max-width:640px!important;font-size:16px!important;
+  line-height:1.65!important;color:#eadfe4!important;
+}
+.member-page .mallqui-apex-actions .apex-primary,
+.member-page .mg-guide-simple-action{
+  min-height:48px!important;padding:12px 19px!important;
+  color:#211014!important;background:var(--mg-red)!important;
+  border:1px solid #f9798c!important;border-radius:11px!important;
+  font-size:15px!important;font-weight:850!important;
+}
+.member-page .mallqui-apex-actions .apex-primary :is(span,em),
+.member-page .mg-guide-simple-action>span{color:#211014!important}
+.member-page .mallqui-apex-actions .apex-secondary{
+  min-height:48px!important;background:rgba(20,18,22,.70)!important;
+  color:#fff!important;border:1px solid #b46a7d!important;border-radius:11px!important;
+}
+.member-page .mg-guide-simple{
+  border:1px solid #67414c!important;background:#221e25!important;
+  border-radius:17px!important;gap:22px!important;
+}
+.member-page .mg-guide-simple-kicker,
+.member-page .mg-guide-simple-status>div.done>span{color:var(--mg-red-bright)!important}
+.member-page .mg-guide-simple-status>div.done>span{
+  background:#512d39!important;border-color:#d86b7e!important;
+}
+/* El CTA ya está disponible arriba; evitar otra copia idéntica. */
+.member-page .mg-guide-simple-action{display:none!important}
+.member-page .mallqui-apex-dashboard{background:#101114!important}
+.member-page .mallqui-apex-section-title>div>span,
+.member-page :is(.apex-next-class,.apex-membership,.apex-profile-card)>span{
+  color:var(--mg-red-bright)!important;
+}
+.member-page .mallqui-apex-grid>article{
+  border-color:#51343d!important;background:#211f24!important;
+  border-radius:14px!important;min-width:0!important;
+}
+.member-page .apex-membership button{
+  border-color:#885361!important;background:#442932!important;color:#fff!important;
+}
+.member-page .mg-home-shortcuts{
+  margin-top:18px!important;background:#1e1c21!important;
+  border:1px solid var(--mg-red-line)!important;border-radius:17px!important;
+}
+.member-page .mg-home-shortcuts-title span,
+.member-page .mg-home-shortcuts-grid .mg-shortcut-icon{
+  color:var(--mg-red-bright)!important;
+}
+.member-page .mg-home-shortcuts-grid>button{
+  border-color:#67414c!important;border-radius:12px!important;
+  background:#2a2229!important;color:#fff!important;
+  min-height:112px!important;padding:15px!important;
+}
+.member-page .mg-home-shortcuts-grid>button:hover{
+  border-color:var(--mg-red)!important;background:#3a2730!important;
+}
+.member-page .mg-home-shortcuts-grid small{font-size:13px!important;color:#e2d4d9!important}
+.member-page .mg-home-shortcuts-grid em,
+.member-page .mg-home-extra-link,
+.member-page .mg-home-gym-details>summary span{
+  color:var(--mg-red-bright)!important;
+}
+.member-page .mg-home-gym-details{
+  border-color:#62404a!important;background:#201d23!important;
+}
+.member-page .mg-home-gym-details .gym-real-info-panel{background:#211c22!important}
+.member-page .mg-home-gym-details[open]>summary{border-color:#62404a!important}
+
+/* Todas las pantallas: no más títulos diminutos ni paneles verdes. */
+.member-page .mg-subpage-heading{
+  background:#201d23!important;border-color:var(--mg-red-line)!important;
+}
+.member-page .mg-subpage-heading small,
+.member-page .mallqui-products-home-head>div:first-child>span,
+.member-page .mallqui-products-home-meta b,
+.member-page .mallqui-product-home-copy>span{
+  color:var(--mg-red-bright)!important;
+}
+.member-page .mg-subpage-heading>button{
+  background:#34232c!important;border-color:#845360!important;
+  color:#fff!important;
+}
+.member-page :is(.mg-subpage-heading,.mallqui-products-home-head,.module-portal-copy) h1{
+  font-size:clamp(27px,3vw,38px)!important;line-height:1.16!important;
+}
+.member-page :is(.mg-subpage-heading,.mallqui-products-home-head) p{
+  color:#e0d1d7!important;font-size:15px!important;line-height:1.55!important;
+}
+.member-page .member-empty-card{
+  border:1px solid #61404a!important;background:#231d24!important;
+  border-radius:15px!important;
+}
+.member-page .member-empty-card :is(small,.empty-state-icon){
+  color:var(--mg-red-bright)!important;
+}
+
+/* Mis rutinas: cuando no hay ejercicios, explicar una vez sin una tarjeta enorme. */
+.member-page .module-routines-v34 .module-portal-hero,
+.member-page .module-routines-v34 .module-portal-side{
+  background:#201d22!important;border:1px solid #633b47!important;
+}
+.member-page .module-routines-v34 .module-portal-copy>span,
+.member-page .module-routines-v34 .portal-side-head>span,
+.member-page .module-routines-v34 .empty-state-kicker{
+  color:var(--mg-red-bright)!important;
+}
+.member-page .module-routines-v34 .portal-action-primary{
+  background:var(--mg-red)!important;border-color:#ee7385!important;
+  color:#271116!important;border-radius:12px!important;
+}
+.member-page .module-routines-v34 .portal-action-primary :is(i,b,small,em){
+  color:#271116!important;
+}
+.member-page .module-routines-v34 .portal-action-secondary,
+.member-page .module-routines-v34 .portal-side-link{
+  background:#38252d!important;border:1px solid #875460!important;
+  color:#fbeef1!important;border-radius:11px!important;
+}
+.member-page .module-routines-v34 .empty-routines-panel{
+  max-width:850px!important;min-height:0!important;display:grid!important;
+  gap:8px!important;padding:23px 27px!important;margin:16px 0!important;
+}
+.member-page .module-routines-v34 .empty-routines-panel :is(h3,p){margin:0!important}
+.member-page .module-routines-v34 .empty-routines-panel h3{
+  font-size:19px!important;line-height:1.3!important;
+}
+.member-page .module-routines-v34 .empty-routines-panel p{
+  font-size:15px!important;line-height:1.65!important;color:#e0cfd5!important;
+}
+.member-page .module-routines-v34 .empty-state-icon{
+  width:45px!important;height:45px!important;
+  color:var(--mg-red-bright)!important;
+}
+.member-page .module-routines-v34 .module-portal-badge{
+  background:#402530!important;color:var(--mg-red-bright)!important;
+}
+
+/* Productos: fotografías REALES completas, tarjetas consistentes, CTA rojo. */
+.member-page .member-shop-page .mallqui-products-home{
+  background:#19191e!important;border:1px solid #4f353f!important;
+}
+.member-page .member-shop-page .mallqui-products-home-head{
+  background:#221c23!important;border-bottom:1px solid #513641!important;
+}
+.member-page .member-shop-page .mg-shop-search{
+  background:#231c22!important;border-color:#583741!important;
+}
+.member-page .member-shop-page .mg-shop-search input{
+  background:#141418!important;border-color:#79515c!important;
+  color:#fff!important;font-size:16px!important;
+}
+.member-page .member-shop-page .mg-shop-search input:focus{
+  border-color:var(--mg-red)!important;
+  box-shadow:0 0 0 3px rgba(255,89,113,.16)!important;
+}
+.member-page .member-shop-page .mallqui-product-purchase-card{
+  background:#211f24!important;border-color:#533b43!important;
+  border-radius:15px!important;min-height:0!important;
+}
+.member-page .member-shop-page .mallqui-product-home-media{
+  background:#16161b!important;border:1px solid #49323c!important;
+}
+.member-page .member-shop-page .mallqui-product-home-media img{
+  object-fit:contain!important;object-position:center!important;
+  width:100%!important;height:100%!important;
+}
+.member-page .member-shop-page .mallqui-product-home-status{
+  background:#4b2732!important;border-color:#a95b70!important;
+  color:#ffb0be!important;font-size:11px!important;
+}
+.member-page .member-shop-page .mallqui-product-home-status.sin-stock{
+  color:#ffd7be!important;background:#4b302a!important;
+}
+.member-page .member-shop-page .mallqui-product-order-button{
+  background:var(--mg-red)!important;color:#271318!important;
+  border:1px solid #ff8997!important;min-height:50px!important;
+  border-radius:11px!important;font-size:15px!important;
+}
+.member-page .member-shop-page .mallqui-product-order-button>span{color:#271318!important}
+.member-page .member-shop-page .mallqui-product-order-button:disabled{
+  background:#484049!important;color:#e1d9dd!important;border-color:#5e545b!important;
+}
+.member-page .mallqui-order-dialog{
+  background:#201d23!important;border:1px solid #80505e!important;
+  border-radius:18px!important;max-height:90dvh!important;overscroll-behavior:contain;
+}
+.member-page .mallqui-order-heading span{color:var(--mg-red-bright)!important}
+.member-page .mallqui-order-dialog button[type=submit],
+.member-page .mallqui-order-dialog .mallqui-order-submit{
+  background:var(--mg-red)!important;color:#211116!important;
+  border-color:#ff8797!important;min-height:48px!important;border-radius:11px!important;
+}
+
+/* Membresía: pasos inequívocos, misma jerarquía roja que el resto del portal. */
+.member-page .membership-real-module :is(.member-module-hero,.membership-current-card,
+  .membership-real-plan,.membership-checkout-card,.membership-payment-history-card){
+  background:#211d24!important;border-color:#5c3945!important;color:#f6f1f3!important;
+  border-radius:15px!important;min-width:0!important;
+}
+.member-page .membership-real-module :is(.membership-section-head,.card-title-block)>div>span,
+.member-page .membership-real-module .card-title-block>span,
+.member-page .membership-real-module .membership-section-head>div>span{
+  color:var(--mg-red-bright)!important;
+}
+.member-page .membership-real-module .membership-real-plan.selected{
+  border:2px solid var(--mg-red)!important;background:#3c2731!important;
+  box-shadow:0 0 0 2px rgba(255,89,113,.12)!important;
+}
+.member-page .membership-real-module .membership-plan-selected,
+.member-page .membership-real-module .membership-plan-recommended{
+  background:#612f3d!important;border-color:#bb6577!important;
+  color:#ffccd4!important;
+}
+.member-page .membership-real-module .membership-plan-footer,
+.member-page .membership-real-module .membership-plan-footer :is(span,b){
+  color:var(--mg-red-bright)!important;
+}
+.member-page .membership-real-module .membership-plan-price strong,
+.member-page .membership-real-module .membership-real-plan ul li span{
+  color:var(--mg-red-bright)!important;
+}
+.member-page .membership-real-module .membership-selected-summary{
+  border-color:#6f4653!important;background:#292028!important;
+}
+.member-page .membership-real-module .membership-selected-summary :is(small,strong){
+  color:#f9e9ee!important;
+}
+.member-page .membership-real-module .membership-checkout-layout{
+  scroll-margin-top:112px!important;
+}
+.member-page .membership-real-module .membership-payment-form :is(input,select,textarea){
+  background:#18171b!important;border:1px solid #855260!important;
+  color:#fff!important;font-size:15px!important;border-radius:10px!important;
+}
+.member-page .membership-real-module .membership-payment-form :is(input,select,textarea):focus-visible{
+  border-color:var(--mg-red)!important;
+  box-shadow:0 0 0 3px rgba(255,89,113,.18)!important;
+}
+.member-page .membership-real-module .membership-payment-form button[type=submit]{
+  min-height:50px!important;background:var(--mg-red)!important;
+  color:#201216!important;border-radius:11px!important;
+}
+.member-page .membership-real-module .membership-current-state span.active,
+.member-page .membership-real-module .membership-data-live{
+  color:var(--mg-red-bright)!important;border-color:#9e5d6e!important;
+}
+.member-page .membership-real-module .member-payment-item{
+  border:1px solid #694250!important;background:#282128!important;
+}
+.member-page .membership-real-module .member-payment-item button{
+  min-height:44px!important;border:1px solid #a85c70!important;
+  background:#502d3a!important;color:#fff!important;
+}
+
+/* Ayuda: todos los botones, tarjetas y formularios usan rojo, no verde. */
+.member-page app-cliente-experiencia .support-center-v2{
+  --support-lime:#ff5971!important;--support-ink:#241218!important;
+  --support-line:#74424f!important;--support-card:#211d23!important;
+  background:#101114!important;color:#fff!important;
+}
+.member-page app-cliente-experiencia .support-center-v2 :is(.support-quick-help,.support-compose-card,.support-tracking-card){
+  background:#211c22!important;border-color:#64404b!important;border-radius:16px!important;
+}
+.member-page app-cliente-experiencia .support-center-v2 .support-section-head>div>span,
+.member-page app-cliente-experiencia .support-center-v2 .support-card-head>div>span,
+.member-page app-cliente-experiencia .support-center-v2 .support-contact-v2 article small,
+.member-page app-cliente-experiencia .support-center-v2 .support-item-kind,
+.member-page app-cliente-experiencia .support-center-v2 .support-hero-stats small{
+  color:var(--mg-red-bright)!important;
+}
+.member-page app-cliente-experiencia .support-center-v2 .support-quick-grid>button{
+  border-color:#784751!important;background:#30232b!important;
+  color:#fff!important;min-height:86px!important;border-radius:12px!important;
+}
+.member-page app-cliente-experiencia .support-center-v2 .support-quick-grid>button:hover{
+  background:#412935!important;border-color:var(--mg-red)!important;
+}
+.member-page app-cliente-experiencia .support-center-v2 .support-quick-grid>button>span,
+.member-page app-cliente-experiencia .support-center-v2 .support-contact-v2 article>span{
+  background:#512b38!important;border-color:#a35a6c!important;
+  color:var(--mg-red-bright)!important;
+}
+.member-page app-cliente-experiencia .support-center-v2 .support-quick-grid>button em{
+  color:var(--mg-red-bright)!important;
+}
+.member-page app-cliente-experiencia .support-center-v2 .support-contact-v2 article,
+.member-page app-cliente-experiencia .support-center-v2 .support-list-v2>article{
+  background:#2b2229!important;border:1px solid #62404a!important;
+}
+.member-page app-cliente-experiencia .support-center-v2 .support-form-v2 :is(input,textarea){
+  background:#17171b!important;color:#fff!important;
+  border:1px solid #855361!important;font-size:15px!important;
+}
+.member-page app-cliente-experiencia .support-center-v2 .support-form-v2>button{
+  background:var(--mg-red)!important;color:#271217!important;
+  border:1px solid #ff8495!important;border-radius:11px!important;
+  font-size:15px!important;min-height:48px!important;
+}
+.member-page app-cliente-experiencia .support-center-v2 .support-card-head>b,
+.member-page app-cliente-experiencia .support-center-v2 .support-item-top>span.done{
+  background:#512b38!important;color:#ffe0e6!important;border-color:#a65c6f!important;
+}
+.member-page app-cliente-experiencia .support-center-v2 .client-support-answer{
+  border-color:#81495c!important;background:#35232d!important;
+}
+.member-page app-cliente-experiencia .support-center-v2 .client-support-answer>b,
+.member-page app-cliente-experiencia .support-center-v2 .client-support-answer>span{
+  color:var(--mg-red-bright)!important;
+}
+.member-page app-cliente-experiencia .support-center-v2 .support-empty-v2>span{
+  color:var(--mg-red-bright)!important;
+}
+.member-page app-cliente-experiencia .support-center-v2 .support-compose-card{
+  scroll-margin-top:116px!important;
+}
+.member-page app-cliente-experiencia .support-center-v2 .support-section-head p{
+  color:#e0d1d7!important;
+}
+
+/* Demás secciones: colores de marca consistentes, sin cambiar sus datos. */
+.member-page :is(.classes-live-page,.module-training-v34,.client-extra-shell,.member-profile-section)
+  :is(.primary,.portal-action-primary,.member-primary-action,.client-primary-button,.mg-go-train){
+  background:var(--mg-red)!important;color:#241116!important;
+  border-color:#ff8a99!important;
+}
+.member-page :is(.classes-live-page,.module-training-v34,.client-extra-shell)
+  :is(.classes-live-copy>span,.train-ux-kicker,.client-extra-hero span,.progress-window-title span,
+  .member-module-card>span){color:var(--mg-red-bright)!important}
+.member-page .module-training-v34 :is(.train-ux-copy-card,.train-ux-summary,.train-gym-statusbar>div){
+  background:#211e24!important;border-color:#60404a!important;
+}
+.member-page .classes-live-page :is(.classes-live-head,.class-live-card,.class-calendar-panel){
+  background:#211d24!important;border-color:#5d3945!important;
+}
+.member-page :is(.member-tools-disclosure,.client-extra-shell .client-extra-card){
+  background:#201d22!important;border-color:#61404b!important;
+}
+.member-page .member-tools-disclosure>summary{min-height:56px!important}
+.member-page .member-tools-disclosure>summary:hover{background:#32232b!important}
+
+/* Responsivo, sin filas enormes ni navegación confusa. */
+@media(max-width:1300px){
+  .member-page .mallqui-apex-menu button{font-size:13px!important;padding-inline:8px!important}
+}
+@media(max-width:1060px){
+  .member-page .mallqui-apex-menu{flex-wrap:wrap!important}
+  .member-page .mallqui-apex-nav{gap:12px!important}
+}
+@media(max-width:760px){
+  .member-page .mg-home-shortcuts-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .member-page .mg-home-shortcuts{padding:19px!important}
+  .member-page .mallqui-apex-actions{display:flex!important;flex-wrap:wrap!important;gap:10px!important}
+  .member-page .module-routines-v34 .empty-routines-panel{padding:19px!important}
+  .member-page .member-mobile-bottom-nav button{min-height:52px!important}
+}
+@media(max-width:490px){
+  .member-page .mg-home-shortcuts-grid{grid-template-columns:1fr!important}
+  .member-page .mallqui-apex-copy h1{font-size:35px!important}
+  .member-page .mallqui-apex-actions :is(.apex-primary,.apex-secondary){width:100%!important;justify-content:center!important}
+  .member-page .member-shop-page .mallqui-products-home-grid{grid-template-columns:1fr!important}
+  .member-page .member-shop-page .mallqui-product-home-media{height:220px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .member-page :is(button,a,input,select,textarea){transition:none!important}
+  .member-page .mallqui-apex-copy{animation:none!important}
+}
