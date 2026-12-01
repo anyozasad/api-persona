@@ -60,6 +60,22 @@ class DetalleRutinaController extends Controller
         if (isset($datos['id_rutina'])) $this->autorizarRutina($request, (int) $datos['id_rutina']);
         $this->validarRutinaEditable($request, (int) $detalle->id_rutina);
         if (isset($datos['id_rutina'])) $this->validarRutinaEditable($request, (int) $datos['id_rutina']);
+
+        // Evitar que la edición (o una petición manual) cambie de rutina al
+        // ejercicio y deje el plan publicado del socio sin ningún ejercicio.
+        if (isset($datos['id_rutina']) && (int) $datos['id_rutina'] !== (int) $detalle->id_rutina) {
+            if ($this->idEntrenadorActual($request)) {
+                throw ValidationException::withMessages([
+                    'id_rutina' => ['No puedes mover un ejercicio a otra rutina. Crea un ejercicio nuevo en el plan correcto.'],
+                ]);
+            }
+            $origen = Rutina::findOrFail((int) $detalle->id_rutina);
+            if ($origen->estado === 'Activo' && $origen->detalles()->count() <= 1) {
+                throw ValidationException::withMessages([
+                    'id_rutina' => ['No puedes dejar sin ejercicios una rutina activa.'],
+                ]);
+            }
+        }
         $detalle->update($datos);
         return response()->json($detalle->fresh('rutina'));
     }
