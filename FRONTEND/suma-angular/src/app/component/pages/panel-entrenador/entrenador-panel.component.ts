@@ -662,7 +662,8 @@ export class EntrenadorPanelComponent implements OnInit {
   }
 
   cerrarSesion(): void {
-    if (this.cerrandoSesion || this.confirmacion) return;
+    if (this.cerrandoSesion || this.confirmacion || this.cargando || this.guardandoRutina
+      || this.guardandoEjercicio || this.actualizandoReservaId) return;
     this.confirmacion = {
       tipo: 'salir', id: 0,
       titulo: 'Cerrar sesión',
