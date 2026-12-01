@@ -97,6 +97,15 @@ final class CompatibilidadRutinasLegacy
                 }
             }
         }
+        // Si una instalación heredó «id» autoincremental y usa
+        // «id_rutina»/«id_detalle_rutina» como alias, recuperar IDs existentes.
+        foreach (['rutinas' => 'id_rutina', 'detalle_rutina' => 'id_detalle_rutina'] as $tabla => $clave) {
+            if (!Schema::hasTable($tabla) || !Schema::hasColumn($tabla, $clave)) continue;
+            $anterior = self::idAutoAnterior($tabla, $clave);
+            if ($anterior && DB::table($tabla)->whereNull($clave)->exists()) {
+                $resultado[] = 'integridad:'.$tabla.'.'.$clave;
+            }
+        }
         return $resultado;
     }
 
@@ -146,6 +155,13 @@ final class CompatibilidadRutinasLegacy
                 ++$cambiadas;
             }
         }
+        foreach (['rutinas' => 'id_rutina', 'detalle_rutina' => 'id_detalle_rutina'] as $tabla => $clave) {
+            if (!Schema::hasTable($tabla) || !Schema::hasColumn($tabla, $clave)) continue;
+            $anterior = self::idAutoAnterior($tabla, $clave);
+            if ($anterior) {
+                DB::table($tabla)->whereNull($clave)->update([$clave => DB::raw('`'.$anterior.'`')]);
+            }
+        }
         return $cambiadas;
     }
 
@@ -162,14 +178,22 @@ final class CompatibilidadRutinasLegacy
             || !Schema::hasTable($tabla)) {
             return;
         }
+        $anterior = self::idAutoAnterior($tabla, $clave);
+        if ($anterior) {
+            DB::table($tabla)->where($anterior, $id)->whereNull($clave)->update([$clave => $id]);
+        }
+    }
+
+    private static function idAutoAnterior(string $tabla, string $clave): ?string
+    {
         foreach (self::columnas($tabla) as $columna) {
             $nombre = (string) ($columna->Field ?? '');
             if ($nombre !== $clave && preg_match('/^[a-z][a-z0-9_]*$/i', $nombre)
                 && str_contains(strtolower((string) ($columna->Extra ?? '')), 'auto_increment')) {
-                DB::table($tabla)->where($nombre, $id)->whereNull($clave)->update([$clave => $id]);
-                return;
+                return $nombre;
             }
         }
+        return null;
     }
 
     private static function columnas(string $tabla): array
