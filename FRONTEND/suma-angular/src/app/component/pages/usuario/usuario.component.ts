@@ -222,7 +222,7 @@ import {
               </div>
             </div>
 
-            <aside class="mallqui-apex-coach">
+            <aside class="mallqui-apex-coach" *ngIf="rutinaActual?.entrenador">
               <div class="apex-coach-top">
                 <span>GUÍA EN SALA</span>
                 <b><i></i>{{rutinaActual?.entrenador ? 'Entrenador asignado' : 'Disponible'}}</b>
@@ -281,8 +281,8 @@ import {
 
           <section class="mallqui-apex-dashboard">
             <div class="mallqui-apex-section-title">
-              <div><span>MI ACTIVIDAD</span><h2>Lo importante, sin distracciones.</h2></div>
-              <p>Tu siguiente acción y el estado de tu cuenta en un solo lugar.</p>
+              <div><span>MI CUENTA</span><h2>Resumen rápido</h2></div>
+              <p>Tu próxima clase, membresía y perfil sin buscar entre menús.</p>
             </div>
 
             <div class="mallqui-apex-grid">
@@ -536,7 +536,9 @@ import {
 
         </section>
 
-        <section *ngIf="moduloActivo==='inicio'" class="gym-real-info-panel member-enter-up">
+        <details *ngIf="moduloActivo==='inicio'" class="mg-home-gym-details">
+          <summary><strong>Horario, ubicación y contacto del gimnasio</strong><span>Ver información →</span></summary>
+        <section class="gym-real-info-panel member-enter-up">
           <div class="gym-real-info-head">
             <div>
               <span>INFORMACIÓN DE MALLQUI GYM</span>
@@ -582,6 +584,7 @@ import {
             </div>
           </ng-template>
         </section>
+        </details>
 
         <section *ngIf="moduloActivo==='casa'" class="member-module home-training-module module-training-v34 member-enter-up">
           <section class="train-ux-shell" *ngIf="!sesionCasaActiva && !sesionCasaTerminada">
