@@ -174,22 +174,23 @@
           <section class="trainer-card">
             <div class="trainer-section-head"><div><span>PASO 2</span><h2>{{detalleEditandoId ? 'Editar ejercicio' : 'Agregar ejercicio'}}</h2></div></div>
             <form (ngSubmit)="agregarEjercicio()">
+              <p *ngIf="!rutinas.length && !erroresModulos.includes('rutinas')" class="trainer-form-hint trainer-step-hint">Primero guarda una rutina en el paso 1. Después podrás agregar ejercicios y activarla.</p>
               <label>Rutina registrada
                 <select [(ngModel)]="detalleForm.id_rutina" name="dr" [disabled]="!!detalleEditandoId" required>
                   <option [ngValue]="0">Seleccionar rutina</option>
                   <option *ngFor="let r of rutinas" [ngValue]="r.id_rutina" [disabled]="r.estado==='Finalizado'">{{r.nombre_rutina}} · {{nombre(r.cliente)}}{{r.estado==='Finalizado' ? ' (finalizada)' : ''}}</option>
                 </select>
               </label>
-              <label>Nombre del ejercicio<input [(ngModel)]="detalleForm.ejercicio" name="de" required maxlength="150" placeholder="Ej.: Sentadilla"></label>
+              <label>Nombre del ejercicio<input [(ngModel)]="detalleForm.ejercicio" name="de" [disabled]="!detalleForm.id_rutina || gestionRutinasBloqueada" required maxlength="150" placeholder="Ej.: Sentadilla"></label>
               <div class="trainer-two">
-                <label>Series<input type="number" min="1" max="20" [(ngModel)]="detalleForm.series" name="ds"></label>
-                <label>Repeticiones<input type="number" min="1" max="200" [(ngModel)]="detalleForm.repeticiones" name="dp"></label>
+                <label>Series<input type="number" min="1" max="20" [(ngModel)]="detalleForm.series" [disabled]="!detalleForm.id_rutina || gestionRutinasBloqueada" name="ds"></label>
+                <label>Repeticiones<input type="number" min="1" max="200" [(ngModel)]="detalleForm.repeticiones" [disabled]="!detalleForm.id_rutina || gestionRutinasBloqueada" name="dp"></label>
               </div>
               <div class="trainer-two">
-                <label>Peso recomendado (kg)<input type="number" min="0" step="0.5" [(ngModel)]="detalleForm.peso_recomendado" name="dw" placeholder="Opcional"></label>
-                <label>Descanso (segundos)<input type="number" min="0" max="3600" [(ngModel)]="detalleForm.descanso_segundos" name="dd"></label>
+                <label>Peso recomendado (kg)<input type="number" min="0" step="0.5" [(ngModel)]="detalleForm.peso_recomendado" [disabled]="!detalleForm.id_rutina || gestionRutinasBloqueada" name="dw" placeholder="Opcional"></label>
+                <label>Descanso (segundos)<input type="number" min="0" max="3600" [(ngModel)]="detalleForm.descanso_segundos" [disabled]="!detalleForm.id_rutina || gestionRutinasBloqueada" name="dd"></label>
               </div>
-              <label>Indicaciones<textarea [(ngModel)]="detalleForm.observaciones" name="dob" maxlength="500" rows="3" placeholder="Ej.: Mantener la espalda recta"></textarea></label>
+              <label>Indicaciones<textarea [(ngModel)]="detalleForm.observaciones" [disabled]="!detalleForm.id_rutina || gestionRutinasBloqueada" name="dob" maxlength="500" rows="3" placeholder="Ej.: Mantener la espalda recta"></textarea></label>
               <button type="submit" class="trainer-primary" [disabled]="gestionRutinasBloqueada || !detalleForm.id_rutina || !detalleForm.ejercicio.trim()">
                 {{guardandoEjercicio ? 'Guardando ejercicio...' : detalleEditandoId ? 'Guardar ejercicio' : 'Agregar ejercicio'}}
               </button>
