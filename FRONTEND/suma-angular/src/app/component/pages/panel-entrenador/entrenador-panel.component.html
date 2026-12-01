@@ -79,11 +79,10 @@
             <p>Desde aquí puedes gestionar los planes de tus socios, sus solicitudes y tus próximas clases con información del gimnasio.</p>
             <div class="trainer-hero-actions">
               <button type="button" class="trainer-hero-primary" (click)="abrirTrabajoDeRutinas()">
-                {{borradoresDeRutina ? 'Continuar mis rutinas' : 'Preparar una rutina'}}
-                <span aria-hidden="true">→</span>
+                <svg class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span>{{borradoresDeRutina ? 'Continuar mis rutinas' : 'Preparar una rutina'}}</span><svg class="trainer-btn-icon trainer-btn-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
               </button>
               <button *ngIf="proximasClases.length" type="button" class="trainer-hero-secondary" (click)="cambiar('reservas')">
-                Controlar asistencia
+                <svg class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg> Controlar asistencia
               </button>
             </div>
           </div>
@@ -160,7 +159,7 @@
             <div *ngIf="!rutinasSeguimiento.length && !erroresModulos.includes('rutinas')" class="trainer-plans-empty">
               <span aria-hidden="true">▤</span>
               <div><b>Aún no tienes planes registrados</b><p>Empieza creando una rutina para uno de tus socios.</p></div>
-              <button type="button" (click)="cambiar('rutinas')">Preparar rutina <span aria-hidden="true">→</span></button>
+              <button type="button" (click)="cambiar('rutinas')"><svg class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg> Preparar rutina <svg class="trainer-btn-icon trainer-btn-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
             </div>
             <p class="trainer-empty" *ngIf="erroresModulos.includes('rutinas')">No se pudieron consultar las rutinas. Actualiza los datos.</p>
           </section>
@@ -263,7 +262,10 @@
                 </td>
                 <td data-label="Estado"><span class="trainer-pill">{{c.estado || 'Activo'}}</span></td>
                 <td data-label="Acción">
-                  <button type="button" class="trainer-secondary" (click)="prepararRutinaSocio(c)" [disabled]="gestionRutinasBloqueada">{{c.solicitud_rutina ? 'Atender solicitud' : 'Preparar rutina'}}</button>
+                  <button type="button" class="trainer-action-prepare" (click)="prepararRutinaSocio(c)" [disabled]="gestionRutinasBloqueada"
+                    [attr.aria-label]="(c.solicitud_rutina ? 'Atender solicitud de ' : 'Preparar rutina para ') + nombre(c)">
+                    <svg class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span>{{c.solicitud_rutina ? 'Atender solicitud' : 'Preparar rutina'}}</span><svg class="trainer-btn-icon trainer-btn-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+                  </button>
                 </td>
               </tr>
             </tbody>
@@ -302,10 +304,10 @@
                 <label>Fecha de fin<input type="date" [(ngModel)]="rutinaForm.fecha_fin" name="rf" [disabled]="guardandoRutina"></label>
               </div>
               <p class="trainer-form-hint" role="note">{{rutinaEditandoId ? 'Los cambios se guardan en MySQL. Para activar o finalizar, utiliza las acciones de la rutina.' : 'La rutina se guarda como borrador. Solo se activará después de agregar ejercicios y pulsar «Activar para el socio».'}}</p>
-              <button class="trainer-primary" type="submit" [disabled]="gestionRutinasBloqueada || !rutinaForm.id_cliente || !rutinaForm.nombre_rutina.trim() || !rutinaForm.fecha_inicio">
-                {{guardandoRutina ? 'Guardando rutina...' : rutinaEditandoId ? 'Guardar cambios' : 'Guardar borrador'}}
+              <button class="trainer-primary trainer-form-submit" type="submit" [disabled]="gestionRutinasBloqueada || !rutinaForm.id_cliente || !rutinaForm.nombre_rutina.trim() || !rutinaForm.fecha_inicio">
+                <svg class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h12l4 4v14H3V3h2zM7 3v6h10V3M7 21v-9h10v9"/></svg><span>{{guardandoRutina ? 'Guardando rutina...' : rutinaEditandoId ? 'Guardar cambios' : 'Guardar borrador'}}</span><svg class="trainer-btn-icon trainer-btn-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
               </button>
-              <button *ngIf="rutinaEditandoId" type="button" class="trainer-secondary" (click)="cancelarEdicionRutina()" [disabled]="guardandoRutina">Cancelar edición</button>
+              <button *ngIf="rutinaEditandoId" type="button" class="trainer-secondary trainer-form-cancel" (click)="cancelarEdicionRutina()" [disabled]="guardandoRutina"><svg class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-1"/></svg> Cancelar edición</button>
             </form>
           </section>
           <section class="trainer-card trainer-exercise-panel" id="trainer-add-exercise">
@@ -329,10 +331,10 @@
                 <label>Descanso (segundos)<input type="number" min="0" max="3600" [(ngModel)]="detalleForm.descanso_segundos" [disabled]="!detalleForm.id_rutina || gestionRutinasBloqueada" name="dd"></label>
               </div>
               <label>Indicaciones<textarea [(ngModel)]="detalleForm.observaciones" [disabled]="!detalleForm.id_rutina || gestionRutinasBloqueada" name="dob" maxlength="500" rows="3" placeholder="Ej.: Mantener la espalda recta"></textarea></label>
-              <button type="submit" class="trainer-primary" [disabled]="gestionRutinasBloqueada || !detalleForm.id_rutina || !detalleForm.ejercicio.trim()">
-                {{guardandoEjercicio ? 'Guardando ejercicio...' : detalleEditandoId ? 'Guardar ejercicio' : 'Agregar ejercicio'}}
+              <button type="submit" class="trainer-primary trainer-form-submit" [disabled]="gestionRutinasBloqueada || !detalleForm.id_rutina || !detalleForm.ejercicio.trim()">
+                <svg class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span>{{guardandoEjercicio ? 'Guardando ejercicio...' : detalleEditandoId ? 'Guardar ejercicio' : 'Agregar ejercicio'}}</span><svg class="trainer-btn-icon trainer-btn-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
               </button>
-              <button *ngIf="detalleEditandoId" type="button" class="trainer-secondary" (click)="cancelarEdicionEjercicio(detalleForm.id_rutina)" [disabled]="guardandoEjercicio">Cancelar edición</button>
+              <button *ngIf="detalleEditandoId" type="button" class="trainer-secondary trainer-form-cancel" (click)="cancelarEdicionEjercicio(detalleForm.id_rutina)" [disabled]="guardandoEjercicio"><svg class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-1"/></svg> Cancelar edición</button>
             </form>
           </section>
         </div>
@@ -357,17 +359,19 @@
                 <li *ngFor="let d of r.detalles">
                   <div><b>{{d.ejercicio}}</b><small>{{d.series}} series × {{d.repeticiones}} repeticiones · {{d.peso_recomendado ?? 0}} kg · {{d.descanso_segundos ?? 0}} s</small><small *ngIf="d.observaciones">{{d.observaciones}}</small></div>
                   <div class="trainer-actions">
-                    <button *ngIf="r.estado!=='Finalizado'" type="button" class="trainer-secondary" (click)="editarEjercicio(d)" [disabled]="gestionRutinasBloqueada">Editar</button>
-                    <button *ngIf="r.estado!=='Finalizado'" type="button" class="trainer-danger" (click)="eliminarEjercicio(d)" [disabled]="gestionRutinasBloqueada || (r.estado==='Activo' && r.detalles?.length===1)">Eliminar</button>
+                    <button *ngIf="r.estado!=='Finalizado'" type="button" class="trainer-secondary trainer-action-small" (click)="editarEjercicio(d)" [disabled]="gestionRutinasBloqueada"><svg class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 5 3 3M4 20l4-.8L19 8a2.1 2.1 0 0 0-3-3L5 16l-1 4Z"/></svg> Editar</button>
+                    <button *ngIf="r.estado!=='Finalizado'" type="button" class="trainer-danger trainer-action-small" (click)="eliminarEjercicio(d)" [disabled]="gestionRutinasBloqueada || (r.estado==='Activo' && r.detalles?.length===1)"
+                        [title]="r.estado==='Activo' && r.detalles?.length===1 ? 'Una rutina activa necesita al menos un ejercicio' : 'Eliminar ejercicio'"><svg class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 10v6M14 10v6"/></svg> Eliminar</button>
                   </div>
                 </li>
               </ul>
               <div *ngIf="!r.detalles?.length" class="trainer-empty trainer-empty-inline">Todavía no tiene ejercicios. Antes de activar el plan, agrega al menos uno.</div>
               <div class="trainer-actions trainer-routine-bottom">
-                <button *ngIf="r.estado!=='Finalizado'" type="button" class="trainer-secondary" (click)="seleccionarRutinaParaEjercicios(r)" [disabled]="gestionRutinasBloqueada">{{r.detalles?.length ? 'Agregar otro ejercicio' : 'Agregar ejercicios'}}</button>
-                <button *ngIf="r.estado!=='Finalizado'" type="button" class="trainer-secondary" (click)="editarRutina(r)" [disabled]="gestionRutinasBloqueada">Editar rutina</button>
-                <button type="button" class="trainer-primary" *ngIf="r.estado==='Inactivo'" (click)="activarRutina(r)" [disabled]="gestionRutinasBloqueada || !r.detalles?.length">{{r.detalles?.length ? 'Activar para el socio' : 'Agrega ejercicios primero'}}</button>
-                <button type="button" class="trainer-primary" *ngIf="r.estado==='Activo'" (click)="finalizarRutina(r)" [disabled]="gestionRutinasBloqueada">Finalizar rutina</button>
+                <button *ngIf="r.estado!=='Finalizado'" type="button" class="trainer-secondary trainer-routine-add" (click)="seleccionarRutinaParaEjercicios(r)" [disabled]="gestionRutinasBloqueada"><svg class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg> {{r.detalles?.length ? 'Agregar otro ejercicio' : 'Agregar ejercicios'}}</button>
+                <button *ngIf="r.estado!=='Finalizado'" type="button" class="trainer-secondary" (click)="editarRutina(r)" [disabled]="gestionRutinasBloqueada"><svg class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 5 3 3M4 20l4-.8L19 8a2.1 2.1 0 0 0-3-3L5 16l-1 4Z"/></svg> Editar rutina</button>
+                <button type="button" class="trainer-primary" *ngIf="r.estado==='Inactivo'" (click)="activarRutina(r)" [disabled]="gestionRutinasBloqueada || !r.detalles?.length"
+                  [title]="!r.detalles?.length ? 'Agrega al menos un ejercicio antes de publicar la rutina' : ''"><svg class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg> {{r.detalles?.length ? 'Activar para el socio' : 'Agrega ejercicios primero'}}</button>
+                <button type="button" class="trainer-secondary trainer-action-finalize" *ngIf="r.estado==='Activo'" (click)="finalizarRutina(r)" [disabled]="gestionRutinasBloqueada"><svg class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 9h6v6H9z"/></svg> Finalizar rutina</button>
               </div>
             </article>
           </div>
@@ -387,7 +391,7 @@
             <div><span>Cupo: {{c.cupo_maximo}}</span><span>Reservas: {{c.reservas_activas || 0}}</span></div>
             <button type="button" class="trainer-secondary trainer-class-attendance"
               (click)="irAsistenciaClase(c)" [disabled]="cargando || erroresModulos.includes('clases') || erroresModulos.includes('reservas')">
-              Ver asistencia de esta clase
+              <svg class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/></svg><span>Ver asistencia</span><svg class="trainer-btn-icon trainer-btn-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
             </button>
           </article>
         </div>
@@ -427,8 +431,8 @@
                 <td data-label="Estado"><span class="trainer-pill" [class.trainer-pill-muted]="r.estado!=='Reservada' && r.estado!=='Confirmada'">{{r.estado}}</span></td>
                 <td data-label="Acciones">
                   <div class="trainer-actions" *ngIf="r.estado==='Reservada' || r.estado==='Confirmada'; else reservaCompletada">
-                    <button type="button" class="trainer-primary" [disabled]="!!actualizandoReservaId || !puedeRegistrarAsistencia(r,'Asistio')" (click)="estadoReserva(r.id_reserva,'Asistio')">{{actualizandoReservaId===r.id_reserva ? 'Guardando...' : 'Asistió'}}</button>
-                    <button type="button" class="trainer-secondary" [disabled]="!!actualizandoReservaId || !puedeRegistrarAsistencia(r,'NoAsistio')" (click)="estadoReserva(r.id_reserva,'NoAsistio')">No asistió</button>
+                    <button type="button" class="trainer-primary trainer-attendance-yes" [disabled]="!!actualizandoReservaId || !puedeRegistrarAsistencia(r,'Asistio')" (click)="estadoReserva(r.id_reserva,'Asistio')"><svg class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg> {{actualizandoReservaId===r.id_reserva ? 'Guardando...' : 'Marcar asistencia'}}</button>
+                    <button type="button" class="trainer-secondary trainer-attendance-no" [disabled]="!!actualizandoReservaId || !puedeRegistrarAsistencia(r,'NoAsistio')" (click)="estadoReserva(r.id_reserva,'NoAsistio')"><svg class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 8l8 8M16 8l-8 8"/></svg> No asistió</button>
                     <small *ngIf="!puedeRegistrarAsistencia(r,'Asistio')">Asistencia disponible al comenzar la clase</small>
                     <small *ngIf="puedeRegistrarAsistencia(r,'Asistio') && !puedeRegistrarAsistencia(r,'NoAsistio')">La inasistencia se registra cuando finalice la clase</small>
                   </div>
@@ -460,10 +464,10 @@
       </div>
       <div class="trainer-confirm-actions">
         <button type="button" class="trainer-confirm-cancel" autofocus
-          (click)="cerrarConfirmacion()">Cancelar</button>
+          (click)="cerrarConfirmacion()"><svg class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-1"/></svg> Cancelar</button>
         <button type="button" class="trainer-confirm-submit"
           [class.destructive]="c.peligro" (click)="confirmarOperacion()">
-          {{c.boton}}
+          <svg class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg> {{c.boton}}
         </button>
       </div>
     </section>
