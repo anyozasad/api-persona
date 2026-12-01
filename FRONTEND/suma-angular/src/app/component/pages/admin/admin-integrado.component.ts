@@ -2344,11 +2344,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
             <div class="audit-hero-actions"><button type="button" class="audit-refresh" (click)="cargarAuditoria()" [disabled]="auditoriaCargando">{{auditoriaCargando ? 'Consultando…' : '↻ Actualizar registros'}}</button><button type="button" class="audit-export" (click)="exportarAuditoria()" [disabled]="!auditoriasFiltradas.length">⇩ Exportar CSV</button></div>
           </header>
 
-          <div class="audit-explainer">
-            <div><b>1. Selecciona un evento</b><span>Usa el filtro de cambios y errores o busca un usuario.</span></div>
-            <div><b>2. Comprueba el resultado</b><span>HTTP 200 indica respuesta correcta; no prueba qué campos cambiaron.</span></div>
-            <div><b>3. Abre el módulo</b><span>Revisa la información actual en Socios, Rutinas, Pagos o Configuración.</span></div>
-          </div>
+          <p class="audit-guide">Aquí puedes investigar solicitudes, modificaciones intentadas y errores. Usa «Cambios y errores» para evitar las consultas automáticas y selecciona un registro para revisar el origen y el resultado.</p>
           <div *ngIf="auditoriaError" role="alert" class="audit-fetch-error">{{auditoriaError}} <button type="button" (click)="cargarAuditoria()">Volver a intentar</button></div>
           <p class="audit-data-source" role="status">Registros reales de la tabla <code>auditorias</code> · Se consultan hasta los 1000 más recientes del rango seleccionado · No se guardan aquí contraseñas ni valores anteriores.</p>
           <section class="audit-kpis">
@@ -2391,7 +2387,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
                     <td><div class="audit-user"><span>{{inicialAuditoria(a)}}</span><div><b>{{a.usuario || ('Usuario #'+(a.id_usuario||'-'))}}</b><small>{{a.rol || 'Sistema'}}</small></div></div></td>
                     <td><div class="audit-event-context"><b>{{descripcionAuditoria(a)}}</b><small>{{areaAuditoria(a.ruta)}} · <code>{{a.metodo || '—'}}</code></small></div></td>
                     <td><span class="audit-status" [class.error]="esErrorAuditoria(a.status)"><i></i>{{estadoAuditoria(a.status)}}</span></td>
-                    <td><button type="button" class="audit-detail-btn" (click)="auditoriaDetalle=a">Ver registro</button></td>
+                    <td><button type="button" class="audit-detail-btn" (click)="auditoriaDetalle=a">Investigar</button></td>
                   </tr>
                 </tbody>
               </table>
@@ -2406,25 +2402,6 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
             </div>
           </article>
 
-          <div class="audit-detail-overlay" *ngIf="auditoriaDetalle as a" (click)="auditoriaDetalle=null">
-            <aside class="audit-detail-panel" role="dialog" aria-modal="true" aria-labelledby="audit-detail-title" tabindex="-1" (keydown.escape)="auditoriaDetalle=null" (click)="$event.stopPropagation()">
-              <div class="audit-detail-head">
-                <div><span>REGISTRO REAL #{{a.id_auditoria || '—'}}</span><h3 id="audit-detail-title">{{descripcionAuditoria(a)}}</h3></div>
-                <button type="button" (click)="auditoriaDetalle=null" aria-label="Cerrar detalle">×</button>
-              </div>
-              <div class="audit-detail-grid">
-                <div><small>Fecha</small><b>{{fecha(a.fecha)}}</b></div>
-                <div><small>Respuesta de la API</small><b>{{estadoAuditoria(a.status)}} (HTTP {{a.status || 'sin código'}})</b></div>
-                <div><small>Usuario</small><b>{{a.usuario || a.id_usuario || 'Sistema'}}</b></div>
-                <div><small>Rol</small><b>{{a.rol || '-'}}</b></div>
-                <div><small>IP</small><code>{{a.ip || '-'}}</code></div>
-                <div><small>Operación</small><b>{{accionAuditoria(a.metodo)}}</b></div>
-                <div class="span-2"><small>Módulo relacionado</small><b>{{areaAuditoria(a.ruta)}}</b><code>{{a.ruta || '-'}}</code></div>
-              </div>
-              <div class="audit-detail-note"><b>¿Qué significa este registro?</b><p>{{explicacionAuditoria(a)}}</p></div>
-              <div class="audit-detail-next"><button *ngIf="moduloParaAuditoria(a.ruta)" type="button" (click)="irAModuloDesdeAuditoria(a.ruta)">Abrir {{areaAuditoria(a.ruta)}} y comprobar datos →</button><button type="button" class="audit-close-detail" (click)="auditoriaDetalle=null">Cerrar detalle</button></div>
-            </aside>
-          </div>
         </section>
       </ng-container>
 
@@ -2706,15 +2683,45 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
         </app-admin-comunicacion>
       </ng-container>
 
+
+
+      </div>
+      <footer class="cf-global-footer">© Mallqui Gym 2026</footer>
+    </main>
+
+    <!-- Ventanas globales fuera de la zona con desplazamiento del dashboard. -->
+          <div class="audit-detail-overlay" *ngIf="auditoriaDetalle as a" (click)="auditoriaDetalle=null">
+            <aside class="audit-detail-panel" role="dialog" aria-modal="true" aria-labelledby="audit-detail-title" tabindex="-1" (keydown.escape)="auditoriaDetalle=null" (click)="$event.stopPropagation()">
+              <div class="audit-detail-head">
+                <div><span>REGISTRO REAL #{{a.id_auditoria || '—'}}</span><h3 id="audit-detail-title">{{descripcionAuditoria(a)}}</h3></div>
+                <button type="button" (click)="auditoriaDetalle=null" aria-label="Cerrar detalle">×</button>
+              </div>
+              <div class="audit-detail-grid">
+                <div><small>Fecha</small><b>{{fecha(a.fecha)}}</b></div>
+                <div><small>Respuesta de la API</small><b>{{estadoAuditoria(a.status)}} (HTTP {{a.status || 'sin código'}})</b></div>
+                <div><small>Usuario</small><b>{{a.usuario || a.id_usuario || 'Sistema'}}</b></div>
+                <div><small>Rol</small><b>{{a.rol || '-'}}</b></div>
+                <div><small>IP</small><code>{{a.ip || '-'}}</code></div>
+                <div><small>Operación</small><b>{{accionAuditoria(a.metodo)}}</b></div>
+                <div class="span-2"><small>Módulo relacionado</small><b>{{areaAuditoria(a.ruta)}}</b><code>{{a.ruta || '-'}}</code></div>
+              </div>
+              <div class="audit-detail-note" role="status">
+                <b>{{esErrorAuditoria(a.status) ? 'Esta solicitud reportó un error' : (a.metodo==='GET' ? 'Fue una consulta, no una modificación' : 'Laravel procesó la solicitud')}}</b>
+                <p>{{explicacionAuditoria(a)}}</p>
+              </div>
+              <div class="audit-detail-next">
+                <button type="button" (click)="investigarAuditoria(a)">Ver actividad relacionada en MySQL</button>
+                <button *ngIf="moduloParaAuditoria(a.ruta)" type="button" (click)="irAModuloDesdeAuditoria(a.ruta)">Abrir {{areaAuditoria(a.ruta)}}</button>
+                <button type="button" class="audit-close-detail" (click)="auditoriaDetalle=null">Cerrar</button>
+              </div>
+            </aside>
+          </div>
+
       <app-admin-cliente-ficha
         *ngIf="clienteFichaId"
         [clienteId]="clienteFichaId"
         (cerrar)="clienteFichaId=0">
       </app-admin-cliente-ficha>
-
-      </div>
-      <footer class="cf-global-footer">© Mallqui Gym 2026</footer>
-    </main>
   </div>
   `,
   styles: [`
@@ -4446,6 +4453,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   cerrarControlesConEscape():void{
     this.cerrarMenusMantis();
     this.personalizadorAbierto=false;
+    this.auditoriaDetalle=null;
   }
 
   restablecerAparienciaMantis():void{
@@ -6866,6 +6874,24 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     if(metodo==='GET')return 'Se consultaron datos de '+area+' y Laravel respondió correctamente. Este registro NO indica que alguien haya modificado ni guardado información.';
     if(['POST','PUT','PATCH','DELETE'].includes(metodo))return 'Se envió una operación de '+area+' y Laravel respondió correctamente. Para comprobar qué información quedó guardada, abre el módulo relacionado. La auditoría actual no almacena valores anteriores y posteriores.';
     return 'Laravel registró esta solicitud HTTP. Comprueba la información actual en el módulo relacionado.';
+  }
+  investigarAuditoria(a:any):void {
+    // El filtro se ejecuta en Laravel/MySQL, no sobre una lista de ejemplo.
+    // Agrupa rutas como api/clientes/12 y api/clientes/13 sin exponer datos del cuerpo.
+    const segmentos=String(a?.ruta||'').replace(/^\/?api\//i,'').split(/[?#]/)[0].split('/').filter(Boolean);
+    const recurso=segmentos[0]==='admin' && segmentos.length>1 ? segmentos[1] : segmentos[0];
+    if(!recurso){
+      this.auditoriaError='No se identificó una ruta para investigar.';
+      return;
+    }
+    this.auditoriaFiltros={...this.auditoriaFiltros,ruta:recurso};
+    this.auditoriaSoloImportantes=false;
+    this.auditoriaBusqueda='';
+    this.auditoriaMetodo='';
+    this.auditoriaEstado='';
+    this.auditoriaPagina=1;
+    this.auditoriaDetalle=null;
+    this.cargarAuditoria();
   }
   irAModuloDesdeAuditoria(ruta:any):void {
     const modulo=this.moduloParaAuditoria(ruta);
