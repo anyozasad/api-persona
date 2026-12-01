@@ -43,10 +43,13 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
         </section>
 
         <div class="module-window-title progress-window-title">
-          <div><span>RESUMEN DE ACTIVIDAD</span><h2>Tu panel de progreso</h2><p>Consulta cada indicador en una ventana independiente.</p></div>
+          <div><span>RESUMEN DE ACTIVIDAD</span><h2>Tu avance, fácil de entender</h2><p>Entrenamientos, minutos y asistencias guardados en el sistema.</p></div>
         </div>
 
-        <section class="client-progress-kpis">
+        <p class="progress-empty-guidance" *ngIf="!(progreso?.mes?.sesiones_casa || progreso?.mes?.asistencias_gimnasio || progreso?.mes?.minutos_entrenados)" role="status">
+           Aún no hay actividad registrada este mes. Cuando completes entrenamientos o asistencias, tu progreso aparecerá aquí.
+         </p>
+         <section class="client-progress-kpis">
           <article>
             <span>⚡</span>
             <small>ENTRENAMIENTOS</small>
@@ -366,7 +369,7 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
               <ng-template #agendaV4DiaVacio>
                 <div class="calendar-agenda-empty">
                   <span>✓</span>
-                  <b>Día disponible</b>
+                  <b>Sin actividades ese día</b>
                   <p>No tienes actividades ni recomendaciones para esta fecha.</p>
                 </div>
               </ng-template>
@@ -398,14 +401,14 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
             <header>
               <div>
                 <span>PRÓXIMAS FECHAS</span>
-                <h2>Agenda actualizada</h2>
-                <p>Reservas confirmadas, recomendaciones, rutina y vencimiento de membresía.</p>
+                <h2>Próximas actividades</h2>
+                <p>Desde hoy: reservas, clases sugeridas, rutinas y vencimientos. Usa Reservar o Detalle.</p>
               </div>
               <button type="button" (click)="cargarCalendario()">↻ Actualizar</button>
             </header>
 
-            <div class="calendar-v4-list" *ngIf="calendario.length; else emptyCalendarV4">
-              <article *ngFor="let e of calendario | slice:0:12" [class.recommended]="e.tipo==='recomendada'">
+            <div class="calendar-v4-list" *ngIf="eventosProximosCalendario.length; else emptyCalendarV4">
+              <article *ngFor="let e of eventosProximosCalendario" [class.recommended]="e.tipo==='recomendada'">
                 <div class="client-date-box">
                   <strong>{{diaNumero(e.fecha)}}</strong>
                   <small>{{mesCorto(e.fecha)}}</small>
@@ -1118,14 +1121,11 @@ export class ClienteExperienciaComponent implements OnInit, OnChanges, OnDestroy
     this.api.calendarioCliente().subscribe({
       next: r => {
         this.calendario = r || [];
-        const proximo = this.proximoEventoCalendario;
-        if (proximo?.fecha) {
-          const d = this.fechaLocal(proximo.fecha);
-          if (d) {
-            this.mesCalendario = new Date(d.getFullYear(), d.getMonth(), 1);
-            this.fechaAgenda = new Date(d.getFullYear(), d.getMonth(), d.getDate());
-          }
-        }
+        // Iniciar en el mes de hoy y no en el primer evento histórico.
+        const hoy = new Date();
+        this.mesCalendario = new Date(hoy.getFullYear(), hoy.getMonth(), 1);
+        this.fechaAgenda = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate());
+        this.eventoSeleccionado = null;
         this.cargando = false;
       },
       error: e => { this.error = this.mensajeError(e); this.cargando = false; }
@@ -1154,9 +1154,16 @@ export class ClienteExperienciaComponent implements OnInit, OnChanges, OnDestroy
         const da = this.fechaLocal(a?.fecha)?.getTime() || 0;
         const db = this.fechaLocal(b?.fecha)?.getTime() || 0;
         return da-db;
-      })[0] || this.calendario[0];
+      })[0] || null;
   }
 
+  get eventosProximosCalendario():any[] {
+    const hoy=new Date();hoy.setHours(0,0,0,0);
+    return [...this.calendario]
+      .filter((e:any)=>{const fecha=this.fechaLocal(e?.fecha);return !!fecha&&fecha.getTime()>=hoy.getTime();})
+      .sort((a:any,b:any)=>(this.fechaLocal(a?.fecha)?.getTime()||0)-(this.fechaLocal(b?.fecha)?.getTime()||0))
+      .slice(0,12);
+  }
   totalEventosTipo(tipo: string): number {
     return this.calendario.filter((e:any) => String(e?.tipo || '').toLowerCase() === tipo).length;
   }
