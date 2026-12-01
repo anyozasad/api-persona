@@ -186,3 +186,9 @@
   .member-page .mg-empty-compact{padding:18px!important}
 }
 @media(prefers-reduced-motion:reduce){.member-page .mg-guide-simple-action{transition:none}.member-page .mg-guide-simple-action:hover{transform:none}}
+
+.member-page .calendar-month-grid .calendar-v4-day.selected{
+  background:#416746!important;border:2px solid #b8e85a!important;
+  box-shadow:inset 0 0 0 1px rgba(184,232,90,.25)!important;
+}
+.member-page .calendar-month-grid .calendar-v4-day.selected>span{font-weight:950!important;color:#faffec!important}
