@@ -87,6 +87,39 @@ export class EntrenadorPanelComponent implements OnInit {
   get borradoresDeRutina(): number {
     return this.rutinas.filter(r => r?.estado === 'Inactivo').length;
   }
+  /** Resúmenes calculados únicamente a partir de las rutinas del entrenador. */
+  get rutinasActivas(): number {
+    return this.rutinas.filter(r => r?.estado === 'Activo').length;
+  }
+  get rutinasFinalizadas(): number {
+    return this.rutinas.filter(r => r?.estado === 'Finalizado').length;
+  }
+  get rutinasSeguimiento(): any[] {
+    return [...this.rutinas].sort((a,b)=>
+      Number(b?.id_rutina || 0)-Number(a?.id_rutina || 0)).slice(0,4);
+  }
+  porcentajeEstadoRutina(estado: 'Activo' | 'Inactivo' | 'Finalizado'): number {
+    if (!this.rutinas.length) return 0;
+    return Math.round(100*this.rutinas.filter(r=>r?.estado===estado).length/this.rutinas.length);
+  }
+  nombreSocioDeRutina(r: any): string {
+    const socio = r?.cliente || this.clientes.find(c=>Number(c.id_cliente)===Number(r?.id_cliente));
+    const nombre = this.nombre(socio);
+    return nombre !== '-' ? nombre : 'Socio asignado';
+  }
+  verRutinaDesdeInicio(r: any): void {
+    // Usa los mismos permisos y formularios del módulo Rutinas; no duplica operaciones.
+    if (r?.estado === 'Inactivo') {
+      this.seleccionarRutinaParaEjercicios(r);
+      return;
+    }
+    this.filtroRutinas = String(r?.nombre_rutina || '');
+    this.cambiar('rutinas');
+  }
+  get mostrarEstadoTranquilo(): boolean {
+    return !this.proximasClases.length && !this.sociosConSolicitud.length
+      && !this.erroresModulos.includes('clases') && !this.erroresModulos.includes('clientes');
+  }
   get clientesFiltrados(): any[] {
     const buscar = this.filtroClientes.trim().toLocaleLowerCase('es');
     return this.clientes.filter(c =>
