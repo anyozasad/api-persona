@@ -1799,4 +1799,51 @@ describe('AdminIntegradoComponent - pruebas funcionales del dashboard', () => {
     expect(component.ingresosMensualesDashboard()[0].total).toBe(0);
   });
 
+
+  it('auditoría interpreta consultas, solicitudes y fallos sin inventar modificaciones', () => {
+    component.auditorias=[
+      {id_auditoria:1,usuario:'admin',metodo:'GET',ruta:'api/configuracion',status:200,fecha:new Date().toISOString()},
+      {id_auditoria:2,usuario:'admin',metodo:'POST',ruta:'api/clientes',status:201,fecha:new Date().toISOString()},
+      {id_auditoria:3,usuario:'admin',metodo:'GET',ruta:'api/clientes',status:500,fecha:new Date().toISOString()}
+    ];
+    component.auditoriaBusqueda='';
+    component.auditoriaMetodo='';
+    component.auditoriaEstado='';
+    component.auditoriaSoloImportantes=true;
+    expect(component.auditoriasFiltradas.length).toBe(2);
+    expect(component.descripcionAuditoria(component.auditorias[0])).toBe('Consultó Configuración');
+    expect(component.explicacionAuditoria(component.auditorias[0])).toContain('NO indica');
+    expect(component.descripcionAuditoria(component.auditorias[1])).toContain('Socios');
+    expect(component.descripcionAuditoria(component.auditorias[2])).toContain('Falló la consulta');
+    component.auditoriaSoloImportantes=false;
+    expect(component.auditoriasFiltradas.length).toBe(3);
+  });
+
+  it('detalle de auditoría abre el módulo correcto para comprobar registros reales', () => {
+    const navegar=spyOn(component,'cambiarSegcion').and.stub();
+    component.auditoriaDetalle={id_auditoria:19};
+    expect(component.moduloParaAuditoria('api/configuracion')).toBe('configuracion');
+    expect(component.moduloParaAuditoria('api/soporte-clientes')).toBe('soporte');
+    expect(component.moduloParaAuditoria('api/rutinas')).toBe('rutinas');
+    component.irAModuloDesdeAuditoria('api/configuracion');
+    expect(component.auditoriaDetalle).toBeNull();
+    expect(navegar).toHaveBeenCalledWith('configuracion');
+  });
+
+  it('pedido real de soporte prepara venta sin cobrar ni descontar stock por sí solo', () => {
+    const navegar=spyOn(component,'cambiarSegcion').and.stub();
+    spyOn(component,'ok').and.stub();
+    component.ventaItems=[];
+    component.ventaForm={id_cliente:0,id_producto:0,cantidad:1};
+    component.atenderPedidoProducto({
+      id_cliente:7,id_soporte:52,asunto:'Pedido de producto #9 - Correas',
+      mensaje:'PEDIDO PARA RECEPCIÓN - Producto: Correas (ID 9). Cantidad: 2. Precio unitario: S/ 54.00.'
+    });
+    expect(component.ventaForm.id_cliente).toBe(7);
+    expect(component.ventaForm.id_producto).toBe(9);
+    expect(component.ventaForm.cantidad).toBe(2);
+    expect(component.ventaItems.length).toBe(0);
+    expect(navegar).toHaveBeenCalledWith('ventas');
+  });
+
 });
