@@ -116,6 +116,16 @@ export class EntrenadorPanelComponent implements OnInit {
       .sort((a,b)=>a.ordenProximo-b.ordenProximo)
       .slice(0,5);
   }
+  /** Solicitudes reales pendientes que el entrenador puede atender. */
+  get solicitudesRutinaPendientes(): number {
+    return this.clientes.filter(c => Boolean(c?.solicitud_rutina)).length;
+  }
+
+  /** Confirmar visualmente a qué socio pertenece el ejercicio que se creará. */
+  get rutinaParaEjercicio(): any | null {
+    return this.rutinas.find(r => Number(r.id_rutina) === Number(this.detalleForm.id_rutina || 0)) || null;
+  }
+
   get gestionRutinasBloqueada(): boolean {
     return this.cargando || this.guardandoRutina || this.guardandoEjercicio
       || Boolean(this.actualizandoReservaId) || this.hayErrorCritico
@@ -154,7 +164,15 @@ export class EntrenadorPanelComponent implements OnInit {
         // Conservar la última lectura válida: un 500 no significa que no haya datos.
         if (!errores.includes('resumen') && r?.resumen) this.resumen = r.resumen;
         if (!errores.includes('clientes') && Array.isArray(r?.clientes)) this.clientes = r.clientes;
-        if (!errores.includes('rutinas') && Array.isArray(r?.rutinas)) this.rutinas = r.rutinas;
+        if (!errores.includes('rutinas') && Array.isArray(r?.rutinas)) {
+          this.rutinas = r.rutinas;
+          // Una selección eliminada desde otra sesión no puede permanecer activa.
+          if (this.detalleForm.id_rutina && !this.rutinas.some(x =>
+              Number(x.id_rutina) === Number(this.detalleForm.id_rutina)
+              && x.estado !== 'Finalizado')) {
+            this.cancelarEdicionEjercicio();
+          }
+        }
         if (!errores.includes('clases') && Array.isArray(r?.clases)) this.clases = r.clases;
         if (!errores.includes('reservas') && Array.isArray(r?.reservas)) this.reservas = r.reservas;
         this.rutinaForm.id_entrenador = Number(this.resumen?.entrenador?.id_entrenador || 0);
@@ -186,6 +204,35 @@ export class EntrenadorPanelComponent implements OnInit {
     this.seccion = seccion;
     if (seccion === 'reservas') this.filtroClaseId = 0;
     this.error = '';
+  }
+
+  /**
+   * Atajo desde el historial, sin crear formularios duplicados:
+   * sólo la rutina propia, existente y no finalizada se puede editar.
+   */
+  seleccionarRutinaParaEjercicios(r: any): void {
+    if (!this.validarGestionRutinas()) return;
+    const id = Number(r?.id_rutina || 0);
+    const propia = this.rutinas.find(x =>
+      Number(x.id_rutina) === id
+      && Number(x.id_entrenador) === Number(this.resumen?.entrenador?.id_entrenador));
+    if (!propia || propia.estado === 'Finalizado') {
+      this.error = 'Esta rutina ya no se puede editar. Actualiza el historial y elige un borrador.';
+      return;
+    }
+    this.cancelarEdicionEjercicio(id);
+    this.cambiar('rutinas');
+    this.enfocarPasoEjercicio();
+  }
+
+  private enfocarPasoEjercicio(): void {
+    // Al cambiar de pantalla Angular primero debe renderizar el paso 2.
+    // En las pruebas unitarias sin HTML, no desplaza ni modifica el DOM.
+    setTimeout(() => {
+      document.getElementById('trainer-add-exercise')?.scrollIntoView({
+        behavior: 'smooth', block: 'start'
+      });
+    }, 0);
   }
 
   irAsistenciaClase(clase: any): void {
@@ -275,6 +322,7 @@ export class EntrenadorPanelComponent implements OnInit {
         if (id) this.detalleForm.id_rutina = id;
         this.ok(eraEdicion ? 'Cambios de la rutina guardados en MySQL' : 'Borrador guardado. Añade ejercicios y después activa la rutina para el socio.');
         this.cargar();
+        if (!eraEdicion && id) this.enfocarPasoEjercicio();
       },
       error: e => { this.guardandoRutina = false; this.error = this.err(e); }
     });
@@ -398,7 +446,8 @@ export class EntrenadorPanelComponent implements OnInit {
 
   editarEjercicio(d: any): void {
     if (!this.validarGestionRutinas()) return;
-    const rutina=this.rutinas.find(r=>Number(r.id_rutina)===Number(d?.id_rutina));
+    const rutina=this.rutinas.find(r=>Number(r.id_rutina)===Number(d?.id_rutina)
+      && Number(r.id_entrenador)===Number(this.resumen?.entrenador?.id_entrenador));
     if (!rutina || rutina.estado==='Finalizado') {
       this.error='No puedes editar ejercicios de una rutina finalizada o ajena.';
       return;
@@ -414,6 +463,7 @@ export class EntrenadorPanelComponent implements OnInit {
       observaciones: String(d?.observaciones || '')
     };
     this.cambiar('rutinas');
+    this.enfocarPasoEjercicio();
   }
 
   cancelarEdicionEjercicio(idRutina?: number): void {
