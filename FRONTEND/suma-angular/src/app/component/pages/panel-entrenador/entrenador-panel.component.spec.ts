@@ -305,6 +305,78 @@ describe('Portal Entrenador - funcionalidad real y acceso seguro', () => {
     component.filtroRutinas = 'fuerza';
     expect(component.rutinasFiltradas.length).toBe(1);
   });
+  it('permite localizar socios y filtrar solicitudes sin cambiar registros del servidor', () => {
+    const datos=respuesta();
+    api.cargarPortalEntrenador.and.returnValue(of({...datos,
+      clientes:[
+        {...datos.clientes[0],solicitud_rutina:{asunto:'Rutina para piernas'}},
+        {id_cliente:12,nombres:'Ana',apellidos:'López',dni:'87654321',estado:'Activo'}
+      ],
+      rutinas:[{...datos.rutinas[0],estado:'Activo'}]
+    }));
+    component.cargar();
+    expect(component.solicitudesRutinaPendientes).toBe(1);
+    expect(component.sociosConRutinaActiva).toBe(1);
+    component.filtroEstadoSocios='Pendientes';
+    expect(component.clientesFiltrados.map(c=>c.id_cliente)).toEqual([11]);
+    component.filtroClientes='87654321';
+    expect(component.clientesFiltrados).toEqual([]);
+    component.filtroEstadoSocios='Todos';
+    expect(component.clientesFiltrados.map(c=>c.id_cliente)).toEqual([12]);
+    expect(component.clientes.length).toBe(2);
+  });
+
+  it('filtra borradores, rutinas activas y finalizadas sin modificar sus estados', () => {
+    const datos=respuesta();
+    api.cargarPortalEntrenador.and.returnValue(of({...datos,
+      rutinas:[
+        {...datos.rutinas[0],estado:'Activo'},
+        {...datos.rutinas[0],id_rutina:31,nombre_rutina:'Piernas',estado:'Inactivo'},
+        {...datos.rutinas[0],id_rutina:32,nombre_rutina:'Movilidad',estado:'Finalizado'}
+      ]
+    }));
+    component.cargar();
+    component.filtroEstadoRutinas='Inactivo';
+    expect(component.rutinasFiltradas.map(r=>r.id_rutina)).toEqual([31]);
+    component.filtroEstadoRutinas='Finalizado';
+    expect(component.rutinasFiltradas.map(r=>r.id_rutina)).toEqual([32]);
+    component.filtroEstadoRutinas='Todas';
+    component.filtroRutinas='fuerza';
+    expect(component.rutinasFiltradas.map(r=>r.id_rutina)).toEqual([21]);
+    expect(component.rutinas.map(r=>r.estado)).toEqual(['Activo','Inactivo','Finalizado']);
+  });
+
+  it('resume reservas del filtro de clase sin confundirlas con las de otra clase', () => {
+    const datos=respuesta();
+    api.cargarPortalEntrenador.and.returnValue(of({...datos,
+      reservas:[
+        {...datos.reservas[0],id_clase:3,estado:'Reservada'},
+        {...datos.reservas[0],id_reserva:31,id_clase:3,estado:'Asistio'},
+        {...datos.reservas[0],id_reserva:32,id_clase:4,estado:'NoAsistio'},
+        {...datos.reservas[0],id_reserva:33,id_clase:4,estado:'Cancelada'}
+      ]
+    }));
+    component.cargar();
+    expect(component.reservasPendientes).toBe(1);
+    expect(component.reservasAsistidas).toBe(1);
+    expect(component.reservasNoAsistidas).toBe(1);
+    component.filtroClaseId=3;
+    expect(component.reservasPendientes).toBe(1);
+    expect(component.reservasAsistidas).toBe(1);
+    expect(component.reservasNoAsistidas).toBe(0);
+    component.filtroReservas='Asistio';
+    expect(component.reservasFiltradas.map(r=>r.id_reserva)).toEqual([31]);
+    expect(component.reservas.length).toBe(4);
+  });
+
+  it('la ocupación visual usa reservas y cupo reales y nunca sobrepasa 100 por ciento', () => {
+    expect(component.porcentajeOcupacionClase({cupo_maximo:20,reservas_activas:5})).toBe(25);
+    expect(component.porcentajeOcupacionClase({cupo_maximo:10,reservas_activas:20})).toBe(100);
+    expect(component.porcentajeOcupacionClase({cupo_maximo:0,reservas_activas:4})).toBe(0);
+    expect(component.porcentajeOcupacionClase({cupo_maximo:null,reservas_activas:8})).toBe(0);
+    expect(component.porcentajeOcupacionClase({cupo_maximo:20,reservas_activas:-3})).toBe(0);
+  });
+
   it('guarda rutinas nuevas como borrador para no quitar la rutina activa del socio', () => {
     api.crearRutina.and.returnValue(of({ id_rutina: 44, estado:'Inactivo' }));
     api.cargarPortalEntrenador.and.returnValue(of({
