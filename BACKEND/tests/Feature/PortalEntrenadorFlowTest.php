@@ -496,6 +496,34 @@ class PortalEntrenadorFlowTest extends TestCase
         $this->assertDatabaseHas('reservas', ['id_reserva' => 1, 'estado' => 'Reservada']);
     }
 
+    public function test_un_entrenador_no_mueve_el_ultimo_ejercicio_de_un_plan_publicado(): void
+    {
+        // Una petición manual no puede vaciar la rutina activa de un socio.
+        DB::table('rutinas')->insert([
+            'id_rutina' => 2,
+            'id_cliente' => 1,
+            'id_entrenador' => 1,
+            'nombre_rutina' => 'Borrador de piernas',
+            'fecha_inicio' => today()->toDateString(),
+            'estado' => 'Inactivo',
+        ]);
+
+        $this->putJson('/api/detalle-rutinas/1', [
+            'id_rutina' => 2,
+            'ejercicio' => 'Sentadilla movida',
+        ])->assertUnprocessable()->assertJsonValidationErrors(['id_rutina']);
+
+        $this->assertDatabaseHas('detalle_rutina', [
+            'id_detalle_rutina' => 1,
+            'id_rutina' => 1,
+            'ejercicio' => 'Sentadilla',
+        ]);
+        $this->assertDatabaseHas('rutinas', [
+            'id_rutina' => 1,
+            'estado' => 'Activo',
+        ]);
+    }
+
     public function test_no_se_puede_eliminar_el_unico_ejercicio_de_rutina_activa(): void
     {
         $this->deleteJson('/api/detalle-rutinas/1')
