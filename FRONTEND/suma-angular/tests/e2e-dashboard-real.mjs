@@ -1185,7 +1185,7 @@ try {
         'El portal debe usar la ficha creada por administración.');
       // Probar los botones del cliente como persona real, no solo el token.
       await clientePage.locator('.mallqui-apex-home').waitFor({timeout:25000});
-      const secciones=['Entrenar','Rutina','Clases','Membresía','Inicio'];
+      const secciones=['Entrenar','Mis rutinas','Clases','Membresía','Inicio'];
       const destinos=['casa','rutinas','clases','pagos','inicio'];
       for(let i=0;i<secciones.length;i++){
         await clientePage.locator('.mallqui-apex-menu').getByRole('button',{name:secciones[i],exact:true}).click();
