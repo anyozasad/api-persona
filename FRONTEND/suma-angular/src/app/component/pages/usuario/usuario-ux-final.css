@@ -1,42 +1,42 @@
-/* Mallqui Gym: No me hagas pensar — acciones claras, misma paleta verde de la portada. */
-.member-page .mallqui-products-home{border-radius:20px;overflow:hidden;border:1px solid rgba(171,220,101,.18)!important;background:#101a19!important;}
+/* Mallqui Gym: No me hagas pensar — acciones claras, la paleta roja del portal del socio. */
+.member-page .mallqui-products-home{border-radius:20px;overflow:hidden;border:1px solid rgba(255,89,113,.18)!important;background:#101a19!important;}
 .member-page .mallqui-products-home-head{align-items:center;padding:26px!important;}
-.member-page .mallqui-products-home-head>div:first-child>span{font-size:11px!important;color:#b8e85a!important;letter-spacing:.09em!important;}
+.member-page .mallqui-products-home-head>div:first-child>span{font-size:11px!important;color:#ff5971!important;letter-spacing:.09em!important;}
 .member-page .mallqui-products-home-head h3{font-size:clamp(25px,2.5vw,33px)!important;line-height:1.25!important;margin:8px 0!important;}
-.member-page .mallqui-products-home-head p{color:#c1d1cd!important;font-size:15px!important;line-height:1.6!important;max-width:730px;}
+.member-page .mallqui-products-home-head p{color:#e5d6dc!important;font-size:15px!important;line-height:1.6!important;max-width:730px;}
 .member-page .mallqui-products-home-meta{min-width:100px;}
-.member-page .mallqui-products-home-meta b{font-size:31px!important;color:#b8e85a!important;}
-.member-page .mallqui-products-home-meta span{font-size:11px!important;color:#b6c8c4!important;}
+.member-page .mallqui-products-home-meta b{font-size:31px!important;color:#ff5971!important;}
+.member-page .mallqui-products-home-meta span{font-size:11px!important;color:#d6c7cd!important;}
 .member-page .mallqui-products-home-grid{gap:14px!important;padding:16px!important;}
 .member-page .mallqui-products-home-grid article.mallqui-product-purchase-card{
  display:flex!important;flex-direction:column!important;min-height:370px!important;
- border:1px solid rgba(167,202,167,.18)!important;border-radius:15px!important;
+ border:1px solid rgba(226,141,158,.18)!important;border-radius:15px!important;
  padding:16px!important;background:#192423!important;box-sizing:border-box;
 }
 .member-page .mallqui-product-home-media{height:160px!important;margin:0 0 15px!important;border-radius:11px!important;background:#101716!important;}
 .member-page .mallqui-product-home-copy{display:flex;flex:1;flex-direction:column;}
-.member-page .mallqui-product-home-copy>span{color:#b8e85a!important;font-size:11px!important;line-height:1.3;}
+.member-page .mallqui-product-home-copy>span{color:#ff5971!important;font-size:11px!important;line-height:1.3;}
 .member-page .mallqui-product-home-copy h4{font-size:17px!important;line-height:1.4!important;margin:8px 0 6px!important;min-height:0;}
-.member-page .mallqui-product-home-copy p{min-height:0!important;color:#b6c6c3!important;font-size:13px!important;line-height:1.55!important;margin:0 0 12px!important;}
+.member-page .mallqui-product-home-copy p{min-height:0!important;color:#d9cbd0!important;font-size:13px!important;line-height:1.55!important;margin:0 0 12px!important;}
 .member-page .mallqui-product-home-copy>div{margin-top:auto!important;padding:12px 0!important;display:flex!important;align-items:center!important;flex-wrap:wrap;gap:7px;}
 .member-page .mallqui-product-home-copy>div b{font-size:20px!important;color:#fff!important;}
 .member-page .mallqui-product-home-copy>div small{font-size:12px!important;color:#c0d0cd!important;line-height:1.4!important;text-align:left!important;}
-.member-page .mallqui-product-home-status{font-size:10px!important;border-radius:10px!important;color:#b8e85a!important;border-color:#426445!important;top:23px!important;right:23px!important;}
+.member-page .mallqui-product-home-status{font-size:10px!important;border-radius:10px!important;color:#ff5971!important;border-color:#426445!important;top:23px!important;right:23px!important;}
 .member-page .mallqui-product-home-status.sin-stock{color:#ffcb88!important;}
-.member-page .mallqui-product-order-button{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:5px;padding:14px 16px;min-height:48px;width:100%;border:0;border-radius:11px;font-size:15px;font-weight:800;background:#b6e45e;color:#12201c;cursor:pointer;transition:filter .15s,transform .15s;}
+.member-page .mallqui-product-order-button{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:5px;padding:14px 16px;min-height:48px;width:100%;border:0;border-radius:11px;font-size:15px;font-weight:800;background:#ff5971;color:#12201c;cursor:pointer;transition:filter .15s,transform .15s;}
 .member-page .mallqui-product-order-button:hover:not(:disabled){filter:brightness(1.06);transform:translateY(-1px);}
 .member-page .mallqui-product-order-button:disabled{cursor:not-allowed;background:#53605a;color:#d6dbd8;}
 .member-page .mallqui-product-order-button:focus-visible{outline:3px solid #fff;outline-offset:2px;}
 .member-page .mallqui-products-home-foot{padding:16px 24px!important;gap:15px!important;}
-.member-page .mallqui-products-home-foot>span{font-size:13px!important;color:#b6c6c3!important;}
-.member-page .mallqui-products-home-foot button{border-radius:10px;min-height:43px!important;font-size:14px!important;padding:10px 16px!important;color:#b8e85a!important;border-color:#57764a!important;}
-.member-page .mallqui-products-home-foot button b{color:#b8e85a!important;}
+.member-page .mallqui-products-home-foot>span{font-size:13px!important;color:#d9cbd0!important;}
+.member-page .mallqui-products-home-foot button{border-radius:10px;min-height:43px!important;font-size:14px!important;padding:10px 16px!important;color:#ff5971!important;border-color:#57764a!important;}
+.member-page .mallqui-products-home-foot button b{color:#ff5971!important;}
 .member-page .mallqui-products-home-empty b{font-size:18px!important;}
 .member-page .mallqui-products-home-empty p{font-size:14px!important;color:#becfca!important;}
 .member-page .mallqui-order-overlay{position:fixed;inset:0;z-index:20000;display:flex;align-items:center;justify-content:center;padding:18px;box-sizing:border-box;background:rgba(2,8,9,.78);}
 .member-page .mallqui-order-dialog{width:min(100%,530px);max-height:min(90vh,840px);overflow:auto;border:1px solid rgba(183,232,90,.28);border-radius:20px;padding:25px;background:#172422;box-shadow:0 22px 80px rgba(0,0,0,.48);box-sizing:border-box;color:#fff;}
 .member-page .mallqui-order-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;border-bottom:1px solid #34463e;padding-bottom:17px;margin-bottom:17px;}
-.member-page .mallqui-order-heading span{color:#b8e85a;font-size:12px;letter-spacing:.09em;font-weight:800;}
+.member-page .mallqui-order-heading span{color:#ff5971;font-size:12px;letter-spacing:.09em;font-weight:800;}
 .member-page .mallqui-order-heading h3{margin:5px 0 0;font-size:26px;color:#fff;}
 .member-page .mallqui-order-heading button{width:38px;height:38px;border:1px solid #52635d;border-radius:9px;background:#24322e;color:white;font-size:27px;cursor:pointer;}
 .member-page .mallqui-order-product{display:flex;gap:16px;align-items:center;}
@@ -44,28 +44,28 @@
 .member-page .mallqui-order-product div{display:grid;gap:7px;min-width:0;}
 .member-page .mallqui-order-product b{font-size:18px;line-height:1.3;}
 .member-page .mallqui-order-product small{color:#bdd0c7;font-size:13px;}
-.member-page .mallqui-order-product strong{font-size:19px;color:#b8e85a;}
+.member-page .mallqui-order-product strong{font-size:19px;color:#ff5971;}
 .member-page .mallqui-order-details>label{display:block;margin:22px 0 12px;font-size:15px;font-weight:750;}
 .member-page .mallqui-order-quantity{display:flex;align-items:center;gap:8px;}
-.member-page .mallqui-order-quantity button{width:46px;height:46px;background:#263833;border:1px solid #647b62;border-radius:10px;color:#e0f8b9;font-size:25px;cursor:pointer;}
+.member-page .mallqui-order-quantity button{width:46px;height:46px;background:#263833;border:1px solid #647b62;border-radius:10px;color:#ffbac7;font-size:25px;cursor:pointer;}
 .member-page .mallqui-order-quantity input{width:96px;height:46px;box-sizing:border-box;border:1px solid #647b62;border-radius:9px;color:#fff;background:#101a18;text-align:center;font-size:20px;}
 .member-page .mallqui-order-quantity button:disabled{opacity:.35;cursor:not-allowed;}
 .member-page .mallqui-order-total{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:18px 0 12px;padding:15px;border-radius:10px;background:#263730;}
 .member-page .mallqui-order-total span{color:#c9d8cf;font-size:15px;}
-.member-page .mallqui-order-total strong{color:#b8e85a;font-size:26px;}
+.member-page .mallqui-order-total strong{color:#ff5971;font-size:26px;}
 .member-page .mallqui-order-note{font-size:13px;line-height:1.55;color:#d5e3dd;}
 .member-page .mallqui-order-error{background:#402429;border:1px solid #ad4551;border-radius:9px;padding:12px;color:#ffe3e6;font-size:14px;}
 .member-page .mallqui-order-buttons{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-top:22px;}
 .member-page .mallqui-order-buttons button{min-height:47px;border-radius:11px;padding:12px 18px;font-size:14px;font-weight:800;cursor:pointer;}
 .member-page .mallqui-order-cancel{background:#24332f;border:1px solid #63746b;color:#fff;}
-.member-page .mallqui-order-confirm{background:#b6e45e;border:0;color:#17251b;}
+.member-page .mallqui-order-confirm{background:#ff5971;border:0;color:#241b22;}
 .member-page .mallqui-order-confirm:disabled{opacity:.5;cursor:not-allowed;}
 .member-page .mallqui-order-success{text-align:left;}
-.member-page .mallqui-order-success>span{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:#b6e45e;color:#142214;font-size:27px;}
+.member-page .mallqui-order-success>span{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:#ff5971;color:#241b20;font-size:27px;}
 .member-page .mallqui-order-success h4{font-size:23px;margin:13px 0 6px;}
 .member-page .mallqui-order-success p{color:#c5d7cd;font-size:15px;line-height:1.5;}
 /* Continuidad visual del recorrido Entrenar → Rutina → Progreso */
-.member-page .train-ux-stepbar .train-steps-heading{font-size:20px!important;color:#f3f9ed!important;}
+.member-page .train-ux-stepbar .train-steps-heading{font-size:20px!important;color:#fff0f2!important;}
 .member-page .train-ux-stepbar .train-step b{font-size:16px!important;}
 .member-page .train-ux-stepbar .train-step p{font-size:14px!important;line-height:1.45;}
 .member-page .empty-routines-panel{border-color:rgba(183,232,90,.28)!important;}
@@ -87,54 +87,54 @@
 @media(prefers-reduced-motion:reduce){.member-page .mallqui-product-order-button{transition:none!important;transform:none!important}}
 
 /* Calendario unificado: fondo oscuro, números claramente visibles, acentos verde lima. */
-.member-page .calendar-v4{color:#f5faef}
-.member-page .calendar-v4-head,.member-page .calendar-v4-copy,.member-page .calendar-v4-next{background:#172723!important;border-color:#42604b!important;color:#f5faef!important}
-.member-page .calendar-v4-copy>span,.member-page .calendar-v4-next>small{color:#b8e85a!important}
+.member-page .calendar-v4{color:#fff0f2}
+.member-page .calendar-v4-head,.member-page .calendar-v4-copy,.member-page .calendar-v4-next{background:#172723!important;border-color:#42604b!important;color:#fff0f2!important}
+.member-page .calendar-v4-copy>span,.member-page .calendar-v4-next>small{color:#ff5971!important}
 .member-page .calendar-v4-copy p,.member-page .calendar-v4-next-copy p{color:#c7d6ca!important;font-size:15px!important;line-height:1.55}
-.member-page .calendar-v4-primary,.member-page .calendar-v4-next-copy button,.member-page .calendar-v4-list article.recommended>button{background:#b8e85a!important;color:#1b2b1c!important;border-color:#b8e85a!important;min-height:42px!important;font-size:14px!important;border-radius:9px}
-.member-page .calendar-v4-secondary,.member-page .calendar-v4-nav button,.member-page .calendar-v4-upcoming>header>button{color:#eff9e7!important;background:#284036!important;border:1px solid #627c63!important;border-radius:8px!important;min-height:42px;font-size:14px!important}
-.member-page .calendar-v4-month,.member-page .calendar-v4-agenda,.member-page .calendar-v4-upcoming,.member-page .calendar-v4-recommended{background:#192823!important;color:#f6f9ef!important;border:1px solid #446148!important;border-radius:15px;min-width:0}
-.member-page .calendar-v4-month>header span,.member-page .calendar-v4-agenda>header span,.member-page .calendar-v4-upcoming>header span,.member-page .calendar-v4-recommended>header span{color:#b8e85a!important}
+.member-page .calendar-v4-primary,.member-page .calendar-v4-next-copy button,.member-page .calendar-v4-list article.recommended>button{background:#ff5971!important;color:#292027!important;border-color:#ff5971!important;min-height:42px!important;font-size:14px!important;border-radius:9px}
+.member-page .calendar-v4-secondary,.member-page .calendar-v4-nav button,.member-page .calendar-v4-upcoming>header>button{color:#fff0f2!important;background:#402831!important;border:1px solid #627c63!important;border-radius:8px!important;min-height:42px;font-size:14px!important}
+.member-page .calendar-v4-month,.member-page .calendar-v4-agenda,.member-page .calendar-v4-upcoming,.member-page .calendar-v4-recommended{background:#192823!important;color:#f6f9ef!important;border:1px solid #704751!important;border-radius:15px;min-width:0}
+.member-page .calendar-v4-month>header span,.member-page .calendar-v4-agenda>header span,.member-page .calendar-v4-upcoming>header span,.member-page .calendar-v4-recommended>header span{color:#ff5971!important}
 .member-page .calendar-v4-month>header h2,.member-page .calendar-v4-agenda>header h2,.member-page .calendar-v4-upcoming>header h2,.member-page .calendar-v4-recommended>header h2{color:#fff!important;font-size:24px!important}
-.member-page .calendar-v4-month>header,.member-page .calendar-v4-agenda>header,.member-page .calendar-v4-upcoming>header{border-color:#49604d!important}
+.member-page .calendar-v4-month>header,.member-page .calendar-v4-agenda>header,.member-page .calendar-v4-upcoming>header{border-color:#6b4650!important}
 .member-page .calendar-v4-upcoming>header p,.member-page .calendar-v4-recommended>header p{color:#c6d9ca!important;font-size:15px!important;line-height:1.5}
 .member-page .calendar-week-head span{color:#e5f3df!important;font-size:13px!important;font-weight:850}
 .member-page .calendar-month-grid .calendar-v4-day{background:#243a30!important;border:1px solid #527053!important;min-height:72px!important;border-radius:8px!important;color:#f6faef!important;transition:background-color .15s}
 .member-page .calendar-month-grid .calendar-v4-day>span{color:#f7fbee!important;font-size:15px!important;font-weight:750!important;opacity:1!important}
 .member-page .calendar-month-grid .calendar-v4-day.outside{opacity:.48!important}
-.member-page .calendar-month-grid .calendar-v4-day.today{background:#375c38!important;border-color:#b8e85a!important}
-.member-page .calendar-month-grid .calendar-v4-day.today>span{background:#b8e85a!important;color:#17301c!important}
+.member-page .calendar-month-grid .calendar-v4-day.today{background:#375c38!important;border-color:#ff5971!important}
+.member-page .calendar-month-grid .calendar-v4-day.today>span{background:#ff5971!important;color:#17301c!important}
 .member-page .calendar-month-grid .calendar-v4-day.has-events{border-color:#a1cf70!important}
 .member-page .calendar-month-grid .calendar-v4-day:hover{background:#375740!important}
-.member-page .calendar-month-grid .calendar-v4-day:focus-visible{outline:3px solid #b8e85a;outline-offset:1px}
+.member-page .calendar-month-grid .calendar-v4-day:focus-visible{outline:3px solid #ff5971;outline-offset:1px}
 .member-page .calendar-v4-legend{color:#e3eede!important;font-size:14px!important}
-.member-page .calendar-v4-legend i.home,.member-page .calendar-day-dots i.home{background:#b8e85a!important}
-.member-page .calendar-v4-agenda>header>b{background:#b8e85a!important;color:#1c3222!important}
+.member-page .calendar-v4-legend i.home,.member-page .calendar-day-dots i.home{background:#ff5971!important}
+.member-page .calendar-v4-agenda>header>b{background:#ff5971!important;color:#1c3222!important}
 .member-page .calendar-agenda-list button{border-color:#4c6852!important;border-radius:10px!important;background:#24372e!important}
 .member-page .calendar-agenda-list button b,.member-page .calendar-agenda-list button small{color:#f2faed!important;font-size:14px!important}
 .member-page .calendar-agenda-list button p{color:#c0d5c9!important;font-size:13px!important;line-height:1.5}
-.member-page .calendar-agenda-empty{background:#273f30!important;color:#f2f8ee!important;border-radius:11px!important}
+.member-page .calendar-agenda-empty{background:#273f30!important;color:#fff0f3!important;border-radius:11px!important}
 .member-page .calendar-agenda-empty b{color:#f3faeb!important;font-size:17px!important}
 .member-page .calendar-agenda-empty p{color:#d1e2d3!important;font-size:14px!important;line-height:1.5}
 .member-page .calendar-v4-list article{border-color:#3c5845!important;grid-template-columns:64px minmax(0,1fr) 85px 110px!important;padding:15px 10px!important;gap:14px!important}
 .member-page .calendar-v4-list article.recommended{background:#26372e!important}
-.member-page .calendar-v4-list-copy small{color:#b8e85a!important;font-size:12px!important}
-.member-page .calendar-v4-list-copy b{color:#f2f9ed!important;font-size:16px!important;line-height:1.4}
+.member-page .calendar-v4-list-copy small{color:#ff5971!important;font-size:12px!important}
+.member-page .calendar-v4-list-copy b{color:#fff0f2!important;font-size:16px!important;line-height:1.4}
 .member-page .calendar-v4-list-copy p{color:#bdcfc5!important;font-size:13px!important;line-height:1.5}
 .member-page .calendar-v4-list-copy em{color:#d3e89f!important;font-size:13px!important}
 .member-page .calendar-v4-list article>button{min-height:44px!important;font-size:13px!important;color:#f0f8e9!important;background:#294338!important;border:1px solid #617d60!important;border-radius:9px!important}
-.member-page .calendar-v4-list article.recommended>button{background:#b8e85a!important;color:#20341d!important;border-color:#b8e85a!important}
+.member-page .calendar-v4-list article.recommended>button{background:#ff5971!important;color:#20341d!important;border-color:#ff5971!important}
 .member-page .calendar-v4-list .client-event-day{color:#e0eee1!important;font-size:13px!important}
-.member-page .calendar-v4-recommend-grid article,.member-page .calendar-v4-stats article{background:#24382e!important;color:#f2f9ed!important;border-color:#4c6c51!important}
+.member-page .calendar-v4-recommend-grid article,.member-page .calendar-v4-stats article{background:#24382e!important;color:#fff0f2!important;border-color:#4c6c51!important}
 .member-page .calendar-v4-recommend-grid article h3,.member-page .calendar-v4-stats b{color:#f5faed!important}
 .member-page .calendar-v4-recommend-grid article p,.member-page .calendar-v4-stats p{color:#c8dacb!important;font-size:13px!important}
-.member-page .calendar-v4-recommend-grid article>button{background:#b8e85a!important;color:#21371c!important;font-size:14px!important;min-height:42px!important}
+.member-page .calendar-v4-recommend-grid article>button{background:#ff5971!important;color:#21371c!important;font-size:14px!important;min-height:42px!important}
 .member-page .progress-empty-guidance{margin:14px 0 20px;padding:18px;border:1px solid #5b754f;border-radius:12px;background:#233d2d;color:#f0f9e9;font-size:15px;line-height:1.6}
 @media(max-width:750px){.member-page .calendar-v4-list article{grid-template-columns:52px minmax(0,1fr)!important}.member-page .calendar-v4-list article>button{grid-column:2;justify-self:start}.member-page .calendar-v4-list .client-event-day{display:none}}
 @media(max-width:600px){.member-page .calendar-month-grid .calendar-v4-day{min-height:55px!important}.member-page .calendar-month-grid .calendar-v4-day>span{font-size:12px!important}}
 
 .member-page .mg-routine-next-tip{margin:14px 0 20px;padding:18px;border-radius:12px;border:1px solid rgba(181,230,93,.28);background:#263b30;color:#edf9e8}
-.member-page .mg-routine-next-tip strong{display:block;font-size:17px;line-height:1.4;color:#b8e85a}
+.member-page .mg-routine-next-tip strong{display:block;font-size:17px;line-height:1.4;color:#ff5971}
 .member-page .mg-routine-next-tip p{font-size:14px;line-height:1.65;color:#d3e3d2;margin:8px 0 0}
 .member-page .mg-support-first-time{margin:20px 0;padding:17px 20px;border:1px solid #52734a;border-radius:12px;color:#e5f3df;background:#294434;font-size:15px;line-height:1.6}
 .member-page .training-profile-guide,.member-page .membership-unlocked-panel,.member-page .train-more-steps{margin-top:14px!important}
@@ -150,16 +150,16 @@
   background:linear-gradient(115deg,#1a3026 0%,#17271f 60%,#172321 100%);
   color:#f6f9ed;box-sizing:border-box;box-shadow:0 8px 30px rgba(0,0,0,.11)
 }
-.member-page .mg-guide-simple-kicker{display:block;color:#b8e85a;font-size:12px;font-weight:850;letter-spacing:.09em}
+.member-page .mg-guide-simple-kicker{display:block;color:#ff5971;font-size:12px;font-weight:850;letter-spacing:.09em}
 .member-page .mg-guide-simple-main h2{margin:8px 0;font-size:clamp(22px,2.5vw,29px);line-height:1.25;color:#fff;letter-spacing:-.025em}
 .member-page .mg-guide-simple-main p{margin:0 0 17px;color:#d0ded1;font-size:15px;line-height:1.65;max-width:650px}
-.member-page .mg-guide-simple-action{display:inline-flex;align-items:center;justify-content:space-between;gap:26px;min-height:48px;max-width:100%;padding:12px 18px;background:#b8e85a;color:#16251d;border:0;border-radius:11px;font-size:15px;font-weight:850;cursor:pointer;text-align:left;transition:transform .15s,background .15s}
+.member-page .mg-guide-simple-action{display:inline-flex;align-items:center;justify-content:space-between;gap:26px;min-height:48px;max-width:100%;padding:12px 18px;background:#ff5971;color:#16251d;border:0;border-radius:11px;font-size:15px;font-weight:850;cursor:pointer;text-align:left;transition:transform .15s,background .15s}
 .member-page .mg-guide-simple-action:hover{background:#c5ef79;transform:translateY(-1px)}
 .member-page .mg-guide-simple-action:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .member-page .mg-guide-simple-status{display:grid;gap:9px}
 .member-page .mg-guide-simple-status>div{display:flex;gap:13px;align-items:center;min-height:62px;padding:11px 13px;border:1px solid #3b5145;border-radius:11px;background:#24372e;box-sizing:border-box}
 .member-page .mg-guide-simple-status>div>span{display:grid;place-items:center;flex:0 0 33px;width:33px;height:33px;border-radius:50%;border:1px solid #688368;background:#33463a;color:#fff;font-size:16px;font-weight:850}
-.member-page .mg-guide-simple-status>div.done>span{background:#b8e85a;border-color:#b8e85a;color:#17301b}
+.member-page .mg-guide-simple-status>div.done>span{background:#ff5971;border-color:#ff5971;color:#17301b}
 .member-page .mg-guide-simple-status p{display:grid;gap:4px;min-width:0;margin:0}
 .member-page .mg-guide-simple-status b{font-size:15px;color:#f7fbf5;line-height:1.25}
 .member-page .mg-guide-simple-status small{font-size:13px;color:#c6d6cb;line-height:1.3}
@@ -167,7 +167,7 @@
 .member-page .mg-empty-compact{min-height:0!important;margin-bottom:20px!important;padding:24px!important}
 .member-page .mg-empty-compact .empty-state-icon{width:50px;height:50px}
 .member-page .mg-empty-compact p{font-size:15px!important;line-height:1.55!important}
-.member-page .mg-go-train{display:block;width:max-content;max-width:100%;min-height:44px;margin-top:13px;padding:10px 16px;border:0;border-radius:9px;background:#b8e85a;color:#192d1a;font-size:14px;font-weight:850;cursor:pointer}
+.member-page .mg-go-train{display:block;width:max-content;max-width:100%;min-height:44px;margin-top:13px;padding:10px 16px;border:0;border-radius:9px;background:#ff5971;color:#192d1a;font-size:14px;font-weight:850;cursor:pointer}
 .member-page .mg-go-train:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .member-page .mallqui-apex-actions .apex-primary,.member-page .mallqui-apex-actions .apex-secondary{min-height:48px!important;font-size:15px!important;line-height:1.4!important}
 @media(max-width:950px){
@@ -188,7 +188,7 @@
 @media(prefers-reduced-motion:reduce){.member-page .mg-guide-simple-action{transition:none}.member-page .mg-guide-simple-action:hover{transform:none}}
 
 .member-page .calendar-month-grid .calendar-v4-day.selected{
-  background:#416746!important;border:2px solid #b8e85a!important;
-  box-shadow:inset 0 0 0 1px rgba(184,232,90,.25)!important;
+  background:#416746!important;border:2px solid #ff5971!important;
+  box-shadow:inset 0 0 0 1px rgba(255,89,113,.25)!important;
 }
 .member-page .calendar-month-grid .calendar-v4-day.selected>span{font-weight:950!important;color:#faffec!important}
