@@ -250,3 +250,7 @@ button:disabled{opacity:.55;cursor:not-allowed!important}
 .trainer-page .trainer-table-wrap td[data-label='DNI']{white-space:nowrap}
 .trainer-page .trainer-table-wrap td[data-label='Socio'] strong{overflow-wrap:break-word;word-break:normal}
 @media(max-width:720px){.trainer-page .trainer-table-wrap td[data-label='DNI']{white-space:normal}}
+
+/* El segundo paso solo se completa después de guardar en MySQL. */
+.trainer-page .trainer-step-hint{margin:0 0 4px;background:#f4faec;border-color:#cfe2bd}
+.trainer-page .trainer-card form :is(input,textarea):disabled{background:#f2f5ee;color:#657468;opacity:.75}
