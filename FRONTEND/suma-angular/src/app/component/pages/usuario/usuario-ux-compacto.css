@@ -65,14 +65,14 @@
 .member-page .member-wellbeing-page .mallqui-wellbeing-grid>article>button{background:#b8e85a!important;color:#183022!important;border:0!important;border-radius:10px!important;min-height:46px!important;font-size:14px!important;font-weight:800!important}
 .member-page .member-wellbeing-page .mallqui-wellbeing-note{background:#203329!important;color:#e3eee4!important;border-color:#638457!important}
 .member-page .member-wellbeing-page .mallqui-wellbeing-note>span{color:var(--mg-ux-lime)!important}
-.member-page .train-ux-hero.no-routine{grid-template-columns:minmax(0,1fr)!important}
-.member-page .train-ux-hero.no-routine .train-ux-copy{max-width:none!important}
+.member-page .train-ux-intro.no-routine{grid-template-columns:minmax(0,1fr)!important}
+.member-page .train-ux-intro.no-routine .train-ux-copy{max-width:none!important}
 .member-page .mg-training-pending{margin-top:18px;padding:18px 20px;border:1px solid #6c8d57;background:#264032;border-radius:12px;color:#f2f8ee}
 .member-page .mg-training-pending strong{font-size:18px;line-height:1.4;color:var(--mg-ux-lime)}
 .member-page .mg-training-pending p{font-size:15px;line-height:1.6;color:#d6e2d6;margin:7px 0 0}
-.member-page .train-ux-hero.no-routine .train-ux-primary{font-size:16px!important;min-height:64px!important;background:var(--mg-ux-lime)!important;color:#14271b!important;border-color:var(--mg-ux-lime)!important}
-.member-page .train-ux-hero.no-routine .train-ux-primary b,.member-page .train-ux-hero.no-routine .train-ux-primary small{color:#172b1b!important}
-.member-page .train-ux-hero.no-routine .train-ux-actions{grid-template-columns:minmax(0,1fr)!important}
+.member-page .train-ux-intro.no-routine .train-ux-primary{font-size:16px!important;min-height:64px!important;background:var(--mg-ux-lime)!important;color:#14271b!important;border-color:var(--mg-ux-lime)!important}
+.member-page .train-ux-intro.no-routine .train-ux-primary b,.member-page .train-ux-intro.no-routine .train-ux-primary small{color:#172b1b!important}
+.member-page .train-ux-intro.no-routine .train-ux-actions{grid-template-columns:minmax(0,1fr)!important}
 .member-page .client-extra-shell.mg-progress-no-activity .progress-portal-head,
 .member-page .client-extra-shell.mg-progress-no-activity .client-progress-kpis,
 .member-page .client-extra-shell.mg-progress-no-activity .client-goal-card,
@@ -81,8 +81,8 @@
 .member-page .client-extra-shell.mg-progress-no-activity .progress-empty-guidance strong{display:block;font-size:clamp(23px,2.5vw,32px);line-height:1.3;margin-bottom:12px;color:#fff}
 .member-page .client-extra-shell.mg-progress-no-activity .progress-empty-guidance .mg-go-train{display:inline-flex;margin-top:20px;align-items:center}
 .member-page .client-extra-shell.mg-progress-no-activity .mg-progress-alternative{display:inline-flex;min-height:44px;align-items:center;margin:12px 0 0 10px;padding:10px 16px;border-radius:9px;color:#d4eed0;background:#31483b;border:1px solid #668562;font-size:14px;font-weight:750;cursor:pointer}
-.member-page .classes-live-hero.mg-class-simple .classes-live-insights{display:none!important}
-.member-page .classes-live-hero.mg-class-simple{grid-template-columns:1fr!important}
+.member-page .classes-live-head .classes-live-insights{display:none!important}
+.member-page .classes-live-head{grid-template-columns:1fr!important}
 .member-page .classes-live-card-bottom button{background:var(--mg-ux-lime)!important;color:#1b2e1c!important;border-color:var(--mg-ux-lime)!important}
 .member-page .membership-checkout-card .card-title-block>p{font-size:15px!important;color:#cbdaca!important;line-height:1.5!important}
 .member-page .membership-checkout-layout .membership-checkout-card{min-width:0}
@@ -90,3 +90,33 @@
 @media(max-width:1140px){.member-page .mg-home-shortcuts-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.member-page .member-shop-page .mallqui-products-home-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.member-page .member-wellbeing-page .mallqui-wellbeing-grid,.member-page .member-wellbeing-page .mallqui-focus-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:700px){.member-page .mg-home-shortcuts{margin:14px;padding:19px}.member-page .mg-home-shortcuts-grid{grid-template-columns:1fr}.member-page .mg-home-shortcuts-grid>button{min-height:104px}.member-page .mg-subpage-heading{flex-direction:column;align-items:flex-start;padding:19px}.member-page .member-shop-page .mallqui-products-home-grid,.member-page .member-wellbeing-page .mallqui-wellbeing-grid,.member-page .member-wellbeing-page .mallqui-focus-grid{grid-template-columns:minmax(0,1fr)!important}.member-page .mg-shop-search{padding:15px}.member-page .member-wellbeing-page .mallqui-wellbeing-head{flex-direction:column}.member-page .client-extra-shell.mg-progress-no-activity .progress-empty-guidance{padding:23px!important}.member-page .client-extra-shell.mg-progress-no-activity .mg-progress-alternative{margin:12px 0 0}.member-page .mallqui-order-dialog{max-height:calc(100dvh - 32px)!important}.member-page .mallqui-order-overlay{padding:16px!important}}
 @media(prefers-reduced-motion:reduce){.member-page .mg-home-shortcuts-grid>button{transition:none!important}}
+
+/* Entrenar: cuando falta la rutina solo se muestra el estado y qué hacer. */
+.member-page .train-ux-intro.no-routine .train-ux-copy-card{max-width:none!important;min-width:0}
+.member-page .train-ux-intro.no-routine{grid-template-columns:minmax(0,1fr)!important}
+.member-page .train-ux-intro.no-routine .train-gym-statusbar{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.member-page .train-ux-intro.no-routine .train-ux-secondary{display:none!important}
+.member-page .train-ux-intro.no-routine .train-ux-primary{background:#b8e85a!important;border-color:#b8e85a!important;color:#182a1c!important}
+.member-page .train-ux-intro.no-routine .train-ux-primary b,.member-page .train-ux-intro.no-routine .train-ux-primary small{color:#14281a!important}
+.member-page .classes-live-head{grid-template-columns:minmax(0,1fr)!important}
+.member-page .classes-live-copy{max-width:none!important}
+.member-page .classes-live-actions button.primary,.member-page .classes-live-card-bottom button{background:#b8e85a!important;color:#1b321d!important;border-color:#b8e85a!important}
+.member-page .classes-live-actions button.secondary{border-color:#678263!important;color:#e9f6e7!important}
+.member-page .membership-real-plan.selected{outline:2px solid #b8e85a;outline-offset:2px}
+.member-page .membership-payment-history-card .member-payment-list{display:grid;gap:12px}
+.member-page .membership-payment-history-card .member-payment-item{display:grid!important;grid-template-columns:24px minmax(0,1fr) auto!important;align-items:center!important;gap:8px 14px!important;padding:15px!important;border-radius:12px;min-width:0}
+.member-page .membership-payment-history-card .member-payment-item>p{min-width:0;margin:0!important;overflow-wrap:anywhere;grid-column:2}
+.member-page .membership-payment-history-card .member-payment-item>p>b{display:block;font-size:15px!important;line-height:1.4!important}
+.member-page .membership-payment-history-card .member-payment-item>p>small{display:block;font-size:13px!important;line-height:1.45!important;margin-top:3px;color:#bcd3c4!important}
+.member-page .membership-payment-history-card .member-payment-item>strong{grid-column:2;font-size:19px!important;white-space:nowrap;color:#f5fbf2!important}
+.member-page .membership-payment-history-card .member-payment-item>em{grid-column:3;font-size:12px!important;color:#d7e4d9!important}
+.member-page .membership-payment-history-card .member-payment-item>button{grid-column:3;grid-row:3;min-height:42px!important;padding:10px 14px!important;white-space:nowrap}
+.member-page .client-extra-shell.mg-progress-no-activity .progress-empty-guidance{min-height:235px;box-sizing:border-box}
+.member-page .client-extra-shell.mg-progress-no-activity .mg-progress-next-buttons{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:20px}
+.member-page .client-extra-shell.mg-progress-no-activity .mg-progress-next-buttons>button{margin:0!important}
+@media(max-width:680px){
+ .member-page .membership-payment-history-card .member-payment-item{grid-template-columns:22px minmax(0,1fr)!important}
+ .member-page .membership-payment-history-card .member-payment-item>em{grid-column:2}
+ .member-page .membership-payment-history-card .member-payment-item>button{grid-column:2;grid-row:auto;justify-self:start}
+ .member-page .train-ux-intro.no-routine .train-gym-statusbar{grid-template-columns:1fr!important}
+}
