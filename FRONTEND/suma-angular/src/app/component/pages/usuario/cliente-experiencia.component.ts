@@ -622,28 +622,10 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
 
       <ng-container *ngIf="modulo==='soporte'">
         <section class="support-center-v2">
-          <header class="client-extra-hero support-hero hero-photo hero-photo-ayuda support-center-hero">
-            <div>
-              <span>CENTRO DE AYUDA · MALLQUI GYM</span>
-              <h1>¿Necesitas ayuda?</h1>
-              <p>Elige el motivo de tu consulta, escribe un mensaje y envíalo. Verás la respuesta aquí mismo.</p>
-            </div>
-
-            <div class="support-hero-stats" *ngIf="soporte.length">
-              <article><small>PENDIENTES</small><b>{{soportePendientes}}</b></article>
-              <article><small>RESPONDIDAS</small><b>{{soporteRespondidos}}</b></article>
-              <article><small>TOTAL</small><b>{{soporte.length}}</b></article>
-            </div>
-          </header>
-
-          <p class="mg-support-first-time" *ngIf="!soporte.length">
-            Todavía no enviaste consultas. Elige un motivo, escribe tu mensaje y envíalo; también verás aquí las respuestas de recepción sobre pedidos de productos.
-          </p>
-
           <section class="support-quick-help">
             <div class="support-section-head">
-              <div><span>AYUDA RÁPIDA</span><h2>¿Con qué necesitas ayuda?</h2></div>
-              <p>Selecciona una opción para preparar la consulta automáticamente.</p>
+              <div><span>PASO 1 · ELIGE UN TEMA</span><h2>¿En qué te ayudamos?</h2></div>
+              <p>Elige una opción. Después podrás revisar y editar tu mensaje antes de enviarlo.</p>
             </div>
 
             <div class="support-quick-grid">
@@ -668,16 +650,10 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
             </div>
           </section>
 
-          <section class="client-support-contact-strip support-contact-v2">
-            <article><span>☎</span><div><small>CONTACTO DIRECTO</small><b>{{gymInfo?.telefono || '939398148'}}</b><p>Personal de Mallqui Gym</p></div></article>
-            <article><span>⌖</span><div><small>UBICACIÓN</small><b>{{gymInfo?.direccion || 'Jr. Los Laureles Mz 17 Lt 18'}}</b><p>{{gymInfo?.referencia || 'Referencia: Plaza de Laura Bosso'}}</p></div></article>
-            <article><span>◷</span><div><small>HORARIO</small><b>Atención semanal</b><p>{{gymInfo?.horario_detalle || 'Consulta el horario de atención de Mallqui Gym.'}}</p></div></article>
-          </section>
-
           <section class="support-workspace">
             <article class="support-compose-card">
               <div class="support-card-head">
-                <div><span>NUEVA CONSULTA</span><h2>Escribir al gimnasio</h2><p>Tu mensaje quedará guardado en tu cuenta.</p></div>
+                <div><span>PASO 2 · ESCRIBE Y ENVÍA</span><h2>Tu consulta</h2><p>Revisa el mensaje y presiona Enviar. Quedará guardado en tu cuenta.</p></div>
                 <b *ngIf="categoriaSoporte">{{categoriaSoporte}}</b>
               </div>
 
@@ -706,8 +682,8 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
 
             <article class="support-tracking-card">
               <div class="support-card-head">
-                <div><span>MIS CONSULTAS</span><h2>Seguimiento</h2><p>Revisa solicitudes pendientes y respuestas del gimnasio.</p></div>
-                <button type="button" (click)="cargarSoporte()" [disabled]="cargando">↻</button>
+                <div><span>PASO 3 · REVISA RESPUESTAS</span><h2>Mis consultas</h2><p>{{soportePendientes}} pendiente(s) · {{soporteRespondidos}} respondida(s)</p></div>
+                <button type="button" (click)="cargarSoporte()" [disabled]="cargando" aria-label="Actualizar mis consultas" title="Actualizar consultas">↻</button>
               </div>
 
               <div class="support-status-legend">
@@ -751,6 +727,13 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
               </div>
             </article>
           </section>
+
+          <section class="client-support-contact-strip support-contact-v2" aria-label="Contacto del gimnasio">
+            <article><span>☎</span><div><small>CONTACTO DIRECTO</small><b>{{gymInfo?.telefono || '939398148'}}</b><p>Personal de Mallqui Gym</p></div></article>
+            <article><span>⌖</span><div><small>UBICACIÓN</small><b>{{gymInfo?.direccion || 'Jr. Los Laureles Mz 17 Lt 18'}}</b><p>{{gymInfo?.referencia || 'Referencia: Plaza de Laura Bosso'}}</p></div></article>
+            <article><span>◷</span><div><small>HORARIO</small><b>Atención semanal</b><p>{{gymInfo?.horario_detalle || 'Consulta el horario de atención de Mallqui Gym.'}}</p></div></article>
+          </section>
+
         </section>
       </ng-container>
     </section>
