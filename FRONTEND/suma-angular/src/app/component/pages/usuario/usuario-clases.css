@@ -52,8 +52,8 @@
   cursor:pointer;
 }
 .member-page .classes-live-actions .primary{
-  border:1px solid #ff3150;
-  background:#ff3150;
+  border:1px solid #F0445E;
+  background:#F0445E;
   color:#fff;
 }
 .member-page .classes-live-actions .secondary{
@@ -162,7 +162,7 @@
   background:#11171c;
 }
 .member-page .classes-live-card.recommended{
-  border-color:rgba(255,49,80,.40);
+  border-color:rgba(240,68,94,.40);
   background:linear-gradient(180deg,#161216 0%,#11171c 100%);
 }
 .member-page .classes-live-card-top{
@@ -231,8 +231,8 @@
 .member-page .classes-live-card-bottom button{
   min-width:88px;
   min-height:34px;
-  border:1px solid #ff3150;
-  background:#ff3150;
+  border:1px solid #F0445E;
+  background:#F0445E;
   color:#fff;
   font-size:12px;
   font-weight:950;
@@ -308,9 +308,9 @@
   margin-top:14px;
   min-height:34px;
   padding:0 11px;
-  border:1px solid #ff3150;
+  border:1px solid #F0445E;
   background:transparent;
-  color:#ff647b;
+  color:#FF6B81;
   font-size:12px;
   font-weight:950;
   cursor:pointer;
@@ -353,5 +353,5 @@
   background:#49313a;color:#ffe2e8;border:1px solid #a35b6c
 }
 .member-page .classes-live-card-bottom button.reserva-existente:hover{
-  background:#693844;border-color:#ff5971;color:#fff
+  background:#693844;border-color:#F0445E;color:#fff
 }
