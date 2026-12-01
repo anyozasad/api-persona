@@ -110,8 +110,9 @@ export class EntrenadorPanelComponent implements OnInit {
   abrirTrabajoDeRutinas(): void {
     // Continuar realmente el borrador más reciente en lugar de abrir un formulario vacío.
     const idEntrenador=Number(this.resumen?.entrenador?.id_entrenador || 0);
-    const borrador=this.rutinasSeguimiento.find(r=>r?.estado==='Inactivo'
-      && Number(r?.id_entrenador)===idEntrenador);
+    const borrador=[...this.rutinas]
+      .filter(r=>r?.estado==='Inactivo' && Number(r?.id_entrenador)===idEntrenador)
+      .sort((a,b)=>Number(b?.id_rutina||0)-Number(a?.id_rutina||0))[0];
     if (borrador && !this.gestionRutinasBloqueada) {
       this.filtroRutinas='';
       this.seleccionarRutinaParaEjercicios(borrador);
