@@ -970,6 +970,130 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
       .support-center-v2 .support-tracking-card{padding:16px!important}
       .support-center-v2 .support-workspace{grid-template-columns:1fr!important}
     }
+
+    /* UX Mallqui Gym · Ayuda del socio: único acento rojo, contenido primero. */
+    .support-center-v2{
+      --support-lime:#ff526c!important;--support-line:#633543!important;
+      --support-ink:#231117!important;--support-card:#211920!important;
+      display:grid!important;gap:18px!important;background:transparent!important;
+      color:#f8f5f7!important;
+    }
+    .support-center-v2 .support-quick-help,
+    .support-center-v2 .support-compose-card,
+    .support-center-v2 .support-tracking-card{
+      background:linear-gradient(140deg,#201b22,#19191f)!important;
+      border:1px solid #603742!important;border-radius:16px!important;
+      box-shadow:none!important;min-width:0!important;
+    }
+    .support-center-v2 .support-quick-help{padding:24px!important}
+    .support-center-v2 .support-section-head{
+      align-items:flex-start!important;gap:10px 24px!important;
+      flex-wrap:wrap!important;
+    }
+    .support-center-v2 .support-section-head h2{font-size:clamp(22px,2vw,29px)!important;line-height:1.2!important}
+    .support-center-v2 .support-section-head p{
+      color:#e5d5dc!important;font-size:14px!important;max-width:510px!important;
+    }
+    .support-center-v2 .support-quick-grid{
+      display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+      gap:12px!important;margin-top:20px!important;
+      border:0!important;
+    }
+    .support-center-v2 .support-quick-grid>button{
+      background:#2a2029!important;border:1px solid #68404b!important;
+      border-radius:12px!important;min-width:0!important;
+      padding:16px!important;min-height:96px!important;
+      grid-template-columns:42px minmax(0,1fr) 19px!important;
+      box-shadow:none!important;text-align:left!important;
+    }
+    .support-center-v2 .support-quick-grid>button:is(:hover,:focus-visible){
+      background:#38242d!important;border-color:#ff526c!important;
+    }
+    .support-center-v2 .support-quick-grid>button:focus-visible{
+      outline:3px solid #ff9cac!important;outline-offset:2px!important;
+    }
+    .support-center-v2 .support-quick-grid>button>span{
+      width:40px!important;height:40px!important;display:grid!important;place-items:center!important;
+      background:#512a36!important;border:1px solid #a5596e!important;
+      color:#ff8195!important;border-radius:10px!important;font-size:20px!important;
+    }
+    .support-center-v2 .support-quick-grid>button b{
+      color:#fff!important;font-size:15px!important;line-height:1.35!important;
+    }
+    .support-center-v2 .support-quick-grid>button small{
+      color:#e2d3d9!important;font-size:13px!important;line-height:1.45!important;
+    }
+    .support-center-v2 .support-quick-grid>button em{color:#ff7189!important}
+    .support-center-v2 .support-workspace{
+      display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+      gap:16px!important;align-items:start!important;
+    }
+    .support-center-v2 .support-workspace>*{min-width:0!important;}
+    .support-center-v2 .support-card-head>div>span{color:#ff8195!important}
+    .support-center-v2 .support-card-head h2{font-size:22px!important}
+    .support-center-v2 .support-card-head p{
+      color:#e1d0d7!important;font-size:14px!important;line-height:1.45!important;
+    }
+    .support-center-v2 .support-card-head>button{
+      min-width:44px!important;min-height:44px!important;
+      background:#3c2731!important;color:#fff!important;
+      border:1px solid #865060!important;border-radius:11px!important;
+      font-size:22px!important;
+    }
+    .support-center-v2 .support-form-v2 label{
+      color:#f5e9ed!important;font-size:14px!important;line-height:1.4!important;
+    }
+    .support-center-v2 .support-form-v2 input,
+    .support-center-v2 .support-form-v2 textarea{
+      background:#17151a!important;border:1px solid #8b5363!important;
+      border-radius:10px!important;color:#fff!important;
+      font-size:15px!important;line-height:1.5!important;
+      min-height:48px!important;
+    }
+    .support-center-v2 .support-form-v2 textarea{min-height:130px!important}
+    .support-center-v2 .support-form-v2>button{
+      min-height:50px!important;background:#ff526c!important;
+      color:#251319!important;border-radius:11px!important;
+      font-size:16px!important;font-weight:800!important;
+    }
+    .support-center-v2 .support-form-v2>button>span,
+    .support-center-v2 .support-form-v2>button>b{color:#251319!important}
+    .support-center-v2 .support-list-v2>article{
+      background:#282028!important;border:1px solid #61404a!important;
+      border-radius:11px!important;
+    }
+    .support-center-v2 .support-list-v2>article>p{
+      font-size:14px!important;color:#e2d3d8!important;line-height:1.6!important;
+    }
+    .support-center-v2 .support-item-kind{color:#ff8294!important}
+    .support-center-v2 .support-contact-v2{
+      display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important;
+    }
+    .support-center-v2 .support-contact-v2 article{
+      min-width:0!important;background:#211b22!important;
+      border:1px solid #5e3a45!important;border-radius:13px!important;
+      padding:18px!important;
+    }
+    .support-center-v2 .support-contact-v2 article>span{
+      background:#4a2934!important;color:#ff8195!important;
+      border-color:#9b596c!important;border-radius:9px!important;
+    }
+    .support-center-v2 .support-contact-v2 small{color:#ff91a0!important}
+    .support-center-v2 .support-contact-v2 b{overflow-wrap:anywhere!important;font-size:15px!important}
+    .support-center-v2 .support-contact-v2 p{color:#ddcbd3!important;font-size:13px!important}
+    @media(max-width:1020px){
+      .support-center-v2 .support-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+      .support-center-v2 .support-workspace{grid-template-columns:1fr!important}
+      .support-center-v2 .support-contact-v2{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+    }
+    @media(max-width:650px){
+      .support-center-v2 .support-quick-help{padding:18px!important}
+      .support-center-v2 .support-quick-grid{grid-template-columns:1fr!important}
+      .support-center-v2 .support-quick-grid>button{min-height:80px!important}
+      .support-center-v2 .support-contact-v2{grid-template-columns:1fr!important}
+      .support-center-v2 .support-compose-card,
+      .support-center-v2 .support-tracking-card{padding:17px!important}
+    }
     .club-access-v2{display:grid;gap:18px}
     .club-access-grid{display:grid;grid-template-columns:minmax(360px,.75fr) minmax(0,1.25fr);gap:16px}
     .club-card-v2{border-radius:0!important;border:1px solid #2a3136!important;box-shadow:none!important}
