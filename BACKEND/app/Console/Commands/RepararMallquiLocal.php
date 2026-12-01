@@ -93,9 +93,9 @@ class RepararMallquiLocal extends Command
             if ($soloDatosLegado) {
                 $this->info('Solo quedan datos legacy por sincronizar: '.implode(', ', $integridad));
                 $this->info('Conservando tablas y registros originales; sin migraciones generales...');
-                DB::transaction(static function (): void {
-                    ReconciliarEsquemaRealMallqui::sincronizarAliasesLegados();
-                });
+                // ALTER TABLE de MySQL no es transaccional: ejecutarlo solo
+                // después del respaldo confirmado, sin falsa garantía rollback.
+                ReconciliarEsquemaRealMallqui::sincronizarAliasesLegados();
             } else {
                 $this->info('Completando tablas y columnas faltantes...');
                 $reconciliacion = Artisan::call('db:reconciliar-esquema');
