@@ -2701,7 +2701,8 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
       <ng-container *ngIf="seccion==='comunicacion' || seccion==='soporte'">
         <app-admin-comunicacion
           [modo]="seccion==='soporte' ? 'soporte' : 'comunicacion'"
-          (atenderRutina)="atenderSolicitudRutina($event)">
+          (atenderRutina)="atenderSolicitudRutina($event)"
+          (atenderPedido)="atenderPedidoProducto($event)">
         </app-admin-comunicacion>
       </ng-container>
 
@@ -7275,6 +7276,23 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       return;
     }
     this.cambiarSegcion('dashboard');
+  }
+
+  atenderPedidoProducto(s:any):void{
+    const idCliente=Number(s?.id_cliente ?? s?.cliente?.id_cliente ?? 0);
+    const asunto=String(s?.asunto||'');
+    const mensaje=String(s?.mensaje||'');
+    const idProducto=Number((asunto.match(/^Pedido de producto #(\\d+)\\s*-/i)||[])[1]||0);
+    const cantidad=Math.max(1,Math.min(10,Number((mensaje.match(/Cantidad:\\s*(\\d+)/i)||[])[1]||1)));
+    if(!idCliente||!idProducto||!Number.isInteger(cantidad)){
+      this.error='El pedido no contiene datos suficientes para preparar una venta.';
+      return;
+    }
+    if(this.ventaItems.length && !confirm('Hay productos pendientes en el carrito. ¿Reemplazarlos con el pedido del socio?'))return;
+    this.ventaItems=[];
+    this.ventaForm={...this.ventaForm,id_cliente:idCliente,id_producto:idProducto,cantidad};
+    this.cambiarSegcion('ventas');
+    this.ok('Pedido #'+Number(s.id_soporte||0)+' preparado. Revisa stock, agrega el producto al carrito y registra el cobro.');
   }
 
   atenderSolicitudRutina(s:any):void{
