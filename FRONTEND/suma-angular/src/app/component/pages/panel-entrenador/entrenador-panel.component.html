@@ -92,7 +92,7 @@
                 <span class="trainer-pill">{{c.reservas_activas || 0}} reservas</span>
               </article>
             </div>
-            <div class="trainer-empty" *ngIf="!proximasClases.length && !erroresModulos.includes('clases')">No hay próximas clases activas con horario definido.</div>
+            <div class="trainer-empty" *ngIf="!proximasClases.length && !erroresModulos.includes('clases')">{{clases.length ? 'No hay próximas clases activas con horario definido.' : 'Todavía no tienes clases asignadas. El administrador debe asignarte una clase.'}}</div>
           </section>
           <section class="trainer-card">
             <div class="trainer-section-head">
@@ -252,7 +252,7 @@
             </button>
           </article>
         </div>
-        <p *ngIf="!clases.length && !erroresModulos.includes('clases')" class="trainer-empty">No tienes clases asignadas. El administrador puede asignarte una clase.</p>
+        <p *ngIf="!clases.length && !erroresModulos.includes('clases')" class="trainer-empty">Todavía no tienes clases asignadas. El administrador debe asignarte una clase con día, horario y cupo. Cuando la registre, pulsa «Actualizar datos» para verla aquí.</p>
       </section>
 
       <section *ngIf="seccion==='reservas'" class="trainer-card trainer-section">
