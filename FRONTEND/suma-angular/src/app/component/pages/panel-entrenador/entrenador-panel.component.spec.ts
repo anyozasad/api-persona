@@ -42,6 +42,40 @@ describe('Portal Entrenador - funcionalidad real y acceso seguro', () => {
     expect(component.hayErrorCritico).toBeFalse();
   });
 
+  it('la bandeja profesional muestra únicamente solicitudes reales del servidor', () => {
+    expect(component.solicitudesRutinaPendientes).toBe(0);
+    expect(component.sociosConSolicitud).toEqual([]);
+    expect(component.ultimaActualizacion.length).toBeGreaterThan(0);
+    expect(component.borradoresDeRutina).toBe(0);
+
+    const datos = respuesta();
+    const solicitud = { id_cliente: 42, nombres: 'Ana', apellidos: 'Socio',
+      solicitud_rutina: { asunto: 'Rutina para principiantes' } };
+    api.cargarPortalEntrenador.and.returnValue(of({
+      ...datos,
+      clientes: [...datos.clientes, solicitud],
+      rutinas: [...datos.rutinas, {
+        id_rutina: 99, id_cliente: 42, id_entrenador: 7,
+        nombre_rutina: 'Borrador', estado: 'Inactivo', detalles: []
+      }]
+    }));
+    component.cargar();
+    expect(component.solicitudesRutinaPendientes).toBe(1);
+    expect(component.sociosConSolicitud.length).toBe(1);
+    expect(component.sociosConSolicitud[0].id_cliente).toBe(42);
+    expect(component.borradoresDeRutina).toBe(1);
+  });
+
+  it('una consulta parcial fallida no presenta una sincronización nueva como si todo estuviera actualizado', () => {
+    component.ultimaActualizacion = '';
+    api.cargarPortalEntrenador.and.returnValue(of({
+      ...respuesta(), erroresModulos: ['reservas']
+    }));
+    component.cargar();
+    expect(component.ultimaActualizacion).toBe('');
+    expect(component.erroresModulos).toContain('reservas');
+  });
+
   it('mantiene las listas válidas si una consulta parcial de MySQL falla', () => {
     api.cargarPortalEntrenador.and.returnValue(of({
       ...respuesta(), clientes: null, rutinas: [], erroresModulos: ['clientes']
