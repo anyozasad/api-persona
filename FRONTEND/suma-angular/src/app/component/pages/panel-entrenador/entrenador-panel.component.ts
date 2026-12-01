@@ -266,6 +266,11 @@ export class EntrenadorPanelComponent implements OnInit {
       next: r => {
         this.guardandoRutina = false;
         const id = Number(r?.id_rutina || this.rutinaEditandoId || 0);
+        // La respuesta 201 confirma un borrador registrado en MySQL.
+        // Mostrarlo mientras actualizamos la lista evita un paso 2 vacío.
+        if (!eraEdicion && id && Number(r?.id_cliente) > 0 && Number(r?.id_entrenador) > 0) {
+          this.rutinas = [r, ...this.rutinas.filter(x => Number(x.id_rutina) !== id)];
+        }
         this.cancelarEdicionRutina();
         if (id) this.detalleForm.id_rutina = id;
         this.ok(eraEdicion ? 'Cambios de la rutina guardados en MySQL' : 'Borrador guardado. Añade ejercicios y después activa la rutina para el socio.');
