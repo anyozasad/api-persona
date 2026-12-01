@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, HostListener, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { AdminApiService } from './admin-api.service';
 
 @Component({
@@ -146,6 +146,9 @@ export class AdminClienteFichaComponent implements OnChanges {
   tab: 'rutinas'|'asistencias'|'reservas'|'pagos'|'casa'|'ventas'|'soporte' = 'rutinas';
 
   constructor(private api: AdminApiService) {}
+
+  @HostListener('document:keydown.escape')
+  cerrarConEscape(): void { if(this.clienteId) this.cerrar.emit(); }
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['clienteId'] && this.clienteId) this.cargar();
