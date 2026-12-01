@@ -1922,7 +1922,8 @@ try {
       await pedir.click();
       const dialogo=cliente.getByRole('dialog',{name:'Confirmar producto'});
       await dialogo.waitFor({timeout:12000});
-      await dialogo.locator('input[type=number]').fill('2');
+      // La venta anterior dejó una unidad; respetar el stock real actualizado.
+      await dialogo.locator('input[type=number]').fill('1');
       const guardado=cliente.waitForResponse(r=>
         new URL(r.url()).pathname==='/api/mi-cuenta/productos/solicitar'
         && r.request().method()==='POST',{timeout:25000});
