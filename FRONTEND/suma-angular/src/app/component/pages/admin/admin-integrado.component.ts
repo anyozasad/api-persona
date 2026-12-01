@@ -2011,31 +2011,33 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
           <article class="admin-form-card routine-editor-card">
             <div class="management-heading">
               <div>
-                <h2>{{rutinaEditandoId ? 'Editar rutina' : 'Crear rutina completa'}}</h2>
-                <p>{{rutinaEditandoId ? 'Actualiza datos y ejercicios de la rutina.' : 'Asigna cliente, entrenador y ejercicios para que el usuario vea un plan útil en su cuenta.'}}</p>
+                <h2>{{rutinaEditandoId ? 'Editar rutina' : 'Nueva rutina'}}</h2>
+                <p>{{rutinaEditandoId ? 'Revisa y guarda tus cambios.' : 'Sigue los tres pasos para asignar un entrenamiento completo al socio.'}}</p>
               </div>
               <span>🏋</span>
             </div>
 
-            <form (ngSubmit)="guardarRutina()">
-              <div class="form-row">
+            <form (ngSubmit)="guardarRutina()" class="mg-routine-form">
+              <h3 class="mg-routine-step"><span>1</span> Selecciona el socio y entrenador</h3>
+              <div class="form-row mg-routine-first-row">
                 <label>Cliente
                   <select [(ngModel)]="rutinaForm.id_cliente" name="rucliente" required>
                     <option [ngValue]="0">Seleccionar</option>
                     <option *ngFor="let c of clientes" [ngValue]="c.id_cliente">{{nombreCliente(c)}}</option>
                   </select>
                 </label>
-                <label *ngIf="entrenadores[0] as entrenadorPrincipal">Entrenador principal
+                <label *ngIf="entrenadorPrincipalActivo as entrenadorPrincipal">Entrenador principal
                   <input [value]="nombreEntrenador(entrenadorPrincipal)" readonly>
                 </label>
-                <div *ngIf="!entrenadores.length" class="trainer-required-note compact">
-                  <span>!</span><div><b>Primero registra el entrenador principal.</b><small>La rutina necesita un entrenador responsable.</small></div>
+                <div *ngIf="!entrenadorPrincipalActivo" class="trainer-required-note compact mg-required-cta" role="alert">
+                  <span>!</span><div><b>Primero registra el entrenador principal.</b><small>La rutina necesita un entrenador activo para poder guardarse.</small>
+                    <button type="button" class="admin-secondary" (click)="cambiarSegcion('entrenador')">Ir a Entrenadores</button></div>
                 </div>
               </div>
 
               <div class="routine-profile-helper" *ngIf="!rutinaEditandoId">
                 <div>
-                  <strong>Preparar rutina según el perfil</strong>
+                  <strong>Preparar rutina según el socio</strong>
                   <small *ngIf="clienteSeleccionadoRutina() as perfil">
                     Nivel: {{perfil.nivel_entrenamiento || 'Sin nivel definido'}} ·
                     Objetivo: {{perfil.enfoque_entrenamiento || 'General'}}
@@ -2047,6 +2049,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
                   Sugerir ejercicios
                 </button>
               </div>
+              <h3 class="mg-routine-step"><span>2</span> Describe el entrenamiento</h3>
               <label>Nombre de la rutina
                 <input [(ngModel)]="rutinaForm.nombre_rutina" name="runombre" required placeholder="Ej. Rutina fuerza inicial">
               </label>
@@ -2068,6 +2071,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
               </label>
 
               <section class="routine-exercises-editor">
+                <h3 class="mg-routine-step"><span>3</span> Revisa los ejercicios</h3>
                 <header>
                   <div><span>EJERCICIOS</span><h3>Plan que verá el cliente</h3><p>Agrega series, repeticiones, peso y descanso para que la rutina tenga sentido al entrenar.</p></div>
                   <button type="button" class="admin-secondary" (click)="agregarEjercicioRutina()">＋ Agregar ejercicio</button>
@@ -2094,7 +2098,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
               </section>
 
               <div class="form-row">
-                <button class="admin-primary" type="submit">{{rutinaEditandoId ? 'Guardar rutina completa' : 'Asignar rutina al cliente'}}</button>
+                <button class="admin-primary" type="submit" [disabled]="!entrenadorPrincipalActivo">{{rutinaEditandoId ? 'Guardar cambios' : 'Asignar rutina al socio'}}</button>
                 <button *ngIf="rutinaEditandoId" class="admin-secondary" type="button" (click)="cancelarEdicionRutina()">Cancelar</button>
               </div>
             </form>
@@ -4789,11 +4793,9 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
         this.clases=Array.isArray(r.clases)?r.clases:[];
         this.caja=r.caja;
 
-        const principal=this.entrenadores.find((e:any)=>String(e?.estado||'').toLowerCase()==='activo') ?? this.entrenadores[0];
-        if(principal){
-          if(!this.claseForm.id_entrenador) this.claseForm.id_entrenador=principal.id_entrenador;
-          if(!this.rutinaForm.id_entrenador) this.rutinaForm.id_entrenador=principal.id_entrenador;
-        }
+        const principal=this.entrenadorPrincipalActivo;
+        this.claseForm.id_entrenador=principal?.id_entrenador??null;
+        this.rutinaForm.id_entrenador=principal?.id_entrenador??null;
 
         this.erroresSincronizacion=errores;
         this.dashboardCargando=false;
@@ -5736,11 +5738,9 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     this.api.entrenadores().subscribe({
       next:r=>{
         this.entrenadores=r||[];
-        const principal=this.entrenadores.find((e:any)=>String(e?.estado||'').toLowerCase()==='activo') ?? this.entrenadores[0];
-        if(principal){
-          if(!this.claseForm.id_entrenador) this.claseForm.id_entrenador=principal.id_entrenador;
-          if(!this.rutinaForm.id_entrenador) this.rutinaForm.id_entrenador=principal.id_entrenador;
-        }
+        const principal=this.entrenadorPrincipalActivo;
+        this.claseForm.id_entrenador=principal?.id_entrenador??null;
+        this.rutinaForm.id_entrenador=principal?.id_entrenador??null;
       },
       error:e=>this.mostrarError(e)
     });
@@ -6421,9 +6421,12 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   }
 
   guardarRutina(){
-    if(!this.rutinaForm.id_cliente || !this.rutinaForm.id_entrenador){
-      this.error='Selecciona cliente y entrenador.';
-      return;
+    if(!this.entrenadorPrincipalActivo){
+      this.error='Registra un entrenador activo antes de guardar la rutina.';return;
+    }
+    this.rutinaForm.id_entrenador=Number(this.entrenadorPrincipalActivo.id_entrenador);
+    if(!this.rutinaForm.id_cliente){
+      this.error='Selecciona un socio antes de guardar la rutina.';return;
     }
 
     const detalles=(this.rutinaDetallesForm||[])
