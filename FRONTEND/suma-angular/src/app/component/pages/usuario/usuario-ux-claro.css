@@ -4,7 +4,7 @@
 .member-page summary:focus-visible,
 .member-page input:focus-visible,
 .member-page select:focus-visible{
-  outline:3px solid #b7ea65!important;
+  outline:3px solid #ff8293!important;
   outline-offset:3px;
 }
 .member-page button:disabled{cursor:not-allowed;opacity:.65}
@@ -54,7 +54,7 @@
 }
 .member-page .train-ux-stepbar .train-steps-heading{
   grid-column:1/-1;
-  color:#f4faf5;
+  color:#fff4f6;
   margin:2px 0 0;
   font-size:19px;
   font-weight:800;
@@ -85,11 +85,11 @@
   font-weight:850;
   font-size:17px;
 }
-.member-page .train-step.active>span{background:#b7e75e;color:#192b10}
+.member-page .train-step.active>span{background:#ff5971;color:#192b10}
 .member-page .train-step>div{min-width:0;flex:1}
 .member-page .train-step b{
   display:block;
-  color:#f2f8f2;
+  color:#fff2f4;
   font-size:16px!important;
   line-height:1.4!important;
   overflow-wrap:anywhere;
@@ -101,7 +101,7 @@
   margin:4px 0 0!important;
   overflow-wrap:anywhere;
 }
-.member-page .train-step em{flex:0 0 auto;color:#b7e75e;font-style:normal;font-size:19px}
+.member-page .train-step em{flex:0 0 auto;color:#ff5971;font-style:normal;font-size:19px}
 .member-page .train-ux-actions .train-ux-primary{min-height:62px!important;max-width:100%}
 .member-page .train-ux-actions button small{font-size:13px!important}
 .member-page .train-ux-actions button b{font-size:16px!important}
@@ -140,7 +140,7 @@
 .member-page .member-extra-details>summary::after{
   content:"⌄";
   font-size:22px;
-  color:#b7e75e;
+  color:#ff5971;
   line-height:1;
   margin-left:auto;
 }
@@ -195,7 +195,7 @@
 .member-page .classes-live-actions button{min-height:44px!important;padding:0 18px!important;font-size:14px!important;border-radius:9px}
 .member-page .classes-live-actions .primary{
   background:#243927!important;
-  color:#e7ffdc!important;
+  color:#fff0f3!important;
   border-color:#506c43!important;
 }
 .member-page .classes-live-status{padding:24px!important}
@@ -212,7 +212,7 @@
   display:block;font-size:13px!important;line-height:1.35;color:#cbd8d1;
 }
 .member-page .membership-payment-instruction b{
-  display:block;margin-top:7px;font-size:24px!important;line-height:1.3;color:#f0f9dc;
+  display:block;margin-top:7px;font-size:24px!important;line-height:1.3;color:#ffebf0;
 }
 .member-page .membership-payment-instruction p{font-size:14px!important;line-height:1.5;margin:6px 0 0}
 .member-page .membership-checkout-card label{font-size:15px!important;line-height:1.4}
