@@ -672,51 +672,27 @@ import {
               </div>
             </section>
           </section>
-          <details *ngIf="membresiaActual && !sesionCasaActiva && !sesionCasaTerminada" class="membership-unlocked-panel member-extra-details">
-            <summary><span>Más opciones de mi membresía</span><small>Credencial, pagos y asistencias (opcional)</small></summary>
-            <div class="membership-unlocked-head">
-              <div>
-                <small>MEMBRESÍA HABILITADA</small>
-                <h2>Tu acceso al gimnasio ya está activo</h2>
-                <p>Ahora puedes usar las funciones de tu cuenta aunque todavía estés esperando que el personal registre una rutina.</p>
-              </div>
-              <span>{{diasRestantesMembresia}} días restantes</span>
-            </div>
-
-            <div class="membership-unlocked-summary">
-              <article><small>MEMBRESÍA</small><b>{{nombreMembresiaVisible(membresiaActual)}}</b><p>{{fechaCortaPortal(membresiaActual.fecha_inicio)}} → {{fechaCortaPortal(membresiaActual.fecha_fin)}}</p></article>
-              <article><small>ÚLTIMO PAGO</small><b>{{ultimoPagoCompletado ? ('S/ '+(ultimoPagoCompletado.monto | number:'1.2-2')) : 'Sin pago reciente'}}</b><p>{{ultimoPagoCompletado ? (ultimoPagoCompletado.metodo_pago+' · Op. '+(ultimoPagoCompletado.numero_operacion || '-')) : 'Consulta tu historial en Membresía'}}</p></article>
-              <article><small>RUTINA</small><b>{{tieneRutinaAsignadaGym ? rutinaActual?.nombre_rutina : 'Pendiente del personal'}}</b><p>{{tieneRutinaAsignadaGym ? (ejerciciosCasaActuales.length+' ejercicios registrados') : 'Puedes solicitarla desde aquí'}}</p></article>
-              <article><small>ACCESO</small><b>Credencial habilitada</b><p>Usa tu código de barras en recepción.</p></article>
-            </div>
-
-            <div class="membership-unlocked-actions">
-              <button type="button" (click)="abrirModulo('club')"><span>▥</span><b>Credencial de acceso</b><small>Mostrar código de barras</small></button>
-              <button type="button" (click)="ultimoPagoCompletado ? comprobante(ultimoPagoCompletado) : abrirModulo('pagos')"><span>▤</span><b>Mi comprobante</b><small>Ver último comprobante</small></button>
-              <button type="button" (click)="abrirModulo('clases')"><span>▣</span><b>Clases</b><small>Ver horarios y reservar</small></button>
-              <button type="button" (click)="abrirModulo('asistencias')"><span>✓</span><b>Asistencias</b><small>Entradas y salidas</small></button>
-              <button type="button" (click)="tieneRutinaAsignadaGym ? abrirModulo('rutinas') : solicitarRutinaAlPersonal()" [disabled]="procesandoSolicitudRutina"><span>🏋</span><b>{{tieneRutinaAsignadaGym ? 'Mi rutina' : 'Solicitar rutina'}}</b><small>{{tieneRutinaAsignadaGym ? 'Ver ejercicios' : 'Enviar solicitud al personal'}}</small></button>
-              <button type="button" (click)="abrirModulo('perfil')"><span>♙</span><b>Mi perfil</b><small>Datos de la cuenta</small></button>
-            </div>
-
-            <div class="membership-upcoming-card" *ngIf="membresiaProxima">
-              <span>PRÓXIMA MEMBRESÍA PROGRAMADA</span>
-              <b>{{nombreMembresiaVisible(membresiaProxima)}}</b>
-              <p>Comienza el {{fechaCortaPortal(membresiaProxima.fecha_inicio)}} y termina el {{fechaCortaPortal(membresiaProxima.fecha_fin)}}.</p>
-            </div>
-          </details>
-
-          <details class="training-profile-guide member-extra-details" *ngIf="!sesionCasaActiva && !sesionCasaTerminada">
-            <summary><span>Elegir nivel y objetivo</span><small>Opcional: ayuda al entrenador a preparar tu rutina</small></summary>
+          <details id="perfil-entrenamiento" class="training-profile-guide member-extra-details" *ngIf="!sesionCasaActiva && !sesionCasaTerminada">
+            <summary><span><i aria-hidden="true">01</i> {{tieneRutinaAsignadaGym ? 'Mis preferencias de entrenamiento' : 'Prepara tu solicitud al entrenador'}}</span><small>{{solicitudRutinaPendiente ? 'Tu solicitud ya fue enviada' : 'Elige tu meta y confirma tu nivel'}}</small></summary>
             <div class="training-profile-guide-head">
               <div>
                 <small>ORIENTACIÓN DEL ENTRENAMIENTO</small>
-                <h2>Qué te toca hacer cuando vayas al gym</h2>
-                <p>El sistema organiza tu objetivo, nivel, tipo de entrenamiento y clase de sesión. La rutina definitiva la registra el entrenador.</p>
+                <h2>Un plan pensado para ti</h2>
+                <p>Elige el objetivo y tu nivel. Se guardarán en tu cuenta para que el entrenador prepare un plan personalizado; la rutina definitiva la asigna el personal.</p>
               </div>
               <span>{{enfoqueInicioSeleccionado || 'Cardiovascular'}}</span>
             </div>
 
+            <div class="train-premium-goals" role="group" aria-label="Seleccionar objetivo del entrenamiento">
+              <span>¿CUÁL ES TU OBJETIVO?</span>
+              <div>
+                <button type="button" *ngFor="let objetivo of objetivosDisponiblesEntrenamiento"
+                  [class.active]="enfoqueInicioSeleccionado===objetivo"
+                  [attr.aria-pressed]="enfoqueInicioSeleccionado===objetivo"
+                  [disabled]="guardandoPreferenciaEntrenamiento"
+                  (click)="abrirEnfoqueEntrenamiento(objetivo)">{{objetivo}}</button>
+              </div>
+            </div>
             <div class="training-level-selector">
               <span>NIVEL</span>
               <button type="button"
@@ -740,7 +716,7 @@ import {
               <article>
                 <small>OBJETIVO</small>
                 <b>{{enfoqueInicioSeleccionado || 'Cardiovascular'}}</b>
-                <p>Meta seleccionada desde el inicio del usuario.</p>
+                <p>Objetivo guardado en tu cuenta.</p>
               </article>
               <article>
                 <small>TIPO DE ENTRENAMIENTO</small>
@@ -790,18 +766,16 @@ import {
             <div class="training-profile-actions">
               <button type="button"
                       class="training-profile-primary"
-                      (click)="tieneRutinaAsignadaGym ? abrirModulo('rutinas') : solicitarRutinaConPerfil()"
+                      (click)="tieneRutinaAsignadaGym ? abrirModulo('rutinas') : (solicitudRutinaPendiente ? abrirModulo('soporte') : solicitarRutinaConPerfil())"
                       [disabled]="procesandoSolicitudRutina">
                 <span>🏋</span>
                 <div>
-                  <b>{{tieneRutinaAsignadaGym ? 'Ver mi rutina registrada' : (procesandoSolicitudRutina ? 'Enviando solicitud...' : 'Solicitar rutina con estos datos')}}</b>
-                  <small>{{tieneRutinaAsignadaGym ? 'Ver ejercicios reales asignados por tu entrenador' : 'Enviar nivel, objetivo, tipo y clase al personal del gimnasio'}}</small>
+                  <b>{{tieneRutinaAsignadaGym ? 'Ver mi rutina registrada' : (solicitudRutinaPendiente ? 'Ver solicitud enviada' : (procesandoSolicitudRutina ? 'Enviando solicitud...' : 'Enviar solicitud a mi entrenador'))}}</b>
+                  <small>{{tieneRutinaAsignadaGym ? 'Ver ejercicios reales asignados por tu entrenador' : (solicitudRutinaPendiente ? 'Tu solicitud está en revisión' : 'Confirma tu nivel y objetivo para solicitar tu rutina')}}</small>
                 </div>
                 <em>→</em>
               </button>
-              <button type="button" class="training-profile-secondary" (click)="abrirModulo('inicio')">
-                Cambiar objetivo
-              </button>
+              <button type="button" class="training-profile-secondary" (click)="abrirModulo('soporte')">Consultar al gimnasio</button>
             </div>
 
             <p class="training-profile-note">
@@ -809,8 +783,42 @@ import {
             </p>
           </details>
 
+          <details *ngIf="membresiaActual && !sesionCasaActiva && !sesionCasaTerminada" class="membership-unlocked-panel member-extra-details">
+            <summary><span><i aria-hidden="true">02</i> Mi membresía y acceso</span><small>Credencial, pagos y asistencias</small></summary>
+            <div class="membership-unlocked-head">
+              <div>
+                <small>MEMBRESÍA HABILITADA</small>
+                <h2>Tu acceso al gimnasio ya está activo</h2>
+                <p>Ahora puedes usar las funciones de tu cuenta aunque todavía estés esperando que el personal registre una rutina.</p>
+              </div>
+              <span>{{diasRestantesMembresia}} días restantes</span>
+            </div>
+
+            <div class="membership-unlocked-summary">
+              <article><small>MEMBRESÍA</small><b>{{nombreMembresiaVisible(membresiaActual)}}</b><p>{{fechaCortaPortal(membresiaActual.fecha_inicio)}} → {{fechaCortaPortal(membresiaActual.fecha_fin)}}</p></article>
+              <article><small>ÚLTIMO PAGO</small><b>{{ultimoPagoCompletado ? ('S/ '+(ultimoPagoCompletado.monto | number:'1.2-2')) : 'Sin pago reciente'}}</b><p>{{ultimoPagoCompletado ? (ultimoPagoCompletado.metodo_pago+' · Op. '+(ultimoPagoCompletado.numero_operacion || '-')) : 'Consulta tu historial en Membresía'}}</p></article>
+              <article><small>RUTINA</small><b>{{tieneRutinaAsignadaGym ? rutinaActual?.nombre_rutina : 'Pendiente del personal'}}</b><p>{{tieneRutinaAsignadaGym ? (ejerciciosCasaActuales.length+' ejercicios registrados') : 'Puedes solicitarla desde aquí'}}</p></article>
+              <article><small>ACCESO</small><b>Credencial habilitada</b><p>Usa tu código de barras en recepción.</p></article>
+            </div>
+
+            <div class="membership-unlocked-actions">
+              <button type="button" (click)="abrirModulo('club')"><span>▥</span><b>Credencial de acceso</b><small>Mostrar código de barras</small></button>
+              <button type="button" (click)="ultimoPagoCompletado ? comprobante(ultimoPagoCompletado) : abrirModulo('pagos')"><span>▤</span><b>Mi comprobante</b><small>Ver último comprobante</small></button>
+              <button type="button" (click)="abrirModulo('clases')"><span>▣</span><b>Clases</b><small>Ver horarios y reservar</small></button>
+              <button type="button" (click)="abrirModulo('asistencias')"><span>✓</span><b>Asistencias</b><small>Entradas y salidas</small></button>
+              <button type="button" (click)="tieneRutinaAsignadaGym ? abrirModulo('rutinas') : (solicitudRutinaPendiente ? abrirModulo('soporte') : mostrarFormularioRutina())" [disabled]="procesandoSolicitudRutina"><span>🏋</span><b>{{tieneRutinaAsignadaGym ? 'Mi rutina' : (solicitudRutinaPendiente ? 'Ver solicitud' : 'Preparar rutina')}}</b><small>{{tieneRutinaAsignadaGym ? 'Ver ejercicios' : 'Enviar solicitud al personal'}}</small></button>
+              <button type="button" (click)="abrirModulo('perfil')"><span>♙</span><b>Mi perfil</b><small>Datos de la cuenta</small></button>
+            </div>
+
+            <div class="membership-upcoming-card" *ngIf="membresiaProxima">
+              <span>PRÓXIMA MEMBRESÍA PROGRAMADA</span>
+              <b>{{nombreMembresiaVisible(membresiaProxima)}}</b>
+              <p>Comienza el {{fechaCortaPortal(membresiaProxima.fecha_inicio)}} y termina el {{fechaCortaPortal(membresiaProxima.fecha_fin)}}.</p>
+            </div>
+          </details>
+
           <details class="member-extra-details train-more-steps" *ngIf="!sesionCasaActiva && !sesionCasaTerminada">
-            <summary><span>Historial y otras opciones</span><small>Asistencias, progreso y guías (opcional)</small></summary>
+            <summary><span><i aria-hidden="true">03</i> Mi progreso y otras opciones</span><small>Asistencias, seguimiento e historial</small></summary>
             <section class="gym-session-flow">
             <button type="button" (click)="abrirModulo('asistencias')">
               <span>1</span>
@@ -820,7 +828,7 @@ import {
               <span>2</span>
               <div><small>PREPARACIÓN</small><b>Guía de la sesión</b><p>Revisa ejercicios, descansos e indicaciones antes de comenzar.</p></div>
             </button>
-            <button type="button" (click)="tieneRutinaAsignadaGym ? abrirModulo('rutinas') : solicitarRutinaAlPersonal()">
+            <button type="button" (click)="tieneRutinaAsignadaGym ? abrirModulo('rutinas') : (solicitudRutinaPendiente ? abrirModulo('soporte') : mostrarFormularioRutina())">
               <span>3</span>
               <div><small>RUTINA EN SALA</small><b>Máquinas y pesas</b><p>{{tieneRutinaAsignadaGym ? 'Ver ejercicios asignados' : 'Solicitar rutina al personal'}}</p></div>
             </button>
