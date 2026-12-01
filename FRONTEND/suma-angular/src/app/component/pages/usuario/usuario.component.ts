@@ -180,9 +180,9 @@ import {
           <div>
             <span>MI ESPACIO · MALLQUI GYM</span>
             <h2>{{tituloModuloActual}}</h2>
-            <p>{{subtituloModuloActual}}</p>
+            <p>{{moduloActivo==='soporte' ? 'Elige un tema, envía tu consulta y consulta la respuesta desde tu cuenta.' : subtituloModuloActual}}</p>
           </div>
-          <button type="button" (click)="abrirModulo('inicio')">⌂ Volver al inicio</button>
+          <button type="button" class="member-back-home" (click)="abrirModulo('inicio')"><span aria-hidden="true">←</span> Inicio</button>
         </section>
 
         <section *ngIf="moduloActivo==='inicio'" class="member-dashboard mallqui-apex-home member-enter-up">
@@ -266,14 +266,14 @@ import {
             <div class="mallqui-apex-scroll" aria-hidden="true"><span>SCROLL</span><i>↓</i></div>
           </section>
 
-          <section class="mg-guide-simple" aria-label="Cómo usar mi cuenta">
+          <section class="mg-guide-simple" aria-label="Tu siguiente paso y estado de la cuenta">
             <div class="mg-guide-simple-main">
               <span class="mg-guide-simple-kicker">TU SIGUIENTE PASO</span>
               <h2>{{siguientePasoTitulo}}</h2>
               <p>{{siguientePasoDescripcion}}</p>
               <button type="button" class="mg-guide-simple-action" (click)="irSiguientePaso()">{{siguientePasoBoton}} <span aria-hidden="true">→</span></button>
             </div>
-            <div class="mg-guide-simple-status" aria-label="Estado de tu entrenamiento">
+            <div class="mg-guide-simple-status" aria-label="Estado actual de tu membresía, rutina y clases">
               <div [class.done]="!!membresiaActual"><span>1</span><p><b>Membresía</b><small>{{membresiaActual ? 'Activa' : 'Elige un plan'}}</small></p></div>
               <div [class.done]="tieneRutinaAsignadaGym"><span>2</span><p><b>Rutina</b><small>{{tieneRutinaAsignadaGym ? 'Asignada' : (solicitudRutinaPendiente ? 'Solicitud enviada' : 'Solicítala al entrenador')}}</small></p></div>
               <div [class.done]="reservasActivas.length>0"><span>3</span><p><b>Clases</b><small>{{reservasActivas.length ? 'Reserva confirmada' : 'Elige un horario'}}</small></p></div>
@@ -282,8 +282,8 @@ import {
 
           <section class="mallqui-apex-dashboard">
             <div class="mallqui-apex-section-title">
-              <div><span>MI CUENTA</span><h2>Resumen rápido</h2></div>
-              <p>Tu próxima clase, membresía y perfil sin buscar entre menús.</p>
+              <div><span>MI CUENTA</span><h2>Mi actividad</h2></div>
+              <p>Datos actuales de tus clases, membresía y perfil.</p>
             </div>
 
             <div class="mallqui-apex-grid">
@@ -315,7 +315,7 @@ import {
                 <button type="button" (click)="abrirModulo('pagos')">Ver detalles <span>→</span></button>
               </article>
 
-              <article class="apex-profile-card" (click)="abrirModulo('perfil')">
+              <article class="apex-profile-card" role="button" tabindex="0" aria-label="Abrir y completar mi perfil" (click)="abrirModulo('perfil')" (keydown.enter)="abrirModulo('perfil')" (keydown.space)="$event.preventDefault();abrirModulo('perfil')">
                 <span>PERFIL</span>
                 <div class="apex-profile-main">
                   <div class="apex-profile-icon">
@@ -325,9 +325,9 @@ import {
                     <h3>{{perfilCompleto ? 'Perfil completo' : 'Completa tu perfil'}}</h3>
                     <p>{{perfilCompleto ? 'Tus datos están listos.' : 'Agrega tus datos para personalizar mejor tu experiencia.'}}</p>
                   </div>
-                  <b>{{porcentajeInicio}}%</b>
+                  <b>{{porcentajePerfil}}%</b>
                 </div>
-                <div class="apex-profile-progress"><i [style.width.%]="porcentajeInicio"></i></div>
+                <div class="apex-profile-progress" role="progressbar" aria-label="Datos del perfil completos" [attr.aria-valuenow]="porcentajePerfil" aria-valuemin="0" aria-valuemax="100"><i [style.width.%]="porcentajePerfil"></i></div>
               </article>
             </div>
           </section>
@@ -3168,7 +3168,8 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     return h+' h '+String(m).padStart(2,'0')+' min';
   }
 
-  get perfilCompleto():boolean{return profileCompletionPercent(this.perfil)===100;}
+  get porcentajePerfil():number { return profileCompletionPercent(this.perfil); }
+  get perfilCompleto():boolean{return this.porcentajePerfil===100;}
 
   get planCasaConfigurado():boolean{
     return Boolean(
