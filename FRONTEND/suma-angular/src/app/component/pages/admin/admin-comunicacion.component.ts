@@ -128,6 +128,15 @@ import { AdminApiService } from './admin-api.service';
                 <p>{{soporteSeleccionado.mensaje}}</p>
               </div>
 
+              <div *ngIf="esPedidoProducto(soporteSeleccionado)" class="admin-routine-request admin-product-request">
+                <div>
+                  <small>PEDIDO DEL SOCIO · #{{soporteSeleccionado.id_soporte}}</small>
+                  <b>El cliente todavía no ha pagado ni retirado el producto.</b>
+                  <p>{{soporteSeleccionado.estado==='Cerrado' ? 'Caso cerrado. Consulta la venta en el historial si necesitas verificarla.' : 'Abre Ventas y caja con el socio, producto y cantidad seleccionados. Revisa el stock y el cobro antes de registrar una venta real.'}}</p>
+                </div>
+                <button *ngIf="soporteSeleccionado.estado!=='Cerrado'" type="button" (click)="atenderPedido.emit(soporteSeleccionado)">Preparar venta en caja →</button>
+              </div>
+
               <div *ngIf="esSolicitudRutina(soporteSeleccionado) && soporteSeleccionado.estado!=='Cerrado'" class="admin-routine-request">
                 <div>
                   <small>SOLICITUD DE RUTINA</small>
@@ -258,6 +267,7 @@ import { AdminApiService } from './admin-api.service';
 export class AdminComunicacionComponent implements OnInit, OnChanges, OnDestroy {
   @Input() modo: 'comunicacion' | 'soporte' = 'comunicacion';
   @Output() atenderRutina = new EventEmitter<any>();
+  @Output() atenderPedido = new EventEmitter<any>();
 
   clientes: any[] = [];
   notificaciones: any[] = [];
@@ -380,6 +390,10 @@ export class AdminComunicacionComponent implements OnInit, OnChanges, OnDestroy 
     this.soporteSeleccionado = s;
     this.respuestaSoporte = s.respuesta || '';
     this.error = '';
+  }
+
+  esPedidoProducto(s:any):boolean{
+    return /^pedido de producto #\\d+\\s*-/i.test(String(s?.asunto||''));
   }
 
   esSolicitudRutina(s: any): boolean {
