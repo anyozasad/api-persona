@@ -610,100 +610,68 @@ import {
         </details>
 
         <section *ngIf="moduloActivo==='casa'" class="member-module home-training-module module-training-v34 member-enter-up">
-          <section class="train-ux-shell" *ngIf="!sesionCasaActiva && !sesionCasaTerminada">
-            <section class="train-ux-intro" [class.no-routine]="!tieneRutinaAsignadaGym">
-              <article class="train-ux-copy-card">
-                <div class="train-ux-kicker"><i></i> ENTRENAMIENTO DENTRO DE MALLQUI GYM</div>
-                <h1>{{tieneRutinaAsignadaGym ? 'Tu ' : 'Prepara tu '}}<strong>entrenamiento</strong></h1>
-                <p>{{tieneRutinaAsignadaGym ? 'Tu entrenador ya registró los ejercicios. Puedes empezar cuando estés en el gimnasio.' : (!membresiaActual ? 'Antes de empezar, elige tu membresía.' : (solicitudRutinaPendiente ? 'Ya recibimos tu solicitud. El entrenador la revisará y te asignará los ejercicios.' : 'Solicita tu rutina al entrenador para saber qué ejercicios hacer.'))}}</p>
-                <div class="mg-training-pending" *ngIf="!tieneRutinaAsignadaGym && solicitudRutinaPendiente" role="status">
-                  <strong>Tu solicitud está en revisión</strong>
-                  <p>No necesitas enviarla otra vez. En «Ver mi solicitud» puedes revisar la respuesta del gimnasio.</p>
-                </div>
 
-                <div class="train-gym-statusbar">
-                  <div>
-                    <small>MEMBRESÍA</small>
-                    <b>{{nombreMembresiaVisible(membresiaActual)}}</b>
-                  </div>
-                  <div>
-                    <small>RUTINA</small>
-                    <b>{{rutinaActual?.nombre_rutina || 'Sin rutina asignada'}}</b>
-                  </div>
-                  <div>
-                    <small>GUÍA</small>
-                    <b>{{rutinaActual?.entrenador ? nombreEntrenador : 'Personal de Mallqui Gym'}}</b>
-                  </div>
-                </div>
-
-                <div class="train-ux-summary" *ngIf="tieneRutinaAsignadaGym">
-                  <div><span>◎</span><p><small>OBJETIVO</small><b>{{rutinaActual?.objetivo || 'Por definir'}}</b></p></div>
-                  <div><span>◷</span><p><small>DURACIÓN ESTIMADA</small><b>{{tieneRutinaAsignadaGym ? (duracionEstimadaCasa(zonaCasaSeleccionada)+' min') : '-'}}</b></p></div>
-                  <div><span>▦</span><p><small>EJERCICIOS</small><b>{{ejerciciosCasaActuales.length}}</b></p></div>
-                </div>
-
-                <div class="train-ux-actions" id="acciones-rutina-gym">
-                  <button type="button"
-                          class="train-ux-primary"
-                          (click)="solicitudRutinaPendiente && !tieneRutinaAsignadaGym ? abrirModulo('soporte') : accionEntrenamientoPrincipal()"
-                          [disabled]="procesandoSolicitudRutina">
-                    <span>{{puedeEntrenarRutinaGym ? '▶' : (membresiaActual ? '✉' : '▤')}}</span>
-                    <div>
-                      <b>{{puedeEntrenarRutinaGym ? 'Iniciar entrenamiento' : (!membresiaActual ? 'Ver membresías' : (procesandoSolicitudRutina ? 'Enviando...' : (solicitudRutinaPendiente ? 'Ver mi solicitud' : 'Solicitar mi rutina')))}}</b>
-                      <small>{{!membresiaActual ? 'Elige un plan para continuar' : (!tieneRutinaAsignadaGym ? (solicitudRutinaPendiente ? 'El entrenador está revisando tu solicitud' : 'Con tu nivel y objetivo de entrenamiento') : 'Ver ejercicios y registrar tus series')}}</small>
-                    </div>
-                    <em>→</em>
+          <section class="train-premium-shell" *ngIf="!sesionCasaActiva && !sesionCasaTerminada" aria-label="Tu espacio de entrenamiento">
+            <header class="train-premium-hero">
+              <div class="train-premium-hero-copy">
+                <div class="train-premium-eyebrow"><span aria-hidden="true"></span> TU ESPACIO DE ENTRENAMIENTO</div>
+                <span class="train-premium-phase">{{tieneRutinaAsignadaGym ? 'Tu rutina está lista' : (solicitudRutinaPendiente ? 'Solicitud en revisión' : (!membresiaActual ? 'Primero activa tu membresía' : 'Comienza por tu objetivo'))}}</span>
+                <h1>{{tieneRutinaAsignadaGym ? 'Es momento de' : (solicitudRutinaPendiente ? 'Tu próximo paso' : 'Empieza a')}} <strong>{{tieneRutinaAsignadaGym ? 'entrenar.' : (solicitudRutinaPendiente ? 'está en camino.' : 'tu ritmo.')}}</strong></h1>
+                <p>{{tieneRutinaAsignadaGym
+                  ? 'Tu entrenador ha publicado un plan con ejercicios, series y descansos. Revísalo y comienza tu sesión cuando estés en el gimnasio.'
+                  : (solicitudRutinaPendiente ? 'Tu solicitud ya está registrada. No necesitas enviarla otra vez; consulta la respuesta del gimnasio desde aquí.'
+                    : (!membresiaActual ? 'Elige uno de los planes del gimnasio. Después podrás preparar tu solicitud de entrenamiento.'
+                    : 'Elige tu objetivo y nivel. Tu entrenador utilizará esa información para preparar una rutina personalizada.'))}}</p>
+                <div class="train-premium-hero-actions">
+                  <button type="button" class="train-premium-main-action"
+                    [disabled]="procesandoSolicitudRutina || iniciandoSesionCasa"
+                    (click)="tieneRutinaAsignadaGym ? iniciarEntrenamientoCasa() : (solicitudRutinaPendiente ? abrirModulo('soporte') : (!membresiaActual ? abrirModulo('pagos') : mostrarFormularioRutina()))">
+                    <span class="train-premium-action-icon" aria-hidden="true">{{tieneRutinaAsignadaGym ? '▶' : (solicitudRutinaPendiente ? '↗' : (!membresiaActual ? '▤' : '＋'))}}</span>
+                    <span>{{tieneRutinaAsignadaGym ? (iniciandoSesionCasa ? 'Iniciando...' : 'Comenzar mi entrenamiento') : (solicitudRutinaPendiente ? 'Ver estado de mi solicitud' : (!membresiaActual ? 'Ver planes de membresía' : 'Preparar mi solicitud'))}}</span>
+                    <span aria-hidden="true">→</span>
                   </button>
-                  <button *ngIf="tieneRutinaAsignadaGym" type="button" class="train-ux-secondary" (click)="abrirModulo('rutinas')">
-                    <span>🏋</span><b>{{tieneRutinaAsignadaGym ? 'Ver mi rutina registrada' : 'Hablar con el gimnasio'}}</b>
-                  </button>
+                  <button *ngIf="tieneRutinaAsignadaGym" type="button" class="train-premium-secondary-action" (click)="abrirModulo('rutinas')">Ver ejercicios de mi rutina</button>
+                  <button *ngIf="!tieneRutinaAsignadaGym && !solicitudRutinaPendiente && membresiaActual" type="button" class="train-premium-secondary-action" (click)="abrirModulo('soporte')">¿Necesitas ayuda?</button>
                 </div>
+                <div class="train-premium-hero-trust"><span>✓ Entrenadores del gimnasio</span><span>✓ Ejercicios registrados</span><span>✓ Seguimiento personal</span></div>
+              </div>
+              <div class="train-premium-hero-media">
+                <img src="assets/mallqui/mallqui-referencia-gym-equipos-4k.webp" alt="Zona de equipos y máquinas de Mallqui Gym" loading="lazy">
+                <div class="train-premium-media-label"><span>MALLQUI GYM · PUCALLPA</span><strong>Tu progreso comienza con un plan.</strong></div>
+              </div>
+            </header>
+            <section class="train-premium-snapshot" aria-label="Estado de tu cuenta y entrenamiento">
+              <article class="train-premium-snapshot-card">
+                <div class="train-premium-card-head"><span class="train-premium-card-icon" aria-hidden="true">▣</span><span class="train-premium-state" [class.is-ready]="!!membresiaActual">{{membresiaActual ? 'Vigente' : 'Pendiente'}}</span></div>
+                <small>01 · TU MEMBRESÍA</small>
+                <h2>{{nombreMembresiaVisible(membresiaActual)}}</h2>
+                <p>{{membresiaActual ? ('Válida hasta '+fechaCortaPortal(membresiaActual.fecha_fin)) : 'Elige un plan para acceder a tus entrenamientos.'}}</p>
+                <button type="button" (click)="abrirModulo('pagos')">{{membresiaActual ? 'Ver detalles' : 'Elegir un plan'}} <span aria-hidden="true">→</span></button>
               </article>
-
-              <article class="train-ux-visual-card" *ngIf="tieneRutinaAsignadaGym">
-                <div class="train-ux-carousel" aria-hidden="true">
-                  <img class="train-ux-slide train-ux-slide-1"
-                       src="assets/mallqui/mallqui-referencia-gym-equipos-4k.webp"
-                       alt="">
-                  <img class="train-ux-slide train-ux-slide-2"
-                       src="assets/mallqui/mallqui-foto-real-cardio-4k.webp"
-                       alt="">
-                  <img class="train-ux-slide train-ux-slide-3"
-                       src="assets/mallqui/mallqui-referencia-foto-personas-4k.webp"
-                       alt="">
-                </div>
-                <div class="train-ux-visual-shade"></div>
-
-                <div class="train-ux-live-badge"><i></i> GUÍA VISUAL</div>
-
-                <div class="train-ux-visual-info">
-                  <small>RUTINA ACTIVA DEL CLIENTE</small>
-                  <h2>{{rutinaActual?.nombre_rutina || 'Aún sin rutina asignada'}}</h2>
-                  <p *ngIf="tieneRutinaAsignadaGym">{{ejerciciosCasaActuales.length}} ejercicios · {{duracionEstimadaCasa(zonaCasaSeleccionada)}} min aprox.</p>
-                  <p *ngIf="!tieneRutinaAsignadaGym">Cuando el entrenador registre tu rutina, aparecerá aquí automáticamente.</p>
-                </div>
-
-                <div class="train-ux-no-equipment">✓ Equipamiento del gimnasio</div>
+              <article class="train-premium-snapshot-card">
+                <div class="train-premium-card-head"><span class="train-premium-card-icon" aria-hidden="true">▤</span><span class="train-premium-state" [class.is-ready]="tieneRutinaAsignadaGym">{{tieneRutinaAsignadaGym ? 'Publicada' : (solicitudRutinaPendiente ? 'En revisión' : 'Por solicitar')}}</span></div>
+                <small>02 · TU RUTINA</small>
+                <h2>{{tieneRutinaAsignadaGym ? rutinaActual?.nombre_rutina : (solicitudRutinaPendiente ? 'El entrenador la está preparando' : 'Tu plan personalizado')}}</h2>
+                <p>{{tieneRutinaAsignadaGym ? (ejerciciosCasaActuales.length+' ejercicios asignados') : (solicitudRutinaPendiente ? 'Tu solicitud ya está guardada.' : 'Diseñada según tu objetivo y nivel.')}}</p>
+                <button type="button" (click)="tieneRutinaAsignadaGym ? abrirModulo('rutinas') : (solicitudRutinaPendiente ? abrirModulo('soporte') : mostrarFormularioRutina())">{{tieneRutinaAsignadaGym ? 'Ver rutina' : (solicitudRutinaPendiente ? 'Consultar respuesta' : 'Elegir objetivo')}} <span aria-hidden="true">→</span></button>
+              </article>
+              <article class="train-premium-snapshot-card">
+                <div class="train-premium-card-head"><span class="train-premium-card-icon" aria-hidden="true">◎</span><span class="train-premium-state">Acompañamiento</span></div>
+                <small>03 · TU ENTRENADOR</small>
+                <h2>{{tieneRutinaAsignadaGym ? nombreEntrenador : 'Personal de Mallqui Gym'}}</h2>
+                <p>{{tieneRutinaAsignadaGym ? 'Revisa sus indicaciones en tu rutina.' : 'Puedes consultar tu solicitud y recibir orientación.'}}</p>
+                <button type="button" (click)="abrirModulo('soporte')">Centro de ayuda <span aria-hidden="true">→</span></button>
               </article>
             </section>
-
-            <section class="train-ux-stepbar" aria-label="Pasos para entrenar" *ngIf="tieneRutinaAsignadaGym">
-              <h2 class="train-steps-heading">Tu preparación, en 3 pasos</h2>
-              <div class="train-step" [class.active]="!!membresiaActual">
-                <span>1</span><div><b>Membresía</b><p>{{membresiaActual ? 'Activa' : 'Debes elegir un plan'}}</p></div>
-                <em *ngIf="membresiaActual">✓</em>
-              </div>
-              <div class="train-step" [class.active]="tieneRutinaAsignadaGym">
-                <span>2</span><div><b>Rutina del entrenador</b><p>{{tieneRutinaAsignadaGym ? 'Lista para usar' : (solicitudRutinaPendiente ? 'Solicitud enviada' : 'Pendiente de asignación')}}</p></div>
-                <em *ngIf="tieneRutinaAsignadaGym">✓</em>
-              </div>
-              <div class="train-step" [class.active]="puedeEntrenarRutinaGym">
-                <span>3</span><div><b>Entrenamiento</b><p>{{puedeEntrenarRutinaGym ? 'Puedes empezar' : 'Se habilita al recibir tu rutina'}}</p></div>
-                <em *ngIf="puedeEntrenarRutinaGym">✓</em>
+            <section class="train-premium-journey" aria-label="Pasos para comenzar">
+              <header class="train-premium-journey-head"><div><span>TU RECORRIDO</span><h2>Así comienza tu entrenamiento</h2></div><p>Estados según los datos de tu cuenta.</p></header>
+              <div class="train-premium-steps">
+                <div class="train-premium-step" [class.is-complete]="!!membresiaActual"><span class="train-premium-step-number">{{membresiaActual ? '✓' : '1'}}</span><div><strong>Membresía</strong><small>{{membresiaActual ? 'Plan vigente' : 'Elige tu plan'}}</small></div></div>
+                <div class="train-premium-step" [class.is-complete]="tieneRutinaAsignadaGym" [class.is-current]="!tieneRutinaAsignadaGym && !!membresiaActual"><span class="train-premium-step-number">{{tieneRutinaAsignadaGym ? '✓' : '2'}}</span><div><strong>Rutina del entrenador</strong><small>{{tieneRutinaAsignadaGym ? 'Plan publicado' : (solicitudRutinaPendiente ? 'En revisión' : 'Prepara tu solicitud')}}</small></div></div>
+                <div class="train-premium-step" [class.is-complete]="puedeEntrenarRutinaGym"><span class="train-premium-step-number">{{puedeEntrenarRutinaGym ? '✓' : '3'}}</span><div><strong>Entrenar</strong><small>{{puedeEntrenarRutinaGym ? 'Listo para comenzar' : 'Cuando tu rutina esté disponible'}}</small></div></div>
               </div>
             </section>
           </section>
-
           <details *ngIf="membresiaActual && !sesionCasaActiva && !sesionCasaTerminada" class="membership-unlocked-panel member-extra-details">
             <summary><span>Más opciones de mi membresía</span><small>Credencial, pagos y asistencias (opcional)</small></summary>
             <div class="membership-unlocked-head">
@@ -2523,7 +2491,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
         this.guardandoPreferenciaEntrenamiento=false;
         this.perfil=this.normalizarPerfil(r?.cliente||{...this.perfil,enfoque_entrenamiento:enfoque});
         this.aplicarPreferenciasPerfil();
-        this.abrirModulo('casa');
+        if(this.moduloActivo!=='casa')this.abrirModulo('casa');
         this.ok('Objetivo guardado en tu cuenta: '+enfoque);
       },
       error:e=>{
@@ -3347,6 +3315,17 @@ export class UsuarioComponent implements OnInit, OnDestroy {
       return;
     }
     this.iniciarEntrenamientoCasa();
+  }
+
+  readonly objetivosDisponiblesEntrenamiento=['Cardiovascular','Masa muscular','Tonificación','CrossFit','Pérdida de peso'];
+
+  mostrarFormularioRutina():void{
+    // El botón principal abre las preferencias; NO crea una solicitud automáticamente.
+    const panel=document.getElementById('perfil-entrenamiento') as HTMLDetailsElement|null;
+    if(panel){
+      panel.open=true;
+      panel.scrollIntoView({behavior:'smooth',block:'start'});
+    }
   }
 
   accionEntrenamientoPrincipal():void{
