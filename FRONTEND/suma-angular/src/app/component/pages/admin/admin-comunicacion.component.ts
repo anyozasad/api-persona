@@ -393,7 +393,7 @@ export class AdminComunicacionComponent implements OnInit, OnChanges, OnDestroy 
   }
 
   esPedidoProducto(s:any):boolean{
-    return /^pedido de producto #\\d+\\s*-/i.test(String(s?.asunto||''));
+    return /^pedido de producto #\d+\s*-/i.test(String(s?.asunto||''));
   }
 
   esSolicitudRutina(s: any): boolean {
