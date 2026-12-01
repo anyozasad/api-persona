@@ -5,7 +5,7 @@
   --mg-ux-card:#172724;
   --mg-ux-card-2:#35262d;
   --mg-ux-line:#63404a;
-  --mg-ux-lime:#ff5971;
+  --mg-ux-lime:#F0445E;
   --mg-ux-text:#fff2f4;
   --mg-ux-muted:#c8d6cb;
 }
@@ -36,7 +36,7 @@
 .member-page .mg-shop-search{display:flex;align-items:end;flex-wrap:wrap;gap:12px 18px;padding:16px 22px;background:#14231e;border-bottom:1px solid #345041}
 .member-page .mg-shop-search label{display:flex;flex-direction:column;gap:7px;flex:1 1 340px;color:#eff6e7;font-size:14px;font-weight:800}
 .member-page .mg-shop-search input{box-sizing:border-box;width:100%;min-height:48px;background:#091717;border:1px solid #96616f;border-radius:10px;padding:11px 15px;font-size:15px;color:#fff;outline:none}
-.member-page .mg-shop-search input:focus-visible{border-color:var(--mg-ux-lime);box-shadow:0 0 0 3px rgba(255,89,113,.23)}
+.member-page .mg-shop-search input:focus-visible{border-color:var(--mg-ux-lime);box-shadow:0 0 0 3px rgba(240,68,94,.23)}
 .member-page .mg-shop-search input::placeholder{color:#a9bab0}
 .member-page .mg-shop-search>span{font-size:13px;color:#d0dfc9;padding:0 0 12px}
 .member-page .mg-shop-clear{margin-top:13px;min-height:44px;padding:9px 15px;border-radius:9px;background:var(--mg-ux-lime);color:#332128;border:0;font-size:14px;font-weight:800;cursor:pointer}
@@ -62,7 +62,7 @@
 .member-page .member-wellbeing-page .mallqui-wellbeing-grid>article>small{color:var(--mg-ux-lime)!important;font-size:12px!important}
 .member-page .member-wellbeing-page .mallqui-wellbeing-grid>article>h3{font-size:20px!important;color:#fff!important;line-height:1.3!important}
 .member-page .member-wellbeing-page .mallqui-wellbeing-grid>article>p{font-size:14px!important;color:#e3d5da!important;line-height:1.62!important}
-.member-page .member-wellbeing-page .mallqui-wellbeing-grid>article>button{background:#ff5971!important;color:#39212c!important;border:0!important;border-radius:10px!important;min-height:46px!important;font-size:14px!important;font-weight:800!important}
+.member-page .member-wellbeing-page .mallqui-wellbeing-grid>article>button{background:#F0445E!important;color:#39212c!important;border:0!important;border-radius:10px!important;min-height:46px!important;font-size:14px!important;font-weight:800!important}
 .member-page .member-wellbeing-page .mallqui-wellbeing-note{background:#3c2932!important;color:#eadddf!important;border-color:#a25e6f!important}
 .member-page .member-wellbeing-page .mallqui-wellbeing-note>span{color:var(--mg-ux-lime)!important}
 .member-page .train-ux-intro.no-routine{grid-template-columns:minmax(0,1fr)!important}
@@ -96,13 +96,13 @@
 .member-page .train-ux-intro.no-routine{grid-template-columns:minmax(0,1fr)!important}
 .member-page .train-ux-intro.no-routine .train-gym-statusbar{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 .member-page .train-ux-intro.no-routine .train-ux-secondary{display:none!important}
-.member-page .train-ux-intro.no-routine .train-ux-primary{background:#ff5971!important;border-color:#ff5971!important;color:#182a1c!important}
+.member-page .train-ux-intro.no-routine .train-ux-primary{background:#F0445E!important;border-color:#F0445E!important;color:#182a1c!important}
 .member-page .train-ux-intro.no-routine .train-ux-primary b,.member-page .train-ux-intro.no-routine .train-ux-primary small{color:#14281a!important}
 .member-page .classes-live-head{grid-template-columns:minmax(0,1fr)!important}
 .member-page .classes-live-copy{max-width:none!important}
-.member-page .classes-live-actions button.primary,.member-page .classes-live-card-bottom button{background:#ff5971!important;color:#1b321d!important;border-color:#ff5971!important}
+.member-page .classes-live-actions button.primary,.member-page .classes-live-card-bottom button{background:#F0445E!important;color:#1b321d!important;border-color:#F0445E!important}
 .member-page .classes-live-actions button.secondary{border-color:#678263!important;color:#e9f6e7!important}
-.member-page .membership-real-plan.selected{outline:2px solid #ff5971;outline-offset:2px}
+.member-page .membership-real-plan.selected{outline:2px solid #F0445E;outline-offset:2px}
 .member-page .membership-payment-history-card .member-payment-list{display:grid;gap:12px}
 .member-page .membership-payment-history-card .member-payment-item{display:grid!important;grid-template-columns:24px minmax(0,1fr) auto!important;align-items:center!important;gap:8px 14px!important;padding:15px!important;border-radius:12px;min-width:0}
 .member-page .membership-payment-history-card .member-payment-item>p{min-width:0;margin:0!important;overflow-wrap:anywhere;grid-column:2}
@@ -135,7 +135,7 @@
 .member-page .mg-home-gym-details>summary span{color:#ffbdc9;font-size:13px;white-space:nowrap}
 .member-page .mg-home-gym-details[open]>summary{border-bottom:1px solid #385341}
 .member-page .mg-home-gym-details .gym-real-info-panel{margin:0!important;background:#162720!important;border:0!important;max-width:none!important}
-.member-page .mg-home-gym-details>summary:focus-visible{outline:3px solid #ff5971;outline-offset:-3px}
+.member-page .mg-home-gym-details>summary:focus-visible{outline:3px solid #F0445E;outline-offset:-3px}
 @media(max-width:720px){.member-page .mallqui-apex-home .mallqui-apex-hero{min-height:340px!important}.member-page .mallqui-apex-home .mallqui-apex-copy h1{font-size:36px!important}.member-page .mg-home-gym-details{margin:14px 14px 28px}.member-page .mg-home-gym-details>summary{flex-direction:column;align-items:flex-start}}
 
 
@@ -186,7 +186,7 @@
   padding:5px 9px!important;
 }
 .member-page .member-shop-page .mallqui-product-order-button{
-  margin-top:14px!important;background:#ff5971!important;
+  margin-top:14px!important;background:#F0445E!important;
   color:#182b1b!important;min-height:48px!important;
 }
 @media(max-width:960px){
