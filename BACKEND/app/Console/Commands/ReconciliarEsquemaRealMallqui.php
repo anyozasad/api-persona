@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use Illuminate\Console\Command;
+use App\Support\CompatibilidadRutinasLegacy;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
@@ -157,17 +158,17 @@ class ReconciliarEsquemaRealMallqui extends Command
                 $pendientes[] = 'integridad:'.$tabla;
             }
         }
-        return $pendientes;
+        return array_merge($pendientes, CompatibilidadRutinasLegacy::pendientes());
     }
 
     /**
-     * Reparación limitada a los alias originales de gym_system: no altera
-     * tablas, no crea registros y no modifica datos ajenos a las columnas
-     * duplicadas. La ruta administrativa ya exige un respaldo SQL válido.
+     * Sincroniza alias del catálogo y repara SOLO restricciones de campos
+     * legacy de rutinas tras confirmar un respaldo SQL. Conserva las filas.
      */
     public static function sincronizarAliasesLegados(): void
     {
         (new self())->sincronizarAliasesCatalogo();
+        CompatibilidadRutinasLegacy::reparar();
     }
 
     public function handle(): int
@@ -243,6 +244,10 @@ class ReconciliarEsquemaRealMallqui extends Command
             // Rellenar sus equivalentes modernos para vistas y reportes sin
             // modificar los campos originales ni descartar fotografías.
             $this->sincronizarAliasesCatalogo();
+            $camposRutinas = CompatibilidadRutinasLegacy::reparar();
+            if ($camposRutinas > 0) {
+                $this->info('Campos opcionales de rutinas legacy recuperados: '.$camposRutinas);
+            }
 
             // Sincronizar socios y planes históricos después de crear las
             // tablas modernas, pero antes de consultar reportes y vistas.
