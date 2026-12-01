@@ -16,7 +16,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
   selector: 'app-admin-integrado',
   standalone: true,
   imports: [CommonModule, FormsModule, ProductosComponent, AdminComunicacionComponent, AdminClienteFichaComponent, AdminGymSuiteComponent, AdminApplicationsComponent, AdminDashboardToolsComponent],
-  styleUrls: ['../mallqui-admin.css', '../ui-readable.css', './styles/admin-live.css', '../crossfit-final.css', './styles/admin-dashboard-polish.css', './styles/admin-dashboard-premium.css', './styles/admin-mantis-interactions.css', './styles/admin-dashboard-refined.css', './styles/admin-mantis-reference.css', './styles/admin-efsrt-validation.css', './styles/admin-mallqui-original-palette.css', './styles/admin-claridad.css', './styles/admin-efsrt-simplificado.css', './styles/admin-navegacion-clara.css', './styles/admin-usabilidad.css', './styles/admin-ux-claridad-final.css'],
+  styleUrls: ['../mallqui-admin.css', '../ui-readable.css', './styles/admin-live.css', '../crossfit-final.css', './styles/admin-dashboard-polish.css', './styles/admin-dashboard-premium.css', './styles/admin-mantis-interactions.css', './styles/admin-dashboard-refined.css', './styles/admin-mantis-reference.css', './styles/admin-efsrt-validation.css', './styles/admin-mallqui-original-palette.css', './styles/admin-claridad.css', './styles/admin-efsrt-simplificado.css', './styles/admin-navegacion-clara.css', './styles/admin-usabilidad.css', './styles/admin-ux-claridad-final.css', './styles/admin-auditoria-practica.css'],
   encapsulation: ViewEncapsulation.None,
   template: `
   <div class="admin-shell admin-home-redesign" [class.admin-sidebar-collapsed]="sidebarCerrado" [class.mg-mantis-collapsed]="sidebarCerrado" [class.mg-mantis-dark]="modoDashboard==='oscuro'" [class.mg-mantis-compact]="densidadDashboard==='compacta'" [class.mg-mantis-blue]="acentoDashboard==='azul'" [class.mg-mantis-green]="acentoDashboard==='verde'" [class.mg-mantis-coral]="acentoDashboard==='coral'">
@@ -2339,11 +2339,18 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
             <div>
               <span class="audit-eyebrow">SEGURIDAD · TRAZABILIDAD</span>
               <h2>Auditoría del sistema</h2>
-              <p>Consulta las acciones registradas por Laravel para saber quién modificó información y si la operación terminó correctamente.</p>
+              <p>Comprueba qué operaciones se solicitaron, quién las realizó, cuándo y qué respondió Laravel/MySQL. Una consulta no significa que se haya cambiado información.</p>
             </div>
-            <button type="button" class="audit-export" (click)="exportarAuditoria()">⇩ Exportar CSV</button>
+            <div class="audit-hero-actions"><button type="button" class="audit-refresh" (click)="cargarAuditoria()" [disabled]="auditoriaCargando">{{auditoriaCargando ? 'Consultando…' : '↻ Actualizar registros'}}</button><button type="button" class="audit-export" (click)="exportarAuditoria()" [disabled]="!auditoriasFiltradas.length">⇩ Exportar CSV</button></div>
           </header>
 
+          <div class="audit-explainer">
+            <div><b>1. Selecciona un evento</b><span>Usa el filtro de cambios y errores o busca un usuario.</span></div>
+            <div><b>2. Comprueba el resultado</b><span>HTTP 200 indica respuesta correcta; no prueba qué campos cambiaron.</span></div>
+            <div><b>3. Abre el módulo</b><span>Revisa la información actual en Socios, Rutinas, Pagos o Configuración.</span></div>
+          </div>
+          <div *ngIf="auditoriaError" role="alert" class="audit-fetch-error">{{auditoriaError}} <button type="button" (click)="cargarAuditoria()">Volver a intentar</button></div>
+          <p class="audit-data-source" role="status">Registros reales de la tabla <code>auditorias</code> · Se consultan hasta los 1000 más recientes del rango seleccionado · No se guardan aquí contraseñas ni valores anteriores.</p>
           <section class="audit-kpis">
             <article><span class="audit-kpi-icon blue">◎</span><div><small>EVENTOS HOY</small><b>{{auditoriaEventosHoy}}</b><p>acciones registradas</p></div></article>
             <article><span class="audit-kpi-icon violet">♙</span><div><small>USUARIOS</small><b>{{auditoriaUsuariosUnicos}}</b><p>usuarios identificados</p></div></article>
@@ -2354,7 +2361,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
           <article class="audit-filter-card">
             <div class="audit-filter-head">
               <div><h3>Buscar eventos</h3><p>Filtra por usuario, ruta, método, estado y rango de fechas.</p></div>
-              <button type="button" class="audit-mode" [class.active]="auditoriaSoloImportantes" (click)="auditoriaSoloImportantes=!auditoriaSoloImportantes;auditoriaPagina=1">Solo cambios importantes</button>
+              <button type="button" class="audit-mode" [class.active]="auditoriaSoloImportantes" [attr.aria-pressed]="auditoriaSoloImportantes" (click)="auditoriaSoloImportantes=!auditoriaSoloImportantes;auditoriaPagina=1">{{auditoriaSoloImportantes ? '✓ Cambios y errores' : 'Mostrar cambios y errores'}}</button>
             </div>
             <div class="audit-filters">
               <label class="audit-search-field"><span>⌕</span><input [(ngModel)]="auditoriaBusqueda" (ngModelChange)="auditoriaPagina=1" placeholder="Usuario, ruta, IP o estado"></label>
@@ -2372,28 +2379,25 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
 
           <article class="audit-table-card">
             <div class="audit-table-head">
-              <div><h3>Registro de actividad</h3><p>Historial generado por el middleware de auditoría.</p></div>
+              <div><h3>¿Qué ocurrió en el sistema?</h3><p>{{auditoriaSoloImportantes ? 'Cambios solicitados y operaciones con error. Pulsa el filtro para mostrar también las consultas.' : 'Todas las operaciones HTTP guardadas por el sistema, incluidas las consultas.'}}</p></div>
               <span class="audit-page-info">{{auditoriasFiltradas.length}} eventos · Página {{auditoriaPagina}} de {{auditoriaTotalPaginas}}</span>
             </div>
             <div class="table-wrap" *ngIf="auditoriasPaginadas.length; else auditEmpty">
               <table class="audit-table">
-                <thead><tr><th>Fecha</th><th>Usuario</th><th>Acción</th><th>Método</th><th>Ruta</th><th>IP</th><th>Resultado</th><th></th></tr></thead>
+                <thead><tr><th>Cuándo</th><th>Quién</th><th>Qué hizo</th><th>Resultado</th><th>Revisar</th></tr></thead>
                 <tbody>
                   <tr *ngFor="let a of auditoriasPaginadas">
                     <td><div class="audit-date"><b>{{fechaCortaAuditoria(a.fecha)}}</b><small>{{horaAuditoria(a.fecha)}}</small></div></td>
                     <td><div class="audit-user"><span>{{inicialAuditoria(a)}}</span><div><b>{{a.usuario || ('Usuario #'+(a.id_usuario||'-'))}}</b><small>{{a.rol || 'Sistema'}}</small></div></div></td>
-                    <td><span class="audit-action-label">{{accionAuditoria(a.metodo)}}</span></td>
-                    <td><span class="audit-method" [ngClass]="claseMetodoAuditoria(a.metodo)">{{a.metodo}}</span></td>
-                    <td><code class="audit-route" [title]="a.ruta">{{a.ruta}}</code></td>
-                    <td><code class="audit-ip">{{a.ip || '-'}}</code></td>
+                    <td><div class="audit-event-context"><b>{{descripcionAuditoria(a)}}</b><small>{{areaAuditoria(a.ruta)}} · <code>{{a.metodo || '—'}}</code></small></div></td>
                     <td><span class="audit-status" [class.error]="esErrorAuditoria(a.status)"><i></i>{{estadoAuditoria(a.status)}}</span></td>
-                    <td><button type="button" class="audit-detail-btn" (click)="auditoriaDetalle=a">Detalle</button></td>
+                    <td><button type="button" class="audit-detail-btn" (click)="auditoriaDetalle=a">Ver registro</button></td>
                   </tr>
                 </tbody>
               </table>
             </div>
             <ng-template #auditEmpty>
-              <div class="audit-empty"><span>◎</span><b>No hay eventos con estos filtros</b><p>Prueba otro rango de fechas o limpia los filtros.</p></div>
+              <div class="audit-empty"><span>◎</span><b>{{auditoriaCargando ? 'Consultando actividad...' : (auditoriaError ? 'No se pudo consultar la auditoría' : 'No hay eventos con estos filtros')}}</b><p>{{auditoriaSoloImportantes ? 'Prueba «Mostrar todas las consultas» para ver también los registros GET.' : 'Cambia las fechas o limpia los filtros. No se crean datos de ejemplo.'}}</p><button type="button" *ngIf="!auditoriaCargando && !auditoriaError" (click)="auditoriaSoloImportantes=false;limpiarFiltrosAuditoria()">Ver todos los registros</button></div>
             </ng-template>
             <div class="audit-pagination" *ngIf="auditoriasFiltradas.length>auditoriaPorPagina">
               <button type="button" [disabled]="auditoriaPagina<=1" (click)="auditoriaPaginaAnterior()">← Anterior</button>
@@ -2403,22 +2407,22 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
           </article>
 
           <div class="audit-detail-overlay" *ngIf="auditoriaDetalle as a" (click)="auditoriaDetalle=null">
-            <aside class="audit-detail-panel" (click)="$event.stopPropagation()">
+            <aside class="audit-detail-panel" role="dialog" aria-modal="true" aria-labelledby="audit-detail-title" tabindex="-1" (keydown.escape)="auditoriaDetalle=null" (click)="$event.stopPropagation()">
               <div class="audit-detail-head">
-                <div><span>DETALLE DEL EVENTO</span><h3>{{accionAuditoria(a.metodo)}} · {{a.metodo}}</h3></div>
-                <button type="button" (click)="auditoriaDetalle=null">×</button>
+                <div><span>REGISTRO REAL #{{a.id_auditoria || '—'}}</span><h3 id="audit-detail-title">{{descripcionAuditoria(a)}}</h3></div>
+                <button type="button" (click)="auditoriaDetalle=null" aria-label="Cerrar detalle">×</button>
               </div>
               <div class="audit-detail-grid">
                 <div><small>Fecha</small><b>{{fecha(a.fecha)}}</b></div>
-                <div><small>Resultado</small><b>{{estadoAuditoria(a.status)}} ({{a.status || '-'}})</b></div>
+                <div><small>Respuesta de la API</small><b>{{estadoAuditoria(a.status)}} (HTTP {{a.status || 'sin código'}})</b></div>
                 <div><small>Usuario</small><b>{{a.usuario || a.id_usuario || 'Sistema'}}</b></div>
                 <div><small>Rol</small><b>{{a.rol || '-'}}</b></div>
                 <div><small>IP</small><code>{{a.ip || '-'}}</code></div>
-                <div><small>Método</small><b>{{a.metodo || '-'}}</b></div>
-                <div class="span-2"><small>Ruta</small><code>{{a.ruta || '-'}}</code></div>
+                <div><small>Operación</small><b>{{accionAuditoria(a.metodo)}}</b></div>
+                <div class="span-2"><small>Módulo relacionado</small><b>{{areaAuditoria(a.ruta)}}</b><code>{{a.ruta || '-'}}</code></div>
               </div>
-              <div class="audit-detail-note"><b>¿Para qué sirve?</b><p>Este registro ayuda a rastrear cambios importantes, intentos fallidos y operaciones realizadas por usuarios internos.</p></div>
-              <button type="button" class="audit-close-detail" (click)="auditoriaDetalle=null">Cerrar detalle</button>
+              <div class="audit-detail-note"><b>¿Qué significa este registro?</b><p>{{explicacionAuditoria(a)}}</p></div>
+              <div class="audit-detail-next"><button *ngIf="moduloParaAuditoria(a.ruta)" type="button" (click)="irAModuloDesdeAuditoria(a.ruta)">Abrir {{areaAuditoria(a.ruta)}} y comprobar datos →</button><button type="button" class="audit-close-detail" (click)="auditoriaDetalle=null">Cerrar detalle</button></div>
             </aside>
           </div>
         </section>
@@ -3253,7 +3257,9 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   auditoriaBusqueda = '';
   auditoriaMetodo = '';
   auditoriaEstado = '';
-  auditoriaSoloImportantes = false;
+  auditoriaSoloImportantes = true;
+  auditoriaCargando = false;
+  auditoriaError = '';
   auditoriaPagina = 1;
   auditoriaPorPagina = 12;
   auditoriaDetalle: any = null;
@@ -5773,7 +5779,12 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     if(this.auditoriaFiltros.ruta)f.ruta=this.auditoriaFiltros.ruta;
     if(this.auditoriaFiltros.desde)f.desde=this.auditoriaFiltros.desde;
     if(this.auditoriaFiltros.hasta)f.hasta=this.auditoriaFiltros.hasta;
-    this.api.auditorias(f).subscribe({next:r=>{this.auditorias=r;this.auditoriaPagina=1;},error:e=>this.mostrarError(e)});
+    this.auditoriaCargando=true;
+    this.auditoriaError='';
+    this.api.auditorias(f).subscribe({
+      next:r=>{this.auditorias=Array.isArray(r)?r:[];this.auditoriaPagina=1;this.auditoriaCargando=false;},
+      error:()=>{this.auditoriaCargando=false;this.auditoriaError='No se pudo recuperar el historial de Laravel/MySQL. Se conservan los registros de la última consulta correcta.';}
+    });
   }
   cargarProductos(){ this.api.productos().subscribe({next:r=>this.productos=r,error:e=>this.mostrarError(e)}); }
   cargarProveedores(){ this.api.proveedores().subscribe({next:r=>this.proveedores=r,error:e=>this.mostrarError(e)}); }
@@ -6765,7 +6776,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       if(metodo && m!==metodo) return false;
       if(this.auditoriaEstado==='ok' && status>=400) return false;
       if(this.auditoriaEstado==='error' && status<400) return false;
-      if(this.auditoriaSoloImportantes && !['POST','PUT','PATCH','DELETE'].includes(m)) return false;
+      if(this.auditoriaSoloImportantes && !['POST','PUT','PATCH','DELETE'].includes(m) && status<400) return false;
       if(texto){
         const bolsa=[a.usuario,a.id_usuario,a.rol,a.ruta,a.ip,a.metodo,a.status].map(v=>String(v??'').toLowerCase()).join(' ');
         if(!bolsa.includes(texto)) return false;
@@ -6810,7 +6821,55 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   auditoriaPaginaSiguiente(){ if(this.auditoriaPagina<this.auditoriaTotalPaginas)this.auditoriaPagina++; }
   accionAuditoria(metodo:any): string {
     const m=String(metodo||'').toUpperCase();
-    if(m==='POST')return 'Registro'; if(m==='PUT'||m==='PATCH')return 'Cambio'; if(m==='DELETE')return 'Eliminación'; return 'Consulta';
+    if(m==='POST')return 'Solicitud o registro'; if(m==='PUT'||m==='PATCH')return 'Actualización solicitada'; if(m==='DELETE')return 'Eliminación solicitada'; return 'Consulta';
+  }
+  areaAuditoria(ruta:any):string {
+    const r=String(ruta||'').toLowerCase();
+    if(/configuracion|estado-sistema|diagnostico|estado-operativo/.test(r))return 'Configuración';
+    if(/auditoria|log/.test(r))return 'Auditoría';
+    if(/soporte|solicitud/.test(r))return 'Atención al socio';
+    if(/rutina|entrenamiento/.test(r))return 'Rutinas';
+    if(/cliente|socio|usuario|registro/.test(r))return 'Socios';
+    if(/reserva|clase|asistencia/.test(r))return 'Clases y reservas';
+    if(/producto|stock|inventario|categoria|proveedor|kardex/.test(r))return 'Productos';
+    if(/pago|membresia|plan/.test(r))return 'Membresía y pagos';
+    if(/venta|boleta|caja|compra/.test(r))return 'Ventas y caja';
+    return 'Otras operaciones';
+  }
+  moduloParaAuditoria(ruta:any):string {
+    const a=this.areaAuditoria(ruta);
+    const destinos:Record<string,string>={
+      'Configuración':'configuracion','Auditoría':'auditoria','Atención al socio':'soporte',
+      'Rutinas':'rutinas','Socios':'clientes','Clases y reservas':'reservas',
+      'Productos':'productos','Membresía y pagos':'pagos','Ventas y caja':'ventas'
+    };
+    return destinos[a]||'';
+  }
+  descripcionAuditoria(a:any):string {
+    const status=Number(a?.status)||0;
+    const metodo=String(a?.metodo||'').toUpperCase();
+    const area=this.areaAuditoria(a?.ruta);
+    if(status>=400)return 'Falló '+(metodo==='GET'?'la consulta':'la solicitud')+' · '+area;
+    if(metodo==='GET')return 'Consultó '+area;
+    if(metodo==='POST')return 'Envió una solicitud · '+area;
+    if(metodo==='PUT'||metodo==='PATCH')return 'Solicitó actualizar · '+area;
+    if(metodo==='DELETE')return 'Solicitó eliminar · '+area;
+    return 'Operación '+metodo+' · '+area;
+  }
+  explicacionAuditoria(a:any):string {
+    const status=Number(a?.status)||0;
+    const metodo=String(a?.metodo||'').toUpperCase();
+    const area=this.areaAuditoria(a?.ruta);
+    if(status>=400)return 'Laravel respondió con un error al intentar esta operación en '+area+'. Comprueba el módulo y revisa el problema antes de repetirla. Este registro no demuestra que se guardaron cambios.';
+    if(metodo==='GET')return 'Se consultaron datos de '+area+' y Laravel respondió correctamente. Este registro NO indica que alguien haya modificado ni guardado información.';
+    if(['POST','PUT','PATCH','DELETE'].includes(metodo))return 'Se envió una operación de '+area+' y Laravel respondió correctamente. Para comprobar qué información quedó guardada, abre el módulo relacionado. La auditoría actual no almacena valores anteriores y posteriores.';
+    return 'Laravel registró esta solicitud HTTP. Comprueba la información actual en el módulo relacionado.';
+  }
+  irAModuloDesdeAuditoria(ruta:any):void {
+    const modulo=this.moduloParaAuditoria(ruta);
+    if(!modulo)return;
+    this.auditoriaDetalle=null;
+    this.cambiarSegcion(modulo);
   }
   claseMetodoAuditoria(metodo:any): string { return 'method-'+String(metodo||'').toLowerCase(); }
   esErrorAuditoria(status:any): boolean { return Number(status)>=400; }
