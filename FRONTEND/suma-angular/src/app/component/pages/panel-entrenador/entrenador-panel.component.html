@@ -238,19 +238,50 @@
         </div>
       </section>
 
-      <section *ngIf="seccion==='clientes'" class="trainer-card trainer-section">
+      <section *ngIf="seccion==='clientes'" class="trainer-card trainer-section trainer-members-page">
         <div class="trainer-section-head">
-          <div><span>MIS SOCIOS</span><h2>Personas bajo mi seguimiento</h2><p>Busca a un socio o atiende una solicitud de rutina. Los entrenamientos anteriores se conservan.</p></div>
-          <strong class="trainer-count">{{clientesFiltrados.length}} socios<span *ngIf="solicitudesRutinaPendientes"> · {{solicitudesRutinaPendientes}} pendientes</span></strong>
+          <div><span>MIS SOCIOS</span><h2>Personas bajo mi seguimiento</h2><p>Encuentra a un socio, revisa las solicitudes y prepara su entrenamiento desde un solo lugar.</p></div>
+          <strong class="trainer-count">{{clientesFiltrados.length}} de {{clientes.length}} socios</strong>
         </div>
-        <label class="trainer-search">Buscar por nombre o DNI
-          <input type="search" [(ngModel)]="filtroClientes" placeholder="Escribe un nombre o DNI">
-        </label>
-        <div class="trainer-table-wrap">
+        <div class="trainer-members-overview" aria-label="Resumen de mis socios">
+          <article>
+            <span class="trainer-overview-symbol" aria-hidden="true">♙</span>
+            <div><small>SOCIOS REGISTRADOS</small><strong>{{erroresModulos.includes('clientes') ? '—' : clientes.length}}</strong><p>Asignados a tu cuenta</p></div>
+          </article>
+          <article>
+            <span class="trainer-overview-symbol" aria-hidden="true">◷</span>
+            <div><small>SOLICITUDES PENDIENTES</small><strong>{{erroresModulos.includes('clientes') ? '—' : solicitudesRutinaPendientes}}</strong><p>Por atender</p></div>
+          </article>
+          <article>
+            <span class="trainer-overview-symbol" aria-hidden="true">✓</span>
+            <div><small>CON RUTINA ACTIVA</small><strong>{{erroresModulos.includes('rutinas') || erroresModulos.includes('clientes') ? '—' : sociosConRutinaActiva}}</strong><p>Con plan publicado</p></div>
+          </article>
+        </div>
+        <div class="trainer-directory-toolbar">
+          <div class="trainer-directory-tabs" role="group" aria-label="Mostrar socios">
+            <button type="button" [class.active]="filtroEstadoSocios==='Todos'"
+              [attr.aria-pressed]="filtroEstadoSocios==='Todos'" (click)="filtroEstadoSocios='Todos'">
+              Todos <span>{{clientes.length}}</span>
+            </button>
+            <button type="button" [class.active]="filtroEstadoSocios==='Pendientes'"
+              [attr.aria-pressed]="filtroEstadoSocios==='Pendientes'" (click)="filtroEstadoSocios='Pendientes'">
+              Solicitudes <span>{{solicitudesRutinaPendientes}}</span>
+            </button>
+          </div>
+          <label class="trainer-search trainer-directory-search">
+            <span>Buscar socio</span>
+            <span class="trainer-search-box">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+              <input type="search" [(ngModel)]="filtroClientes" placeholder="Nombre o DNI" aria-label="Buscar socio por nombre o DNI">
+            </span>
+          </label>
+        </div>
+        <div class="trainer-directory-heading"><strong>Directorio de socios</strong><span>{{clientesFiltrados.length}} resultados</span></div>
+        <div class="trainer-table-wrap trainer-members-table">
           <table>
             <thead><tr><th>Socio</th><th>DNI</th><th>Solicitud de rutina</th><th>Estado</th><th>Acción</th></tr></thead>
             <tbody>
-              <tr *ngFor="let c of clientesFiltrados">
+              <tr *ngFor="let c of clientesFiltrados" [class.trainer-member-pending]="!!c.solicitud_rutina">
                 <td data-label="Socio"><div class="trainer-member-cell"><span class="trainer-person-avatar" aria-hidden="true">{{nombre(c).slice(0,1).toUpperCase()}}</span><strong>{{nombre(c)}}</strong></div></td>
                 <td data-label="DNI">{{c.dni || '—'}}</td>
                 <td data-label="Solicitud de rutina">
@@ -272,7 +303,7 @@
           </table>
         </div>
         <p *ngIf="!clientesFiltrados.length && !erroresModulos.includes('clientes')" class="trainer-empty">
-          {{filtroClientes ? 'No hay socios que coincidan con tu búsqueda.' : 'Todavía no hay socios activos disponibles.'}}
+          {{filtroClientes ? 'No encontramos socios con esa búsqueda. Prueba otro nombre o DNI.' : (filtroEstadoSocios==='Pendientes' ? 'No tienes solicitudes pendientes. Puedes consultar todos tus socios.' : 'Todavía no hay socios activos disponibles.')}}
         </p>
       </section>
 
@@ -340,10 +371,29 @@
         </div>
 
         <section class="trainer-card trainer-section">
-          <div class="trainer-section-head"><div><span>HISTORIAL</span><h2>Rutinas registradas</h2><p>Las rutinas finalizadas se conservan para el seguimiento del socio.</p></div></div>
-          <label class="trainer-search">Buscar rutina o socio
-            <input type="search" [(ngModel)]="filtroRutinas" placeholder="Nombre, objetivo o socio">
-          </label>
+          <div class="trainer-section-head"><div><span>SEGUIMIENTO</span><h2>Rutinas registradas</h2><p>Revisa los borradores, los planes publicados y el historial de cada socio.</p></div>
+            <strong class="trainer-count">{{rutinasFiltradas.length}} de {{rutinas.length}} planes</strong>
+          </div>
+          <div class="trainer-routine-summary" aria-label="Estado de las rutinas">
+            <article><span class="trainer-routine-summary-dot draft"></span><div><small>Borradores</small><strong>{{borradoresDeRutina}}</strong></div></article>
+            <article><span class="trainer-routine-summary-dot active"></span><div><small>Activas</small><strong>{{rutinasActivas}}</strong></div></article>
+            <article><span class="trainer-routine-summary-dot finished"></span><div><small>Finalizadas</small><strong>{{rutinasFinalizadas}}</strong></div></article>
+          </div>
+          <div class="trainer-directory-toolbar trainer-routine-toolbar">
+            <div class="trainer-directory-tabs trainer-routine-tabs" role="group" aria-label="Filtrar rutinas por estado">
+              <button type="button" [class.active]="filtroEstadoRutinas==='Todas'" [attr.aria-pressed]="filtroEstadoRutinas==='Todas'" (click)="filtroEstadoRutinas='Todas'">Todas</button>
+              <button type="button" [class.active]="filtroEstadoRutinas==='Inactivo'" [attr.aria-pressed]="filtroEstadoRutinas==='Inactivo'" (click)="filtroEstadoRutinas='Inactivo'">Borradores</button>
+              <button type="button" [class.active]="filtroEstadoRutinas==='Activo'" [attr.aria-pressed]="filtroEstadoRutinas==='Activo'" (click)="filtroEstadoRutinas='Activo'">Activas</button>
+              <button type="button" [class.active]="filtroEstadoRutinas==='Finalizado'" [attr.aria-pressed]="filtroEstadoRutinas==='Finalizado'" (click)="filtroEstadoRutinas='Finalizado'">Finalizadas</button>
+            </div>
+            <label class="trainer-search trainer-directory-search">
+              <span>Buscar rutina</span>
+              <span class="trainer-search-box">
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+                <input type="search" [(ngModel)]="filtroRutinas" placeholder="Nombre, objetivo o socio">
+              </span>
+            </label>
+          </div>
           <div class="trainer-routines">
             <article *ngFor="let r of rutinasFiltradas" class="trainer-routine">
               <div class="trainer-routine-title">
@@ -376,21 +426,33 @@
             </article>
           </div>
           <p *ngIf="!rutinasFiltradas.length && !erroresModulos.includes('rutinas')" class="trainer-empty">
-            {{filtroRutinas ? 'No se encontraron rutinas con ese filtro.' : 'Todavía no has creado rutinas. Utiliza el formulario del paso 1.'}}
+            {{filtroRutinas || filtroEstadoRutinas!=='Todas' ? 'No encontramos rutinas con esos filtros. Cambia el estado o prueba otra búsqueda.' : 'Todavía no has creado rutinas. Utiliza el formulario del paso 1.'}}
           </p>
         </section>
       </ng-container>
 
-      <section *ngIf="seccion==='clases'" class="trainer-card trainer-section">
+      <section *ngIf="seccion==='clases'" class="trainer-card trainer-section trainer-classes-page">
         <div class="trainer-section-head"><div><span>MI AGENDA</span><h2>Clases asignadas</h2><p>Consulta horarios, cupos y reservas antes de pasar asistencia.</p></div><strong class="trainer-count">{{clases.length}} clases</strong></div>
         <div class="trainer-class-grid">
           <article *ngFor="let c of clases" class="trainer-class-card">
-            <div class="trainer-class-top"><span class="trainer-class-kicker">{{c.dia_semana}}</span><span class="trainer-pill" [class.trainer-pill-muted]="c.estado!=='Activo'">{{c.estado}}</span></div>
+            <header class="trainer-class-top">
+              <span class="trainer-class-day">{{c.dia_semana}}</span>
+              <span class="trainer-pill" [class.trainer-pill-muted]="c.estado!=='Activo'">{{c.estado || 'Sin estado'}}</span>
+            </header>
+            <div class="trainer-class-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 15h4"/></svg>
+            </div>
             <h3>{{c.nombre}}</h3>
-            <p>{{horaCorta(c.hora_inicio)}} - {{horaCorta(c.hora_fin)}}</p>
-            <div><span>Cupo: {{c.cupo_maximo}}</span><span>Reservas: {{c.reservas_activas || 0}}</span></div>
+            <p class="trainer-class-hour"><span aria-hidden="true">◷</span> {{horaCorta(c.hora_inicio)}} – {{horaCorta(c.hora_fin)}}</p>
+            <div class="trainer-class-capacity">
+              <div class="trainer-class-capacity-header"><strong>Reservas</strong><span>{{c.reservas_activas || 0}} de {{c.cupo_maximo || '—'}}</span></div>
+              <div class="trainer-class-progress" role="progressbar" aria-label="Ocupación de la clase" [attr.aria-valuenow]="porcentajeOcupacionClase(c)" aria-valuemin="0" aria-valuemax="100">
+                <span [style.width.%]="porcentajeOcupacionClase(c)"></span>
+              </div>
+            </div>
             <button type="button" class="trainer-secondary trainer-class-attendance"
-              (click)="irAsistenciaClase(c)" [disabled]="cargando || erroresModulos.includes('clases') || erroresModulos.includes('reservas')">
+              (click)="irAsistenciaClase(c)" [disabled]="cargando || erroresModulos.includes('clases') || erroresModulos.includes('reservas')"
+              [attr.aria-label]="'Ver asistencia de '+c.nombre">
               <svg class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/></svg><span>Ver asistencia</span><svg class="trainer-btn-icon trainer-btn-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
             </button>
           </article>
@@ -398,10 +460,15 @@
         <p *ngIf="!clases.length && !erroresModulos.includes('clases')" class="trainer-empty">Todavía no tienes clases asignadas. El administrador debe asignarte una clase con día, horario y cupo. Cuando la registre, pulsa «Actualizar datos» para verla aquí.</p>
       </section>
 
-      <section *ngIf="seccion==='reservas'" class="trainer-card trainer-section">
+      <section *ngIf="seccion==='reservas'" class="trainer-card trainer-section trainer-attendance-page">
         <div class="trainer-section-head">
           <div><span>CONTROL DE ASISTENCIA</span><h2>Reservas de mis clases</h2><p>Confirma la asistencia una sola vez. Los estados finalizados quedan guardados en el historial.</p></div>
-          <strong class="trainer-count">{{reservasFiltradas.length}} registros</strong>
+          <strong class="trainer-count">{{reservasFiltradas.length}} registros visibles</strong>
+        </div>
+        <div class="trainer-attendance-stats" aria-label="Estado de reservas de las clases seleccionadas">
+          <article><span class="trainer-attendance-symbol pending" aria-hidden="true">◷</span><div><small>PENDIENTES</small><strong>{{erroresModulos.includes('reservas') ? '—' : reservasPendientes}}</strong><p>Sin marcar asistencia</p></div></article>
+          <article><span class="trainer-attendance-symbol assisted" aria-hidden="true">✓</span><div><small>ASISTIERON</small><strong>{{erroresModulos.includes('reservas') ? '—' : reservasAsistidas}}</strong><p>Confirmadas por ti</p></div></article>
+          <article><span class="trainer-attendance-symbol absent" aria-hidden="true">−</span><div><small>NO ASISTIERON</small><strong>{{erroresModulos.includes('reservas') ? '—' : reservasNoAsistidas}}</strong><p>Registros de ausencia</p></div></article>
         </div>
         <div class="trainer-attendance-filters">
           <label class="trainer-search">Filtrar por clase
