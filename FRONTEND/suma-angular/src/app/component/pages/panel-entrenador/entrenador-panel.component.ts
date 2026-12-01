@@ -225,11 +225,18 @@ export class EntrenadorPanelComponent implements OnInit {
     this.enfocarPasoEjercicio();
   }
 
+  private enfocarPasoRutina(): void {
+    this.enfocarPaso('trainer-create-routine');
+  }
+
   private enfocarPasoEjercicio(): void {
-    // Al cambiar de pantalla Angular primero debe renderizar el paso 2.
-    // En las pruebas unitarias sin HTML, no desplaza ni modifica el DOM.
+    this.enfocarPaso('trainer-add-exercise');
+  }
+
+  private enfocarPaso(id: string): void {
+    // Angular renderiza el módulo antes de enfocar el formulario pertinente.
     setTimeout(() => {
-      document.getElementById('trainer-add-exercise')?.scrollIntoView({
+      document.getElementById(id)?.scrollIntoView({
         behavior: 'smooth', block: 'start'
       });
     }, 0);
@@ -267,6 +274,7 @@ export class EntrenadorPanelComponent implements OnInit {
     }
     if (nivel) this.rutinaForm.descripcion='Nivel solicitado: '+nivel;
     this.cambiar('rutinas');
+    this.enfocarPasoRutina();
   }
 
   crearRutina(): void {
