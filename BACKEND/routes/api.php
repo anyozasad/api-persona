@@ -185,6 +185,7 @@ Route::middleware(['auth:sanctum', 'rol:Cliente', 'auditoria'])->prefix('mi-cuen
     Route::get('/asistencias', [PortalClienteController::class, 'asistencias']);
     Route::get('/compras', [PortalClienteController::class, 'compras']);
     Route::get('/productos', [PortalClienteController::class, 'productos']);
+    Route::post('/productos/solicitar', [PortalClienteController::class, 'solicitarProducto']);
 
     // Flujo actual: entrenamiento guiado dentro del gimnasio.
     Route::get('/entrenamiento-gym', [PortalClienteController::class, 'entrenamientoCasa']);
