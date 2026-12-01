@@ -90,7 +90,8 @@ final class CompatibilidadRutinasLegacy
                     && ($columna->Default ?? null) === null
                     && !str_contains($extra, 'auto_increment')
                     && !str_contains($extra, 'generated');
-                $esOpcional = in_array($nombre, ['objetivo','descripcion','fecha_fin','peso_recomendado','descanso_segundos','observaciones','zona','equipo'], true);
+                $esOpcional = in_array($nombre, ['objetivo','descripcion','fecha_fin','peso_recomendado','descanso_segundos','observaciones','zona','equipo'], true)
+                    || ($tabla === 'detalle_rutina' && $nombre === 'peso');
                 if ($obligatorio && ((empty($campos[$nombre]) && !isset($alias[$nombre])) || $esOpcional)) {
                     $resultado[] = 'integridad:'.$tabla.'.'.$nombre;
                 }
@@ -123,9 +124,10 @@ final class CompatibilidadRutinasLegacy
                     && ($columna->Default ?? null) === null
                     && !str_contains($extra, 'auto_increment')
                     && !str_contains($extra, 'generated');
-                $esOpcional = in_array($nombre, ['objetivo','descripcion','fecha_fin','peso_recomendado','descanso_segundos','observaciones','zona','equipo'], true);
+                $esOpcional = in_array($nombre, ['objetivo','descripcion','fecha_fin','peso_recomendado','descanso_segundos','observaciones','zona','equipo'], true)
+                    || ($tabla === 'detalle_rutina' && $nombre === 'peso');
                 if (!$obligatorio || (isset($campos[$nombre]) && !$esOpcional)
-                    || isset(self::ALIAS[$tabla][$nombre])) {
+                    || (isset(self::ALIAS[$tabla][$nombre]) && !$esOpcional)) {
                     continue;
                 }
                 // Nunca cambiar claves ni campos que requieren una relación real.
