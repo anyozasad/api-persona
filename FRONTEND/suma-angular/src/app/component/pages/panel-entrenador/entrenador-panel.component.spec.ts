@@ -138,18 +138,28 @@ describe('Portal Entrenador - funcionalidad real y acceso seguro', () => {
     expect(component.error).toContain('atendida');
   });
 
-  it('confirma asistencia solo en una reserva pendiente y evita doble clic', () => {
-    spyOn(window, 'confirm').and.returnValue(true);
+  it('confirma asistencia dentro de Mallqui Gym sin ventanas del navegador ni doble clic', () => {
+    const ventanaNativa=spyOn(window, 'confirm');
     const pendiente = new Subject<any>();
     api.cambiarEstadoReserva.and.returnValue(pendiente.asObservable());
     component.estadoReserva(30, 'Asistio');
     component.estadoReserva(30, 'Asistio');
+    expect(component.confirmacion?.tipo).toBe('asistencia');
+    expect(api.cambiarEstadoReserva).not.toHaveBeenCalled();
+
+    component.confirmarOperacion();
+    component.confirmarOperacion();
     expect(api.cambiarEstadoReserva).toHaveBeenCalledTimes(1);
     expect(api.cambiarEstadoReserva).toHaveBeenCalledWith(30, 'Asistio');
     expect(component.actualizandoReservaId).toBe(30);
+    api.cargarPortalEntrenador.and.returnValue(of({
+      ...respuesta(),reservas:[{...respuesta().reservas[0],estado:'Asistio'}]
+    }));
     pendiente.next({ reserva: { id_reserva: 30, estado: 'Asistio' } });
     pendiente.complete();
     expect(component.actualizandoReservaId).toBe(0);
+    expect(component.reservas[0].estado).toBe('Asistio');
+    expect(ventanaNativa).not.toHaveBeenCalled();
   });
 
   it('puede buscar socios y rutinas sin mostrar botones innecesarios', () => {
@@ -191,23 +201,32 @@ describe('Portal Entrenador - funcionalidad real y acceso seguro', () => {
     expect(component.error).toContain('ejercicio');
   });
 
-  it('activa el borrador con ejercicios una sola vez y sincroniza MySQL', () => {
+  it('activa el borrador una sola vez mediante confirmación propia y actualiza MySQL', () => {
     const rutina = { ...component.rutinas[0], estado:'Inactivo', detalles:[
       { id_detalle_rutina:54, id_rutina:21, ejercicio:'Sentadilla', series:3, repeticiones:12 }
     ] };
     component.rutinas=[rutina];
     const pendiente=new Subject<any>();
     api.actualizarRutina.and.returnValue(pendiente.asObservable());
-    spyOn(window,'confirm').and.returnValue(true);
+    const ventanaNativa=spyOn(window,'confirm');
 
     component.activarRutina(rutina);
     component.activarRutina(rutina);
+    expect(component.confirmacion?.titulo).toContain('Activar');
+    expect(api.actualizarRutina).not.toHaveBeenCalled();
+    component.confirmarOperacion();
+    component.confirmarOperacion();
     expect(api.actualizarRutina).toHaveBeenCalledTimes(1);
     expect(api.actualizarRutina).toHaveBeenCalledWith(21,{estado:'Activo'});
+    api.cargarPortalEntrenador.and.returnValue(of({
+      ...respuesta(),rutinas:[{...rutina,estado:'Activo'}]
+    }));
     pendiente.next({id_rutina:21,estado:'Activo'});
     pendiente.complete();
     expect(component.guardandoRutina).toBeFalse();
+    expect(component.rutinas[0].estado).toBe('Activo');
     expect(api.cargarPortalEntrenador).toHaveBeenCalledTimes(2);
+    expect(ventanaNativa).not.toHaveBeenCalled();
   });
 
   it('no permite eliminar el último ejercicio de una rutina activa', () => {
@@ -428,6 +447,104 @@ describe('Portal Entrenador - funcionalidad real y acceso seguro', () => {
     });
     expect(component.detalleEditandoId).toBe(0);
     expect(component.error).toContain('ajena');
+  });
+
+  it('Cancelar en el diálogo no cambia rutinas, ejercicios ni asistencia en MySQL', () => {
+    const rutina={...component.rutinas[0],estado:'Inactivo',
+      detalles:[{id_detalle_rutina:8,id_rutina:21,ejercicio:'Peso muerto'}]};
+    component.rutinas=[rutina];
+    component.activarRutina(rutina);
+    expect(component.confirmacion?.tipo).toBe('activar');
+    component.cerrarConfirmacion();
+    component.confirmarOperacion();
+    expect(component.confirmacion).toBeNull();
+    expect(api.actualizarRutina).not.toHaveBeenCalled();
+
+    component.eliminarEjercicio(rutina.detalles[0]);
+    expect(component.confirmacion?.tipo).toBe('eliminar-ejercicio');
+    component.cerrarConfirmacion();
+    expect(api.eliminarDetalleRutina).not.toHaveBeenCalled();
+  });
+
+  it('Finalizar cambia el estado solo después de la respuesta de Laravel y recarga', () => {
+    const rutina={...component.rutinas[0],estado:'Activo',
+      detalles:[{id_detalle_rutina:8,id_rutina:21,ejercicio:'Sentadilla'}]};
+    component.rutinas=[rutina];
+    const pendiente=new Subject<any>();
+    api.actualizarRutina.and.returnValue(pendiente.asObservable());
+
+    component.finalizarRutina(rutina);
+    expect(component.confirmacion?.tipo).toBe('finalizar');
+    expect(api.actualizarRutina).not.toHaveBeenCalled();
+    component.confirmarOperacion();
+    expect(api.actualizarRutina).toHaveBeenCalledWith(21,{estado:'Finalizado'});
+    expect(component.rutinas[0].estado).toBe('Activo');
+
+    api.cargarPortalEntrenador.and.returnValue(of({
+      ...respuesta(),rutinas:[{...rutina,estado:'Finalizado'}]
+    }));
+    pendiente.next({id_rutina:21,estado:'Finalizado'});
+    pendiente.complete();
+    expect(component.rutinas[0].estado).toBe('Finalizado');
+    expect(component.toast).toContain('historial');
+  });
+
+  it('Error al activar conserva el borrador sin mostrar éxito ni cambiar datos', () => {
+    const rutina={...component.rutinas[0],estado:'Inactivo',
+      detalles:[{id_detalle_rutina:8,id_rutina:21,ejercicio:'Sentadilla'}]};
+    component.rutinas=[rutina];
+    api.actualizarRutina.and.returnValue(throwError(() => ({
+      status:500,error:{mensaje:'MySQL rechazó el cambio'}
+    })));
+    component.activarRutina(rutina);
+    component.confirmarOperacion();
+    expect(component.rutinas[0].estado).toBe('Inactivo');
+    expect(component.guardandoRutina).toBeFalse();
+    expect(component.error).toContain('MySQL');
+    expect(component.toast).toBe('');
+  });
+
+  it('Eliminar ejercicio confirma primero, retira solo ese ejercicio y consulta MySQL', () => {
+    const detalles=[
+      {id_detalle_rutina:15,id_rutina:21,ejercicio:'Sentadilla'},
+      {id_detalle_rutina:16,id_rutina:21,ejercicio:'Prensa'}
+    ];
+    const rutina={...component.rutinas[0],estado:'Inactivo',detalles};
+    component.rutinas=[rutina];
+    const pendiente=new Subject<any>();
+    api.eliminarDetalleRutina.and.returnValue(pendiente.asObservable());
+
+    component.eliminarEjercicio(detalles[0]);
+    expect(api.eliminarDetalleRutina).not.toHaveBeenCalled();
+    component.confirmarOperacion();
+    expect(api.eliminarDetalleRutina).toHaveBeenCalledOnceWith(15);
+    api.cargarPortalEntrenador.and.returnValue(of({
+      ...respuesta(),rutinas:[{...rutina,detalles:[detalles[1]]}]
+    }));
+    pendiente.next({});
+    pendiente.complete();
+    expect(component.rutinas[0].detalles.map((d:any)=>d.id_detalle_rutina)).toEqual([16]);
+    expect(component.toast).toContain('actualizada');
+  });
+
+  it('Cerrar sesión muestra confirmación del portal y permite cancelar sin salir', () => {
+    const auth=(component as any).auth;
+    const router=(component as any).router;
+    auth.logout.and.returnValue(of({}));
+    const ventanaNativa=spyOn(window,'confirm');
+
+    component.cerrarSesion();
+    expect(component.confirmacion?.tipo).toBe('salir');
+    expect(auth.logout).not.toHaveBeenCalled();
+    component.cerrarConfirmacion();
+    expect(router.navigate).not.toHaveBeenCalled();
+
+    component.cerrarSesion();
+    component.confirmarOperacion();
+    expect(auth.logout).toHaveBeenCalledTimes(1);
+    expect(auth.limpiarSesion).toHaveBeenCalled();
+    expect(router.navigate).toHaveBeenCalledWith(['/login']);
+    expect(ventanaNativa).not.toHaveBeenCalled();
   });
 
 });
