@@ -7282,8 +7282,8 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     const idCliente=Number(s?.id_cliente ?? s?.cliente?.id_cliente ?? 0);
     const asunto=String(s?.asunto||'');
     const mensaje=String(s?.mensaje||'');
-    const idProducto=Number((asunto.match(/^Pedido de producto #(\\d+)\\s*-/i)||[])[1]||0);
-    const cantidad=Math.max(1,Math.min(10,Number((mensaje.match(/Cantidad:\\s*(\\d+)/i)||[])[1]||1)));
+    const idProducto=Number((asunto.match(/^Pedido de producto #(\d+)\s*-/i)||[])[1]||0);
+    const cantidad=Math.max(1,Math.min(10,Number((mensaje.match(/Cantidad:\s*(\d+)/i)||[])[1]||1)));
     if(!idCliente||!idProducto||!Number.isInteger(cantidad)){
       this.error='El pedido no contiene datos suficientes para preparar una venta.';
       return;
