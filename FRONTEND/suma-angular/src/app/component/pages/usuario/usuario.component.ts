@@ -1110,7 +1110,7 @@ import {
         </section>
 
         <section *ngIf="moduloActivo==='rutinas'" class="member-module module-routines-v34 member-enter-up">
-          <section class="module-portal-head module-portal-routines">
+          <section class="module-portal-head module-portal-routines" [class.mg-routines-empty]="!rutinas.length">
             <article class="module-portal-hero module-portal-routines-hero">
               <div class="module-portal-copy">
                 <span>ENTRENAMIENTO PERSONAL</span>
