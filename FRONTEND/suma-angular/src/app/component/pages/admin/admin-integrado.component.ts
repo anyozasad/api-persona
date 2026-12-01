@@ -16,7 +16,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
   selector: 'app-admin-integrado',
   standalone: true,
   imports: [CommonModule, FormsModule, ProductosComponent, AdminComunicacionComponent, AdminClienteFichaComponent, AdminGymSuiteComponent, AdminApplicationsComponent, AdminDashboardToolsComponent],
-  styleUrls: ['../mallqui-admin.css', '../ui-readable.css', './styles/admin-live.css', '../crossfit-final.css', './styles/admin-dashboard-polish.css', './styles/admin-dashboard-premium.css', './styles/admin-mantis-interactions.css', './styles/admin-dashboard-refined.css', './styles/admin-mantis-reference.css', './styles/admin-efsrt-validation.css', './styles/admin-mallqui-original-palette.css', './styles/admin-claridad.css', './styles/admin-efsrt-simplificado.css', './styles/admin-navegacion-clara.css', './styles/admin-usabilidad.css'],
+  styleUrls: ['../mallqui-admin.css', '../ui-readable.css', './styles/admin-live.css', '../crossfit-final.css', './styles/admin-dashboard-polish.css', './styles/admin-dashboard-premium.css', './styles/admin-mantis-interactions.css', './styles/admin-dashboard-refined.css', './styles/admin-mantis-reference.css', './styles/admin-efsrt-validation.css', './styles/admin-mallqui-original-palette.css', './styles/admin-claridad.css', './styles/admin-efsrt-simplificado.css', './styles/admin-navegacion-clara.css', './styles/admin-usabilidad.css', './styles/admin-ux-claridad-final.css'],
   encapsulation: ViewEncapsulation.None,
   template: `
   <div class="admin-shell admin-home-redesign" [class.admin-sidebar-collapsed]="sidebarCerrado" [class.mg-mantis-collapsed]="sidebarCerrado" [class.mg-mantis-dark]="modoDashboard==='oscuro'" [class.mg-mantis-compact]="densidadDashboard==='compacta'" [class.mg-mantis-blue]="acentoDashboard==='azul'" [class.mg-mantis-green]="acentoDashboard==='verde'" [class.mg-mantis-coral]="acentoDashboard==='coral'">
@@ -1350,30 +1350,41 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
       </ng-container>
 
       <ng-container *ngIf="seccion==='clases'">
-        <section class="management-grid">
-          <article class="admin-form-card">
-            <div class="management-heading"><div><h2>{{claseEditandoId ? 'Editar clase' : 'Programar clase'}}</h2><p>{{claseEditandoId ? 'Actualiza horario, entrenador, cupo o estado.' : 'La clase se guarda en MySQL.'}}</p></div><span>◉</span></div>
-            <form (ngSubmit)="guardarClase()">
-              <label>Nombre<input [(ngModel)]="claseForm.nombre" name="clnombre" required></label>
-              <label>Descripción<input [(ngModel)]="claseForm.descripcion" name="cldescripcion"></label>
-              <label *ngIf="entrenadores[0] as entrenadorPrincipal">Entrenador principal
-                <input [value]="nombreEntrenador(entrenadorPrincipal)" readonly>
-              </label>
-              <div *ngIf="!entrenadores.length" class="trainer-required-note">
-                <span>!</span><div><b>Falta registrar el entrenador principal.</b><small>Regístralo primero en la sección Entrenador.</small></div>
+        <section class="management-grid mg-class-page" aria-label="Gestión de clases">
+          <p class="mg-clarity-intro"><strong>Clases y horarios.</strong> Completa el formulario y consulta las clases guardadas debajo. Cada acción está junto a su clase.</p>
+          <article class="admin-form-card mg-class-editor">
+            <div class="management-heading"><div><h2>{{claseEditandoId ? 'Editar clase' : 'Programar clase'}}</h2><p>Define el día, el horario y los cupos. Los cambios se guardan en MySQL.</p></div></div>
+            <form (ngSubmit)="guardarClase()" class="mg-clarity-form">
+              <label>Nombre<input [(ngModel)]="claseForm.nombre" name="clnombre" required placeholder="Ej.: Entrenamiento funcional"></label>
+              <label>Descripción<input [(ngModel)]="claseForm.descripcion" name="cldescripcion" placeholder="Opcional"></label>
+              <label *ngIf="entrenadorPrincipalActivo as entrenadorPrincipal">Entrenador principal
+                <input [value]="nombreEntrenador(entrenadorPrincipal)" readonly></label>
+              <div *ngIf="!entrenadorPrincipalActivo" class="trainer-required-note mg-required-cta" role="alert">
+                <span>!</span><div><b>Falta un entrenador activo.</b><small>Regístralo antes de programar una clase.</small>
+                  <button type="button" class="admin-secondary" (click)="cambiarSegcion('entrenador')">Ir a Entrenadores</button>
+                </div>
               </div>
               <div class="form-row"><label>Día<select [(ngModel)]="claseForm.dia_semana" name="cldia"><option *ngFor="let d of dias">{{d}}</option></select></label><label>Cupo máximo<input type="number" min="1" [(ngModel)]="claseForm.cupo_maximo" name="clcupo"></label></div>
               <div class="form-row"><label>Hora inicio<input type="time" [(ngModel)]="claseForm.hora_inicio" name="clinicio" required></label><label>Hora fin<input type="time" [(ngModel)]="claseForm.hora_fin" name="clfin" required></label></div>
               <label>Estado<select [(ngModel)]="claseForm.estado" name="clestado"><option>Activo</option><option>Inactivo</option></select></label>
-              <div class="form-row">
-                <button class="admin-primary" type="submit">{{claseEditandoId ? 'Guardar cambios' : 'Guardar clase'}}</button>
-                <button *ngIf="claseEditandoId" class="admin-secondary" type="button" (click)="cancelarEdicionClase()">Cancelar</button>
-              </div>
+              <div class="form-row"><button class="admin-primary" type="submit" [disabled]="!entrenadorPrincipalActivo">{{claseEditandoId ? 'Guardar cambios' : 'Guardar clase'}}</button>
+                <button *ngIf="claseEditandoId" class="admin-secondary" type="button" (click)="cancelarEdicionClase()">Cancelar edición</button></div>
             </form>
           </article>
-          <article class="admin-list-card wide-card"><div class="management-heading"><div><h2>Clases</h2><p>{{clases.length}} clases desde la base de datos.</p></div></div><div class="table-wrap"><table class="management-table"><thead><tr><th>Clase</th><th>Entrenador</th><th>Día</th><th>Horario</th><th>Cupo</th><th>Estado</th><th>Acción</th></tr></thead><tbody>
-            <tr *ngFor="let c of clases"><td><b>{{c.nombre}}</b></td><td>{{nombreEntrenador(c.entrenador)}}</td><td>{{c.dia_semana}}</td><td>{{c.hora_inicio}} - {{c.hora_fin}}</td><td>{{c.cupo_maximo}}</td><td>{{c.estado}}</td><td><button class="table-action" type="button" (click)="editarClase(c)">Editar</button> <button *ngIf="c.estado==='Activo'" class="table-danger" type="button" (click)="desactivarClase(c.id_clase)">Desactivar</button></td></tr>
-          </tbody></table></div></article>
+          <article class="admin-list-card wide-card mg-class-list">
+            <div class="management-heading"><div><h2>Clases registradas</h2><p>{{clases.length}} clases guardadas en MySQL. Para modificar una, pulsa Editar.</p></div></div>
+            <div class="table-wrap"><table class="management-table mg-class-table">
+                <thead><tr><th>Clase</th><th>Entrenador</th><th>Día</th><th>Horario</th><th>Cupo</th><th>Estado</th><th>Acciones</th></tr></thead>
+                <tbody><tr *ngFor="let c of clases">
+                  <td class="mg-cell-name"><b>{{c.nombre}}</b><small *ngIf="c.descripcion">{{c.descripcion}}</small></td>
+                  <td>{{nombreEntrenador(c.entrenador)}}</td><td>{{c.dia_semana}}</td>
+                  <td class="mg-cell-time">{{horaCorta(c.hora_inicio)}} – {{horaCorta(c.hora_fin)}}</td>
+                  <td>{{c.cupo_maximo}}</td>
+                  <td><span class="mg-readable-status" [class.is-active]="c.estado==='Activo'">{{c.estado}}</span></td>
+                  <td><div class="mg-table-actions"><button type="button" class="table-action" (click)="editarClase(c)">Editar</button><button *ngIf="c.estado==='Activo'" type="button" class="table-danger" (click)="desactivarClase(c.id_clase)">Desactivar</button></div></td>
+                </tr><tr *ngIf="!clases.length"><td colspan="7">Todavía no hay clases registradas.</td></tr></tbody>
+              </table></div>
+          </article>
         </section>
       </ng-container>
 
@@ -3168,6 +3179,10 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       .filter((plan: any) => !!plan);
   }
 
+  get entrenadorPrincipalActivo(): any|null {
+    return this.entrenadores.find((e:any)=>String(e?.estado||'').toLowerCase()==='activo')||null;
+  }
+  horaCorta(v:unknown):string { return String(v||'').slice(0,5)||'--:--'; }
   planesMembresia: any[] = [];
   planesCargando = false;
   planesError = '';
