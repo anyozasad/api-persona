@@ -29,6 +29,19 @@ describe('Portal del usuario - operaciones complementarias', () => {
     expect(component.error).toContain('MySQL');
   });
 
+  it('elegir un tema solo prepara el formulario, no envía consultas por accidente', () => {
+    component.prepararConsulta('pago');
+    expect(component.categoriaSoporte).toBe('Pago o boleta');
+    expect(component.soporteForm.asunto).toContain('pago');
+    expect(component.soporteForm.mensaje.length).toBeGreaterThan(5);
+    expect(api.crearSoporteCliente).not.toHaveBeenCalled();
+
+    component.prepararConsulta('otro');
+    expect(component.soporteForm.asunto).toBe('');
+    expect(component.soporteForm.mensaje).toBe('');
+    expect(api.crearSoporteCliente).not.toHaveBeenCalled();
+  });
+
   it('impide registrar dos consultas de soporte iguales', () => {
     const pendiente = new Subject<any>();
     api.crearSoporteCliente.and.returnValue(pendiente.asObservable());
