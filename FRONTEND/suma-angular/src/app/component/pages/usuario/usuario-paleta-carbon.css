@@ -598,3 +598,365 @@
   .member-page .mg-home-shortcuts-grid>button,
   .member-page .mallqui-apex-grid>article{transition:none!important;transform:none!important}
 }
+
+
+/* ===============================================================
+   MALLQUI GYM · EXPERIENCIA PROFESIONAL DEL SOCIO
+   El inicio responde: qué tengo, qué sigue y dónde lo hago.
+   Datos reales: rutina, membresía, clases y perfil de Laravel.
+   =============================================================== */
+.member-page .mallqui-apex-home .mallqui-apex-hero{
+  min-height:clamp(490px,59vh,620px)!important;
+  padding-top:clamp(38px,5vw,65px)!important;
+  padding-bottom:118px!important;
+}
+.member-page .mallqui-apex-home .mallqui-apex-copy{max-width:690px!important}
+.member-page .mallqui-apex-home .mallqui-apex-copy h1{
+  font-size:clamp(37px,4.2vw,63px)!important;line-height:1.085!important;
+}
+.member-page .mallqui-apex-home .mallqui-apex-actions{margin-top:25px!important}
+.member-page .mallqui-apex-home .mallqui-apex-actions button{min-width:0!important;min-height:52px!important}
+.member-page .mallqui-apex-home .mallqui-apex-bottom{
+  padding-block:14px!important;box-shadow:0 -12px 24px rgba(0,0,0,.12)!important;
+}
+.member-page .mallqui-apex-home .mallqui-apex-bottom>div small{
+  font-size:10px!important;letter-spacing:1px!important;color:#aebbc6!important;
+}
+.member-page .mallqui-apex-home .mallqui-apex-bottom>div b{
+  color:#fff!important;font-size:clamp(16px,1.7vw,22px)!important;
+}
+.member-page .mg-guide-simple{
+  max-width:1540px!important;margin:22px auto 0!important;
+  border-radius:18px!important;box-shadow:none!important;
+}
+.member-page .mg-guide-simple-main h2{
+  font-size:clamp(20px,2.1vw,26px)!important;font-weight:800!important;
+}
+.member-page .mg-guide-simple-main p{color:#c9d4db!important;max-width:560px!important}
+.member-page .mg-guide-simple-status>div{
+  min-height:83px!important;
+}
+.member-page .mallqui-apex-dashboard{
+  padding-block:38px!important;
+  max-width:1660px!important;margin-inline:auto!important;
+}
+.member-page .mallqui-apex-section-title{
+  align-items:end!important;gap:24px!important;
+  margin-bottom:19px!important;
+}
+.member-page .mallqui-apex-section-title h2{
+  font-size:clamp(26px,2.7vw,36px)!important;
+  letter-spacing:-.7px!important;
+}
+.member-page .member-home-identity{
+  display:flex!important;align-items:center!important;justify-content:flex-end!important;
+  flex-wrap:wrap!important;gap:10px 20px!important;
+}
+.member-page .member-home-identity p{
+  margin:0!important;color:#b6c3cf!important;font-size:13px!important;
+}
+.member-page .member-home-identity button{
+  display:inline-flex!important;align-items:center!important;gap:8px!important;
+  min-height:41px!important;padding:9px 13px!important;
+  background:#19252F!important;color:#eef4f7!important;
+  border:1px solid #405160!important;border-radius:10px!important;
+  cursor:pointer!important;font-weight:700!important;font-size:12px!important;
+}
+.member-page .member-home-identity button:hover{
+  background:#233440!important;border-color:#F0445E!important;
+}
+.member-page .member-home-identity button>span:first-child{color:#FF6B81!important}
+.member-page .mallqui-apex-grid{
+  grid-template-columns:1.13fr 1fr 1.03fr!important;gap:16px!important;
+}
+.member-page .mallqui-apex-grid>article{
+  min-height:205px!important;padding:23px!important;
+  display:flex!important;flex-direction:column!important;
+}
+.member-page .mallqui-apex-grid h3{font-size:18px!important;line-height:1.34!important}
+.member-page .mallqui-apex-grid p{
+  font-size:13px!important;line-height:1.6!important;
+  color:#b7c4ce!important;
+}
+.member-page .apex-next-body{flex:1!important;min-width:0!important}
+.member-page .apex-next-body img{border-radius:11px!important;object-fit:cover!important}
+.member-page .apex-membership-main{flex:1!important}
+.member-page .apex-card-head button,.member-page .apex-membership>button{
+  min-height:37px!important;padding-inline:0!important;font-size:13px!important;
+  text-underline-offset:4px!important;
+}
+.member-page .apex-routine-summary{
+  background:#111A23!important;border:1px solid #2A3642!important;
+  border-radius:16px!important;
+}
+.member-page .apex-routine-head{
+  display:flex!important;align-items:center!important;
+  flex-wrap:wrap!important;justify-content:space-between!important;gap:9px!important;
+}
+.member-page .apex-routine-head>span:first-child{
+  color:#FF6B81!important;font-size:11px!important;
+  font-weight:850!important;letter-spacing:1.15px!important;
+}
+.member-page .apex-routine-status{
+  display:inline-flex!important;align-items:center!important;
+  padding:6px 9px!important;border-radius:999px!important;
+  border:1px solid #52606b!important;background:#26333d!important;
+  color:#d6e1e9!important;font-size:11px!important;font-weight:750!important;
+  line-height:1.2!important;
+}
+.member-page .apex-routine-status.ready{
+  border-color:#F0445E!important;color:#ffdce2!important;
+  background:rgba(240,68,94,.13)!important;
+}
+.member-page .apex-routine-content{
+  display:flex!important;align-items:flex-start!important;gap:13px!important;
+  margin:18px 0 12px!important;min-width:0!important;
+}
+.member-page .apex-routine-content>div{min-width:0!important}
+.member-page .apex-routine-content h3{
+  margin:0!important;font-size:18px!important;font-weight:800!important;
+  overflow-wrap:anywhere!important;
+}
+.member-page .apex-routine-content p{
+  margin-top:7px!important;line-height:1.55!important;
+}
+.member-page .apex-routine-icon{
+  display:grid!important;place-items:center!important;flex:0 0 40px!important;
+  width:40px!important;height:40px!important;
+  border-radius:12px!important;background:#27323d!important;
+  color:#FF6B81!important;font-size:19px!important;
+  border:1px solid #3d4c58!important;
+}
+.member-page .apex-routine-detail{
+  display:flex!important;gap:9px 15px!important;flex-wrap:wrap!important;
+  margin-top:auto!important;padding:11px 0!important;
+  border-top:1px solid #2e3b45!important;
+  font-size:12px!important;color:#c5d0d8!important;
+}
+.member-page .apex-routine-detail b{color:#fff!important}
+.member-page .apex-routine-link{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:12px!important;width:100%!important;margin-top:auto!important;
+  min-height:43px!important;padding:10px 13px!important;
+  background:#F0445E!important;color:#fff!important;
+  border:1px solid #F0445E!important;border-radius:11px!important;
+  font-size:13px!important;font-weight:800!important;cursor:pointer!important;
+}
+.member-page .apex-routine-link:hover{background:#E33852!important;border-color:#E33852!important}
+.member-page .apex-routine-link span{font-size:18px!important}
+.member-page .mg-home-shortcuts{
+  max-width:1540px!important;margin-inline:auto!important;
+  padding:24px!important;border-radius:18px!important;
+}
+.member-page .mg-home-shortcuts-title h2{font-size:clamp(22px,2vw,27px)!important}
+.member-page .mg-home-shortcuts-grid{
+  display:grid!important;gap:11px!important;
+}
+.member-page .mg-home-shortcuts-grid>button{
+  min-width:0!important;padding:17px!important;border-radius:13px!important;
+}
+.member-page .mg-home-shortcuts-grid>button:focus-visible{outline-color:#FF8DA0!important}
+
+/* Página de rutinas: distinguir claramente plan activo, historial y ejercicios. */
+.member-page .module-routines-v34 .module-grid.routine-grid{
+  gap:16px!important;align-items:stretch!important;
+}
+.member-page .module-routines-v34 .routine-card{
+  background:#111A23!important;border:1px solid #344451!important;
+  border-radius:16px!important;gap:14px!important;
+  padding:22px!important;box-shadow:0 5px 18px rgba(0,0,0,.10)!important;
+}
+.member-page .module-routines-v34 .routine-card-head{align-items:flex-start!important}
+.member-page .module-routines-v34 .routine-card-head>div>span{
+  font-size:10px!important;letter-spacing:1.35px!important;
+  font-weight:850!important;color:#FF6B81!important;
+}
+.member-page .module-routines-v34 .routine-card-head h2{
+  font-size:clamp(19px,2vw,23px)!important;
+  line-height:1.3!important;
+}
+.member-page .module-routines-v34 .member-routine-state{
+  flex:none!important;display:inline-flex!important;align-items:center!important;
+  padding:7px 10px!important;border-radius:999px!important;
+  font-weight:800!important;font-size:11px!important;
+  border:1px solid #52616c!important;
+  background:#25333e!important;color:#c8d6df!important;
+}
+.member-page .module-routines-v34 .member-routine-state.active{
+  color:#ffe8ec!important;background:rgba(240,68,94,.15)!important;
+  border-color:#F0445E!important;
+}
+.member-page .module-routines-v34 .member-routine-meta{
+  display:flex!important;flex-wrap:wrap!important;gap:8px 16px!important;
+  border-bottom:1px solid #35444f!important;padding-bottom:14px!important;
+  font-size:12px!important;color:#c8d3da!important;
+}
+.member-page .module-routines-v34 .routine-exercises{
+  display:grid!important;gap:9px!important;margin:0!important;
+}
+.member-page .module-routines-v34 .routine-exercises>div{
+  display:flex!important;align-items:flex-start!important;
+  gap:12px!important;padding:13px 14px!important;
+  background:#1a2630!important;border:1px solid #374753!important;
+  border-radius:11px!important;
+}
+.member-page .module-routines-v34 .routine-exercises .routine-exercise-number{
+  display:grid!important;place-items:center!important;flex:0 0 32px!important;
+  width:32px!important;height:32px!important;border-radius:9px!important;
+  background:#2d3a44!important;border:1px solid #4b5a65!important;
+  color:#FF9DAB!important;font-size:13px!important;font-weight:900!important;
+}
+.member-page .module-routines-v34 .routine-exercises b{
+  font-size:14px!important;color:#fff!important;
+}
+.member-page .module-routines-v34 .routine-exercises small{
+  font-size:12px!important;color:#c4d0d9!important;line-height:1.5!important;
+}
+.member-page .module-routines-v34 .member-routine-waiting{
+  background:#1a2630!important;border:1px dashed #485762!important;
+  border-radius:11px!important;padding:16px!important;
+  color:#c4d0d9!important;font-size:13px!important;
+}
+.member-page .module-routines-v34 .member-routine-start{
+  margin-top:auto!important;display:flex!important;align-items:center!important;
+  justify-content:space-between!important;gap:10px!important;
+  padding:12px 15px!important;min-height:47px!important;
+  color:#fff!important;background:#F0445E!important;
+  border:1px solid #F0445E!important;border-radius:11px!important;
+  font-size:14px!important;font-weight:800!important;cursor:pointer!important;
+}
+.member-page .module-routines-v34 .member-routine-start:hover{background:#E33852!important}
+
+/* Catálogo: filtros que provienen de la base y búsqueda conjunta. */
+.member-page .member-shop-page .mg-shop-categories{
+  display:flex!important;align-items:center!important;flex-wrap:wrap!important;
+  gap:8px!important;margin:0 0 20px!important;
+}
+.member-page .member-shop-page .mg-shop-categories>button{
+  min-height:40px!important;max-width:100%!important;
+  padding:9px 15px!important;border-radius:999px!important;
+  background:#19252F!important;color:#d6e0e7!important;
+  border:1px solid #3b4b59!important;
+  font-size:12px!important;font-weight:800!important;
+  white-space:normal!important;cursor:pointer!important;
+}
+.member-page .member-shop-page .mg-shop-categories>button.active{
+  color:#fff!important;background:#F0445E!important;
+  border-color:#F0445E!important;
+}
+.member-page .member-shop-page .mg-shop-categories>button:not(.active):hover{
+  border-color:#FF6B81!important;background:#263642!important;
+}
+.member-page .member-shop-page .mallqui-product-purchase-card{
+  overflow:hidden!important;box-shadow:0 7px 20px rgba(0,0,0,.1)!important;
+}
+.member-page .member-shop-page .mallqui-product-home-media{
+  height:clamp(175px,16vw,215px)!important;
+  background:#0C161E!important;border-radius:12px!important;
+}
+.member-page .member-shop-page .mallqui-product-home-media img{
+  object-fit:contain!important;object-position:center!important;
+  max-width:100%!important;max-height:100%!important;
+}
+.member-page .member-shop-page .mallqui-product-home-copy h4{
+  font-size:17px!important;line-height:1.35!important;
+  min-height:0!important;
+}
+.member-page .member-shop-page .mallqui-product-home-copy p{
+  color:#c0cbd3!important;line-height:1.58!important;
+}
+.member-page .member-shop-page .mallqui-product-order-button{
+  min-height:49px!important;border-radius:11px!important;
+  font-size:14px!important;letter-spacing:0!important;
+}
+.member-page .member-shop-page .mallqui-product-home-status{
+  border-radius:9px!important;
+}
+
+/* Clases: estados reales visibles y una zona de acción clara. */
+.member-page .classes-live-page .classes-live-card{
+  background:#111A23!important;border:1px solid #33434F!important;
+  border-radius:16px!important;box-shadow:none!important;
+}
+.member-page .classes-live-page .classes-live-card.recommended{
+  border-color:#B55C6C!important;box-shadow:inset 0 0 0 1px rgba(240,68,94,.14)!important;
+}
+.member-page .classes-live-page .classes-live-card h3{
+  font-size:21px!important;line-height:1.3!important;
+}
+.member-page .classes-live-page .classes-live-date{
+  background:#182630!important;border:1px solid #374852!important;
+  border-radius:11px!important;
+}
+.member-page .classes-live-page .classes-live-card-bottom button{
+  min-height:46px!important;padding:11px 14px!important;
+  border-radius:11px!important;font-size:14px!important;font-weight:800!important;
+}
+.member-page .classes-live-page .classes-live-card-bottom button:not(.reserva-existente){
+  background:#F0445E!important;color:#fff!important;border-color:#F0445E!important;
+}
+.member-page .classes-live-page .classes-live-card-bottom button.reserva-existente{
+  background:#24343E!important;color:#fff!important;border-color:#50616C!important;
+}
+.member-page .classes-live-page .classes-live-card-bottom button:disabled{
+  opacity:.64!important;cursor:not-allowed!important;
+}
+
+/* Membresías: elección clara, sin ruido visual; datos de MySQL intactos. */
+.member-page .membership-real-module .membership-real-plans{
+  gap:14px!important;
+}
+.member-page .membership-real-module .membership-real-plan{
+  border-radius:16px!important;transition:border-color .18s ease,transform .18s ease!important;
+}
+.member-page .membership-real-module .membership-real-plan:hover{
+  transform:translateY(-2px)!important;border-color:#FF6B81!important;
+}
+.member-page .membership-real-module .membership-real-plan.selected{
+  border-color:#F0445E!important;box-shadow:0 0 0 3px rgba(240,68,94,.13)!important;
+}
+.member-page .membership-real-module .membership-plan-price strong{
+  color:#fff!important;font-size:clamp(30px,3vw,42px)!important;
+}
+.member-page .membership-real-module .membership-plan-footer{
+  border-top:1px solid #33424d!important;
+}
+.member-page .membership-real-module .membership-selected-summary{
+  background:#182630!important;border-color:#43525e!important;
+}
+.member-page .membership-real-module .membership-payment-form :is(input,select,textarea){
+  border:1px solid #556675!important;
+  min-height:48px!important;font-size:15px!important;
+}
+
+/* Responsive: sin cortes ni columnas estrechas */
+@media(max-width:1150px){
+  .member-page .mallqui-apex-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .member-page .mallqui-apex-grid>article:last-child{grid-column:1/-1!important}
+  .member-page .mallqui-apex-section-title{align-items:flex-start!important}
+  .member-page .member-home-identity{justify-content:flex-start!important}
+}
+@media(max-width:750px){
+  .member-page .mallqui-apex-grid{grid-template-columns:1fr!important}
+  .member-page .mallqui-apex-grid>article:last-child{grid-column:auto!important}
+  .member-page .mallqui-apex-home .mallqui-apex-hero{
+    min-height:clamp(580px,78vh,680px)!important;padding-bottom:125px!important;
+  }
+  .member-page .mg-guide-simple{margin:14px 12px 0!important}
+  .member-page .mallqui-apex-dashboard{padding-inline:15px!important}
+  .member-page .mallqui-apex-section-title{flex-direction:column!important;gap:9px!important}
+  .member-page .member-home-identity{justify-content:flex-start!important}
+  .member-page .mg-home-shortcuts{margin:14px 12px!important;padding:17px!important}
+  .member-page .module-routines-v34 .routine-card{padding:18px!important}
+}
+@media(max-width:450px){
+  .member-page .apex-routine-head{align-items:flex-start!important}
+  .member-page .apex-routine-status{max-width:100%!important}
+  .member-page .member-shop-page .mallqui-product-home-media{height:220px!important}
+  .member-page .member-shop-page .mg-shop-categories{gap:6px!important}
+  .member-page .member-shop-page .mg-shop-categories>button{padding:8px 11px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .member-page .membership-real-module .membership-real-plan,
+  .member-page .mallqui-apex-grid>article{transform:none!important;transition:none!important}
+}
