@@ -283,7 +283,12 @@ import {
           <section class="mallqui-apex-dashboard">
             <div class="mallqui-apex-section-title">
               <div><span>MI CUENTA</span><h2>Mi actividad</h2></div>
-              <p>Datos actuales de tus clases, membresía y perfil.</p>
+              <div class="member-home-identity">
+                <p>Clases, membresía y entrenamiento registrados en tu cuenta.</p>
+                <button type="button" (click)="abrirModulo('perfil')" [attr.aria-label]="'Abrir mi perfil, '+porcentajePerfil+' por ciento completo'">
+                  <span aria-hidden="true">◉</span> Mi perfil · {{porcentajePerfil}}% <span aria-hidden="true">→</span>
+                </button>
+              </div>
             </div>
 
             <div class="mallqui-apex-grid">
@@ -315,19 +320,27 @@ import {
                 <button type="button" (click)="abrirModulo('pagos')">Ver detalles <span>→</span></button>
               </article>
 
-              <article class="apex-profile-card" role="button" tabindex="0" aria-label="Abrir y completar mi perfil" (click)="abrirModulo('perfil')" (keydown.enter)="abrirModulo('perfil')" (keydown.space)="$event.preventDefault();abrirModulo('perfil')">
-                <span>PERFIL</span>
-                <div class="apex-profile-main">
-                  <div class="apex-profile-icon">
-                    <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M5 20c.7-4 3.1-6 7-6s6.3 2 7 6"/></svg>
-                  </div>
-                  <div>
-                    <h3>{{perfilCompleto ? 'Perfil completo' : 'Completa tu perfil'}}</h3>
-                    <p>{{perfilCompleto ? 'Tus datos están listos.' : 'Agrega tus datos para personalizar mejor tu experiencia.'}}</p>
-                  </div>
-                  <b>{{porcentajePerfil}}%</b>
+              <article class="apex-routine-summary">
+                <div class="apex-routine-head">
+                  <span>MI ENTRENAMIENTO</span>
+                  <span class="apex-routine-status" [class.ready]="tieneRutinaAsignadaGym">
+                    {{tieneRutinaAsignadaGym ? 'Listo para entrenar' : (solicitudRutinaPendiente ? 'En revisión' : 'Por preparar')}}
+                  </span>
                 </div>
-                <div class="apex-profile-progress" role="progressbar" aria-label="Datos del perfil completos" [attr.aria-valuenow]="porcentajePerfil" aria-valuemin="0" aria-valuemax="100"><i [style.width.%]="porcentajePerfil"></i></div>
+                <div class="apex-routine-content">
+                  <span class="apex-routine-icon" aria-hidden="true">▤</span>
+                  <div>
+                    <h3>{{tieneRutinaAsignadaGym ? rutinaActual?.nombre_rutina : (solicitudRutinaPendiente ? 'Tu entrenador está preparando tu plan' : 'Solicita un plan personalizado')}}</h3>
+                    <p>{{tieneRutinaAsignadaGym ? (rutinaActual?.objetivo || 'Rutina registrada en tu cuenta') : (solicitudRutinaPendiente ? 'Te avisaremos cuando esté disponible.' : 'Recibe ejercicios según tu objetivo.')}}</p>
+                  </div>
+                </div>
+                <div class="apex-routine-detail" *ngIf="tieneRutinaAsignadaGym">
+                  <span><b>{{rutinaActual?.detalles?.length || 0}}</b> ejercicios</span>
+                  <span>Entrenador: {{nombreEntrenador}}</span>
+                </div>
+                <button type="button" class="apex-routine-link" (click)="abrirModulo(tieneRutinaAsignadaGym ? 'rutinas' : (solicitudRutinaPendiente ? 'soporte' : 'casa'))">
+                  {{tieneRutinaAsignadaGym ? 'Ver mi rutina' : (solicitudRutinaPendiente ? 'Revisar mi solicitud' : 'Solicitar rutina')}} <span aria-hidden="true">→</span>
+                </button>
               </article>
             </div>
           </section>
@@ -359,7 +372,16 @@ import {
                 </div>
               </header>
 
-              <div class="mg-shop-search"><label for="mg-product-search">Buscar un producto</label><input id="mg-product-search" type="search" name="busquedaProducto" [(ngModel)]="busquedaProducto" placeholder="Ej.: correas, proteína, bebidas…" autocomplete="off"><span>{{productosInicioVisibles.length}} de {{productosDisponibles.length}} productos</span></div>
+              <div class="mg-shop-search"><label for="mg-product-search">Buscar un producto</label><input id="mg-product-search" type="search" name="busquedaProducto" [(ngModel)]="busquedaProducto" placeholder="Ej.: correas, proteína, bebidas…" autocomplete="off"><span role="status">{{productosInicioVisibles.length}} de {{productosDisponibles.length}} productos</span></div>
+              <div class="mg-shop-categories" role="group" aria-label="Filtrar productos por categoría" *ngIf="categoriasProductoInicio.length > 1">
+                <button type="button" [class.active]="categoriaProductoSeleccionada==='Todas'"
+                  [attr.aria-pressed]="categoriaProductoSeleccionada==='Todas'"
+                  (click)="categoriaProductoSeleccionada='Todas'">Todos</button>
+                <button type="button" *ngFor="let categoria of categoriasProductoInicio"
+                  [class.active]="categoriaProductoSeleccionada===categoria"
+                  [attr.aria-pressed]="categoriaProductoSeleccionada===categoria"
+                  (click)="categoriaProductoSeleccionada=categoria">{{categoria}}</button>
+              </div>
               <div class="mallqui-products-home-grid" *ngIf="productosDisponibles.length && productosInicioVisibles.length; else sinProductosInicio">
                 <article *ngFor="let p of productosInicioVisibles" class="mallqui-product-purchase-card">
                   <div class="mallqui-product-home-media" [class.has-photo]="!!p.foto">
@@ -384,9 +406,9 @@ import {
 
               <ng-template #sinProductosInicio>
                 <div class="mallqui-products-home-empty">
-                  <b>{{busquedaProducto ? 'No encontramos ese producto' : 'No hay productos publicados'}}</b>
-                  <p>{{busquedaProducto ? 'Prueba con otro nombre o borra la búsqueda.' : 'Cuando administración publique productos, aparecerán aquí con precio y stock.'}}</p>
-                  <button *ngIf="busquedaProducto" type="button" class="mg-shop-clear" (click)="busquedaProducto=''">Borrar búsqueda</button>
+                  <b>{{busquedaProducto || categoriaProductoSeleccionada!=='Todas' ? 'No encontramos productos con esos filtros' : 'No hay productos publicados'}}</b>
+                  <p>{{busquedaProducto || categoriaProductoSeleccionada!=='Todas' ? 'Prueba con otro nombre o elimina los filtros.' : 'Cuando administración publique productos, aparecerán aquí con precio y stock.'}}</p>
+                  <button *ngIf="busquedaProducto || categoriaProductoSeleccionada!=='Todas'" type="button" class="mg-shop-clear" (click)="busquedaProducto='';categoriaProductoSeleccionada='Todas'">Mostrar todos</button>
                 </div>
               </ng-template>
 
@@ -1157,12 +1179,28 @@ import {
 
           <div class="module-grid routine-grid">
             <article class="member-module-card routine-card" *ngFor="let r of rutinas">
-              <div class="routine-card-head"><div><span>RUTINA</span><h2>{{r.nombre_rutina}}</h2></div><i>🏋</i></div>
-              <p>{{r.objetivo}}</p>
-              <small class="routine-period">{{fecha(r.fecha_inicio)}} — {{r.fecha_fin ? fecha(r.fecha_fin) : 'Sin fecha final'}}</small>
-              <div class="routine-exercises">
-                <div *ngFor="let e of r.detalles"><span>✓</span><p><b>{{e.ejercicio}}</b><small>{{e.series}} series × {{e.repeticiones}} reps · {{e.peso_recomendado ? (e.peso_recomendado+' kg') : 'carga por definir'}} · descanso {{e.descanso_segundos || 0}} s</small></p></div>
+              <div class="routine-card-head">
+                <div><span>PLAN DE ENTRENAMIENTO</span><h2>{{r.nombre_rutina}}</h2></div>
+                <span class="member-routine-state" [class.active]="r.estado==='Activo'">
+                  {{r.estado==='Activo' ? 'Activa' : (r.estado==='Finalizado' ? 'Finalizada' : 'Borrador')}}
+                </span>
               </div>
+              <p>{{r.objetivo || 'Objetivo por definir con tu entrenador'}}</p>
+              <div class="member-routine-meta">
+                <span>▦ {{r.detalles?.length || 0}} ejercicios</span>
+                <span>◷ {{fechaCortaPortal(r.fecha_inicio)}} — {{r.fecha_fin ? fechaCortaPortal(r.fecha_fin) : 'Sin fecha final'}}</span>
+              </div>
+              <div class="routine-exercises" *ngIf="r.detalles?.length; else sinEjerciciosPlan">
+                <div *ngFor="let e of r.detalles; let i=index">
+                  <span class="routine-exercise-number">{{i+1}}</span>
+                  <p><b>{{e.ejercicio}}</b><small>{{e.series}} series × {{e.repeticiones}} repeticiones · {{e.peso_recomendado ? (e.peso_recomendado+' kg') : 'peso por definir'}} · {{e.descanso_segundos || 0}} s descanso</small></p>
+                </div>
+              </div>
+              <ng-template #sinEjerciciosPlan>
+                <p class="member-routine-waiting">El entrenador todavía no ha agregado ejercicios a este plan.</p>
+              </ng-template>
+              <button *ngIf="r.estado==='Activo' && r.detalles?.length" type="button" class="member-routine-start"
+                (click)="abrirModulo('casa')">Comenzar entrenamiento <span aria-hidden="true">→</span></button>
             </article>
 
             <article class="member-empty-card member-empty-guided empty-routines-panel mg-empty-compact" *ngIf="!rutinas.length">
@@ -2204,6 +2242,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   pagos:any[]=[]; rutinas:any[]=[]; asistencias:any[]=[]; reservas:any[]=[]; clases:any[]=[]; compras:any[]=[]; productosDisponibles:any[]=[];
   mostrarTodosProductosInicio=false;
   busquedaProducto='';
+  categoriaProductoSeleccionada='Todas';
   pedidoProducto:any=null;
   pedidoCantidad=1;
   pedidoProcesando=false;
@@ -3076,12 +3115,19 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   get reservasAsistidas():number{return this.reservas.filter(reservationAttended).length;}
   get reservasCanceladas():number{return this.reservas.filter(reservationCancelled).length;}
   get asistenciasMesActual():number{return attendanceThisMonth(this.asistencias).length;}
+  get categoriasProductoInicio():string[]{
+    // Categorías obtenidas del catálogo real, sin añadir categorías ficticias.
+    return Array.from(new Set(this.productosDisponibles.map((p:any)=>this.nombreCategoriaProductoInicio(p))))
+      .sort((a,b)=>a.localeCompare(b,'es'));
+  }
   get productosInicioVisibles(): any[] {
     const q=String(this.busquedaProducto||'').trim().toLocaleLowerCase('es');
+    const categoria=this.categoriaProductoSeleccionada;
     return this.productosDisponibles.filter((p:any)=>
-      !q || String(p?.nombre_producto||'').toLocaleLowerCase('es').includes(q) ||
+      (categoria==='Todas' || this.nombreCategoriaProductoInicio(p)===categoria) &&
+      (!q || String(p?.nombre_producto||'').toLocaleLowerCase('es').includes(q) ||
       String(p?.descripcion||'').toLocaleLowerCase('es').includes(q) ||
-      this.nombreCategoriaProductoInicio(p).toLocaleLowerCase('es').includes(q));
+      this.nombreCategoriaProductoInicio(p).toLocaleLowerCase('es').includes(q)));
   }
 
   get cantidadMaximaPedido():number {
