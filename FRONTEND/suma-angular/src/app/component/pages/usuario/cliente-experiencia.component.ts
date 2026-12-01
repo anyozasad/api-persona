@@ -619,12 +619,16 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
               <p>Elige el tipo de consulta, envíala al gimnasio y revisa el estado y la respuesta desde tu cuenta.</p>
             </div>
 
-            <div class="support-hero-stats">
+            <div class="support-hero-stats" *ngIf="soporte.length">
               <article><small>PENDIENTES</small><b>{{soportePendientes}}</b></article>
               <article><small>RESPONDIDAS</small><b>{{soporteRespondidos}}</b></article>
               <article><small>TOTAL</small><b>{{soporte.length}}</b></article>
             </div>
           </header>
+
+          <p class="mg-support-first-time" *ngIf="!soporte.length">
+            Todavía no enviaste consultas. Elige un motivo, escribe tu mensaje y envíalo; también verás aquí las respuestas de recepción sobre pedidos de productos.
+          </p>
 
           <section class="support-quick-help">
             <div class="support-section-head">
