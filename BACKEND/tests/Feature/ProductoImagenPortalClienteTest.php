@@ -32,7 +32,7 @@ class ProductoImagenPortalClienteTest extends TestCase
         $this->assertStringContainsString("'foto' => \$producto->foto ?? null", $controller);
         $this->assertStringContainsString("Producto::with('categoria')", $controller);
         $this->assertStringNotContainsString("->where('stock', '>', 0)", $controller);
-        $this->assertStringContainsString("p.stock>0 ? 'EN STOCK' : 'AGOTADO'", $usuario);
+        $this->assertStringContainsString("p.stock>0 ? 'DISPONIBLE' : 'AGOTADO'", $usuario);
         $this->assertStringNotContainsString(".filter((p:any)=>Number(p?.stock??0)>0)", $usuario);
     }
 }
