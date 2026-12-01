@@ -375,9 +375,9 @@
             <strong class="trainer-count">{{rutinasFiltradas.length}} de {{rutinas.length}} planes</strong>
           </div>
           <div class="trainer-routine-summary" aria-label="Estado de las rutinas">
-            <article><span class="trainer-routine-summary-dot draft"></span><div><small>Borradores</small><strong>{{borradoresDeRutina}}</strong></div></article>
-            <article><span class="trainer-routine-summary-dot active"></span><div><small>Activas</small><strong>{{rutinasActivas}}</strong></div></article>
-            <article><span class="trainer-routine-summary-dot finished"></span><div><small>Finalizadas</small><strong>{{rutinasFinalizadas}}</strong></div></article>
+            <article><span class="trainer-routine-summary-dot draft"></span><div><small>Borradores</small><strong>{{erroresModulos.includes('rutinas') ? '—' : borradoresDeRutina}}</strong></div></article>
+            <article><span class="trainer-routine-summary-dot active"></span><div><small>Activas</small><strong>{{erroresModulos.includes('rutinas') ? '—' : rutinasActivas}}</strong></div></article>
+            <article><span class="trainer-routine-summary-dot finished"></span><div><small>Finalizadas</small><strong>{{erroresModulos.includes('rutinas') ? '—' : rutinasFinalizadas}}</strong></div></article>
           </div>
           <div class="trainer-directory-toolbar trainer-routine-toolbar">
             <div class="trainer-directory-tabs trainer-routine-tabs" role="group" aria-label="Filtrar rutinas por estado">
@@ -446,9 +446,12 @@
             <p class="trainer-class-hour"><span aria-hidden="true">◷</span> {{horaCorta(c.hora_inicio)}} – {{horaCorta(c.hora_fin)}}</p>
             <div class="trainer-class-capacity">
               <div class="trainer-class-capacity-header"><strong>Reservas</strong><span>{{c.reservas_activas || 0}} de {{c.cupo_maximo || '—'}}</span></div>
-              <div class="trainer-class-progress" role="progressbar" aria-label="Ocupación de la clase" [attr.aria-valuenow]="porcentajeOcupacionClase(c)" aria-valuemin="0" aria-valuemax="100">
+              <div *ngIf="c.cupo_maximo && c.cupo_maximo > 0" class="trainer-class-progress" role="progressbar"
+                [attr.aria-label]="'Ocupación de la clase '+c.nombre"
+                [attr.aria-valuenow]="porcentajeOcupacionClase(c)" aria-valuemin="0" aria-valuemax="100">
                 <span [style.width.%]="porcentajeOcupacionClase(c)"></span>
               </div>
+              <small *ngIf="!c.cupo_maximo || c.cupo_maximo <= 0" class="trainer-capacity-note">El administrador aún no ha definido el cupo.</small>
             </div>
             <button type="button" class="trainer-secondary trainer-class-attendance"
               (click)="irAsistenciaClase(c)" [disabled]="cargando || erroresModulos.includes('clases') || erroresModulos.includes('reservas')"
