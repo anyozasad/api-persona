@@ -20,7 +20,7 @@ import {
   selector: 'app-usuario',
   standalone: true,
   imports: [CommonModule, FormsModule, ClienteExperienciaComponent, ClienteHerramientasComponent],
-  styleUrls: ['../mallqui-member.css', '../ui-readable.css', './usuario-productos.css', './usuario-clases.css', './usuario-perfil.css', './usuario-ux-claro.css', './usuario-ux-final.css', './usuario-ux-compacto.css'],
+  styleUrls: ['../mallqui-member.css', '../ui-readable.css', './usuario-productos.css', './usuario-clases.css', './usuario-perfil.css', './usuario-ux-claro.css', './usuario-ux-final.css', './usuario-ux-compacto.css', './usuario-rojo-ux.css'],
   encapsulation: ViewEncapsulation.None,
   template: `
     <div class="member-page">
@@ -38,6 +38,7 @@ import {
             <button type="button" [class.active]="moduloActivo==='clases' || moduloActivo==='reservas' || moduloActivo==='calendario'" (click)="abrirModulo('clases')">Clases</button>
             <button type="button" [class.active]="moduloActivo==='pagos'" (click)="abrirModulo('pagos')">Membresía</button>
             <button type="button" [class.active]="moduloActivo==='productos'" (click)="abrirModulo('productos')">Productos</button>
+            <button type="button" [class.active]="moduloActivo==='soporte'" (click)="abrirModulo('soporte')">Ayuda</button>
           </nav>
 
           <div class="mallqui-apex-user">
@@ -202,9 +203,9 @@ import {
 
             <div class="mallqui-apex-copy">
               <span class="mallqui-apex-kicker">TU ESPACIO · MALLQUI GYM</span>
-              <h1>ALCANZA TU<br>MÁXIMO <strong>POTENCIAL.</strong></h1>
-              <h2>Entrenamiento y seguimiento para superar tus metas.</h2>
-              <p>Hola, <b>{{nombreCorto}}</b>. Organiza tu entrenamiento, revisa tu progreso y sigue construyendo una mejor versión de ti.</p>
+              <h1>TU ENTRENAMIENTO,<br><strong>A TU RITMO.</strong></h1>
+              <h2>Tu espacio personal en Mallqui Gym.</h2>
+              <p>Hola, <b>{{nombreCorto}}</b>. Aquí puedes entrenar, reservar clases, revisar tu membresía y pedir productos.</p>
 
               <div class="mallqui-apex-actions">
                 <button type="button" class="apex-primary" (click)="irSiguientePaso()">
@@ -1114,7 +1115,7 @@ import {
               <div class="module-portal-copy">
                 <span>ENTRENAMIENTO PERSONAL</span>
                 <h1>Mis rutinas</h1>
-                <p>{{rutinas.length ? 'Aquí están los ejercicios asignados por tu entrenador.' : 'Cuando el entrenador te asigne una rutina, podrás verla y empezar desde aquí.'}}</p>
+                <p>{{rutinas.length ? 'Consulta tus ejercicios y empieza a entrenar.' : (solicitudRutinaPendiente ? 'Tu solicitud ya fue enviada. Aquí verás el plan cuando el entrenador lo publique.' : 'Solicita una rutina y tu entrenador preparará el plan.')}}</p>
                 <div class="module-portal-actions">
                   <button type="button" class="portal-action-primary"
                           (click)="tieneRutinaAsignadaGym ? abrirModulo('casa') : (solicitudRutinaPendiente ? abrirModulo('soporte') : solicitarRutinaConPerfil())"
@@ -1134,7 +1135,7 @@ import {
               </div>
             </article>
 
-            <aside class="module-portal-side">
+            <aside class="module-portal-side" *ngIf="rutinas.length">
               <div class="portal-side-head">
                 <span>RESUMEN</span>
                 <b>Tu entrenamiento</b>
@@ -1144,10 +1145,6 @@ import {
                 <article><i>✓</i><div><strong>{{rutinaActual?.detalles?.length || 0}}</strong><small>ejercicios activos</small></div></article>
                 <article><i>◎</i><div><strong>{{rutinaActual?.entrenador ? '1' : '0'}}</strong><small>entrenador asignado</small></div></article>
               </div>
-              <div class="mg-routine-next-tip" *ngIf="!rutinas.length">
-                 <strong>{{solicitudRutinaPendiente ? 'Solicitud enviada al entrenador' : 'Tu siguiente paso: solicitar una rutina'}}</strong>
-                 <p>{{solicitudRutinaPendiente ? 'Consulta el estado desde Ayuda y soporte. Los ejercicios aparecerán aquí cuando el entrenador los publique.' : 'Presiona «Solicitar una rutina». El entrenador preparará tus ejercicios según tu nivel y objetivo.'}}</p>
-               </div>
                <button type="button" class="portal-side-link" (click)="abrirModulo('progreso')">
                 <span>Ver mi progreso</span><b>→</b>
               </button>
@@ -1173,9 +1170,8 @@ import {
                 <svg viewBox="0 0 24 24"><path d="M5 8v8M3 10v4M19 8v8M21 10v4M7 12h10"/></svg>
               </span>
               <small class="empty-state-kicker">RUTINAS PERSONALIZADAS</small>
-              <h3>{{solicitudRutinaPendiente ? 'Tu solicitud está pendiente de atención' : 'Aún no tienes una rutina asignada'}}</h3>
-              <p>{{solicitudRutinaPendiente ? 'El entrenador ya puede consultar tu solicitud en el panel de socios. Al publicar tu plan, los ejercicios aparecerán aquí automáticamente.' : 'El entrenador puede prepararte una rutina personalizada. Envía tu nivel y objetivo desde Entrenar y vuelve a consultar cuando esté publicada.'}}</p>
-              <p class="mg-empty-next-hint">{{solicitudRutinaPendiente ? 'Tu solicitud está guardada. Entra a «Ver estado de solicitud» para revisar la respuesta.' : 'Usa el botón «Solicitar una rutina» de arriba. Aquí aparecerán tus ejercicios cuando estén asignados.'}}</p>
+              <h3>{{solicitudRutinaPendiente ? 'Solicitud enviada al entrenador' : 'Todavía no tienes una rutina'}}</h3>
+              <p>{{solicitudRutinaPendiente ? 'Estamos esperando que tu entrenador publique los ejercicios. Puedes revisar la respuesta con el botón de arriba.' : 'Usa el botón «Solicitar una rutina» para pedir tu primer plan.'}}</p>
             </article>
           </div>
         </section>
@@ -1531,7 +1527,7 @@ import {
             </ng-template>
           </section>
 
-          <section class="membership-checkout-layout">
+          <section class="membership-checkout-layout" id="paso-pago-membresia">
             <article class="member-module-card membership-checkout-card">
               <div class="card-title-block">
                 <span>COMPRA DE MEMBRESÍA</span>
@@ -2982,6 +2978,13 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     if(!id)return;
     this.pagoForm={...this.pagoForm,id_membresia:id};
     this.error='';
+    // Al elegir el plan, llevar al formulario REAL de pago para que el socio
+    // no tenga que buscar el siguiente paso en una pantalla muy larga.
+    setTimeout(() => {
+      document.getElementById('paso-pago-membresia')?.scrollIntoView({
+        behavior:'smooth',block:'start'
+      });
+    },0);
   }
 
   get planPagoSeleccionado():any{
