@@ -99,7 +99,7 @@
               <div><span>PRÓXIMOS PASOS</span><h2>Acciones principales</h2></div>
             </div>
             <div class="trainer-action-list">
-              <button type="button" (click)="cambiar('clientes')"><b>Ver mis socios</b><small>Consulta quién necesita una rutina</small><span aria-hidden="true">›</span></button>
+              <button type="button" (click)="cambiar('clientes')"><b>{{solicitudesRutinaPendientes ? 'Atender '+solicitudesRutinaPendientes+' solicitud(es)' : 'Ver mis socios'}}</b><small>{{solicitudesRutinaPendientes ? 'Hay socios esperando una rutina' : 'Consulta quién necesita una rutina'}}</small><span aria-hidden="true">›</span></button>
               <button type="button" (click)="cambiar('rutinas')"><b>Preparar una rutina</b><small>Asigna ejercicios y descansos</small><span aria-hidden="true">›</span></button>
               <button type="button" (click)="cambiar('reservas')"><b>Controlar asistencia</b><small>Confirma quién asistió a tu clase</small><span aria-hidden="true">›</span></button>
             </div>
@@ -110,7 +110,7 @@
       <section *ngIf="seccion==='clientes'" class="trainer-card trainer-section">
         <div class="trainer-section-head">
           <div><span>MIS SOCIOS</span><h2>Socios disponibles</h2><p>Selecciona un socio activo para preparar una nueva rutina. Sus entrenamientos anteriores se conservan.</p></div>
-          <strong class="trainer-count">{{clientesFiltrados.length}} socios</strong>
+          <strong class="trainer-count">{{clientesFiltrados.length}} socios<span *ngIf="solicitudesRutinaPendientes"> · {{solicitudesRutinaPendientes}} pendientes</span></strong>
         </div>
         <label class="trainer-search">Buscar por nombre o DNI
           <input type="search" [(ngModel)]="filtroClientes" placeholder="Escribe un nombre o DNI">
@@ -150,19 +150,19 @@
         <div class="trainer-forms-grid">
           <section class="trainer-card">
             <div class="trainer-section-head"><div><span>PASO 1</span><h2>{{rutinaEditandoId ? 'Editar rutina' : 'Preparar borrador de rutina'}}</h2></div></div>
-            <form (ngSubmit)="crearRutina()" #formRutina="ngForm">
+            <form (ngSubmit)="crearRutina()" #formRutina="ngForm" [attr.aria-busy]="guardandoRutina">
               <label>Socio
-                <select [(ngModel)]="rutinaForm.id_cliente" name="rc" [disabled]="!!rutinaEditandoId" required>
+                <select [(ngModel)]="rutinaForm.id_cliente" name="rc" [disabled]="!!rutinaEditandoId || guardandoRutina" required>
                   <option [ngValue]="0">Seleccionar socio</option>
                   <option *ngFor="let c of clientes" [ngValue]="c.id_cliente">{{nombre(c)}}</option>
                 </select>
               </label>
-              <label>Nombre de la rutina<input [(ngModel)]="rutinaForm.nombre_rutina" name="rn" maxlength="150" required placeholder="Ej.: Fuerza para principiantes"></label>
-              <label>Objetivo<input [(ngModel)]="rutinaForm.objetivo" name="ro" maxlength="150" placeholder="Ej.: Ganar resistencia"></label>
-              <label>Indicaciones generales<textarea [(ngModel)]="rutinaForm.descripcion" name="rd" maxlength="1000" rows="3" placeholder="Recomendaciones para el entrenamiento"></textarea></label>
+              <label>Nombre de la rutina<input [(ngModel)]="rutinaForm.nombre_rutina" name="rn" [disabled]="guardandoRutina" maxlength="150" required placeholder="Ej.: Fuerza para principiantes"></label>
+              <label>Objetivo<input [(ngModel)]="rutinaForm.objetivo" name="ro" [disabled]="guardandoRutina" maxlength="150" placeholder="Ej.: Ganar resistencia"></label>
+              <label>Indicaciones generales<textarea [(ngModel)]="rutinaForm.descripcion" name="rd" [disabled]="guardandoRutina" maxlength="1000" rows="3" placeholder="Recomendaciones para el entrenamiento"></textarea></label>
               <div class="trainer-two">
-                <label>Fecha de inicio<input type="date" [(ngModel)]="rutinaForm.fecha_inicio" name="ri" required></label>
-                <label>Fecha de fin<input type="date" [(ngModel)]="rutinaForm.fecha_fin" name="rf"></label>
+                <label>Fecha de inicio<input type="date" [(ngModel)]="rutinaForm.fecha_inicio" name="ri" [disabled]="guardandoRutina" required></label>
+                <label>Fecha de fin<input type="date" [(ngModel)]="rutinaForm.fecha_fin" name="rf" [disabled]="guardandoRutina"></label>
               </div>
               <p class="trainer-form-hint" role="note">{{rutinaEditandoId ? 'Los cambios se guardan en MySQL. Para activar o finalizar, utiliza las acciones de la rutina.' : 'La rutina se guarda como borrador. Solo se activará después de agregar ejercicios y pulsar «Activar para el socio».'}}</p>
               <button class="trainer-primary" type="submit" [disabled]="gestionRutinasBloqueada || !rutinaForm.id_cliente || !rutinaForm.nombre_rutina.trim() || !rutinaForm.fecha_inicio">
@@ -171,12 +171,13 @@
               <button *ngIf="rutinaEditandoId" type="button" class="trainer-secondary" (click)="cancelarEdicionRutina()" [disabled]="guardandoRutina">Cancelar edición</button>
             </form>
           </section>
-          <section class="trainer-card">
+          <section class="trainer-card trainer-exercise-panel" id="trainer-add-exercise">
             <div class="trainer-section-head"><div><span>PASO 2</span><h2>{{detalleEditandoId ? 'Editar ejercicio' : 'Agregar ejercicio'}}</h2></div></div>
             <form (ngSubmit)="agregarEjercicio()">
               <p *ngIf="!rutinas.length && !erroresModulos.includes('rutinas')" class="trainer-form-hint trainer-step-hint">Primero guarda una rutina en el paso 1. Después podrás agregar ejercicios y activarla.</p>
+              <p *ngIf="rutinaParaEjercicio as seleccionada" class="trainer-selected-routine" role="status"><span>TRABAJANDO EN</span><b>{{seleccionada.nombre_rutina}}</b><small>Socio: {{nombre(seleccionada.cliente)}}</small></p>
               <label>Rutina registrada
-                <select [(ngModel)]="detalleForm.id_rutina" name="dr" [disabled]="!!detalleEditandoId" required>
+                <select [(ngModel)]="detalleForm.id_rutina" name="dr" [disabled]="!!detalleEditandoId || gestionRutinasBloqueada" required>
                   <option [ngValue]="0">Seleccionar rutina</option>
                   <option *ngFor="let r of rutinas" [ngValue]="r.id_rutina" [disabled]="r.estado==='Finalizado'">{{r.nombre_rutina}} · {{nombre(r.cliente)}}{{r.estado==='Finalizado' ? ' (finalizada)' : ''}}</option>
                 </select>
@@ -224,8 +225,9 @@
                   </div>
                 </li>
               </ul>
-              <p *ngIf="!r.detalles?.length" class="trainer-empty trainer-empty-inline">Sin ejercicios. Selecciona esta rutina en el paso 2 para agregarlos antes de activarla.</p>
+              <div *ngIf="!r.detalles?.length" class="trainer-empty trainer-empty-inline">Todavía no tiene ejercicios. Antes de activar el plan, agrega al menos uno.</div>
               <div class="trainer-actions trainer-routine-bottom">
+                <button *ngIf="r.estado!=='Finalizado'" type="button" class="trainer-secondary" (click)="seleccionarRutinaParaEjercicios(r)" [disabled]="gestionRutinasBloqueada">{{r.detalles?.length ? 'Agregar otro ejercicio' : 'Agregar ejercicios'}}</button>
                 <button *ngIf="r.estado!=='Finalizado'" type="button" class="trainer-secondary" (click)="editarRutina(r)" [disabled]="gestionRutinasBloqueada">Editar rutina</button>
                 <button type="button" class="trainer-primary" *ngIf="r.estado==='Inactivo'" (click)="activarRutina(r)" [disabled]="gestionRutinasBloqueada || !r.detalles?.length">{{r.detalles?.length ? 'Activar para el socio' : 'Agrega ejercicios primero'}}</button>
                 <button type="button" class="trainer-primary" *ngIf="r.estado==='Activo'" (click)="finalizarRutina(r)" [disabled]="gestionRutinasBloqueada">Finalizar rutina</button>
@@ -301,7 +303,7 @@
           </table>
         </div>
         <p *ngIf="!reservasFiltradas.length && !erroresModulos.includes('reservas')" class="trainer-empty">
-          {{filtroReservas==='Todas' ? 'Todavía no hay reservas en tus clases.' : 'No hay reservas con ese estado.'}}
+          {{filtroClaseId ? 'No hay reservas de esta clase con el filtro seleccionado.' : filtroReservas==='Todas' ? 'Todavía no hay reservas en tus clases. Cuando un socio reserve, aparecerá aquí.' : 'No hay reservas con ese estado.'}}
         </p>
       </section>
     </ng-container>
