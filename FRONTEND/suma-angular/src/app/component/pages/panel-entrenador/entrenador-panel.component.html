@@ -5,26 +5,27 @@
       <span><b>ENTRENADOR</b><small>Mi espacio de trabajo</small></span>
     </button>
 
+    <span class="trainer-nav-label">ÁREA DE TRABAJO</span>
     <nav class="trainer-menu" aria-label="Mis herramientas">
       <button type="button" [class.active]="seccion==='resumen'" [attr.aria-current]="seccion==='resumen' ? 'page' : null" (click)="cambiar('resumen')">
-        <span aria-hidden="true">▦</span> Inicio
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg> Inicio
       </button>
       <button type="button" [class.active]="seccion==='clientes'" [attr.aria-current]="seccion==='clientes' ? 'page' : null" (click)="cambiar('clientes')">
-        <span aria-hidden="true">♙</span> Socios
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2H3ZM17 9a3 3 0 0 1 0 6M17 17c2.2.2 4 1.7 4 3"/></svg> Socios <span *ngIf="solicitudesRutinaPendientes" class="trainer-nav-count">{{solicitudesRutinaPendientes}}</span>
       </button>
       <button type="button" [class.active]="seccion==='rutinas'" [attr.aria-current]="seccion==='rutinas' ? 'page' : null" (click)="cambiar('rutinas')">
-        <span aria-hidden="true">▤</span> Rutinas
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg> Rutinas
       </button>
       <button type="button" [class.active]="seccion==='clases'" [attr.aria-current]="seccion==='clases' ? 'page' : null" (click)="cambiar('clases')">
-        <span aria-hidden="true">◷</span> Mis clases
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 15h3"/></svg> Mis clases
       </button>
       <button type="button" [class.active]="seccion==='reservas'" [attr.aria-current]="seccion==='reservas' ? 'page' : null" (click)="cambiar('reservas')">
-        <span aria-hidden="true">✓</span> Asistencia
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 12 3 3 5-5M8 7h6"/></svg> Asistencia
       </button>
     </nav>
 
     <div class="trainer-sidebar-bottom">
-      <span class="trainer-role">Acceso limitado a tus clases y rutinas</span>
+      <div class="trainer-sidebar-identity"><span class="trainer-identity-avatar" aria-hidden="true">MG</span><span><b>Cuenta de entrenador</b><small>Acceso a tus socios y clases</small></span></div>
       <button type="button" class="logout" [disabled]="cerrandoSesion || cargando || guardandoRutina || guardandoEjercicio || !!actualizandoReservaId" (click)="cerrarSesion()">
         <span aria-hidden="true">↪</span> {{cerrandoSesion ? 'Cerrando sesión...' : 'Cerrar sesión'}}
       </button>
@@ -34,13 +35,17 @@
   <main class="trainer-content">
     <header class="trainer-topbar">
       <div>
-        <span class="trainer-eyebrow">MALLQUI GYM · PORTAL DEL ENTRENADOR</span>
+        <span class="trainer-eyebrow">MALLQUI GYM <span aria-hidden="true">/</span> ENTRENADOR</span>
         <h1>{{seccion==='resumen' ? 'Mi panel' : seccion==='clientes' ? 'Socios disponibles' : seccion==='rutinas' ? 'Rutinas' : seccion==='clases' ? 'Mis clases' : 'Control de asistencia'}}</h1>
         <p>{{resumenEntrenamiento}}<span *ngIf="resumen?.entrenador?.especialidad"> · {{resumen.entrenador.especialidad}}</span></p>
       </div>
-      <button type="button" class="trainer-refresh" (click)="cargar()" [disabled]="cargando || guardandoRutina || guardandoEjercicio || !!actualizandoReservaId" aria-label="Actualizar información del entrenador desde MySQL">
-        <span aria-hidden="true">↻</span> {{cargando ? 'Actualizando...' : 'Actualizar datos'}}
-      </button>
+      <div class="trainer-toolbar">
+        <span *ngIf="ultimaActualizacion" class="trainer-last-sync" role="status"><span class="trainer-sync-dot" aria-hidden="true"></span> Datos actualizados {{ultimaActualizacion}}</span>
+        <button type="button" class="trainer-refresh" (click)="cargar()" [disabled]="cargando || guardandoRutina || guardandoEjercicio || !!actualizandoReservaId" aria-label="Actualizar información del entrenador desde MySQL">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-5L4 8"/><path d="M4 3v5h5M4 13a8 8 0 0 0 14 5l2-2"/><path d="M20 21v-5h-5"/></svg>
+          {{cargando ? 'Actualizando...' : 'Actualizar datos'}}
+        </button>
+      </div>
     </header>
 
     <div *ngIf="error" class="trainer-alert" role="alert">
@@ -62,54 +67,80 @@
     </div>
 
     <ng-container *ngIf="cargadoUnaVez && !hayErrorCritico">
-      <section *ngIf="seccion==='resumen'" class="trainer-overview">
+      <section *ngIf="seccion==='resumen'" class="trainer-overview" aria-label="Inicio del entrenador">
         <div class="trainer-welcome">
-          <div>
-            <span>ORGANIZA TUS SESIONES</span>
-            <h2>Tu trabajo, más sencillo.</h2>
-            <p>Consulta tus clases, prepara rutinas para tus socios y confirma las asistencias desde un solo lugar.</p>
+          <div class="trainer-welcome-copy">
+            <div class="trainer-hero-kicker"><span class="trainer-live-dot" aria-hidden="true"></span> TU ESPACIO DE TRABAJO <span class="trainer-hero-date">{{fechaDeHoy}}</span></div>
+            <h2>Todo lo que necesitas para entrenar mejor.</h2>
+            <p>Revisa tus próximas clases, atiende solicitudes y publica rutinas desde tu panel.</p>
+            <div class="trainer-hero-actions">
+              <button type="button" class="trainer-hero-primary" (click)="cambiar('rutinas')">Preparar rutina <span aria-hidden="true">→</span></button>
+              <button type="button" class="trainer-hero-secondary" (click)="cambiar('reservas')">Controlar asistencia</button>
+            </div>
           </div>
-          <button type="button" (click)="cambiar('rutinas')">Preparar rutina</button>
+          <div class="trainer-welcome-today" aria-label="Solicitudes de rutina por atender">
+            <span class="trainer-today-label">SOLICITUDES PENDIENTES</span>
+            <strong>{{solicitudesRutinaPendientes}}</strong>
+            <p>{{solicitudesRutinaPendientes ? 'Socios esperando su plan de entrenamiento' : 'Estás al día con las solicitudes'}}</p>
+            <button type="button" (click)="cambiar('clientes')">{{solicitudesRutinaPendientes ? 'Atender solicitudes' : 'Ver mis socios'}} <span aria-hidden="true">↗</span></button>
+          </div>
         </div>
 
-        <div class="trainer-kpis">
-          <article><span>Socios con rutina</span><strong>{{resumen?.clientes ?? '—'}}</strong><small>Asignados a ti</small></article>
-          <article><span>Rutinas activas</span><strong>{{resumen?.rutinas_activas ?? '—'}}</strong><small>Planes en curso</small></article>
-          <article><span>Mis clases activas</span><strong>{{resumen?.clases_activas ?? '—'}}</strong><small>Clases asignadas</small></article>
-          <article><span>Reservas de hoy</span><strong>{{resumen?.reservas_hoy ?? '—'}}</strong><small>Pendientes o asistidas</small></article>
+        <div class="trainer-kpis" aria-label="Indicadores de actividad">
+          <article><div class="trainer-kpi-head"><span>Socios asignados</span><span class="trainer-kpi-symbol" aria-hidden="true">01</span></div><strong>{{resumen?.clientes ?? '—'}}</strong><small>Clientes bajo tu seguimiento</small></article>
+          <article><div class="trainer-kpi-head"><span>Rutinas activas</span><span class="trainer-kpi-symbol" aria-hidden="true">02</span></div><strong>{{resumen?.rutinas_activas ?? '—'}}</strong><small>Planes en curso</small></article>
+          <article><div class="trainer-kpi-head"><span>Clases asignadas</span><span class="trainer-kpi-symbol" aria-hidden="true">03</span></div><strong>{{resumen?.clases_activas ?? '—'}}</strong><small>Programadas por el gimnasio</small></article>
+          <article><div class="trainer-kpi-head"><span>Reservas de hoy</span><span class="trainer-kpi-symbol" aria-hidden="true">04</span></div><strong>{{resumen?.reservas_hoy ?? '—'}}</strong><small>De tus clases</small></article>
         </div>
 
         <div class="trainer-home-grid">
-          <section class="trainer-card">
+          <section class="trainer-card trainer-agenda-panel">
             <div class="trainer-section-head">
-              <div><span>AGENDA</span><h2>Próximas clases</h2></div>
-              <button type="button" class="trainer-link-button" (click)="cambiar('clases')">Ver clases</button>
+              <div><span>AGENDA DE TRABAJO</span><h2>Próximas clases</h2><p>Horarios configurados por el administrador.</p></div>
+              <button type="button" class="trainer-link-button" (click)="cambiar('clases')">Ver todas <span aria-hidden="true">→</span></button>
             </div>
-            <div class="trainer-list">
+            <div class="trainer-list" *ngIf="proximasClases.length">
               <article *ngFor="let c of proximasClases; trackBy: trackClase" class="trainer-list-row">
-                <span class="trainer-list-icon" aria-hidden="true">◷</span>
-                <div><b>{{c.nombre}}</b><small>{{fechaCorta(c.fechaProxima)}} · {{c.dia_semana}} · {{horaCorta(c.hora_inicio)}} - {{horaCorta(c.hora_fin)}}</small></div>
-                <span class="trainer-pill">{{c.reservas_activas || 0}} reservas</span>
+                <span class="trainer-agenda-date" aria-hidden="true"><b>{{fechaCorta(c.fechaProxima)}}</b><small>{{c.dia_semana}}</small></span>
+                <div><b>{{c.nombre}}</b><small>{{horaCorta(c.hora_inicio)}} – {{horaCorta(c.hora_fin)}} · {{c.reservas_activas || 0}} reservas</small></div>
+                <button class="trainer-agenda-action" type="button" (click)="irAsistenciaClase(c)"
+                  [disabled]="cargando || erroresModulos.includes('clases') || erroresModulos.includes('reservas')"
+                  [attr.aria-label]="'Ver asistencia de '+c.nombre">Asistencia <span aria-hidden="true">→</span></button>
               </article>
             </div>
-            <div class="trainer-empty" *ngIf="!proximasClases.length && !erroresModulos.includes('clases')">{{clases.length ? 'No hay próximas clases activas con horario definido.' : 'Todavía no tienes clases asignadas. El administrador debe asignarte una clase.'}}</div>
+            <div class="trainer-meaningful-empty" *ngIf="!proximasClases.length && !erroresModulos.includes('clases')">
+              <span class="trainer-empty-mark" aria-hidden="true">◷</span>
+              <div><b>Sin clases próximas asignadas</b><p>{{clases.length ? 'Revisa los horarios de tus clases.' : 'Cuando el administrador te asigne una clase, aparecerá en esta agenda.'}}</p></div>
+            </div>
+            <p class="trainer-empty" *ngIf="erroresModulos.includes('clases')">No se pudo consultar la agenda. Usa Actualizar datos para reintentar.</p>
           </section>
-          <section class="trainer-card">
+
+          <section class="trainer-card trainer-priorities-panel">
             <div class="trainer-section-head">
-              <div><span>PRÓXIMOS PASOS</span><h2>Acciones principales</h2></div>
+              <div><span>POR ATENDER</span><h2>Solicitudes de rutina</h2><p>Socios que necesitan tu atención.</p></div>
+              <span class="trainer-priority-count">{{solicitudesRutinaPendientes}}</span>
             </div>
-            <div class="trainer-action-list">
-              <button type="button" (click)="cambiar('clientes')"><b>{{solicitudesRutinaPendientes ? 'Atender '+solicitudesRutinaPendientes+' solicitud(es)' : 'Ver mis socios'}}</b><small>{{solicitudesRutinaPendientes ? 'Hay socios esperando una rutina' : 'Consulta quién necesita una rutina'}}</small><span aria-hidden="true">›</span></button>
-              <button type="button" (click)="cambiar('rutinas')"><b>Preparar una rutina</b><small>Asigna ejercicios y descansos</small><span aria-hidden="true">›</span></button>
-              <button type="button" (click)="cambiar('reservas')"><b>Controlar asistencia</b><small>Confirma quién asistió a tu clase</small><span aria-hidden="true">›</span></button>
+            <div class="trainer-pending-list" *ngIf="sociosConSolicitud.length">
+              <article *ngFor="let c of sociosConSolicitud" class="trainer-pending-person">
+                <span class="trainer-person-avatar" aria-hidden="true">{{nombre(c).slice(0,1).toUpperCase()}}</span>
+                <div><b>{{nombre(c)}}</b><small>{{c.solicitud_rutina?.asunto || 'Solicita una rutina personalizada'}}</small></div>
+                <button type="button" (click)="prepararRutinaSocio(c)" [disabled]="gestionRutinasBloqueada"
+                  [attr.aria-label]="'Atender solicitud de '+nombre(c)">Atender <span aria-hidden="true">→</span></button>
+              </article>
             </div>
+            <div class="trainer-meaningful-empty" *ngIf="!sociosConSolicitud.length && !erroresModulos.includes('clientes')">
+              <span class="trainer-empty-mark" aria-hidden="true">✓</span>
+              <div><b>No hay solicitudes pendientes</b><p>Cuando un socio solicite una rutina, podrás atenderlo desde aquí.</p></div>
+            </div>
+            <p class="trainer-empty" *ngIf="erroresModulos.includes('clientes')">No se pudieron consultar las solicitudes. Actualiza los datos.</p>
+            <button type="button" class="trainer-view-members" (click)="cambiar('clientes')">Ver todos mis socios <span aria-hidden="true">→</span></button>
           </section>
         </div>
       </section>
 
       <section *ngIf="seccion==='clientes'" class="trainer-card trainer-section">
         <div class="trainer-section-head">
-          <div><span>MIS SOCIOS</span><h2>Socios disponibles</h2><p>Selecciona un socio activo para preparar una nueva rutina. Sus entrenamientos anteriores se conservan.</p></div>
+          <div><span>MIS SOCIOS</span><h2>Personas bajo mi seguimiento</h2><p>Busca a un socio o atiende una solicitud de rutina. Los entrenamientos anteriores se conservan.</p></div>
           <strong class="trainer-count">{{clientesFiltrados.length}} socios<span *ngIf="solicitudesRutinaPendientes"> · {{solicitudesRutinaPendientes}} pendientes</span></strong>
         </div>
         <label class="trainer-search">Buscar por nombre o DNI
@@ -120,7 +151,7 @@
             <thead><tr><th>Socio</th><th>DNI</th><th>Solicitud de rutina</th><th>Estado</th><th>Acción</th></tr></thead>
             <tbody>
               <tr *ngFor="let c of clientesFiltrados">
-                <td data-label="Socio"><strong>{{nombre(c)}}</strong></td>
+                <td data-label="Socio"><div class="trainer-member-cell"><span class="trainer-person-avatar" aria-hidden="true">{{nombre(c).slice(0,1).toUpperCase()}}</span><strong>{{nombre(c)}}</strong></div></td>
                 <td data-label="DNI">{{c.dni || '—'}}</td>
                 <td data-label="Solicitud de rutina">
                   <ng-container *ngIf="c.solicitud_rutina; else sinSolicitudRutina">
@@ -144,9 +175,14 @@
 
       <ng-container *ngIf="seccion==='rutinas'">
         <section class="trainer-section-head trainer-heading-outside">
-          <div><span>ENTRENAMIENTO</span><h2>Rutinas de mis socios</h2><p>1. Guarda el borrador. 2. Agrega ejercicios. 3. Actívalo para que el socio pueda entrenar sin perder su rutina actual antes de tiempo.</p></div>
+          <div><span>GESTIÓN DE ENTRENAMIENTO</span><h2>Rutinas de mis socios</h2><p>Crea un plan, añade los ejercicios y publícalo cuando esté listo.</p></div>
           <strong class="trainer-count">{{rutinas.length}} rutinas</strong>
         </section>
+        <div class="trainer-workflow" aria-label="Pasos para preparar un plan">
+          <div><span class="trainer-step-number">1</span><span><b>Preparar rutina</b><small>Guarda el borrador</small></span></div>
+          <div><span class="trainer-step-number">2</span><span><b>Agregar ejercicios</b><small>Define series y descansos</small></span></div>
+          <div><span class="trainer-step-number">3</span><span><b>Publicar</b><small>Activa desde el historial</small></span></div>
+        </div>
         <div class="trainer-forms-grid">
           <section class="trainer-card trainer-routine-panel" id="trainer-create-routine">
             <div class="trainer-section-head"><div><span>PASO 1</span><h2>{{rutinaEditandoId ? 'Editar rutina' : 'Preparar borrador de rutina'}}</h2></div></div>
@@ -241,14 +277,13 @@
       </ng-container>
 
       <section *ngIf="seccion==='clases'" class="trainer-card trainer-section">
-        <div class="trainer-section-head"><div><span>AGENDA</span><h2>Clases asignadas</h2><p>Estas clases las configura el administrador. Aquí puedes revisar sus horarios y reservas.</p></div><strong class="trainer-count">{{clases.length}} clases</strong></div>
+        <div class="trainer-section-head"><div><span>MI AGENDA</span><h2>Clases asignadas</h2><p>Consulta horarios, cupos y reservas antes de pasar asistencia.</p></div><strong class="trainer-count">{{clases.length}} clases</strong></div>
         <div class="trainer-class-grid">
           <article *ngFor="let c of clases" class="trainer-class-card">
-            <span class="trainer-class-kicker">{{c.dia_semana}}</span>
+            <div class="trainer-class-top"><span class="trainer-class-kicker">{{c.dia_semana}}</span><span class="trainer-pill" [class.trainer-pill-muted]="c.estado!=='Activo'">{{c.estado}}</span></div>
             <h3>{{c.nombre}}</h3>
             <p>{{horaCorta(c.hora_inicio)}} - {{horaCorta(c.hora_fin)}}</p>
             <div><span>Cupo: {{c.cupo_maximo}}</span><span>Reservas: {{c.reservas_activas || 0}}</span></div>
-            <span class="trainer-pill" [class.trainer-pill-muted]="c.estado!=='Activo'">{{c.estado}}</span>
             <button type="button" class="trainer-secondary trainer-class-attendance"
               (click)="irAsistenciaClase(c)" [disabled]="cargando || erroresModulos.includes('clases') || erroresModulos.includes('reservas')">
               Ver asistencia de esta clase
