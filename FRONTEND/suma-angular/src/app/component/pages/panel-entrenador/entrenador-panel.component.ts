@@ -518,11 +518,25 @@ export class EntrenadorPanelComponent implements OnInit {
     const req = eraEdicion
       ? this.api.actualizarDetalleRutina(this.detalleEditandoId, datos)
       : this.api.crearDetalleRutina(datos);
+    const idEditado = this.detalleEditandoId;
     req.subscribe({
-      next: () => {
+      next: guardado => {
         this.guardandoEjercicio = false;
+        const idConfirmado = Number(guardado?.id_detalle_rutina || 0);
+        // Laravel retorna el registro guardado en MySQL. Mostrarlo en la
+        // lista al instante y volver a consultar para sincronizar todo.
+        if (idConfirmado > 0 && Number(guardado?.id_rutina) === datos.id_rutina) {
+          this.rutinas = this.rutinas.map(r => {
+            if (Number(r.id_rutina) !== datos.id_rutina) return r;
+            const anteriores: any[] = Array.isArray(r.detalles) ? r.detalles : [];
+            const detalles = eraEdicion
+              ? anteriores.map(d => Number(d.id_detalle_rutina) === idEditado ? guardado : d)
+              : [...anteriores.filter(d => Number(d.id_detalle_rutina) !== idConfirmado), guardado];
+            return { ...r, detalles };
+          });
+        }
         this.cancelarEdicionEjercicio(datos.id_rutina);
-        this.ok(eraEdicion ? 'Ejercicio actualizado' : 'Ejercicio registrado');
+        this.ok(eraEdicion ? 'Ejercicio actualizado y guardado' : 'Ejercicio registrado y guardado');
         this.cargar();
       },
       error: e => { this.guardandoEjercicio = false; this.error = this.err(e); }
