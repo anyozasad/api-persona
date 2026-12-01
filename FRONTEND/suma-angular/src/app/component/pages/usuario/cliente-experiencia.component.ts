@@ -9,7 +9,7 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
   standalone: true,
   imports: [CommonModule, FormsModule],
   template: `
-    <section class="client-extra-shell" [class.progress-experience-v34]="modulo==='progreso'" *ngIf="!cargando; else loadingTpl">
+    <section class="client-extra-shell" [class.progress-experience-v34]="modulo==='progreso'" [class.mg-progress-no-activity]="modulo==='progreso' && !tieneActividadProgreso" *ngIf="!cargando; else loadingTpl">
       <div *ngIf="error" class="client-extra-alert error">{{error}}</div>
       <div *ngIf="toast" class="client-extra-alert ok">{{toast}}</div>
 
@@ -46,11 +46,15 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
           <div><span>RESUMEN DE ACTIVIDAD</span><h2>Tu avance, fácil de entender</h2><p>Entrenamientos, minutos y asistencias guardados en el sistema.</p></div>
         </div>
 
-        <p class="progress-empty-guidance" *ngIf="!(progreso?.mes?.sesiones_casa || progreso?.mes?.asistencias_gimnasio || progreso?.mes?.minutos_entrenados)" role="status">
+        <div class="progress-empty-guidance" *ngIf="!tieneActividadProgreso" role="status">
            <strong>Tu progreso comienza con el primer entrenamiento.</strong>
            Cuando completes una sesión o registres una asistencia, verás tus resultados aquí.
-           <button type="button" class="mg-go-train" (click)="navegar.emit('casa')">Ir a Entrenar →</button>
-         </p>
+           <div class="mg-progress-next-buttons">
+             <button type="button" class="mg-go-train" (click)="navegar.emit('casa')">Ir a Entrenar →</button>
+             <button type="button" class="mg-progress-alternative" (click)="navegar.emit('clases')">Ver clases</button>
+           </div>
+         </div>
+         <ng-container *ngIf="tieneActividadProgreso">
          <section class="client-progress-kpis">
           <article>
             <span>⚡</span>
@@ -213,6 +217,7 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
             </div>
           </article>
         </section>
+        </ng-container>
       </ng-container>
 
       <ng-container *ngIf="modulo==='calendario'">
@@ -928,6 +933,12 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
   `]
 })
 export class ClienteExperienciaComponent implements OnInit, OnChanges, OnDestroy {
+  get tieneActividadProgreso():boolean {
+    return Number(this.progreso?.mes?.sesiones_casa||0)>0 ||
+      Number(this.progreso?.mes?.asistencias_gimnasio||0)>0 ||
+      Number(this.progreso?.mes?.minutos_entrenados||0)>0 ||
+      Number(this.progreso?.semana?.sesiones_casa||0)>0;
+  }
   @Input() modulo = 'progreso';
   @Input() gymInfo: any = {};
   @Output() notificacionesCambio = new EventEmitter<number>();
