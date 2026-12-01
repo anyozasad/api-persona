@@ -203,12 +203,13 @@ export class AdminApiService {
   // =========================================================
   // AUDITORIA
   // =========================================================
-  auditorias(filtros?: { id_usuario?: number; ruta?: string; desde?: string; hasta?: string }): Observable<any[]> {
+  auditorias(filtros?: { id_usuario?: number; ruta?: string; desde?: string; hasta?: string; solo_importantes?: boolean }): Observable<any[]> {
     let params = new HttpParams();
     if (filtros?.id_usuario) params = params.set('id_usuario', String(filtros.id_usuario));
     if (filtros?.ruta) params = params.set('ruta', filtros.ruta);
     if (filtros?.desde) params = params.set('desde', filtros.desde);
     if (filtros?.hasta) params = params.set('hasta', filtros.hasta);
+    if (filtros?.solo_importantes) params = params.set('solo_importantes', '1');
     return this.http.get<any[]>('/api/auditorias', { params });
   }
 
