@@ -2288,7 +2288,8 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     }catch{this.moduloActivo=moduloRuta ? safeModule(moduloRuta) : 'inicio';}
     this.cargarEstadoSistema();
     this.cargar();
-    if(['casa','rutinas'].includes(this.moduloActivo))this.cargarSolicitudRutina();
+    // Inicio también necesita saber si el socio ya solicitó una rutina.
+    this.cargarSolicitudRutina();
 
     // Al retroceder o avanzar en el navegador, restaurar la sección visible.
     // La primera carga sin ?modulo sigue respetando la pestaña guardada.
@@ -2451,7 +2452,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     document.title='Mallqui Gym · '+this.tituloModuloActual;
     this.error='';
 
-    if(m==='casa' || m==='rutinas')this.cargarSolicitudRutina();
+    if(m==='inicio' || m==='casa' || m==='rutinas')this.cargarSolicitudRutina();
     if(m==='casa'){
       // Entrenar siempre vuelve a consultar rutina y membresía para reflejar
       // asignaciones hechas por el personal sin obligar al cliente a recargar la página.
