@@ -1,9 +1,9 @@
 <div class="trainer-page">
   <aside class="trainer-sidebar" aria-label="Navegación del entrenador">
-    <a routerLink="/" class="brand" aria-label="Mallqui Gym, volver a la portada">
+    <button type="button" class="brand" aria-label="Ir al inicio de mi panel de entrenador" title="Inicio del entrenador" (click)="cambiar('resumen')">
       <img src="assets/mallqui-logo.svg" alt="Mallqui Gym">
       <span><b>ENTRENADOR</b><small>Mi espacio de trabajo</small></span>
-    </a>
+    </button>
 
     <nav class="trainer-menu" aria-label="Mis herramientas">
       <button type="button" [class.active]="seccion==='resumen'" [attr.aria-current]="seccion==='resumen' ? 'page' : null" (click)="cambiar('resumen')">
