@@ -165,11 +165,11 @@ import {
               <p>Hola, <b>{{nombreCorto}}</b>. Organiza tu entrenamiento, revisa tu progreso y sigue construyendo una mejor versión de ti.</p>
 
               <div class="mallqui-apex-actions">
-                <button type="button" class="apex-primary" (click)="abrirModulo('casa')">
-                  <span>Entrenar ahora</span><em>→</em>
+                <button type="button" class="apex-primary" (click)="accionInicioPrincipal()">
+                  <span>{{!membresiaActual ? 'Elegir membresía' : (tieneRutinaAsignadaGym ? 'Ver entrenamiento' : (solicitudRutinaPendiente ? 'Ver mi solicitud' : 'Solicitar mi rutina'))}}</span><em>→</em>
                 </button>
-                <button type="button" class="apex-secondary" (click)="abrirModulo('rutinas')">
-                  <span>Ver mi rutina</span><em>↗</em>
+                <button type="button" class="apex-secondary" (click)="abrirModulo(tieneRutinaAsignadaGym ? 'rutinas' : 'clases')">
+                  <span>{{tieneRutinaAsignadaGym ? 'Mis ejercicios' : 'Ver clases'}}</span><em>↗</em>
                 </button>
               </div>
 
@@ -221,6 +221,20 @@ import {
             </div>
 
             <div class="mallqui-apex-scroll" aria-hidden="true"><span>SCROLL</span><i>↓</i></div>
+          </section>
+
+          <section class="mg-guide-simple" aria-label="Cómo usar mi cuenta">
+            <div class="mg-guide-simple-main">
+              <span class="mg-guide-simple-kicker">TU SIGUIENTE PASO</span>
+              <h2>{{siguientePasoTitulo}}</h2>
+              <p>{{siguientePasoDescripcion}}</p>
+              <button type="button" class="mg-guide-simple-action" (click)="irSiguientePaso()">{{siguientePasoBoton}} <span aria-hidden="true">→</span></button>
+            </div>
+            <div class="mg-guide-simple-status" aria-label="Estado de tu entrenamiento">
+              <div [class.done]="!!membresiaActual"><span>1</span><p><b>Membresía</b><small>{{membresiaActual ? 'Activa' : 'Elige un plan'}}</small></p></div>
+              <div [class.done]="tieneRutinaAsignadaGym"><span>2</span><p><b>Rutina</b><small>{{tieneRutinaAsignadaGym ? 'Asignada' : (solicitudRutinaPendiente ? 'Solicitud enviada' : 'Solicítala al entrenador')}}</small></p></div>
+              <div [class.done]="reservasActivas.length>0"><span>3</span><p><b>Clases</b><small>{{reservasActivas.length ? 'Reserva confirmada' : 'Elige un horario'}}</small></p></div>
+            </div>
           </section>
 
           <section class="mallqui-apex-dashboard">
@@ -580,11 +594,11 @@ import {
                 <div class="train-ux-actions" id="acciones-rutina-gym">
                   <button type="button"
                           class="train-ux-primary"
-                          (click)="accionEntrenamientoPrincipal()"
-                          [disabled]="procesandoSolicitudRutina || (!!solicitudRutinaPendiente && !tieneRutinaAsignadaGym)">
+                          (click)="solicitudRutinaPendiente && !tieneRutinaAsignadaGym ? abrirModulo('soporte') : accionEntrenamientoPrincipal()"
+                          [disabled]="procesandoSolicitudRutina">
                     <span>{{puedeEntrenarRutinaGym ? '▶' : (membresiaActual ? '✉' : '▤')}}</span>
                     <div>
-                      <b>{{puedeEntrenarRutinaGym ? 'Iniciar entrenamiento' : (!membresiaActual ? 'Ver membresías' : (procesandoSolicitudRutina ? 'Enviando...' : (solicitudRutinaPendiente ? 'Solicitud enviada' : 'Solicitar mi rutina')))}}</b>
+                      <b>{{puedeEntrenarRutinaGym ? 'Iniciar entrenamiento' : (!membresiaActual ? 'Ver membresías' : (procesandoSolicitudRutina ? 'Enviando...' : (solicitudRutinaPendiente ? 'Ver mi solicitud' : 'Solicitar mi rutina')))}}</b>
                       <small>{{!membresiaActual ? 'Elige un plan para continuar' : (!tieneRutinaAsignadaGym ? (solicitudRutinaPendiente ? 'El entrenador está revisando tu solicitud' : 'Con tu nivel y objetivo de entrenamiento') : 'Ver ejercicios y registrar tus series')}}</small>
                     </div>
                     <em>→</em>
@@ -646,14 +660,7 @@ import {
             <h3>{{solicitudRutinaPendiente ? 'Tu solicitud de rutina está en revisión' : 'Aún no tienes una rutina activa asignada'}}</h3>
              <p *ngIf="solicitudRutinaPendiente">El personal recibió tu solicitud. El entrenador prepara tu rutina y, cuando la active, aquí aparecerán sus ejercicios, series y descansos.</p>
              <p *ngIf="!solicitudRutinaPendiente">Si deseas personalizar la solicitud, abre «Elegir nivel y objetivo» más abajo. Después envíala y el entrenador preparará tus ejercicios.</p>
-            <div class="empty-actions">
-              <button type="button" class="empty-primary" (click)="abrirModulo('rutinas')">
-                <span>🏋</span><b>Revisar mis rutinas</b>
-              </button>
-              <button type="button" class="empty-secondary" (click)="solicitudRutinaPendiente ? abrirModulo('soporte') : solicitarRutinaConPerfil()" [disabled]="procesandoSolicitudRutina">
-                <span>✓</span><b>{{solicitudRutinaPendiente ? 'Ver estado de mi solicitud' : (procesandoSolicitudRutina ? 'Enviando...' : 'Solicitar rutina con mi objetivo')}}</b>
-              </button>
-            </div>
+            <p class="mg-empty-next-hint">{{solicitudRutinaPendiente ? 'Consulta la respuesta en Ayuda y soporte; no necesitas enviar otra solicitud.' : 'Pulsa «Solicitar mi rutina» en la tarjeta superior. Solo tienes que enviar la solicitud una vez.'}}</p>
           </section>
 
           <details *ngIf="membresiaActual && !sesionCasaActiva && !sesionCasaTerminada" class="membership-unlocked-panel member-extra-details">
@@ -1092,10 +1099,10 @@ import {
                 <p>{{rutinas.length ? 'Aquí están los ejercicios asignados por tu entrenador.' : 'Cuando el entrenador te asigne una rutina, podrás verla y empezar desde aquí.'}}</p>
                 <div class="module-portal-actions">
                   <button type="button" class="portal-action-primary"
-                          (click)="tieneRutinaAsignadaGym ? abrirModulo('casa') : solicitarRutinaConPerfil()"
-                          [disabled]="!tieneRutinaAsignadaGym && (!!solicitudRutinaPendiente || procesandoSolicitudRutina)">
+                          (click)="tieneRutinaAsignadaGym ? abrirModulo('casa') : (solicitudRutinaPendiente ? abrirModulo('soporte') : solicitarRutinaConPerfil())"
+                          [disabled]="procesandoSolicitudRutina">
                     <i>⚡</i><span>
-                      <b>{{tieneRutinaAsignadaGym ? 'Empezar mi rutina' : (solicitudRutinaPendiente ? 'Solicitud enviada' : 'Solicitar una rutina')}}</b>
+                      <b>{{tieneRutinaAsignadaGym ? 'Empezar mi rutina' : (solicitudRutinaPendiente ? 'Ver estado de solicitud' : 'Solicitar una rutina')}}</b>
                       <small>{{tieneRutinaAsignadaGym ? 'Entrenar con mis ejercicios' : (solicitudRutinaPendiente ? 'Esperando al entrenador' : 'Pedir mi entrenamiento personalizado')}}</small>
                     </span><em>→</em>
                   </button>
@@ -1143,21 +1150,14 @@ import {
               </div>
             </article>
 
-            <article class="member-empty-card member-empty-guided empty-routines-panel" *ngIf="!rutinas.length">
+            <article class="member-empty-card member-empty-guided empty-routines-panel mg-empty-compact" *ngIf="!rutinas.length">
               <span class="empty-state-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path d="M5 8v8M3 10v4M19 8v8M21 10v4M7 12h10"/></svg>
               </span>
               <small class="empty-state-kicker">RUTINAS PERSONALIZADAS</small>
               <h3>{{solicitudRutinaPendiente ? 'Tu solicitud está pendiente de atención' : 'Aún no tienes una rutina asignada'}}</h3>
               <p>{{solicitudRutinaPendiente ? 'El entrenador ya puede consultar tu solicitud en el panel de socios. Al publicar tu plan, los ejercicios aparecerán aquí automáticamente.' : 'El entrenador puede prepararte una rutina personalizada. Envía tu nivel y objetivo desde Entrenar y vuelve a consultar cuando esté publicada.'}}</p>
-              <div class="empty-actions">
-                <button type="button" class="empty-primary" (click)="solicitarRutinaConPerfil()" [disabled]="!!solicitudRutinaPendiente || procesandoSolicitudRutina">
-                  <span>✉</span><b>Solicitar mi rutina</b>
-                </button>
-                <button type="button" class="empty-secondary" (click)="actualizarSeccion('rutinas'); cargarSolicitudRutina()">
-                  <span>↻</span><b>Actualizar rutinas</b>
-                </button>
-              </div>
+              <p class="mg-empty-next-hint">{{solicitudRutinaPendiente ? 'Tu solicitud está guardada. Entra a «Ver estado de solicitud» para revisar la respuesta.' : 'Usa el botón «Solicitar una rutina» de arriba. Aquí aparecerán tus ejercicios cuando estén asignados.'}}</p>
             </article>
           </div>
         </section>
@@ -3013,7 +3013,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   get siguientePasoModulo():string{
     if(!this.perfilCompleto)return 'perfil';
     if(!this.membresiaActual)return 'pagos';
-    if(!this.tieneRutinaAsignadaGym)return 'rutinas';
+    if(!this.tieneRutinaAsignadaGym)return this.solicitudRutinaPendiente ? 'soporte' : 'casa';
     if(!this.reservasActivas.length)return 'clases';
     return 'progreso';
   }
@@ -3021,7 +3021,8 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     const m=this.siguientePasoModulo;
     if(m==='perfil')return 'Completa tus datos';
     if(m==='pagos')return 'Activa tu mensualidad';
-    if(m==='rutinas')return 'Revisa tu rutina asignada';
+    if(m==='casa')return 'Solicita tu rutina al entrenador';
+    if(m==='soporte')return 'Tu solicitud está en revisión';
     if(m==='clases')return 'Reserva tu próxima clase';
     return 'Revisa tu progreso';
   }
@@ -3029,7 +3030,8 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     const m=this.siguientePasoModulo;
     if(m==='perfil')return 'Agrega teléfono y dirección para dejar tu cuenta lista.';
     if(m==='pagos')return 'Elige una mensualidad o promoción y registra tu pago para comenzar a usar el gimnasio.';
-    if(m==='rutinas')return 'Tu entrenador debe registrar la rutina que usarás dentro de Mallqui Gym.';
+    if(m==='casa')return 'Entra a Entrenar y envía una sola solicitud. El entrenador te asignará los ejercicios.';
+    if(m==='soporte')return 'Ya enviaste tu solicitud. Revisa la respuesta del gimnasio en Ayuda y soporte.';
     if(m==='clases')return 'Explora horarios disponibles y reserva una clase que te convenga.';
     return 'Mira tus sesiones, asistencias, calendario y actividad reciente.';
   }
@@ -3037,7 +3039,8 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     const m=this.siguientePasoModulo;
     if(m==='perfil')return 'Completar perfil';
     if(m==='pagos')return 'Ver membresías';
-    if(m==='rutinas')return 'Ver mis rutinas';
+    if(m==='casa')return 'Solicitar mi rutina';
+    if(m==='soporte')return 'Revisar mi solicitud';
     if(m==='clases')return 'Explorar clases';
     return 'Ver progreso';
   }
@@ -3045,11 +3048,18 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     const m=this.siguientePasoModulo;
     if(m==='perfil')return '♙';
     if(m==='pagos')return '✦';
-    if(m==='rutinas')return '🏋';
+    if(m==='casa')return '🏋';
+    if(m==='soporte')return '✉';
     if(m==='clases')return '▣';
     return '◎';
   }
   irSiguientePaso(){this.abrirModulo(this.siguientePasoModulo);}
+  accionInicioPrincipal():void {
+    if(!this.membresiaActual){this.abrirModulo('pagos');return;}
+    if(this.tieneRutinaAsignadaGym){this.abrirModulo('casa');return;}
+    if(this.solicitudRutinaPendiente){this.abrirModulo('soporte');return;}
+    this.abrirModulo('casa');
+  }
 
   get rutinaActual():any{return this.resumen?.rutina_actual||activeRoutine(this.rutinas);}
   get nombreEntrenador():string{return this.nombrePersona(this.rutinaActual?.entrenador) || 'Personal de Mallqui Gym';}
