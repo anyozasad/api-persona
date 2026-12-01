@@ -346,7 +346,7 @@ import {
               </article>
             </div>
 
-            <section class="mallqui-products-home">
+            <section class="mallqui-products-home" [class.order-open]="!!pedidoProducto">
               <header class="mallqui-products-home-head">
                 <div>
                   <span>PRODUCTOS DEL GIMNASIO</span>
