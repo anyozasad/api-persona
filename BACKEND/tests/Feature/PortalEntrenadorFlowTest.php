@@ -649,4 +649,94 @@ class PortalEntrenadorFlowTest extends TestCase
         ]);
     }
 
+    public function test_rutina_se_guarda_con_socio_id_obligatorio_sin_reparar_la_bd(): void
+    {
+        if (!in_array(DB::connection()->getDriverName(), ['mysql', 'mariadb'], true)) {
+            $this->markTestSkipped('Requiere MySQL/MariaDB y reproduce el error 1364 del entrenador.');
+        }
+
+        // Reproduce literalmente la captura: socio_id heredado NOT NULL,
+        // mientras el formulario nuevo envía id_cliente.
+        Schema::table('rutinas', function (Blueprint $t) {
+            $t->unsignedBigInteger('socio_id')->nullable();
+        });
+        DB::table('rutinas')->update(['socio_id' => 1]);
+        DB::statement('ALTER TABLE `rutinas` MODIFY COLUMN `socio_id` BIGINT UNSIGNED NOT NULL');
+
+        $this->assertNotContains('integridad:rutinas.socio_id', CompatibilidadRutinasLegacy::pendientes());
+
+        $rutina = $this->postJson('/api/rutinas', [
+            'id_cliente' => 1,
+            'id_entrenador' => 1,
+            'nombre_rutina' => 'Piernas',
+            'objetivo' => 'Pérdida de peso',
+            'fecha_inicio' => today()->toDateString(),
+            'estado' => 'Inactivo',
+        ])->assertCreated()->json();
+
+        $this->assertDatabaseHas('rutinas', [
+            'id_rutina' => (int) $rutina['id_rutina'],
+            'id_cliente' => 1,
+            'socio_id' => 1,
+            'nombre_rutina' => 'Piernas',
+        ]);
+
+        $this->postJson('/api/detalle-rutinas', [
+            'id_rutina' => (int) $rutina['id_rutina'],
+            'ejercicio' => 'Sentadilla',
+            'series' => 3,
+            'repeticiones' => 12,
+        ])->assertCreated();
+        $this->putJson('/api/rutinas/'.$rutina['id_rutina'], [
+            'estado' => 'Activo',
+        ])->assertOk();
+        $this->assertDatabaseHas('rutinas', [
+            'id_rutina' => (int) $rutina['id_rutina'],
+            'socio_id' => 1,
+            'estado' => 'Activo',
+        ]);
+    }
+
+    public function test_socio_id_con_clave_foranea_usa_dni_y_no_el_id_de_otra_persona(): void
+    {
+        if (!in_array(DB::connection()->getDriverName(), ['mysql', 'mariadb'], true)) {
+            $this->markTestSkipped('Requiere MySQL/MariaDB.');
+        }
+
+        // Cliente 1 y socio histórico 17 son la MISMA persona por DNI;
+        // socio histórico 1 es otra persona. Nunca relacionarlos por ID.
+        Schema::dropIfExists('socios');
+        Schema::create('socios', function (Blueprint $t) {
+            $t->unsignedBigInteger('id')->primary();
+            $t->string('dni', 20)->unique();
+        });
+        DB::table('socios')->insert([
+            ['id' => 1, 'dni' => '70000999'],
+            ['id' => 17, 'dni' => '70000041'],
+        ]);
+
+        Schema::table('rutinas', function (Blueprint $t) {
+            $t->unsignedBigInteger('socio_id')->nullable();
+        });
+        DB::table('rutinas')->update(['socio_id' => 17]);
+        DB::statement('ALTER TABLE `rutinas` MODIFY COLUMN `socio_id` BIGINT UNSIGNED NOT NULL');
+        DB::statement('ALTER TABLE `rutinas` ADD CONSTRAINT `rutinas_socio_fk_prueba` '
+            .'FOREIGN KEY (`socio_id`) REFERENCES `socios`(`id`)');
+
+        $rutina = $this->postJson('/api/rutinas', [
+            'id_cliente' => 1, 'id_entrenador' => 1,
+            'nombre_rutina' => 'Rutina vinculada por DNI',
+            'fecha_inicio' => today()->toDateString(),
+            'estado' => 'Inactivo',
+        ])->assertCreated()->json();
+
+        $this->assertDatabaseHas('rutinas', [
+            'id_rutina' => (int) $rutina['id_rutina'],
+            'id_cliente' => 1,
+            'socio_id' => 17,
+        ]);
+        $this->assertDatabaseHas('rutinas', ['id_rutina' => 1, 'socio_id' => 17]);
+    }
+
+
 }
