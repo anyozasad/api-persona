@@ -1926,3 +1926,119 @@
   .member-page .mg-booking-actions{flex-direction:column-reverse}
   .member-page .mg-booking-actions button{flex:auto;width:100%}
 }
+
+
+/* UX sin distracciones: la búsqueda siempre visible y los filtros opcionales */
+.member-page .classes-live-page .mg-class-finder{
+  display:grid!important;
+  grid-template-columns:minmax(180px,.7fr) minmax(240px,1.3fr) minmax(180px,.55fr)!important;
+  gap:12px!important;
+  align-items:center!important;
+  overflow:visible!important;
+}
+.member-page .classes-live-page .mg-class-more{
+  position:relative;
+  min-width:0;
+  align-self:center;
+  z-index:3;
+}
+.member-page .classes-live-page .mg-class-more>summary{
+  display:flex;align-items:center;justify-content:center;
+  gap:9px;
+  min-height:49px;
+  padding:10px 14px;
+  list-style:none;
+  border-radius:12px;
+  border:1px solid #5e7586;
+  background:#203444;
+  color:#eff6fa;
+  font-size:12px;
+  font-weight:850;
+  cursor:pointer;
+  transition:border-color .17s,background .17s;
+}
+.member-page .classes-live-page .mg-class-more>summary::-webkit-details-marker{
+  display:none!important;
+}
+.member-page .classes-live-page .mg-class-more>summary:hover,
+.member-page .classes-live-page .mg-class-more[open]>summary{
+  background:#304354;
+  border-color:#f58297;
+}
+.member-page .classes-live-page .mg-class-more>summary:focus-visible{
+  outline:3px solid #ff8b9e!important;
+  outline-offset:2px!important;
+}
+.member-page .classes-live-page .mg-class-more>summary>span{
+  font-size:16px;
+  transition:transform .18s;
+}
+.member-page .classes-live-page .mg-class-more[open]>summary>span{
+  transform:rotate(180deg);
+}
+.member-page .classes-live-page .mg-filters-applied{
+  background:#f0445e;
+  color:white;
+  padding:4px 7px;border-radius:6px;
+  font-size:10px;letter-spacing:.2px;
+}
+.member-page .classes-live-page .mg-class-more-body{
+  position:absolute;
+  right:0;
+  top:calc(100% + 9px);
+  display:grid;
+  min-width:min(320px,88vw);
+  gap:14px;
+  padding:18px;
+  border:1px solid #617586;
+  background:linear-gradient(135deg,#243745,#182733);
+  box-shadow:0 20px 50px #0009;
+  border-radius:15px;
+}
+.member-page .classes-live-page .mg-class-more-body .mg-class-time-filter{
+  width:100%!important;
+  color:#dbe8ef!important;
+  font-size:12px!important;
+  font-weight:800!important;
+}
+.member-page .classes-live-page .mg-class-more-body .mg-class-time-filter select{
+  margin-top:7px;
+  display:block;
+  width:100%!important;
+  min-height:48px!important;
+  background:#101f2c!important;
+  color:#fff!important;
+  border:1px solid #678190!important;
+  border-radius:10px!important;
+  padding:10px 12px!important;
+  font-size:12px!important;
+}
+.member-page .classes-live-page .mg-class-more-body .mg-class-only-match{
+  grid-column:auto!important;
+  width:100%;
+  min-height:46px!important;
+  white-space:normal!important;
+}
+.member-page .classes-live-page .mg-class-more-body .mg-class-only-match.active{
+  background:#6c364a!important;border-color:#f57992!important;
+}
+@media(max-width:1050px){
+  .member-page .classes-live-page .mg-class-finder{
+    grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)!important;
+  }
+  .member-page .classes-live-page .mg-class-more{
+    grid-column:1/-1;
+  }
+  .member-page .classes-live-page .mg-class-more-body{
+    left:0;right:auto;
+  }
+}
+@media(max-width:690px){
+  .member-page .classes-live-page .mg-class-finder{
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  .member-page .classes-live-page .mg-class-more{grid-column:auto}
+  .member-page .classes-live-page .mg-class-more-body{
+    min-width:0;width:100%;
+  }
+}
