@@ -1144,3 +1144,212 @@
    transition:none!important;transform:none!important;
  }
 }
+
+
+/* 6 · MEMBRESÍA: página tipo producto, con precios que proceden de la API */
+.member-page .membership-real-module{
+  padding:clamp(17px,2.8vw,41px)!important;
+  background:#09131b!important;color:#f9fcff!important;
+}
+.member-page .membership-real-module>.member-module-hero.hero-photo-pagos{
+  display:flex!important;align-items:center!important;
+  justify-content:space-between!important;
+  gap:22px!important;
+  min-height:245px!important;
+  border:1px solid #465767!important;
+  border-radius:23px!important;
+  padding:clamp(26px,3.6vw,55px)!important;
+  background:
+    linear-gradient(90deg,#0d1a27f5 2%,#11202be2 48%,#0b172299),
+    url('/assets/mallqui/mallqui-referencia-foto-personas-4k.webp') center/cover no-repeat!important;
+  box-shadow:0 20px 43px #020a145c!important;
+  overflow:hidden!important;
+}
+.member-page .membership-real-module>.member-module-hero.hero-photo-pagos>div:first-child{
+  max-width:760px!important;position:relative;z-index:1;
+}
+.member-page .membership-real-module>.member-module-hero.hero-photo-pagos h1{
+  margin:9px 0!important;
+  font-size:clamp(32px,3.7vw,52px)!important;
+  color:white!important;
+  font-weight:920!important;letter-spacing:-1.7px!important;line-height:1.1!important;
+}
+.member-page .membership-real-module>.member-module-hero.hero-photo-pagos p{
+  font-size:14px!important;line-height:1.65!important;
+  color:#d2dee5!important;
+}
+.member-page .membership-real-module>.member-module-hero.hero-photo-pagos>div:first-child>span{
+  color:#ff889b!important;font-size:11px!important;
+  font-weight:900!important;letter-spacing:1.5px!important;
+}
+.member-page .membership-real-module .membership-current-status{
+  margin:19px 0!important;gap:16px!important;
+}
+.member-page .membership-real-module .membership-current-card{
+  min-height:126px!important;
+  padding:clamp(21px,2.4vw,32px)!important;
+  border:1px solid #445767!important;border-radius:20px!important;
+  background:linear-gradient(115deg,#1b2c3b,#13222e)!important;
+  box-shadow:0 11px 28px #00000038!important;
+}
+.member-page .membership-real-module .membership-current-copy h2{
+  color:#fff!important;font-size:clamp(21px,2.3vw,29px)!important;
+  font-weight:900!important;letter-spacing:-.8px!important;
+}
+.member-page .membership-real-module .membership-current-copy p{
+  color:#bdced7!important;font-size:13px!important;line-height:1.65!important;
+}
+.member-page .membership-real-module .membership-plan-section{
+  padding:clamp(19px,3vw,40px)!important;
+  border:1px solid #3c5160!important;
+  border-radius:23px!important;
+  background:linear-gradient(160deg,#142431,#0f1c27)!important;
+  box-shadow:0 20px 45px #00000037!important;
+}
+.member-page .membership-real-module .membership-section-head{
+  padding-bottom:22px!important;
+  margin-bottom:24px!important;
+  border-bottom:1px solid #344b5a!important;
+}
+.member-page .membership-real-module .membership-section-head h2{
+  color:white!important;
+  font-size:clamp(25px,2.6vw,34px)!important;
+  font-weight:900!important;letter-spacing:-.9px!important;
+}
+.member-page .membership-real-module .membership-real-plans{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:16px!important;
+}
+.member-page .membership-real-module .membership-real-plan{
+  min-height:354px!important;
+  display:flex!important;flex-direction:column!important;
+  text-align:left!important;
+  border:1px solid #4a6070!important;border-radius:20px!important;
+  background:linear-gradient(140deg,#1f303f,#15232f)!important;
+  box-shadow:0 14px 35px #00000034!important;
+  padding:clamp(19px,2.2vw,29px)!important;
+  transition:transform .19s ease,box-shadow .19s ease,border-color .19s ease!important;
+}
+.member-page .membership-real-module .membership-real-plan.featured{
+  background:
+    radial-gradient(340px 220px at 100% 5%,#f0445e1d,transparent 85%),
+    linear-gradient(145deg,#292936,#1a2532)!important;
+  border-color:#ad6076!important;
+}
+.member-page .membership-real-module .membership-real-plan:hover:not(:disabled){
+  transform:translateY(-4px)!important;
+  border-color:#ff8fa0!important;
+  box-shadow:0 24px 43px #00000050!important;
+}
+.member-page .membership-real-module .membership-real-plan.selected{
+  border-color:#fa6b85!important;
+  box-shadow:0 0 0 2px #f0445e52,0 21px 40px #00000040!important;
+}
+.member-page .membership-real-module .membership-real-plan .membership-plan-name{
+  margin-top:12px!important;
+}
+.member-page .membership-real-module .membership-real-plan .membership-plan-name h3,
+.member-page .membership-real-module .membership-real-plan .membership-plan-name b{
+  color:#fff!important;
+  font-size:clamp(21px,2.1vw,27px)!important;
+  font-weight:880!important;
+}
+.member-page .membership-real-module .membership-real-plan .membership-plan-price{
+  margin:17px 0!important;
+}
+.member-page .membership-real-module .membership-real-plan .membership-plan-price strong{
+  color:#ff8599!important;
+  font-size:clamp(37px,4vw,54px)!important;
+  line-height:1!important;letter-spacing:-1.5px!important;
+}
+.member-page .membership-real-module .membership-real-plan .membership-plan-footer{
+  margin-top:auto!important;padding-top:18px!important;
+  border-top:1px solid #4c5b67!important;
+}
+.member-page .membership-real-module .membership-checkout-card{
+  margin-top:19px!important;border:1px solid #3f5262!important;
+  background:#172634!important;border-radius:21px!important;
+}
+.member-page .membership-real-module .membership-payment-form input,
+.member-page .membership-real-module .membership-payment-form select{
+  background:#101f2c!important;border:1px solid #586f7d!important;
+  color:white!important;min-height:48px!important;border-radius:12px!important;
+}
+
+/* 7 · AYUDA: atención con un banner real y tema seleccionado */
+.member-page .member-page-context.mg-context-support{
+  position:relative;isolation:isolate;overflow:hidden;
+  display:flex!important;align-items:center!important;
+  min-height:234px!important;
+  padding:clamp(28px,4vw,56px)!important;
+  border-bottom:1px solid #435667!important;
+  background:
+    linear-gradient(90deg,#101e2af8 0%,#12212ddb 51%,#0a1723aa 100%),
+    url('/assets/mallqui/mallqui-hero-interior-4k.webp') center/cover no-repeat!important;
+  box-shadow:inset 0 -38px 50px #050b1133!important;
+}
+.member-page .member-page-context.mg-context-support>div{
+  position:relative;z-index:1;max-width:880px!important;
+}
+.member-page .member-page-context.mg-context-support>div>span{
+  color:#ff8c9f!important;font-size:11px!important;
+  font-weight:900!important;letter-spacing:1.55px!important;
+}
+.member-page .member-page-context.mg-context-support h2{
+  margin:9px 0!important;
+  color:#fff!important;
+  font-size:clamp(36px,3.7vw,53px)!important;
+  letter-spacing:-1.6px!important;line-height:1.1!important;font-weight:930!important;
+}
+.member-page .member-page-context.mg-context-support p{
+  max-width:570px!important;color:#e2eaf0!important;
+  font-size:14px!important;line-height:1.72!important;
+}
+.member-page .member-page-context.mg-context-support>button{
+  position:relative;z-index:1;flex-shrink:0;
+  min-height:45px!important;
+  border-radius:12px!important;border:1px solid #8194a5!important;
+  padding:10px 17px!important;background:#142330c7!important;
+  color:#fff!important;
+}
+.member-page .member-page-context.mg-context-support>button:hover{
+  background:#314555e6!important;border-color:#ff9ba9!important;
+}
+.member-page app-cliente-experiencia .support-quick-grid button.selected{
+  border-color:#fc8096!important;
+  background:linear-gradient(130deg,#4b2c3c,#283241)!important;
+  box-shadow:inset 4px 0 #f0445e,0 13px 25px #0000002c!important;
+}
+.member-page app-cliente-experiencia .support-list-v2>article.support-answered{
+  border-color:#5b8879!important;
+  background:linear-gradient(140deg,#19382f,#172834)!important;
+}
+.member-page app-cliente-experiencia .support-center-v2 .support-form-v2 :is(input,textarea):focus-visible{
+  outline:3px solid #ff829955!important;outline-offset:2px!important;
+}
+@media(max-width:1030px){
+  .member-page .membership-real-module .membership-real-plans{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+}
+@media(max-width:690px){
+  .member-page .membership-real-module{padding:15px!important;}
+  .member-page .membership-real-module>.member-module-hero.hero-photo-pagos{
+    min-height:240px!important;flex-direction:column!important;
+    align-items:flex-start!important;padding:23px!important;
+  }
+  .member-page .membership-real-module .membership-plan-section{
+    padding:20px!important;
+  }
+  .member-page .membership-real-module .membership-real-plans{
+    grid-template-columns:1fr!important;
+  }
+  .member-page .membership-real-module .membership-real-plan{
+    min-height:300px!important;
+  }
+  .member-page .member-page-context.mg-context-support{
+    align-items:flex-start!important;flex-direction:column!important;
+    gap:19px!important;padding:28px 20px!important;min-height:220px!important;
+  }
+  .member-page .member-page-context.mg-context-support h2{font-size:36px!important;}
+}
