@@ -37,6 +37,7 @@
     </div>
 
     <ng-container *ngIf="!cargando && !error">
+      <p *ngIf="avisoCompras && vista==='compras'" class="mg-orders-message" role="status">{{avisoCompras}}</p>
       <ng-container *ngIf="vista==='solicitudes'">
         <article class="mg-orders-card" *ngFor="let pedido of solicitudes">
           <div class="mg-orders-card-icon" aria-hidden="true">▧</div>
