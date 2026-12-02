@@ -104,6 +104,29 @@ export class EntrenadorPanelComponent implements OnInit {
     if (!this.rutinas.length) return 0;
     return Math.round(100*this.rutinas.filter(r=>r?.estado===estado).length/this.rutinas.length);
   }
+
+  /** Gráfico real de distribución; los porcentajes proceden de rutinas cargadas por la API. */
+  get gradienteRutinas(): string {
+    const total = this.rutinas.length;
+    if (!total) return '#e8eee8';
+    const act = 100 * this.rutinasActivas / total;
+    const draft = act + 100 * this.borradoresDeRutina / total;
+    const done = draft + 100 * this.rutinasFinalizadas / total;
+    return 'conic-gradient('
+      + '#35a46c 0% ' + act + '%, '
+      + '#e6b359 ' + act + '% ' + draft + '%, '
+      + '#98aea8 ' + draft + '% ' + done + '%, '
+      + '#e8eee8 ' + done + '% 100%)';
+  }
+
+  /** Cada segmento de la gráfica abre las rutinas REALES de ese estado. */
+  filtrarRutinasDesdeResumen(estado: 'Activo' | 'Inactivo' | 'Finalizado'): void {
+    if (this.erroresModulos.includes('rutinas')) return;
+    this.filtroRutinas = '';
+    this.cambiar('rutinas');
+    this.filtroEstadoRutinas = estado;
+  }
+
   nombreSocioDeRutina(r: any): string {
     const socio = r?.cliente || this.clientes.find(c=>Number(c.id_cliente)===Number(r?.id_cliente));
     const nombre = this.nombre(socio);
