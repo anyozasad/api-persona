@@ -46,6 +46,18 @@ describe('Portal del cliente - sincronización real con MySQL', () => {
     expect(component.productosInicioVisibles).toEqual([]);
   });
 
+  it('Mis rutinas no muestra los borradores privados del entrenador al cliente', () => {
+    component.rutinas=[
+      {id_rutina:1,nombre_rutina:'Preparación',estado:'Inactivo',detalles:[]},
+      {id_rutina:2,nombre_rutina:'Plan activo',estado:'Activo',detalles:[{ejercicio:'Prensa'}]},
+      {id_rutina:3,nombre_rutina:'Plan anterior',estado:'Finalizado',detalles:[]}
+    ];
+    expect(component.rutinasVisiblesCliente.map(r=>r.id_rutina)).toEqual([2,3]);
+    expect(component.rutinas).toHaveSize(3);
+    component.rutinas=[{id_rutina:1,estado:'Inactivo',detalles:[]}];
+    expect(component.rutinasVisiblesCliente).toEqual([]);
+  });
+
   it('solo presenta un entrenamiento disponible cuando existe un plan con ejercicios reales', () => {
     expect(component.tieneRutinaAsignadaGym).toBeFalse();
     expect(component.rutinaActual).toBeFalsy();
