@@ -168,25 +168,48 @@
             <header class="trainer-section-head">
               <div><span>CONTROL DE PLANES</span><h2>Estado de las rutinas</h2><p>Distribución real de tus planes.</p></div>
             </header>
-            <div class="trainer-plan-total">
-              <strong>{{rutinas.length}}</strong>
-              <div><b>Planes registrados</b><span>{{rutinas.length ? 'Consulta cuáles puedes continuar o publicar.' : 'Todavía no hay rutinas registradas.'}}</span></div>
-            </div>
-            <div class="trainer-status-meter" *ngIf="rutinas.length"
-              role="img" [attr.aria-label]="'Rutinas: '+rutinasActivas+' activas, '+borradoresDeRutina+' borradores y '+rutinasFinalizadas+' finalizadas'">
-              <span class="trainer-meter-active" [style.width.%]="porcentajeEstadoRutina('Activo')"></span>
-              <span class="trainer-meter-draft" [style.width.%]="porcentajeEstadoRutina('Inactivo')"></span>
-              <span class="trainer-meter-completed" [style.width.%]="porcentajeEstadoRutina('Finalizado')"></span>
-            </div>
-            <div class="trainer-status-breakdown">
-              <div><span><i class="trainer-dot-active"></i> Activas</span><strong>{{rutinasActivas}}</strong></div>
-              <div><span><i class="trainer-dot-draft"></i> En borrador</span><strong>{{borradoresDeRutina}}</strong></div>
-              <div><span><i class="trainer-dot-completed"></i> Finalizadas</span><strong>{{rutinasFinalizadas}}</strong></div>
-            </div>
-            <div class="trainer-breakdown-foot">
-              <span aria-hidden="true">ⓘ</span>
-              {{borradoresDeRutina ? 'Los borradores no aparecen como rutinas activas para el socio hasta publicarlos.' : 'Los planes finalizados permanecen en el historial.'}}
-            </div>
+            <ng-container *ngIf="!erroresModulos.includes('rutinas'); else trainerChartError">
+              <div class="trainer-analytics-head">
+                <span class="trainer-analytics-live"><span aria-hidden="true"></span> DATOS DEL GIMNASIO</span>
+                <small>Selecciona un estado para ver sus planes</small>
+              </div>
+              <div class="trainer-chart-shell">
+                <div class="trainer-chart-ring" [style.background]="gradienteRutinas"
+                  role="img" [attr.aria-label]="'Rutinas registradas: '+rutinas.length+'. '+rutinasActivas+' activas, '+borradoresDeRutina+' borradores, '+rutinasFinalizadas+' finalizadas'">
+                  <div class="trainer-chart-center">
+                    <small>TOTAL DE PLANES</small>
+                    <strong>{{rutinas.length}}</strong>
+                    <span>{{rutinas.length===1 ? 'rutina registrada' : 'rutinas registradas'}}</span>
+                  </div>
+                </div>
+                <div class="trainer-chart-legend" aria-label="Filtrar rutinas desde el gráfico">
+                  <button type="button" class="trainer-chart-filter" (click)="filtrarRutinasDesdeResumen('Activo')"
+                    [disabled]="!rutinasActivas" [title]="'Ver '+rutinasActivas+' rutinas activas'">
+                    <span class="trainer-chart-dot active" aria-hidden="true"></span><span class="trainer-chart-label">Activas <small>{{porcentajeEstadoRutina('Activo')}}% del total</small></span><strong>{{rutinasActivas}}</strong>
+                  </button>
+                  <button type="button" class="trainer-chart-filter" (click)="filtrarRutinasDesdeResumen('Inactivo')"
+                    [disabled]="!borradoresDeRutina" [title]="'Ver '+borradoresDeRutina+' borradores'">
+                    <span class="trainer-chart-dot draft" aria-hidden="true"></span><span class="trainer-chart-label">En borrador <small>{{porcentajeEstadoRutina('Inactivo')}}% del total</small></span><strong>{{borradoresDeRutina}}</strong>
+                  </button>
+                  <button type="button" class="trainer-chart-filter" (click)="filtrarRutinasDesdeResumen('Finalizado')"
+                    [disabled]="!rutinasFinalizadas" [title]="'Ver '+rutinasFinalizadas+' rutinas finalizadas'">
+                    <span class="trainer-chart-dot finished" aria-hidden="true"></span><span class="trainer-chart-label">Finalizadas <small>{{porcentajeEstadoRutina('Finalizado')}}% del total</small></span><strong>{{rutinasFinalizadas}}</strong>
+                  </button>
+                </div>
+              </div>
+              <p class="trainer-chart-caption" *ngIf="rutinas.length">La distribución se actualiza al consultar los datos. Haz clic en una categoría para abrir su historial.</p>
+              <div class="trainer-breakdown-foot">
+                <span aria-hidden="true">ⓘ</span>
+                {{borradoresDeRutina ? 'Los borradores se publican después de registrar ejercicios y activar la rutina.' : 'Las rutinas finalizadas siguen disponibles en el historial.'}}
+              </div>
+            </ng-container>
+            <ng-template #trainerChartError>
+              <div class="trainer-analytics-unavailable" role="status">
+                <strong>No se pudo consultar la distribución de rutinas.</strong>
+                <p>Los indicadores se muestran cuando vuelva la conexión con los datos del gimnasio.</p>
+                <button type="button" class="trainer-secondary" (click)="cargar()" [disabled]="cargando">Actualizar información</button>
+              </div>
+            </ng-template>
           </section>
         </div>
 
@@ -195,9 +218,16 @@
           <p>Sin tareas ficticias ni registros de ejemplo.</p>
         </div>
 
-        <section class="trainer-compact-state" *ngIf="mostrarEstadoTranquilo" aria-label="Estado de clases y solicitudes">
-          <div><span class="trainer-quiet-icon" aria-hidden="true">◷</span><p><b>Sin clases próximas asignadas</b><small>El administrador configura los horarios.</small></p></div>
-          <div><span class="trainer-quiet-icon" aria-hidden="true">✓</span><p><b>Sin solicitudes pendientes</b><small>Cuando un socio escriba, lo verás aquí.</small></p></div>
+        <section class="trainer-day-clear" *ngIf="mostrarEstadoTranquilo" aria-label="Estado de tu agenda">
+          <div class="trainer-clear-symbol" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg>
+          </div>
+          <div class="trainer-clear-copy">
+            <span class="trainer-clear-kicker">AGENDA ACTUAL</span>
+            <h3>Todo listo para tus próximas sesiones</h3>
+            <p>Por ahora no tienes clases próximas ni solicitudes de rutina pendientes. Los nuevos registros aparecerán al actualizar los datos.</p>
+          </div>
+          <div class="trainer-clear-summary" aria-label="No hay tareas pendientes"><div><strong>0</strong><span>Clases próximas</span></div><div><strong>0</strong><span>Solicitudes pendientes</span></div></div>
         </section>
 
         <div class="trainer-home-grid" *ngIf="!mostrarEstadoTranquilo"
@@ -319,7 +349,7 @@
         </div>
         <div class="trainer-forms-grid">
           <section class="trainer-card trainer-routine-panel" id="trainer-create-routine">
-            <div class="trainer-section-head"><div><span>PASO 1</span><h2>{{rutinaEditandoId ? 'Editar rutina' : 'Preparar borrador de rutina'}}</h2></div></div>
+            <div class="trainer-section-head"><div><span>PASO 1 · DEFINIR EL PLAN</span><h2>{{rutinaEditandoId ? 'Editar rutina' : 'Preparar borrador de rutina'}}</h2></div><span class="trainer-step-status">{{rutinaEditandoId ? 'Editando plan' : 'Nuevo borrador'}}</span></div>
             <form (ngSubmit)="crearRutina()" #formRutina="ngForm" [attr.aria-busy]="guardandoRutina">
               <label>Socio
                 <select [(ngModel)]="rutinaForm.id_cliente" name="rc" [disabled]="!!rutinaEditandoId || guardandoRutina" required>
@@ -342,7 +372,7 @@
             </form>
           </section>
           <section class="trainer-card trainer-exercise-panel" id="trainer-add-exercise">
-            <div class="trainer-section-head"><div><span>PASO 2</span><h2>{{detalleEditandoId ? 'Editar ejercicio' : 'Agregar ejercicio'}}</h2></div></div>
+            <div class="trainer-section-head"><div><span>PASO 2 · CONFIGURAR EJERCICIOS</span><h2>{{detalleEditandoId ? 'Editar ejercicio' : 'Agregar ejercicio'}}</h2></div><span class="trainer-step-status">{{detalleForm.id_rutina ? 'Rutina seleccionada' : 'Elige una rutina'}}</span></div>
             <form (ngSubmit)="agregarEjercicio()">
               <p *ngIf="!rutinas.length && !erroresModulos.includes('rutinas')" class="trainer-form-hint trainer-step-hint">Primero guarda una rutina en el paso 1. Después podrás agregar ejercicios y activarla.</p>
               <p *ngIf="rutinaParaEjercicio as seleccionada" class="trainer-selected-routine" role="status"><span>TRABAJANDO EN</span><b>{{seleccionada.nombre_rutina}}</b><small>Socio: {{nombre(seleccionada.cliente)}}</small></p>
