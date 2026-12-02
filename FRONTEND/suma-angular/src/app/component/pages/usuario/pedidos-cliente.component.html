@@ -1,0 +1,90 @@
+<section class="mg-orders" aria-labelledby="mg-orders-title">
+  <div class="mg-orders-hero">
+    <div class="mg-orders-intro">
+      <span class="mg-orders-kicker">MI CUENTA · MALLQUI GYM</span>
+      <h1 id="mg-orders-title">Mis <strong>pedidos.</strong></h1>
+      <p>Consulta tus solicitudes de productos y tus compras registradas en el gimnasio, sin perder de vista el estado de cada operación.</p>
+      <button type="button" class="mg-orders-refresh" (click)="actualizar()" [disabled]="cargando">
+        <span aria-hidden="true">↻</span> {{cargando ? 'Actualizando…' : 'Actualizar mis pedidos'}}
+      </button>
+    </div>
+    <div class="mg-orders-summary" aria-label="Resumen de pedidos">
+      <div><small>SOLICITUDES ENVIADAS</small><b>{{solicitudes.length}}</b></div>
+      <div><small>PENDIENTES EN RECEPCIÓN</small><b>{{pendientes}}</b></div>
+      <div><small>COMPRAS REGISTRADAS</small><b>{{compras.length}}</b></div>
+    </div>
+  </div>
+
+  <div class="mg-orders-workspace">
+    <div class="mg-orders-heading">
+      <div><span>SEGUIMIENTO REAL</span><h2>Tu historial, en un solo lugar</h2></div>
+      <button type="button" class="mg-orders-secondary" (click)="verProductos.emit()">Explorar productos <span aria-hidden="true">→</span></button>
+    </div>
+
+    <div class="mg-orders-tabs" role="group" aria-label="Tipo de historial">
+      <button type="button" [class.active]="vista==='solicitudes'" [attr.aria-pressed]="vista==='solicitudes'" (click)="vista='solicitudes'">
+        Pedidos a recepción <b>{{solicitudes.length}}</b>
+      </button>
+      <button type="button" [class.active]="vista==='compras'" [attr.aria-pressed]="vista==='compras'" (click)="vista='compras'">
+        Compras realizadas <b>{{compras.length}}</b>
+      </button>
+    </div>
+
+    <p *ngIf="cargando" class="mg-orders-message" role="status">Consultando tus registros en el sistema…</p>
+    <div *ngIf="!cargando && error" class="mg-orders-error" role="alert">
+      <p>{{error}}</p>
+      <button type="button" (click)="actualizar()">Reintentar</button>
+    </div>
+
+    <ng-container *ngIf="!cargando && !error">
+      <ng-container *ngIf="vista==='solicitudes'">
+        <article class="mg-orders-card" *ngFor="let pedido of solicitudes">
+          <div class="mg-orders-card-icon" aria-hidden="true">▧</div>
+          <div class="mg-orders-card-body">
+            <div class="mg-orders-card-top">
+              <small>PEDIDO #{{pedido.id_pedido}} · {{pedido.fecha | date:'dd/MM/yyyy HH:mm'}}</small>
+              <span class="mg-orders-status" [class.pending]="esPendiente(pedido.estado)">{{estadoVisible(pedido.estado)}}</span>
+            </div>
+            <h3>{{pedido.producto}}</h3>
+            <p><ng-container *ngIf="pedido.cantidad">Cantidad: {{pedido.cantidad}} unidad(es)</ng-container><ng-container *ngIf="pedido.total_referencial !== null && pedido.total_referencial !== undefined"> · Total referencial: S/ {{pedido.total_referencial | number:'1.2-2'}}</ng-container></p>
+            <p *ngIf="pedido.respuesta" class="mg-orders-response"><strong>Respuesta de recepción:</strong> {{pedido.respuesta}}</p>
+            <p *ngIf="!pedido.respuesta" class="mg-orders-help">Pedido enviado. El personal confirmará la disponibilidad, el cobro y la entrega en recepción.</p>
+          </div>
+          <button type="button" class="mg-orders-card-action" (click)="verAyuda.emit()">Consultar <span aria-hidden="true">→</span></button>
+        </article>
+        <div *ngIf="!solicitudes.length" class="mg-orders-empty">
+          <span aria-hidden="true">▧</span>
+          <h3>Aún no has enviado pedidos</h3>
+          <p>Cuando solicites un producto, aquí aparecerán su número y el estado registrado por recepción.</p>
+          <button type="button" (click)="verProductos.emit()">Ver productos disponibles <span aria-hidden="true">→</span></button>
+        </div>
+      </ng-container>
+
+      <ng-container *ngIf="vista==='compras'">
+        <article class="mg-orders-card mg-orders-sale" *ngFor="let compra of compras">
+          <div class="mg-orders-card-icon" aria-hidden="true">✓</div>
+          <div class="mg-orders-card-body">
+            <div class="mg-orders-card-top">
+              <small>VENTA #{{compra.id_venta}} · {{compra.fecha_venta | date:'dd/MM/yyyy'}}</small>
+              <span class="mg-orders-status">{{estadoVisible(compra.estado)}}</span>
+            </div>
+            <h3>{{compra.numero_comprobante || 'Compra registrada'}}</h3>
+            <p *ngFor="let item of compra.detalles">{{item.producto?.nombre_producto || 'Producto'}} · {{item.cantidad}} × S/ {{item.precio_unitario | number:'1.2-2'}}</p>
+            <p class="mg-orders-total"><span>Total registrado</span> <strong>S/ {{compra.total | number:'1.2-2'}}</strong></p>
+          </div>
+        </article>
+        <div *ngIf="!compras.length" class="mg-orders-empty">
+          <span aria-hidden="true">◷</span>
+          <h3>Todavía no hay compras registradas</h3>
+          <p>Los pedidos a recepción no se muestran como compras pagadas hasta que el personal registre la venta real.</p>
+          <button type="button" (click)="vista='solicitudes'">Ver pedidos a recepción <span aria-hidden="true">→</span></button>
+        </div>
+      </ng-container>
+    </ng-container>
+
+    <footer class="mg-orders-disclaimer">
+      <span aria-hidden="true">i</span>
+      Solicitar un producto no realiza un pago ni descuenta stock automáticamente. La compra se confirma en recepción.
+    </footer>
+  </div>
+</section>
