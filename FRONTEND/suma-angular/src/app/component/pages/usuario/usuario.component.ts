@@ -74,8 +74,10 @@ import {
         </div>
       </section>
     </div>
-      <div *ngIf="mobileMenuAbierto" class="member-mobile-menu-backdrop" (click)="mobileMenuAbierto=false">
-        <aside class="member-mobile-menu-sheet" (click)="$event.stopPropagation()">
+      <div *ngIf="mobileMenuAbierto" class="member-mobile-menu-backdrop"
+           (click)="mobileMenuAbierto=false" (keydown.escape)="mobileMenuAbierto=false">
+        <aside class="member-mobile-menu-sheet" role="dialog" aria-modal="true"
+          aria-label="Opciones de mi cuenta" tabindex="-1" (click)="$event.stopPropagation()">
           <div class="member-mobile-menu-head">
             <div>
               <span>MALLQUI GYM</span>
@@ -103,8 +105,8 @@ import {
           <div class="member-mobile-system" [class.offline]="!dbConectada || !dbOperativa">
             <i></i>
             <div>
-              <b>{{!dbConectada ? 'MySQL sin conexión' : (dbOperativa ? 'Sistema conectado' : 'MySQL conectado, con pendientes')}}</b>
-              <small>{{dbConectada && dbOperativa ? ('Laravel + '+dbMotor) : 'Revisa la estructura de la base de datos'}}</small>
+              <b>{{dbConectada && dbOperativa ? 'Información disponible' : 'No se pudo actualizar tu información'}}</b>
+              <small>{{dbConectada && dbOperativa ? 'Tus datos y reservas están conectados.' : 'Vuelve a intentar o solicita ayuda en recepción.'}}</small>
             </div>
           </div>
           <button type="button" class="member-mobile-logout" (click)="cerrarSesion()">Cerrar sesión</button>
