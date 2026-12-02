@@ -1,0 +1,755 @@
+/*
+ * MALLQUI GYM · área de socios, referencia visual Wix
+ * Sólo se habilita en Productos, Ayuda, Membresía y Calendario.
+ * NO modificar portada, navegación principal, datos ni lógica Laravel.
+ * Paleta: violeta carbón, coral cálido y tipografía legible.
+ */
+.member-page.wix-reference-interior{
+  --wix-bg:#211c2b;
+  --wix-surface:#30293c;
+  --wix-surface-2:#292332;
+  --wix-field:#272230;
+  --wix-border:#5b5067;
+  --wix-subtle:#40364a;
+  --wix-accent:#f06a62;
+  --wix-accent-hover:#ff837a;
+  --wix-white:#fff8fc;
+  --wix-muted:#d4cad8;
+  background:var(--wix-bg)!important;
+  color:var(--wix-white);
+}
+.member-page.wix-reference-interior .member-main{
+  background:var(--wix-bg)!important;
+  color:var(--wix-white)!important;
+  min-height:calc(100vh - 90px);
+}
+.member-page.wix-reference-interior .member-main>:is(.member-shop-page,.membership-real-module,.client-extra-shell){
+  box-sizing:border-box;max-width:1280px;margin-left:auto!important;margin-right:auto!important;
+}
+.member-page.wix-reference-interior :is(input,select,textarea,button){font-family:Inter,'Segoe UI',Arial,sans-serif}
+.member-page.wix-reference-interior :is(button,input,select,textarea):focus-visible{
+  outline:3px solid #ffc3bc!important;outline-offset:3px!important;
+}
+.member-page.wix-reference-interior button:disabled{cursor:not-allowed!important;opacity:.65!important}
+.member-page.wix-reference-interior :is(.member-shop-page,.membership-real-module,.support-center-v2,.calendar-v4) :is(h1,h2,h3,h4){
+  text-wrap:balance;letter-spacing:-.5px;
+}
+/* -- TIENDA: el producto y la búsqueda primero; sin banner de campaña gigante. -- */
+.member-page.wix-reference-interior .member-shop-page{
+  display:grid!important;gap:18px!important;padding:clamp(16px,2.4vw,32px)!important;
+  background:transparent!important;
+}
+.member-page.wix-reference-interior .member-shop-page .mg-subpage-heading.mg-shop-editorial{
+  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(190px,290px)!important;
+  min-height:210px!important;max-height:none!important;
+  border:1px solid var(--wix-border)!important;border-radius:8px!important;
+  background:var(--wix-surface)!important;box-shadow:none!important;overflow:hidden!important;
+}
+.member-page.wix-reference-interior .mg-shop-editorial .mg-shop-editorial-copy{
+  display:flex;justify-content:center;gap:9px!important;
+  padding:25px clamp(22px,3vw,42px)!important;
+  background:var(--wix-surface)!important;
+}
+.member-page.wix-reference-interior .mg-shop-editorial .mg-shop-editorial-copy>small{
+  color:var(--wix-accent)!important;letter-spacing:1.1px!important;font-size:12px!important;
+}
+.member-page.wix-reference-interior .mg-shop-editorial .mg-shop-editorial-copy h1{
+  font-family:'Segoe UI',Arial,sans-serif!important;
+  font-size:clamp(28px,3vw,38px)!important;line-height:1.18!important;
+  font-weight:710!important;letter-spacing:-1.1px!important;max-width:680px;
+}
+.member-page.wix-reference-interior .mg-shop-editorial .mg-shop-editorial-copy h1 strong{
+  font-weight:720!important;color:var(--wix-accent)!important;
+}
+.member-page.wix-reference-interior .mg-shop-editorial .mg-shop-editorial-copy>p{
+  max-width:670px!important;color:var(--wix-muted)!important;
+  font-size:14px!important;line-height:1.55!important;
+}
+.member-page.wix-reference-interior .mg-shop-editorial .mg-shop-hero-facts{
+  margin-top:2px!important;gap:14px!important;
+}
+.member-page.wix-reference-interior .mg-shop-editorial .mg-shop-hero-facts>span{
+  min-height:auto!important;padding:0!important;border:0!important;
+  background:transparent!important;border-radius:0!important;
+  color:var(--wix-muted)!important;font-size:12px!important;
+}
+.member-page.wix-reference-interior .mg-shop-editorial .mg-shop-editorial-photo{
+  height:auto!important;min-height:190px!important;max-height:none!important;
+  background:#17131b!important;
+}
+.member-page.wix-reference-interior .mg-shop-editorial .mg-shop-editorial-photo:after{
+  background:linear-gradient(90deg,#30293d88,transparent 75%)!important;
+}
+.member-page.wix-reference-interior .mg-shop-editorial .mg-shop-editorial-photo>span{display:none!important}
+.member-page.wix-reference-interior .wix-shop-header-actions{
+  position:absolute;z-index:5;top:14px;right:14px;
+  display:flex;gap:7px;align-items:center;flex-wrap:wrap;justify-content:flex-end;
+}
+.member-page.wix-reference-interior .wix-shop-header-actions button,
+.member-page.wix-reference-interior .wix-shop-header-actions button.mg-shop-return{
+  position:static!important;min-height:39px!important;display:inline-flex!important;
+  gap:9px!important;align-items:center!important;justify-content:center!important;
+  padding:8px 13px!important;background:#282334ef!important;
+  border:1px solid #ac8d9c!important;border-radius:4px!important;
+  box-shadow:none!important;color:#fff!important;font-size:12px!important;
+  font-weight:650!important;cursor:pointer;
+}
+.member-page.wix-reference-interior .mg-shop-cart-access>b{
+  display:grid;place-items:center;min-width:20px;height:20px;padding:0 4px;
+  border-radius:100px;background:var(--wix-accent);color:#281a25;font-size:11px;
+}
+.member-page.wix-reference-interior .wix-shop-header-actions button:hover{
+  border-color:var(--wix-accent)!important;background:#534052!important;
+}
+.member-page.wix-reference-interior .member-shop-page .mallqui-products-home{
+  border:1px solid var(--wix-border)!important;border-radius:8px!important;
+  background:var(--wix-surface-2)!important;box-shadow:none!important;
+  overflow:hidden!important;
+}
+.member-page.wix-reference-interior .member-shop-page .mallqui-products-home-head{
+  background:var(--wix-surface)!important;border-bottom:1px solid var(--wix-border)!important;
+  padding:22px 26px!important;min-height:0!important;
+}
+.member-page.wix-reference-interior .member-shop-page .mallqui-products-home-head :is(h3,b){color:#fff!important}
+.member-page.wix-reference-interior .member-shop-page .mallqui-products-home-head h3{
+  font-size:clamp(21px,2vw,26px)!important;font-weight:700!important;
+}
+.member-page.wix-reference-interior .member-shop-page .mallqui-products-home-head p{
+  font-size:13px!important;color:var(--wix-muted)!important;
+}
+.member-page.wix-reference-interior .member-shop-page .mallqui-products-home-meta b{
+  color:var(--wix-accent)!important;font-size:24px!important;
+}
+.member-page.wix-reference-interior .member-shop-page .mg-shop-search{padding:20px 26px 8px!important}
+.member-page.wix-reference-interior .member-shop-page .mg-shop-search>label{
+  color:#f6edf3!important;font-size:13px!important;font-weight:650!important;
+}
+.member-page.wix-reference-interior .member-shop-page .mg-shop-search>input{
+  height:48px!important;min-height:48px!important;
+  border:1px solid #88768f!important;border-radius:4px!important;
+  background:#211c2b!important;color:#fff!important;font-size:14px!important;
+  box-shadow:none!important;
+}
+.member-page.wix-reference-interior .member-shop-page .mg-shop-search>input::placeholder{color:#b5a7b7!important}
+.member-page.wix-reference-interior .member-shop-page .mg-shop-utility{
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  gap:10px 18px!important;padding:10px 26px 18px!important;
+  flex-wrap:wrap!important;border-bottom:1px solid var(--wix-border)!important;
+}
+.member-page.wix-reference-interior .member-shop-page .mg-shop-utility>.mg-shop-stock-only{
+  min-height:40px!important;border:0!important;border-radius:4px!important;
+  padding:5px 7px!important;background:transparent!important;
+  color:#f7eff6!important;font-size:13px!important;
+}
+.member-page.wix-reference-interior .member-shop-page .mg-shop-stock-only>input[type="checkbox"]{
+  accent-color:var(--wix-accent)!important;
+}
+.member-page.wix-reference-interior .member-shop-page .mg-shop-sort-label{
+  color:var(--wix-muted)!important;font-size:13px!important;
+}
+.member-page.wix-reference-interior .member-shop-page .mg-shop-sort-label select{
+  min-width:152px!important;height:40px!important;
+  border:1px solid #88768f!important;border-radius:4px!important;
+  background:var(--wix-field)!important;color:#fff!important;
+}
+.member-page.wix-reference-interior .member-shop-page .mg-shop-result-count{
+  margin-left:auto!important;color:var(--wix-muted)!important;font-size:12px!important;
+}
+.member-page.wix-reference-interior .member-shop-page .mg-shop-reset{
+  background:transparent!important;color:#ffb7ae!important;
+  border:1px solid #ad7b85!important;border-radius:4px!important;
+}
+.member-page.wix-reference-interior .member-shop-page .mg-shop-categories{
+  display:flex!important;gap:3px!important;flex-wrap:wrap!important;
+  border-top:0!important;border-bottom:1px solid var(--wix-border)!important;
+  padding:11px 24px!important;background:var(--wix-surface)!important;
+}
+.member-page.wix-reference-interior .member-shop-page .mg-shop-categories>button{
+  min-height:40px!important;padding:9px 15px!important;
+  border:0!important;border-bottom:2px solid transparent!important;
+  border-radius:0!important;background:transparent!important;
+  color:#dbd0db!important;box-shadow:none!important;font-size:13px!important;font-weight:650!important;
+}
+.member-page.wix-reference-interior .member-shop-page .mg-shop-categories>button.active{
+  color:#fff!important;background:transparent!important;border-bottom-color:var(--wix-accent)!important;
+}
+.member-page.wix-reference-interior .member-shop-page .mg-shop-categories>button:is(:hover,:focus-visible){
+  color:#fff!important;background:#473849!important;
+}
+.member-page.wix-reference-interior .member-shop-page .mallqui-products-home-grid{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:16px!important;padding:22px!important;
+}
+.member-page.wix-reference-interior .member-shop-page .mallqui-product-purchase-card{
+  min-width:0!important;overflow:hidden!important;
+  border:1px solid var(--wix-border)!important;border-radius:6px!important;
+  background:var(--wix-surface)!important;box-shadow:none!important;
+  transform:none!important;
+}
+.member-page.wix-reference-interior .member-shop-page .mallqui-product-purchase-card:hover{
+  transform:translateY(-2px)!important;border-color:#eaa29a!important;
+  box-shadow:0 9px 24px #100c164d!important;
+}
+.member-page.wix-reference-interior .member-shop-page .mallqui-product-home-media{
+  height:184px!important;min-height:184px!important;background:#211b2b!important;
+}
+.member-page.wix-reference-interior .member-shop-page .mallqui-product-home-media img{object-fit:contain!important}
+.member-page.wix-reference-interior .member-shop-page .mallqui-product-home-copy h4{color:#fff!important;font-size:17px!important}
+.member-page.wix-reference-interior .member-shop-page .mallqui-product-home-copy p{
+  color:var(--wix-muted)!important;font-size:13px!important;
+}
+.member-page.wix-reference-interior .member-shop-page .mallqui-product-order-button{
+  background:var(--wix-accent)!important;border:1px solid var(--wix-accent)!important;
+  color:#231a25!important;border-radius:4px!important;
+  min-height:43px!important;font-size:13px!important;font-weight:760!important;
+}
+.member-page.wix-reference-interior .member-shop-page .mallqui-product-order-button:hover{
+  background:var(--wix-accent-hover)!important;
+}
+.member-page.wix-reference-interior .mg-cart-banner{
+  border:1px solid #9e7b87!important;background:#403041!important;border-radius:4px!important;
+}
+.member-page.wix-reference-interior .mg-cart-banner button{
+  color:#261e29!important;background:var(--wix-accent)!important;border-radius:4px!important;
+}
+.member-page.wix-reference-interior .mg-cart-dialog{
+  background:var(--wix-surface)!important;border:1px solid var(--wix-border)!important;
+  color:var(--wix-white)!important;border-radius:9px!important;
+}
+.member-page.wix-reference-interior .mg-cart-items article{
+  background:var(--wix-field)!important;border-color:var(--wix-border)!important;
+}
+.member-page.wix-reference-interior .mg-cart-quantity button{
+  background:#43354a!important;border-color:#87718b!important;
+}
+.member-page.wix-reference-interior .mg-cart-total{border-color:var(--wix-border)!important}
+
+/* -- MEMBRESÍA: páginas de miembro Wix, sin paneles azules ni cuadros verdes. -- */
+.member-page.wix-reference-interior .membership-real-module{
+  display:grid!important;gap:19px!important;background:transparent!important;
+  padding:clamp(16px,2.5vw,34px)!important;color:var(--wix-white)!important;
+}
+.member-page.wix-reference-interior .wix-membership-tabs{
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+  padding:0 0 11px;border-bottom:1px solid var(--wix-border);
+}
+.member-page.wix-reference-interior .wix-membership-tabs>button{
+  min-height:44px;padding:10px 16px;background:transparent;
+  border:0;border-bottom:2px solid transparent;color:#dacddb;
+  font-size:14px;font-weight:600;cursor:pointer;
+}
+.member-page.wix-reference-interior .wix-membership-tabs>button:is(:hover,:focus-visible){
+  border-bottom-color:var(--wix-accent);color:#fff;
+}
+.member-page.wix-reference-interior .membership-real-module>.member-module-hero.hero-photo-pagos{
+  min-height:145px!important;max-height:none!important;gap:18px!important;
+  border:1px solid var(--wix-border)!important;border-radius:7px!important;
+  padding:25px clamp(23px,3vw,40px)!important;
+  background:linear-gradient(90deg,#2e273c 0%,#302739dd 78%,#302739bb),
+    url('/assets/mallqui/mallqui-referencia-foto-personas-4k.webp') center/cover!important;
+  box-shadow:none!important;
+}
+.member-page.wix-reference-interior .membership-real-module>.member-module-hero.hero-photo-pagos h1{
+  font-size:clamp(28px,3vw,36px)!important;letter-spacing:-.6px!important;
+  font-weight:700!important;margin:6px 0!important;
+}
+.member-page.wix-reference-interior .membership-real-module>.member-module-hero.hero-photo-pagos p{
+  font-size:14px!important;color:var(--wix-muted)!important;
+}
+.member-page.wix-reference-interior .membership-real-module .module-refresh-btn{
+  min-height:42px!important;border-radius:4px!important;
+  border:1px solid var(--wix-accent)!important;background:var(--wix-accent)!important;
+  color:#231b25!important;font-weight:730!important;
+}
+.member-page.wix-reference-interior .membership-real-module .membership-current-status{
+  margin:0!important;gap:12px!important;scroll-margin-top:125px;
+}
+.member-page.wix-reference-interior .membership-real-module .membership-current-card{
+  min-height:112px!important;padding:22px 25px!important;
+  border:1px solid var(--wix-border)!important;border-radius:6px!important;
+  background:var(--wix-surface)!important;box-shadow:none!important;
+}
+.member-page.wix-reference-interior .membership-real-module .membership-current-copy h2{
+  font-size:24px!important;font-weight:700!important;color:#fff!important;
+}
+.member-page.wix-reference-interior .membership-real-module .membership-current-copy p{
+  font-size:14px!important;color:var(--wix-muted)!important;
+}
+.member-page.wix-reference-interior .membership-real-module .membership-current-state>span{
+  color:#d8f4e6!important;background:#285a4c!important;
+}
+.member-page.wix-reference-interior .membership-real-module .membership-plan-section{
+  border-radius:7px!important;border:1px solid var(--wix-border)!important;
+  padding:27px clamp(20px,3vw,37px)!important;
+  background:var(--wix-surface)!important;box-shadow:none!important;
+  scroll-margin-top:130px;
+}
+.member-page.wix-reference-interior .membership-real-module .membership-section-head{
+  border-color:var(--wix-border)!important;padding-bottom:15px!important;margin-bottom:18px!important;
+}
+.member-page.wix-reference-interior .membership-real-module .membership-section-head h2{
+  font-size:clamp(23px,2.5vw,29px)!important;font-weight:720!important;color:#fff!important;
+}
+.member-page.wix-reference-interior .membership-real-module .membership-real-plans{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:15px!important;
+}
+.member-page.wix-reference-interior .membership-real-module .membership-real-plan{
+  min-height:320px!important;padding:24px!important;display:flex!important;
+  border:1px solid #78647d!important;border-radius:5px!important;
+  background:#2b2437!important;box-shadow:none!important;
+  transform:none!important;
+}
+.member-page.wix-reference-interior .membership-real-module .membership-real-plan.featured{
+  background:#372a40!important;border-color:#af7c89!important;
+}
+.member-page.wix-reference-interior .membership-real-module .membership-real-plan.selected{
+  border:2px solid var(--wix-accent)!important;box-shadow:0 0 0 2px #f06a6222!important;
+}
+.member-page.wix-reference-interior .membership-real-module .membership-real-plan:hover{
+  border-color:var(--wix-accent)!important;transform:translateY(-2px)!important;
+  box-shadow:0 8px 20px #110d162d!important;
+}
+.member-page.wix-reference-interior .membership-real-module .membership-real-plan .membership-plan-price strong{
+  color:var(--wix-accent)!important;font-size:clamp(36px,3.8vw,46px)!important;
+}
+.member-page.wix-reference-interior .membership-real-module .membership-real-plan .membership-plan-name h3{
+  color:#fff!important;font-weight:720!important;font-size:23px!important;
+}
+.member-page.wix-reference-interior .membership-real-module .membership-real-plan .membership-plan-footer{
+  border-color:var(--wix-border)!important;color:#fff!important;
+}
+.member-page.wix-reference-interior .membership-real-module .membership-checkout-card,
+.member-page.wix-reference-interior .membership-real-module .membership-payment-history-card{
+  border-radius:7px!important;border:1px solid var(--wix-border)!important;
+  background:var(--wix-surface)!important;box-shadow:none!important;
+  scroll-margin-top:130px;
+}
+.member-page.wix-reference-interior .membership-real-module .membership-payment-form input,
+.member-page.wix-reference-interior .membership-real-module .membership-payment-form select{
+  background:var(--wix-field)!important;border:1px solid #88768f!important;
+  border-radius:4px!important;min-height:47px!important;color:#fff!important;
+}
+.member-page.wix-reference-interior .membership-real-module .membership-payment-form :is(button[type=submit],.member-form-submit){
+  background:var(--wix-accent)!important;color:#291e29!important;border-radius:4px!important;
+}
+.member-page.wix-reference-interior .membership-real-module :is(.membership-selected-summary,.membership-payment-review,.membership-payment-instruction){
+  background:#362b40!important;border-color:var(--wix-border)!important;border-radius:5px!important;
+}
+.member-page.wix-reference-interior .membership-real-module .membership-subscription-disclosure{
+  border:1px solid var(--wix-border)!important;background:var(--wix-surface)!important;border-radius:7px!important;
+}
+.member-page.wix-reference-interior .membership-real-module .member-payment-item{
+  background:#2d2638!important;border-color:var(--wix-border)!important;
+}
+.member-page.wix-reference-interior .membership-real-module .member-payment-item :is(b,strong){color:#fff!important}
+.member-page.wix-reference-interior .membership-real-module .member-payment-item button{
+  background:var(--wix-accent)!important;color:#2c222b!important;border-radius:4px!important;
+}
+
+/* Las herramientas de pago siguen disponibles, pero dejan de ser un gran bloque verde. */
+.member-page.wix-reference-interior .member-tools-disclosure{
+  max-width:1210px;margin:0 auto 30px!important;
+  border:1px solid var(--wix-border)!important;border-radius:7px!important;
+  background:var(--wix-surface)!important;
+}
+.member-page.wix-reference-interior .member-tools-disclosure>summary{
+  background:var(--wix-surface)!important;border-radius:7px!important;
+  color:var(--wix-white)!important;min-height:64px!important;
+}
+.member-page.wix-reference-interior .member-tools-disclosure .member-tools-summary-icon{
+  background:var(--wix-accent)!important;color:#2d1e28!important;
+}
+.member-page.wix-reference-interior .member-tools-disclosure .client-tools{
+  background:#2d2637!important;color:#fff!important;padding:23px!important;border-radius:0!important;
+}
+.member-page.wix-reference-interior .member-tools-disclosure .tools-head span{color:var(--wix-accent)!important}
+.member-page.wix-reference-interior .member-tools-disclosure .tools-head>b{
+  background:#46364c!important;color:#fff1f2!important;
+}
+.member-page.wix-reference-interior .member-tools-disclosure :is(.tools-kpis article,.tools-list article){
+  background:#383044!important;border:1px solid #706079!important;border-radius:5px!important;
+}
+.member-page.wix-reference-interior .member-tools-disclosure :is(.tools-list small,.tools-list span,.tools-foot){
+  color:var(--wix-muted)!important;
+}
+.member-page.wix-reference-interior .member-tools-disclosure .tools-kpis small{color:var(--wix-muted)!important}
+.member-page.wix-reference-interior .member-tools-disclosure .tools-list em{
+  background:#514057!important;color:#fff!important;border-radius:4px!important;
+}
+.member-page.wix-reference-interior .member-tools-disclosure .tools-controls :is(input,select,button){
+  background:var(--wix-field)!important;color:#fff!important;
+  border-color:#84708b!important;border-radius:4px!important;
+}
+.member-page.wix-reference-interior .member-tools-disclosure .tools-controls button:hover{
+  background:#504057!important;
+}
+
+/* -- AYUDA: estilo de la página de contacto, no segundo dashboard. -- */
+.member-page.wix-reference-interior .member-page-context.mg-context-support{
+  box-sizing:border-box;max-width:1280px;margin:0 auto 16px;
+  min-height:110px!important;padding:23px clamp(21px,3vw,39px)!important;
+  border:1px solid var(--wix-border)!important;border-radius:7px!important;
+  background:var(--wix-surface)!important;box-shadow:none!important;
+}
+.member-page.wix-reference-interior .member-page-context.mg-context-support h2{
+  font-size:clamp(26px,3vw,34px)!important;font-weight:700!important;
+}
+.member-page.wix-reference-interior .member-page-context.mg-context-support p{font-size:14px!important;color:var(--wix-muted)!important}
+.member-page.wix-reference-interior .member-page-context.mg-context-support>button{
+  display:none!important; /* botón "Inicio" redundante: ya existe en el encabezado */
+}
+.member-page.wix-reference-interior .client-extra-shell{padding:0 clamp(16px,2.5vw,30px) 30px!important}
+.member-page.wix-reference-interior .support-center-v2{display:grid!important;gap:19px!important}
+.member-page.wix-reference-interior .wix-support-intro{
+  display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;
+  padding:22px 26px;border:1px solid var(--wix-border);background:var(--wix-surface);
+  border-radius:7px;color:var(--wix-white);
+}
+.member-page.wix-reference-interior .wix-support-intro small{color:var(--wix-accent);font-weight:750;letter-spacing:1px}
+.member-page.wix-reference-interior .wix-support-intro h1{margin:6px 0;font-size:clamp(25px,2.6vw,32px);font-weight:710}
+.member-page.wix-reference-interior .wix-support-intro p{margin:0;max-width:730px;color:var(--wix-muted);font-size:14px;line-height:1.55}
+.member-page.wix-reference-interior .wix-support-intro-status{
+  padding:9px 13px;border-radius:4px;border:1px solid #96788e;
+  color:#f7e9ed;font-size:13px;font-weight:750;
+}
+.member-page.wix-reference-interior .wix-support-intro-status>span{color:var(--wix-accent)}
+.member-page.wix-reference-interior .support-center-v2 .support-quick-help,
+.member-page.wix-reference-interior .support-center-v2 .support-compose-card,
+.member-page.wix-reference-interior .support-center-v2 .support-tracking-card{
+  background:var(--wix-surface)!important;color:#fff!important;
+  border:1px solid var(--wix-border)!important;border-radius:7px!important;
+  box-shadow:none!important;min-width:0;
+}
+.member-page.wix-reference-interior .support-center-v2 .support-quick-help{padding:24px 25px!important}
+.member-page.wix-reference-interior .support-center-v2 .support-section-head h2,
+.member-page.wix-reference-interior .support-center-v2 .support-card-head h2{
+  font-size:23px!important;font-weight:700!important;color:#fff!important;
+}
+.member-page.wix-reference-interior .support-center-v2 .support-section-head p,
+.member-page.wix-reference-interior .support-center-v2 .support-card-head p{
+  color:var(--wix-muted)!important;font-size:13px!important;
+}
+.member-page.wix-reference-interior .support-center-v2 .support-quick-grid{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:10px!important;margin-top:18px!important;border:0!important;
+}
+.member-page.wix-reference-interior .support-center-v2 .support-quick-grid>button{
+  grid-template-columns:37px minmax(0,1fr) 15px!important;
+  min-height:80px!important;padding:13px!important;
+  border:1px solid #7e657d!important;border-radius:5px!important;
+  background:var(--wix-field)!important;color:#fff!important;
+}
+.member-page.wix-reference-interior .support-center-v2 .support-quick-grid>button.selected{
+  background:#4c3348!important;border-color:var(--wix-accent)!important;
+  box-shadow:inset 3px 0 var(--wix-accent)!important;
+}
+.member-page.wix-reference-interior .support-center-v2 .support-quick-grid>button:hover{
+  background:#45344b!important;border-color:#dda1a0!important;
+}
+.member-page.wix-reference-interior .support-center-v2 .support-quick-grid>button>span{
+  width:35px!important;height:35px!important;background:#493148!important;
+  border:1px solid #926a83!important;border-radius:5px!important;
+  color:var(--wix-accent)!important;font-size:18px!important;
+}
+.member-page.wix-reference-interior .support-center-v2 .support-quick-grid>button b{
+  font-size:14px!important;font-weight:750!important;color:#fff!important;
+}
+.member-page.wix-reference-interior .support-center-v2 .support-quick-grid>button small{
+  font-size:12px!important;color:var(--wix-muted)!important;
+}
+.member-page.wix-reference-interior .support-center-v2 .support-workspace{
+  display:grid!important;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)!important;
+  gap:17px!important;
+}
+.member-page.wix-reference-interior .support-center-v2 :is(.support-compose-card,.support-tracking-card){
+  padding:25px!important;
+}
+.member-page.wix-reference-interior .support-center-v2 .support-form-v2 :is(input,textarea){
+  background:var(--wix-field)!important;border:1px solid #88768f!important;
+  border-radius:4px!important;color:#fff!important;font-size:14px!important;
+}
+.member-page.wix-reference-interior .support-center-v2 .support-form-v2 :is(input,textarea):focus{
+  border-color:var(--wix-accent)!important;box-shadow:0 0 0 2px #f06a6229!important;
+  background:#31283a!important;
+}
+.member-page.wix-reference-interior .support-center-v2 .support-form-v2>button{
+  min-height:46px!important;border-radius:4px!important;
+  background:var(--wix-accent)!important;border-color:var(--wix-accent)!important;
+  color:#281e29!important;
+}
+.member-page.wix-reference-interior .support-center-v2 .support-form-v2>button:hover{
+  background:var(--wix-accent-hover)!important;
+}
+.member-page.wix-reference-interior .support-center-v2 .support-list-v2>article{
+  background:var(--wix-field)!important;border:1px solid var(--wix-border)!important;
+  border-radius:5px!important;
+}
+.member-page.wix-reference-interior .support-center-v2 .support-list-v2>article.support-answered{
+  background:#3b303f!important;border-color:#968096!important;
+}
+.member-page.wix-reference-interior .support-center-v2 .mg-support-history-tabs>button.active{
+  color:#291d29!important;background:var(--wix-accent)!important;
+}
+.member-page.wix-reference-interior .support-center-v2 .support-contact-v2 article{
+  border:1px solid var(--wix-border)!important;
+  border-radius:5px!important;background:var(--wix-surface)!important;
+}
+
+/* -- CALENDARIO: fecha y hora protagonistas, como Wix Bookings. -- */
+.member-page.wix-reference-interior .calendar-v4{
+  display:flex!important;flex-direction:column!important;
+  gap:18px!important;padding:0 0 34px!important;
+}
+.member-page.wix-reference-interior .calendar-v4-head{
+  order:0;display:grid!important;
+  grid-template-columns:minmax(0,1.2fr) minmax(220px,.8fr)!important;
+  min-height:160px!important;background:var(--wix-surface)!important;
+  border:1px solid var(--wix-border)!important;border-radius:7px!important;
+}
+.member-page.wix-reference-interior .calendar-v4-copy{
+  background:transparent!important;padding:24px 27px!important;
+}
+.member-page.wix-reference-interior .calendar-v4-copy>span{color:var(--wix-accent)!important}
+.member-page.wix-reference-interior .calendar-v4-copy h1{
+  font-size:clamp(27px,3vw,35px)!important;font-weight:720!important;
+  letter-spacing:-.8px!important;color:#fff!important;
+}
+.member-page.wix-reference-interior .calendar-v4-copy p{
+  color:var(--wix-muted)!important;font-size:14px!important;
+}
+.member-page.wix-reference-interior .calendar-v4-primary{
+  border:1px solid var(--wix-accent)!important;border-radius:4px!important;
+  background:var(--wix-accent)!important;color:#2b1e29!important;
+  font-size:13px!important;font-weight:750!important;
+}
+.member-page.wix-reference-interior .calendar-v4-secondary{
+  border:1px solid #937a90!important;border-radius:4px!important;
+  background:transparent!important;color:#fff!important;font-size:13px!important;
+}
+.member-page.wix-reference-interior .calendar-v4-next{
+  background:#332a3d!important;border-left:1px solid var(--wix-border)!important;
+  padding:20px!important;
+}
+.member-page.wix-reference-interior .calendar-v4-next-date{
+  background:var(--wix-accent)!important;color:#291c26!important;border-radius:4px!important;
+}
+.member-page.wix-reference-interior .calendar-v4-next-copy p{color:var(--wix-muted)!important}
+.member-page.wix-reference-interior .calendar-v4-workspace{
+  order:1;display:grid!important;grid-template-columns:minmax(0,1.45fr) minmax(250px,.55fr)!important;
+  gap:15px!important;
+}
+.member-page.wix-reference-interior .calendar-v4-month,
+.member-page.wix-reference-interior .calendar-v4-agenda,
+.member-page.wix-reference-interior .calendar-v4-upcoming{
+  background:var(--wix-surface)!important;color:#fff!important;
+  border:1px solid var(--wix-border)!important;border-radius:7px!important;
+  box-shadow:none!important;
+}
+.member-page.wix-reference-interior .calendar-v4-month{padding:25px!important}
+.member-page.wix-reference-interior .calendar-v4-month>header,
+.member-page.wix-reference-interior .calendar-v4-agenda>header{
+  border-color:var(--wix-border)!important;
+}
+.member-page.wix-reference-interior .calendar-v4-month>header h2,
+.member-page.wix-reference-interior .calendar-v4-agenda>header h2{
+  color:#fff!important;font-size:24px!important;
+}
+.member-page.wix-reference-interior .calendar-v4-nav button{
+  min-width:38px!important;min-height:38px!important;
+  background:#3d3348!important;color:#fff!important;
+  border:1px solid #786981!important;border-radius:4px!important;
+}
+.member-page.wix-reference-interior .calendar-v4-nav button:hover{
+  border-color:var(--wix-accent)!important;background:#514053!important;
+}
+.member-page.wix-reference-interior .calendar-week-head{
+  color:#e1d5e3!important;border-color:var(--wix-border)!important;
+}
+.member-page.wix-reference-interior .calendar-v4-month .calendar-month-grid{
+  gap:5px!important;
+}
+.member-page.wix-reference-interior .calendar-v4-month .calendar-day.calendar-v4-day{
+  background:#322a3d!important;min-height:66px!important;
+  color:#fff!important;border:1px solid #62536c!important;
+  border-radius:4px!important;
+}
+.member-page.wix-reference-interior .calendar-v4-month .calendar-day.calendar-v4-day.outside{
+  opacity:.44!important;
+}
+.member-page.wix-reference-interior .calendar-v4-month .calendar-day.calendar-v4-day.today{
+  background:#513745!important;border-color:var(--wix-accent)!important;
+}
+.member-page.wix-reference-interior .calendar-v4-month .calendar-day.calendar-v4-day.selected{
+  border:2px solid var(--wix-accent)!important;background:#5c3d50!important;
+}
+.member-page.wix-reference-interior .calendar-v4-month .calendar-day.calendar-v4-day>span{
+  color:#fff!important;
+}
+.member-page.wix-reference-interior .calendar-v4-month .calendar-day.calendar-v4-day:hover{
+  background:#4c3e50!important;
+}
+.member-page.wix-reference-interior .calendar-v4-agenda{padding:24px!important}
+.member-page.wix-reference-interior .calendar-v4-agenda>header>b{
+  background:var(--wix-accent)!important;color:#261b26!important;border-radius:4px!important;
+}
+.member-page.wix-reference-interior .calendar-agenda-list>button{
+  background:#372d42!important;border:1px solid #6b5876!important;
+  border-radius:4px!important;color:#fff!important;
+}
+.member-page.wix-reference-interior .calendar-agenda-list>button:hover{background:#4d3850!important}
+.member-page.wix-reference-interior .calendar-v4-recommended{
+  order:2;background:var(--wix-surface)!important;color:#fff!important;
+  border:1px solid var(--wix-border)!important;border-radius:7px!important;
+  padding:24px!important;
+}
+.member-page.wix-reference-interior .calendar-v4-recommended>header{
+  border-color:var(--wix-border)!important;
+}
+.member-page.wix-reference-interior .calendar-v4-recommended>header h2{
+  color:#fff!important;font-size:24px!important;
+}
+.member-page.wix-reference-interior .calendar-v4-recommended>header p{color:var(--wix-muted)!important;font-size:13px!important}
+.member-page.wix-reference-interior .calendar-v4-recommended>header>b{
+  background:#4a374b!important;color:#fff!important;border-radius:4px!important;
+}
+.member-page.wix-reference-interior .calendar-v4-recommend-grid{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:13px!important;
+}
+.member-page.wix-reference-interior .calendar-v4-recommend-grid article{
+  grid-template-columns:65px minmax(0,1fr)!important;min-height:124px!important;
+  background:#352b40!important;border:1px solid #71607a!important;
+  border-radius:5px!important;color:#fff!important;
+}
+.member-page.wix-reference-interior .calendar-v4-rec-date{
+  background:#4b364b!important;color:#fff!important;border-radius:4px!important;
+}
+.member-page.wix-reference-interior .calendar-v4-rec-copy h3{color:#fff!important;font-size:16px!important}
+.member-page.wix-reference-interior .calendar-v4-rec-copy :is(p,small){color:var(--wix-muted)!important}
+.member-page.wix-reference-interior .calendar-v4-rec-copy em{color:#d7e6df!important}
+.member-page.wix-reference-interior .calendar-v4-recommend-grid article>button{
+  background:var(--wix-accent)!important;color:#281d27!important;
+  border-radius:4px!important;min-height:40px!important;
+}
+.member-page.wix-reference-interior .calendar-v4-stats{
+  order:3;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  border:1px solid var(--wix-border)!important;border-radius:5px!important;overflow:hidden!important;
+}
+.member-page.wix-reference-interior .calendar-v4-stats article{
+  background:#30293c!important;border-color:var(--wix-border)!important;color:#fff!important;
+}
+.member-page.wix-reference-interior .calendar-v4-stats small{color:var(--wix-muted)!important}
+.member-page.wix-reference-interior .calendar-v4-stats b{color:#fff!important}
+.member-page.wix-reference-interior .calendar-v4-stats article>span{
+  background:#473449!important;color:var(--wix-accent)!important;
+}
+.member-page.wix-reference-interior .calendar-v4-upcoming{
+  order:4;padding:24px!important;
+}
+.member-page.wix-reference-interior .calendar-v4-upcoming>header h2{color:#fff!important}
+.member-page.wix-reference-interior .calendar-v4-upcoming>header p{color:var(--wix-muted)!important}
+.member-page.wix-reference-interior .calendar-v4-list article{
+  border-color:var(--wix-border)!important;color:#fff!important;
+}
+.member-page.wix-reference-interior .calendar-v4-list article.recommended{background:#3e3046!important}
+.member-page.wix-reference-interior .calendar-v4-list-copy b{color:#fff!important;font-size:14px!important}
+.member-page.wix-reference-interior .calendar-v4-list-copy p{color:var(--wix-muted)!important}
+.member-page.wix-reference-interior .calendar-v4-list article>button,
+.member-page.wix-reference-interior .calendar-v4-upcoming>header>button{
+  background:#3d3048!important;color:#fff!important;border:1px solid #997d92!important;
+  border-radius:4px!important;
+}
+.member-page.wix-reference-interior .calendar-v4-list article.recommended>button{
+  background:var(--wix-accent)!important;color:#281e28!important;
+}
+.member-page.wix-reference-interior .calendar-v4-legend{color:var(--wix-muted)!important}
+
+/* Adaptación tablet y móvil: sin scroll horizontal y con controles grandes. */
+@media(max-width:1080px){
+  .member-page.wix-reference-interior .member-shop-page .mallqui-products-home-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .member-page.wix-reference-interior .membership-real-module .membership-real-plans{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .member-page.wix-reference-interior .support-center-v2 .support-workspace{grid-template-columns:1fr!important}
+  .member-page.wix-reference-interior .calendar-v4-workspace{grid-template-columns:1fr!important}
+}
+@media(max-width:780px){
+  .member-page.wix-reference-interior .member-shop-page .mg-subpage-heading.mg-shop-editorial{grid-template-columns:1fr!important}
+  .member-page.wix-reference-interior .mg-shop-editorial .mg-shop-editorial-photo{display:none!important}
+  .member-page.wix-reference-interior .wix-shop-header-actions{
+    position:static!important;grid-column:1!important;justify-content:flex-start;
+    padding:0 20px 18px;
+  }
+  .member-page.wix-reference-interior .mg-shop-editorial .mg-shop-editorial-copy{padding:22px!important}
+  .member-page.wix-reference-interior .support-center-v2 .support-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .member-page.wix-reference-interior .calendar-v4-head{grid-template-columns:1fr!important}
+  .member-page.wix-reference-interior .calendar-v4-next{border-left:0!important;border-top:1px solid var(--wix-border)!important}
+  .member-page.wix-reference-interior .calendar-v4-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:650px){
+  .member-page.wix-reference-interior .member-shop-page,
+  .member-page.wix-reference-interior .membership-real-module{padding:13px!important;gap:13px!important}
+  .member-page.wix-reference-interior .member-shop-page .mallqui-products-home-grid{grid-template-columns:1fr!important;padding:13px!important}
+  .member-page.wix-reference-interior .member-shop-page .mg-shop-utility{padding:9px 15px 15px!important}
+  .member-page.wix-reference-interior .member-shop-page .mg-shop-search{padding:16px 15px 8px!important}
+  .member-page.wix-reference-interior .member-shop-page .mg-shop-result-count{
+    width:100%;margin:0!important;
+  }
+  .member-page.wix-reference-interior .member-shop-page .mg-shop-categories{padding:9px 12px!important}
+  .member-page.wix-reference-interior .member-shop-page .mallqui-products-home-head{padding:18px!important}
+  .member-page.wix-reference-interior .membership-real-module .membership-real-plans{grid-template-columns:1fr!important}
+  .member-page.wix-reference-interior .membership-real-module .membership-real-plan{min-height:265px!important}
+  .member-page.wix-reference-interior .wix-membership-tabs{gap:0}
+  .member-page.wix-reference-interior .wix-membership-tabs>button{flex:1 1 auto;padding:10px 7px;font-size:12px}
+  .member-page.wix-reference-interior .membership-real-module>.member-module-hero.hero-photo-pagos{padding:22px!important}
+  .member-page.wix-reference-interior .client-extra-shell{padding:0 13px 20px!important}
+  .member-page.wix-reference-interior .support-center-v2 .support-quick-grid{grid-template-columns:1fr!important}
+  .member-page.wix-reference-interior .support-center-v2 .support-quick-help{padding:18px!important}
+  .member-page.wix-reference-interior .support-center-v2 :is(.support-compose-card,.support-tracking-card){padding:18px!important}
+  .member-page.wix-reference-interior .wix-support-intro{padding:18px!important}
+  .member-page.wix-reference-interior .calendar-v4-month{padding:12px!important}
+  .member-page.wix-reference-interior .calendar-v4-recommend-grid{grid-template-columns:1fr!important}
+  .member-page.wix-reference-interior .calendar-v4-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .member-page.wix-reference-interior .calendar-v4-month .calendar-day.calendar-v4-day{min-height:51px!important}
+  .member-page.wix-reference-interior .calendar-v4-copy{padding:22px!important}
+  .member-page.wix-reference-interior .member-tools-disclosure .tools-controls{grid-template-columns:1fr!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .member-page.wix-reference-interior *,
+  .member-page.wix-reference-interior *:before,
+  .member-page.wix-reference-interior *:after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
+/* Integración fina: una cabecera por módulo; nada duplicado. */
+.member-page.wix-reference-interior .member-page-context.mg-context-support{display:none!important}
+.member-page.wix-reference-interior .member-main>app-cliente-experiencia{
+  display:block;box-sizing:border-box;max-width:1280px;margin:0 auto!important;
+}
+/* El diálogo de un producto individual utiliza la misma identidad que el carrito. */
+.member-page.wix-reference-interior .mallqui-order-dialog{
+  background:var(--wix-surface)!important;
+  border:1px solid var(--wix-border)!important;
+  border-radius:8px!important;
+  color:#fff!important;
+}
+.member-page.wix-reference-interior .mallqui-order-heading{
+  border-bottom:1px solid var(--wix-border)!important;
+}
+.member-page.wix-reference-interior .mallqui-order-product,
+.member-page.wix-reference-interior .mallqui-order-total{
+  border-color:var(--wix-border)!important;
+  background:#372c40!important;
+}
+.member-page.wix-reference-interior .mallqui-order-quantity button{
+  background:#4a394e!important;color:#fff!important;
+  border-color:#8c7291!important;
+}
+.member-page.wix-reference-interior .mallqui-order-confirm{
+  background:var(--wix-accent)!important;color:#281e28!important;
+  border-color:var(--wix-accent)!important;border-radius:4px!important;
+}
+.member-page.wix-reference-interior .mallqui-order-cancel{
+  border-color:#a5839d!important;color:#fff!important;
+  background:transparent!important;border-radius:4px!important;
+}
+.member-page.wix-reference-interior .mg-cart-dialog .mallqui-order-heading>button{
+  color:#fff!important;background:transparent!important;
+}
+/* La zona de checkout se ancla debajo de la navegación interna. */
+.member-page.wix-reference-interior #paso-pago-membresia{scroll-margin-top:125px}

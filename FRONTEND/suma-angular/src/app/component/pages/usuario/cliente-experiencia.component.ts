@@ -234,7 +234,7 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
       </ng-container>
 
       <ng-container *ngIf="modulo==='calendario'">
-        <section class="calendar-v4">
+        <section class="calendar-v4" aria-label="Calendario personal de Mallqui Gym">
           <header class="calendar-v4-head">
             <div class="calendar-v4-copy">
               <span><i></i> AGENDA PERSONAL</span>
@@ -272,54 +272,6 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
               </aside>
             </ng-template>
           </header>
-
-          <section class="calendar-v4-recommended" *ngIf="recomendacionesCalendario.length">
-            <header>
-              <div>
-                <span>PLAN SUGERIDO</span>
-                <h2>Fechas que te recomendamos</h2>
-                <p>El sistema toma tus clases disponibles y tu meta semanal para proponerte días sin reservar automáticamente.</p>
-              </div>
-              <b>{{recomendacionesCalendario.length}} sugerencia{{recomendacionesCalendario.length===1 ? '' : 's'}}</b>
-            </header>
-
-            <div class="calendar-v4-recommend-grid">
-              <article *ngFor="let e of recomendacionesCalendario | slice:0:4">
-                <div class="calendar-v4-rec-date">
-                  <strong>{{diaNumero(e.fecha)}}</strong>
-                  <span>{{mesCorto(e.fecha)}}</span>
-                  <small>{{diaNombre(e.fecha)}}</small>
-                </div>
-                <div class="calendar-v4-rec-copy">
-                  <span>{{e.favorita ? '★ FAVORITA' : 'CLASE DISPONIBLE'}}</span>
-                  <h3>{{e.titulo}}</h3>
-                  <p>{{e.detalle}}</p>
-                  <small>{{e.motivo}}</small>
-                  <em>{{e.cupos_disponibles}} cupo{{e.cupos_disponibles===1 ? '' : 's'}} disponible{{e.cupos_disponibles===1 ? '' : 's'}}</em>
-                </div>
-                <button type="button" (click)="reservarRecomendada(e)">Reservar <span>→</span></button>
-              </article>
-            </div>
-          </section>
-
-          <section class="calendar-v4-stats">
-            <article>
-              <span>◎</span>
-              <div><small>RECOMENDADAS</small><b>{{totalEventosTipo('recomendada')}}</b><p>fechas sugeridas</p></div>
-            </article>
-            <article>
-              <span>▣</span>
-              <div><small>RESERVADAS</small><b>{{totalEventosTipo('clase')}}</b><p>clases confirmadas</p></div>
-            </article>
-            <article>
-              <span>⚡</span>
-              <div><small>RUTINA</small><b>{{totalEventosTipo('casa')}}</b><p>eventos de entrenamiento</p></div>
-            </article>
-            <article>
-              <span>✦</span>
-              <div><small>MEMBRESÍA</small><b>{{totalEventosTipo('membresia')}}</b><p>fecha importante</p></div>
-            </article>
-          </section>
 
           <section class="calendar-v4-workspace">
             <article class="calendar-v4-month">
@@ -418,6 +370,54 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
                 </button>
               </div>
             </aside>
+          </section>
+
+          <section class="calendar-v4-recommended" *ngIf="recomendacionesCalendario.length" aria-label="Fechas de clases sugeridas">
+            <header>
+              <div>
+                <span>PLAN SUGERIDO</span>
+                <h2>Fechas que te recomendamos</h2>
+                <p>El sistema toma tus clases disponibles y tu meta semanal para proponerte días sin reservar automáticamente.</p>
+              </div>
+              <b>{{recomendacionesCalendario.length}} sugerencia{{recomendacionesCalendario.length===1 ? '' : 's'}}</b>
+            </header>
+
+            <div class="calendar-v4-recommend-grid">
+              <article *ngFor="let e of recomendacionesCalendario | slice:0:4">
+                <div class="calendar-v4-rec-date">
+                  <strong>{{diaNumero(e.fecha)}}</strong>
+                  <span>{{mesCorto(e.fecha)}}</span>
+                  <small>{{diaNombre(e.fecha)}}</small>
+                </div>
+                <div class="calendar-v4-rec-copy">
+                  <span>{{e.favorita ? '★ FAVORITA' : 'CLASE DISPONIBLE'}}</span>
+                  <h3>{{e.titulo}}</h3>
+                  <p>{{e.detalle}}</p>
+                  <small>{{e.motivo}}</small>
+                  <em>{{e.cupos_disponibles}} cupo{{e.cupos_disponibles===1 ? '' : 's'}} disponible{{e.cupos_disponibles===1 ? '' : 's'}}</em>
+                </div>
+                <button type="button" (click)="reservarRecomendada(e)">Reservar <span>→</span></button>
+              </article>
+            </div>
+          </section>
+
+          <section class="calendar-v4-stats">
+            <article>
+              <span>◎</span>
+              <div><small>RECOMENDADAS</small><b>{{totalEventosTipo('recomendada')}}</b><p>fechas sugeridas</p></div>
+            </article>
+            <article>
+              <span>▣</span>
+              <div><small>RESERVADAS</small><b>{{totalEventosTipo('clase')}}</b><p>clases confirmadas</p></div>
+            </article>
+            <article>
+              <span>⚡</span>
+              <div><small>RUTINA</small><b>{{totalEventosTipo('casa')}}</b><p>eventos de entrenamiento</p></div>
+            </article>
+            <article>
+              <span>✦</span>
+              <div><small>MEMBRESÍA</small><b>{{totalEventosTipo('membresia')}}</b><p>fecha importante</p></div>
+            </article>
           </section>
 
           <section class="calendar-v4-upcoming">
@@ -634,7 +634,15 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
       </ng-container>
 
       <ng-container *ngIf="modulo==='soporte'">
-        <section class="support-center-v2">
+        <section class="support-center-v2" aria-label="Ayuda y atención al socio">
+          <header class="wix-support-intro">
+            <div><small>CONTACTO · MALLQUI GYM</small>
+              <h1>¿Necesitas ayuda?</h1>
+              <p>Elige un tema y escribe tu consulta al personal. Las respuestas quedarán guardadas en tu cuenta.</p>
+            </div>
+            <div class="wix-support-intro-status"><span aria-hidden="true">●</span>
+              {{soporteRespondidos}} respondida{{soporteRespondidos===1 ? '' : 's'}}</div>
+          </header>
           <section class="support-quick-help">
             <div class="support-section-head">
               <div><span>PASO 1 · ELIGE UN TEMA</span><h2>¿En qué te ayudamos?</h2></div>
