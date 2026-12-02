@@ -1441,7 +1441,7 @@ import {
                   placeholder="Ej.: funcional, lunes, yoga..." aria-label="Buscar clases del gimnasio">
               </label>
               <details class="mg-class-more" aria-label="Opciones de filtro">
-                <summary>Filtrar horarios <span aria-hidden="true">⌄</span><b *ngIf="horarioClasesPortal!=='todos' || soloClasesAfinObjetivo" class="mg-filters-applied">Activo</b></summary>
+                <summary>Filtrar horarios <span aria-hidden="true">⌄</span><b *ngIf="horarioClasesPortal!=='todos' || soloClasesAfinObjetivo || diaClasesPortal!=='todos' || ordenClasesPortal!=='fecha'" class="mg-filters-applied">Activo</b></summary>
                 <div class="mg-class-more-body">
                   <label class="mg-class-time-filter" for="mg-class-time">Horario que prefieres
                     <select id="mg-class-time" [(ngModel)]="horarioClasesPortal" name="horarioClasesPortal">
@@ -1449,6 +1449,18 @@ import {
                       <option value="manana">Mañana · antes de las 12</option>
                       <option value="tarde">Tarde · 12 a 18</option>
                       <option value="noche">Noche · desde las 18</option>
+                    </select>
+                  </label>
+                  <label class="mg-class-day-filter" for="mg-class-day">Día de la semana
+                    <select id="mg-class-day" [(ngModel)]="diaClasesPortal" name="diaClasesPortal">
+                      <option value="todos">Todos los días</option>
+                      <option *ngFor="let dia of diasDisponiblesClasesPortal" [value]="dia">{{dia}}</option>
+                    </select>
+                  </label>
+                  <label class="mg-class-order-filter" for="mg-class-order">Ordenar resultados
+                    <select id="mg-class-order" [(ngModel)]="ordenClasesPortal" name="ordenClasesPortal">
+                      <option value="fecha">Fecha más próxima</option>
+                      <option value="nombre">Nombre de clase</option>
                     </select>
                   </label>
                   <button *ngIf="clasesParaMiPortal" type="button" class="mg-class-only-match"
@@ -1461,7 +1473,7 @@ import {
             </div>
             <div class="mg-class-results-info" role="status" *ngIf="clases.length">
               <span><b>{{clasesFiltradasPortal.length}}</b> {{clasesFiltradasPortal.length===1 ? 'clase encontrada' : 'clases encontradas'}} de {{clases.length}} registradas</span>
-              <button type="button" *ngIf="busquedaClasesPortal || soloClasesAfinObjetivo || horarioClasesPortal!=='todos'"
+              <button type="button" *ngIf="busquedaClasesPortal || soloClasesAfinObjetivo || horarioClasesPortal!=='todos' || diaClasesPortal!=='todos' || ordenClasesPortal!=='fecha'"
                 (click)="limpiarFiltrosClasesPortal()">Quitar filtros <span aria-hidden="true">×</span></button>
             </div>
 
@@ -2577,6 +2589,8 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   reservaCancelacionPendiente:any=null;
   private claseReservaOrigenFoco:HTMLElement|null=null;
   horarioClasesPortal: 'todos'|'manana'|'tarde'|'noche'='todos';
+  diaClasesPortal='todos';
+  ordenClasesPortal:'fecha'|'nombre'='fecha';
   carritoProductos:Array<{id_producto:number;nombre_producto:string;precio_venta:number;stock:number;foto:string|null;cantidad:number}>=[];
   carritoAbierto=false;
   carritoProcesando=false;
@@ -3545,10 +3559,19 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   get reservasCanceladas():number{return this.reservas.filter(reservationCancelled).length;}
   get asistenciasMesActual():number{return attendanceThisMonth(this.asistencias).length;}
   /** Clases del servidor filtradas y ordenadas por próxima fecha; no crea horarios. */
+  get diasDisponiblesClasesPortal():string[]{
+    return Array.from(new Set(this.clases.map((clase:any)=>String(clase?.dia_semana||'').trim())
+      .filter((dia:string)=>dia.length>0)))
+      .sort((a,b)=>['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'].indexOf(a)-
+        ['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'].indexOf(b));
+  }
+
   get clasesFiltradasPortal():any[]{
     const q=this.normalizarTextoGym(this.busquedaClasesPortal);
     return this.clases.filter((c:any)=>{
       if(this.soloClasesAfinObjetivo && !this.claseAfinObjetivo(c))return false;
+      if(this.diaClasesPortal!=='todos' &&
+        this.normalizarTextoGym(c?.dia_semana)!==this.normalizarTextoGym(this.diaClasesPortal))return false;
       if(this.horarioClasesPortal!=='todos'){
         const hora=Number(String(c?.hora_inicio||'').slice(0,2));
         if(!Number.isInteger(hora)||hora<0||hora>23)return false;
@@ -3562,6 +3585,9 @@ export class UsuarioComponent implements OnInit, OnDestroy {
         this.nombrePersona(c?.entrenador)
       ].some(value=>this.normalizarTextoGym(value).includes(q));
     }).sort((a:any,b:any)=>{
+      if(this.ordenClasesPortal==='nombre'){
+        return String(a?.nombre||'').localeCompare(String(b?.nombre||''),'es');
+      }
       const fechaA=this.proximaFechaClaseISO(a),fechaB=this.proximaFechaClaseISO(b);
       const diff=fechaA.localeCompare(fechaB);
       return diff || String(a?.hora_inicio||'').localeCompare(String(b?.hora_inicio||''));
@@ -3574,6 +3600,8 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     this.busquedaClasesPortal='';
     this.soloClasesAfinObjetivo=false;
     this.horarioClasesPortal='todos';
+    this.diaClasesPortal='todos';
+    this.ordenClasesPortal='fecha';
   }
 
   get categoriasProductoInicio():string[]{
