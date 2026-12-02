@@ -258,7 +258,7 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
                 <em *ngIf="proximoEventoCalendario.tipo==='recomendada'">{{proximoEventoCalendario.motivo}}</em>
                 <button *ngIf="proximoEventoCalendario.tipo==='recomendada'"
                         type="button"
-                        (click)="reservarRecomendada(proximoEventoCalendario)">
+                        (click)="abrirConfirmacionCalendario(proximoEventoCalendario)">
                   Reservar esta clase
                 </button>
               </div>
@@ -365,7 +365,7 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
                 <button *ngIf="eventoSeleccionado.tipo==='recomendada'"
                         type="button"
                         class="calendar-v4-reserve-detail"
-                        (click)="reservarRecomendada(eventoSeleccionado)">
+                        (click)="abrirConfirmacionCalendario(eventoSeleccionado)">
                   Reservar esta clase
                 </button>
               </div>
@@ -396,7 +396,7 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
                   <small>{{e.motivo}}</small>
                   <em>{{e.cupos_disponibles}} cupo{{e.cupos_disponibles===1 ? '' : 's'}} disponible{{e.cupos_disponibles===1 ? '' : 's'}}</em>
                 </div>
-                <button type="button" (click)="reservarRecomendada(e)">Reservar <span>→</span></button>
+                <button type="button" (click)="abrirConfirmacionCalendario(e)">Reservar <span>→</span></button>
               </article>
             </div>
           </section>
@@ -418,6 +418,38 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
               <span>✦</span>
               <div><small>MEMBRESÍA</small><b>{{totalEventosTipo('membresia')}}</b><p>fecha importante</p></div>
             </article>
+          </section>
+
+          <section *ngIf="reservaCalendarioPorConfirmar" class="wix-calendar-confirm-overlay"
+                   (keydown.escape)="!reservandoClaseRecomendada && (reservaCalendarioPorConfirmar=null)">
+            <div class="wix-calendar-confirm-dialog" role="dialog" aria-modal="true"
+                 aria-labelledby="wix-calendar-confirm-title" tabindex="-1">
+              <div class="wix-calendar-confirm-head">
+                <span>RESERVAR SESIÓN</span>
+                <button type="button" aria-label="Cerrar la confirmación" [disabled]="!!reservandoClaseRecomendada"
+                        (click)="reservaCalendarioPorConfirmar=null">×</button>
+              </div>
+              <h2 id="wix-calendar-confirm-title">Confirma tu reserva</h2>
+              <p>Revisa los datos antes de guardar tu reserva en Mallqui Gym.</p>
+              <dl class="wix-calendar-confirm-details">
+                <div><dt>Clase</dt><dd>{{reservaCalendarioPorConfirmar.titulo}}</dd></div>
+                <div><dt>Fecha</dt><dd>{{diaNombre(reservaCalendarioPorConfirmar.fecha) | titlecase}},
+                  {{diaNumero(reservaCalendarioPorConfirmar.fecha)}} de {{mesCorto(reservaCalendarioPorConfirmar.fecha)}}</dd></div>
+                <div><dt>Horario</dt><dd>{{reservaCalendarioPorConfirmar.detalle || 'Consulta el horario de la clase'}}</dd></div>
+                <div *ngIf="reservaCalendarioPorConfirmar.cupos_disponibles!=null">
+                  <dt>Cupos disponibles</dt><dd>{{reservaCalendarioPorConfirmar.cupos_disponibles}}</dd>
+                </div>
+              </dl>
+              <p class="wix-calendar-confirm-error" *ngIf="error" role="alert">{{error}}</p>
+              <div class="wix-calendar-confirm-actions">
+                <button type="button" class="wix-confirm-back" [disabled]="!!reservandoClaseRecomendada"
+                        (click)="reservaCalendarioPorConfirmar=null">Volver al calendario</button>
+                <button type="button" class="wix-confirm-save" [disabled]="!!reservandoClaseRecomendada"
+                        (click)="confirmarReservaCalendario()">
+                  {{reservandoClaseRecomendada ? 'Registrando reserva…' : 'Confirmar reserva'}} →
+                </button>
+              </div>
+            </div>
           </section>
 
           <section class="calendar-v4-upcoming">
@@ -443,7 +475,7 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
                   <em *ngIf="e.motivo">{{e.motivo}}</em>
                 </div>
                 <small class="client-event-day">{{diaNombre(e.fecha)}}</small>
-                <button *ngIf="e.tipo==='recomendada'" type="button" (click)="reservarRecomendada(e)">Reservar</button>
+                <button *ngIf="e.tipo==='recomendada'" type="button" (click)="abrirConfirmacionCalendario(e)">Reservar</button>
                 <button *ngIf="e.tipo!=='recomendada'" type="button" (click)="seleccionarEventoCalendario(e)">Detalle</button>
               </article>
             </div>
@@ -719,6 +751,9 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
                   <button type="button" [class.active]="filtroConsultas==='pendientes'"
                     [attr.aria-pressed]="filtroConsultas==='pendientes'"
                     (click)="filtroConsultas='pendientes'">Por responder <b>{{soportePendientes}}</b></button>
+                  <button type="button" [class.active]="filtroConsultas==='respondidas'"
+                    [attr.aria-pressed]="filtroConsultas==='respondidas'"
+                    (click)="filtroConsultas='respondidas'">Respondidas <b>{{soporteRespondidos}}</b></button>
                 </div>
                 <span>{{soporteRespondidos}} respondidas</span>
               </div>
@@ -754,9 +789,9 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
 
                 <div class="client-empty-block support-empty-v2" *ngIf="!consultasVisibles.length">
                   <span>{{filtroConsultas==='pendientes' ? '✓' : '?'}}</span>
-                  <b>{{filtroConsultas==='pendientes' ? 'No tienes consultas pendientes' : 'Aún no tienes consultas'}}</b>
-                  <p>{{filtroConsultas==='pendientes' ? 'Las consultas respondidas permanecen guardadas en el historial.' : 'Elige un tema, escribe tu mensaje y envíalo al gimnasio.'}}</p>
-                  <button type="button" *ngIf="filtroConsultas==='pendientes'" class="mg-support-show-all"
+                  <b>{{filtroConsultas==='pendientes' ? 'No tienes consultas pendientes' : (filtroConsultas==='respondidas' ? 'Todavía no tienes respuestas' : 'Aún no tienes consultas')}}</b>
+                  <p>{{filtroConsultas==='pendientes' ? 'Las consultas respondidas permanecen guardadas en el historial.' : (filtroConsultas==='respondidas' ? 'El personal responderá aquí tus consultas guardadas.' : 'Elige un tema, escribe tu mensaje y envíalo al gimnasio.')}}</p>
+                  <button type="button" *ngIf="filtroConsultas!=='todas'" class="mg-support-show-all"
                     (click)="filtroConsultas='todas'">Ver todas las consultas</button>
                 </div>
               </div>
@@ -1187,6 +1222,7 @@ export class ClienteExperienciaComponent implements OnInit, OnChanges, OnDestroy
   guardandoMeta = false;
   calendario: any[] = [];
   reservandoClaseRecomendada = 0;
+  reservaCalendarioPorConfirmar:any=null;
   favoritaPendienteId = 0;
   marcandoAvisoId = 0;
   marcandoTodosAvisos = false;
@@ -1204,7 +1240,7 @@ export class ClienteExperienciaComponent implements OnInit, OnChanges, OnDestroy
   historial: any = null;
   historialTab: 'casa' | 'gym' | 'reservas' | 'pagos' = 'casa';
   soporte: any[] = [];
-  filtroConsultas: 'todas'|'pendientes' = 'todas';
+  filtroConsultas: 'todas'|'pendientes'|'respondidas' = 'todas';
   soporteForm = { asunto: '', mensaje: '' };
   enviandoSoporte = false;
   categoriaSoporte = '';
@@ -1425,6 +1461,24 @@ export class ClienteExperienciaComponent implements OnInit, OnChanges, OnDestroy
     return this.calendario.filter((e:any) => String(e?.tipo || '').toLowerCase() === tipo).length;
   }
 
+  abrirConfirmacionCalendario(e:any):void{
+    if(this.reservandoClaseRecomendada)return;
+    if(!Number(e?.id_clase)||!String(e?.fecha||"")){
+      this.error="No se pudo identificar esta clase. Actualiza la agenda.";return;
+    }
+    if(e?.cupos_disponibles!=null && Number(e.cupos_disponibles)<=0){
+      this.error="Esta clase no tiene cupos disponibles. Elige otra fecha.";return;
+    }
+    this.error="";
+    this.reservaCalendarioPorConfirmar={...e};
+    setTimeout(()=>document.querySelector<HTMLElement>(".wix-calendar-confirm-dialog")?.focus(),0);
+  }
+
+  confirmarReservaCalendario():void{
+    if(!this.reservaCalendarioPorConfirmar||this.reservandoClaseRecomendada)return;
+    this.reservarRecomendada(this.reservaCalendarioPorConfirmar);
+  }
+
   reservarRecomendada(e:any): void {
     const idClase = Number(e?.id_clase || 0);
     const fecha = String(e?.fecha || '');
@@ -1435,6 +1489,7 @@ export class ClienteExperienciaComponent implements OnInit, OnChanges, OnDestroy
     this.api.reservarClase(idClase, fecha).subscribe({
       next: r => {
         this.reservandoClaseRecomendada = 0;
+        this.reservaCalendarioPorConfirmar = null;
         this.eventoSeleccionado = null;
         this.mostrarToast(r?.mensaje || 'Clase reservada correctamente.');
         this.cargarCalendario();
@@ -1525,7 +1580,7 @@ export class ClienteExperienciaComponent implements OnInit, OnChanges, OnDestroy
       this.fechaAgenda = new Date(d.getFullYear(),d.getMonth(),d.getDate());
       this.mesCalendario = new Date(d.getFullYear(),d.getMonth(),1);
     }
-    window.scrollTo({top:220,behavior:'smooth'});
+    setTimeout(()=>document.querySelector('.calendar-selected-event')?.scrollIntoView({behavior:'smooth',block:'nearest'}),0);
   }
 
   tipoEventoNombre(tipo:any): string {
@@ -1735,9 +1790,10 @@ export class ClienteExperienciaComponent implements OnInit, OnChanges, OnDestroy
     return !!this.soporteForm.asunto.trim() && this.soporteForm.mensaje.trim().length>=5;
   }
   get consultasVisibles():any[]{
-    return this.filtroConsultas==='pendientes'
-      ? (this.soporte||[]).filter((s:any)=>String(s?.estado||'').toLowerCase()==='pendiente' && !s?.respuesta)
-      : (this.soporte||[]);
+    const consultas=this.soporte||[];
+    if(this.filtroConsultas==='pendientes')return consultas.filter((s:any)=>String(s?.estado||'').toLowerCase()==='pendiente' && !s?.respuesta);
+    if(this.filtroConsultas==='respondidas')return consultas.filter((s:any)=>Boolean(s?.respuesta)||String(s?.estado||'').toLowerCase()!=='pendiente');
+    return consultas;
   }
 
   esSolicitudRutina(s: any): boolean {
