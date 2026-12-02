@@ -12,6 +12,9 @@ export class GymApiService {
   }
 
   informacionGym(): Observable<any> { return this.http.get('/api/informacion-gym'); }
+  disponibilidadClase(idClase: number): Observable<{ id_clase: number; fechas: Array<{fecha:string;cupos_disponibles:number;disponible:boolean}> }> {
+    return this.http.get<{ id_clase:number; fechas:Array<{fecha:string;cupos_disponibles:number;disponible:boolean}> }>(`/api/disponibilidad-clase/${idClase}`);
+  }
 
   // =========================================================
   // PORTAL DEL CLIENTE
