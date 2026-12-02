@@ -2751,3 +2751,198 @@
     outline-offset:2px!important;
   }
 }
+
+
+/* ENTRenar: los cuatro accesos opcionales heredan la paleta Mallqui
+   (antes eran paneles verdes sin relación con la identidad principal). */
+.member-page .module-training-v34 .gym-session-flow{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:12px!important;
+  align-items:stretch!important;
+  padding:19px!important;
+  margin:0!important;
+  background:linear-gradient(125deg,#152534,#101d29)!important;
+  border:1px solid #3b5060!important;
+  border-radius:17px!important;
+}
+.member-page .module-training-v34 .gym-session-flow>button{
+  min-width:0!important;
+  min-height:119px!important;
+  display:grid!important;
+  grid-template-columns:39px minmax(0,1fr)!important;
+  gap:12px!important;
+  padding:16px!important;
+  background:#203241!important;
+  border:1px solid #4a6472!important;
+  border-radius:15px!important;
+  color:white!important;
+  cursor:pointer!important;
+  text-align:left!important;
+  box-shadow:0 8px 18px #00000019!important;
+}
+.member-page .module-training-v34 .gym-session-flow>button:hover{
+  background:#324154!important;
+  border-color:#ff839b!important;
+  transform:translateY(-2px)!important;
+}
+.member-page .module-training-v34 .gym-session-flow>button>span{
+  width:39px!important;
+  height:39px!important;
+  display:grid!important;place-items:center!important;
+  border-radius:11px!important;
+  background:#513142!important;
+  color:#ffb2c0!important;
+  font-size:17px!important;font-weight:900!important;
+  border:1px solid #85546e!important;
+}
+.member-page .module-training-v34 .gym-session-flow>button small{
+  font-size:10px!important;
+  color:#ff8096!important;
+  line-height:1.35!important;
+  font-weight:900!important;
+  letter-spacing:.65px!important;
+}
+.member-page .module-training-v34 .gym-session-flow>button b{
+  color:white!important;
+  font-size:14px!important;
+  font-weight:900!important;
+  line-height:1.3!important;
+}
+.member-page .module-training-v34 .gym-session-flow>button p{
+  margin:0!important;
+  font-size:11px!important;
+  line-height:1.5!important;
+  color:#bdcdd8!important;
+}
+.member-page .module-training-v34 .gym-session-flow>button:focus-visible{
+  outline:3px solid #ff8198!important;
+  outline-offset:2px!important;
+}
+@media(max-width:1090px){
+  .member-page .module-training-v34 .gym-session-flow{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+}
+@media(max-width:650px){
+  .member-page .module-training-v34 .gym-session-flow{
+    grid-template-columns:1fr!important;
+    gap:8px!important;padding:12px!important;
+  }
+  .member-page .module-training-v34 .gym-session-flow>button{
+    min-height:72px!important;
+    padding:12px!important;
+  }
+  .member-page .module-training-v34 .gym-session-flow>button p{display:none!important;}
+}
+
+/* MIS RUTINAS EN CELULAR: mostrar el plan antes que tres números grandes.
+   Las estadísticas siguen disponibles, pero no ocupan toda la pantalla. */
+@media(max-width:700px){
+  .member-page .mg-routines-page .mg-routine-hero{
+    display:grid!important;
+    grid-template-columns:1fr!important;
+    gap:11px!important;
+    margin-bottom:15px!important;
+  }
+  .member-page .mg-routines-page .mg-routine-intro{
+    padding:21px 17px!important;
+    border-radius:18px!important;
+  }
+  .member-page .mg-routines-page .mg-routine-intro h1{
+    margin:10px 0 7px!important;
+    font-size:clamp(28px,8vw,36px)!important;
+    letter-spacing:-1.1px!important;
+    line-height:1.13!important;
+  }
+  .member-page .mg-routines-page .mg-routine-status{
+    display:grid!important;
+    grid-template-columns:40px minmax(0,1fr)!important;
+    align-items:start!important;
+    padding:14px 13px!important;
+    margin:15px 0!important;
+    border-radius:14px!important;
+    gap:11px!important;
+  }
+  .member-page .mg-routines-page .mg-routine-status h2{
+    font-size:18px!important;
+    line-height:1.25!important;
+    margin:3px 0 7px!important;
+    letter-spacing:-.4px!important;
+  }
+  .member-page .mg-routines-page .mg-routine-status p{
+    font-size:12px!important;
+    line-height:1.55!important;
+  }
+  .member-page .mg-routines-page .mg-routine-actions{
+    display:grid!important;
+    grid-template-columns:1fr!important;
+    gap:8px!important;
+    margin:0!important;
+  }
+  .member-page .mg-routines-page .mg-routine-main-action{
+    min-height:49px!important;
+    border-radius:12px!important;
+  }
+  .member-page .mg-routines-page .mg-routine-update{
+    min-height:44px!important;
+    border-radius:12px!important;
+  }
+  .member-page .mg-routines-page .mg-routine-overview{
+    padding:12px!important;
+    min-height:0!important;
+    border-radius:15px!important;
+    box-shadow:0 8px 20px #00000024!important;
+  }
+  .member-page .mg-routines-page .mg-routine-overview-head{
+    display:none!important;
+  }
+  .member-page .mg-routines-page .mg-routine-overview-list{
+    display:grid!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    gap:7px!important;
+    margin:0!important;padding:0!important;
+    border:0!important;
+  }
+  .member-page .mg-routines-page .mg-routine-overview-list>div{
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:flex-start!important;
+    justify-content:center!important;
+    gap:4px!important;
+    min-width:0!important;
+    min-height:80px!important;
+    padding:10px!important;
+    margin:0!important;
+    border:1px solid #486071!important;
+    border-radius:12px!important;
+    background:#213544!important;
+  }
+  .member-page .mg-routines-page .mg-routine-overview-list>div>.mg-stat-dot{
+    display:none!important;
+  }
+  .member-page .mg-routines-page .mg-routine-overview-list>div>span:not(.mg-stat-dot){
+    font-size:10px!important;
+    font-weight:760!important;
+    line-height:1.25!important;
+    color:#c8d6dd!important;
+    order:2!important;
+  }
+  .member-page .mg-routines-page .mg-routine-overview-list>div>strong{
+    display:block!important;
+    order:1!important;
+    font-size:22px!important;
+    line-height:1!important;
+    font-weight:900!important;
+    color:#ff91a4!important;
+  }
+  .member-page .mg-routines-page .mg-routine-overview-note{
+    display:none!important;
+  }
+  .member-page .mg-routines-page .mg-routine-list-head{
+    padding:3px 0!important;
+  }
+  .member-page .mg-routines-page .mg-routine-list-head h2{
+    font-size:23px!important;
+  }
+}
