@@ -3336,3 +3336,65 @@
   .member-page .mg-cart-item-price{grid-column:2}
   .member-page .mg-cart-total{align-items:flex-start;flex-direction:column}
 }
+
+
+/* Perfil: cuenta, dirección editable, pagos verificables (sin datos de tarjeta). */
+.member-page .mg-profile-discard{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+  padding:10px 16px;color:#f4cfd7;background:transparent;
+  border:1px solid #b66d81;border-radius:10px;
+  font-size:13px;font-weight:800;cursor:pointer;
+}
+.member-page .mg-profile-discard:disabled{opacity:.55;cursor:not-allowed}
+.member-page .mg-profile-wallet{
+  margin:18px 0;border:1px solid #3c5464;border-radius:14px;
+  background:#192c39;overflow:hidden;color:white;
+}
+.member-page .mg-profile-wallet>summary{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  min-height:64px;padding:18px 22px;cursor:pointer;
+  font-size:15px;font-weight:850;list-style:none;
+}
+.member-page .mg-profile-wallet>summary::-webkit-details-marker{display:none}
+.member-page .mg-profile-wallet>summary i{
+  color:#ff7c93;margin-right:10px;font-style:normal;
+}
+.member-page .mg-profile-wallet>summary small{
+  color:#c2d0d9;font-size:12px;font-weight:500;
+}
+.member-page .mg-profile-wallet-content{
+  padding:20px 22px;border-top:1px solid #425c6b;
+}
+.member-page .mg-profile-wallet-content>p{
+  color:#c4d1dc;font-size:13px;line-height:1.6;margin:0 0 15px;
+}
+.member-page .mg-profile-wallet-content article{
+  display:flex;justify-content:space-between;align-items:center;gap:15px;
+  padding:14px 0;border-bottom:1px solid #ffffff1b;
+}
+.member-page .mg-profile-wallet-content article div{
+  display:flex;flex-direction:column;gap:5px;
+}
+.member-page .mg-profile-wallet-content article strong{
+  color:#fff;font-size:14px;
+}
+.member-page .mg-profile-wallet-content article small{
+  color:#c2cdd5;font-size:12px;
+}
+.member-page .mg-profile-wallet-content article>b{
+  color:#fff;font-size:16px;white-space:nowrap;
+}
+.member-page .mg-profile-wallet-content>button{
+  min-height:44px;margin-top:18px;padding:10px 16px;
+  border:1px solid #ff8296;border-radius:10px;
+  background:#f0445e;color:#fff;font-weight:850;cursor:pointer;
+}
+.member-page .mg-profile-wallet :is(button,summary):focus-visible,
+.member-page .mg-profile-discard:focus-visible{
+  outline:3px solid #ffb2bf;outline-offset:2px;
+}
+@media(max-width:750px){
+  .member-page .mg-profile-wallet>summary{
+    align-items:flex-start;flex-direction:column;
+  }
+}
