@@ -629,22 +629,22 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
             </div>
 
             <div class="support-quick-grid">
-              <button type="button" (click)="prepararConsulta('rutina')">
+              <button type="button" [class.selected]="categoriaSoporte==='Rutina y ejercicios'" [attr.aria-pressed]="categoriaSoporte==='Rutina y ejercicios'" (click)="prepararConsulta('rutina')">
                 <span>🏋</span><div><b>Rutina y ejercicios</b><small>Nivel, objetivo, ejercicios y entrenador</small></div><em>→</em>
               </button>
-              <button type="button" (click)="prepararConsulta('membresia')">
+              <button type="button" [class.selected]="categoriaSoporte==='Membresía'" [attr.aria-pressed]="categoriaSoporte==='Membresía'" (click)="prepararConsulta('membresia')">
                 <span>✦</span><div><b>Membresía</b><small>Vigencia, renovación o plan contratado</small></div><em>→</em>
               </button>
-              <button type="button" (click)="prepararConsulta('pago')">
+              <button type="button" [class.selected]="categoriaSoporte==='Pago o boleta'" [attr.aria-pressed]="categoriaSoporte==='Pago o boleta'" (click)="prepararConsulta('pago')">
                 <span>▤</span><div><b>Pago o boleta</b><small>Operación, comprobante o pago registrado</small></div><em>→</em>
               </button>
-              <button type="button" (click)="prepararConsulta('clase')">
+              <button type="button" [class.selected]="categoriaSoporte==='Clases y reservas'" [attr.aria-pressed]="categoriaSoporte==='Clases y reservas'" (click)="prepararConsulta('clase')">
                 <span>▣</span><div><b>Clases y reservas</b><small>Horarios, cupos o reserva de clase</small></div><em>→</em>
               </button>
-              <button type="button" (click)="prepararConsulta('asistencia')">
+              <button type="button" [class.selected]="categoriaSoporte==='Ingreso y asistencia'" [attr.aria-pressed]="categoriaSoporte==='Ingreso y asistencia'" (click)="prepararConsulta('asistencia')">
                 <span>✓</span><div><b>Ingreso y asistencia</b><small>Entrada, salida o credencial de acceso</small></div><em>→</em>
               </button>
-              <button type="button" (click)="prepararConsulta('otro')">
+              <button type="button" [class.selected]="categoriaSoporte==='Otra consulta'" [attr.aria-pressed]="categoriaSoporte==='Otra consulta'" (click)="prepararConsulta('otro')">
                 <span>?</span><div><b>Otra consulta</b><small>Escribe directamente al personal</small></div><em>→</em>
               </button>
             </div>
