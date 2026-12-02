@@ -3238,3 +3238,41 @@
     flex:1 1 150px;
   }
 }
+
+
+/* Gestión de citas como Wix: se conserva el dashboard y la reserva real. */
+.member-page .apex-reservation-list .mg-reservation-manage{
+  display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;
+}
+.member-page .apex-reservation-list .mg-reservation-manage button{
+  min-height:42px;padding:10px 14px;border-radius:10px;
+  font-size:13px;font-weight:800;cursor:pointer;
+}
+.member-page .apex-reservation-list .mg-reservation-reschedule{
+  color:#fff;background:#f0445e;border:1px solid #ff8498;
+}
+.member-page .apex-reservation-list .mg-reservation-reschedule:hover{background:#d53250}
+.member-page .apex-reservation-list .mg-reservation-cancel{
+  color:#c4d4df;background:#162937;border:1px solid #537083;
+}
+.member-page .apex-reservation-list .mg-reservation-manage button:focus-visible,
+.member-page .mg-reprogram-dialog button:focus-visible{
+  outline:3px solid #ff9faf;outline-offset:2px;
+}
+.member-page .mg-reprogram-dialog{width:min(100%,655px);max-height:90vh;overflow-y:auto}
+.member-page .mg-reprogram-notice{
+  color:#bed0dc;background:#203341;border:1px solid #45606f;border-radius:10px;
+  padding:12px 15px;font-size:13px;line-height:1.55;
+}
+.member-page .mg-reprogram-confirmation{
+  color:#ffe6eb;background:#533142;border-radius:10px;padding:13px 16px;
+  font-size:14px;
+}
+@media(max-width:660px){
+  .member-page .apex-reservation-list .mg-reservation-manage{
+    justify-content:stretch;width:100%;
+  }
+  .member-page .apex-reservation-list .mg-reservation-manage button{
+    flex:1 1 110px;
+  }
+}
