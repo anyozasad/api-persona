@@ -609,3 +609,30 @@
   Así, al terminar, transform/opacity vuelven al control normal del hover.
   Evita el bug donde el menú quedaba visualmente "pegado" tras entrar o regresar.
 */
+
+
+/* Reservas reales: jerarquía, confirmación y estados legibles */
+.booking-page .booking-kicker{color:#ff7865;font:800 11px/1.4 Inter,"Segoe UI",Arial,sans-serif;letter-spacing:1.7px}
+.booking-page .booking-heading h1{font-family:Inter,"Segoe UI",Arial,sans-serif;font-weight:800;letter-spacing:-1.4px}
+.booking-page .booking-heading p{font-size:15px;line-height:1.7;max-width:650px}
+.booking-page .booking-cup-message{margin:10px 0 0;color:#b9c9d2;font:600 12px/1.5 Inter,"Segoe UI",Arial,sans-serif}
+.booking-page .booking-cup-message.booking-error{color:#ff9e9e}
+.booking-page .calendar-grid.days button.selected{outline:2px solid #ff8d79;outline-offset:2px}
+.booking-page .calendar-grid.days button:disabled{opacity:.33;cursor:not-allowed}
+.booking-page .booking-review{margin:18px 0;padding:19px;border-radius:14px;background:#ffffff0a;border:1px solid #ffffff29;font-family:Inter,"Segoe UI",Arial,sans-serif}
+.booking-page .booking-review h3{font-size:19px;margin:0 0 14px;color:#fff}
+.booking-page .booking-review p{font-size:13px;color:#e0dfe3;line-height:1.55;margin:8px 0}
+.booking-page .booking-review small{display:block;color:#aeb7be;font-size:12px;line-height:1.6;margin:14px 0}
+.booking-page .booking-edit{min-height:43px;cursor:pointer;border:1px solid #ffffff4a;border-radius:10px;background:transparent;color:#fff;padding:12px 17px;font:700 13px Inter,"Segoe UI",Arial,sans-serif}
+.booking-page .booking-edit:hover{background:#ffffff15}
+.booking-page .booking-complete{max-width:670px;margin:30px auto;padding:45px 30px;text-align:center;background:linear-gradient(145deg,#302a34,#201f26);border:1px solid #ffffff21;border-radius:22px;font-family:Inter,"Segoe UI",Arial,sans-serif}
+.booking-page .booking-complete>span{display:grid;place-items:center;width:66px;height:66px;margin:0 auto 18px;border-radius:50%;background:#246a50;color:#fff;font-size:32px}
+.booking-page .booking-complete h1{font-size:clamp(30px,4vw,43px);letter-spacing:-1.4px;margin:0 0 12px}
+.booking-page .booking-complete p{font-size:15px;line-height:1.65;color:#dad9df}
+.booking-page .booking-complete>div{background:#ffffff0b;border-radius:12px;padding:17px;margin:22px 0}
+.booking-page .booking-complete>div b{font-size:19px}
+.booking-page .booking-complete .booking-next{width:100%;margin-bottom:13px}
+.booking-page .booking-next:disabled{opacity:.42;cursor:not-allowed}
+.booking-page button:focus-visible,.booking-page a:focus-visible{outline:3px solid #ff9a81;outline-offset:3px}
+@media(max-width:730px){.booking-page .booking-heading h1{font-size:32px}.booking-page .booking-complete{padding:30px 20px}}
+@media(prefers-reduced-motion:reduce){.booking-page *{scroll-behavior:auto!important;transition:none!important}}

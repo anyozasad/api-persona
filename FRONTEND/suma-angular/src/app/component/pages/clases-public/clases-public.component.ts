@@ -34,7 +34,9 @@ import { GymApiService } from '../../../core/services/gym-api.service';
       <main class="classes-main">
         <div class="classes-shell classes-content">
           <div class="title"><h1>MIS CLASES</h1></div>
-          <div class="class-grid">
+          <div *ngIf="cargando" class="classes-feedback" role="status">Consultando las clases del gimnasio...</div>
+          <div *ngIf="error" class="classes-feedback classes-error" role="alert">{{error}} <button type="button" (click)="cargarClases()">Volver a intentar</button></div>
+          <div class="class-grid" *ngIf="!cargando && !error && clases.length">
             <article *ngFor="let c of clases">
               <div class="class-image-wrap">
                 <img [src]="c.img" [alt]="c.nombre">
@@ -42,15 +44,21 @@ import { GymApiService } from '../../../core/services/gym-api.service';
 
               <div class="class-body">
                 <h2>{{c.nombre}}</h2>
-                <div class="class-price">S/ 60</div>
+                <div class="class-price">{{c.dia_semana}} · {{c.horario}} <span>· Cupo máximo: {{c.cupo_maximo}}</span></div>
+                <p class="class-membership-note">Reserva sujeta a disponibilidad y a una membresía vigente.</p>
 
                 <a
                   routerLink="/reservar"
-                  [queryParams]="c.id_clase ? { clase:c.id_clase } : { servicio:c.codigo_servicio || c.nombre }">
+                  [queryParams]="{ clase:c.id_clase }">
                   Reservar ahora
                 </a>
               </div>
             </article>
+          </div>
+          <div class="classes-feedback" *ngIf="!cargando && !error && !clases.length" role="status">
+            <h2>No hay clases publicadas por ahora</h2>
+            <p>Las clases aparecerán aquí cuando el administrador registre horarios activos.</p>
+            <button type="button" (click)="cargarClases()">Actualizar clases</button>
           </div>
         </div>
 
@@ -62,22 +70,23 @@ import { GymApiService } from '../../../core/services/gym-api.service';
               <p>¿Tienes alguna consulta sobre horarios, clases o reservas? Escríbenos y te ayudamos.</p>
             </div>
 
-            <form class="classes-contact-form" (submit)="$event.preventDefault()">
+            <form class="classes-contact-form" (submit)="enviarContacto($event)">
               <div class="form-row">
                 <label>Nombre *
-                  <input type="text">
+                  <input name="nombreClase" type="text" required>
                 </label>
                 <label>Apellido *
-                  <input type="text">
+                  <input name="apellidoClase" type="text" required>
                 </label>
               </div>
               <label>Email *
-                <input type="email">
+                <input name="correoClase" type="email" required>
               </label>
               <label>Mensaje
-                <textarea rows="4"></textarea>
+                <textarea name="mensajeClase" rows="4" required></textarea>
               </label>
-              <button type="submit">Enviar</button>
+              <button type="submit">Preparar correo de consulta</button>
+              <p *ngIf="mensajeContacto" class="classes-contact-feedback" role="status">{{mensajeContacto}}</p>
             </form>
           </div>
         </section>
@@ -87,7 +96,7 @@ import { GymApiService } from '../../../core/services/gym-api.service';
         <header class="classes-chat-header">
           <div>
             <strong>Mallqui Gym</strong>
-            <span><i></i> Te responderemos tan pronto como podamos.</span>
+            <span><i></i> Abrimos tu aplicación de correo para contactarnos.</span>
           </div>
           <button type="button" aria-label="Cerrar chat" (click)="chatAbierto=false">×</button>
         </header>
@@ -113,7 +122,7 @@ import { GymApiService } from '../../../core/services/gym-api.service';
             [(ngModel)]="mensajeChat"
             placeholder="Escribe tu mensaje..."
             autocomplete="off">
-          <button type="submit" aria-label="Enviar mensaje">➤</button>
+          <button type="submit" aria-label="Preparar correo con tu mensaje">➤</button>
         </form>
       </section>
 
@@ -134,81 +143,82 @@ export class ClasesPublicComponent implements OnInit {
   mensajeChat = '';
   mensajesChat: Array<{tipo:'usuario'|'gym'; texto:string}> = [];
 
-  clases:any[]=[
-    {
-      id_clase:0,
-      codigo_servicio:'inicial',
-      nombre:'Entrenamiento inicial',
-      descripcion:'Aprende técnica, postura y una rutina segura para comenzar.',
-      nivel:'Principiante',
-      horario:'Según agenda',
-      img:'https://images.unsplash.com/photo-1534258936925-c58bed479fcb?auto=format&fit=crop&w=1000&q=88'
-    },
-    {
-      id_clase:0,
-      codigo_servicio:'fuerza',
-      nombre:'Fuerza y masa muscular',
-      descripcion:'Trabajo progresivo con cargas para mejorar fuerza e hipertrofia.',
-      nivel:'Intermedio',
-      horario:'Según agenda',
-      img:'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=1000&q=88'
-    },
-    {
-      id_clase:0,
-      codigo_servicio:'avanzado',
-      nombre:'Acondicionamiento avanzado',
-      descripcion:'Sesiones intensas orientadas a rendimiento y resistencia.',
-      nivel:'Avanzado',
-      horario:'Según agenda',
-      img:'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=1000&q=88'
-    }
-  ];
+  clases:any[] = [];
+  cargando=true;
+  error='';
+  correoGym='';
+  mensajeContacto='';
 
   constructor(private api:GymApiService){}
 
   enviarChat(event: Event): void {
     event.preventDefault();
-    const texto = this.mensajeChat.trim();
-    if (!texto) return;
-
-    this.mensajesChat.push({ tipo: 'usuario', texto });
-    this.mensajeChat = '';
-
-    setTimeout(() => {
-      this.mensajesChat.push({
-        tipo: 'gym',
-        texto: 'Gracias por escribirnos. Hemos recibido tu mensaje y te responderemos lo antes posible.'
-      });
-    }, 450);
+    const texto=this.mensajeChat.trim();
+    if(!texto)return;
+    if(!this.correoGym){
+      this.mensajeContacto='No hay correo configurado para el gimnasio. Consulta en recepción.';
+      return;
+    }
+    this.abrirCorreo('Consulta sobre clases',texto);
+    this.mensajesChat.push({tipo:'gym',texto:'Se preparó tu correo. Debes pulsar Enviar allí para comunicarte con el gimnasio.'});
+    this.mensajeChat='';
   }
 
-  ngOnInit():void{
-    window.scrollTo({top:0,left:0,behavior:'auto'});
+  enviarContacto(event:Event):void {
+    event.preventDefault();
+    const form=event.target as HTMLFormElement;
+    if(!form.reportValidity())return;
+    if(!this.correoGym){
+      this.mensajeContacto='No hay un correo de contacto configurado.';
+      return;
+    }
+    const campo=(nombre:string)=>String((form.elements.namedItem(nombre) as HTMLInputElement | HTMLTextAreaElement | null)?.value||'').trim();
+    const nombre=[campo('nombreClase'),campo('apellidoClase')].filter(Boolean).join(' ');
+    const cuerpo='Nombre: '+nombre+'\nCorreo: '+campo('correoClase')+'\n\n'+campo('mensajeClase');
+    this.abrirCorreo('Consulta sobre clases de Mallqui Gym',cuerpo);
+    this.mensajeContacto='Se preparó el correo. Debes pulsar Enviar en tu aplicación para remitirlo.';
+  }
 
+  private abrirCorreo(asunto:string,cuerpo:string):void {
+    if(!this.correoGym)return;
+    window.location.href='mailto:'+this.correoGym+'?subject='+encodeURIComponent(asunto)+'&body='+encodeURIComponent(cuerpo);
+  }
+
+  ngOnInit():void {
+    window.scrollTo({top:0,left:0,behavior:'auto'});
+    this.cargarClases();
+  }
+
+  cargarClases():void {
+    this.cargando=true;
+    this.error='';
     this.api.informacionGym().subscribe({
       next:(r:any)=>{
+        this.correoGym=String(r?.correo||'').trim();
         const datos=Array.isArray(r?.clases)?r.clases:[];
-        if(!datos.length)return;
-
         const fotos=[
           'https://images.unsplash.com/photo-1534258936925-c58bed479fcb?auto=format&fit=crop&w=1000&q=88',
           'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=1000&q=88',
           'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=1000&q=88'
         ];
-
-        this.clases=datos.slice(0,3).map((c:any,index:number)=>({
-          id_clase:Number(c.id_clase||0),
-          codigo_servicio:'',
-          nombre:c.nombre||'Clase Mallqui Gym',
-          descripcion:c.descripcion||'Sesión programada de Mallqui Gym.',
-          nivel:c.entrenador?.especialidad||'Todos los niveles',
-          horario:[c.dia_semana,String(c.hora_inicio||'').slice(0,5)]
-            .filter(Boolean)
-            .join(' · '),
-          img:fotos[index%fotos.length]
-        }));
+        this.clases=datos
+          .filter((c:any)=>Number(c?.id_clase)>0 && String(c?.estado||'Activo').toLowerCase()==='activo')
+          .map((c:any,index:number)=>({
+            id_clase:Number(c.id_clase),
+            nombre:String(c.nombre||'Clase del gimnasio'),
+            descripcion:String(c.descripcion||'Clase programada por Mallqui Gym.'),
+            dia_semana:String(c.dia_semana||'Horario por confirmar'),
+            cupo_maximo:Number(c.cupo_maximo||0),
+            horario:[String(c.hora_inicio||'').slice(0,5),String(c.hora_fin||'').slice(0,5)].filter(Boolean).join(' – '),
+            img:fotos[index%fotos.length]
+          }));
+        this.cargando=false;
       },
-      error:()=>{}
+      error:()=>{
+        this.clases=[];
+        this.cargando=false;
+        this.error='No se pudieron cargar las clases reales de Mallqui Gym.';
+      }
     });
   }
 }

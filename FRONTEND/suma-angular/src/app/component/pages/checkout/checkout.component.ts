@@ -13,19 +13,19 @@ import { GymApiService } from '../../../core/services/gym-api.service';
     <div class="checkout-page">
       <header class="checkout-header">
         <a routerLink="/" class="checkout-brand">MALLQUI GYM</a>
-        <span>PÁGINA DE PAGO</span>
+        <span>PASO 2 · REVISIÓN DEL PLAN</span>
       </header>
 
       <main class="checkout-grid" *ngIf="!cargando; else cargandoTpl">
         <section class="checkout-action">
-          <div class="checkout-status-icon">✓</div>
+          <div class="checkout-status-icon" aria-hidden="true">▤</div>
 
           <ng-container *ngIf="plan; else sinPlanTpl">
-            <h1>{{ autenticadoCliente ? 'Continúa con tu pago' : 'Inicia sesión para continuar' }}</h1>
+            <h1>{{ autenticadoCliente ? 'Revisa tu plan antes de pagar' : 'Tu plan está listo para revisar' }}</h1>
             <p>
               {{ autenticadoCliente
-                ? 'Revisamos tu plan. Continúa para elegir el método de pago y registrar la operación.'
-                : 'Tu plan ya quedó seleccionado. Inicia sesión para continuar con el pago en Mallqui Gym.' }}
+                ? 'Elige después la fecha de inicio y tu método de pago. Tu membresía se registra según la confirmación de la operación.'
+                : 'Inicia sesión para personalizar tu fecha de inicio y registrar el pago en tu cuenta de Mallqui Gym.' }}
             </p>
 
             <button type="button" class="checkout-primary" (click)="continuar()">
@@ -43,7 +43,7 @@ import { GymApiService } from '../../../core/services/gym-api.service';
         </section>
 
         <aside class="checkout-summary">
-          <h2>Resumen del pedido <small *ngIf="plan">(1 ítem)</small></h2>
+          <h2>Resumen de la membresía <small *ngIf="plan">(1 plan)</small></h2>
 
           <div class="checkout-item" *ngIf="plan">
             <div class="checkout-gift">▣</div>
@@ -67,7 +67,7 @@ import { GymApiService } from '../../../core/services/gym-api.service';
             <p class="total"><span>Total</span><b>S/ {{plan.precio | number:'1.2-2'}}</b></p>
           </div>
 
-          <div class="checkout-secure">🔒 Pago seguro dentro de tu cuenta Mallqui Gym</div>
+          <div class="checkout-secure">La fecha de inicio, el método y la confirmación del pago se gestionan dentro de tu cuenta. Aquí no se realiza ningún cobro.</div>
         </aside>
       </main>
 
