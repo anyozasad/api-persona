@@ -388,3 +388,37 @@
     animation-duration:.01ms!important;transition-duration:.01ms!important;
   }
 }
+
+/* Filtros avanzados de clases: en un solo panel, no un segundo dashboard. */
+.member-page .classes-live-page .mg-class-more[open]{
+  align-self:stretch;
+}
+.member-page .classes-live-page .mg-class-more-body{
+  display:grid!important;grid-template-columns:repeat(2,minmax(170px,1fr))!important;
+  gap:12px!important;align-items:end!important;padding:15px!important;
+  background:#162836!important;border:1px solid #496070!important;border-radius:10px!important;
+  min-width:min(530px,80vw);
+}
+.member-page .classes-live-page :is(.mg-class-day-filter,.mg-class-order-filter,.mg-class-time-filter){
+  display:flex!important;flex-direction:column!important;gap:7px!important;
+  color:#c8d8e1!important;font-size:12px!important;font-weight:760!important;min-width:0;
+}
+.member-page .classes-live-page :is(.mg-class-day-filter,.mg-class-order-filter,.mg-class-time-filter) select{
+  display:block!important;min-width:0!important;width:100%!important;
+  min-height:45px!important;padding:10px 13px!important;
+  border:1px solid #6b8393!important;border-radius:8px!important;
+  background:#10202c!important;color:#fff!important;
+  font-size:13px!important;font-weight:650!important;
+}
+.member-page .classes-live-page .mg-class-only-match{
+  align-self:end!important;min-height:45px!important;
+  border-radius:8px!important;
+}
+.member-page .classes-live-page .mg-class-only-match.active{
+  background:#5a2c40!important;border-color:#f0445e!important;color:#fff!important;
+}
+@media(max-width:690px){
+  .member-page .classes-live-page .mg-class-more-body{
+    grid-template-columns:1fr!important;min-width:0!important;width:min(80vw,340px)!important;
+  }
+}
