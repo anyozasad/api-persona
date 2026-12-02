@@ -2946,3 +2946,27 @@
     font-size:23px!important;
   }
 }
+
+
+/* Soporte: indicar por qué aún no puede enviarse la consulta */
+.member-page app-cliente-experiencia .mg-support-compose-hint{
+  display:flex!important;align-items:center!important;
+  margin:13px 0 3px!important;
+  padding:11px 13px!important;
+  border:1px solid #455f6e!important;
+  background:#1a3040!important;
+  border-radius:11px!important;
+  color:#cee0e9!important;
+  font-size:12px!important;line-height:1.55!important;
+}
+.member-page app-cliente-experiencia .mg-support-send:disabled{
+  background:#263b48!important;
+  border-color:#587080!important;
+  color:#aebdca!important;
+  cursor:not-allowed!important;
+  opacity:1!important;
+  box-shadow:none!important;
+}
+.member-page app-cliente-experiencia .mg-support-send:focus-visible{
+  outline:3px solid #ff8fa4!important;outline-offset:2px!important;
+}
