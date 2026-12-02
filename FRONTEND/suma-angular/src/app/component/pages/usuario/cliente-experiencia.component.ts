@@ -54,38 +54,20 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
              <button type="button" class="mg-progress-alternative" (click)="navegar.emit('clases')">Ver clases</button>
            </div>
          </div>
-         <ng-container *ngIf="tieneActividadProgreso">
-         <section class="client-progress-kpis">
-          <article>
-            <span>⚡</span>
-            <small>ENTRENAMIENTOS</small>
-            <strong>{{progreso?.mes?.sesiones_casa || 0}}</strong>
-            <p>este mes</p>
-          </article>
-          <article>
-            <span>◷</span>
-            <small>MINUTOS GUIADOS</small>
-            <strong>{{progreso?.mes?.minutos_entrenados || 0}}</strong>
-            <p>este mes</p>
-          </article>
-          <article>
-            <span>✓</span>
-            <small>ASISTENCIAS</small>
-            <strong>{{progreso?.mes?.asistencias_gimnasio || 0}}</strong>
-            <p>este mes</p>
-          </article>
-          <article>
-            <span>◎</span>
-            <small>META SEMANAL</small>
-            <strong>{{progreso?.semana?.cumplimiento || 0}}%</strong>
-            <p>{{progreso?.semana?.sesiones_casa || 0}} / {{progreso?.semana?.meta_sesiones || 0}} sesiones</p>
-          </article>
-        </section>
-
+         <details class="mg-progress-goal-disclosure">
+           <summary class="mg-progress-goal-summary">
+             <span class="mg-progress-goal-icon" aria-hidden="true">◎</span>
+             <span class="mg-progress-goal-summary-text">
+               <small>TU META PERSONAL</small>
+               <strong>{{meta.sesiones_semanales || 3}} {{(meta.sesiones_semanales || 3)===1 ? 'entrenamiento' : 'entrenamientos'}} por semana</strong>
+               <em>Organiza tu objetivo incluso antes de la primera sesión</em>
+             </span>
+             <span class="mg-progress-goal-expand">Ajustar meta <b aria-hidden="true">⌄</b></span>
+           </summary>
         <section class="client-goal-card">
           <div class="client-goal-copy">
             <span>META SEMANAL PERSONAL</span>
-            <h2>Configura una meta realista</h2>
+            <h2>Elige una meta realista</h2>
             <p>Elige entre 1 y 4 sesiones por semana. La meta sirve para organizar tu constancia, no para entrenar en exceso.</p>
           </div>
 
@@ -120,6 +102,37 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
             </div>
           </form>
         </section>
+         </details>
+
+         <ng-container *ngIf="tieneActividadProgreso">
+         <section class="client-progress-kpis">
+          <article>
+            <span>⚡</span>
+            <small>ENTRENAMIENTOS</small>
+            <strong>{{progreso?.mes?.sesiones_casa || 0}}</strong>
+            <p>este mes</p>
+          </article>
+          <article>
+            <span>◷</span>
+            <small>MINUTOS GUIADOS</small>
+            <strong>{{progreso?.mes?.minutos_entrenados || 0}}</strong>
+            <p>este mes</p>
+          </article>
+          <article>
+            <span>✓</span>
+            <small>ASISTENCIAS</small>
+            <strong>{{progreso?.mes?.asistencias_gimnasio || 0}}</strong>
+            <p>este mes</p>
+          </article>
+          <article>
+            <span>◎</span>
+            <small>META SEMANAL</small>
+            <strong>{{progreso?.semana?.cumplimiento || 0}}%</strong>
+            <p>{{progreso?.semana?.sesiones_casa || 0}} / {{progreso?.semana?.meta_sesiones || 0}} sesiones</p>
+          </article>
+        </section>
+
+
 
         <section class="client-extra-grid two">
           <article class="client-extra-card">
