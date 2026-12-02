@@ -687,8 +687,12 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
                             placeholder="Explica brevemente qué necesitas..."></textarea>
                   <small>{{soporteForm.mensaje.length}} / 2000 caracteres</small>
                 </label>
-                <button type="submit" [disabled]="enviandoSoporte">
-                  <span>{{enviandoSoporte ? 'Enviando...' : 'Enviar consulta'}}</span><b>→</b>
+                <p class="mg-support-compose-hint" role="status">
+                  {{consultaSoporteLista ? 'Tu mensaje está listo. Al enviarlo quedará en Mis consultas.' : 'Completa el asunto y escribe al menos 5 caracteres para continuar.'}}
+                </p>
+                <button type="submit" class="mg-support-send"
+                  [disabled]="enviandoSoporte || !consultaSoporteLista">
+                  <span>{{enviandoSoporte ? 'Guardando consulta…' : 'Enviar mi consulta'}}</span><b aria-hidden="true">→</b>
                 </button>
               </form>
             </article>
@@ -1718,6 +1722,9 @@ export class ClienteExperienciaComponent implements OnInit, OnChanges, OnDestroy
 
   get soporteRespondidos(): number {
     return (this.soporte || []).filter((s: any) => Boolean(s?.respuesta) || String(s?.estado || '').toLowerCase() !== 'pendiente').length;
+  }
+  get consultaSoporteLista():boolean{
+    return !!this.soporteForm.asunto.trim() && this.soporteForm.mensaje.trim().length>=5;
   }
   get consultasVisibles():any[]{
     return this.filtroConsultas==='pendientes'
