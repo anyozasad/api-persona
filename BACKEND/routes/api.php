@@ -205,6 +205,7 @@ Route::middleware(['auth:sanctum', 'rol:Cliente', 'auditoria'])->prefix('mi-cuen
     Route::get('/reservas', [ReservaController::class, 'misReservas']);
     Route::post('/reservas', [ReservaController::class, 'reservar']);
     Route::post('/reservas/{id}/cancelar', [ReservaController::class, 'cancelarMia']);
+    Route::patch('/reservas/{id}/reprogramar', [ReservaController::class, 'reprogramarMia']);
 
     Route::get('/progreso', [ExperienciaClienteController::class, 'progreso']);
     Route::get('/meta', [ExperienciaClienteController::class, 'meta']);
