@@ -105,6 +105,10 @@ export class GymApiService {
     return this.http.post('/api/mi-cuenta/reservas', { id_clase, fecha_clase });
   }
 
+  reprogramarReserva(id_reserva: number, fecha_clase: string): Observable<any> {
+    return this.http.patch(`/api/mi-cuenta/reservas/${id_reserva}/reprogramar`, {fecha_clase});
+  }
+
   cancelarReserva(id_reserva: number): Observable<any> {
     return this.http.post(`/api/mi-cuenta/reservas/${id_reserva}/cancelar`, {});
   }
