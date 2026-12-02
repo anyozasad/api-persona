@@ -174,7 +174,7 @@ import {
                       <p>Tu solicitud fue recibida. El pago y la entrega se coordinan en recepción. Guarda el número de pedido para cualquier consulta.</p>
                       <div class="mallqui-order-buttons">
                         <button type="button" class="mallqui-order-cancel" (click)="cerrarPedidoProducto()">Cerrar</button>
-                        <button type="button" class="mallqui-order-confirm" (click)="cerrarPedidoProducto(); abrirModulo('soporte')">Consultar con el gimnasio</button>
+                        <button type="button" class="mallqui-order-confirm" (click)="cerrarPedidoProducto(); abrirModulo('soporte')">Ver mi pedido</button>
                       </div>
                     </div>
                   </ng-template>
@@ -392,7 +392,28 @@ import {
                 </div>
               </header>
 
-              <div class="mg-shop-search"><label for="mg-product-search">Buscar un producto</label><input id="mg-product-search" type="search" name="busquedaProducto" [(ngModel)]="busquedaProducto" placeholder="Ej.: correas, proteína, bebidas…" autocomplete="off"><span role="status">{{productosInicioVisibles.length}} de {{productosDisponibles.length}} productos</span></div>
+              <div class="mg-shop-search">
+                <label for="mg-product-search">¿Qué producto necesitas?</label>
+                <input id="mg-product-search" type="search" name="busquedaProducto"
+                  [(ngModel)]="busquedaProducto" placeholder="Busca por nombre o categoría..." autocomplete="off">
+                <div class="mg-shop-utility" aria-label="Preferencias del catálogo">
+                  <label class="mg-shop-stock-only">
+                    <input type="checkbox" [(ngModel)]="soloProductosConStock" name="soloStockCliente">
+                    <span>Solo disponibles</span>
+                  </label>
+                  <label class="mg-shop-sort-label" for="mg-shop-sort">Ordenar por
+                    <select id="mg-shop-sort" [(ngModel)]="ordenarProductosCliente" name="ordenProductosCliente">
+                      <option value="disponibilidad">Disponibilidad</option>
+                      <option value="precio-asc">Menor precio</option>
+                      <option value="precio-desc">Mayor precio</option>
+                      <option value="nombre">Nombre A-Z</option>
+                    </select>
+                  </label>
+                  <span class="mg-shop-result-count" role="status">{{productosInicioVisibles.length}} de {{productosDisponibles.length}} productos</span>
+                  <button type="button" class="mg-shop-reset" *ngIf="busquedaProducto || categoriaProductoSeleccionada!=='Todas' || soloProductosConStock || ordenarProductosCliente!=='disponibilidad'"
+                    (click)="limpiarFiltrosProductosCliente()">Restablecer filtros</button>
+                </div>
+              </div>
               <div class="mg-shop-categories" role="group" aria-label="Filtrar productos por categoría" *ngIf="categoriasProductoInicio.length > 1">
                 <button type="button" [class.active]="categoriaProductoSeleccionada==='Todas'"
                   [attr.aria-pressed]="categoriaProductoSeleccionada==='Todas'"
@@ -426,9 +447,9 @@ import {
 
               <ng-template #sinProductosInicio>
                 <div class="mallqui-products-home-empty">
-                  <b>{{busquedaProducto || categoriaProductoSeleccionada!=='Todas' ? 'No encontramos productos con esos filtros' : 'No hay productos publicados'}}</b>
-                  <p>{{busquedaProducto || categoriaProductoSeleccionada!=='Todas' ? 'Prueba con otro nombre o elimina los filtros.' : 'Cuando administración publique productos, aparecerán aquí con precio y stock.'}}</p>
-                  <button *ngIf="busquedaProducto || categoriaProductoSeleccionada!=='Todas'" type="button" class="mg-shop-clear" (click)="busquedaProducto='';categoriaProductoSeleccionada='Todas'">Mostrar todos</button>
+                  <b>{{busquedaProducto || categoriaProductoSeleccionada!=='Todas' || soloProductosConStock ? 'No encontramos productos con esos filtros' : 'No hay productos publicados'}}</b>
+                  <p>{{busquedaProducto || categoriaProductoSeleccionada!=='Todas' || soloProductosConStock ? 'Prueba con otro nombre o elimina los filtros.' : 'Cuando administración publique productos, aparecerán aquí con precio y stock.'}}</p>
+                  <button *ngIf="busquedaProducto || categoriaProductoSeleccionada!=='Todas' || soloProductosConStock || ordenarProductosCliente!=='disponibilidad'" type="button" class="mg-shop-clear" (click)="limpiarFiltrosProductosCliente()">Mostrar todos</button>
                 </div>
               </ng-template>
 
@@ -1300,6 +1321,14 @@ import {
                   [(ngModel)]="busquedaClasesPortal" autocomplete="off"
                   placeholder="Ej.: funcional, lunes, yoga..." aria-label="Buscar clases del gimnasio">
               </label>
+              <label class="mg-class-time-filter" for="mg-class-time">Horario
+                <select id="mg-class-time" [(ngModel)]="horarioClasesPortal" name="horarioClasesPortal">
+                  <option value="todos">Cualquier hora</option>
+                  <option value="manana">Mañana · antes de las 12</option>
+                  <option value="tarde">Tarde · 12 a 18</option>
+                  <option value="noche">Noche · desde las 18</option>
+                </select>
+              </label>
               <button *ngIf="clasesParaMiPortal" type="button" class="mg-class-only-match"
                 [class.active]="soloClasesAfinObjetivo" [attr.aria-pressed]="soloClasesAfinObjetivo"
                 (click)="soloClasesAfinObjetivo=!soloClasesAfinObjetivo">
@@ -1308,7 +1337,7 @@ import {
             </div>
             <div class="mg-class-results-info" role="status" *ngIf="clases.length">
               <span><b>{{clasesFiltradasPortal.length}}</b> {{clasesFiltradasPortal.length===1 ? 'clase encontrada' : 'clases encontradas'}} de {{clases.length}} registradas</span>
-              <button type="button" *ngIf="busquedaClasesPortal || soloClasesAfinObjetivo"
+              <button type="button" *ngIf="busquedaClasesPortal || soloClasesAfinObjetivo || horarioClasesPortal!=='todos'"
                 (click)="limpiarFiltrosClasesPortal()">Quitar filtros <span aria-hidden="true">×</span></button>
             </div>
 
@@ -2337,8 +2366,11 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   mostrarTodosProductosInicio=false;
   busquedaProducto='';
   categoriaProductoSeleccionada='Todas';
+  ordenarProductosCliente: 'disponibilidad'|'precio-asc'|'precio-desc'|'nombre' = 'disponibilidad';
+  soloProductosConStock=false;
   busquedaClasesPortal='';
   soloClasesAfinObjetivo=false;
+  horarioClasesPortal: 'todos'|'manana'|'tarde'|'noche'='todos';
   pedidoProducto:any=null;
   pedidoCantidad=1;
   pedidoProcesando=false;
@@ -3290,16 +3322,27 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   get reservasAsistidas():number{return this.reservas.filter(reservationAttended).length;}
   get reservasCanceladas():number{return this.reservas.filter(reservationCancelled).length;}
   get asistenciasMesActual():number{return attendanceThisMonth(this.asistencias).length;}
-  /** Búsqueda de clases del socio: filtra exclusivamente registros reales de Laravel. */
+  /** Clases del servidor filtradas y ordenadas por próxima fecha; no crea horarios. */
   get clasesFiltradasPortal():any[]{
     const q=this.normalizarTextoGym(this.busquedaClasesPortal);
     return this.clases.filter((c:any)=>{
       if(this.soloClasesAfinObjetivo && !this.claseAfinObjetivo(c))return false;
+      if(this.horarioClasesPortal!=='todos'){
+        const hora=Number(String(c?.hora_inicio||'').slice(0,2));
+        if(!Number.isInteger(hora)||hora<0||hora>23)return false;
+        if(this.horarioClasesPortal==='manana' && hora>=12)return false;
+        if(this.horarioClasesPortal==='tarde' && (hora<12||hora>=18))return false;
+        if(this.horarioClasesPortal==='noche' && hora<18)return false;
+      }
       if(!q)return true;
       return [
         c?.nombre,c?.descripcion,c?.dia_semana,c?.sala,
         this.nombrePersona(c?.entrenador)
       ].some(value=>this.normalizarTextoGym(value).includes(q));
+    }).sort((a:any,b:any)=>{
+      const fechaA=this.proximaFechaClaseISO(a),fechaB=this.proximaFechaClaseISO(b);
+      const diff=fechaA.localeCompare(fechaB);
+      return diff || String(a?.hora_inicio||'').localeCompare(String(b?.hora_inicio||''));
     });
   }
   get clasesParaMiPortal():number{
@@ -3308,6 +3351,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   limpiarFiltrosClasesPortal():void{
     this.busquedaClasesPortal='';
     this.soloClasesAfinObjetivo=false;
+    this.horarioClasesPortal='todos';
   }
 
   get categoriasProductoInicio():string[]{
@@ -3316,13 +3360,27 @@ export class UsuarioComponent implements OnInit, OnDestroy {
       .sort((a,b)=>a.localeCompare(b,'es'));
   }
   get productosInicioVisibles(): any[] {
-    const q=String(this.busquedaProducto||'').trim().toLocaleLowerCase('es');
+    const q=this.normalizarTextoGym(this.busquedaProducto);
     const categoria=this.categoriaProductoSeleccionada;
     return this.productosDisponibles.filter((p:any)=>
       (categoria==='Todas' || this.nombreCategoriaProductoInicio(p)===categoria) &&
-      (!q || String(p?.nombre_producto||'').toLocaleLowerCase('es').includes(q) ||
-      String(p?.descripcion||'').toLocaleLowerCase('es').includes(q) ||
-      this.nombreCategoriaProductoInicio(p).toLocaleLowerCase('es').includes(q)));
+      (!this.soloProductosConStock || (Number(p.stock)>0 && Number(p.precio_venta)>0)) &&
+      (!q || this.normalizarTextoGym(p?.nombre_producto).includes(q) ||
+      this.normalizarTextoGym(p?.descripcion).includes(q) ||
+      this.normalizarTextoGym(this.nombreCategoriaProductoInicio(p)).includes(q)))
+      .sort((a:any,b:any)=>{
+        if(this.ordenarProductosCliente==='precio-asc')return Number(a.precio_venta)-Number(b.precio_venta);
+        if(this.ordenarProductosCliente==='precio-desc')return Number(b.precio_venta)-Number(a.precio_venta);
+        if(this.ordenarProductosCliente==='nombre')return String(a.nombre_producto||'').localeCompare(String(b.nombre_producto||''),'es');
+        const disponible=(p:any)=>Number(p.stock)>0 && Number(p.precio_venta)>0 ? 1 : 0;
+        return disponible(b)-disponible(a);
+      });
+  }
+  limpiarFiltrosProductosCliente():void {
+    this.busquedaProducto='';
+    this.categoriaProductoSeleccionada='Todas';
+    this.soloProductosConStock=false;
+    this.ordenarProductosCliente='disponibilidad';
   }
 
   get cantidadMaximaPedido():number {
