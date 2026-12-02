@@ -887,7 +887,7 @@ import {
               <small>Se utilizarán para preparar tu rutina. Solo aparecerán ejercicios cuando el entrenador asigne un plan real a tu cuenta.</small>
             </div>
 
-            <div class="training-profile-actions">
+            <div class="training-profile-actions" *ngIf="!tieneRutinaAsignadaGym && !solicitudRutinaPendiente">
               <button type="button"
                       class="training-profile-primary"
                       (click)="tieneRutinaAsignadaGym ? abrirModulo('rutinas') : (solicitudRutinaPendiente ? abrirModulo('soporte') : solicitarRutinaConPerfil())"
@@ -899,13 +899,20 @@ import {
                 </div>
                 <em>→</em>
               </button>
-              <button type="button" class="training-profile-secondary" (click)="abrirModulo('soporte')">Consultar al gimnasio</button>
             </div>
 
             <p class="training-profile-note">
               Esta guía no reemplaza la rutina asignada por el entrenador. Cuando el personal registre tu plan, la sección Entrenar mostrará los ejercicios reales, sus series, repeticiones, carga y descansos.
             </p>
           </details>
+
+          <nav class="mg-training-quicklinks" *ngIf="membresiaActual && !sesionCasaActiva && !sesionCasaTerminada"
+               aria-label="Herramientas de acceso al gimnasio">
+            <button type="button" (click)="abrirModulo('club')">Credencial de acceso <span aria-hidden="true">→</span></button>
+            <button type="button" (click)="abrirModulo('asistencias')">Mis asistencias <span aria-hidden="true">→</span></button>
+            <button type="button" *ngIf="ultimoPagoCompletado"
+                    (click)="comprobante(ultimoPagoCompletado)">Último comprobante <span aria-hidden="true">→</span></button>
+          </nav>
 
           <div *ngIf="errorCasa" class="home-training-alert">{{errorCasa}}</div>
 
