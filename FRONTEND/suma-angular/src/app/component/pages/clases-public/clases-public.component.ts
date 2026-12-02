@@ -34,7 +34,9 @@ import { GymApiService } from '../../../core/services/gym-api.service';
       <main class="classes-main">
         <div class="classes-shell classes-content">
           <div class="title"><h1>MIS CLASES</h1></div>
-          <div class="class-grid">
+          <div *ngIf="cargando" class="classes-feedback" role="status">Consultando las clases del gimnasio...</div>
+          <div *ngIf="error" class="classes-feedback classes-error" role="alert">{{error}} <button type="button" (click)="cargarClases()">Volver a intentar</button></div>
+          <div class="class-grid" *ngIf="!cargando && !error && clases.length">
             <article *ngFor="let c of clases">
               <div class="class-image-wrap">
                 <img [src]="c.img" [alt]="c.nombre">
@@ -42,15 +44,21 @@ import { GymApiService } from '../../../core/services/gym-api.service';
 
               <div class="class-body">
                 <h2>{{c.nombre}}</h2>
-                <div class="class-price">S/ 60</div>
+                <div class="class-price">{{c.dia_semana}} · {{c.horario}} <span>· Cupo máximo: {{c.cupo_maximo}}</span></div>
+                <p class="class-membership-note">Reserva sujeta a disponibilidad y a una membresía vigente.</p>
 
                 <a
                   routerLink="/reservar"
-                  [queryParams]="c.id_clase ? { clase:c.id_clase } : { servicio:c.codigo_servicio || c.nombre }">
+                  [queryParams]="{ clase:c.id_clase }">
                   Reservar ahora
                 </a>
               </div>
             </article>
+          </div>
+          <div class="classes-feedback" *ngIf="!cargando && !error && !clases.length" role="status">
+            <h2>No hay clases publicadas por ahora</h2>
+            <p>Las clases aparecerán aquí cuando el administrador registre horarios activos.</p>
+            <button type="button" (click)="cargarClases()">Actualizar clases</button>
           </div>
         </div>
 
@@ -134,35 +142,9 @@ export class ClasesPublicComponent implements OnInit {
   mensajeChat = '';
   mensajesChat: Array<{tipo:'usuario'|'gym'; texto:string}> = [];
 
-  clases:any[]=[
-    {
-      id_clase:0,
-      codigo_servicio:'inicial',
-      nombre:'Entrenamiento inicial',
-      descripcion:'Aprende técnica, postura y una rutina segura para comenzar.',
-      nivel:'Principiante',
-      horario:'Según agenda',
-      img:'https://images.unsplash.com/photo-1534258936925-c58bed479fcb?auto=format&fit=crop&w=1000&q=88'
-    },
-    {
-      id_clase:0,
-      codigo_servicio:'fuerza',
-      nombre:'Fuerza y masa muscular',
-      descripcion:'Trabajo progresivo con cargas para mejorar fuerza e hipertrofia.',
-      nivel:'Intermedio',
-      horario:'Según agenda',
-      img:'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=1000&q=88'
-    },
-    {
-      id_clase:0,
-      codigo_servicio:'avanzado',
-      nombre:'Acondicionamiento avanzado',
-      descripcion:'Sesiones intensas orientadas a rendimiento y resistencia.',
-      nivel:'Avanzado',
-      horario:'Según agenda',
-      img:'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=1000&q=88'
-    }
-  ];
+  clases:any[] = [];
+  cargando=true;
+  error='';
 
   constructor(private api:GymApiService){}
 
@@ -182,33 +164,40 @@ export class ClasesPublicComponent implements OnInit {
     }, 450);
   }
 
-  ngOnInit():void{
+  ngOnInit():void {
     window.scrollTo({top:0,left:0,behavior:'auto'});
+    this.cargarClases();
+  }
 
+  cargarClases():void {
+    this.cargando=true;
+    this.error='';
     this.api.informacionGym().subscribe({
       next:(r:any)=>{
         const datos=Array.isArray(r?.clases)?r.clases:[];
-        if(!datos.length)return;
-
         const fotos=[
           'https://images.unsplash.com/photo-1534258936925-c58bed479fcb?auto=format&fit=crop&w=1000&q=88',
           'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=1000&q=88',
           'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=1000&q=88'
         ];
-
-        this.clases=datos.slice(0,3).map((c:any,index:number)=>({
-          id_clase:Number(c.id_clase||0),
-          codigo_servicio:'',
-          nombre:c.nombre||'Clase Mallqui Gym',
-          descripcion:c.descripcion||'Sesión programada de Mallqui Gym.',
-          nivel:c.entrenador?.especialidad||'Todos los niveles',
-          horario:[c.dia_semana,String(c.hora_inicio||'').slice(0,5)]
-            .filter(Boolean)
-            .join(' · '),
-          img:fotos[index%fotos.length]
-        }));
+        this.clases=datos
+          .filter((c:any)=>Number(c?.id_clase)>0 && String(c?.estado||'Activo').toLowerCase()==='activo')
+          .map((c:any,index:number)=>({
+            id_clase:Number(c.id_clase),
+            nombre:String(c.nombre||'Clase del gimnasio'),
+            descripcion:String(c.descripcion||'Clase programada por Mallqui Gym.'),
+            dia_semana:String(c.dia_semana||'Horario por confirmar'),
+            cupo_maximo:Number(c.cupo_maximo||0),
+            horario:[String(c.hora_inicio||'').slice(0,5),String(c.hora_fin||'').slice(0,5)].filter(Boolean).join(' – '),
+            img:fotos[index%fotos.length]
+          }));
+        this.cargando=false;
       },
-      error:()=>{}
+      error:()=>{
+        this.clases=[];
+        this.cargando=false;
+        this.error='No se pudieron cargar las clases reales de Mallqui Gym.';
+      }
     });
   }
 }
