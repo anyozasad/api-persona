@@ -1979,18 +1979,17 @@ import {
               <h2>{{nombreCorto}}</h2>
               <p>{{perfil?.correo || 'Cliente Mallqui Gym'}}</p>
               <span>{{perfil?.estado || 'Activo'}}</span>
-              <ul>
-                <li>✓ Acceso al portal del cliente</li>
-                <li>✓ Datos sincronizados con Laravel/MySQL</li>
-                <li>✓ Cuenta protegida con sesión autenticada</li>
-              </ul>
+              <div class="mg-profile-id-card">
+                <small>DOCUMENTO DE IDENTIDAD</small>
+                <strong>{{perfil?.dni || 'No registrado'}}</strong>
+                <p>Para cambiar el documento o el estado de la cuenta, consulta en recepción.</p>
+              </div>
             </aside>
 
             <article class="member-module-card profile-edit-card">
               <div class="card-title-block"><span>DATOS PERSONALES</span><h2>Actualizar información</h2><p>Modifica tus datos y guarda los cambios.</p></div>
               <form class="member-form profile-form-grid" (ngSubmit)="guardarPerfil()">
-                <label>DNI<input [value]="perfil.dni || ''" name="dni" disabled></label>
-                <label>Estado<input [value]="perfil.estado || 'Activo'" name="estadoCliente" disabled></label>
+                <p class="mg-profile-form-intro full">Modifica solo los campos que quieras actualizar. Tu documento y el estado de tu cuenta se gestionan en recepción.</p>
                 <label>Nombres<input [(ngModel)]="perfil.nombres" (ngModelChange)="perfilEnEdicion=true" name="nombres" required></label>
                 <label>Apellidos<input [(ngModel)]="perfil.apellidos" (ngModelChange)="perfilEnEdicion=true" name="apellidos" required></label>
                 <label>Correo<input type="email" [(ngModel)]="perfil.correo" (ngModelChange)="perfilEnEdicion=true" name="correo" required></label>
@@ -2005,15 +2004,23 @@ import {
                   </select>
                 </label>
                 <label class="full">Dirección<input [(ngModel)]="perfil.direccion" (ngModelChange)="perfilEnEdicion=true" name="direccion"></label>
-                <p class="full" *ngIf="perfilEnEdicion" role="status">Tienes cambios sin guardar. Pulsa «Guardar cambios» para registrarlos en MySQL.</p>
-                <button class="member-form-submit full" type="submit" [disabled]="guardandoPerfil">
-                  {{guardandoPerfil ? 'Guardando cambios...' : 'Guardar cambios'}} <span>→</span>
-                </button>
+                <div class="mg-profile-save-bar full" role="status">
+                  <p>{{perfilEnEdicion ? 'Tienes cambios pendientes de guardar.' : 'Tus datos se muestran tal como están registrados.'}}</p>
+                  <button class="member-form-submit" type="submit" [disabled]="guardandoPerfil || !perfilEnEdicion">
+                    {{guardandoPerfil ? 'Guardando datos…' : 'Guardar mis cambios'}} <span aria-hidden="true">→</span>
+                  </button>
+                </div>
               </form>
             </article>
           </section>
 
-          <section class="profile-security-grid">
+          <details class="mg-profile-security">
+            <summary class="mg-profile-security-summary">
+              <span class="mg-profile-security-icon" aria-hidden="true">♙</span>
+              <span class="mg-profile-security-intro"><small>SEGURIDAD</small><strong>Contraseña y sesiones</strong><em>Ábrelo cuando necesites cambiar tu contraseña o cerrar sesiones.</em></span>
+              <span class="mg-profile-security-chevron" aria-hidden="true">⌄</span>
+            </summary>
+            <section class="profile-security-grid">
             <article class="member-module-card">
               <div class="card-title-block"><span>SEGURIDAD</span><h2>Cambiar contraseña</h2><p>Actualiza tu contraseña desde tu cuenta.</p></div>
               <form class="member-form" (ngSubmit)="cambiarContrasenaCliente()">
@@ -2033,6 +2040,7 @@ import {
               <button class="member-danger-action" type="button" (click)="cerrarTodasSesiones()">Cerrar todas las sesiones</button>
             </article>
           </section>
+          </details>
         </section>
         <app-cliente-experiencia
           *ngIf="moduloActivo==='progreso' || moduloActivo==='calendario' || moduloActivo==='club' || moduloActivo==='avisos' || moduloActivo==='soporte'"
