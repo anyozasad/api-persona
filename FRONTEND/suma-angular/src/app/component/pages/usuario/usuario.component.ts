@@ -7,6 +7,7 @@ import { AuthService } from '../../../auth.service';
 import { GymApiService } from '../../../core/services/gym-api.service';
 import { ClienteExperienciaComponent } from './cliente-experiencia.component';
 import { ClienteHerramientasComponent } from './cliente-herramientas.component';
+import { PedidosClienteComponent } from './pedidos-cliente.component';
 import { code128DataUri, code128Svg } from '../../../shared/code128';
 import {
   activeClasses, activeRoutine, attendanceOpen, attendanceThisMonth, daysUntil,
@@ -19,8 +20,8 @@ import {
 @Component({
   selector: 'app-usuario',
   standalone: true,
-  imports: [CommonModule, FormsModule, ClienteExperienciaComponent, ClienteHerramientasComponent],
-  styleUrls: ['../mallqui-member.css', '../ui-readable.css', './usuario-productos.css', './usuario-clases.css', './usuario-perfil.css', './usuario-ux-claro.css', './usuario-ux-final.css', './usuario-ux-compacto.css', './usuario-rojo-ux.css', './usuario-paleta-carbon.css', './usuario-entrenamiento-profesional.css', './usuario-experiencia-final.css', './usuario-rutinas-claro.css', './usuario-interiores-premium.css'],
+  imports: [CommonModule, FormsModule, ClienteExperienciaComponent, ClienteHerramientasComponent, PedidosClienteComponent],
+  styleUrls: ['../mallqui-member.css', '../ui-readable.css', './usuario-productos.css', './usuario-clases.css', './usuario-perfil.css', './usuario-ux-claro.css', './usuario-ux-final.css', './usuario-ux-compacto.css', './usuario-rojo-ux.css', './usuario-paleta-carbon.css', './usuario-entrenamiento-profesional.css', './usuario-experiencia-final.css', './usuario-rutinas-claro.css', './usuario-interiores-premium.css', './usuario-cuenta-wix.css'],
   encapsulation: ViewEncapsulation.None,
   template: `
     <div class="member-page">
@@ -86,14 +87,16 @@ import {
             <button type="button" (click)="mobileMenuAbierto=false" aria-label="Cerrar menú">×</button>
           </div>
           <div class="member-mobile-menu-grid">
-            <button type="button" [class.active]="moduloActivo==='perfil'" [attr.aria-current]="moduloActivo==='perfil' ? 'page' : null" (click)="abrirModulo('perfil')"><i>♙</i><span>Mi perfil</span></button>
-            <button type="button" [class.active]="moduloActivo==='reservas'" [attr.aria-current]="moduloActivo==='reservas' ? 'page' : null" (click)="abrirModulo('reservas')"><i>◷</i><span>Mis reservas</span></button>
-            <button type="button" [class.active]="moduloActivo==='progreso'" [attr.aria-current]="moduloActivo==='progreso' ? 'page' : null" (click)="abrirModulo('progreso')"><i>◎</i><span>Mi progreso</span></button>
-            <button type="button" [class.active]="moduloActivo==='avisos'" [attr.aria-current]="moduloActivo==='avisos' ? 'page' : null" (click)="abrirModulo('avisos')"><i>●</i><span>Avisos</span></button>
+            <button type="button" [class.active]="moduloActivo==='pagos'" (click)="abrirModulo('pagos')"><i>▤</i><span>Mis suscripciones</span></button>
+            <button type="button" [class.active]="moduloActivo==='reservas'" (click)="abrirModulo('reservas')"><i>◷</i><span>Mis reservas</span></button>
+            <button type="button" [class.active]="moduloActivo==='perfil'" (click)="abrirModulo('perfil')"><i>♙</i><span>Ajustes de la cuenta</span></button>
+            <button type="button" [class.active]="moduloActivo==='pedidos'" (click)="abrirModulo('pedidos')"><i>▧</i><span>Mis pedidos</span></button>
           </div>
           <details class="member-mobile-more">
             <summary>Otras opciones de mi cuenta</summary>
             <div class="member-mobile-menu-grid">
+              <button type="button" [class.active]="moduloActivo==='progreso'" (click)="abrirModulo('progreso')"><i>◎</i><span>Mi progreso</span></button>
+              <button type="button" [class.active]="moduloActivo==='avisos'" (click)="abrirModulo('avisos')"><i>●</i><span>Avisos</span></button>
               <button type="button" [class.active]="moduloActivo==='productos'" [attr.aria-current]="moduloActivo==='productos' ? 'page' : null" (click)="abrirModulo('productos')"><i>▧</i><span>Productos</span></button>
               <button type="button" [class.active]="moduloActivo==='bienestar'" [attr.aria-current]="moduloActivo==='bienestar' ? 'page' : null" (click)="abrirModulo('bienestar')"><i>♡</i><span>Bienestar</span></button>
               <button type="button" [class.active]="moduloActivo==='calendario'" [attr.aria-current]="moduloActivo==='calendario' ? 'page' : null" (click)="abrirModulo('calendario')"><i>◫</i><span>Calendario</span></button>
@@ -138,6 +141,12 @@ import {
           </button>
         </div>
         <div *ngIf="toast" class="member-toast member-toast-success"><span aria-hidden="true">✓</span><b>{{toast}}</b></div>
+        <nav *ngIf="['pagos','reservas','perfil','pedidos'].includes(moduloActivo)" class="mg-account-tabs" aria-label="Apartados de mi cuenta">
+          <button type="button" [class.active]="moduloActivo==='pagos'" [attr.aria-current]="moduloActivo==='pagos' ? 'page' : null" (click)="abrirModulo('pagos')">Mis suscripciones</button>
+          <button type="button" [class.active]="moduloActivo==='reservas'" [attr.aria-current]="moduloActivo==='reservas' ? 'page' : null" (click)="abrirModulo('reservas')">Mis reservas</button>
+          <button type="button" [class.active]="moduloActivo==='perfil'" [attr.aria-current]="moduloActivo==='perfil' ? 'page' : null" (click)="abrirModulo('perfil')">Ajustes de la cuenta</button>
+          <button type="button" [class.active]="moduloActivo==='pedidos'" [attr.aria-current]="moduloActivo==='pedidos' ? 'page' : null" (click)="abrirModulo('pedidos')">Mis pedidos</button>
+        </nav>
         <!-- Diálogo fuera de las tarjetas animadas para evitar que se corte en la parte superior. -->
         <section *ngIf="reservaCancelacionPendiente" class="mg-booking-overlay"
           role="presentation" (keydown.escape)="cerrarCancelacionReserva()">
@@ -232,7 +241,7 @@ import {
                       <p>Tu solicitud fue recibida. El pago y la entrega se coordinan en recepción. Guarda el número de pedido para cualquier consulta.</p>
                       <div class="mallqui-order-buttons">
                         <button type="button" class="mallqui-order-cancel" (click)="cerrarPedidoProducto()">Cerrar</button>
-                        <button type="button" class="mallqui-order-confirm" (click)="cerrarPedidoProducto(); abrirModulo('soporte')">Consultar pedido en Ayuda</button>
+                        <button type="button" class="mallqui-order-confirm" (click)="cerrarPedidoProducto(); abrirModulo('pedidos')">Ver mis pedidos</button>
                       </div>
                     </div>
                   </ng-template>
@@ -247,6 +256,11 @@ import {
           </div>
           <button type="button" class="member-back-home" (click)="abrirModulo('inicio')"><span aria-hidden="true">←</span> Inicio</button>
         </section>
+
+        <app-pedidos-cliente *ngIf="moduloActivo==='pedidos'"
+          (verProductos)="abrirModulo('productos')"
+          (verAyuda)="abrirModulo('soporte')">
+        </app-pedidos-cliente>
 
         <section *ngIf="moduloActivo==='inicio'" class="member-dashboard mallqui-apex-home member-enter-up">
 
@@ -2079,7 +2093,7 @@ import {
         <button type="button" [class.active]="moduloActivo==='casa' || moduloActivo==='rutinas'" (click)="abrirModulo('casa')"><i>⚡</i><span>Entrenar</span></button>
         <button type="button" [class.active]="moduloActivo==='clases' || moduloActivo==='reservas' || moduloActivo==='calendario'" (click)="abrirModulo('clases')"><i>▣</i><span>Clases</span></button>
         <button type="button" [class.active]="moduloActivo==='pagos'" (click)="abrirModulo('pagos')"><i>▤</i><span>Membresía</span></button>
-        <button type="button" [class.active]="mobileMenuAbierto || ['perfil','progreso','avisos','asistencias','club','soporte'].includes(moduloActivo)" [attr.aria-expanded]="mobileMenuAbierto" aria-label="Abrir opciones de mi cuenta" (click)="mobileMenuAbierto=!mobileMenuAbierto"><i>♙</i><span>Cuenta</span></button>
+        <button type="button" [class.active]="mobileMenuAbierto || ['perfil','progreso','avisos','asistencias','club','soporte','pedidos','productos'].includes(moduloActivo)" [attr.aria-expanded]="mobileMenuAbierto" aria-label="Abrir opciones de mi cuenta" (click)="mobileMenuAbierto=!mobileMenuAbierto"><i>♙</i><span>Cuenta</span></button>
       </nav>
 
       <ng-template #cargandoTpl>
@@ -3133,7 +3147,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
       casa:'Entrenamiento en el gimnasio',rutinas:'Mis rutinas',clases:'Clases del gimnasio',productos:'Productos del gimnasio',bienestar:'Consejos para entrenar',
       reservas:'Mis reservas',asistencias:'Mis asistencias',progreso:'Mi progreso',
       calendario:'Mi calendario',club:'Acceso al gimnasio',avisos:'Avisos',pagos:'Membresía y pagos',
-      soporte:'Ayuda y soporte',perfil:'Mi perfil'
+      soporte:'Ayuda y soporte',perfil:'Mi perfil',pedidos:'Mis pedidos'
     };
     return titulos[this.moduloActivo] || 'Mi espacio';
   }
@@ -3150,7 +3164,8 @@ export class UsuarioComponent implements OnInit, OnDestroy {
       avisos:'Mensajes importantes del gimnasio y recordatorios.',
       pagos:'Revisa tu membresía, compras realizadas y boletas generadas.',
       soporte:'Escríbenos cuando necesites ayuda y revisa nuestras respuestas.',
-      perfil:'Actualiza tus datos y protege tu cuenta.'
+      perfil:'Actualiza tus datos y protege tu cuenta.',
+      pedidos:'Consulta los pedidos enviados a recepción y las compras efectivamente registradas.'
     };
     return textos[this.moduloActivo] || '';
   }
