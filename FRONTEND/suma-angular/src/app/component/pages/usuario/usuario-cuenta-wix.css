@@ -1,0 +1,66 @@
+/* Navegación funcional de cuenta. No modifica portada ni dashboard principal. */
+.member-page .mg-account-tabs{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  flex-wrap:wrap;
+  padding:18px 26px;
+  background:#0d1318;
+  border-bottom:1px solid #29343d;
+  margin:0;
+}
+.member-page .mg-account-tabs button{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:45px;
+  border:1px solid #33414b;
+  border-radius:11px;
+  padding:10px 20px;
+  background:#1b242b;
+  color:#cad3db;
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
+  font-size:13px;
+  line-height:1.4;
+  font-weight:750;
+  cursor:pointer;
+  transition:background .18s,border-color .18s,transform .18s,color .18s;
+}
+.member-page .mg-account-tabs button:hover{
+  border-color:#e74661;
+  background:#2b3039;
+  color:#fff;
+}
+.member-page .mg-account-tabs button.active{
+  background:#d4314b;
+  border-color:#ff6a7e;
+  color:#fff;
+  box-shadow:0 8px 26px #db2b4b29;
+}
+.member-page .mg-account-tabs button:focus-visible{
+  outline:3px solid #ff8395;
+  outline-offset:3px;
+}
+.member-page .member-mobile-menu-grid button.active{
+  border-color:#fa6478;
+}
+@media(max-width:700px){
+  .member-page .mg-account-tabs{
+    gap:7px;
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    padding:12px;
+  }
+  .member-page .mg-account-tabs button{
+    min-width:0;
+    min-height:48px;
+    padding:10px 9px;
+    font-size:12px;
+    text-align:center;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .member-page .mg-account-tabs button{transition:none}
+}

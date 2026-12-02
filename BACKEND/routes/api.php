@@ -184,6 +184,7 @@ Route::middleware(['auth:sanctum', 'rol:Cliente', 'auditoria'])->prefix('mi-cuen
     Route::get('/rutinas', [PortalClienteController::class, 'rutinas']);
     Route::get('/asistencias', [PortalClienteController::class, 'asistencias']);
     Route::get('/compras', [PortalClienteController::class, 'compras']);
+    Route::get('/pedidos', [PortalClienteController::class, 'pedidos']);
     Route::get('/productos', [PortalClienteController::class, 'productos']);
     Route::post('/productos/solicitar', [PortalClienteController::class, 'solicitarProducto']);
 

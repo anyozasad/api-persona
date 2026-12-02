@@ -1,4 +1,4 @@
-export const PORTAL_MODULES=['inicio','casa','rutinas','clases','reservas','calendario','asistencias','pagos','progreso','club','avisos','soporte','perfil','productos','bienestar'] as const;
+export const PORTAL_MODULES=['inicio','casa','rutinas','clases','reservas','calendario','asistencias','pagos','progreso','club','avisos','soporte','perfil','productos','bienestar','pedidos'] as const;
 export function normalizeText(value:any):string{return String(value??'').trim().replace(/\s+/g,' ');}
 export function normalizeStatus(value:any):string{return normalizeText(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();}
 export function parseLocalDate(value:any):Date|null{const raw=normalizeText(value);if(!raw)return null;let source=raw;if(/^\d{4}-\d{2}-\d{2}$/.test(raw))source=raw+'T00:00:00';else if(/^\d{4}-\d{2}-\d{2}\s\d{2}:\d{2}/.test(raw))source=raw.replace(' ','T');const d=new Date(source);return isNaN(d.getTime())?null:d;}
