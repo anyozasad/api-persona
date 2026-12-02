@@ -70,22 +70,23 @@ import { GymApiService } from '../../../core/services/gym-api.service';
               <p>¿Tienes alguna consulta sobre horarios, clases o reservas? Escríbenos y te ayudamos.</p>
             </div>
 
-            <form class="classes-contact-form" (submit)="$event.preventDefault()">
+            <form class="classes-contact-form" (submit)="enviarContacto($event)">
               <div class="form-row">
                 <label>Nombre *
-                  <input type="text">
+                  <input name="nombreClase" type="text" required>
                 </label>
                 <label>Apellido *
-                  <input type="text">
+                  <input name="apellidoClase" type="text" required>
                 </label>
               </div>
               <label>Email *
-                <input type="email">
+                <input name="correoClase" type="email" required>
               </label>
               <label>Mensaje
-                <textarea rows="4"></textarea>
+                <textarea name="mensajeClase" rows="4" required></textarea>
               </label>
-              <button type="submit">Enviar</button>
+              <button type="submit">Preparar correo de consulta</button>
+              <p *ngIf="mensajeContacto" class="classes-contact-feedback" role="status">{{mensajeContacto}}</p>
             </form>
           </div>
         </section>
@@ -95,7 +96,7 @@ import { GymApiService } from '../../../core/services/gym-api.service';
         <header class="classes-chat-header">
           <div>
             <strong>Mallqui Gym</strong>
-            <span><i></i> Te responderemos tan pronto como podamos.</span>
+            <span><i></i> Abrimos tu aplicación de correo para contactarnos.</span>
           </div>
           <button type="button" aria-label="Cerrar chat" (click)="chatAbierto=false">×</button>
         </header>
@@ -121,7 +122,7 @@ import { GymApiService } from '../../../core/services/gym-api.service';
             [(ngModel)]="mensajeChat"
             placeholder="Escribe tu mensaje..."
             autocomplete="off">
-          <button type="submit" aria-label="Enviar mensaje">➤</button>
+          <button type="submit" aria-label="Preparar correo con tu mensaje">➤</button>
         </form>
       </section>
 
@@ -145,23 +146,42 @@ export class ClasesPublicComponent implements OnInit {
   clases:any[] = [];
   cargando=true;
   error='';
+  correoGym='';
+  mensajeContacto='';
 
   constructor(private api:GymApiService){}
 
   enviarChat(event: Event): void {
     event.preventDefault();
-    const texto = this.mensajeChat.trim();
-    if (!texto) return;
+    const texto=this.mensajeChat.trim();
+    if(!texto)return;
+    if(!this.correoGym){
+      this.mensajeContacto='No hay correo configurado para el gimnasio. Consulta en recepción.';
+      return;
+    }
+    this.abrirCorreo('Consulta sobre clases',texto);
+    this.mensajesChat.push({tipo:'gym',texto:'Se preparó tu correo. Debes pulsar Enviar allí para comunicarte con el gimnasio.'});
+    this.mensajeChat='';
+  }
 
-    this.mensajesChat.push({ tipo: 'usuario', texto });
-    this.mensajeChat = '';
+  enviarContacto(event:Event):void {
+    event.preventDefault();
+    const form=event.target as HTMLFormElement;
+    if(!form.reportValidity())return;
+    if(!this.correoGym){
+      this.mensajeContacto='No hay un correo de contacto configurado.';
+      return;
+    }
+    const campo=(nombre:string)=>String((form.elements.namedItem(nombre) as HTMLInputElement | HTMLTextAreaElement | null)?.value||'').trim();
+    const nombre=[campo('nombreClase'),campo('apellidoClase')].filter(Boolean).join(' ');
+    const cuerpo='Nombre: '+nombre+'\nCorreo: '+campo('correoClase')+'\n\n'+campo('mensajeClase');
+    this.abrirCorreo('Consulta sobre clases de Mallqui Gym',cuerpo);
+    this.mensajeContacto='Se preparó el correo. Debes pulsar Enviar en tu aplicación para remitirlo.';
+  }
 
-    setTimeout(() => {
-      this.mensajesChat.push({
-        tipo: 'gym',
-        texto: 'Gracias por escribirnos. Hemos recibido tu mensaje y te responderemos lo antes posible.'
-      });
-    }, 450);
+  private abrirCorreo(asunto:string,cuerpo:string):void {
+    if(!this.correoGym)return;
+    window.location.href='mailto:'+this.correoGym+'?subject='+encodeURIComponent(asunto)+'&body='+encodeURIComponent(cuerpo);
   }
 
   ngOnInit():void {
@@ -174,6 +194,7 @@ export class ClasesPublicComponent implements OnInit {
     this.error='';
     this.api.informacionGym().subscribe({
       next:(r:any)=>{
+        this.correoGym=String(r?.correo||'').trim();
         const datos=Array.isArray(r?.clases)?r.clases:[];
         const fotos=[
           'https://images.unsplash.com/photo-1534258936925-c58bed479fcb?auto=format&fit=crop&w=1000&q=88',
