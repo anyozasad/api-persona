@@ -21,7 +21,7 @@ import {
   selector: 'app-usuario',
   standalone: true,
   imports: [CommonModule, FormsModule, ClienteExperienciaComponent, ClienteHerramientasComponent, PedidosClienteComponent],
-  styleUrls: ['../mallqui-member.css', '../ui-readable.css', './usuario-productos.css', './usuario-clases.css', './usuario-perfil.css', './usuario-ux-claro.css', './usuario-ux-final.css', './usuario-ux-compacto.css', './usuario-rojo-ux.css', './usuario-paleta-carbon.css', './usuario-entrenamiento-profesional.css', './usuario-experiencia-final.css', './usuario-rutinas-claro.css', './usuario-interiores-premium.css', './usuario-wix-refinado.css'],
+  styleUrls: ['../mallqui-member.css', '../ui-readable.css', './usuario-productos.css', './usuario-clases.css', './usuario-perfil.css', './usuario-ux-claro.css', './usuario-ux-final.css', './usuario-ux-compacto.css', './usuario-rojo-ux.css', './usuario-paleta-carbon.css', './usuario-entrenamiento-profesional.css', './usuario-experiencia-final.css', './usuario-rutinas-claro.css', './usuario-interiores-premium.css', './usuario-wix-refinado.css', './usuario-wix-flujos.css'],
   encapsulation: ViewEncapsulation.None,
   template: `
     <div class="member-page" [class.wix-reference-interior]="['productos','pagos','soporte','calendario'].includes(moduloActivo)">
@@ -1768,8 +1768,8 @@ import {
           <div class="member-module-hero hero-photo hero-photo-pagos">
             <div>
               <span>MEMBRESÍA</span>
-              <h1>Mi membresía y pagos</h1>
-              <p>Primero elige un plan disponible. Después registra el pago y consulta tu comprobante aquí mismo.</p>
+              <h1>{{pestanaMembresia==='suscripciones' ? 'Mis suscripciones' : (pestanaMembresia==='planes' ? 'Planes y precios' : 'Mis pagos y boletas')}}</h1>
+              <p>{{pestanaMembresia==='suscripciones' ? 'Consulta los detalles y la vigencia de tu membresía.' : (pestanaMembresia==='planes' ? 'Elige tu mensualidad. Revisa el precio y registra el pago para verificación.' : 'Revisa los movimientos guardados en tu cuenta y descarga tus comprobantes confirmados.')}}</p>
             </div>
             <button type="button" class="module-refresh-btn" (click)="sincronizarDatosCliente()" [disabled]="actualizandoModulo">
               {{actualizandoModulo ? 'Actualizando...' : '↻ Actualizar'}}
@@ -2206,7 +2206,7 @@ import {
         <!-- Herramientas opcionales: se mantienen disponibles pero no saturan
              el formulario principal ni la navegación del socio. -->
         <details class="member-tools-disclosure"
-          *ngIf="['clases','reservas','asistencias','pagos','perfil'].includes(moduloActivo)">
+          *ngIf="['clases','reservas','asistencias','perfil'].includes(moduloActivo) || (moduloActivo==='pagos' && pestanaMembresia==='pagos')">
           <summary>
             <span class="member-tools-summary-icon" aria-hidden="true">+</span>
             <span><b>{{moduloActivo==='pagos' ? 'Filtros y exportación de pagos' : 'Herramientas adicionales'}}</b><small>{{moduloActivo==='pagos' ? 'Consulta o descarga tus movimientos cuando lo necesites' : 'Filtros, consultas y exportación de tus registros'}}</small></span>
