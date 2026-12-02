@@ -103,6 +103,25 @@ describe('Portal del cliente - sincronización real con MySQL', () => {
     expect(component.clases).toBe(originales);
   });
 
+  it('filtra clases por día real, ordena por nombre y limpia filtros en un único buscador', () => {
+    component.clases = [
+      {id_clase:8,nombre:'Yoga',dia_semana:'Lunes',hora_inicio:'18:00',hora_fin:'19:00'},
+      {id_clase:9,nombre:'Acondicionamiento avanzado',dia_semana:'Viernes',hora_inicio:'19:00',hora_fin:'20:00'},
+      {id_clase:10,nombre:'Entrenamiento inicial',dia_semana:'Lunes',hora_inicio:'08:00',hora_fin:'09:00'}
+    ];
+    expect(component.diasDisponiblesClasesPortal).toEqual(['Lunes','Viernes']);
+    component.diaClasesPortal = 'Viernes';
+    expect(component.clasesFiltradasPortal.map(c=>c.id_clase)).toEqual([9]);
+    component.diaClasesPortal = 'todos';
+    component.ordenClasesPortal = 'nombre';
+    expect(component.clasesFiltradasPortal.map(c=>c.id_clase)).toEqual([9,10,8]);
+
+    component.limpiarFiltrosClasesPortal();
+    expect(component.diaClasesPortal).toBe('todos');
+    expect(component.ordenClasesPortal).toBe('fecha');
+    expect(component.clasesFiltradasPortal).toHaveSize(3);
+  });
+
   it('ordena el catálogo real por precio y permite mostrar solo productos con stock', () => {
     const originales=[
       {id_producto:11,nombre_producto:'Agua',descripcion:'Bebida',stock:0,precio_venta:3},
