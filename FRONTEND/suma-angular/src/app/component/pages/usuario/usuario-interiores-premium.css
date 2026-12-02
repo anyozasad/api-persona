@@ -181,11 +181,11 @@
 .member-page .member-shop-page .mg-shop-search{
   padding:20px clamp(19px,2.5vw,34px) 10px!important;
 }
-.member-page .member-shop-page .mg-shop-search label{
+.member-page .member-shop-page .mg-shop-search>label{
   display:block;margin-bottom:9px!important;
   color:#f3f7f9!important;font-weight:790!important;
 }
-.member-page .member-shop-page .mg-shop-search input{
+.member-page .member-shop-page .mg-shop-search>input{
   width:100%!important;min-height:51px!important;
   padding:12px 18px!important;
   background:#0c1823!important;color:white!important;
@@ -193,7 +193,7 @@
   border-radius:12px!important;
   font-size:14px!important;
 }
-.member-page .member-shop-page .mg-shop-search input:focus{
+.member-page .member-shop-page .mg-shop-search>input:focus{
   border-color:#ff7d90!important;
   box-shadow:0 0 0 4px #f0445e22!important;outline:none!important;
 }
@@ -3014,3 +3014,227 @@
 .member-page .mg-calendar-retry:hover{background:#253d4c}
 @media(max-width:530px){.member-page .mg-calendar-choices{grid-template-columns:1fr}.member-page .mg-booking-calendar{padding:17px}.member-page .mg-calendar-choices button{min-height:65px}}
 @media(prefers-reduced-motion:reduce){.member-page .mg-calendar-choices button{transition:none}}
+
+/* Corrección de UX 02-12: solo el buscador ocupa ancho total.
+   Checkbox y ordenación son controles compactos, nunca tarjetas gigantes. */
+.member-page .member-shop-page .mg-shop-search{
+  padding:17px 22px 10px!important;
+  max-width:100%!important;
+}
+.member-page .member-shop-page .mg-shop-search>input{
+  box-sizing:border-box!important;
+  display:block!important;
+  width:100%!important;
+  height:48px!important;
+  font-size:14px!important;
+}
+.member-page .member-shop-page .mg-shop-utility{
+  box-sizing:border-box!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  flex-wrap:wrap!important;
+  width:100%!important;
+  min-height:0!important;
+  gap:10px 18px!important;
+  padding:0 22px 16px!important;
+}
+.member-page .member-shop-page .mg-shop-utility>.mg-shop-stock-only{
+  display:inline-flex!important;
+  flex:0 0 auto!important;
+  width:auto!important;
+  max-width:100%!important;
+  min-height:42px!important;
+  margin:0!important;
+  padding:9px 13px!important;
+  gap:10px!important;
+  cursor:pointer;
+}
+.member-page .member-shop-page .mg-shop-stock-only>input[type="checkbox"]{
+  appearance:auto!important;
+  box-sizing:border-box!important;
+  width:18px!important;
+  min-width:18px!important;
+  max-width:18px!important;
+  height:18px!important;
+  min-height:18px!important;
+  max-height:18px!important;
+  margin:0!important;
+  padding:0!important;
+  flex:0 0 18px!important;
+  accent-color:#f0445e!important;
+}
+.member-page .member-shop-page .mg-shop-stock-only>span{
+  display:inline!important;
+  margin:0!important;
+  font-size:13px!important;
+  font-weight:750!important;
+  white-space:nowrap;
+}
+.member-page .member-shop-page .mg-shop-utility>.mg-shop-sort-label{
+  display:inline-flex!important;
+  flex:0 0 auto!important;
+  width:auto!important;
+  max-width:100%!important;
+  align-items:center!important;
+  margin:0!important;
+  gap:9px!important;
+  font-size:13px!important;
+}
+.member-page .member-shop-page .mg-shop-sort-label select{
+  width:auto!important;
+  min-width:152px!important;
+  height:42px!important;
+  font-size:13px!important;
+}
+.member-page .member-shop-page .mg-shop-result-count{
+  margin-left:auto!important;
+  padding:0!important;
+  white-space:nowrap;
+  font-size:13px!important;
+}
+.member-page .member-shop-page .mg-shop-utility>.mg-shop-reset{
+  flex:0 0 auto!important;
+  margin:0!important;
+}
+.member-page .member-shop-page .mg-shop-categories{
+  border-top:1px solid #304452!important;
+  padding:14px 22px!important;
+}
+
+/* Entrenar: el objetivo guardado se explica una vez, no con
+   fotografías de ejercicios inventados ni un segundo dashboard. */
+.member-page .module-training-v34 .mg-training-profile-summary{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  margin:15px 0 18px;
+  padding:18px 20px;
+  border:1px solid #425765;
+  border-radius:13px;
+  background:#192b38;
+  color:#f4f7f9;
+}
+.member-page .module-training-v34 .mg-training-profile-summary>span{
+  color:#fc7189;
+  font-size:11px;
+  font-weight:850;
+  letter-spacing:1.1px;
+}
+.member-page .module-training-v34 .mg-training-profile-summary p{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:7px;
+  margin:0;
+  font-size:15px;
+  line-height:1.5;
+}
+.member-page .module-training-v34 .mg-training-profile-summary p strong{
+  color:#fca3b0;
+}
+.member-page .module-training-v34 .mg-training-profile-summary p b{
+  margin:0 6px;
+  color:#8095a3;
+}
+.member-page .module-training-v34 .mg-training-profile-summary small{
+  color:#c1d0da;
+  font-size:13px;
+  line-height:1.6;
+}
+
+/* Ayuda: selector de tema más corto. Mantener el formulario y
+   la bandeja de respuestas existentes, no repetir botones de navegación. */
+.member-page app-cliente-experiencia .support-quick-help{
+  padding:20px 23px!important;
+}
+.member-page app-cliente-experiencia .support-quick-grid{
+  gap:9px!important;
+  margin-top:12px!important;
+}
+.member-page app-cliente-experiencia .support-quick-grid>button{
+  min-height:68px!important;
+  padding:11px 14px!important;
+}
+.member-page app-cliente-experiencia .support-quick-grid button small{
+  font-size:12px!important;
+  line-height:1.4!important;
+}
+.member-page app-cliente-experiencia .support-workspace{
+  gap:16px!important;
+}
+.member-page app-cliente-experiencia .support-compose-card,
+.member-page app-cliente-experiencia .support-tracking-card{
+  padding:22px!important;
+}
+@media(max-width:750px){
+  .member-page .member-shop-page .mg-shop-utility{
+    padding:0 15px 15px!important;
+    gap:9px!important;
+  }
+  .member-page .member-shop-page .mg-shop-result-count{
+    flex:0 0 100%!important;
+    margin-left:0!important;
+  }
+  .member-page .member-shop-page .mg-shop-search{
+    padding:16px 15px 10px!important;
+  }
+  .member-page .module-training-v34 .mg-training-profile-summary p{
+    align-items:flex-start;
+  }
+  .member-page app-cliente-experiencia .support-quick-help{
+    padding:15px!important;
+  }
+}
+
+
+/* Accesos únicos del socio: no repetir membresía, rutina ni el recorrido. */
+.member-page .module-training-v34 .mg-training-quicklinks{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  flex-wrap:wrap;
+  margin:16px max(28px,2.2vw) 20px;
+  padding:12px 0;
+  border-top:1px solid #354957;
+  border-bottom:1px solid #354957;
+}
+.member-page .module-training-v34 .mg-training-quicklinks button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:13px;
+  min-height:45px;
+  padding:11px 16px;
+  color:#f3f6f8;
+  font-size:13px;
+  font-weight:800;
+  border:1px solid #405a69;
+  background:#1b303e;
+  border-radius:11px;
+  cursor:pointer;
+  transition:background .17s,border-color .17s;
+}
+.member-page .module-training-v34 .mg-training-quicklinks button:hover{
+  background:#294556;
+  border-color:#fa748a;
+}
+.member-page .module-training-v34 .mg-training-quicklinks button:focus-visible{
+  outline:3px solid #fa899c;
+  outline-offset:2px;
+}
+.member-page .module-training-v34 .mg-training-quicklinks button span{
+  color:#ff738b;
+}
+.member-page .module-training-v34 .training-profile-actions{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+}
+@media(max-width:650px){
+  .member-page .module-training-v34 .mg-training-quicklinks{
+    margin:12px 14px 20px;
+  }
+  .member-page .module-training-v34 .mg-training-quicklinks button{
+    flex:1 1 150px;
+  }
+}
