@@ -507,6 +507,84 @@ class PortalClienteController extends Controller
         ], 201);
     }
 
+    /**
+     * Carrito del socio: una sola solicitud para recepción.
+     * TODOS los precios y cupos de inventario se revalidan desde MySQL.
+     * Este registro NO es una venta ni un pago aprobado.
+     */
+    public function solicitarCarrito(Request $request)
+    {
+        $cliente = $this->clienteDelUsuario($request);
+        $datos = $request->validate([
+            'items' => 'required|array|min:1|max:15',
+            'items.*.id_producto' => 'required|integer|min:1|distinct',
+            'items.*.cantidad' => 'required|integer|min:1|max:10',
+        ]);
+
+        return DB::transaction(function () use ($request, $cliente, $datos) {
+            // Actualizar precios/stock desde servidor, nunca confiar en Angular.
+            $catalogo = collect($this->productos($request)->getData(true))
+                ->keyBy(fn ($p) => (int) ($p['id_producto'] ?? 0));
+            $detalle = [];
+            $total = 0.0;
+            foreach ($datos['items'] as $item) {
+                $id = (int) $item['id_producto'];
+                $cantidad = (int) $item['cantidad'];
+                $producto = $catalogo->get($id);
+                if (!$producto) {
+                    throw ValidationException::withMessages([
+                        'items' => ['Uno de los productos ya no está publicado. Actualiza el carrito.'],
+                    ]);
+                }
+                $stock = (int) ($producto['stock'] ?? 0);
+                $precio = (float) ($producto['precio_venta'] ?? 0);
+                if ($stock < $cantidad || $precio <= 0) {
+                    throw ValidationException::withMessages([
+                        'items' => ['No hay stock suficiente o precio válido para '.(string) ($producto['nombre_producto'] ?? 'un producto').'.'],
+                    ]);
+                }
+                $subtotal = round($cantidad * $precio, 2);
+                $total = round($total + $subtotal, 2);
+                $detalle[] = [
+                    'id_producto' => $id,
+                    'nombre_producto' => (string) $producto['nombre_producto'],
+                    'cantidad' => $cantidad,
+                    'precio_unitario' => $precio,
+                    'subtotal' => $subtotal,
+                ];
+            }
+
+            $lineas = array_map(
+                fn ($p) => '#'.$p['id_producto'].' '.$p['nombre_producto'].' · '
+                    .$p['cantidad'].' x S/ '.number_format($p['precio_unitario'], 2, '.', '')
+                    .' = S/ '.number_format($p['subtotal'], 2, '.', ''),
+                $detalle
+            );
+            $solicitud = SolicitudSoporte::create([
+                'id_cliente' => $cliente->id_cliente,
+                // Se mantiene el prefijo que consulta Mis pedidos y el dashboard de atención.
+                'asunto' => 'Pedido de producto #0 - Carrito de '.count($detalle).' productos',
+                'mensaje' => "PEDIDO DE CARRITO A RECEPCIÓN\n"
+                    .implode("\n", $lineas)."\n"
+                    .'Cantidad: '.array_sum(array_column($detalle, 'cantidad'))."\n"
+                    .'Total referencial: S/ '.number_format($total, 2, '.', '')."\n"
+                    .'PENDIENTE de confirmación, cobro y entrega por recepción. '
+                    .'No se ha cobrado ni descontado inventario automáticamente.',
+                'estado' => 'Pendiente',
+                'fecha' => now(),
+            ]);
+
+            return response()->json([
+                'mensaje' => 'Carrito registrado en recepción. No se ha realizado ningún cobro.',
+                'id_pedido' => $solicitud->id_soporte,
+                'estado' => 'Pendiente',
+                'items' => $detalle,
+                'cantidad' => array_sum(array_column($detalle, 'cantidad')),
+                'total_referencial' => $total,
+            ], 201);
+        });
+    }
+
     public function entrenamientoCasa(Request $request)
     {
         $cliente = $this->clienteDelUsuario($request);
