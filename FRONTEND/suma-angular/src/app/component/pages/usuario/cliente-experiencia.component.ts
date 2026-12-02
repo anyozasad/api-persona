@@ -686,13 +686,20 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
                 <button type="button" (click)="cargarSoporte()" [disabled]="cargando" aria-label="Actualizar mis consultas" title="Actualizar consultas">↻</button>
               </div>
 
-              <div class="support-status-legend">
-                <span><i class="pending"></i>Pendiente</span>
-                <span><i class="answered"></i>Respondida</span>
+              <div class="mg-support-history-toolbar" aria-label="Filtrar consultas guardadas">
+                <div class="mg-support-history-tabs" role="group" aria-label="Estado de las consultas">
+                  <button type="button" [class.active]="filtroConsultas==='todas'"
+                    [attr.aria-pressed]="filtroConsultas==='todas'"
+                    (click)="filtroConsultas='todas'">Todas <b>{{soporte.length}}</b></button>
+                  <button type="button" [class.active]="filtroConsultas==='pendientes'"
+                    [attr.aria-pressed]="filtroConsultas==='pendientes'"
+                    (click)="filtroConsultas='pendientes'">Por responder <b>{{soportePendientes}}</b></button>
+                </div>
+                <span>{{soporteRespondidos}} respondidas</span>
               </div>
 
-              <div class="client-support-list support-list-v2">
-                <article *ngFor="let s of soporte" [class.support-answered]="s.estado!=='Pendiente' || !!s.respuesta">
+              <div class="client-support-list support-list-v2" aria-live="polite">
+                <article *ngFor="let s of consultasVisibles" [class.support-answered]="s.estado!=='Pendiente' || !!s.respuesta">
                   <div class="support-item-top">
                     <span [class.done]="s.estado!=='Pendiente' || !!s.respuesta">{{s.respuesta ? 'Respondida' : s.estado}}</span>
                     <small>{{fecha(s.fecha)}}</small>
@@ -720,9 +727,12 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
                   </div>
                 </article>
 
-                <div class="client-empty-block support-empty-v2" *ngIf="!soporte.length">
-                  <span>?</span><b>Aún no tienes consultas</b>
-                  <p>Selecciona una categoría y envía tu primera consulta al personal de Mallqui Gym.</p>
+                <div class="client-empty-block support-empty-v2" *ngIf="!consultasVisibles.length">
+                  <span>{{filtroConsultas==='pendientes' ? '✓' : '?'}}</span>
+                  <b>{{filtroConsultas==='pendientes' ? 'No tienes consultas pendientes' : 'Aún no tienes consultas'}}</b>
+                  <p>{{filtroConsultas==='pendientes' ? 'Las consultas respondidas permanecen guardadas en el historial.' : 'Elige un tema, escribe tu mensaje y envíalo al gimnasio.'}}</p>
+                  <button type="button" *ngIf="filtroConsultas==='pendientes'" class="mg-support-show-all"
+                    (click)="filtroConsultas='todas'">Ver todas las consultas</button>
                 </div>
               </div>
             </article>
@@ -1169,6 +1179,7 @@ export class ClienteExperienciaComponent implements OnInit, OnChanges, OnDestroy
   historial: any = null;
   historialTab: 'casa' | 'gym' | 'reservas' | 'pagos' = 'casa';
   soporte: any[] = [];
+  filtroConsultas: 'todas'|'pendientes' = 'todas';
   soporteForm = { asunto: '', mensaje: '' };
   enviandoSoporte = false;
   categoriaSoporte = '';
@@ -1694,6 +1705,11 @@ export class ClienteExperienciaComponent implements OnInit, OnChanges, OnDestroy
 
   get soporteRespondidos(): number {
     return (this.soporte || []).filter((s: any) => Boolean(s?.respuesta) || String(s?.estado || '').toLowerCase() !== 'pendiente').length;
+  }
+  get consultasVisibles():any[]{
+    return this.filtroConsultas==='pendientes'
+      ? (this.soporte||[]).filter((s:any)=>String(s?.estado||'').toLowerCase()==='pendiente' && !s?.respuesta)
+      : (this.soporte||[]);
   }
 
   esSolicitudRutina(s: any): boolean {
