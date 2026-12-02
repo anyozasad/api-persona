@@ -359,6 +359,15 @@ class ComunicacionClienteAdminFlowTest extends TestCase
         $this->assertSame(4, (int) DB::table('productos')->where('id_producto', 9802)->value('stock'));
 
         // Un carrito enviado aparece en el historial propio del socio.
+        // El entorno aislado no tiene compras; incluir la tabla mínima para
+        // comprobar la lectura de pedidos sin inventar ventas registradas.
+        if (!Schema::hasTable('ventas')) {
+            Schema::create('ventas', function (Blueprint $table) {
+                $table->id('id_venta');
+                $table->unsignedBigInteger('id_cliente');
+                $table->dateTime('fecha_venta')->nullable();
+            });
+        }
         $this->getJson('/api/mi-cuenta/pedidos')->assertOk()
             ->assertJsonPath('solicitudes.0.id_pedido', $id)
             ->assertJsonPath('solicitudes.0.total_referencial', 55);
