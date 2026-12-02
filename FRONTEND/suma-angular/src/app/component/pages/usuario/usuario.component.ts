@@ -2130,9 +2130,13 @@ import {
                     <option value="Otro">Otro</option>
                   </select>
                 </label>
-                <label class="full">Dirección<input [(ngModel)]="perfil.direccion" (ngModelChange)="perfilEnEdicion=true" name="direccion"></label>
+                <label class="full">Mi dirección de contacto<input [(ngModel)]="perfil.direccion" (ngModelChange)="perfilEnEdicion=true" name="direccion"></label>
                 <div class="mg-profile-save-bar full" role="status">
                   <p>{{perfilEnEdicion ? 'Tienes cambios pendientes de guardar.' : 'Tus datos se muestran tal como están registrados.'}}</p>
+                  <button *ngIf="perfilEnEdicion" class="mg-profile-discard" type="button"
+                    [disabled]="guardandoPerfil || descartandoPerfil" (click)="descartarCambiosPerfil()">
+                    {{descartandoPerfil ? 'Restaurando…' : 'Descartar cambios'}}
+                  </button>
                   <button class="member-form-submit" type="submit" [disabled]="guardandoPerfil || !perfilEnEdicion">
                     {{guardandoPerfil ? 'Guardando datos…' : 'Guardar mis cambios'}} <span aria-hidden="true">→</span>
                   </button>
@@ -2140,6 +2144,21 @@ import {
               </form>
             </article>
           </section>
+
+          <details class="mg-profile-wallet">
+            <summary><span><i aria-hidden="true">▤</i> Mis pagos y métodos utilizados</span>
+              <small>Historial real de pagos registrados por el gimnasio</small></summary>
+            <div class="mg-profile-wallet-content">
+              <p>Consulta los pagos y su estado en MySQL. Mallqui Gym no almacena tarjetas bancarias en esta cuenta ni realiza cargos desde esta pantalla.</p>
+              <article *ngFor="let p of pagos | slice:0:6">
+                <div><strong>{{p.metodo_pago || 'Pago registrado'}}</strong>
+                  <small>{{fecha(p.fecha_pago)}} · {{p.estado_pago==='Completado' ? 'Confirmado' : (p.estado_pago==='Pendiente' ? 'En verificación' : p.estado_pago)}}</small></div>
+                <b>S/ {{p.monto | number:'1.2-2'}}</b>
+              </article>
+              <p *ngIf="!pagos.length">No tienes pagos registrados. Elige un plan desde Membresía para comenzar.</p>
+              <button type="button" (click)="abrirModulo('pagos')">Consultar membresía y comprobantes <span aria-hidden="true">→</span></button>
+            </div>
+          </details>
 
           <details class="mg-profile-security">
             <summary class="mg-profile-security-summary">
@@ -2539,6 +2558,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   erroresDetallePortal: Record<string,{http:number}>={};
   guardandoPreferenciaEntrenamiento=false;
   guardandoPerfil=false;
+  descartandoPerfil=false;
   perfilEnEdicion=false;
   guardandoContrasena=false;
   guardandoSerieGym=false;
@@ -4775,6 +4795,25 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   ocultarImagenEjercicio(event:any):void{
     const img=event?.target as HTMLImageElement;
     if(img)img.style.display='none';
+  }
+
+  descartarCambiosPerfil():void{
+    if(!this.perfilEnEdicion || this.guardandoPerfil || this.descartandoPerfil)return;
+    this.descartandoPerfil=true;
+    this.error='';
+    // Releer solo la cuenta del socio, sin cambiar su sesión ni otros módulos.
+    this.api.perfilCliente().subscribe({
+      next:datos=>{
+        this.perfil=this.normalizarPerfil(datos);
+        this.perfilEnEdicion=false;
+        this.descartandoPerfil=false;
+        this.ok('Se descartaron los cambios sin guardar.');
+      },
+      error:e=>{
+        this.descartandoPerfil=false;
+        this.error='No se pudo recuperar tu información guardada: '+this.errorApi(e);
+      }
+    });
   }
 
   guardarPerfil(){
