@@ -251,6 +251,31 @@ describe('Portal del cliente - sincronización real con MySQL', () => {
     }
   });
 
+  it('Mis rutinas guía al socio a elegir el objetivo antes de solicitar un plan', () => {
+    component.membresiaActual={id_cliente_membresia:8,estado:'Activo'};
+    const nav=spyOn(component,'abrirModulo').and.stub();
+    const mostrar=spyOn(component,'mostrarFormularioRutina').and.stub();
+    jasmine.clock().install();
+    try{
+      component.prepararNuevaRutinaCliente();
+      expect(nav).toHaveBeenCalledWith('casa');
+      expect(api.crearSoporteCliente).not.toHaveBeenCalled();
+      jasmine.clock().tick(1);
+      expect(mostrar).toHaveBeenCalled();
+      expect(api.crearSoporteCliente).not.toHaveBeenCalled();
+    }finally{
+      jasmine.clock().uninstall();
+    }
+  });
+
+  it('Mis rutinas abre planes si no hay membresía y no crea solicitudes falsas', () => {
+    component.membresiaActual=null;
+    spyOn(component,'abrirModulo').and.stub();
+    component.prepararNuevaRutinaCliente();
+    expect(component.abrirModulo).toHaveBeenCalledWith('pagos');
+    expect(api.crearSoporteCliente).not.toHaveBeenCalled();
+  });
+
   it('cambiar el objetivo dentro de Entrenar guarda en Laravel sin sacarlo de la pantalla', () => {
     component.moduloActivo='casa';
     api.actualizarPerfilCliente.and.returnValue(of({
