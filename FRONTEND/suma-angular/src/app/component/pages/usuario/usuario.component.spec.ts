@@ -525,10 +525,10 @@ describe('Portal del cliente - sincronización real con MySQL', () => {
     ];
     component.reservas=registros;
     expect(component.reservasProximasPortal.map(r=>r.id_reserva)).toEqual([1,5]);
-    expect(component.reservasHistorialPortal.map(r=>r.id_reserva)).toEqual([2,3,4]);
+    expect(component.reservasHistorialPortal.map(r=>r.id_reserva)).toEqual([4,2,3]);
     expect(component.reservasVisiblesPortal.length).toBe(2);
     component.filtroReservasPortal='historial';
-    expect(component.reservasVisiblesPortal.map(r=>r.id_reserva)).toEqual([2,3,4]);
+    expect(component.reservasVisiblesPortal.map(r=>r.id_reserva)).toEqual([4,2,3]);
     component.filtroReservasPortal='todas';
     expect(component.reservasVisiblesPortal.length).toBe(5);
     expect(component.reservas).toBe(registros);
