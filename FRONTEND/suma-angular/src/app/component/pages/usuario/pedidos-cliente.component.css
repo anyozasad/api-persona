@@ -50,3 +50,52 @@
 @media(max-width:960px){.mg-orders-hero{grid-template-columns:1fr}.mg-orders-summary{grid-template-columns:repeat(3,minmax(0,1fr))}.mg-orders-summary div{display:grid;gap:8px}.mg-orders-summary small{font-size:10px}}
 @media(max-width:640px){.mg-orders{padding:0 12px 25px}.mg-orders-hero{padding:25px 19px;gap:18px}.mg-orders-summary{grid-template-columns:1fr}.mg-orders-summary div{display:flex}.mg-orders-heading{align-items:start;flex-direction:column}.mg-orders-heading h2{font-size:23px}.mg-orders-card{padding:16px;align-items:start;gap:11px;flex-wrap:wrap}.mg-orders-card-icon{flex-basis:40px;height:40px;font-size:22px}.mg-orders-card-action{margin-left:auto}.mg-orders-card h3{font-size:17px}}
 @media(prefers-reduced-motion:reduce){.mg-orders button{transition:none}}
+
+
+
+/* Mallqui Gym · mejora incremental de Mis pedidos, manteniendo su flujo real. */
+.mg-orders{background:#0a151d;color:#f4f7fa}
+.mg-orders-hero{
+  min-height:0;gap:clamp(18px,3vw,35px);
+  padding:clamp(25px,3.3vw,47px)!important;
+  background:radial-gradient(circle at 88% 4%,#f0445e24,transparent 39%),
+             linear-gradient(115deg,#182530,#101b25)!important;
+  border-color:#3b4e5c!important;border-radius:18px!important;
+}
+.mg-orders-intro h1{
+  font-size:clamp(36px,4.2vw,58px)!important;
+  margin:12px 0!important;letter-spacing:-1.7px!important;
+}
+.mg-orders-intro p{line-height:1.6!important;color:#c3d0d9!important}
+.mg-orders-refresh{min-height:48px!important;border-radius:10px!important}
+.mg-orders-summary{gap:10px!important}
+.mg-orders-summary div{
+  min-height:78px!important;border-color:#50606c!important;
+  border-radius:12px!important;padding:13px 17px!important;
+  background:#ffffff0b!important;
+}
+.mg-orders-summary b{font-size:27px!important}
+.mg-orders-workspace{padding-top:27px!important}
+.mg-orders-tabs button{
+  min-height:47px!important;border-radius:10px!important;
+  transition:background .2s,border-color .2s!important;
+}
+.mg-orders-tabs button:not(.active):hover{border-color:#ff778b!important;background:#273541!important}
+.mg-orders-card{
+  background:#172631!important;border-color:#3b5363!important;
+  border-radius:15px!important;transition:border-color .2s,background .2s!important;
+}
+.mg-orders-card:hover{background:#1d2e3c!important;border-color:#a25f70!important}
+.mg-orders-empty{background:#152531!important;border-color:#526879!important}
+.mg-orders :is(button,a):focus-visible{outline:3px solid #ff9cad!important;outline-offset:3px!important}
+@media(max-width:960px){.mg-orders-hero{grid-template-columns:1fr!important}}
+@media(max-width:640px){
+  .mg-orders{padding:0 13px 25px!important}
+  .mg-orders-hero{padding:24px 18px!important;gap:20px!important}
+  .mg-orders-summary{grid-template-columns:1fr!important}
+  .mg-orders-summary div{min-height:65px!important}
+  .mg-orders-intro h1{font-size:38px!important}
+  .mg-orders-workspace{padding-top:21px!important}
+  .mg-orders-card{padding:16px!important}
+}
+@media(prefers-reduced-motion:reduce){.mg-orders-card,.mg-orders-tabs button{transition:none!important}}
