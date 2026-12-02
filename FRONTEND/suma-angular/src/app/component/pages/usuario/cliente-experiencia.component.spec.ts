@@ -42,6 +42,33 @@ describe('Portal del usuario - operaciones complementarias', () => {
     expect(api.crearSoporteCliente).not.toHaveBeenCalled();
   });
 
+  it('separa consultas pendientes de respondidas sin modificar registros de MySQL', () => {
+    const registros=[
+      {id_soporte:1,estado:'Pendiente',asunto:'Rutina',respuesta:null},
+      {id_soporte:2,estado:'Respondido',asunto:'Membresía',respuesta:'Resuelta'},
+      {id_soporte:3,estado:'Pendiente',asunto:'Reserva',respuesta:null}
+    ];
+    component.soporte=registros;
+    expect(component.soportePendientes).toBe(2);
+    expect(component.soporteRespondidos).toBe(1);
+    expect(component.consultasVisibles).toBe(registros);
+    component.filtroConsultas='pendientes';
+    expect(component.consultasVisibles.map(s=>s.id_soporte)).toEqual([1,3]);
+    expect(component.soporte).toBe(registros);
+    component.filtroConsultas='todas';
+    expect(component.consultasVisibles).toHaveSize(3);
+    expect(api.crearSoporteCliente).not.toHaveBeenCalled();
+  });
+
+  it('la pestaña pendientes muestra un vacío útil sin borrar las consultas resueltas', () => {
+    component.soporte=[{id_soporte:7,estado:'Respondido',respuesta:'Todo bien'}];
+    component.filtroConsultas='pendientes';
+    expect(component.consultasVisibles).toEqual([]);
+    expect(component.soporteRespondidos).toBe(1);
+    component.filtroConsultas='todas';
+    expect(component.consultasVisibles.map(s=>s.id_soporte)).toEqual([7]);
+  });
+
   it('impide registrar dos consultas de soporte iguales', () => {
     const pendiente = new Subject<any>();
     api.crearSoporteCliente.and.returnValue(pendiente.asObservable());
