@@ -5752,6 +5752,10 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       error:e=>this.mostrarError(e)
     });
   }
+  /** Alias para pruebas y código existente del pago en efectivo. */
+  confirmarPagoEfectivo(p:any):void { this.confirmarPagoPendiente(p); }
+  rechazarPagoEfectivo(p:any):void { this.rechazarPagoPendiente(p); }
+
   cargarEntrenadores(){
     this.api.entrenadores().subscribe({
       next:r=>{
