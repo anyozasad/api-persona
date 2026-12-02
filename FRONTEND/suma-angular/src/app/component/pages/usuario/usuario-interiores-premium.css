@@ -587,3 +587,383 @@
     transition:none!important;transform:none!important;
   }
 }
+
+
+/* ────────────────────────────────────────────────────────────
+   Editorial v2: jerarquía fotográfica e identidad de marca.
+   Solo módulos interiores: NO modifica Inicio ni cabecera.
+   ──────────────────────────────────────────────────────────── */
+
+/* 1 · CLASES: tarjetas con imagen real del gimnasio */
+.member-page .classes-live-page .classes-live-grid{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:20px!important;
+  align-items:stretch!important;
+}
+.member-page .classes-live-page .classes-live-card{
+  display:flex!important;
+  flex-direction:column!important;
+  min-width:0!important;
+  min-height:480px!important;
+  padding:17px!important;
+  overflow:hidden!important;
+  border:1px solid #435769!important;
+  border-radius:23px!important;
+  background:linear-gradient(160deg,#1a2d3c,#111e2b)!important;
+  box-shadow:0 18px 42px #050e1960!important;
+  transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease!important;
+}
+.member-page .classes-live-page .classes-live-card:hover{
+  transform:translateY(-5px)!important;
+  border-color:#ff8195!important;
+  box-shadow:0 29px 58px #030a1496,0 0 0 1px #f0445e3b!important;
+}
+.member-page .classes-live-page .classes-live-card .classes-live-card-top{
+  align-items:center!important;gap:10px!important;
+  padding:3px 3px 14px!important;
+}
+.member-page .classes-live-page .classes-live-card-top>span{
+  display:inline-flex!important;align-items:center!important;
+  min-height:30px!important;padding:6px 11px!important;
+  border-radius:100px!important;
+  border:1px solid #c85970!important;
+  background:#4d2837!important;
+  color:#ffccd5!important;
+  font-size:10px!important;font-weight:900!important;
+  letter-spacing:1px!important;line-height:1.3!important;
+}
+.member-page .classes-live-page .classes-live-card-top>b{
+  font-size:11px!important;text-transform:uppercase!important;
+  letter-spacing:.7px!important;color:#c6d4dd!important;
+}
+.member-page .classes-live-page .mg-class-cover{
+  position:relative;
+  width:100%;height:185px;min-height:185px;
+  overflow:hidden;border:1px solid #425768;border-radius:16px;
+  margin-bottom:20px;
+  background:#0c1721;
+  box-shadow:0 11px 24px #0000002c;
+}
+.member-page .classes-live-page .mg-class-cover:after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(0deg,#0a1723e8 0%,#0a17232b 55%,transparent 88%);
+}
+.member-page .classes-live-page .mg-class-cover>img{
+  display:block;width:100%;height:100%;
+  object-fit:cover;object-position:center;
+  transition:transform .45s ease,filter .25s ease;
+}
+.member-page .classes-live-page .classes-live-card:hover .mg-class-cover>img{
+  transform:scale(1.08);
+  filter:brightness(1.06);
+}
+.member-page .classes-live-page .mg-class-cover>span{
+  position:absolute;z-index:1;bottom:14px;left:16px;
+  color:#fff;letter-spacing:1.4px;font-size:10px;font-weight:900;
+  text-shadow:0 2px 13px #000;
+}
+.member-page .classes-live-page .classes-live-card>h3{
+  margin:0 0 6px!important;
+  font-size:clamp(21px,2.1vw,29px)!important;
+  line-height:1.23!important;letter-spacing:-.85px!important;
+  font-weight:900!important;color:#fff!important;
+}
+.member-page .classes-live-page .classes-live-trainer{
+  font-size:12px!important;line-height:1.6!important;
+  color:#bacdd7!important;
+}
+.member-page .classes-live-page .classes-live-date{
+  margin-top:15px!important;gap:9px!important;
+}
+.member-page .classes-live-page .classes-live-date>div{
+  padding:13px 15px!important;min-width:0!important;
+  border:1px solid #455a68!important;border-radius:12px!important;
+  background:#1a2d39!important;
+}
+.member-page .classes-live-page .classes-live-date small{
+  color:#9bb1bf!important;font-size:10px!important;letter-spacing:.65px!important;
+}
+.member-page .classes-live-page .classes-live-date strong{
+  display:block;margin-top:7px!important;
+  color:#fff!important;font-size:13px!important;line-height:1.45!important;
+}
+.member-page .classes-live-page .classes-live-card-bottom{
+  margin-top:auto!important;padding-top:17px!important;
+  border-top:1px solid #3d505c!important;
+  flex-wrap:wrap!important;
+}
+.member-page .classes-live-page .classes-live-card-bottom>span{
+  display:block!important;width:100%!important;
+  margin:0 0 4px!important;font-size:11px!important;
+  color:#b9cbd6!important;
+}
+.member-page .classes-live-page .classes-live-card-bottom button{
+  width:100%!important;display:flex!important;
+  justify-content:space-between!important;align-items:center!important;
+  min-height:52px!important;
+  border-radius:12px!important;
+  border:1px solid #ff8499!important;
+  background:#f0445e!important;color:white!important;
+  font-size:13px!important;font-weight:860!important;
+  padding:12px 16px!important;
+}
+.member-page .classes-live-page .classes-live-card-bottom button.reserva-existente{
+  border:1px solid #759aaa!important;
+  background:#2a4553!important;
+  color:#e6f9fe!important;
+}
+.member-page .classes-live-page .classes-live-card-bottom button:hover:not(:disabled){
+  background:#ff617a!important;transform:translateY(-1px)!important;
+}
+.member-page .classes-live-page .classes-live-card-bottom button:disabled{
+  opacity:.55!important;cursor:not-allowed!important;
+}
+
+/* 2 · PRODUCTOS: composición de campaña, no encabezado duplicado */
+.member-page .member-shop-page .mg-subpage-heading.mg-shop-editorial{
+  position:relative!important;
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(290px,.83fr)!important;
+  gap:0!important;
+  align-items:stretch!important;
+  min-height:308px!important;
+  padding:0!important;
+  overflow:hidden!important;
+  border:1px solid #435663!important;
+  border-radius:25px!important;
+  background:#111e2b!important;
+  box-shadow:0 25px 53px #00000042!important;
+}
+.member-page .mg-shop-editorial .mg-shop-editorial-copy{
+  display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+  gap:14px;
+  padding:clamp(29px,4.2vw,65px)!important;
+  position:relative;z-index:2;min-width:0;
+  background:
+    radial-gradient(520px 320px at 110% 70%,#f0445e22,transparent 82%),
+    linear-gradient(115deg,#1c2a38,#12212d)!important;
+}
+.member-page .mg-shop-editorial .mg-shop-editorial-copy>small{
+  font-size:11px!important;
+  letter-spacing:1.8px!important;font-weight:900!important;
+  color:#ff93a5!important;
+}
+.member-page .mg-shop-editorial .mg-shop-editorial-copy h1{
+  margin:0!important;
+  color:#fff!important;
+  max-width:850px;
+  line-height:1.05!important;
+  font-size:clamp(35px,4vw,57px)!important;
+  letter-spacing:-2.1px!important;font-weight:950!important;
+}
+.member-page .mg-shop-editorial .mg-shop-editorial-copy h1 strong{
+  display:block;color:#ff7188!important;
+  font-weight:950!important;
+}
+.member-page .mg-shop-editorial .mg-shop-editorial-copy>p{
+  margin:0!important;font-size:14px!important;
+  line-height:1.7!important;color:#d1dce5!important;
+  max-width:670px!important;
+}
+.member-page .mg-shop-editorial .mg-shop-hero-facts{
+  margin-top:11px;display:flex;align-items:center;
+  flex-wrap:wrap;gap:9px;
+}
+.member-page .mg-shop-editorial .mg-shop-hero-facts>span{
+  display:inline-flex;align-items:center;gap:6px;min-height:39px;
+  padding:9px 14px;border-radius:100px;
+  border:1px solid #556c77;background:#263a48;
+  color:#d7e4eb;font-size:12px;font-weight:700;
+}
+.member-page .mg-shop-editorial .mg-shop-hero-facts b{
+  color:#fff;font-size:14px;font-weight:900;
+}
+.member-page .mg-shop-editorial .mg-shop-editorial-photo{
+  position:relative;min-width:0;min-height:300px;
+  background:#0d1822;overflow:hidden;
+}
+.member-page .mg-shop-editorial .mg-shop-editorial-photo:after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,#12212df2 0%,#12212d28 27%,transparent 74%),
+             linear-gradient(0deg,#07121ad4,transparent 54%);
+}
+.member-page .mg-shop-editorial .mg-shop-editorial-photo img{
+  display:block;width:100%;height:100%;object-fit:cover;object-position:center;
+  filter:saturate(1.08);transition:transform .6s ease;
+}
+.member-page .mg-shop-editorial:hover .mg-shop-editorial-photo img{
+  transform:scale(1.035);
+}
+.member-page .mg-shop-editorial .mg-shop-editorial-photo>span{
+  position:absolute;z-index:1;left:30px;bottom:28px;
+  max-width:360px;line-height:1.25;
+  font-size:clamp(17px,1.9vw,25px);
+  font-weight:890;letter-spacing:-.55px;color:white;
+  text-shadow:0 3px 16px #000;
+}
+.member-page .mg-shop-editorial button.mg-shop-return{
+  position:absolute!important;z-index:3;right:23px;top:21px;
+  min-height:43px!important;
+  border:1px solid #c3cfde91!important;
+  background:#13232de3!important;
+  backdrop-filter:blur(9px);
+  color:white!important;
+  border-radius:12px!important;
+  padding:10px 16px!important;font-size:12px!important;
+  font-weight:850!important;
+}
+.member-page .mg-shop-editorial button.mg-shop-return:hover{
+  background:#30404de8!important;border-color:#ff7d91!important;
+}
+.member-page .member-shop-page .mallqui-products-home-head{
+  min-height:96px!important;
+  padding:22px clamp(21px,2.8vw,38px)!important;
+}
+.member-page .member-shop-page .mallqui-products-home-head h3{
+  font-size:clamp(22px,2.2vw,29px)!important;
+}
+.member-page .member-shop-page .mallqui-products-home-head p{
+  color:#b9cad6!important;font-size:12px!important;
+}
+.member-page .member-shop-page .mallqui-product-purchase-card{
+  transition:transform .23s,box-shadow .23s,border-color .23s!important;
+}
+.member-page .member-shop-page .mallqui-product-purchase-card:hover{
+  transform:translateY(-5px)!important;
+  border-color:#ff7890!important;
+  box-shadow:0 24px 46px #00000057!important;
+}
+.member-page .member-shop-page .mallqui-product-home-media{
+  background:
+    radial-gradient(280px 170px at 50% 0%,#d0e6f011,transparent 90%),
+    #0d1924!important;
+}
+.member-page .member-shop-page .mallqui-product-home-media img{
+  object-fit:contain!important;transition:transform .35s ease;
+}
+.member-page .member-shop-page .mallqui-product-purchase-card:hover img{
+  transform:scale(1.055);
+}
+
+/* 3 · RUTINAS: fotografías editoriales + historial diferenciado */
+.member-page .mg-routines-page .mg-routine-detail-card{
+  overflow:hidden!important;
+  background:linear-gradient(125deg,#1a2e3c,#121f2c)!important;
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease!important;
+}
+.member-page .mg-routines-page .mg-routine-detail-card:hover{
+  transform:translateY(-2px)!important;
+  border-color:#668093!important;
+  box-shadow:0 21px 42px #030a145b!important;
+}
+.member-page .mg-routines-page .mg-routine-photo-preview{
+  display:block;position:relative;overflow:hidden;
+  height:clamp(120px,12vw,170px);
+  margin:17px 0 19px!important;
+  background:#0e1b29;
+  border:1px solid #496070;
+  border-radius:15px;
+}
+.member-page .mg-routines-page .mg-routine-photo-preview:after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(0deg,#091722da,transparent 80%);
+}
+.member-page .mg-routines-page .mg-routine-photo-preview img{
+  width:100%;height:100%;display:block;object-fit:cover;
+  object-position:center 53%;transition:transform .4s ease,filter .4s ease;
+}
+.member-page .mg-routines-page .mg-routine-detail-card:hover .mg-routine-photo-preview img{
+  transform:scale(1.055);filter:saturate(1.09);
+}
+.member-page .mg-routines-page .mg-routine-photo-preview>span{
+  position:absolute;z-index:1;left:17px;bottom:16px;
+  color:#e9f1f7;font-size:10px;letter-spacing:1.25px;
+  font-weight:900;text-shadow:0 3px 15px #000;
+}
+.member-page .mg-routines-page .mg-routine-detail-header h3{
+  font-size:clamp(23px,2.3vw,30px)!important;
+  line-height:1.24!important;
+  font-weight:900!important;letter-spacing:-.9px!important;
+}
+.member-page .mg-routines-page .mg-routine-detail-header p{
+  color:#c1d3de!important;font-size:13px!important;line-height:1.55!important;
+}
+.member-page .mg-routines-page .mg-routine-photo-preview.archived-preview{
+  border-color:#6d6573!important;
+}
+.member-page .mg-routines-page .archived .mg-routine-state-chip{
+  color:#f7e2cb!important;border:1px solid #8a776c!important;
+  background:#403744!important;
+}
+.member-page .mg-routines-page .mg-routine-facts{
+  padding-bottom:17px!important;border-bottom:1px solid #415767!important;
+  margin-bottom:17px!important;
+}
+.member-page .mg-routines-page .mg-routine-exercises>div{
+  transition:background .16s,border-color .16s;
+}
+.member-page .mg-routines-page .mg-routine-exercises>div:hover{
+  background:#2e4453!important;border-color:#6a8390!important;
+}
+
+/* 4 · Interactividad sutil: no animar ni convertir nada en botón falso */
+@media(max-width:1250px){
+  .member-page .classes-live-page .classes-live-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+}
+@media(max-width:960px){
+  .member-page .mg-shop-editorial .mg-shop-editorial-copy{
+    padding:32px!important;
+  }
+  .member-page .mg-shop-editorial .mg-shop-editorial-copy h1{
+    font-size:38px!important;
+  }
+  .member-page .member-shop-page .mg-subpage-heading.mg-shop-editorial{
+    grid-template-columns:minmax(0,1.1fr) minmax(220px,.9fr)!important;
+  }
+}
+@media(max-width:690px){
+  .member-page .classes-live-page .classes-live-grid{
+    grid-template-columns:1fr!important;
+  }
+  .member-page .classes-live-page .classes-live-card{
+    padding:14px!important;min-height:0!important;
+  }
+  .member-page .classes-live-page .mg-class-cover{
+    height:177px;min-height:177px;margin-bottom:16px;
+  }
+  .member-page .member-shop-page .mg-subpage-heading.mg-shop-editorial{
+    grid-template-columns:1fr!important;
+    min-height:0!important;
+  }
+  .member-page .mg-shop-editorial .mg-shop-editorial-copy{
+    padding:26px 21px!important;
+  }
+  .member-page .mg-shop-editorial .mg-shop-editorial-copy h1{
+    font-size:clamp(34px,8vw,42px)!important;
+  }
+  .member-page .mg-shop-editorial .mg-shop-editorial-photo{
+    min-height:185px!important;height:185px!important;
+  }
+  .member-page .mg-shop-editorial .mg-shop-editorial-photo:after{
+    background:linear-gradient(0deg,#0a1825ef,transparent 85%);
+  }
+  .member-page .mg-shop-editorial .mg-shop-editorial-photo>span{
+    left:20px;bottom:16px;font-size:19px;
+  }
+  .member-page .mg-shop-editorial button.mg-shop-return{
+    right:15px;top:14px!important;
+  }
+  .member-page .mg-routines-page .mg-routine-photo-preview{
+    height:130px;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .member-page .classes-live-card,.member-page .classes-live-page .mg-class-cover>img,
+  .member-page .mg-shop-editorial-photo img,.member-page .mg-routine-photo-preview img,
+  .member-page .mallqui-product-purchase-card{
+    transform:none!important;transition:none!important;
+  }
+}
