@@ -1041,3 +1041,14 @@
     opacity:1 !important;
   }
 }
+
+
+/* Clases: sesiones publicadas únicamente desde la BD */
+.classes-page .classes-feedback{max-width:920px;margin:24px auto;padding:30px;text-align:center;border:1px solid #ffffff2a;border-radius:17px;background:#ffffff0a;font:500 15px/1.6 Inter,"Segoe UI",Arial,sans-serif}
+.classes-page .classes-feedback h2{font-size:25px;color:#fff}
+.classes-page .classes-feedback p{color:#c6c0c8}
+.classes-page .classes-feedback.classes-error{border-color:#ff746c9e;color:#ffaaa7}
+.classes-page .classes-feedback button{background:#ff6047;border:0;border-radius:9px;padding:12px 20px;color:white;font-weight:800;cursor:pointer}
+.classes-page .class-membership-note{color:#c6bac1;font:500 12px/1.55 Inter,"Segoe UI",Arial,sans-serif;margin:6px 0 14px}
+.classes-page .class-price span{font-size:.85em;color:#dbd3d7}
+.classes-page a:focus-visible,.classes-page button:focus-visible{outline:3px solid #ff9a88;outline-offset:3px}
