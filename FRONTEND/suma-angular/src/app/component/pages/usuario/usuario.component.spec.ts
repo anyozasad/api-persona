@@ -121,6 +121,50 @@ describe('Portal del cliente - sincronización real con MySQL', () => {
     expect(component.rutinasVisiblesCliente).toEqual([]);
   });
 
+  it('cuando una rutina está finalizada, la muestra únicamente en el historial y no como entrenamiento activo', () => {
+    component.rutinas=[{
+      id_rutina:91,estado:'Finalizado',nombre_rutina:'Rutina de Pérdida de peso',
+      detalles:[{id_detalle_rutina:30,ejercicio:'Sentadilla',series:3,repeticiones:12}]
+    }];
+    expect(component.rutinasActivasCliente).toEqual([]);
+    expect(component.rutinasFinalizadasCliente.map(r=>r.id_rutina)).toEqual([91]);
+    expect(component.ejerciciosHistorialCliente).toBe(1);
+    expect(component.ejerciciosDisponiblesCliente).toBe(0);
+    expect(component.tieneRutinaAsignadaGym).toBeFalse();
+    expect(component.estadoPlanCliente).toBe('historial');
+    expect(component.tituloEstadoPlanCliente).toContain('finalizó');
+  });
+
+  it('al tener una solicitud pendiente y un historial, indica espera sin duplicar otra solicitud', () => {
+    component.rutinas=[{id_rutina:12,estado:'Finalizado',detalles:[{ejercicio:'Prensa'}]}];
+    component.solicitudRutinaPendiente={id_soporte:8,estado:'Pendiente'};
+    expect(component.estadoPlanCliente).toBe('pendiente');
+    expect(component.detalleEstadoPlanCliente).toContain('No necesitas enviarla otra vez');
+    expect(component.rutinasActivasCliente.length).toBe(0);
+    expect(component.rutinasFinalizadasCliente.length).toBe(1);
+  });
+
+  it('el socio solo puede entrenar un plan ACTIVO con ejercicios publicados', () => {
+    component.rutinas=[{id_rutina:16,estado:'Activo',nombre_rutina:'Plan del entrenador',
+      detalles:[{id_detalle_rutina:17,ejercicio:'Flexiones',series:3,repeticiones:10}]}];
+    expect(component.estadoPlanCliente).toBe('listo');
+    expect(component.ejerciciosDisponiblesCliente).toBe(1);
+    expect(component.rutinasActivasCliente.length).toBe(1);
+    expect(component.rutinasFinalizadasCliente).toEqual([]);
+    component.rutinas[0].detalles=[];
+    expect(component.estadoPlanCliente).toBe('publicado');
+    expect(component.ejerciciosDisponiblesCliente).toBe(0);
+  });
+
+  it('ignora una rutina finalizada obsoleta del resumen y no inventa estadísticas si MySQL falla', () => {
+    component.resumen={rutina_actual:{id_rutina:25,estado:'Finalizado',detalles:[{ejercicio:'Peso muerto'}]}};
+    expect(component.rutinaActual).toBeFalsy();
+    expect(component.tieneRutinaAsignadaGym).toBeFalse();
+    component.modulosConError=['Rutinas'];
+    expect(component.estadoPlanCliente).toBe('error');
+    expect(component.tituloEstadoPlanCliente).toContain('No se pudo');
+  });
+
   it('solo presenta un entrenamiento disponible cuando existe un plan con ejercicios reales', () => {
     expect(component.tieneRutinaAsignadaGym).toBeFalse();
     expect(component.rutinaActual).toBeFalsy();
@@ -490,7 +534,7 @@ describe('Portal del cliente - sincronización real con MySQL', () => {
   it('bloquea iniciar dos sesiones de entrenamiento mientras el servidor responde', () => {
     component.membresiaActual={id_cliente_membresia:3};
     component.resumen={rutina_actual:{
-      id_rutina:20,detalles:[{id_detalle_rutina:22,ejercicio:'Sentadillas',series:3,repeticiones:12}]
+      id_rutina:20,estado:'Activo',detalles:[{id_detalle_rutina:22,ejercicio:'Sentadillas',series:3,repeticiones:12}]
     }};
     const pendiente=new Subject<any>();
     api.iniciarSesionCasaCliente.and.returnValue(pendiente.asObservable());
