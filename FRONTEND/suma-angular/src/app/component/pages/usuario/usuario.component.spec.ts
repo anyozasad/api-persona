@@ -465,18 +465,30 @@ describe('Portal del cliente - sincronización real con MySQL', () => {
   it('bloquea cancelaciones repetidas mientras Laravel guarda la reserva', () => {
     const pendiente = new Subject<any>();
     api.cancelarReserva.and.returnValue(pendiente.asObservable());
-    spyOn(window,'confirm').and.returnValue(true);
     spyOn(component,'sincronizarDatosCliente').and.stub();
+    const reserva={id_reserva:7,estado:'Reservada',clase:{nombre:'Yoga'}};
 
-    component.cancelarReserva({id_reserva:7});
-    component.cancelarReserva({id_reserva:7});
-    expect(api.cancelarReserva).toHaveBeenCalledTimes(1);
+    component.solicitarCancelarReserva(reserva);
+    expect(api.cancelarReserva).not.toHaveBeenCalled();
+    component.confirmarCancelacionReserva();
+    component.confirmarCancelacionReserva();
+    expect(api.cancelarReserva).toHaveBeenCalledOnceWith(7);
     expect(component.reservaCancelandoId).toBe(7);
 
     pendiente.next({mensaje:'Reserva cancelada'});
     pendiente.complete();
     expect(component.reservaCancelandoId).toBe(0);
+    expect(component.reservaCancelacionPendiente).toBeNull();
     expect(component.sincronizarDatosCliente).toHaveBeenCalledWith(false);
+  });
+
+  it('mantener la reserva cierra el diálogo sin cancelar nada en MySQL', () => {
+    const reserva={id_reserva:29,estado:'Reservada',clase:{nombre:'Spinning'}};
+    component.solicitarCancelarReserva(reserva);
+    expect(component.reservaCancelacionPendiente).toBe(reserva);
+    component.cerrarCancelacionReserva();
+    expect(component.reservaCancelacionPendiente).toBeNull();
+    expect(api.cancelarReserva).not.toHaveBeenCalled();
   });
 
   it('no permite enviar dos guardados de perfil en un clic repetido', () => {
