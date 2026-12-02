@@ -6,7 +6,7 @@ describe('Portal del cliente - sincronización real con MySQL', () => {
   let api: jasmine.SpyObj<any>;
 
   beforeEach(() => {
-    api = jasmine.createSpyObj('GymApiService', ['actualizarPerfilCliente', 'cargarPortalCliente', 'cancelarReserva', 'comprarMembresiaCliente', 'cancelarSolicitudPago', 'iniciarSesionCasaCliente', 'soporteCliente', 'crearSoporteCliente', 'solicitarProductoCliente']);
+    api = jasmine.createSpyObj('GymApiService', ['actualizarPerfilCliente', 'cargarPortalCliente', 'cancelarReserva', 'comprarMembresiaCliente', 'cancelarSolicitudPago', 'iniciarSesionCasaCliente', 'soporteCliente', 'crearSoporteCliente', 'solicitarProductoCliente', 'reservarClase']);
     component = new UsuarioComponent(api, {} as any, {} as any, {} as any);
     api.soporteCliente.and.returnValue(of([]));
     component.perfil = {
@@ -690,6 +690,36 @@ describe('Portal del cliente - sincronización real con MySQL', () => {
     expect(component.reservasHistorialPortal).toEqual([]);
     component.filtroReservasPortal='historial';
     expect(component.reservasVisiblesPortal).toEqual([]);
+  });
+
+  it('permite revisar la clase y cancela sin guardar datos en MySQL', () => {
+    const dia=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'][(new Date().getDay()+2)%7];
+    const clase={id_clase:27,nombre:'Yoga',dia_semana:dia,hora_inicio:'19:00:00'};
+    component.abrirConfirmacionReserva(clase);
+    expect(component.clasePendienteConfirmacion).toBe(clase);
+    expect(api.reservarClase).not.toHaveBeenCalled();
+    component.cerrarConfirmacionReserva();
+    expect(component.clasePendienteConfirmacion).toBeNull();
+    expect(api.reservarClase).not.toHaveBeenCalled();
+  });
+
+  it('confirma reserva una sola vez y lleva a Mis reservas tras guardarla en MySQL', () => {
+    const dia=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'][(new Date().getDay()+2)%7];
+    const clase={id_clase:28,nombre:'Clase funcional',dia_semana:dia,hora_inicio:'19:00:00'};
+    const fecha=component.proximaFechaClaseISO(clase);
+    api.reservarClase.and.returnValue(of({mensaje:'Reserva registrada'}));
+    spyOn(component,'sincronizarDatosCliente').and.stub();
+    spyOn(component,'abrirModulo').and.stub();
+    spyOn(component,'ok').and.stub();
+
+    component.abrirConfirmacionReserva(clase);
+    expect(api.reservarClase).not.toHaveBeenCalled();
+    component.confirmarReservaPendiente();
+    expect(api.reservarClase).toHaveBeenCalledOnceWith(28,fecha);
+    expect(component.clasePendienteConfirmacion).toBeNull();
+    expect(component.abrirModulo).toHaveBeenCalledWith('reservas');
+    expect(component.sincronizarDatosCliente).toHaveBeenCalledWith(false);
+    expect(component.ok).toHaveBeenCalledWith('Reserva registrada');
   });
 
   it('ofrece ver una reserva existente y no envía una reserva duplicada', () => {
