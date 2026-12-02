@@ -1516,7 +1516,13 @@ try {
         assert.equal(await historial.getByRole('button',{name:'Editar rutina'}).count(),0,
           'Una rutina finalizada no debe tener botón Editar rutina.');
         await socio.reload({waitUntil:'domcontentloaded'});
+        // El historial permanece plegado a propósito: el socio no debe
+        // confundir una rutina finalizada con su entrenamiento activo.
+        await socio.locator('.mg-routine-history>summary').waitFor({timeout:20000});
+        await socio.locator('.mg-routine-history>summary').click();
         await socio.getByText(nombreRutina).first().waitFor({timeout:20000});
+        await socio.locator('.mg-archive-item').filter({hasText:nombreRutina})
+          .getByText('RUTINA FINALIZADA · HISTORIAL').waitFor({timeout:15000});
       }finally{
         await contextoSocio.close();
       }
