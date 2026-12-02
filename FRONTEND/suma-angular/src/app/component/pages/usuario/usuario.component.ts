@@ -1108,12 +1108,12 @@ import {
         </section>
 
         <section *ngIf="moduloActivo==='rutinas'" class="member-module module-routines-v34 member-enter-up">
-          <section class="module-portal-head module-portal-routines" [class.mg-routines-empty]="!rutinas.length">
+          <section class="module-portal-head module-portal-routines" [class.mg-routines-empty]="!rutinasVisiblesCliente.length">
             <article class="module-portal-hero module-portal-routines-hero">
               <div class="module-portal-copy">
                 <span>ENTRENAMIENTO PERSONAL</span>
                 <h1>Mis rutinas</h1>
-                <p>{{rutinas.length ? 'Consulta tus ejercicios y empieza a entrenar.' : (solicitudRutinaPendiente ? 'Tu solicitud ya fue enviada. Aquí verás el plan cuando el entrenador lo publique.' : 'Solicita una rutina y tu entrenador preparará el plan.')}}</p>
+                <p>{{rutinasVisiblesCliente.length ? 'Consulta tus ejercicios y empieza a entrenar.' : (solicitudRutinaPendiente ? 'Tu solicitud ya fue enviada. Aquí verás el plan cuando el entrenador lo publique.' : 'Solicita una rutina y tu entrenador preparará el plan.')}}</p>
                 <div class="module-portal-actions">
                   <button type="button" class="portal-action-primary"
                           (click)="tieneRutinaAsignadaGym ? abrirModulo('casa') : (solicitudRutinaPendiente ? abrirModulo('soporte') : solicitarRutinaConPerfil())"
@@ -1133,13 +1133,13 @@ import {
               </div>
             </article>
 
-            <aside class="module-portal-side" *ngIf="rutinas.length">
+            <aside class="module-portal-side" *ngIf="rutinasVisiblesCliente.length">
               <div class="portal-side-head">
                 <span>RESUMEN</span>
                 <b>Tu entrenamiento</b>
               </div>
-              <div class="portal-mini-stats" *ngIf="rutinas.length">
-                <article><i>🏋</i><div><strong>{{rutinas.length}}</strong><small>rutinas asignadas</small></div></article>
+              <div class="portal-mini-stats" *ngIf="rutinasVisiblesCliente.length">
+                <article><i>🏋</i><div><strong>{{rutinasVisiblesCliente.length}}</strong><small>rutinas asignadas</small></div></article>
                 <article><i>✓</i><div><strong>{{rutinaActual?.detalles?.length || 0}}</strong><small>ejercicios activos</small></div></article>
                 <article><i>◎</i><div><strong>{{rutinaActual?.entrenador ? '1' : '0'}}</strong><small>entrenador asignado</small></div></article>
               </div>
@@ -1150,11 +1150,14 @@ import {
           </section>
 
           <div class="module-window-title">
-            <div><span>RUTINAS ASIGNADAS</span><h2>{{rutinas.length ? 'Tu plan de entrenamiento' : 'Tu rutina estará aquí'}}</h2><p>{{rutinas.length ? 'Revisa ejercicios, series y descansos.' : 'Solicita una rutina para comenzar con tu entrenador.'}}</p></div>
+            <div><span>RUTINAS ASIGNADAS</span><h2>{{rutinasVisiblesCliente.length ? 'Tu plan de entrenamiento' : 'Tu rutina estará aquí'}}</h2><p>{{rutinasVisiblesCliente.length ? 'Revisa ejercicios, series y descansos.' : 'Solicita una rutina para comenzar con tu entrenador.'}}</p></div>
           </div>
 
+          <p *ngIf="rutinasVisiblesCliente.length && !tieneRutinaAsignadaGym" class="mg-rutinas-archive-notice" role="status">
+            Tus planes anteriores siguen disponibles como historial. Para iniciar un nuevo entrenamiento necesitas una rutina activa publicada por tu entrenador.
+          </p>
           <div class="module-grid routine-grid">
-            <article class="member-module-card routine-card" *ngFor="let r of rutinas">
+            <article class="member-module-card routine-card" *ngFor="let r of rutinasVisiblesCliente">
               <div class="routine-card-head">
                 <div><span>PLAN DE ENTRENAMIENTO</span><h2>{{r.nombre_rutina}}</h2></div>
                 <span class="member-routine-state" [class.active]="r.estado==='Activo'">
@@ -1179,7 +1182,7 @@ import {
                 (click)="abrirModulo('casa')">Comenzar entrenamiento <span aria-hidden="true">→</span></button>
             </article>
 
-            <article class="member-empty-card member-empty-guided empty-routines-panel mg-empty-compact" *ngIf="!rutinas.length">
+            <article class="member-empty-card member-empty-guided empty-routines-panel mg-empty-compact" *ngIf="!rutinasVisiblesCliente.length">
               <span class="empty-state-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path d="M5 8v8M3 10v4M19 8v8M21 10v4M7 12h10"/></svg>
               </span>
@@ -3101,6 +3104,12 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     return '◎';
   }
   irSiguientePaso(){this.abrirModulo(this.siguientePasoModulo);}
+
+  /** El socio ve únicamente planes publicados o finalizados, nunca borradores internos. */
+  get rutinasVisiblesCliente(): any[] {
+    return this.rutinas.filter((r:any) => ['activo','finalizado'].includes(
+      String(r?.estado || '').trim().toLowerCase()));
+  }
 
   get rutinaActual():any{return this.resumen?.rutina_actual||activeRoutine(this.rutinas);}
   get nombreEntrenador():string{return this.nombrePersona(this.rutinaActual?.entrenador) || 'Personal de Mallqui Gym';}
