@@ -1252,27 +1252,29 @@ import {
                 <span class="mg-routine-history-chevron" aria-hidden="true">⌄</span>
               </summary>
               <div class="mg-routine-history-body">
-                <article class="mg-routine-detail-card archived" *ngFor="let r of rutinasFinalizadasCliente">
-                  <div class="mg-routine-detail-header">
-                    <div><span>REGISTRO ANTERIOR</span><h3>{{r.nombre_rutina}}</h3><p>{{r.objetivo || 'Rutina de entrenamiento anterior'}}</p></div>
-                    <span class="mg-routine-state-chip finished">FINALIZADA</span>
-                   </div>
-                   <div class="mg-routine-photo-preview archived-preview" aria-hidden="true">
-                     <img src="assets/mallqui/mallqui-foto-real-panorama-4k.webp" alt="" loading="lazy">
-                     <span>HISTORIAL · ENTRENAMIENTO ANTERIOR</span>
-                   </div>
-                   <div class="mg-routine-facts">
-                    <span><b>{{r.detalles?.length || 0}}</b> ejercicios guardados</span>
-                    <span>Inicio: {{r.fecha_inicio ? fechaCortaPortal(r.fecha_inicio) : 'No indicado'}}</span>
-                    <span>Fin: {{r.fecha_fin ? fechaCortaPortal(r.fecha_fin) : 'No indicada'}}</span>
-                  </div>
-                  <div class="mg-routine-exercises" *ngIf="r.detalles?.length">
-                    <div *ngFor="let e of r.detalles; let i=index">
-                      <span class="mg-routine-number">{{i+1}}</span>
-                      <div><strong>{{e.ejercicio}}</strong><p>{{e.series || 0}} series · {{e.repeticiones || 0}} repeticiones <span *ngIf="e.peso_recomendado">· {{e.peso_recomendado}} kg</span> · {{e.descanso_segundos || 0}} s de descanso</p></div>
+                <details class="mg-archive-item" *ngFor="let r of rutinasFinalizadasCliente">
+                  <summary class="mg-archive-row">
+                    <span class="mg-archive-icon" aria-hidden="true">✓</span>
+                    <span class="mg-archive-main">
+                      <small>RUTINA FINALIZADA · HISTORIAL</small>
+                      <strong>{{r.nombre_rutina}}</strong>
+                      <span>{{r.objetivo || 'Plan anterior'}} · {{r.detalles?.length || 0}} {{(r.detalles?.length || 0)===1?'ejercicio':'ejercicios'}}</span>
+                    </span>
+                    <span class="mg-archive-end-date">{{r.fecha_fin ? fechaCortaPortal(r.fecha_fin) : 'Sin fecha final'}}</span>
+                    <span class="mg-archive-expand">Ver ejercicios <b aria-hidden="true">⌄</b></span>
+                  </summary>
+                  <div class="mg-archive-details">
+                    <p class="mg-archive-hint">Este plan terminó y permanece guardado para consulta. No inicia sesiones nuevas.</p>
+                    <div class="mg-routine-exercises" *ngIf="r.detalles?.length">
+                      <div *ngFor="let e of r.detalles; let i=index">
+                        <span class="mg-routine-number">{{i+1}}</span>
+                        <div><strong>{{e.ejercicio}}</strong><p>{{e.series || 0}} series · {{e.repeticiones || 0}} repeticiones <span *ngIf="e.peso_recomendado">· {{e.peso_recomendado}} kg</span> · {{e.descanso_segundos || 0}} s de descanso</p></div>
+                      </div>
                     </div>
+                    <p class="mg-archive-hint" *ngIf="!r.detalles?.length">Esta rutina no tiene ejercicios guardados.</p>
+                    <small class="mg-archive-range">Inicio: {{r.fecha_inicio ? fechaCortaPortal(r.fecha_inicio) : 'Sin fecha'}} · Fin: {{r.fecha_fin ? fechaCortaPortal(r.fecha_fin) : 'Sin fecha'}}</small>
                   </div>
-                </article>
+                </details>
               </div>
             </details>
 
