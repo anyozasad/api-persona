@@ -1221,10 +1221,31 @@ import {
               </span>
             </header>
 
-            <div class="classes-live-grid" *ngIf="clases.length; else clasesAutoVacias">
-              <article class="classes-live-card" *ngFor="let c of clases" [class.recommended]="claseAfinObjetivo(c)">
+            <div class="mg-class-finder" *ngIf="clases.length">
+              <div class="mg-class-finder-copy"><span>ENCUENTRA TU HORARIO</span><b>¿Qué clase quieres reservar?</b><small>Busca por nombre, entrenador, sala o día.</small></div>
+              <label for="mg-class-search">
+                <span class="mg-class-search-icon" aria-hidden="true">⌕</span>
+                <input id="mg-class-search" type="search" name="buscarClasePortal"
+                  [(ngModel)]="busquedaClasesPortal" autocomplete="off"
+                  placeholder="Ej.: funcional, lunes, yoga..." aria-label="Buscar clases del gimnasio">
+              </label>
+              <button *ngIf="clasesParaMiPortal" type="button" class="mg-class-only-match"
+                [class.active]="soloClasesAfinObjetivo" [attr.aria-pressed]="soloClasesAfinObjetivo"
+                (click)="soloClasesAfinObjetivo=!soloClasesAfinObjetivo">
+                <span aria-hidden="true">✦</span> Para mi objetivo <b>{{clasesParaMiPortal}}</b>
+              </button>
+            </div>
+            <div class="mg-class-results-info" role="status" *ngIf="clases.length">
+              <span><b>{{clasesFiltradasPortal.length}}</b> {{clasesFiltradasPortal.length===1 ? 'clase encontrada' : 'clases encontradas'}} de {{clases.length}} registradas</span>
+              <button type="button" *ngIf="busquedaClasesPortal || soloClasesAfinObjetivo"
+                (click)="limpiarFiltrosClasesPortal()">Quitar filtros <span aria-hidden="true">×</span></button>
+            </div>
+
+            <div class="classes-live-grid" *ngIf="clases.length && clasesFiltradasPortal.length">
+              <article class="classes-live-card" *ngFor="let c of clasesFiltradasPortal"
+                [class.recommended]="claseAfinObjetivo(c)" [class.booked]="!!reservaActivaParaClase(c)">
                 <div class="classes-live-card-top">
-                  <span>{{claseAfinObjetivo(c) ? 'RECOMENDADA PARA TI' : 'CLASE DISPONIBLE'}}</span>
+                  <span>{{reservaActivaParaClase(c) ? 'YA RESERVADA' : (claseAfinObjetivo(c) ? 'RECOMENDADA PARA TI' : 'CLASE DISPONIBLE')}}</span>
                   <b>{{c.dia_semana}}</b>
                 </div>
 
@@ -1255,8 +1276,17 @@ import {
               </article>
             </div>
 
-            <ng-template #clasesAutoVacias>
-              <section class="classes-live-empty">
+            <section class="mg-class-no-results" *ngIf="clases.length && !clasesFiltradasPortal.length" role="status">
+              <div class="mg-class-no-results-icon" aria-hidden="true">⌕</div>
+              <div>
+                <span>NO HAY COINCIDENCIAS</span>
+                <h3>Prueba con otra clase o día</h3>
+                <p>No hay horarios publicados que coincidan con tu búsqueda. No se han eliminado clases ni reservas.</p>
+                <button type="button" (click)="limpiarFiltrosClasesPortal()">Ver todas las clases <span aria-hidden="true">→</span></button>
+              </div>
+            </section>
+
+            <section class="classes-live-empty" *ngIf="!clases.length">
                 <div class="classes-live-empty-main">
                   <span class="classes-live-empty-icon">▣</span>
                   <div>
@@ -1276,7 +1306,6 @@ import {
                   <button type="button" (click)="abrirModulo('casa')">Ir a mi entrenamiento <span>→</span></button>
                 </aside>
               </section>
-            </ng-template>
           </section>
         </section>
 
@@ -2234,6 +2263,8 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   mostrarTodosProductosInicio=false;
   busquedaProducto='';
   categoriaProductoSeleccionada='Todas';
+  busquedaClasesPortal='';
+  soloClasesAfinObjetivo=false;
   pedidoProducto:any=null;
   pedidoCantidad=1;
   pedidoProcesando=false;
@@ -3135,6 +3166,26 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   get reservasAsistidas():number{return this.reservas.filter(reservationAttended).length;}
   get reservasCanceladas():number{return this.reservas.filter(reservationCancelled).length;}
   get asistenciasMesActual():number{return attendanceThisMonth(this.asistencias).length;}
+  /** Búsqueda de clases del socio: filtra exclusivamente registros reales de Laravel. */
+  get clasesFiltradasPortal():any[]{
+    const q=this.normalizarTextoGym(this.busquedaClasesPortal);
+    return this.clases.filter((c:any)=>{
+      if(this.soloClasesAfinObjetivo && !this.claseAfinObjetivo(c))return false;
+      if(!q)return true;
+      return [
+        c?.nombre,c?.descripcion,c?.dia_semana,c?.sala,
+        this.nombrePersona(c?.entrenador)
+      ].some(value=>this.normalizarTextoGym(value).includes(q));
+    });
+  }
+  get clasesParaMiPortal():number{
+    return this.clases.filter((c:any)=>this.claseAfinObjetivo(c)).length;
+  }
+  limpiarFiltrosClasesPortal():void{
+    this.busquedaClasesPortal='';
+    this.soloClasesAfinObjetivo=false;
+  }
+
   get categoriasProductoInicio():string[]{
     // Categorías obtenidas del catálogo real, sin añadir categorías ficticias.
     return Array.from(new Set(this.productosDisponibles.map((p:any)=>this.nombreCategoriaProductoInicio(p))))
