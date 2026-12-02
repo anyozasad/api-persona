@@ -821,3 +821,225 @@
     width:54px;height:54px;font-size:34px;border-radius:16px;
   }
 }
+
+/* ============================================================
+   CLIENTE · CONFIRMACIÓN DE PRODUCTOS
+   Datos recibidos de MySQL; ninguna cifra de ejemplo.
+   ============================================================ */
+.member-page .mallqui-order-overlay{
+  background:rgba(1,9,15,.79)!important;
+  backdrop-filter:blur(7px)!important;
+  padding:20px!important;
+  overflow-y:auto!important;
+}
+.member-page .mallqui-order-dialog{
+  width:min(100%,600px)!important;
+  max-height:calc(100dvh - 40px)!important;
+  overflow-y:auto!important;
+  background:linear-gradient(150deg,#172736,#101c29)!important;
+  border:1px solid #52606c!important;
+  border-radius:23px!important;
+  box-shadow:0 30px 95px #00000088!important;
+  color:white!important;
+}
+.member-page .mallqui-order-heading{
+  padding:24px 26px!important;
+  border-bottom:1px solid #3b4e5b!important;
+  background:linear-gradient(120deg,#253442,#172534)!important;
+  gap:18px!important;
+}
+.member-page .mallqui-order-heading span{
+  color:#ff8b9d!important;
+  font-size:10px!important;letter-spacing:1.4px!important;
+  font-weight:850!important;
+}
+.member-page .mallqui-order-heading h3{
+  font-size:clamp(23px,2.7vw,30px)!important;
+  color:white!important;letter-spacing:-.9px!important;
+  font-weight:850!important;
+}
+.member-page .mallqui-order-heading>button{
+  width:43px!important;height:43px!important;
+  flex:0 0 43px!important;
+  border-radius:12px!important;
+  background:#2b3a48!important;border:1px solid #607080!important;
+  color:white!important;font-size:25px!important;
+}
+.member-page .mallqui-order-details{
+  padding:25px 26px!important;
+}
+.member-page .mallqui-order-product{
+  display:grid!important;
+  grid-template-columns:100px minmax(0,1fr)!important;
+  align-items:center!important;
+  gap:17px!important;
+  padding:17px!important;margin-bottom:22px!important;
+  background:#1d2e3c!important;
+  border:1px solid #3b5161!important;
+  border-radius:17px!important;
+}
+.member-page .mallqui-order-product img{
+  display:block!important;width:100px!important;height:100px!important;
+  padding:9px!important;
+  object-fit:contain!important;
+  background:#0e1a26!important;
+  border:1px solid #304454!important;
+  border-radius:12px!important;
+}
+.member-page .mallqui-order-product b{
+  display:block!important;
+  color:white!important;font-size:19px!important;
+  line-height:1.3!important;font-weight:850!important;
+}
+.member-page .mallqui-order-product small{
+  display:block!important;
+  margin:8px 0!important;
+  font-size:12px!important;color:#bed0db!important;
+  line-height:1.5!important;
+}
+.member-page .mallqui-order-product strong{
+  color:#ff90a0!important;
+  font-size:16px!important;
+}
+.member-page .mallqui-order-details>label{
+  display:block!important;
+  margin-bottom:11px!important;
+  color:#e9eef2!important;font-size:13px!important;
+  font-weight:780!important;
+}
+.member-page .mallqui-order-quantity{
+  border:1px solid #445b68!important;
+  background:#192c39!important;
+  border-radius:15px!important;
+  padding:7px!important;gap:7px!important;
+  max-width:100%!important;
+}
+.member-page .mallqui-order-quantity button{
+  display:grid!important;place-items:center!important;
+  width:47px!important;height:47px!important;
+  min-width:47px!important;
+  border-radius:11px!important;
+  background:#2c4451!important;
+  border:1px solid #567080!important;
+  color:white!important;font-size:24px!important;
+}
+.member-page .mallqui-order-quantity button:hover:not(:disabled){
+  background:#445c6a!important;border-color:#ff8195!important;
+}
+.member-page .mallqui-order-quantity input{
+  flex:1 1 auto!important;
+  min-width:0!important;
+  min-height:47px!important;
+  background:#111f2b!important;color:white!important;
+  border:1px solid #485f6d!important;
+  border-radius:10px!important;
+  font-size:18px!important;font-weight:850!important;
+  text-align:center!important;
+}
+.member-page .mallqui-order-total{
+  margin-top:18px!important;
+  padding:19px 22px!important;
+  display:flex!important;align-items:center!important;
+  justify-content:space-between!important;
+  border:1px solid #a45a6d!important;
+  border-radius:16px!important;
+  background:linear-gradient(120deg,#462a3a,#2c2534)!important;
+  gap:16px!important;
+}
+.member-page .mallqui-order-total span{
+  color:#ecd2d9!important;font-size:13px!important;
+}
+.member-page .mallqui-order-total strong{
+  color:white!important;
+  font-size:clamp(23px,3vw,30px)!important;
+  letter-spacing:-.7px!important;
+}
+.member-page .mallqui-order-note{
+  margin:18px 0!important;
+  font-size:12px!important;color:#bfcbd4!important;
+  line-height:1.7!important;
+}
+.member-page .mallqui-order-note b{color:white!important}
+.member-page .mallqui-order-buttons{gap:11px!important;margin-top:20px!important}
+.member-page .mallqui-order-buttons button{
+  border-radius:12px!important;min-height:49px!important;
+  font-size:13px!important;font-weight:825!important;
+}
+.member-page .mallqui-order-confirm{
+  background:#F0445E!important;color:white!important;
+  border:1px solid #ff7d90!important;
+}
+.member-page .mallqui-order-confirm:hover:not(:disabled){
+  background:#ff5d75!important;transform:translateY(-1px);
+}
+.member-page .mallqui-order-cancel{
+  background:#253947!important;color:#e3edf4!important;
+  border:1px solid #566c7a!important;
+}
+.member-page .mallqui-order-success{
+  padding:24px 26px!important;
+  color:#eaf0f5!important;
+}
+.member-page .mallqui-order-success>span{
+  display:grid!important;place-items:center!important;
+  width:58px!important;height:58px!important;margin-bottom:13px!important;
+  border-radius:18px!important;
+  border:1px solid #508a65!important;
+  background:#214b3a!important;color:#baf5cc!important;
+  font-size:30px!important;
+}
+.member-page .mallqui-order-success h4{
+  font-size:clamp(24px,3vw,31px)!important;
+  color:#fff!important;letter-spacing:-.8px!important;
+  margin:0 0 15px!important;
+}
+.member-page .mg-order-receipt{
+  display:grid;grid-template-columns:1fr;gap:0;
+  margin:15px 0 20px;
+  background:#1c3040;border:1px solid #3a5668;
+  border-radius:16px;overflow:hidden;
+}
+.member-page .mg-order-receipt>div{
+  display:flex;align-items:flex-start;justify-content:space-between;
+  gap:15px;padding:13px 16px;
+}
+.member-page .mg-order-receipt>div+div{
+  border-top:1px solid #344957;
+}
+.member-page .mg-order-receipt small{
+  font-size:10px;font-weight:900;letter-spacing:1.15px;
+  color:#9bafbf;line-height:1.4;
+}
+.member-page .mg-order-receipt b{
+  font-size:13px;font-weight:850;color:#fff;
+  text-align:right;line-height:1.4;
+  overflow-wrap:anywhere;
+}
+.member-page .mallqui-order-success>p{
+  color:#bdced7!important;
+  font-size:13px!important;line-height:1.7!important;
+}
+@media(max-width:620px){
+  .member-page .mallqui-order-overlay{padding:8px!important}
+  .member-page .mallqui-order-dialog{
+    max-height:calc(100dvh - 16px)!important;border-radius:18px!important;
+  }
+  .member-page .mallqui-order-heading,
+  .member-page .mallqui-order-details,
+  .member-page .mallqui-order-success{padding:20px!important}
+  .member-page .mallqui-order-product{
+    grid-template-columns:75px minmax(0,1fr)!important;
+    padding:12px!important;gap:13px!important;
+  }
+  .member-page .mallqui-order-product img{
+    width:75px!important;height:75px!important;
+  }
+  .member-page .mallqui-order-total{padding:16px!important}
+  .member-page .mg-order-receipt>div{flex-wrap:wrap;gap:5px}
+  .member-page .mg-order-receipt b{text-align:left;width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+ .member-page .mallqui-order-confirm:hover:not(:disabled){
+   transform:none!important
+ }
+}
