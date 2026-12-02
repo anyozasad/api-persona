@@ -1301,6 +1301,13 @@ try {
       await clientePage.locator('.classes-live-page').waitFor({timeout:15000});
       await movil.getByRole('button',{name:/Abrir opciones de mi cuenta/i}).click();
       await clientePage.locator('.member-mobile-menu-grid').first().waitFor({timeout:12000});
+      const cuentaSheet=clientePage.locator('.member-mobile-menu-sheet');
+      const sheetBox=await cuentaSheet.boundingBox();
+      assert.ok(sheetBox && sheetBox.height<760 && sheetBox.height>250,
+        'El menú del socio debe ser una hoja compacta, no una pantalla vacía de alto completo.');
+      assert.ok(sheetBox.y>50,'La hoja del menú debe aparecer desde abajo.');
+      assert.equal(await cuentaSheet.locator('.member-mobile-menu-grid button').count()>=4,true,
+        'Las opciones principales del socio deben seguir siendo accesibles.');
       await clientePage.screenshot({path:'evidencias-dashboard/16b_Portal_cliente_movil_navegacion.png',
         fullPage:true,animations:'disabled'});
       await clientePage.locator('.member-mobile-menu-head button').click();
