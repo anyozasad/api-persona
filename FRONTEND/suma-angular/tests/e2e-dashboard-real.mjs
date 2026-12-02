@@ -1398,6 +1398,7 @@ try {
         /\/api\/rutinas\/\d+$/.test(new URL(r.url()).pathname) &&
         r.request().method()==='PUT',{timeout:25000});
       await tarjeta.getByRole('button',{name:'Activar para el socio'}).click();
+      await coach.locator('.trainer-confirm-dialog').getByRole('button',{name:'Sí, activar rutina'}).click();
       const activada=await activando;
       assert.equal(activada.status(),200,'No se pudo activar la rutina con ejercicios.');
       assert.equal((await activada.json()).estado,'Activo');
@@ -1458,6 +1459,7 @@ try {
         /\/api\/detalle-rutinas\/\d+$/.test(new URL(r.url()).pathname)
         && r.request().method()==='DELETE',{timeout:25000});
       await temporal.getByRole('button',{name:'Eliminar'}).click();
+      await coach.locator('.trainer-confirm-dialog').getByRole('button',{name:/Sí, eliminar|Eliminar ejercicio|Eliminar/i}).click();
       assert.equal((await eliminando).status(),204,
         'Eliminar ejercicio no afectó a MySQL.');
       await coach.reload({waitUntil:'domcontentloaded'});
