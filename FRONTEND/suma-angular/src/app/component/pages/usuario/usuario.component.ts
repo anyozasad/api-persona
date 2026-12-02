@@ -137,6 +137,34 @@ import {
         </div>
         <div *ngIf="toast" class="member-toast member-toast-success"><span aria-hidden="true">✓</span><b>{{toast}}</b></div>
         <!-- Diálogo fuera de las tarjetas animadas para evitar que se corte en la parte superior. -->
+        <section *ngIf="reservaCancelacionPendiente" class="mg-booking-overlay"
+          role="presentation" (keydown.escape)="cerrarCancelacionReserva()">
+          <div class="mg-booking-dialog mg-cancel-dialog" role="dialog"
+            aria-modal="true" [attr.aria-busy]="reservaCancelandoId>0"
+            aria-labelledby="mg-cancel-title" aria-describedby="mg-cancel-help" tabindex="-1">
+            <div class="mg-booking-top">
+              <span>GESTIONAR MI RESERVA</span>
+              <button type="button" aria-label="Cerrar confirmación de cancelación"
+                [disabled]="reservaCancelandoId>0" (click)="cerrarCancelacionReserva()">×</button>
+            </div>
+            <h2 id="mg-cancel-title">¿Cancelar esta reserva?</h2>
+            <p id="mg-cancel-help">Si la cancelas, esta clase dejará de estar reservada en tu cuenta.</p>
+            <div class="mg-booking-review">
+              <div><small>CLASE</small><strong>{{reservaCancelacionPendiente.clase?.nombre || 'Clase reservada'}}</strong></div>
+              <div><small>FECHA</small><strong>{{fecha(reservaCancelacionPendiente.fecha_clase)}}</strong></div>
+              <div><small>ESTADO ACTUAL</small><strong>{{reservaCancelacionPendiente.estado}}</strong></div>
+            </div>
+            <p class="mg-booking-warning" *ngIf="error" role="alert">{{error}}</p>
+            <div class="mg-booking-actions">
+              <button type="button" class="mg-booking-cancel" [disabled]="reservaCancelandoId>0"
+                (click)="cerrarCancelacionReserva()">Mantener reserva</button>
+              <button type="button" class="mg-booking-submit mg-cancel-submit" [disabled]="reservaCancelandoId>0"
+                (click)="confirmarCancelacionReserva()">
+                {{reservaCancelandoId>0 ? 'Cancelando…' : 'Sí, cancelar reserva'}} <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </section>
         <section *ngIf="clasePendienteConfirmacion" class="mg-booking-overlay"
           role="presentation" (keydown.escape)="cerrarConfirmacionReserva()">
           <div class="mg-booking-dialog" role="dialog" aria-modal="true" [attr.aria-busy]="reservaCreandoId>0"
@@ -1502,7 +1530,7 @@ import {
                 </div>
                 <em [class.cancelled]="r.estado!=='Reservada'">{{r.estado}}</em>
                 <button *ngIf="r.estado==='Reservada' || r.estado==='Confirmada'" type="button" [disabled]="reservaCancelandoId!==0"
-                  (click)="cancelarReserva(r)">
+                  (click)="solicitarCancelarReserva(r)">
                   {{reservaCancelandoId===r.id_reserva ? 'Cancelando...' : 'Cancelar'}} <span>→</span>
                 </button>
               </article>
@@ -2401,6 +2429,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   busquedaClasesPortal='';
   soloClasesAfinObjetivo=false;
   clasePendienteConfirmacion:any=null;
+  reservaCancelacionPendiente:any=null;
   private claseReservaOrigenFoco:HTMLElement|null=null;
   horarioClasesPortal: 'todos'|'manana'|'tarde'|'noche'='todos';
   pedidoProducto:any=null;
@@ -4699,14 +4728,35 @@ export class UsuarioComponent implements OnInit, OnDestroy {
       }
     });
   }
-  cancelarReserva(r:any){
+  solicitarCancelarReserva(r:any):void{
     if(this.reservaCancelandoId || !Number(r?.id_reserva))return;
-    if(!confirm('¿Cancelar esta reserva?'))return;
+    if(!['Reservada','Confirmada'].includes(String(r?.estado||'')))return;
+    this.error='';
+    this.reservaCancelacionPendiente=r;
+    setTimeout(()=>{
+      if(this.reservaCancelacionPendiente===r){
+        document.querySelector<HTMLElement>('.mg-cancel-dialog')?.focus();
+      }
+    },0);
+  }
+  cerrarCancelacionReserva():void{
+    if(this.reservaCancelandoId)return;
+    this.reservaCancelacionPendiente=null;
+    this.error='';
+  }
+  confirmarCancelacionReserva():void{
+    const r=this.reservaCancelacionPendiente;
+    if(!r || this.reservaCancelandoId)return;
+    this.cancelarReserva(r);
+  }
+  cancelarReserva(r:any):void{
+    if(this.reservaCancelandoId || !Number(r?.id_reserva))return;
     this.reservaCancelandoId=Number(r.id_reserva);
     this.error='';
     this.api.cancelarReserva(r.id_reserva).subscribe({
       next:x=>{
         this.reservaCancelandoId=0;
+        this.reservaCancelacionPendiente=null;
         this.ok(x?.mensaje||'Reserva cancelada');
         this.sincronizarDatosCliente(false);
       },
