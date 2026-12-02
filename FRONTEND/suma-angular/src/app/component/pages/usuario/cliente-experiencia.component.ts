@@ -273,54 +273,6 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
             </ng-template>
           </header>
 
-          <section class="calendar-v4-recommended" *ngIf="recomendacionesCalendario.length" aria-label="Fechas de clases sugeridas">
-            <header>
-              <div>
-                <span>PLAN SUGERIDO</span>
-                <h2>Fechas que te recomendamos</h2>
-                <p>El sistema toma tus clases disponibles y tu meta semanal para proponerte días sin reservar automáticamente.</p>
-              </div>
-              <b>{{recomendacionesCalendario.length}} sugerencia{{recomendacionesCalendario.length===1 ? '' : 's'}}</b>
-            </header>
-
-            <div class="calendar-v4-recommend-grid">
-              <article *ngFor="let e of recomendacionesCalendario | slice:0:4">
-                <div class="calendar-v4-rec-date">
-                  <strong>{{diaNumero(e.fecha)}}</strong>
-                  <span>{{mesCorto(e.fecha)}}</span>
-                  <small>{{diaNombre(e.fecha)}}</small>
-                </div>
-                <div class="calendar-v4-rec-copy">
-                  <span>{{e.favorita ? '★ FAVORITA' : 'CLASE DISPONIBLE'}}</span>
-                  <h3>{{e.titulo}}</h3>
-                  <p>{{e.detalle}}</p>
-                  <small>{{e.motivo}}</small>
-                  <em>{{e.cupos_disponibles}} cupo{{e.cupos_disponibles===1 ? '' : 's'}} disponible{{e.cupos_disponibles===1 ? '' : 's'}}</em>
-                </div>
-                <button type="button" (click)="reservarRecomendada(e)">Reservar <span>→</span></button>
-              </article>
-            </div>
-          </section>
-
-          <section class="calendar-v4-stats">
-            <article>
-              <span>◎</span>
-              <div><small>RECOMENDADAS</small><b>{{totalEventosTipo('recomendada')}}</b><p>fechas sugeridas</p></div>
-            </article>
-            <article>
-              <span>▣</span>
-              <div><small>RESERVADAS</small><b>{{totalEventosTipo('clase')}}</b><p>clases confirmadas</p></div>
-            </article>
-            <article>
-              <span>⚡</span>
-              <div><small>RUTINA</small><b>{{totalEventosTipo('casa')}}</b><p>eventos de entrenamiento</p></div>
-            </article>
-            <article>
-              <span>✦</span>
-              <div><small>MEMBRESÍA</small><b>{{totalEventosTipo('membresia')}}</b><p>fecha importante</p></div>
-            </article>
-          </section>
-
           <section class="calendar-v4-workspace">
             <article class="calendar-v4-month">
               <header>
@@ -418,6 +370,54 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
                 </button>
               </div>
             </aside>
+          </section>
+
+          <section class="calendar-v4-recommended" *ngIf="recomendacionesCalendario.length" aria-label="Fechas de clases sugeridas">
+            <header>
+              <div>
+                <span>PLAN SUGERIDO</span>
+                <h2>Fechas que te recomendamos</h2>
+                <p>El sistema toma tus clases disponibles y tu meta semanal para proponerte días sin reservar automáticamente.</p>
+              </div>
+              <b>{{recomendacionesCalendario.length}} sugerencia{{recomendacionesCalendario.length===1 ? '' : 's'}}</b>
+            </header>
+
+            <div class="calendar-v4-recommend-grid">
+              <article *ngFor="let e of recomendacionesCalendario | slice:0:4">
+                <div class="calendar-v4-rec-date">
+                  <strong>{{diaNumero(e.fecha)}}</strong>
+                  <span>{{mesCorto(e.fecha)}}</span>
+                  <small>{{diaNombre(e.fecha)}}</small>
+                </div>
+                <div class="calendar-v4-rec-copy">
+                  <span>{{e.favorita ? '★ FAVORITA' : 'CLASE DISPONIBLE'}}</span>
+                  <h3>{{e.titulo}}</h3>
+                  <p>{{e.detalle}}</p>
+                  <small>{{e.motivo}}</small>
+                  <em>{{e.cupos_disponibles}} cupo{{e.cupos_disponibles===1 ? '' : 's'}} disponible{{e.cupos_disponibles===1 ? '' : 's'}}</em>
+                </div>
+                <button type="button" (click)="reservarRecomendada(e)">Reservar <span>→</span></button>
+              </article>
+            </div>
+          </section>
+
+          <section class="calendar-v4-stats">
+            <article>
+              <span>◎</span>
+              <div><small>RECOMENDADAS</small><b>{{totalEventosTipo('recomendada')}}</b><p>fechas sugeridas</p></div>
+            </article>
+            <article>
+              <span>▣</span>
+              <div><small>RESERVADAS</small><b>{{totalEventosTipo('clase')}}</b><p>clases confirmadas</p></div>
+            </article>
+            <article>
+              <span>⚡</span>
+              <div><small>RUTINA</small><b>{{totalEventosTipo('casa')}}</b><p>eventos de entrenamiento</p></div>
+            </article>
+            <article>
+              <span>✦</span>
+              <div><small>MEMBRESÍA</small><b>{{totalEventosTipo('membresia')}}</b><p>fecha importante</p></div>
+            </article>
           </section>
 
           <section class="calendar-v4-upcoming">
