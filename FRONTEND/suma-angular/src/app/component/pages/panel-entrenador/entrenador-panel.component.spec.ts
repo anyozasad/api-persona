@@ -90,6 +90,35 @@ describe('Portal Entrenador - funcionalidad real y acceso seguro', () => {
     expect(component.nombreSocioDeRutina(component.rutinasSeguimiento[0])).toBe('Luis Socio');
   });
 
+  it('el gráfico del entrenador utiliza las cantidades reales y permite abrir el historial filtrado', () => {
+    const base = respuesta().rutinas[0];
+    component.rutinas = [
+      { ...base, id_rutina: 21, estado: 'Activo' },
+      { ...base, id_rutina: 22, estado: 'Inactivo' },
+      { ...base, id_rutina: 23, estado: 'Finalizado' }
+    ];
+    expect(component.rutinasActivas).toBe(1);
+    expect(component.borradoresDeRutina).toBe(1);
+    expect(component.rutinasFinalizadas).toBe(1);
+    expect(component.gradienteRutinas).toContain('conic-gradient(');
+    expect(component.gradienteRutinas).toContain('#35a46c');
+    expect(component.gradienteRutinas).toContain('#e6b359');
+
+    component.filtrarRutinasDesdeResumen('Inactivo');
+    expect(component.seccion).toBe('rutinas');
+    expect(component.filtroEstadoRutinas).toBe('Inactivo');
+    expect(component.rutinasFiltradas.length).toBe(1);
+    expect(component.rutinasFiltradas[0].id_rutina).toBe(22);
+  });
+
+  it('el gráfico nunca inventa porcentajes cuando no hay rutinas ni conexión', () => {
+    component.rutinas = [];
+    expect(component.gradienteRutinas).toBe('#e8eee8');
+    component.erroresModulos = ['rutinas'];
+    component.filtrarRutinasDesdeResumen('Activo');
+    expect(component.seccion).toBe('resumen');
+  });
+
   it('no fabrica gráficas ni tarjetas vacías cuando aún no hay registros', () => {
     api.cargarPortalEntrenador.and.returnValue(of({
       ...respuesta(), rutinas:[], clientes:[], clases:[], reservas:[]
