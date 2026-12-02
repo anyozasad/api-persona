@@ -6,7 +6,7 @@ describe('Portal del cliente - sincronización real con MySQL', () => {
   let api: jasmine.SpyObj<any>;
 
   beforeEach(() => {
-    api = jasmine.createSpyObj('GymApiService', ['actualizarPerfilCliente', 'cargarPortalCliente', 'cancelarReserva', 'comprarMembresiaCliente', 'cancelarSolicitudPago', 'iniciarSesionCasaCliente', 'soporteCliente', 'crearSoporteCliente', 'solicitarProductoCliente', 'reservarClase']);
+    api = jasmine.createSpyObj('GymApiService', ['actualizarPerfilCliente', 'cargarPortalCliente', 'cancelarReserva', 'comprarMembresiaCliente', 'cancelarSolicitudPago', 'iniciarSesionCasaCliente', 'soporteCliente', 'crearSoporteCliente', 'solicitarProductoCliente', 'reservarClase', 'disponibilidadClase']);
     component = new UsuarioComponent(api, {} as any, {} as any, {} as any);
     api.soporteCliente.and.returnValue(of([]));
     component.perfil = {
@@ -660,6 +660,59 @@ describe('Portal del cliente - sincronización real con MySQL', () => {
     component.reservar({id_clase:idClase,dia_semana:diaErroneo,hora_inicio:'18:00'});
     expect(component.error).toContain('no coincide');
     expect(component.reservaCreandoId).toBe(0);
+  });
+
+  it('Elegir fecha y reservar abre calendario dentro de Clases sin ir a la pantalla principal', () => {
+    const router={navigate:jasmine.createSpy('navigate')} as any;
+    const socio=new UsuarioComponent(api as any,{} as any,router,{} as any);
+    socio.moduloActivo='clases';
+    const fecha=new Date();
+    fecha.setDate(fecha.getDate()+2);
+    const iso=[fecha.getFullYear(),String(fecha.getMonth()+1).padStart(2,'0'),
+      String(fecha.getDate()).padStart(2,'0')].join('-');
+    const clase={id_clase:39,nombre:'Entrenamiento funcional',
+      dia_semana:['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'][fecha.getDay()],
+      hora_inicio:'18:00:00',hora_fin:'19:00:00'};
+    api.disponibilidadClase.and.returnValue(of({
+      id_clase:39,fechas:[{fecha:iso,disponible:true,cupos_disponibles:3}]
+    }));
+    api.reservarClase.and.returnValue(of({mensaje:'Reserva registrada'}));
+    spyOn(socio,'sincronizarDatosCliente').and.stub();
+    spyOn(socio,'abrirModulo').and.stub();
+    spyOn(socio,'ok').and.stub();
+
+    socio.abrirCalendarioReserva(clase);
+    expect(socio.moduloActivo).toBe('clases');
+    expect(router.navigate).not.toHaveBeenCalled();
+    expect(socio.claseCalendarioReserva).toBe(clase);
+    expect(socio.fechasDisponiblesCalendario.map(x=>x.fecha)).toEqual([iso]);
+    expect(api.reservarClase).not.toHaveBeenCalled();
+
+    socio.confirmarCalendarioReserva();
+    expect(api.reservarClase).not.toHaveBeenCalled();
+    expect(socio.error).toContain('Selecciona primero');
+
+    socio.seleccionarFechaCalendario(iso);
+    socio.confirmarCalendarioReserva();
+    expect(api.reservarClase).toHaveBeenCalledOnceWith(39,iso);
+    expect(router.navigate).not.toHaveBeenCalled();
+    expect(socio.claseCalendarioReserva).toBeNull();
+    expect(socio.abrirModulo).toHaveBeenCalledWith('reservas');
+  });
+
+  it('si Laravel no puede verificar cupos permanece en Clases y permite reintentar', () => {
+    const router={navigate:jasmine.createSpy('navigate')} as any;
+    const socio=new UsuarioComponent(api as any,{} as any,router,{} as any);
+    socio.moduloActivo='clases';
+    api.disponibilidadClase.and.returnValue(throwError(()=>({status:503})));
+    socio.abrirCalendarioReserva({id_clase:40,nombre:'Yoga'});
+    expect(socio.errorDisponibilidadCalendario).toContain('No se pudieron comprobar');
+    expect(socio.fechasDisponiblesCalendario.length).toBe(0);
+    expect(router.navigate).not.toHaveBeenCalled();
+    expect(api.reservarClase).not.toHaveBeenCalled();
+    socio.cerrarCalendarioReserva();
+    expect(socio.moduloActivo).toBe('clases');
+    expect(router.navigate).not.toHaveBeenCalled();
   });
 
   it('no envía reservas con identificadores inválidos', () => {
