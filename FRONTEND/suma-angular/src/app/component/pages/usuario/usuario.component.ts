@@ -683,16 +683,19 @@ import {
                 <button type="button" (click)="abrirModulo('soporte')">Centro de ayuda <span aria-hidden="true">→</span></button>
               </article>
             </section>
-            <section class="train-premium-journey" aria-label="Pasos para comenzar">
-              <header class="train-premium-journey-head"><div><span>TU RECORRIDO</span><h2>Así comienza tu entrenamiento</h2></div><p>Estados según los datos de tu cuenta.</p></header>
+            <details class="train-premium-journey mg-journey-disclosure" aria-label="Pasos para comenzar">
+               <summary class="train-premium-journey-head">
+                 <div><span>TU RECORRIDO PERSONAL</span><h2>Así comienza tu entrenamiento</h2><p>Consulta los pasos de tu proceso cuando los necesites.</p></div>
+                 <span class="mg-journey-disclosure-toggle">Ver los 3 pasos <b aria-hidden="true">⌄</b></span>
+               </summary>
               <div class="train-premium-steps">
                 <div class="train-premium-step" [class.is-complete]="!!membresiaActual"><span class="train-premium-step-number">{{membresiaActual ? '✓' : '1'}}</span><div><strong>Membresía</strong><small>{{membresiaActual ? 'Plan vigente' : 'Elige tu plan'}}</small></div></div>
                 <div class="train-premium-step" [class.is-complete]="tieneRutinaAsignadaGym" [class.is-current]="!tieneRutinaAsignadaGym && !!membresiaActual"><span class="train-premium-step-number">{{tieneRutinaAsignadaGym ? '✓' : '2'}}</span><div><strong>Rutina del entrenador</strong><small>{{tieneRutinaAsignadaGym ? 'Plan publicado' : (solicitudRutinaPendiente ? 'En revisión' : 'Prepara tu solicitud')}}</small></div></div>
                 <div class="train-premium-step" [class.is-complete]="puedeEntrenarRutinaGym"><span class="train-premium-step-number">{{puedeEntrenarRutinaGym ? '✓' : '3'}}</span><div><strong>Entrenar</strong><small>{{puedeEntrenarRutinaGym ? 'Listo para comenzar' : 'Cuando tu rutina esté disponible'}}</small></div></div>
               </div>
-            </section>
-          </section>
-          <details id="perfil-entrenamiento" class="training-profile-guide member-extra-details" *ngIf="!sesionCasaActiva && !sesionCasaTerminada">
+             </details>
+           </section>
+           <details id="perfil-entrenamiento" class="training-profile-guide member-extra-details" *ngIf="!sesionCasaActiva && !sesionCasaTerminada">
             <summary><span><i aria-hidden="true">01</i> {{tieneRutinaAsignadaGym ? 'Mis preferencias de entrenamiento' : 'Prepara tu solicitud al entrenador'}}</span><small>{{solicitudRutinaPendiente ? 'Tu solicitud ya fue enviada' : 'Elige tu meta y confirma tu nivel'}}</small></summary>
             <div class="training-profile-guide-head">
               <div>
