@@ -6,7 +6,7 @@ describe('Portal del cliente - sincronización real con MySQL', () => {
   let api: jasmine.SpyObj<any>;
 
   beforeEach(() => {
-    api = jasmine.createSpyObj('GymApiService', ['actualizarPerfilCliente', 'cargarPortalCliente', 'cancelarReserva', 'comprarMembresiaCliente', 'cancelarSolicitudPago', 'iniciarSesionCasaCliente', 'soporteCliente', 'crearSoporteCliente']);
+    api = jasmine.createSpyObj('GymApiService', ['actualizarPerfilCliente', 'cargarPortalCliente', 'cancelarReserva', 'comprarMembresiaCliente', 'cancelarSolicitudPago', 'iniciarSesionCasaCliente', 'soporteCliente', 'crearSoporteCliente', 'solicitarProductoCliente']);
     component = new UsuarioComponent(api, {} as any, {} as any, {} as any);
     api.soporteCliente.and.returnValue(of([]));
     component.perfil = {
@@ -80,6 +80,26 @@ describe('Portal del cliente - sincronización real con MySQL', () => {
     expect(component.soloClasesAfinObjetivo).toBeFalse();
     expect(component.busquedaClasesPortal).toBe('');
     expect(component.clasesFiltradasPortal).toHaveSize(3);
+  });
+
+  it('valida stock y guarda un pedido de producto real sin cobrarlo automáticamente', () => {
+    component.pedidoProducto={id_producto:8,nombre_producto:'Botella de agua',stock:3,precio_venta:4};
+    component.pedidoCantidad=4;
+    component.enviarPedidoProducto();
+    expect(api.solicitarProductoCliente).not.toHaveBeenCalled();
+    expect(component.pedidoError).toContain('3 unidades');
+
+    api.solicitarProductoCliente.and.returnValue(of({
+      id_pedido:87,cantidad:2,producto:{nombre_producto:'Botella de agua'}
+    }));
+    spyOn(component,'sincronizarDatosCliente').and.stub();
+    component.pedidoCantidad=2;
+    component.enviarPedidoProducto();
+    expect(api.solicitarProductoCliente).toHaveBeenCalledOnceWith(8,2);
+    expect(component.pedidoConfirmado.id_pedido).toBe(87);
+    expect(component.pedidoProcesando).toBeFalse();
+    expect(component.pedidoError).toBe('');
+    expect(component.sincronizarDatosCliente).toHaveBeenCalledWith(false);
   });
 
   it('no muestra categorías ficticias cuando el catálogo todavía está vacío', () => {
