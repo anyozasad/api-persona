@@ -24,18 +24,18 @@ import { GymApiService } from '../../../core/services/gym-api.service';
             <a routerLink="/" fragment="contacto">CONTACTO</a>
           </nav>
 
-          <a routerLink="/login" class="login-link">
+          <a [routerLink]="autenticadoCliente ? '/usuario' : '/login'" class="login-link">
             <span class="booking-user-icon" aria-hidden="true">
               <span class="booking-user-head"></span>
               <span class="booking-user-body"></span>
             </span>
-            <span>Login</span>
+            <span>{{autenticadoCliente ? 'Mi cuenta' : 'Iniciar sesión'}}</span>
           </a>
         </div>
       </header>
 
       <main class="booking-shell" *ngIf="!cargando; else loadingTpl">
-        <a routerLink="/clases-gym" class="back-link">‹ Volver</a>
+        <a [routerLink]="origenPortal ? '/usuario' : '/clases-gym'" [queryParams]="origenPortal ? {modulo:'clases'} : null" class="back-link">‹ {{origenPortal ? 'Volver a mis clases' : 'Volver a las clases'}}</a>
 
         <section *ngIf="clase && !reservaConfirmada; else noClaseTpl">
           <div class="booking-heading">
@@ -157,6 +157,7 @@ import { GymApiService } from '../../../core/services/gym-api.service';
 export class ReservarComponent implements OnInit {
   cargando = true;
   procesando = false;
+  origenPortal = false;
   clase: any = null;
   clases: any[] = [];
   fechaSeleccionada = '';
@@ -209,6 +210,7 @@ export class ReservarComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.origenPortal = this.route.snapshot.queryParamMap.get('origen') === 'portal';
     const idClase = Number(this.route.snapshot.queryParamMap.get('clase') || 0);
     const fecha = String(this.route.snapshot.queryParamMap.get('fecha') || '').trim();
     this.servicioParametro = String(this.route.snapshot.queryParamMap.get('servicio') || '').trim();
