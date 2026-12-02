@@ -149,6 +149,96 @@ import { normalizeStatus, parseLocalDate, safeTime } from './portal-cliente-qual
     .profile-copy-grid b{font-size:14px;overflow-wrap:anywhere}
     @media(max-width:1000px){.tools-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.tools-controls>button{width:100%}}
     @media(max-width:650px){.tools-controls,.profile-copy-grid{grid-template-columns:1fr}.tools-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.tools-foot{align-items:stretch;flex-direction:column}.tools-foot button{width:100%}.client-tools{padding:15px}}
+
+    /* MALLQUI GYM | Continuidad visual de la referencia Wix (diciembre 2026).
+       El bloque conserva los filtros, exportaciones y acciones de Angular. */
+    .client-tools{
+      background:linear-gradient(160deg,#111d28 0%,#182633 100%)!important;
+      color:#edf4f8!important;border-top:1px solid #334959!important;
+      padding:clamp(18px,2.4vw,30px)!important;border-radius:0 0 16px 16px!important;
+    }
+    .client-tools .tools-head{gap:18px;margin-bottom:20px}
+    .client-tools .tools-head span{color:#ff7189!important;letter-spacing:1.3px}
+    .client-tools .tools-head h2{color:#fff!important;font-size:clamp(21px,2.2vw,29px)}
+    .client-tools .tools-head>b{
+      border:1px solid #7d4352!important;background:#402733!important;
+      color:#ffd8df!important;border-radius:999px;padding:9px 14px;
+    }
+    .client-tools .tools-controls{gap:12px!important;margin-bottom:18px!important}
+    .client-tools .tools-controls label{color:#d7e2eb!important;font-weight:700}
+    .client-tools .tools-controls :is(input,select,button){
+      min-height:46px!important;border:1px solid #4f6374!important;
+      border-radius:10px!important;background:#0e1c29!important;
+      color:#f8fbff!important;padding:11px 13px!important;
+    }
+    .client-tools .tools-controls :is(input,select)::placeholder{color:#9eadbb!important}
+    .client-tools .tools-controls button{
+      font-weight:750!important;transition:border-color .2s,background .2s,transform .2s!important;
+    }
+    .client-tools .tools-controls button:hover:not(:disabled){
+      background:#26394a!important;border-color:#f4778a!important;
+    }
+    .client-tools .tools-controls button.active{
+      border-color:#ff7489!important;background:#632c3d!important;color:#fff!important;
+    }
+    .client-tools .tools-list{gap:10px}
+    .client-tools .tools-list article{
+      min-height:88px;border:1px solid #3b5364!important;
+      border-radius:13px!important;background:#192c39!important;
+      padding:16px 18px!important;transition:background .2s,border-color .2s!important;
+    }
+    .client-tools .tools-list article:not(.empty):hover{
+      background:#223746!important;border-color:#b26578!important;
+    }
+    .client-tools .tools-list :is(small,span){color:#c0d0dc!important}
+    .client-tools .tools-list b{color:#fff!important;font-size:15px!important}
+    .client-tools .tools-list em{
+      background:#553142!important;color:#ffd6df!important;
+      border:1px solid #98586c!important;border-radius:999px!important;
+    }
+    .client-tools .tools-kpis article{
+      border:1px solid #3a5364!important;background:#1b303e!important;border-radius:13px!important;
+    }
+    .client-tools .tools-kpis small{color:#c9d9e2!important}
+    .client-tools .tools-kpis b{color:#fff!important}
+    .client-tools .tools-foot{color:#c6d2dc!important}
+    .client-tools .tools-foot button{
+      background:#e9435c!important;border-color:#f67083!important;color:#fff!important;
+      border-radius:10px!important;min-height:45px!important;
+    }
+    .client-tools .tools-foot button:hover:not(:disabled){background:#cc2f4a!important}
+    .client-tools .profile-progress{height:8px!important;background:#263848!important}
+    .client-tools .profile-progress i{
+      background:linear-gradient(90deg,#e73857,#ff7c8f)!important;
+    }
+    .client-tools .missing{color:#c6d3dc!important}
+    .client-tools .missing.ok{color:#b2dfce!important}
+    .client-tools .profile-copy-grid{gap:12px!important;margin:18px 0!important}
+    .client-tools .profile-copy-grid button{
+      min-height:86px!important;border:1px solid #41596a!important;
+      background:#1a2c3b!important;border-radius:12px!important;
+      padding:15px 17px!important;color:#fff!important;
+    }
+    .client-tools .profile-copy-grid button:hover{
+      background:#293e50!important;border-color:#ef6b81!important;
+    }
+    .client-tools .profile-copy-grid :is(small,span){color:#c8d7e1!important}
+    .client-tools .profile-copy-grid b{color:#fff!important;font-size:15px!important}
+    .client-tools :is(button,input,select):focus-visible{
+      outline:3px solid #ff94a5!important;outline-offset:2px!important;
+    }
+    @media(max-width:650px){
+      .client-tools{padding:16px!important}
+      .client-tools .tools-controls{grid-template-columns:1fr!important}
+      .client-tools .tools-head{align-items:flex-start!important}
+      .client-tools .profile-copy-grid{grid-template-columns:1fr!important}
+      .client-tools .tools-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+      .client-tools .tools-foot button{width:100%!important}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .client-tools :is(button,article){transition:none!important}
+    }
+
   `]
 })
 export class ClienteHerramientasComponent {
