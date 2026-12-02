@@ -39,9 +39,14 @@ import { GymApiService } from '../../../core/services/gym-api.service';
               <h1>PLANES Y PRECIOS</h1>
             </div>
 
-            <div class="plan-grid">
-              <article *ngFor="let p of planes; let i=index" [class.featured]="p.destacado || i===1">
-                <span class="badge" *ngIf="p.destacado || i===1">RECOMENDADO</span>
+            <div *ngIf="cargandoPlanes" class="planes-feedback" role="status">Consultando membresías y precios reales...</div>
+            <div *ngIf="!cargandoPlanes && errorPlanes" class="planes-feedback planes-error" role="alert">
+              <p>{{errorPlanes}}</p>
+              <button type="button" (click)="cargarPlanes()">Reintentar</button>
+            </div>
+            <div class="plan-grid" *ngIf="!cargandoPlanes && !errorPlanes && planes.length">
+              <article *ngFor="let p of planes" [class.featured]="p.destacado">
+                <span class="badge" *ngIf="p.destacado">RECOMENDADO</span>
                 <h2>{{p.nombre}}</h2>
 
                 <div class="price">
@@ -59,6 +64,11 @@ import { GymApiService } from '../../../core/services/gym-api.service';
                   Elegir plan
                 </a>
               </article>
+            </div>
+            <div *ngIf="!cargandoPlanes && !errorPlanes && !planes.length" class="planes-feedback" role="status">
+              <h2>Por ahora no hay planes disponibles</h2>
+              <p>Los planes aparecerán cuando se publiquen desde Administración. No se muestran precios de ejemplo.</p>
+              <button type="button" (click)="cargarPlanes()">Consultar otra vez</button>
             </div>
           </div>
         </section>
@@ -157,11 +167,9 @@ export class PlanesPublicComponent implements OnInit {
   toast = '';
   private toastTimer?: ReturnType<typeof setTimeout>;
 
-  planes:any[]=[
-    {id_membresia:0,nombre:'Mensualidad 1 mes',precio:80,duracion_meses:1,destacado:false,items:['Acceso al gimnasio durante 1 mes','Guía e instrucciones a cargo del personal del gym','Credencial digital','Rutina y control de asistencias']},
-    {id_membresia:0,nombre:'Promoción 2 meses',precio:120,duracion_meses:2,destacado:true,items:['Acceso al gimnasio durante 2 meses','Guía e instrucciones a cargo del personal del gym','Credencial digital','Rutina y control de asistencias']},
-    {id_membresia:0,nombre:'Promoción 3 meses',precio:150,duracion_meses:3,destacado:false,items:['Acceso al gimnasio durante 3 meses','Guía e instrucciones a cargo del personal del gym','Credencial digital','Rutina y control de asistencias']}
-  ];
+  planes:any[] = [];
+  cargandoPlanes = true;
+  errorPlanes = '';
 
   constructor(private api:GymApiService){}
 
@@ -199,41 +207,42 @@ export class PlanesPublicComponent implements OnInit {
     form.reset();
   }
 
-  ngOnInit():void{
+  ngOnInit():void {
     window.scrollTo({top:0,left:0,behavior:'auto'});
+    this.cargarPlanes();
+  }
+
+  cargarPlanes():void {
+    if (this.cargandoPlanes && this.planes.length) return;
+    this.cargandoPlanes=true;
+    this.errorPlanes='';
     this.api.informacionGym().subscribe({
-      next:(r:any)=>{
-        this.gymInfo=r?.gimnasio || r?.gym || r?.informacion || {};
-        const datos=Array.isArray(r?.membresias)?r.membresias:[];
-
-        const base=[
-          {id_membresia:0,nombre:'Mensualidad 1 mes',precio:80,duracion_meses:1,destacado:false,items:['Acceso al gimnasio durante 1 mes','Guía e instrucciones a cargo del personal del gym','Credencial digital','Rutina y control de asistencias']},
-          {id_membresia:0,nombre:'Promoción 2 meses',precio:120,duracion_meses:2,destacado:true,items:['Acceso al gimnasio durante 2 meses','Guía e instrucciones a cargo del personal del gym','Credencial digital','Rutina y control de asistencias']},
-          {id_membresia:0,nombre:'Promoción 3 meses',precio:150,duracion_meses:3,destacado:false,items:['Acceso al gimnasio durante 3 meses','Guía e instrucciones a cargo del personal del gym','Credencial digital','Rutina y control de asistencias']}
-        ];
-
-        const normalizados=datos.map((m:any)=>({
-          id_membresia:Number(m.id_membresia||0),
-          nombre:m.nombre,
-          precio:Number(m.precio||0),
-          duracion_meses:Number(m.duracion_meses||1),
-          destacado:Number(m.duracion_meses||1)===2,
-          items:Array.isArray(m.beneficios)&&m.beneficios.length
-            ? m.beneficios
-            : [
-                `Acceso al gimnasio durante ${Number(m.duracion_meses||1)} mes${Number(m.duracion_meses||1)===1?'':'es'}`,
-                'Guía e instrucciones a cargo del personal del gym',
-                'Credencial digital',
-                'Rutina y control de asistencias'
+      next:(respuesta:any)=>{
+        this.gymInfo=respuesta || {};
+        const registrados=Array.isArray(respuesta?.membresias) ? respuesta.membresias : [];
+        this.planes=registrados
+          .filter((m:any)=>Number(m?.id_membresia)>0 && Number(m?.precio)>0 && [1,2,3].includes(Number(m?.duracion_meses)))
+          .sort((a:any,b:any)=>Number(a.duracion_meses)-Number(b.duracion_meses))
+          .map((m:any)=>({
+            id_membresia:Number(m.id_membresia),
+            nombre:String(m.nombre||'Membresía'),
+            precio:Number(m.precio),
+            duracion_meses:Number(m.duracion_meses),
+            destacado:Number(m.duracion_meses)===2,
+            items:Array.isArray(m.beneficios) && m.beneficios.length
+              ? m.beneficios
+              : [
+                'Acceso al gimnasio durante el periodo contratado',
+                'Información y seguimiento de tu membresía desde tu cuenta'
               ]
-        }));
-
-        this.planes=base.map((fallback:any)=>{
-          const real=normalizados.find((p:any)=>p.duracion_meses===fallback.duracion_meses);
-          return real ? {...fallback,...real,destacado:fallback.duracion_meses===2} : fallback;
-        });
+          }));
+        this.cargandoPlanes=false;
       },
-      error:()=>{}
+      error:()=>{
+        this.planes=[];
+        this.cargandoPlanes=false;
+        this.errorPlanes='No se pudo consultar el precio actual de las membresías. Verifica la conexión con el gimnasio.';
+      }
     });
   }
 }
