@@ -327,7 +327,7 @@ import {
                     <p class="mallqui-order-note">El pedido se envía a recepción. <b>No se cobra automáticamente</b> ni se descuenta el inventario hasta que el personal confirme la compra.</p>
                     <p *ngIf="pedidoError" class="mallqui-order-error" role="alert">{{pedidoError}}</p>
                     <div class="mallqui-order-buttons">
-                      <button type="button" class="mallqui-order-cancel" (click)="cerrarPedidoProducto()" [disabled]="pedidoProcesando">Cancelar</button>
+                      <button type="button" class="mallqui-order-cancel" (click)="agregarAlCarrito()" [disabled]="pedidoProcesando">Añadir al carrito</button>
                       <button type="button" class="mallqui-order-confirm" (click)="enviarPedidoProducto()" [disabled]="pedidoProcesando || pedidoCantidad<1 || pedidoCantidad>cantidadMaximaPedido || pedidoCantidad%1!==0">{{pedidoProcesando ? 'Enviando…' : 'Enviar pedido a recepción'}}</button>
                     </div>
                   </div>
@@ -348,6 +348,77 @@ import {
                   </ng-template>
                 </div>
               </section>
+
+        <section *ngIf="carritoAbierto" class="mallqui-order-overlay" role="presentation"
+          (keydown.escape)="cerrarCarritoProductos()">
+          <div class="mallqui-order-dialog mg-cart-dialog" role="dialog" aria-modal="true"
+            aria-labelledby="mg-cart-title" tabindex="-1">
+            <header class="mallqui-order-heading">
+              <div><span>PRODUCTOS · MALLQUI GYM</span><h3 id="mg-cart-title">{{carritoConfirmado ? 'Solicitud registrada' : 'Mi carrito'}}</h3></div>
+              <button type="button" [disabled]="carritoProcesando" (click)="cerrarCarritoProductos()" aria-label="Cerrar carrito">×</button>
+            </header>
+            <ng-container *ngIf="!carritoConfirmado; else carritoEnviado">
+              <p class="mg-cart-description">Revisa las cantidades y el importe referencial. Los productos se pagan y retiran en recepción después de su confirmación.</p>
+              <div class="mg-cart-items" *ngIf="carritoProductos.length; else carritoVacio">
+                <article *ngFor="let item of carritoProductos">
+                  <div class="mg-cart-item-image">
+                    <img [src]="item.foto || 'assets/mallqui/producto-sin-imagen.svg'" [alt]="item.nombre_producto">
+                  </div>
+                  <div class="mg-cart-item-info">
+                    <b>{{item.nombre_producto}}</b>
+                    <small>S/ {{item.precio_venta | number:'1.2-2'}} por unidad</small>
+                    <div class="mg-cart-quantity">
+                      <button type="button" [disabled]="carritoProcesando || item.cantidad<=1"
+                        [attr.aria-label]="'Reducir '+item.nombre_producto"
+                        (click)="ajustarCantidadCarrito(item,-1)">−</button>
+                      <strong>{{item.cantidad}}</strong>
+                      <button type="button" [disabled]="carritoProcesando || item.cantidad>=item.stock || item.cantidad>=10"
+                        [attr.aria-label]="'Aumentar '+item.nombre_producto"
+                        (click)="ajustarCantidadCarrito(item,1)">+</button>
+                      <button type="button" class="mg-cart-remove" [disabled]="carritoProcesando"
+                        (click)="quitarDelCarrito(item.id_producto)">Quitar</button>
+                    </div>
+                  </div>
+                  <strong class="mg-cart-item-price">S/ {{item.precio_venta * item.cantidad | number:'1.2-2'}}</strong>
+                </article>
+              </div>
+              <ng-template #carritoVacio>
+                <p class="mg-calendar-status">Tu carrito está vacío. Explora Productos y selecciona un artículo.</p>
+              </ng-template>
+              <div class="mg-cart-total">
+                <span>{{carritoCantidadTotal}} {{carritoCantidadTotal===1 ? 'producto' : 'productos'}} · Total referencial</span>
+                <strong>S/ {{carritoTotalReferencial | number:'1.2-2'}}</strong>
+              </div>
+              <p class="mg-cart-disclaimer">No se realizará ningún cobro desde esta pantalla. Recepción confirmará el stock, el pago y la entrega.</p>
+              <p *ngIf="carritoError" class="mallqui-order-error" role="alert">{{carritoError}}</p>
+              <div class="mallqui-order-buttons">
+                <button type="button" class="mallqui-order-cancel" [disabled]="carritoProcesando"
+                  (click)="cerrarCarritoProductos()">Seguir viendo productos</button>
+                <button type="button" class="mallqui-order-confirm" [disabled]="carritoProcesando || !carritoProductos.length"
+                  (click)="enviarCarritoProductos()">
+                  {{carritoProcesando ? 'Registrando…' : 'Enviar carrito a recepción'}}
+                </button>
+              </div>
+            </ng-container>
+            <ng-template #carritoEnviado>
+              <div class="mallqui-order-success" role="status">
+                <span>✓</span>
+                <h4>Tu solicitud quedó guardada</h4>
+                <div class="mg-order-receipt">
+                  <div><small>N.º DE SOLICITUD</small><b>#{{carritoConfirmado?.id_pedido}}</b></div>
+                  <div><small>ARTÍCULOS</small><b>{{carritoConfirmado?.cantidad}}</b></div>
+                  <div><small>TOTAL REFERENCIAL</small><b>S/ {{carritoConfirmado?.total_referencial | number:'1.2-2'}}</b></div>
+                </div>
+                <p>Recepción revisará tu pedido. No se ha realizado un pago ni se ha descontado el stock todavía.</p>
+                <div class="mallqui-order-buttons">
+                  <button type="button" class="mallqui-order-cancel" (click)="cerrarCarritoProductos()">Cerrar</button>
+                  <button type="button" class="mallqui-order-confirm"
+                    (click)="cerrarCarritoProductos();abrirModulo('pedidos')">Ver seguimiento de mi pedido</button>
+                </div>
+              </div>
+            </ng-template>
+          </div>
+        </section>
 
         <section *ngIf="!['inicio','casa','rutinas','clases','progreso','reservas','pagos','avisos','productos','pedidos','bienestar'].includes(moduloActivo)" class="member-page-context" [class.mg-context-support]="moduloActivo==='soporte'">
           <div>
@@ -586,6 +657,11 @@ import {
                   <span class="mg-shop-result-count" role="status">{{productosInicioVisibles.length}} de {{productosDisponibles.length}} productos</span>
                   <button type="button" class="mg-shop-reset" *ngIf="busquedaProducto || categoriaProductoSeleccionada!=='Todas' || soloProductosConStock || ordenarProductosCliente!=='disponibilidad'"
                     (click)="limpiarFiltrosProductosCliente()">Restablecer filtros</button>
+              </div>
+              <div class="mg-cart-banner" *ngIf="carritoProductos.length" role="region" aria-label="Resumen de productos seleccionados">
+                <span><strong>{{carritoCantidadTotal}} artículo(s) en tu carrito</strong>
+                  <small>Total referencial: S/ {{carritoTotalReferencial | number:'1.2-2'}}</small></span>
+                <button type="button" (click)="abrirCarritoProductos()">Revisar carrito <span aria-hidden="true">→</span></button>
               </div>
               <div class="mg-shop-categories" role="group" aria-label="Filtrar productos por categoría" *ngIf="categoriasProductoInicio.length > 1">
                 <button type="button" [class.active]="categoriaProductoSeleccionada==='Todas'"
@@ -2509,6 +2585,11 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   reservaCancelacionPendiente:any=null;
   private claseReservaOrigenFoco:HTMLElement|null=null;
   horarioClasesPortal: 'todos'|'manana'|'tarde'|'noche'='todos';
+  carritoProductos:Array<{id_producto:number;nombre_producto:string;precio_venta:number;stock:number;foto:string|null;cantidad:number}>=[];
+  carritoAbierto=false;
+  carritoProcesando=false;
+  carritoError='';
+  carritoConfirmado:any=null;
   pedidoProducto:any=null;
   pedidoCantidad=1;
   pedidoProcesando=false;
@@ -3551,6 +3632,81 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     this.pedidoError='';
     this.pedidoCantidad=1;
   }
+  get carritoCantidadTotal():number{
+    return this.carritoProductos.reduce((sum,item)=>sum+item.cantidad,0);
+  }
+  get carritoTotalReferencial():number{
+    return Math.round(this.carritoProductos.reduce((sum,item)=>sum+item.precio_venta*item.cantidad,0)*100)/100;
+  }
+  agregarAlCarrito():void{
+    const p=this.pedidoProducto;
+    if(!p || this.pedidoProcesando)return;
+    const cantidad=Number(this.pedidoCantidad);
+    const id=Number(p.id_producto);
+    if(!Number.isInteger(cantidad)||cantidad<1||cantidad>10||cantidad>Number(p.stock)){
+      this.pedidoError='Selecciona una cantidad válida, dentro del stock disponible.';return;
+    }
+    const existente=this.carritoProductos.find(x=>x.id_producto===id);
+    const total=(existente?.cantidad||0)+cantidad;
+    if(total>10 || total>Number(p.stock)){
+      this.pedidoError='Ya tienes unidades de este artículo en el carrito. Máximo disponible: '+Math.min(10,Number(p.stock))+'.';
+      return;
+    }
+    if(existente){
+      existente.cantidad=total;
+      existente.precio_venta=Number(p.precio_venta);
+      existente.stock=Number(p.stock);
+    }else{
+      this.carritoProductos.push({
+        id_producto:id,nombre_producto:String(p.nombre_producto),precio_venta:Number(p.precio_venta),
+        stock:Number(p.stock),foto:p.foto||null,cantidad
+      });
+    }
+    this.cerrarPedidoProducto();
+    this.ok('Producto añadido. Revisa el carrito antes de enviarlo a recepción.');
+  }
+  quitarDelCarrito(id:number):void{
+    if(this.carritoProcesando)return;
+    this.carritoProductos=this.carritoProductos.filter(x=>x.id_producto!==id);
+  }
+  ajustarCantidadCarrito(item:any,delta:number):void{
+    if(this.carritoProcesando)return;
+    const nueva=Number(item?.cantidad)+delta;
+    if(nueva>=1 && nueva<=10 && nueva<=Number(item?.stock))item.cantidad=nueva;
+  }
+  abrirCarritoProductos():void{
+    this.carritoAbierto=true;
+    this.carritoError='';
+    this.carritoConfirmado=null;
+    setTimeout(()=>{
+      if(this.carritoAbierto)document.querySelector<HTMLElement>('.mg-cart-dialog')?.focus();
+    },0);
+  }
+  cerrarCarritoProductos():void{
+    if(this.carritoProcesando)return;
+    this.carritoAbierto=false;
+    this.carritoError='';
+    this.carritoConfirmado=null;
+  }
+  enviarCarritoProductos():void{
+    if(this.carritoProcesando || !this.carritoProductos.length)return;
+    const items=this.carritoProductos.map(x=>({id_producto:x.id_producto,cantidad:x.cantidad}));
+    this.carritoProcesando=true;
+    this.carritoError='';
+    this.api.solicitarCarritoCliente(items).subscribe({
+      next:pedido=>{
+        this.carritoProcesando=false;
+        this.carritoConfirmado=pedido;
+        this.carritoProductos=[];
+        this.sincronizarDatosCliente(false);
+      },
+      error:e=>{
+        this.carritoProcesando=false;
+        this.carritoError=this.errorApi(e);
+      }
+    });
+  }
+
   enviarPedidoProducto():void {
     if(this.pedidoProcesando||!this.pedidoProducto)return;
     const cantidad=Number(this.pedidoCantidad);
