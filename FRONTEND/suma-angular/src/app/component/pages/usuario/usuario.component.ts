@@ -4923,6 +4923,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
       this.error='';
       this.ok('Esta clase ya está reservada. Puedes ver el detalle en Mis reservas.');
       this.clasePendienteConfirmacion=null;
+      this.cerrarCalendarioReserva(true);
       this.abrirModulo('reservas');
       return;
     }
