@@ -644,3 +644,180 @@
     align-items:flex-start;
   }
 }
+
+/* ============================================================
+   CLIENTE · BUSCADOR PROFESIONAL DE CLASES
+   Solo clases reales del gimnasio, con filtros accesibles.
+   ============================================================ */
+.member-page .classes-live-page .mg-class-finder{
+  display:grid!important;
+  grid-template-columns:minmax(170px,.77fr) minmax(210px,1.27fr) auto;
+  align-items:center!important;
+  gap:15px!important;
+  margin:16px 0 13px!important;
+  padding:19px 21px!important;
+  border:1px solid #3f5161!important;
+  border-radius:18px!important;
+  background:linear-gradient(120deg,#1b2b39,#142431)!important;
+  box-shadow:0 10px 26px rgba(0,0,0,.14)!important;
+}
+.member-page .mg-class-finder-copy{
+  display:grid;min-width:0;gap:4px!important
+}
+.member-page .mg-class-finder-copy>span{
+  font-size:10px!important;font-weight:850!important;
+  letter-spacing:1.2px!important;color:#ff8497!important;
+}
+.member-page .mg-class-finder-copy>b{
+  color:white!important;font-size:16px!important;
+  line-height:1.3!important;letter-spacing:-.3px!important;
+}
+.member-page .mg-class-finder-copy>small{
+  font-size:12px!important;color:#b4c5d0!important;
+  line-height:1.4!important;
+}
+.member-page .mg-class-finder>label{
+  display:flex!important;align-items:center!important;
+  position:relative;min-width:0;
+}
+.member-page .mg-class-search-icon{
+  display:grid;place-items:center;position:absolute;
+  left:17px;top:50%;transform:translateY(-50%);
+  color:#f88799;font-size:26px;font-weight:600;
+  pointer-events:none;
+}
+.member-page .mg-class-finder>label>input{
+  width:100%!important;min-width:0;min-height:52px!important;
+  padding:13px 17px 13px 46px!important;
+  border-radius:13px!important;
+  background:#101d29!important;
+  color:#f7f9fc!important;
+  border:1px solid #587080!important;
+  font-size:14px!important;
+  transition:border-color .2s,box-shadow .2s;
+}
+.member-page .mg-class-finder>label>input::placeholder{color:#9cabb7!important}
+.member-page .mg-class-finder>label>input:focus{
+  outline:none!important;border-color:#ff748b!important;
+  box-shadow:0 0 0 4px #f0445e21!important;
+}
+.member-page .mg-class-only-match{
+  display:inline-flex!important;align-items:center!important;
+  justify-content:center!important;
+  gap:9px!important;
+  min-height:52px!important;padding:11px 15px!important;
+  background:#273b47!important;
+  border:1px solid #5e7180!important;
+  border-radius:13px!important;
+  color:#f2f8fc!important;
+  white-space:nowrap!important;
+  font-size:12px!important;font-weight:770!important;
+}
+.member-page .mg-class-only-match:hover{
+  background:#324957!important;border-color:#f8869b!important
+}
+.member-page .mg-class-only-match.active{
+  border-color:#ff748e!important;
+  background:#57303c!important;color:white!important;
+  box-shadow:inset 0 0 0 1px #ff81934a!important;
+}
+.member-page .mg-class-only-match>b{
+  display:grid;place-items:center;min-width:24px;height:24px;
+  padding:0 6px;border-radius:8px;
+  background:#ffffff21;color:#fff;font-size:11px;
+}
+.member-page .mg-class-only-match>span{color:#ffb6c1}
+.member-page .mg-class-results-info{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:14px!important;min-height:38px!important;
+  margin-bottom:18px!important;
+  color:#abbfcd!important;
+  font-size:12px!important;
+}
+.member-page .mg-class-results-info b{
+  font-size:13px;color:#fff!important
+}
+.member-page .mg-class-results-info button{
+  min-height:36px!important;display:inline-flex;align-items:center;gap:10px;
+  padding:8px 12px!important;
+  border-radius:10px!important;border:1px solid #655066!important;
+  background:#342b3a!important;color:#ffd4dd!important;
+  font-size:12px!important;font-weight:780!important;
+}
+.member-page .mg-class-results-info button:hover{
+  background:#4a3043!important;
+}
+.member-page .classes-live-grid .classes-live-card.booked{
+  border-color:#768d9e!important;
+  box-shadow:0 0 0 1px #a4bdc524,0 12px 30px #00000029!important;
+}
+.member-page .classes-live-grid .classes-live-card.booked::before{
+  background:linear-gradient(90deg,#78b2bd,#c0d7df,transparent);
+}
+.member-page .classes-live-grid .classes-live-card.booked
+.classes-live-card-top>span{
+  background:#264956!important;color:#c2f4ed!important;
+  border:1px solid #53818c!important;
+}
+.member-page .mg-class-no-results{
+  display:grid;grid-template-columns:70px minmax(0,1fr);
+  gap:22px;align-items:center;
+  padding:34px!important;
+  border:1px dashed #627482!important;
+  border-radius:20px!important;
+  background:radial-gradient(420px 270px at 95% -30%,#f0445e16,transparent),
+    linear-gradient(130deg,#1c2d3b,#13212e)!important;
+}
+.member-page .mg-class-no-results-icon{
+  width:67px;height:67px;display:grid;place-items:center;
+  color:#ff8a9c;background:#513440;border:1px solid #915260;
+  border-radius:20px;font-size:46px;
+}
+.member-page .mg-class-no-results>div>span{
+  color:#ff8496;font-size:10px;letter-spacing:1.2px;font-weight:900;
+}
+.member-page .mg-class-no-results h3{
+  font-size:clamp(21px,2.2vw,27px)!important;
+  color:white!important;margin:7px 0!important;font-weight:850;
+}
+.member-page .mg-class-no-results p{
+  max-width:620px;color:#becdd5!important;
+  line-height:1.7!important;font-size:13px!important;
+  margin:0 0 18px!important;
+}
+.member-page .mg-class-no-results button{
+  min-height:46px;padding:12px 18px;
+  background:#F0445E!important;color:#fff!important;
+  border:1px solid #ff7388!important;
+  border-radius:12px!important;
+  font-weight:820!important;font-size:13px!important;
+}
+.member-page .mg-class-no-results button:hover{
+  background:#fa5b73!important;
+}
+@media(max-width:1190px){
+  .member-page .classes-live-page .mg-class-finder{
+    grid-template-columns:minmax(180px,.8fr) minmax(180px,1fr)!important;
+  }
+  .member-page .mg-class-only-match{
+    grid-column:1/-1;justify-self:start!important;
+  }
+}
+@media(max-width:720px){
+  .member-page .classes-live-page .mg-class-finder{
+    grid-template-columns:1fr!important;
+    padding:17px!important;gap:11px!important;
+  }
+  .member-page .mg-class-only-match{
+    grid-column:auto!important;justify-self:stretch!important;
+  }
+  .member-page .mg-class-results-info{
+    align-items:flex-start!important;flex-wrap:wrap!important;
+  }
+  .member-page .mg-class-no-results{
+    grid-template-columns:1fr;padding:23px!important;gap:15px;
+  }
+  .member-page .mg-class-no-results-icon{
+    width:54px;height:54px;font-size:34px;border-radius:16px;
+  }
+}
