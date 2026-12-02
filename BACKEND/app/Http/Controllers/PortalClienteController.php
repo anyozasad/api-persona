@@ -332,6 +332,56 @@ class PortalClienteController extends Controller
         );
     }
 
+    /**
+     * Pedidos y compras del socio autenticado.
+     * Los pedidos enviados a recepción permanecen como solicitudes: no son
+     * ventas cobradas ni se confunden con comprobantes emitidos.
+     * No exige tablas nuevas: reutiliza solicitudes_soporte y ventas.
+     */
+    public function pedidos(Request $request)
+    {
+        $cliente = $this->clienteDelUsuario($request);
+
+        $solicitudes = SolicitudSoporte::query()
+            ->where('id_cliente', $cliente->id_cliente)
+            ->where('asunto', 'like', 'Pedido de producto #%')
+            ->orderByDesc('fecha')
+            ->limit(100)
+            ->get()
+            ->map(function (SolicitudSoporte $solicitud) {
+                $asunto = (string) $solicitud->asunto;
+                $mensaje = (string) $solicitud->mensaje;
+                preg_match('/^Pedido de producto #(\\d+) - (.+)$/u', $asunto, $producto);
+                preg_match('/Cantidad: (\\d+)/u', $mensaje, $cantidad);
+                preg_match('/Precio unitario: S\\/ ([\\d.]+)/u', $mensaje, $precio);
+                preg_match('/Total referencial: S\\/ ([\\d.]+)/u', $mensaje, $total);
+
+                return [
+                    'id_pedido' => $solicitud->id_soporte,
+                    'id_producto' => isset($producto[1]) ? (int) $producto[1] : null,
+                    'producto' => $producto[2] ?? $asunto,
+                    'cantidad' => isset($cantidad[1]) ? (int) $cantidad[1] : null,
+                    'precio_unitario' => isset($precio[1]) ? (float) $precio[1] : null,
+                    'total_referencial' => isset($total[1]) ? (float) $total[1] : null,
+                    'estado' => $solicitud->estado,
+                    'fecha' => $solicitud->fecha,
+                    'respuesta' => $solicitud->respuesta,
+                ];
+            })
+            ->values();
+
+        $compras = Venta::with('detalles.producto')
+            ->where('id_cliente', $cliente->id_cliente)
+            ->orderByDesc('fecha_venta')
+            ->limit(100)
+            ->get();
+
+        return response()->json([
+            'solicitudes' => $solicitudes,
+            'compras' => $compras,
+        ]);
+    }
+
     public function compras(Request $request)
     {
         $cliente = $this->clienteDelUsuario($request);
