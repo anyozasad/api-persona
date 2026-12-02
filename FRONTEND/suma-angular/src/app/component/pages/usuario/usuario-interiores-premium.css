@@ -2042,3 +2042,273 @@
     min-width:0;width:100%;
   }
 }
+
+
+/* ---------------------------------------------------------------
+   PERFIL — Datos importantes primero, seguridad bajo demanda.
+   No afecta portada, menú superior ni módulos del entrenador.
+---------------------------------------------------------------- */
+.member-page .member-module:has(.profile-layout){
+  max-width:1760px;
+  margin:0 auto;
+  padding:clamp(16px,2.7vw,36px)!important;
+  background:#0b151e!important;
+}
+.member-page .member-module:has(.profile-layout)>.member-module-hero{
+  min-height:170px!important;
+  border-radius:22px!important;
+  padding:clamp(24px,3.2vw,42px)!important;
+  background:
+    linear-gradient(100deg,#0f1c29f7,#112333d5 64%,#0d1824a3),
+    url('/assets/mallqui/mallqui-hero-interior-4k.webp') center/cover no-repeat!important;
+  border:1px solid #405767!important;
+  box-shadow:0 17px 43px #00000042!important;
+}
+.member-page .member-module:has(.profile-layout)>.member-module-hero h1{
+  font-size:clamp(30px,3.2vw,47px)!important;
+  letter-spacing:-1.3px!important;
+  line-height:1.1!important;
+}
+.member-page .member-module:has(.profile-layout) .profile-layout{
+  display:grid!important;
+  grid-template-columns:minmax(250px,.76fr) minmax(0,1.55fr)!important;
+  gap:20px!important;align-items:stretch!important;
+  margin-top:20px!important;
+}
+.member-page .member-module:has(.profile-layout) .profile-summary-card{
+  display:flex!important;flex-direction:column!important;
+  gap:9px!important;align-items:flex-start!important;
+  min-height:0!important;
+  padding:clamp(22px,2.7vw,35px)!important;
+  background:
+    radial-gradient(290px 245px at 100% 0%,#f0445e26,transparent 90%),
+    linear-gradient(145deg,#1f2e3b,#142330)!important;
+  color:white!important;
+  border:1px solid #455968!important;
+  border-radius:22px!important;
+  box-shadow:0 18px 42px #00000035!important;
+}
+.member-page .member-module:has(.profile-layout) .profile-photo-picker{
+  width:119px!important;height:119px!important;
+  border-radius:28px!important;
+  border:3px solid #ff8293!important;
+  background:#15242f!important;
+  box-shadow:0 11px 27px #00000046!important;
+}
+.member-page .member-module:has(.profile-layout) .profile-photo-letter{
+  background:linear-gradient(135deg,#f0445e,#ac2948)!important;
+}
+.member-page .member-module:has(.profile-layout) .profile-summary-card h2{
+  font-size:clamp(23px,2.7vw,34px)!important;
+  font-weight:900!important;
+  color:white!important;line-height:1.15!important;
+  letter-spacing:-1px!important;
+  margin:9px 0 0!important;
+}
+.member-page .member-module:has(.profile-layout) .profile-summary-card>p{
+  font-size:13px!important;color:#bfd1df!important;
+  overflow-wrap:anywhere;line-height:1.5!important;
+}
+.member-page .member-module:has(.profile-layout) .profile-summary-card>span{
+  display:inline-flex!important;align-items:center!important;
+  padding:8px 13px!important;min-height:30px!important;
+  color:#eafff1!important;background:#24523d!important;
+  border:1px solid #537d68!important;border-radius:99px!important;
+  font-size:11px!important;font-weight:850!important;
+}
+.member-page .mg-profile-id-card{
+  display:grid;gap:8px;
+  width:100%;margin-top:24px;
+  padding:20px!important;
+  background:#162836!important;
+  border:1px solid #465e6c!important;
+  border-radius:17px!important;
+}
+.member-page .mg-profile-id-card small{
+  font-size:10px!important;color:#ff8b9f!important;
+  font-weight:900!important;letter-spacing:1.3px!important;
+}
+.member-page .mg-profile-id-card strong{
+  color:white!important;font-size:23px!important;
+  letter-spacing:.65px!important;
+}
+.member-page .mg-profile-id-card p{
+  margin:0!important;color:#aebfcb!important;
+  font-size:12px!important;line-height:1.6!important;
+}
+.member-page .member-module:has(.profile-layout) .profile-edit-card{
+  padding:clamp(23px,3vw,38px)!important;
+  min-width:0!important;
+  background:linear-gradient(155deg,#1a2a38,#131f2b)!important;
+  border:1px solid #405768!important;
+  border-radius:22px!important;
+  box-shadow:0 16px 40px #00000039!important;
+}
+.member-page .member-module:has(.profile-layout) .profile-edit-card .card-title-block{
+  margin-bottom:21px!important;
+  padding-bottom:19px!important;
+  border-bottom:1px solid #3d5260!important;
+}
+.member-page .member-module:has(.profile-layout) .profile-edit-card .card-title-block h2{
+  color:#fff!important;
+  font-size:clamp(25px,2.7vw,35px)!important;
+  font-weight:900!important;letter-spacing:-1px!important;
+}
+.member-page .member-module:has(.profile-layout) .profile-form-grid{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:16px!important;
+}
+.member-page .mg-profile-form-intro{
+  margin:0!important;
+  padding:12px 15px!important;
+  color:#cae0ea!important;font-size:12px!important;
+  line-height:1.6!important;
+  border:1px solid #446277!important;
+  border-radius:12px!important;
+  background:#203444!important;
+}
+.member-page .member-module:has(.profile-layout) .profile-form-grid>label{
+  display:flex!important;flex-direction:column!important;
+  align-items:stretch!important;
+  gap:8px!important;
+  font-size:12px!important;font-weight:800!important;
+  color:#e8f0f4!important;
+}
+.member-page .member-module:has(.profile-layout) .profile-form-grid :is(input,select){
+  min-width:0;width:100%!important;
+  min-height:51px!important;
+  padding:12px 16px!important;
+  border:1px solid #567080!important;
+  background:#0f1d29!important;
+  color:#f5f9fb!important;
+  border-radius:12px!important;
+  font-size:14px!important;
+}
+.member-page .member-module:has(.profile-layout) .profile-form-grid :is(input,select):focus-visible{
+  outline:3px solid #ff8fa44f!important;outline-offset:2px!important;
+  border-color:#f98ba0!important;
+}
+.member-page .mg-profile-save-bar{
+  display:flex!important;
+  align-items:center!important;justify-content:space-between!important;
+  gap:17px!important;flex-wrap:wrap!important;
+  padding:15px!important;
+  border:1px solid #455f6e!important;
+  border-radius:14px!important;
+  background:#1d3240!important;
+}
+.member-page .mg-profile-save-bar>p{
+  margin:0!important;
+  color:#bacbd7!important;
+  font-size:12px!important;line-height:1.6!important;
+}
+.member-page .mg-profile-save-bar .member-form-submit{
+  min-height:49px!important;
+  min-width:188px!important;
+  border:1px solid #ff8798!important;
+  background:#f0445e!important;color:white!important;
+  border-radius:12px!important;
+  font-size:13px!important;font-weight:870!important;
+}
+.member-page .mg-profile-save-bar .member-form-submit:disabled{
+  background:#2a3945!important;
+  border-color:#596d79!important;
+  color:#9eafbd!important;
+  opacity:1!important;cursor:not-allowed!important;
+}
+.member-page .mg-profile-security{
+  margin:20px 0 0!important;
+  border:1px solid #42596a!important;
+  border-radius:20px!important;
+  background:linear-gradient(130deg,#182935,#101e2b)!important;
+  overflow:hidden!important;
+}
+.member-page .mg-profile-security-summary{
+  display:flex!important;align-items:center!important;
+  gap:16px!important;
+  min-height:94px!important;
+  padding:19px 25px!important;
+  list-style:none!important;
+  cursor:pointer!important;
+  transition:background .16s;
+}
+.member-page .mg-profile-security-summary::-webkit-details-marker{display:none!important}
+.member-page .mg-profile-security-summary:hover{
+  background:#213849!important;
+}
+.member-page .mg-profile-security-summary:focus-visible{
+  outline:3px solid #ff8498!important;outline-offset:-3px!important;
+}
+.member-page .mg-profile-security-icon{
+  display:grid!important;place-items:center!important;
+  flex:0 0 50px!important;
+  width:50px!important;height:50px!important;
+  border-radius:14px!important;
+  background:#392f3d!important;border:1px solid #82546a!important;
+  color:#ff8fa4!important;font-size:24px!important;
+}
+.member-page .mg-profile-security-intro{
+  display:flex!important;flex-direction:column!important;
+  gap:3px!important;flex:1 1 auto!important;
+}
+.member-page .mg-profile-security-intro small{
+  font-size:10px!important;color:#ff8da1!important;
+  letter-spacing:1.3px!important;font-weight:850!important;
+}
+.member-page .mg-profile-security-intro strong{
+  font-size:19px!important;color:#fff!important;font-weight:900!important;
+  line-height:1.3!important;
+}
+.member-page .mg-profile-security-intro em{
+  font-size:12px!important;line-height:1.5!important;
+  font-style:normal!important;color:#b6cad5!important;
+}
+.member-page .mg-profile-security-chevron{
+  display:grid!important;place-items:center!important;
+  flex:0 0 39px!important;
+  width:39px!important;height:39px!important;
+  border:1px solid #637889!important;border-radius:10px!important;
+  color:#fff!important;font-size:23px!important;
+  transition:transform .2s;
+}
+.member-page .mg-profile-security[open] .mg-profile-security-chevron{
+  transform:rotate(180deg);
+}
+.member-page .mg-profile-security>.profile-security-grid{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:17px!important;
+  padding:0 21px 21px!important;
+}
+.member-page .mg-profile-security .member-module-card{
+  min-width:0!important;
+  padding:23px!important;
+  border:1px solid #425b6c!important;
+  border-radius:16px!important;
+  background:#1c2e3e!important;
+}
+@media(max-width:970px){
+ .member-page .member-module:has(.profile-layout) .profile-layout{
+   grid-template-columns:1fr!important;
+ }
+ .member-page .mg-profile-security>.profile-security-grid{
+   grid-template-columns:1fr!important;
+ }
+}
+@media(max-width:680px){
+ .member-page .member-module:has(.profile-layout) .profile-form-grid{
+   grid-template-columns:1fr!important;
+ }
+ .member-page .mg-profile-save-bar{align-items:stretch!important;}
+ .member-page .mg-profile-save-bar .member-form-submit{
+   width:100%!important;
+ }
+ .member-page .mg-profile-security-summary{
+   padding:17px!important;gap:12px!important;
+ }
+ .member-page .mg-profile-security-intro em{display:none!important}
+ .member-page .mg-profile-security>.profile-security-grid{
+   padding:0 15px 15px!important;
+ }
+}
