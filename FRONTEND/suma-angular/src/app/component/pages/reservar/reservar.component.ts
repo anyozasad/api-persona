@@ -37,10 +37,11 @@ import { GymApiService } from '../../../core/services/gym-api.service';
       <main class="booking-shell" *ngIf="!cargando; else loadingTpl">
         <a routerLink="/clases-gym" class="back-link">‹ Volver</a>
 
-        <section *ngIf="clase; else noClaseTpl">
+        <section *ngIf="clase && !reservaConfirmada; else noClaseTpl">
           <div class="booking-heading">
-            <h1>Programa tu servicio</h1>
-            <p>Revisa la disponibilidad y reserva la fecha y hora que más te convengan.</p>
+            <span class="booking-kicker">RESERVA REAL · MALLQUI GYM</span>
+            <h1>Programa tu sesión</h1>
+            <p>1. Selecciona una fecha con cupos libres. 2. Revisa tus datos. 3. Confirma la reserva.</p>
           </div>
 
           <div class="booking-layout">
@@ -48,6 +49,8 @@ import { GymApiService } from '../../../core/services/gym-api.service';
               <div class="calendar-title-row">
                 <h2>Selecciona fecha y hora</h2>
                 <span>Horario local · Pucallpa, Perú</span>
+                <p class="booking-cup-message" *ngIf="consultandoDisponibilidad" role="status">Consultando cupos disponibles...</p>
+                <p class="booking-cup-message booking-error" *ngIf="errorDisponibilidad" role="alert">{{errorDisponibilidad}}</p>
               </div>
 
               <div class="calendar-controls">
@@ -81,13 +84,14 @@ import { GymApiService } from '../../../core/services/gym-api.service';
                 <p *ngIf="!fechaSeleccionada">Elige uno de los días disponibles de esta clase.</p>
                 <div class="time-slot" *ngIf="fechaSeleccionada">
                   <b>{{horaCorta(clase.hora_inicio)}} - {{horaCorta(clase.hora_fin)}}</b>
-                  <small>{{clase.dia_semana}} · sujeto a cupo disponible</small>
+                  <small>{{clase.dia_semana}} · {{disponibilidadFechas[fechaSeleccionada]}} cupo(s) libre(s) al consultar</small>
                 </div>
               </div>
 
               <button
                 type="button"
                 class="next-available"
+                [disabled]="consultandoDisponibilidad || !hayFechasDisponibles"
                 (click)="elegirProximaFecha()">
                 Próxima sesión disponible
               </button>
@@ -104,27 +108,44 @@ import { GymApiService } from '../../../core/services/gym-api.service';
                 </span>
               </div>
 
-              <p class="booking-error" *ngIf="error">{{error}}</p>
+              <p class="booking-error" *ngIf="error" role="alert">{{error}}</p>
+              <div class="booking-review" *ngIf="confirmacionAbierta" aria-label="Formulario y confirmación de la reserva">
+                <h3>Revisa tu reserva</h3>
+                <p><b>Clase:</b> {{clase.nombre}}</p>
+                <p><b>Fecha:</b> {{fechaLegible(fechaSeleccionada)}}</p>
+                <p><b>Hora:</b> {{horaCorta(clase.hora_inicio)}} – {{horaCorta(clase.hora_fin)}}</p>
+                <p><b>Acceso:</b> se usará tu cuenta de socio y tu membresía vigente.</p>
+                <small>La disponibilidad y el plan se validan nuevamente al guardar. No se realiza ningún cobro desde este paso.</small>
+                <button type="button" class="booking-edit" (click)="confirmacionAbierta=false">← Cambiar fecha</button>
+              </div>
               <p class="booking-success" *ngIf="mensaje">{{mensaje}}</p>
 
               <button
                 type="button"
                 class="booking-next"
-                [disabled]="!fechaSeleccionada || procesando"
+                [disabled]="!fechaSeleccionada || procesando || consultandoDisponibilidad || !disponibilidadFechas[fechaSeleccionada]"
                 (click)="continuar()">
-                {{procesando ? 'Procesando...' : (autenticadoCliente ? 'Confirmar reserva' : 'Siguiente')}}
+                {{procesando ? 'Guardando...' : (autenticadoCliente ? (confirmacionAbierta ? 'Guardar reserva' : 'Revisar reserva') : 'Continuar para iniciar sesión')}}
               </button>
             </aside>
           </div>
         </section>
 
         <ng-template #noClaseTpl>
-          <section class="booking-empty">
+          <section class="booking-empty" *ngIf="!reservaConfirmada">
             <h1>Clase no disponible</h1>
             <p>Selecciona una clase activa desde la pantalla principal.</p>
             <a routerLink="/clases-gym">Ver clases</a>
           </section>
         </ng-template>
+        <section *ngIf="reservaConfirmada" class="booking-complete" role="status">
+          <span aria-hidden="true">✓</span>
+          <h1>¡Reserva confirmada!</h1>
+          <p>La reserva <strong>#{{reservaConfirmada.id_reserva}}</strong> quedó registrada en el gimnasio.</p>
+          <div><b>{{reservaConfirmada.clase?.nombre || clase?.nombre}}</b><p>{{fechaLegible(reservaConfirmada.fecha_clase)}} · {{horaCorta(clase?.hora_inicio)}}</p></div>
+          <button type="button" class="booking-next" (click)="verMisReservas()">Ver mis reservas →</button>
+          <button type="button" class="booking-edit" (click)="nuevaReserva()">Reservar otra sesión</button>
+        </section>
       </main>
 
       <ng-template #loadingTpl>
@@ -143,6 +164,11 @@ export class ReservarComponent implements OnInit {
   mensaje = '';
   servicioParametro = '';
   esServicioTemporal = false;
+  disponibilidadFechas: Record<string, number> = {};
+  consultandoDisponibilidad = false;
+  errorDisponibilidad = '';
+  confirmacionAbierta = false;
+  reservaConfirmada: any = null;
 
   mesVisible = new Date().getMonth();
   anioVisible = new Date().getFullYear();
@@ -172,7 +198,7 @@ export class ReservarComponent implements OnInit {
       const numero = i + 1;
       const fecha = new Date(this.anioVisible, this.mesVisible, numero, 12, 0, 0);
       const iso = this.isoLocal(fecha);
-      const habilitado = !!this.clase && iso >= hoy && this.coincideDia(fecha, this.clase.dia_semana);
+      const habilitado = !!this.clase && iso >= hoy && Number(this.disponibilidadFechas[iso]||0) > 0;
       return { numero, iso, habilitado, esHoy: iso === hoy };
     });
   }
@@ -187,46 +213,67 @@ export class ReservarComponent implements OnInit {
     const idClase = Number(this.route.snapshot.queryParamMap.get('clase') || 0);
     const fecha = String(this.route.snapshot.queryParamMap.get('fecha') || '').trim();
     this.servicioParametro = String(this.route.snapshot.queryParamMap.get('servicio') || '').trim();
-
     this.api.informacionGym().subscribe({
       next: (r: any) => {
         this.clases = Array.isArray(r?.clases) ? r.clases : [];
-
-        if (idClase > 0) {
-          this.clase = this.clases.find((c: any) => Number(c.id_clase) === idClase) || null;
-        } else if (this.servicioParametro) {
-          const nombre = this.nombreServicio(this.servicioParametro);
-          this.clase = this.clases.find((c: any) =>
-            String(c?.nombre || '').toLowerCase() === nombre.toLowerCase()
-          ) || this.servicioTemporal(this.servicioParametro);
-          this.esServicioTemporal = !Number(this.clase?.id_clase || 0);
-        }
-
-        if (this.clase) {
-          if (fecha && this.fechaValidaParaClase(fecha)) {
-            this.fechaSeleccionada = fecha;
-            const d = new Date(fecha + 'T12:00:00');
-            this.mesVisible = d.getMonth();
-            this.anioVisible = d.getFullYear();
-          } else {
-            this.elegirProximaFecha();
-          }
-        }
-
+        const nombre = this.nombreServicio(this.servicioParametro);
+        this.clase = idClase > 0
+          ? this.clases.find((x:any)=>Number(x.id_clase)===idClase) || null
+          : this.clases.find((x:any)=>String(x?.nombre||'').toLowerCase()===nombre.toLowerCase()) || null;
         this.cargando = false;
+        if (this.clase && Number(this.clase.id_clase)>0) this.consultarDisponibilidad(fecha);
       },
       error: () => {
-        if (this.servicioParametro) {
-          this.clase = this.servicioTemporal(this.servicioParametro);
-          this.esServicioTemporal = true;
-          this.elegirProximaFecha();
-          this.cargando = false;
-          return;
-        }
-        this.error = 'No se pudo consultar las clases del gimnasio.';
+        this.error = 'No se pudo consultar el horario real del gimnasio. Inténtalo nuevamente.';
         this.cargando = false;
       }
     });
+  }
+
+  get hayFechasDisponibles(): boolean {
+    return Object.values(this.disponibilidadFechas).some(v=>Number(v)>0);
+  }
+
+  consultarDisponibilidad(fechaPreferida=''): void {
+    if (!this.clase?.id_clase || this.consultandoDisponibilidad) return;
+    this.consultandoDisponibilidad=true;
+    this.errorDisponibilidad='';
+    this.confirmacionAbierta=false;
+    this.fechaSeleccionada='';
+    this.disponibilidadFechas={};
+    this.api.disponibilidadClase(Number(this.clase.id_clase)).subscribe({
+      next: datos => {
+        for(const dia of Array.isArray(datos?.fechas)?datos.fechas:[]){
+          if (dia?.fecha && dia.disponible && Number(dia.cupos_disponibles)>0){
+            this.disponibilidadFechas[dia.fecha]=Number(dia.cupos_disponibles);
+          }
+        }
+        this.consultandoDisponibilidad=false;
+        if(fechaPreferida && this.disponibilidadFechas[fechaPreferida]){
+          const preferida=new Date(fechaPreferida+'T12:00:00');
+          this.fechaSeleccionada=fechaPreferida;
+          this.mesVisible=preferida.getMonth();
+          this.anioVisible=preferida.getFullYear();
+        }else {
+          this.elegirProximaFecha();
+        }
+        if(!this.hayFechasDisponibles) this.errorDisponibilidad='No hay cupos libres en los próximos 60 días. Consulta otras clases.';
+      },
+      error:()=>{
+        this.consultandoDisponibilidad=false;
+        this.errorDisponibilidad='No se pudo verificar el cupo de esta clase. Inténtalo de nuevo.';
+      }
+    });
+  }
+
+  verMisReservas(): void {
+    void this.router.navigate(['/usuario'], {queryParams:{modulo:'reservas'}});
+  }
+
+  nuevaReserva(): void {
+    this.reservaConfirmada=null;
+    this.confirmacionAbierta=false;
+    this.consultarDisponibilidad();
   }
 
   mesAnterior(): void {
@@ -255,43 +302,26 @@ export class ReservarComponent implements OnInit {
     this.fechaSeleccionada = dia.iso;
     this.error = '';
     this.mensaje = '';
+    this.confirmacionAbierta = false;
   }
 
   elegirProximaFecha(): void {
-    if (!this.clase) return;
-
-    const base = new Date();
-    base.setHours(12, 0, 0, 0);
-
-    for (let i = 0; i < 60; i++) {
-      const fecha = new Date(base);
-      fecha.setDate(base.getDate() + i);
-
-      if (!this.coincideDia(fecha, this.clase.dia_semana)) continue;
-
-      const iso = this.isoLocal(fecha);
-      const hoy = new Date();
-      const mismaFecha = iso === this.isoLocal(hoy);
-
-      if (mismaFecha) {
-        const [h, m] = String(this.clase.hora_inicio || '00:00').split(':').map(Number);
-        const inicio = new Date();
-        inicio.setHours(h || 0, m || 0, 0, 0);
-        if (inicio <= hoy) continue;
-      }
-
-      this.fechaSeleccionada = iso;
-      this.mesVisible = fecha.getMonth();
-      this.anioVisible = fecha.getFullYear();
-      return;
-    }
+    const fechas=Object.keys(this.disponibilidadFechas).filter(k=>this.disponibilidadFechas[k]>0).sort();
+    const primera=fechas[0];
+    if(!primera){this.fechaSeleccionada='';return;}
+    this.fechaSeleccionada=primera;
+    const fecha=new Date(primera+'T12:00:00');
+    this.mesVisible=fecha.getMonth();
+    this.anioVisible=fecha.getFullYear();
+    this.confirmacionAbierta=false;
   }
 
   continuar(): void {
     this.error = '';
     this.mensaje = '';
 
-    if (!this.clase || !this.fechaSeleccionada) {
+    if (this.procesando) return;
+    if (!this.clase || !this.fechaSeleccionada || !this.disponibilidadFechas[this.fechaSeleccionada]) {
       this.error = 'Selecciona una fecha disponible.';
       return;
     }
@@ -316,14 +346,17 @@ export class ReservarComponent implements OnInit {
       return;
     }
 
+    if (!this.confirmacionAbierta) {
+      this.confirmacionAbierta=true;
+      return;
+    }
     this.procesando = true;
     this.api.reservarClase(Number(this.clase.id_clase), this.fechaSeleccionada).subscribe({
       next: (r: any) => {
         this.procesando = false;
-        this.mensaje = r?.mensaje || 'Clase reservada correctamente.';
-        setTimeout(() => {
-          void this.router.navigate(['/usuario'], { queryParams: { modulo: 'reservas' } });
-        }, 900);
+        this.reservaConfirmada = r?.reserva || null;
+        this.mensaje = this.reservaConfirmada ? 'Reserva guardada correctamente.' : 'La API respondió sin comprobante. Consulta Mis reservas.';
+        if (!this.reservaConfirmada) this.verMisReservas();
       },
       error: (e: any) => {
         this.procesando = false;
@@ -336,6 +369,8 @@ export class ReservarComponent implements OnInit {
           }
         }
         this.error = e?.error?.mensaje || e?.error?.message || 'No se pudo crear la reserva.';
+        this.confirmacionAbierta=false;
+        if (e?.status===422) this.consultarDisponibilidad(this.fechaSeleccionada);
       }
     });
   }
