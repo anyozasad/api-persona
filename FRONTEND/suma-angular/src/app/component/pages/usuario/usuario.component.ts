@@ -137,6 +137,34 @@ import {
         </div>
         <div *ngIf="toast" class="member-toast member-toast-success"><span aria-hidden="true">✓</span><b>{{toast}}</b></div>
         <!-- Diálogo fuera de las tarjetas animadas para evitar que se corte en la parte superior. -->
+        <section *ngIf="clasePendienteConfirmacion" class="mg-booking-overlay"
+          role="presentation" (keydown.escape)="cerrarConfirmacionReserva()">
+          <div class="mg-booking-dialog" role="dialog" aria-modal="true"
+            aria-labelledby="mg-booking-title" aria-describedby="mg-booking-help" tabindex="-1">
+            <div class="mg-booking-top">
+              <span>CONFIRMA TU HORARIO</span>
+              <button type="button" aria-label="Cerrar confirmación de reserva"
+                [disabled]="reservaCreandoId>0" (click)="cerrarConfirmacionReserva()">×</button>
+            </div>
+            <h2 id="mg-booking-title">¿Reservar esta clase?</h2>
+            <p id="mg-booking-help">Revisa la fecha y el horario. La reserva se guardará en tu cuenta solo cuando confirmes.</p>
+            <div class="mg-booking-review">
+              <div><small>CLASE</small><strong>{{clasePendienteConfirmacion.nombre}}</strong></div>
+              <div><small>PRÓXIMA FECHA</small><strong>{{fechaProximaClaseLegible(clasePendienteConfirmacion)}}</strong></div>
+              <div><small>HORARIO</small><strong>{{horaClaseCorta(clasePendienteConfirmacion.hora_inicio)}} – {{horaClaseCorta(clasePendienteConfirmacion.hora_fin)}}</strong></div>
+              <div><small>ENTRENADOR</small><strong>{{nombrePersona(clasePendienteConfirmacion.entrenador) || 'Por confirmar'}}</strong></div>
+            </div>
+            <p class="mg-booking-warning" *ngIf="error" role="alert">{{error}}</p>
+            <div class="mg-booking-actions">
+              <button type="button" class="mg-booking-cancel" [disabled]="reservaCreandoId>0"
+                (click)="cerrarConfirmacionReserva()">Volver a clases</button>
+              <button type="button" class="mg-booking-submit" [disabled]="reservaCreandoId>0"
+                (click)="confirmarReservaPendiente()">
+                {{reservaCreandoId>0 ? 'Guardando reserva…' : 'Confirmar reserva'}} <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </section>
         <section *ngIf="pedidoProducto" class="mallqui-order-overlay" role="presentation" (keydown.escape)="!pedidoProcesando && cerrarPedidoProducto()">
                 <div class="mallqui-order-dialog" role="dialog" aria-modal="true" aria-labelledby="mallqui-order-heading" tabindex="-1">
                   <div class="mallqui-order-heading">
@@ -1372,7 +1400,7 @@ import {
                   <span *ngIf="claseAfinObjetivo(c)">Coincide con tu objetivo: {{enfoqueInicioSeleccionado}}</span>
                   <span *ngIf="!claseAfinObjetivo(c)">Horario calculado automáticamente</span>
                   <button type="button"
-                          (click)="reservaActivaParaClase(c) ? abrirModulo('reservas') : reservarProximaClase(c)"
+                          (click)="reservaActivaParaClase(c) ? abrirModulo('reservas') : abrirConfirmacionReserva(c)"
                           [class.reserva-existente]="!!reservaActivaParaClase(c)"
                           [disabled]="reservaCreandoId>0 || modulosConError.includes('Reservas') || modulosConError.includes('Clases')">
                     {{reservaActivaParaClase(c) ? 'Ver mi reserva' : (reservaCreandoId===c.id_clase ? 'Reservando...' : 'Reservar clase')}} <b>→</b>
@@ -2372,6 +2400,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   soloProductosConStock=false;
   busquedaClasesPortal='';
   soloClasesAfinObjetivo=false;
+  clasePendienteConfirmacion:any=null;
   horarioClasesPortal: 'todos'|'manana'|'tarde'|'noche'='todos';
   pedidoProducto:any=null;
   pedidoCantidad=1;
@@ -4572,6 +4601,24 @@ export class UsuarioComponent implements OnInit, OnDestroy {
       String(r?.fecha_clase||'').slice(0,10)===proxima) || null;
   }
 
+  abrirConfirmacionReserva(c:any):void{
+    if(this.reservaCreandoId || !Number(c?.id_clase))return;
+    if(this.reservaActivaParaClase(c)){
+      this.abrirModulo('reservas');
+      return;
+    }
+    this.error='';
+    this.clasePendienteConfirmacion=c;
+  }
+  cerrarConfirmacionReserva():void{
+    if(this.reservaCreandoId)return;
+    this.clasePendienteConfirmacion=null;
+    this.error='';
+  }
+  confirmarReservaPendiente():void{
+    if(!this.clasePendienteConfirmacion || this.reservaCreandoId)return;
+    this.reservarProximaClase(this.clasePendienteConfirmacion);
+  }
   reservarProximaClase(c:any):void{
     const fecha=this.proximaFechaClaseISO(c);
     if(!fecha){
@@ -4620,6 +4667,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     if(hasDuplicateReservation(this.reservas,idClase,f)){
       this.error='';
       this.ok('Esta clase ya está reservada. Puedes ver el detalle en Mis reservas.');
+      this.clasePendienteConfirmacion=null;
       this.abrirModulo('reservas');
       return;
     }
@@ -4630,7 +4678,9 @@ export class UsuarioComponent implements OnInit, OnDestroy {
         this.reservaCreandoId=0;
         this.ok(r.mensaje||'Reserva creada');
         this.fechasReserva[c.id_clase]='';
+        this.clasePendienteConfirmacion=null;
         this.sincronizarDatosCliente(false);
+        this.abrirModulo('reservas');
       },
       error:e=>{
         this.reservaCreandoId=0;
