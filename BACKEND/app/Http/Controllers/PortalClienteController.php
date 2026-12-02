@@ -360,10 +360,22 @@ class PortalClienteController extends Controller
                 preg_match('/Cantidad: (\d+)/u', $mensaje, $cantidad);
                 preg_match('/Precio unitario: S\/ ([\d.]+)/u', $mensaje, $precio);
                 preg_match('/Total referencial: S\/ ([\d.]+)/u', $mensaje, $total);
+                // El pedido de carrito usa una línea por artículo, sin crear
+                // ventas cobradas ni exponer pedidos de otros socios.
+                preg_match_all('/^#(\d+) (.+?) · (\d+) x S\/ ([\d.]+) = S\/ ([\d.]+)$/mu',
+                    $mensaje, $renglones, PREG_SET_ORDER);
+                $items = array_map(fn ($r) => [
+                    'id_producto' => (int) $r[1],
+                    'nombre_producto' => $r[2],
+                    'cantidad' => (int) $r[3],
+                    'precio_unitario' => (float) $r[4],
+                    'subtotal' => (float) $r[5],
+                ], $renglones);
 
                 return [
                     'id_pedido' => $solicitud->id_soporte,
-                    'id_producto' => isset($producto[1]) ? (int) $producto[1] : null,
+                    'items' => $items,
+                    'id_producto' => isset($producto[1]) && (int) $producto[1] > 0 ? (int) $producto[1] : null,
                     'producto' => $producto[2] ?? $asunto,
                     'cantidad' => isset($cantidad[1]) ? (int) $cantidad[1] : null,
                     'precio_unitario' => isset($precio[1]) ? (float) $precio[1] : null,
