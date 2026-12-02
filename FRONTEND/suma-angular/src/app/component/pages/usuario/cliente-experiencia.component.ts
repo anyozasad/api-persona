@@ -234,7 +234,7 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
       </ng-container>
 
       <ng-container *ngIf="modulo==='calendario'">
-        <section class="calendar-v4">
+        <section class="calendar-v4" aria-label="Calendario personal de Mallqui Gym">
           <header class="calendar-v4-head">
             <div class="calendar-v4-copy">
               <span><i></i> AGENDA PERSONAL</span>
@@ -273,7 +273,7 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
             </ng-template>
           </header>
 
-          <section class="calendar-v4-recommended" *ngIf="recomendacionesCalendario.length">
+          <section class="calendar-v4-recommended" *ngIf="recomendacionesCalendario.length" aria-label="Fechas de clases sugeridas">
             <header>
               <div>
                 <span>PLAN SUGERIDO</span>
@@ -634,7 +634,15 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
       </ng-container>
 
       <ng-container *ngIf="modulo==='soporte'">
-        <section class="support-center-v2">
+        <section class="support-center-v2" aria-label="Ayuda y atención al socio">
+          <header class="wix-support-intro">
+            <div><small>CONTACTO · MALLQUI GYM</small>
+              <h1>¿Necesitas ayuda?</h1>
+              <p>Elige un tema y escribe tu consulta al personal. Las respuestas quedarán guardadas en tu cuenta.</p>
+            </div>
+            <div class="wix-support-intro-status"><span aria-hidden="true">●</span>
+              {{soporteRespondidos}} respondida{{soporteRespondidos===1 ? '' : 's'}}</div>
+          </header>
           <section class="support-quick-help">
             <div class="support-section-head">
               <div><span>PASO 1 · ELIGE UN TEMA</span><h2>¿En qué te ayudamos?</h2></div>
