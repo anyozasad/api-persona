@@ -145,16 +145,17 @@ import {
                   </div>
                   <div *ngIf="!pedidoConfirmado; else pedidoEnviado" class="mallqui-order-details">
                     <div class="mallqui-order-product">
-                      <img *ngIf="pedidoProducto.foto" [src]="pedidoProducto.foto" alt="" (error)="imagenProductoError(pedidoProducto)">
-                      <div><b>{{pedidoProducto.nombre_producto}}</b><small>Disponible: {{pedidoProducto.stock}} unidades</small><strong>S/ {{pedidoProducto.precio_venta | number:'1.2-2'}} por unidad</strong></div>
+                      <img *ngIf="pedidoProducto.foto" [src]="pedidoProducto.foto" [alt]="pedidoProducto.nombre_producto" (error)="imagenProductoError(pedidoProducto)">
+                       <img *ngIf="!pedidoProducto.foto" src="assets/mallqui/producto-sin-imagen.svg" [alt]="'Imagen no disponible para '+pedidoProducto.nombre_producto">
+                      <div><b>{{pedidoProducto.nombre_producto}}</b><small>Stock: {{pedidoProducto.stock}} unidades · Máximo por pedido: {{cantidadMaximaPedido}}</small><strong>S/ {{pedidoProducto.precio_venta | number:'1.2-2'}} por unidad</strong></div>
                     </div>
                     <label for="mallqui-product-quantity">¿Cuántas unidades necesitas?</label>
                     <div class="mallqui-order-quantity">
                       <button type="button" aria-label="Quitar una unidad" [disabled]="pedidoCantidad<=1" (click)="pedidoCantidad=pedidoCantidad-1">−</button>
-                      <input id="mallqui-product-quantity" type="number" [min]="1" [max]="cantidadMaximaPedido" [(ngModel)]="pedidoCantidad" inputmode="numeric">
+                      <input id="mallqui-product-quantity" type="number" [min]="1" [max]="cantidadMaximaPedido" [(ngModel)]="pedidoCantidad" inputmode="numeric" [disabled]="pedidoProcesando" aria-label="Cantidad de unidades del pedido">
                       <button type="button" aria-label="Agregar una unidad" [disabled]="pedidoCantidad>=cantidadMaximaPedido" (click)="pedidoCantidad=pedidoCantidad+1">+</button>
                     </div>
-                    <div class="mallqui-order-total"><span>Total estimado</span><strong>S/ {{pedidoProducto.precio_venta * pedidoCantidad | number:'1.2-2'}}</strong></div>
+                    <div class="mallqui-order-total" aria-live="polite"><span>Total estimado</span><strong>S/ {{pedidoProducto.precio_venta * pedidoCantidad | number:'1.2-2'}}</strong></div>
                     <p class="mallqui-order-note">El pedido se envía a recepción. <b>No se cobra automáticamente</b> ni se descuenta el inventario hasta que el personal confirme la compra.</p>
                     <p *ngIf="pedidoError" class="mallqui-order-error" role="alert">{{pedidoError}}</p>
                     <div class="mallqui-order-buttons">
@@ -165,11 +166,15 @@ import {
                   <ng-template #pedidoEnviado>
                     <div class="mallqui-order-success" role="status">
                       <span>✓</span><h4>Pedido registrado</h4>
-                      <p>N.º {{pedidoConfirmado?.id_pedido}} · {{pedidoConfirmado?.cantidad}} unidad(es) de {{pedidoConfirmado?.producto?.nombre_producto}}</p>
-                      <p>Recepción confirmará el pago y la entrega. Sigue la respuesta en Ayuda y soporte.</p>
+                      <div class="mg-order-receipt" aria-label="Resumen del pedido">
+                         <div><small>NÚMERO DE PEDIDO</small><b>#{{pedidoConfirmado?.id_pedido || 'Por asignar'}}</b></div>
+                         <div><small>PRODUCTO</small><b>{{pedidoConfirmado?.producto?.nombre_producto || pedidoProducto.nombre_producto}}</b></div>
+                         <div><small>CANTIDAD</small><b>{{pedidoConfirmado?.cantidad || pedidoCantidad}} unidad(es)</b></div>
+                       </div>
+                      <p>Tu solicitud fue recibida. El pago y la entrega se coordinan en recepción. Guarda el número de pedido para cualquier consulta.</p>
                       <div class="mallqui-order-buttons">
                         <button type="button" class="mallqui-order-cancel" (click)="cerrarPedidoProducto()">Cerrar</button>
-                        <button type="button" class="mallqui-order-confirm" (click)="cerrarPedidoProducto(); abrirModulo('soporte')">Ver mi pedido</button>
+                        <button type="button" class="mallqui-order-confirm" (click)="cerrarPedidoProducto(); abrirModulo('soporte')">Consultar con el gimnasio</button>
                       </div>
                     </div>
                   </ng-template>
