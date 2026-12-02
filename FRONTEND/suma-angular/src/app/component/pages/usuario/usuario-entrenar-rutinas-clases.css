@@ -1283,117 +1283,210 @@
 }
 
 
-/* AJUSTE CROMÁTICO FINAL · REFERENCIA EXACTA DE LA PORTADA:
-   fondo #0b1114 | plomo #172025 | líneas #303d40 | acento #ff657b.
-   Este tramo no cambia dimensiones, HTML, funciones, rutas ni fotografías. */
-.member-page.mg-black-interiors {
+/* ============================================================
+   MALLQUI GYM · FONDO PLOMO REAL · REVISIÓN VERIFICABLE 20261202
+   Soluciona la causa: background-color NO elimina
+   background-image:linear-gradient() aplicado anteriormente.
+   Los paneles reciben background (shorthand), no solo color.
+   Inspirado en la portada existente, sin modificar Inicio.
+   Paleta: #0b1114 exterior, #20292d plomo, #2a3236 elevado,
+           #405057 borde, #ff657b acento de Mallqui Gym.
+   ============================================================ */
+.member-page.mg-black-interiors{
+  --mg-ui-revision:"plomo-real-20261202";
   --member-bg:#0b1114;
-  --member-paper:#172025;
-  --member-border:#303d40;
-  --member-muted:#adb8b9;
+  --member-paper:#20292d;
+  --member-border:#405057;
   --member-red:#ff657b;
-  --mq-panel:#172025;
-  --mq-line:#303d40;
-  --mq-mute:#adb8b9;
+  --member-muted:#b8c4c5;
+  --mq-panel:#20292d;
+  --mq-line:#405057;
+  --mq-mute:#b8c4c5;
   --final-bg:#0b1114;
-  --final-card:#172025;
-  --final-card2:#1c292e;
-  --final-field:#10191d;
-  --final-line:#303d40;
+  --final-card:#20292d;
+  --final-card2:#2a3236;
+  --final-field:#141b1f;
+  --final-line:#405057;
   --final-muted:#b8c4c5;
   --final-coral:#ff657b;
-  --final-pink:#ff8397;
-  background-color:#0b1114!important;
+  --final-pink:#ff879a;
+  background:#0b1114!important;
+  color:#f7f9f9!important;
 }
-.member-page.mg-black-interiors .member-main {
-  background-color:#0b1114!important;
+.member-page.mg-black-interiors .member-main{
+  background:#0b1114!important;
 }
-.member-page.mg-black-interiors.wix-reference-interior {
+.member-page.mg-black-interiors.wix-reference-interior{
   --wix-bg:#0b1114;
   --wix-page:#0b1114;
-  --wix-surface:#172025;
-  --wix-surface-2:#1c292e;
-  --wix-card:#172025;
-  --wix-card-deep:#1c292e;
-  --wix-field:#10191d;
-  --wix-subtle:#243238;
-  --wix-line:#303d40;
-  --wix-border:#303d40;
-  --wix-muted:#adb8b9;
-  --wix-white:#f6f7f6;
-  --wix-label:#ff8397;
-  --wix-coral:#ff657b;
+  --wix-surface:#20292d;
+  --wix-surface-2:#2a3236;
+  --wix-card:#20292d;
+  --wix-card-deep:#2a3236;
+  --wix-field:#141b1f;
+  --wix-subtle:#2a3236;
+  --wix-line:#405057;
+  --wix-border:#405057;
+  --wix-white:#f7f9f9;
+  --wix-muted:#b8c4c5;
+  --wix-label:#ff879a;
   --wix-accent:#ff657b;
+  --wix-coral:#ff657b;
+  background:#0b1114!important;
 }
-.member-page.mg-black-interiors.wix-reference-interior .member-main {
-  background-color:#0b1114!important;
+.member-page.mg-black-interiors.wix-reference-interior .member-main{
+  background:#0b1114!important;
 }
-/* Páginas secundarias no cubiertas por las seis vistas principales. */
-.member-page.mg-black-interiors :is(
-  .apex-reservations-page,.member-wellbeing-page,.member-page-context,
-  .member-module:has(.attendance-access-panel)
-) {
-  background-color:#0b1114!important;
+
+/* Paneles principales de las seis secciones. Quitar la imagen degradada
+   es lo que hace perceptible el cambio en vez de cambiar un color oculto. */
+.member-page.mg-black-interiors .module-training-v34 .mg-focus-train,
+.member-page.mg-black-interiors .mg-routines-page .mg-focus-routine-hero,
+.member-page.mg-black-interiors .classes-live-page .classes-live-head,
+.member-page.mg-black-interiors .membership-real-module>.member-module-hero,
+.member-page.mg-black-interiors .member-shop-page .wix-products-head,
+.member-page.mg-black-interiors.mg-six-help .support-center-v2 .wix-support-intro,
+.member-page.mg-black-interiors.mg-six-notices .client-extra-hero.notices-hero{
+  background:#20292d!important;
+  background-image:none!important;
+  border:1px solid #405057!important;
+  box-shadow:0 14px 30px rgba(0,0,0,.22)!important;
 }
-.member-page.mg-black-interiors :is(
-  .apex-reservations-page,.member-wellbeing-page
-) :is(.member-module-card,.apex-reservation-card,.wellbeing-card,.member-module-hero){
-  background-color:#172025!important;
-  border-color:#303d40!important;
+.member-page.mg-black-interiors .module-training-v34 .mg-focus-train-progress,
+.member-page.mg-black-interiors .mg-routines-page .mg-routine-history,
+.member-page.mg-black-interiors .mg-routines-page .mg-routine-area,
+.member-page.mg-black-interiors .mg-routines-page .mg-routine-detail-card,
+.member-page.mg-black-interiors .classes-live-page .mg-class-finder,
+.member-page.mg-black-interiors .classes-live-page .classes-live-card,
+.member-page.mg-black-interiors .membership-real-module :is(
+ .membership-current-card,.membership-subscription-history,
+ .membership-real-plan,.membership-checkout-card,.membership-selected-summary,
+ .membership-payment-history-card,.membership-payment-form,
+ .membership-payment-instruction,.membership-payment-review
+),
+.member-page.mg-black-interiors .member-shop-page .mallqui-products-home,
+.member-page.mg-black-interiors.mg-six-help .support-center-v2 :is(
+ .support-quick-help,.support-compose-card,.support-tracking-card
+),
+.member-page.mg-black-interiors.mg-six-notices .client-notice-list>article,
+.member-page.mg-black-interiors.mg-six-profile .member-module:has(.profile-layout) :is(.profile-summary-card,.profile-edit-card),
+.member-page.mg-black-interiors.mg-six-profile .mg-profile-security,
+.member-page.mg-black-interiors.mg-six-profile .mg-profile-security .member-module-card{
+  background:#20292d!important;
+  background-image:none!important;
+  border-color:#405057!important;
 }
-.member-page.mg-black-interiors .member-main :is(
-  .member-form input,.member-form select,.member-form textarea,
-  .profile-form-grid input,.profile-form-grid select
+/* Tarjetas elevadas, con contraste plomo pero sin el azul marino anterior. */
+.member-page.mg-black-interiors .mg-routines-page .mg-focus-routine-status,
+.member-page.mg-black-interiors .classes-live-page .classes-live-date,
+.member-page.mg-black-interiors .member-shop-page :is(
+  .mallqui-products-home-head,.mallqui-product-purchase-card
+),
+.member-page.mg-black-interiors.mg-six-help .support-center-v2 :is(
+ .support-quick-grid>button,.support-list-v2>article,.support-contact-v2 article
+),
+.member-page.mg-black-interiors.mg-six-notices .client-notice-list>article.unread,
+.member-page.mg-black-interiors.mg-six-profile :is(
+  .mg-profile-id-card,.mg-profile-save-bar
 ){
-  background-color:#10191d!important;
-  border-color:#415156!important;
-  color:#f6f7f6!important;
+  background:#2a3236!important;
+  background-image:none!important;
+  border-color:#495960!important;
 }
-/* Mis pedidos, calendario y bandeja de cuenta mantienen su propia maquetación. */
+.member-page.mg-black-interiors.mg-six-help .support-center-v2 .support-quick-grid>button.selected{
+  background:#422831!important;
+  border-color:#ac6172!important;
+}
+.member-page.mg-black-interiors .classes-live-page .classes-live-card:hover,
+.member-page.mg-black-interiors .member-shop-page .mallqui-product-purchase-card:hover{
+  background:#30393d!important;
+  border-color:#ff879a!important;
+}
+.member-page.mg-black-interiors.mg-six-notices .client-notice-list>article.unread{
+  border-left:4px solid #ff657b!important;
+}
+/* Imagen real del gimnasio y fotografía del perfil no se eliminan.
+   Para el perfil solo los paneles de información cambian de color. */
+.member-page.mg-black-interiors.mg-six-profile .member-module:has(.profile-layout)>.member-module-hero{
+  border-color:#405057!important;
+}
+
+/* Formularios consistentes: plomo oscuro en vez de violeta. */
+.member-page.mg-black-interiors .member-main :is(
+  .mg-class-finder input,.mg-class-finder select,
+  .membership-real-module input,.membership-real-module select,
+  .member-shop-page .mg-shop-search input,
+  .profile-form-grid input,.profile-form-grid select,
+  .mg-profile-security .member-form input
+){
+  background:#141b1f!important;
+  background-image:none!important;
+  border-color:#52636a!important;
+  color:#f6f8f8!important;
+}
+.member-page.mg-black-interiors.mg-six-help .support-center-v2 .support-form-v2 :is(input,textarea){
+  background:#141b1f!important;
+  background-image:none!important;
+  border-color:#52636a!important;
+  color:#f6f8f8!important;
+}
+/* Extras del mismo portal. No alterar semáforos de estado. */
 .member-page.mg-black-interiors app-pedidos-cliente .mg-orders,
-.member-page.mg-black-interiors app-cliente-experiencia .client-extra-shell {
-  background-color:#0b1114!important;
+.member-page.mg-black-interiors app-cliente-experiencia .client-extra-shell{
+  background:#0b1114!important;
 }
 .member-page.mg-black-interiors app-pedidos-cliente :is(
   .mg-orders-card,.mg-orders-hero,.mg-orders-empty
-){
-  background-color:#172025!important;
-  border-color:#303d40!important;
-}
+),
 .member-page.mg-black-interiors app-cliente-experiencia :is(
-  .calendar-v4-head,.calendar-v4-copy,
-  .calendar-v4-month,.calendar-v4-agenda,.calendar-v4-upcoming
-){
-  background-color:#172025!important;
-  border-color:#303d40!important;
-  color:#f6f7f6!important;
-}
-.member-page.mg-black-interiors app-cliente-herramientas .client-tools {
-  background:#172025!important;
-  border-color:#303d40!important;
+  .calendar-v4-head,.calendar-v4-month,.calendar-v4-agenda,.calendar-v4-upcoming
+),
+.member-page.mg-black-interiors app-cliente-herramientas .client-tools{
+  background:#20292d!important;
+  background-image:none!important;
+  border-color:#405057!important;
 }
 .member-page.mg-black-interiors app-cliente-herramientas .client-tools :is(
   .tools-list article,.tools-kpis article,.profile-copy-grid button
 ){
-  background:#1c292e!important;
-  border-color:#303d40!important;
+  background:#2a3236!important;
+  border-color:#405057!important;
 }
-/* Jerarquía de botones compartida con Inicio: coral principal, plomo secundario. */
-.member-page.mg-black-interiors .member-main :is(
-  .mg-focus-primary,.mallqui-product-order-button,
-  .support-form-v2 .mg-support-send,.classes-live-actions .primary
+.member-page.mg-black-interiors .apex-reservations-page :is(
+  .member-module-card,.apex-reservation-card
+),
+.member-page.mg-black-interiors .member-wellbeing-page :is(
+ .wellbeing-card,.member-module-card
 ){
-  background-color:#ff657b!important;
-  border-color:#ff657b!important;
-  color:#111619!important;
+  background:#20292d!important;
+  border-color:#405057!important;
+}
+/* Botones: principal rosado (marca) y secundario plomo; deshabilitados
+   siguen deshabilitados. El menú superior e Inicio no están incluidos. */
+.member-page.mg-black-interiors .member-main :is(
+  .mg-focus-primary,.classes-live-actions .primary,.mg-support-send,
+  .wix-products-cart,.mallqui-product-order-button
+){
+  background:#ff657b!important;
+  background-image:none!important;
+  border-color:#ff879a!important;
+  color:#16191c!important;
 }
 .member-page.mg-black-interiors .member-main :is(
-  .mg-focus-text-button,.mg-focus-minor,.wix-products-orders,
-  .classes-live-actions .secondary
+  .mg-focus-text-button,.mg-focus-minor,.classes-live-actions .secondary,
+  .wix-products-orders
 ){
-  background-color:#243238!important;
-  border-color:#415156!important;
-  color:#f6f7f6!important;
+  background:#2a3236!important;
+  background-image:none!important;
+  border-color:#52636a!important;
+  color:#f6f8f8!important;
 }
-/* Colores semánticos (éxito, error, espera) y estados deshabilitados
-   se heredan de los componentes existentes para no crear ambigüedad. */
+.member-page.mg-black-interiors .member-main button:focus-visible{
+  outline:3px solid #ff9cab!important;outline-offset:3px!important;
+}
+@media(max-width:760px){
+  .member-page.mg-black-interiors .member-main :is(
+    .mg-focus-train,.mg-focus-routine-hero,.classes-live-head,
+    .wix-products-head,.client-extra-hero.notices-hero
+  ){box-shadow:none!important;}
+}
