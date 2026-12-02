@@ -163,7 +163,6 @@ export class ReservarComponent implements OnInit {
   error = '';
   mensaje = '';
   servicioParametro = '';
-  esServicioTemporal = false;
   disponibilidadFechas: Record<string, number> = {};
   consultandoDisponibilidad = false;
   errorDisponibilidad = '';
@@ -341,8 +340,8 @@ export class ReservarComponent implements OnInit {
       return;
     }
 
-    if (this.esServicioTemporal || !Number(this.clase?.id_clase || 0)) {
-      this.error = 'El horario ya se muestra, pero esta clase todavía no está registrada en la base de datos. Actualiza la página para cargar el horario real.';
+    if (!Number(this.clase?.id_clase || 0)) {
+      this.error = 'Esta clase no tiene un horario registrado en el sistema.';
       return;
     }
 
@@ -381,37 +380,6 @@ export class ReservarComponent implements OnInit {
     if (clave === 'fuerza') return 'Fuerza y masa muscular';
     if (clave === 'avanzado') return 'Acondicionamiento avanzado';
     return codigo;
-  }
-
-  private servicioTemporal(codigo: string): any {
-    const clave = String(codigo || '').toLowerCase();
-    const base: Record<string, any> = {
-      inicial: {
-        id_clase: 0,
-        nombre: 'Entrenamiento inicial',
-        descripcion: 'Aprende técnica, postura y una rutina segura para comenzar.',
-        dia_semana: 'Lunes',
-        hora_inicio: '18:00',
-        hora_fin: '19:00'
-      },
-      fuerza: {
-        id_clase: 0,
-        nombre: 'Fuerza y masa muscular',
-        descripcion: 'Trabajo progresivo con cargas para mejorar fuerza e hipertrofia.',
-        dia_semana: 'Miércoles',
-        hora_inicio: '18:00',
-        hora_fin: '19:00'
-      },
-      avanzado: {
-        id_clase: 0,
-        nombre: 'Acondicionamiento avanzado',
-        descripcion: 'Sesiones intensas orientadas a rendimiento y resistencia.',
-        dia_semana: 'Viernes',
-        hora_inicio: '19:00',
-        hora_fin: '20:00'
-      }
-    };
-    return base[clave] || base['inicial'];
   }
 
   fechaLegible(iso: string): string {
