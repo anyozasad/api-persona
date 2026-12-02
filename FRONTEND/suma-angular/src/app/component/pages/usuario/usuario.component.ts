@@ -21,7 +21,7 @@ import {
   selector: 'app-usuario',
   standalone: true,
   imports: [CommonModule, FormsModule, ClienteExperienciaComponent, ClienteHerramientasComponent, PedidosClienteComponent],
-  styleUrls: ['../mallqui-member.css', '../ui-readable.css', './usuario-productos.css', './usuario-clases.css', './usuario-perfil.css', './usuario-ux-claro.css', './usuario-ux-final.css', './usuario-ux-compacto.css', './usuario-rojo-ux.css', './usuario-paleta-carbon.css', './usuario-entrenamiento-profesional.css', './usuario-experiencia-final.css', './usuario-rutinas-claro.css', './usuario-interiores-premium.css', './usuario-wix-refinado.css'],
+  styleUrls: ['../mallqui-member.css', '../ui-readable.css', './usuario-productos.css', './usuario-clases.css', './usuario-perfil.css', './usuario-ux-claro.css', './usuario-ux-final.css', './usuario-ux-compacto.css', './usuario-rojo-ux.css', './usuario-paleta-carbon.css', './usuario-entrenamiento-profesional.css', './usuario-experiencia-final.css', './usuario-rutinas-claro.css', './usuario-interiores-premium.css', './usuario-wix-refinado.css', './usuario-wix-flujos.css'],
   encapsulation: ViewEncapsulation.None,
   template: `
     <div class="member-page" [class.wix-reference-interior]="['productos','pagos','soporte','calendario'].includes(moduloActivo)">
@@ -607,33 +607,27 @@ import {
         </section>
 
         <section *ngIf="moduloActivo==='productos'" class="member-shop-page member-enter-up" aria-label="Productos del gimnasio">
-          <header class="mg-subpage-heading mg-shop-editorial">
-  <div class="mg-shop-editorial-copy">
-    <small>TIENDA OFICIAL · MALLQUI GYM</small>
-    <h1>Equípate para <strong>tu mejor versión.</strong></h1>
-    <p>Accesorios, bebidas y suplementos del gimnasio. Elige lo que necesitas, revisa su precio y solicítalo a recepción.</p>
-    <div class="mg-shop-hero-facts" aria-label="Información del catálogo">
-      <span><b>{{productosDisponibles.length}}</b> productos publicados</span>
-      <span><b>Pago</b> coordinado en recepción</span>
-    </div>
-  </div>
-  <div class="mg-shop-editorial-photo" aria-hidden="true">
-    <img src="assets/mallqui/mallqui-referencia-gym-equipos-4k.webp" alt="" loading="lazy">
-    <span>Tu esfuerzo merece buenos accesorios.</span>
-  </div>
-  <div class="wix-shop-header-actions">
-    <button type="button" class="mg-shop-cart-access" (click)="abrirCarritoProductos()" [attr.aria-label]="'Revisar carrito, '+carritoCantidadTotal+' productos'">
-      Mi carrito <b>{{carritoCantidadTotal}}</b>
-    </button>
-    <button type="button" class="mg-shop-return" (click)="abrirModulo('pedidos')" aria-label="Ver los pedidos que hice en el gimnasio">Mis pedidos →</button>
-  </div>
-</header>
+          <header class="wix-products-head">
+            <div class="wix-products-head-copy">
+              <small>TIENDA · MALLQUI GYM</small>
+              <h1>Productos del gimnasio</h1>
+              <p>Elige un producto, comprueba su precio y cantidad, y envía el pedido a recepción.</p>
+            </div>
+            <div class="wix-products-head-actions">
+              <button type="button" class="wix-products-cart" (click)="abrirCarritoProductos()">
+                <span aria-hidden="true">▤</span> Mi carrito <b>{{carritoCantidadTotal}}</b>
+              </button>
+              <button type="button" class="wix-products-orders" (click)="abrirModulo('pedidos')">
+                Mis pedidos <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </header>
             <section class="mallqui-products-home" [class.order-open]="!!pedidoProducto">
               <header class="mallqui-products-home-head">
                 <div>
-                  <span>CATÁLOGO DEL GIMNASIO</span>
-                   <h3>Encuentra lo que necesitas</h3>
-                   <p>Precios y stock reales. Selecciona un producto y confirma la cantidad antes de enviar el pedido.</p>
+                  <span>CATÁLOGO</span>
+                   <h3>Elige tus productos</h3>
+                   <p>Productos reales del gimnasio. Puedes filtrar, añadir al carrito o hacer tu pedido en un solo paso.</p>
                 </div>
                 <div class="mallqui-products-home-meta">
                   <b>{{productosDisponibles.length}}</b>
@@ -694,7 +688,7 @@ import {
                   </div>
                   <span class="mallqui-product-home-status" [class.sin-stock]="p.stock<=0">{{p.stock>0 ? 'DISPONIBLE' : 'AGOTADO'}}</span>
                    <button type="button" class="mallqui-product-order-button" [disabled]="p.stock<=0 || p.precio_venta<=0 || pedidoProcesando" (click)="abrirPedidoProducto(p)">
-                     {{p.stock>0 && p.precio_venta>0 ? 'Pedir este producto' : 'No disponible'}} <span>→</span>
+                     {{p.stock>0 && p.precio_venta>0 ? 'Ver detalles y elegir cantidad' : 'Agotado'}} <span>→</span>
                    </button>
                 </article>
               </div>
@@ -1763,16 +1757,19 @@ import {
         </section>
 
         <section *ngIf="moduloActivo==='pagos'" class="member-module membership-real-module member-enter-up">
-          <nav class="wix-membership-tabs" aria-label="Secciones de mi membresía">
-            <button type="button" (click)="irSeccionMembresia('membresia-actual')">Mis suscripciones</button>
-            <button type="button" (click)="irSeccionMembresia('membresia-planes')">Planes y precios</button>
-            <button type="button" (click)="irSeccionMembresia('membresia-historial')">Mis pagos y boletas</button>
+          <nav class="wix-membership-tabs" role="tablist" aria-label="Mi membresía">
+            <button type="button" role="tab" [attr.aria-selected]="pestanaMembresia==='suscripciones'" [class.active]="pestanaMembresia==='suscripciones'"
+              (click)="pestanaMembresia='suscripciones'">Mis suscripciones</button>
+            <button type="button" role="tab" [attr.aria-selected]="pestanaMembresia==='planes'" [class.active]="pestanaMembresia==='planes'"
+              (click)="pestanaMembresia='planes'">Planes y precios</button>
+            <button type="button" role="tab" [attr.aria-selected]="pestanaMembresia==='pagos'" [class.active]="pestanaMembresia==='pagos'"
+              (click)="pestanaMembresia='pagos'">Mis pagos y boletas</button>
           </nav>
           <div class="member-module-hero hero-photo hero-photo-pagos">
             <div>
               <span>MEMBRESÍA</span>
-              <h1>Mi membresía y pagos</h1>
-              <p>Primero elige un plan disponible. Después registra el pago y consulta tu comprobante aquí mismo.</p>
+              <h1>{{pestanaMembresia==='suscripciones' ? 'Mis suscripciones' : (pestanaMembresia==='planes' ? 'Planes y precios' : 'Mis pagos y boletas')}}</h1>
+              <p>{{pestanaMembresia==='suscripciones' ? 'Consulta los detalles y la vigencia de tu membresía.' : (pestanaMembresia==='planes' ? 'Elige tu mensualidad. Revisa el precio y registra el pago para verificación.' : 'Revisa los movimientos guardados en tu cuenta y descarga tus comprobantes confirmados.')}}</p>
             </div>
             <button type="button" class="module-refresh-btn" (click)="sincronizarDatosCliente()" [disabled]="actualizandoModulo">
               {{actualizandoModulo ? 'Actualizando...' : '↻ Actualizar'}}
@@ -1780,7 +1777,7 @@ import {
             <div class="module-hero-icon">▤</div>
           </div>
 
-          <section class="membership-current-status" id="membresia-actual">
+          <section *ngIf="pestanaMembresia==='suscripciones'" class="membership-current-status" id="membresia-actual">
             <article class="membership-current-card" [class.inactive]="!membresiaActual">
               <div class="membership-current-icon">{{membresiaActual ? '✓' : '!'}}</div>
               <div class="membership-current-copy">
@@ -1811,7 +1808,7 @@ import {
             </article>
           </section>
 
-          <section class="membership-subscription-history" *ngIf="historialMembresiasAnteriores.length">
+          <section class="membership-subscription-history" *ngIf="pestanaMembresia==='suscripciones' && historialMembresiasAnteriores.length">
             <details class="membership-subscription-disclosure">
               <summary>
                 <span><small>HISTORIAL DE SUSCRIPCIONES</small><strong>Mis planes anteriores y solicitudes</strong></span>
@@ -1834,7 +1831,7 @@ import {
             </details>
           </section>
 
-          <section class="membership-plan-section" id="membresia-planes">
+          <section *ngIf="pestanaMembresia==='planes'" class="membership-plan-section" id="membresia-planes">
             <div class="membership-section-head">
               <div>
                 <span>MENSUALIDADES Y PROMOCIONES</span>
@@ -1887,7 +1884,7 @@ import {
             </ng-template>
           </section>
 
-          <section *ngIf="!!planPagoSeleccionado" class="membership-checkout-layout" id="paso-pago-membresia">
+          <section *ngIf="pestanaMembresia==='planes' && !!planPagoSeleccionado" class="membership-checkout-layout" id="paso-pago-membresia">
             <article class="member-module-card membership-checkout-card">
               <div class="card-title-block">
                 <span>COMPRA DE MEMBRESÍA</span>
@@ -2013,7 +2010,7 @@ import {
             </article>
           </section>
 
-          <article class="member-module-card membership-payment-history-card" id="membresia-historial">
+          <article *ngIf="pestanaMembresia==='pagos'" class="member-module-card membership-payment-history-card" id="membresia-historial">
               <div class="card-title-block">
                 <span>HISTORIAL REAL</span>
                 <h2>Comprobantes e historial de pagos</h2>
@@ -2209,7 +2206,7 @@ import {
         <!-- Herramientas opcionales: se mantienen disponibles pero no saturan
              el formulario principal ni la navegación del socio. -->
         <details class="member-tools-disclosure"
-          *ngIf="['clases','reservas','asistencias','pagos','perfil'].includes(moduloActivo)">
+          *ngIf="['clases','reservas','asistencias','perfil'].includes(moduloActivo) || (moduloActivo==='pagos' && pestanaMembresia==='pagos')">
           <summary>
             <span class="member-tools-summary-icon" aria-hidden="true">+</span>
             <span><b>{{moduloActivo==='pagos' ? 'Filtros y exportación de pagos' : 'Herramientas adicionales'}}</b><small>{{moduloActivo==='pagos' ? 'Consulta o descarga tus movimientos cuando lo necesites' : 'Filtros, consultas y exportación de tus registros'}}</small></span>
@@ -2602,6 +2599,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   busquedaProducto='';
   categoriaProductoSeleccionada='Todas';
   ordenarProductosCliente: 'disponibilidad'|'precio-asc'|'precio-desc'|'nombre' = 'disponibilidad';
+  pestanaMembresia: 'suscripciones'|'planes'|'pagos' = 'suscripciones';
   soloProductosConStock=false;
   busquedaClasesPortal='';
   soloClasesAfinObjetivo=false;
@@ -3408,6 +3406,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     const id=Number(plan?.id_membresia||0);
     if(!id)return;
     this.pagoForm={...this.pagoForm,id_membresia:id};
+    this.pestanaMembresia='planes';
     this.error='';
     // Al elegir el plan, llevar al formulario REAL de pago para que el socio
     // no tenga que buscar el siguiente paso en una pantalla muy larga.
@@ -4827,9 +4826,13 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   }
 
   irSeccionMembresia(id:string):void{
-    const permitidas=['membresia-actual','membresia-planes','membresia-historial'];
-    if(!permitidas.includes(id) || this.moduloActivo!=='pagos')return;
-    document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'});
+    if(this.moduloActivo!=='pagos')return;
+    const mapa: Record<string,'suscripciones'|'planes'|'pagos'>={
+      'membresia-actual':'suscripciones','membresia-planes':'planes','membresia-historial':'pagos'
+    };
+    if(!mapa[id])return;
+    this.pestanaMembresia=mapa[id];
+    document.querySelector('.wix-membership-tabs')?.scrollIntoView({behavior:'smooth',block:'start'});
   }
 
   guardarPerfil(){
