@@ -619,3 +619,28 @@
     transform:none!important;transition:none!important;
   }
 }
+
+/* Historial de rutinas real: avisar sin convertir borradores en planes activos. */
+.member-page .module-routines-v34 .mg-rutinas-archive-notice{
+  display:flex;align-items:center;gap:12px;
+  max-width:1230px;margin:2px auto 20px;
+  padding:18px 22px;
+  color:#f5e9c7!important;
+  background:linear-gradient(120deg,#352d26,#2b2830)!important;
+  border:1px solid #746451!important;
+  border-radius:14px;
+  font-size:13px!important;line-height:1.65!important;
+}
+.member-page .module-routines-v34 .mg-rutinas-archive-notice::before{
+  content:"i";display:grid;place-items:center;flex:0 0 29px;
+  width:29px;height:29px;
+  border-radius:50%;background:#745b37;
+  border:1px solid #a7874f;color:#fff;
+  font-weight:850;font-size:15px;
+}
+@media(max-width:600px){
+  .member-page .module-routines-v34 .mg-rutinas-archive-notice{
+    margin:0 15px 17px;padding:14px!important;
+    align-items:flex-start;
+  }
+}
