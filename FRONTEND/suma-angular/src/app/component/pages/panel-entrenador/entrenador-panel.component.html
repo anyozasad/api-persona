@@ -37,7 +37,7 @@
       <div>
         <span class="trainer-eyebrow">MALLQUI GYM <span aria-hidden="true">/</span> ENTRENADOR</span>
         <h1>{{seccion==='resumen' ? 'Mi panel' : seccion==='clientes' ? 'Socios disponibles' : seccion==='rutinas' ? 'Rutinas' : seccion==='clases' ? 'Mis clases' : 'Control de asistencia'}}</h1>
-        <p>{{resumenEntrenamiento}}<span *ngIf="resumen?.entrenador?.especialidad"> · {{resumen.entrenador.especialidad}}</span></p>
+        <p>Tu espacio profesional de trabajo <span aria-hidden="true">·</span> {{nombreEntrenador}}</p>
       </div>
       <div class="trainer-toolbar">
         <span *ngIf="ultimaActualizacion && !erroresModulos.length" class="trainer-last-sync" role="status"><span class="trainer-sync-dot" aria-hidden="true"></span> Datos actualizados {{ultimaActualizacion}}</span>
@@ -313,9 +313,9 @@
           <strong class="trainer-count">{{rutinas.length}} rutinas</strong>
         </section>
         <div class="trainer-workflow" aria-label="Pasos para preparar un plan">
-          <div><span class="trainer-step-number">1</span><span><b>Preparar rutina</b><small>Guarda el borrador</small></span></div>
-          <div><span class="trainer-step-number">2</span><span><b>Agregar ejercicios</b><small>Define series y descansos</small></span></div>
-          <div><span class="trainer-step-number">3</span><span><b>Publicar</b><small>Activa desde el historial</small></span></div>
+          <div [class.trainer-workflow-ready]="!!rutinaEditandoId || !!rutinas.length"><span class="trainer-step-number">1</span><span><b>Preparar rutina</b><small>Guarda el borrador</small></span></div>
+          <div [class.trainer-workflow-ready]="!!detalleForm.id_rutina"><span class="trainer-step-number">2</span><span><b>Agregar ejercicios</b><small>Define series y descansos</small></span></div>
+          <div [class.trainer-workflow-ready]="rutinasActivas > 0"><span class="trainer-step-number">3</span><span><b>Publicar</b><small>Activa desde el historial</small></span></div>
         </div>
         <div class="trainer-forms-grid">
           <section class="trainer-card trainer-routine-panel" id="trainer-create-routine">
@@ -460,7 +460,20 @@
             </button>
           </article>
         </div>
-        <p *ngIf="!clases.length && !erroresModulos.includes('clases')" class="trainer-empty">Todavía no tienes clases asignadas. El administrador debe asignarte una clase con día, horario y cupo. Cuando la registre, pulsa «Actualizar datos» para verla aquí.</p>
+        <div *ngIf="!clases.length && !erroresModulos.includes('clases')" class="trainer-empty-state" role="status">
+  <div class="trainer-empty-art" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/><path d="m9 16 2 2 4-4"/>
+    </svg>
+  </div>
+  <div>
+    <strong class="trainer-empty-title">Tu agenda está lista para recibir clases</strong>
+    <p class="trainer-empty-description">Todavía no tienes clases asignadas. El administrador debe indicar el día, horario y cupo. Cuando las registre, se mostrarán aquí con sus reservas reales.</p>
+    <div class="trainer-empty-actions">
+      <button type="button" (click)="cargar()" [disabled]="cargando" aria-label="Consultar nuevamente las clases asignadas">{{cargando ? 'Consultando...' : 'Actualizar mis clases'}} <span aria-hidden="true">↻</span></button>
+    </div>
+  </div>
+</div>
       </section>
 
       <section *ngIf="seccion==='reservas'" class="trainer-card trainer-section trainer-attendance-page">
@@ -490,7 +503,7 @@
           </select>
           </label>
         </div>
-        <div class="trainer-table-wrap">
+        <div class="trainer-table-wrap" *ngIf="reservasFiltradas.length">
           <table>
             <thead><tr><th>Socio</th><th>Clase</th><th>Fecha</th><th>Estado</th><th>Acciones</th></tr></thead>
             <tbody>
@@ -512,9 +525,22 @@
             </tbody>
           </table>
         </div>
-        <p *ngIf="!reservasFiltradas.length && !erroresModulos.includes('reservas')" class="trainer-empty">
-          {{filtroClaseId ? 'No hay reservas de esta clase con el filtro seleccionado.' : filtroReservas==='Todas' ? 'Todavía no hay reservas en tus clases. Cuando un socio reserve, aparecerá aquí.' : 'No hay reservas con ese estado.'}}
-        </p>
+        <div *ngIf="!reservasFiltradas.length && !erroresModulos.includes('reservas')" class="trainer-empty-state" role="status">
+  <div class="trainer-empty-art" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 12 3 3 5-5M8 7h7"/>
+    </svg>
+  </div>
+  <div>
+    <strong class="trainer-empty-title">{{filtroClaseId || filtroReservas!=='Todas' ? 'No hay reservas con estos filtros' : 'Todavía no hay asistencias pendientes'}}</strong>
+    <p class="trainer-empty-description">{{filtroClaseId || filtroReservas!=='Todas' ? 'Cambia la clase o el estado para consultar otros registros. Los datos no se han borrado.' : 'Las reservas de las clases asignadas aparecerán aquí cuando los socios reserven. Podrás confirmar su asistencia desde este mismo espacio.'}}</p>
+    <div class="trainer-empty-actions">
+      <button *ngIf="filtroClaseId || filtroReservas!=='Todas'" type="button" (click)="filtroClaseId=0; filtroReservas='Todas'">Quitar filtros <span aria-hidden="true">↗</span></button>
+      <button *ngIf="!filtroClaseId && filtroReservas==='Todas'" type="button" (click)="cargar()" [disabled]="cargando">{{cargando ? 'Consultando...' : 'Actualizar reservas'}} <span aria-hidden="true">↻</span></button>
+      <button *ngIf="!clases.length" type="button" class="trainer-empty-secondary" (click)="cambiar('clases')">Revisar mis clases</button>
+    </div>
+  </div>
+</div>
       </section>
     </ng-container>
   </main>
