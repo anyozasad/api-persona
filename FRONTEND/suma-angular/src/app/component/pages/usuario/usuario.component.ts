@@ -363,13 +363,28 @@ import {
         </section>
 
         <section *ngIf="moduloActivo==='productos'" class="member-shop-page member-enter-up" aria-label="Productos del gimnasio">
-          <header class="mg-subpage-heading"><div><small>TIENDA · MALLQUI GYM</small><h1>Productos del gimnasio</h1><p>Busca lo que necesitas y pulsa «Pedir producto». Recepción confirmará el pago y la entrega.</p></div><button type="button" (click)="abrirModulo('inicio')">Volver al inicio</button></header>
+          <header class="mg-subpage-heading mg-shop-editorial">
+  <div class="mg-shop-editorial-copy">
+    <small>TIENDA OFICIAL · MALLQUI GYM</small>
+    <h1>Equípate para <strong>tu mejor versión.</strong></h1>
+    <p>Accesorios, bebidas y suplementos del gimnasio. Elige lo que necesitas, revisa su precio y solicítalo a recepción.</p>
+    <div class="mg-shop-hero-facts" aria-label="Información del catálogo">
+      <span><b>{{productosDisponibles.length}}</b> productos publicados</span>
+      <span><b>Pago</b> coordinado en recepción</span>
+    </div>
+  </div>
+  <div class="mg-shop-editorial-photo" aria-hidden="true">
+    <img src="assets/mallqui/mallqui-referencia-gym-equipos-4k.webp" alt="" loading="lazy">
+    <span>Tu esfuerzo merece buenos accesorios.</span>
+  </div>
+  <button type="button" class="mg-shop-return" (click)="abrirModulo('inicio')">← Inicio</button>
+</header>
             <section class="mallqui-products-home" [class.order-open]="!!pedidoProducto">
               <header class="mallqui-products-home-head">
                 <div>
-                  <span>PRODUCTOS DEL GIMNASIO</span>
-                  <h3>Elige un producto y pídelo</h3>
-                  <p>Selecciona un producto, elige la cantidad y envía tu pedido. Recepción confirmará el pago y la entrega.</p>
+                  <span>CATÁLOGO DEL GIMNASIO</span>
+                   <h3>Encuentra lo que necesitas</h3>
+                   <p>Precios y stock reales. Selecciona un producto y confirma la cantidad antes de enviar el pedido.</p>
                 </div>
                 <div class="mallqui-products-home-meta">
                   <b>{{productosDisponibles.length}}</b>
@@ -1184,8 +1199,12 @@ import {
                 <div class="mg-routine-detail-header">
                   <div><span>RUTINA PUBLICADA</span><h3>{{r.nombre_rutina}}</h3><p>{{r.objetivo || 'Objetivo por definir con el entrenador'}}</p></div>
                   <span class="mg-routine-state-chip active">ACTIVA</span>
-                </div>
-                <div class="mg-routine-facts">
+                 </div>
+                 <div class="mg-routine-photo-preview" aria-hidden="true">
+                   <img src="assets/mallqui/mallqui-referencia-gym-equipos-4k.webp" alt="" loading="lazy">
+                   <span>PLAN ACTUAL · TUS EJERCICIOS</span>
+                 </div>
+                 <div class="mg-routine-facts">
                   <span><b>{{r.detalles?.length || 0}}</b> ejercicios</span>
                   <span>Inicio: {{r.fecha_inicio ? fechaCortaPortal(r.fecha_inicio) : 'No indicado'}}</span>
                   <span>Fin: {{r.fecha_fin ? fechaCortaPortal(r.fecha_fin) : 'Sin fecha definida'}}</span>
@@ -1213,8 +1232,12 @@ import {
                   <div class="mg-routine-detail-header">
                     <div><span>REGISTRO ANTERIOR</span><h3>{{r.nombre_rutina}}</h3><p>{{r.objetivo || 'Rutina de entrenamiento anterior'}}</p></div>
                     <span class="mg-routine-state-chip finished">FINALIZADA</span>
-                  </div>
-                  <div class="mg-routine-facts">
+                   </div>
+                   <div class="mg-routine-photo-preview archived-preview" aria-hidden="true">
+                     <img src="assets/mallqui/mallqui-foto-real-panorama-4k.webp" alt="" loading="lazy">
+                     <span>HISTORIAL · ENTRENAMIENTO ANTERIOR</span>
+                   </div>
+                   <div class="mg-routine-facts">
                     <span><b>{{r.detalles?.length || 0}}</b> ejercicios guardados</span>
                     <span>Inicio: {{r.fecha_inicio ? fechaCortaPortal(r.fecha_inicio) : 'No indicado'}}</span>
                     <span>Fin: {{r.fecha_fin ? fechaCortaPortal(r.fecha_fin) : 'No indicada'}}</span>
@@ -1290,11 +1313,14 @@ import {
               <article class="classes-live-card" *ngFor="let c of clasesFiltradasPortal"
                 [class.recommended]="claseAfinObjetivo(c)" [class.booked]="!!reservaActivaParaClase(c)">
                 <div class="classes-live-card-top">
-                  <span>{{reservaActivaParaClase(c) ? 'YA RESERVADA' : (claseAfinObjetivo(c) ? 'RECOMENDADA PARA TI' : 'CLASE DISPONIBLE')}}</span>
-                  <b>{{c.dia_semana}}</b>
-                </div>
-
-                <h3>{{c.nombre}}</h3>
+                   <span>{{reservaActivaParaClase(c) ? 'YA RESERVADA' : (claseAfinObjetivo(c) ? 'RECOMENDADA PARA TI' : 'CLASE DISPONIBLE')}}</span>
+                   <b>{{c.dia_semana}}</b>
+                 </div>
+                 <div class="mg-class-cover" aria-hidden="true">
+                   <img [src]="(c.nombre || '').toLowerCase().includes('spinning') || (c.nombre || '').toLowerCase().includes('zumba') || (c.nombre || '').toLowerCase().includes('cardio') ? 'assets/mallqui/mallqui-foto-real-cardio-4k.webp' : 'assets/mallqui/mallqui-referencia-gym-equipos-4k.webp'" alt="" loading="lazy">
+                   <span>ENTRENA EN MALLQUI GYM</span>
+                 </div>
+                 <h3>{{c.nombre}}</h3>
                 <p class="classes-live-trainer">{{nombrePersona(c.entrenador) || 'Entrenador por confirmar'}}</p>
 
                 <div class="classes-live-date">
