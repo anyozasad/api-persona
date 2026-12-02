@@ -1136,3 +1136,222 @@
 .member-page.mg-black-interiors .member-main > section.member-module:has(.profile-layout) {
   background-color:#000!important;
 }
+
+
+
+/* MALLQUI GYM | CORRECCION DEFINITIVA DEL CONTRASTE NEGRO EN SEIS MODULOS | 2026-12-02
+   Retiene los componentes actuales, sus datos, enlaces y botones funcionales.
+   No modifica el inicio, el header ni el dashboard de administración.
+   Corrige el contraste inconsistente: fondo exterior negro y superficies
+   de contenido negro carbón, NO bloques grandes azulados. */
+.member-page.mg-black-interiors{
+  --mg-black:#000;
+  --mg-panel:#141619;
+  --mg-panel-alt:#1b1e22;
+  --mg-edge:#41464d;
+  --mg-on-panel:#fff;
+  --mg-on-panel-muted:#c9cbd0;
+  --mg-pink:#f0445e;
+}
+.member-page.mg-black-interiors .member-main{
+  background:#000!important;
+}
+
+/* ENTRENAR: conservar foto, estados y CTA; no usar fondos azules. */
+.member-page.mg-black-interiors .module-training-v34 .mg-focus-train{
+  background:linear-gradient(115deg,#181a1e,#111316 77%)!important;
+  border-color:var(--mg-edge)!important;
+  box-shadow:0 16px 42px #00000052!important;
+}
+.member-page.mg-black-interiors .module-training-v34 .mg-focus-train-body{
+  min-height:248px!important;
+}
+.member-page.mg-black-interiors .module-training-v34 .mg-focus-train-progress{
+  background:#15171b!important;border-top-color:#41464d!important;
+}
+.member-page.mg-black-interiors .module-training-v34 .mg-focus-stage{
+  border-right-color:#3a3e45!important;
+}
+.member-page.mg-black-interiors .module-training-v34 :is(
+  .training-profile-guide,.mg-focus-train-visual,.mg-training-quicklinks button
+){
+  border-color:#454b53!important;
+}
+.member-page.mg-black-interiors .module-training-v34 .mg-training-quicklinks button{
+  background:#202329!important;color:#fff!important;
+}
+.member-page.mg-black-interiors .module-training-v34 .mg-training-quicklinks button:hover:not(:disabled){
+  background:#2e3037!important;border-color:#f9798d!important;
+}
+
+/* MIS RUTINAS: dejar la misma jerarquía sin dos paneles azules. */
+.member-page.mg-black-interiors .mg-routines-page .mg-focus-routine-hero{
+  background:linear-gradient(110deg,#17191d,#101215)!important;
+  border-color:var(--mg-edge)!important;
+  padding:clamp(18px,2.15vw,30px)!important;
+}
+.member-page.mg-black-interiors .mg-routines-page .mg-focus-routine-status{
+  background:#1d2025!important;
+  border-color:#454a52!important;
+  min-height:0!important;
+}
+.member-page.mg-black-interiors .mg-routines-page .mg-routine-history,
+.member-page.mg-black-interiors .mg-routines-page .mg-routine-detail-card,
+.member-page.mg-black-interiors .mg-routines-page .mg-routine-no-record{
+  background:#191b1f!important;border-color:#434950!important;
+}
+.member-page.mg-black-interiors .mg-routines-page .mg-focus-minor{
+  background:#282b32!important;color:#fff!important;
+  border-color:#565b64!important;
+}
+
+/* CLASES: encabezado más proporcionado y tarjetas negras premium. */
+.member-page.mg-black-interiors .classes-live-page .classes-live-head{
+  min-height:175px!important;
+  border:1px solid var(--mg-edge)!important;
+  background:linear-gradient(105deg,#181a1f,#15171a 74%,#211a21)!important;
+}
+.member-page.mg-black-interiors .classes-live-page .classes-live-head .classes-live-copy{
+  padding:clamp(21px,2.4vw,35px)!important;
+}
+.member-page.mg-black-interiors .classes-live-page .mg-class-finder,
+.member-page.mg-black-interiors .classes-live-page .mg-class-more-body{
+  background:#191c20!important;border-color:#484e55!important;
+}
+.member-page.mg-black-interiors .classes-live-page .classes-live-card{
+  background:#1a1d22!important;border-color:#464c55!important;
+}
+.member-page.mg-black-interiors .classes-live-page .classes-live-card:hover{
+  background:#22242b!important;border-color:#ec6c83!important;
+}
+.member-page.mg-black-interiors .classes-live-page .classes-live-date{
+  background:#15181c!important;border-color:#3d424a!important;
+}
+.member-page.mg-black-interiors .classes-live-page .mg-class-finder :is(input,select){
+  background:#0f1115!important;color:#fff!important;border-color:#555b66!important;
+}
+
+/* AYUDA: sustituir el violeta de Wix y el azul de las tarjetas
+   únicamente en este módulo. Todos los formularios y filtros permanecen. */
+.member-page.mg-black-interiors.mg-six-help.wix-reference-interior{
+  --wix-page:#000;
+  --wix-bg:#000;
+  --wix-card:#17191e;
+  --wix-card-deep:#1d1f25;
+  --wix-surface:#17191d;
+  --wix-surface-2:#1a1c20;
+  --wix-field:#101216;
+  --wix-line:#474b54;
+  --wix-border:#474b54;
+  --wix-muted:#ccd0d6;
+}
+.member-page.mg-black-interiors.mg-six-help.wix-reference-interior .support-center-v2 .wix-support-intro{
+  min-height:140px!important;
+  background:linear-gradient(110deg,#191b20,#111316)!important;
+  border-color:#444952!important;
+}
+.member-page.mg-black-interiors.mg-six-help.wix-reference-interior .support-center-v2 .support-quick-help,
+.member-page.mg-black-interiors.mg-six-help.wix-reference-interior .support-center-v2 :is(.support-compose-card,.support-tracking-card){
+  background:#16181d!important;
+  border-color:#454b53!important;
+}
+.member-page.mg-black-interiors.mg-six-help.wix-reference-interior .support-center-v2 .support-quick-grid>button{
+  background:#222027!important;
+  border-color:#5a4652!important;
+  color:#fff!important;
+}
+.member-page.mg-black-interiors.mg-six-help.wix-reference-interior .support-center-v2 .support-quick-grid>button.selected,
+.member-page.mg-black-interiors.mg-six-help.wix-reference-interior .support-center-v2 .support-quick-grid>button:hover{
+  background:#36232d!important;border-color:#f17489!important;
+}
+.member-page.mg-black-interiors.mg-six-help.wix-reference-interior .support-center-v2 .support-list-v2>article,
+.member-page.mg-black-interiors.mg-six-help.wix-reference-interior .support-center-v2 .support-contact-v2 article{
+  background:#1d2025!important;
+  border-color:#454a53!important;
+}
+.member-page.mg-black-interiors.mg-six-help.wix-reference-interior .support-center-v2 .support-form-v2 :is(input,textarea){
+  background:#101216!important;border-color:#515760!important;color:#fff!important;
+}
+.member-page.mg-black-interiors.mg-six-help.wix-reference-interior .support-center-v2 .mg-support-history-tabs>button{
+  background:#22252c!important;color:#eff1f5!important;border-color:#515660!important;
+}
+.member-page.mg-black-interiors.mg-six-help.wix-reference-interior .support-center-v2 .mg-support-history-tabs>button.active{
+  background:#b92b46!important;border-color:#ee6580!important;color:#fff!important;
+}
+
+/* PERFIL: un solo título visible. Conservar el botón Inicio y el banner
+   fotográfico; eliminar únicamente el encabezado repetido. */
+.member-page.mg-black-interiors.mg-six-profile .member-page-context{
+  display:flex!important;
+  justify-content:flex-end!important;
+  align-items:center!important;
+  min-height:56px!important;
+  padding:9px clamp(18px,2.2vw,36px)!important;
+  background:#000!important;
+  border-bottom:0!important;
+}
+.member-page.mg-black-interiors.mg-six-profile .member-page-context>div{
+  display:none!important;
+}
+.member-page.mg-black-interiors.mg-six-profile .member-module:has(.profile-layout) .profile-summary-card,
+.member-page.mg-black-interiors.mg-six-profile .member-module:has(.profile-layout) .profile-edit-card,
+.member-page.mg-black-interiors.mg-six-profile .mg-profile-security,
+.member-page.mg-black-interiors.mg-six-profile .mg-profile-security .member-module-card{
+  background:linear-gradient(125deg,#1b1d22,#131518)!important;
+  border-color:#454b54!important;
+}
+.member-page.mg-black-interiors.mg-six-profile .member-module:has(.profile-layout) .profile-form-grid :is(input,select),
+.member-page.mg-black-interiors.mg-six-profile .mg-profile-security .member-form input{
+  background:#0f1216!important;color:#fff!important;border-color:#555d66!important;
+}
+.member-page.mg-black-interiors.mg-six-profile .mg-profile-id-card,
+.member-page.mg-black-interiors.mg-six-profile .mg-profile-save-bar{
+  background:#1b1e23!important;border-color:#41474e!important;
+}
+
+/* AVISOS: menos espacio vacío arriba y un color consistente. */
+.member-page.mg-black-interiors.mg-six-notices .client-extra-hero.notices-hero{
+  min-height:150px!important;
+  background:linear-gradient(113deg,#1b1d21,#131518)!important;
+  border-color:#454a52!important;
+}
+.member-page.mg-black-interiors.mg-six-notices .client-notice-list>article{
+  background:#1b1d22!important;
+  border-color:#464c53!important;
+}
+.member-page.mg-black-interiors.mg-six-notices .client-notice-list>article.unread{
+  background:#252027!important;
+  border-left:4px solid #f0445e!important;
+}
+.member-page.mg-black-interiors.mg-six-notices .client-notice-list>article .client-notice-icon{
+  background:#37242c!important;color:#ff8fa0!important;
+}
+
+/* Estado de botones: no convertir todo en botones rojos, sino conservar
+   CTA principal coral, secundarios oscuros, y controles deshabilitados. */
+.member-page.mg-black-interiors :is(
+  .module-training-v34,.mg-routines-page,.classes-live-page
+) :is(.mg-focus-primary,.classes-live-actions .primary):hover:not(:disabled){
+  background:#ff5871!important;
+}
+.member-page.mg-black-interiors :is(
+  .module-training-v34,.mg-routines-page,.classes-live-page
+) :is(button,input,select):focus-visible,
+.member-page.mg-black-interiors.mg-six-help .support-center-v2 :is(button,input,textarea):focus-visible,
+.member-page.mg-black-interiors.mg-six-profile .member-module:has(.profile-layout) :is(button,input,select):focus-visible{
+  outline:3px solid #ffa3b0!important;outline-offset:3px!important;
+}
+@media(max-width:720px){
+  .member-page.mg-black-interiors .module-training-v34 .mg-focus-train-body{
+    min-height:0!important;
+  }
+  .member-page.mg-black-interiors .classes-live-page .classes-live-head{
+    min-height:0!important;
+  }
+  .member-page.mg-black-interiors.mg-six-profile .member-page-context{
+    min-height:48px!important;padding:7px 14px!important;
+  }
+  .member-page.mg-black-interiors.mg-six-notices .client-extra-hero.notices-hero{
+    min-height:0!important;
+  }
+}
