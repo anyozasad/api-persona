@@ -1246,9 +1246,9 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
             <tr *ngFor="let p of pagos">
               <td>{{p.id_pago}}</td><td>{{clientePago(p)}}</td><td>{{planPago(p)}}</td><td>S/ {{p.monto | number:'1.2-2'}}</td><td>{{p.metodo_pago}}</td><td>{{p.numero_operacion || '-'}}</td><td>{{fecha(p.fecha_pago)}}</td><td>{{p.estado_pago}}</td>
               <td>
-                <ng-container *ngIf="p.estado_pago==='Pendiente' && p.metodo_pago==='Efectivo'">
-                  <button type="button" (click)="confirmarPagoEfectivo(p)">Confirmar</button>
-                  <button type="button" (click)="rechazarPagoEfectivo(p)">Rechazar</button>
+                <ng-container *ngIf="p.estado_pago==='Pendiente'">
+                  <button type="button" (click)="confirmarPagoPendiente(p)">Confirmar abono</button>
+                  <button type="button" (click)="rechazarPagoPendiente(p)">Rechazar</button>
                 </ng-container>
                 <button *ngIf="p.estado_pago==='Completado'" type="button" class="table-action"
                   (click)="verComprobantePago(p)">Ver comprobante</button>
@@ -1256,7 +1256,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
               </td>
             </tr>
             <tr *ngIf="!pagos.length && !pagosCargando && !pagosError"><td colspan="9">No hay pagos registrados.</td></tr>
-            <tr *ngIf="pagosCargando"><td colspan="9">Consultando pagos confirmados en MySQL...</td></tr>
+            <tr *ngIf="pagosCargando"><td colspan="9">Consultando pagos y solicitudes pendientes en MySQL...</td></tr>
           </tbody></table></div>
         </section>
       </ng-container>
@@ -5727,28 +5727,35 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     });
   }
 
-  confirmarPagoEfectivo(p:any){
-    if(!p?.id_pago || p?.estado_pago!=='Pendiente' || p?.metodo_pago!=='Efectivo')return;
-    if(!this.caja?.caja_abierta){
+  confirmarPagoPendiente(p:any){
+    if(!p?.id_pago || p?.estado_pago!=='Pendiente')return;
+    const esEfectivo=String(p.metodo_pago)==='Efectivo';
+    if(esEfectivo && !this.caja?.caja_abierta){
       this.error='Abre Caja antes de confirmar un pago en efectivo.';
       return;
     }
-    if(!confirm('¿Confirmar que recepción recibió el pago en efectivo?'))return;
+    const referencia=p.numero_operacion ? ' · Operación '+String(p.numero_operacion) : '';
+    const detalle=String(p.metodo_pago)+' · S/ '+Number(p.monto||0).toFixed(2)+referencia;
+    if(!confirm('¿Verificaste que el gimnasio RECIBIÓ este dinero?\n'+detalle+'\n\nConfirmar activa la membresía. No basta con que el socio escriba un número de operación.'))return;
     this.api.confirmarPagoPendiente(Number(p.id_pago)).subscribe({
       next:r=>{this.ok(r?.mensaje||'Pago confirmado');this.cargarPagos();this.cargarMembresias();this.cargarCaja();this.cargarDashboard();},
       error:e=>this.mostrarError(e)
     });
   }
 
-  rechazarPagoEfectivo(p:any){
-    if(!p?.id_pago || p?.estado_pago!=='Pendiente' || p?.metodo_pago!=='Efectivo')return;
-    const motivo=String(prompt('Motivo del rechazo del pago en efectivo:')||'').trim();
+  rechazarPagoPendiente(p:any){
+    if(!p?.id_pago || p?.estado_pago!=='Pendiente')return;
+    const motivo=String(prompt('Motivo del rechazo del pago '+String(p.metodo_pago||'')+':')||'').trim();
     if(!motivo)return;
     this.api.rechazarPagoPendiente(Number(p.id_pago),motivo).subscribe({
       next:r=>{this.ok(r?.mensaje||'Pago rechazado');this.cargarPagos();this.cargarMembresias();this.cargarDashboard();},
       error:e=>this.mostrarError(e)
     });
   }
+  /** Alias para pruebas y código existente del pago en efectivo. */
+  confirmarPagoEfectivo(p:any):void { this.confirmarPagoPendiente(p); }
+  rechazarPagoEfectivo(p:any):void { this.rechazarPagoPendiente(p); }
+
   cargarEntrenadores(){
     this.api.entrenadores().subscribe({
       next:r=>{

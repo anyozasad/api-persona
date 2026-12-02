@@ -208,6 +208,48 @@ class PortalPagoEfectivoFlowTest extends TestCase
         ]);
     }
 
+    public function test_yape_pendiente_no_activa_membresia_hasta_confirmacion_de_recepcion(): void
+    {
+        $request = Request::create('/api/mi-cuenta/pagos/comprar', 'POST', [
+            'id_membresia' => 1,
+            'fecha_inicio' => today()->toDateString(),
+            'metodo_pago' => 'Yape',
+            'numero_operacion' => 'YP-VERIFICAR-001',
+        ]);
+        $request->setUserResolver(fn () => Usuario::findOrFail(1));
+
+        $respuesta = app(SolicitudPagoMembresiaController::class)
+            ->comprar($request, app(ComprobanteMembresiaService::class));
+
+        $this->assertSame(201, $respuesta->getStatusCode());
+        $datos = $respuesta->getData(true);
+        $this->assertSame('Pendiente', $datos['pago']['estado_pago']);
+        $this->assertNull($datos['comprobante']);
+        $this->assertDatabaseHas('cliente_membresia', [
+            'id_cliente' => 1,
+            'estado' => 'PendientePago',
+        ]);
+
+        $idPago = (int) $datos['pago']['id_pago'];
+        $requestConfirmar = Request::create('/api/pagos-membresia/'.$idPago.'/confirmar', 'POST');
+        $requestConfirmar->setUserResolver(fn () => Usuario::findOrFail(2));
+
+        app(SolicitudPagoMembresiaController::class)->confirmar(
+            $requestConfirmar,
+            (string) $idPago,
+            app(CajaService::class)
+        );
+
+        $this->assertDatabaseHas('pagos_membresia', [
+            'id_pago' => $idPago,
+            'estado_pago' => 'Completado',
+        ]);
+        $this->assertDatabaseHas('cliente_membresia', [
+            'id_cliente' => 1,
+            'estado' => 'Activo',
+        ]);
+    }
+
     private function comprarEfectivo()
     {
         $request = Request::create('/api/mi-cuenta/pagos/comprar', 'POST', [
