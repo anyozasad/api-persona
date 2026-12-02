@@ -170,6 +170,64 @@ import {
             </div>
           </div>
         </section>
+        <section *ngIf="claseCalendarioReserva" class="mg-booking-overlay" role="presentation"
+          (keydown.escape)="cerrarCalendarioReserva()">
+          <div class="mg-booking-dialog mg-booking-calendar" role="dialog" aria-modal="true"
+            aria-labelledby="mg-booking-calendar-title" aria-describedby="mg-booking-calendar-help"
+            [attr.aria-busy]="cargandoCalendarioReserva || reservaCreandoId>0" tabindex="-1">
+            <div class="mg-booking-top">
+              <span>RESERVAR SESIÓN · MIS CLASES</span>
+              <button type="button" aria-label="Cerrar calendario y continuar en Clases"
+                [disabled]="reservaCreandoId>0" (click)="cerrarCalendarioReserva()">×</button>
+            </div>
+            <h2 id="mg-booking-calendar-title">Elige tu fecha</h2>
+            <p id="mg-booking-calendar-help">
+              <strong>{{claseCalendarioReserva.nombre}}</strong> ·
+              {{claseCalendarioReserva.dia_semana}} ·
+              {{horaClaseCorta(claseCalendarioReserva.hora_inicio)}}–{{horaClaseCorta(claseCalendarioReserva.hora_fin)}}.
+              Consulta las próximas fechas con cupos registrados.
+            </p>
+            <p class="mg-calendar-status" *ngIf="cargandoCalendarioReserva" role="status">
+              Consultando la disponibilidad real del gimnasio…
+            </p>
+            <div *ngIf="!cargandoCalendarioReserva && fechasDisponiblesCalendario.length"
+                 class="mg-calendar-choices" role="group" aria-label="Seleccionar fecha disponible">
+              <button *ngFor="let dia of fechasDisponiblesCalendario" type="button"
+                [class.selected]="fechaElegidaCalendario===dia.fecha"
+                [attr.aria-pressed]="fechaElegidaCalendario===dia.fecha"
+                [disabled]="reservaCreandoId>0"
+                (click)="seleccionarFechaCalendario(dia.fecha)">
+                <strong>{{fechaCortaPortal(dia.fecha)}}</strong>
+                <small>{{dia.cupos_disponibles}} {{dia.cupos_disponibles===1 ? 'cupo libre' : 'cupos libres'}}</small>
+              </button>
+            </div>
+            <div *ngIf="!cargandoCalendarioReserva && !fechasDisponiblesCalendario.length && !errorDisponibilidadCalendario"
+                class="mg-calendar-status" role="status">
+              No hay cupos libres en los próximos 60 días. Puedes regresar a Clases y elegir otro horario.
+            </div>
+            <p *ngIf="errorDisponibilidadCalendario" class="mg-booking-warning" role="alert">
+              {{errorDisponibilidadCalendario}}
+            </p>
+            <p *ngIf="error" class="mg-booking-warning" role="alert">{{error}}</p>
+            <div *ngIf="fechaElegidaCalendario && !cargandoCalendarioReserva" class="mg-calendar-selected">
+              <small>RESUMEN DE TU RESERVA</small>
+              <strong>{{claseCalendarioReserva.nombre}} · {{fechaCortaPortal(fechaElegidaCalendario)}}</strong>
+              <span>{{horaClaseCorta(claseCalendarioReserva.hora_inicio)}}–{{horaClaseCorta(claseCalendarioReserva.hora_fin)}}</span>
+            </div>
+            <div class="mg-booking-actions">
+              <button type="button" class="mg-booking-cancel"
+                [disabled]="reservaCreandoId>0" (click)="cerrarCalendarioReserva()">Volver a Clases</button>
+              <button type="button" class="mg-booking-submit"
+                [disabled]="reservaCreandoId>0 || cargandoCalendarioReserva || !fechaElegidaCalendario"
+                (click)="confirmarCalendarioReserva()">
+                {{reservaCreandoId>0 ? 'Guardando reserva…' : 'Confirmar esta fecha'}} <span aria-hidden="true">→</span>
+              </button>
+            </div>
+            <button *ngIf="errorDisponibilidadCalendario || (!cargandoCalendarioReserva && !fechasDisponiblesCalendario.length)"
+              type="button" class="mg-calendar-retry" [disabled]="cargandoCalendarioReserva || reservaCreandoId>0"
+              (click)="cargarDisponibilidadCalendario()">Actualizar disponibilidad</button>
+          </div>
+        </section>
         <section *ngIf="clasePendienteConfirmacion" class="mg-booking-overlay"
           role="presentation" (keydown.escape)="cerrarConfirmacionReserva()">
           <div class="mg-booking-dialog" role="dialog" aria-modal="true" [attr.aria-busy]="reservaCreandoId>0"
@@ -2475,6 +2533,12 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   busquedaClasesPortal='';
   soloClasesAfinObjetivo=false;
   clasePendienteConfirmacion:any=null;
+  claseCalendarioReserva:any=null;
+  fechasDisponiblesCalendario:Array<{fecha:string;cupos_disponibles:number}>=[];
+  fechaElegidaCalendario='';
+  cargandoCalendarioReserva=false;
+  errorDisponibilidadCalendario='';
+  private consultaCalendarioReservaId=0;
   reservaCancelacionPendiente:any=null;
   private claseReservaOrigenFoco:HTMLElement|null=null;
   horarioClasesPortal: 'todos'|'manana'|'tarde'|'noche'='todos';
@@ -4704,9 +4768,82 @@ export class UsuarioComponent implements OnInit, OnDestroy {
       this.error='Esta clase todavía no tiene un horario válido registrado.';
       return;
     }
-    // Se reutiliza la pantalla REAL de disponibilidad de Laravel/MySQL;
-    // no se confirma ni guarda una reserva antes de elegir fecha.
-    void this.router.navigate(['/reservar'],{queryParams:{clase:id,origen:'portal'}});
+    if(this.reservaCreandoId)return;
+    // Mantener el socio en /usuario?modulo=clases: nunca enviar el botón
+    // al sitio público ni a la pantalla de inicio.
+    this.error='';
+    this.claseReservaOrigenFoco=document.activeElement instanceof HTMLElement
+      ? document.activeElement : null;
+    this.claseCalendarioReserva=c;
+    this.cargarDisponibilidadCalendario();
+    setTimeout(()=>{
+      if(this.claseCalendarioReserva===c){
+        document.querySelector<HTMLElement>('.mg-booking-calendar')?.focus();
+      }
+    },0);
+  }
+
+  cargarDisponibilidadCalendario():void{
+    const clase=this.claseCalendarioReserva;
+    const id=Number(clase?.id_clase||0);
+    if(!id || this.reservaCreandoId)return;
+    const consulta=++this.consultaCalendarioReservaId;
+    this.cargandoCalendarioReserva=true;
+    this.fechasDisponiblesCalendario=[];
+    this.fechaElegidaCalendario='';
+    this.errorDisponibilidadCalendario='';
+    this.error='';
+    this.api.disponibilidadClase(id).subscribe({
+      next:respuesta=>{
+        if(consulta!==this.consultaCalendarioReservaId || this.claseCalendarioReserva!==clase)return;
+        const fechas=Array.isArray(respuesta?.fechas)?respuesta.fechas:[];
+        const hoy=localDateIso();
+        this.fechasDisponiblesCalendario=fechas
+          .filter((d:any)=>/^\d{4}-\d{2}-\d{2}$/.test(String(d?.fecha||''))
+            && String(d.fecha)>=hoy && d.disponible && Number(d.cupos_disponibles)>0)
+          .map((d:any)=>({fecha:String(d.fecha),cupos_disponibles:Number(d.cupos_disponibles)}))
+          .sort((a,b)=>a.fecha.localeCompare(b.fecha));
+        this.cargandoCalendarioReserva=false;
+      },
+      error:()=>{
+        if(consulta!==this.consultaCalendarioReservaId || this.claseCalendarioReserva!==clase)return;
+        this.cargandoCalendarioReserva=false;
+        this.errorDisponibilidadCalendario='No se pudieron comprobar los cupos de esta clase. Inténtalo de nuevo sin salir del dashboard.';
+      }
+    });
+  }
+
+  seleccionarFechaCalendario(fecha:string):void{
+    if(this.cargandoCalendarioReserva || this.reservaCreandoId)return;
+    if(!this.fechasDisponiblesCalendario.some(x=>x.fecha===fecha))return;
+    this.fechaElegidaCalendario=fecha;
+    this.error='';
+  }
+
+  confirmarCalendarioReserva():void{
+    const clase=this.claseCalendarioReserva;
+    const id=Number(clase?.id_clase||0);
+    if(!id || this.cargandoCalendarioReserva || this.reservaCreandoId)return;
+    if(!this.fechasDisponiblesCalendario.some(x=>x.fecha===this.fechaElegidaCalendario)){
+      this.error='Selecciona primero una fecha con cupos disponibles.';
+      return;
+    }
+    this.fechasReserva[id]=this.fechaElegidaCalendario;
+    this.reservar(clase);
+  }
+
+  cerrarCalendarioReserva(sinRestaurarFoco=false):void{
+    if(this.reservaCreandoId)return;
+    ++this.consultaCalendarioReservaId;
+    this.claseCalendarioReserva=null;
+    this.fechasDisponiblesCalendario=[];
+    this.fechaElegidaCalendario='';
+    this.cargandoCalendarioReserva=false;
+    this.errorDisponibilidadCalendario='';
+    this.error='';
+    const boton=this.claseReservaOrigenFoco;
+    this.claseReservaOrigenFoco=null;
+    if(!sinRestaurarFoco)setTimeout(()=>boton?.focus(),0);
   }
 
   abrirConfirmacionReserva(c:any):void{
@@ -4797,6 +4934,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
         this.ok(r.mensaje||'Reserva creada');
         this.fechasReserva[c.id_clase]='';
         this.clasePendienteConfirmacion=null;
+        this.cerrarCalendarioReserva(true);
         this.sincronizarDatosCliente(false);
         this.abrirModulo('reservas');
       },
