@@ -2011,8 +2011,9 @@ import {
                 </div>
               </form>
             </article>
+          </section>
 
-            <article class="member-module-card membership-payment-history-card" id="membresia-historial">
+          <article class="member-module-card membership-payment-history-card" id="membresia-historial">
               <div class="card-title-block">
                 <span>HISTORIAL REAL</span>
                 <h2>Comprobantes e historial de pagos</h2>
@@ -2051,8 +2052,7 @@ import {
                   <p>Cuando compres o renueves una membresía, el pago completado aparecerá aquí con su boleta.</p>
                 </div>
               </div>
-            </article>
-          </section>
+          </article>
         </section>
 
         <section *ngIf="moduloActivo==='perfil'" class="member-module member-enter-up">
