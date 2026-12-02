@@ -20,7 +20,7 @@ describe('Portal del usuario - operaciones complementarias', () => {
     component.meta={sesiones_semanales:2,recordatorios:false};
     api.guardarMetaCliente.and.returnValue(pendiente.asObservable());
     spyOn(component,'cargarProgreso').and.stub();
-    spyOn(component,'mostrarToast').and.stub();
+    spyOn(component as any,'mostrarToast').and.stub();
 
     component.guardarMeta();
     component.guardarMeta();
