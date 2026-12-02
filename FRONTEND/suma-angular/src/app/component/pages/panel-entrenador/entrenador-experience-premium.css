@@ -335,7 +335,7 @@
   box-shadow:0 18px 45px rgba(22,60,41,.075);
 }
 .trainer-page .trainer-routine-panel,
-.trainer-page .trainer-routine-exercise-panel{
+.trainer-page .trainer-exercise-panel{
   padding:0 0 27px;overflow:hidden;
   border:1px solid #dce9df;
   box-shadow:0 16px 34px rgba(16,57,33,.07);
@@ -545,7 +545,7 @@
 .trainer-page .trainer-empty-actions .trainer-empty-secondary:hover:not(:disabled){
   background:#e5f5e9;
 }
-.trainer-page .trainer-classes-page>.trainer-empty-state:only-of-type{margin-top:20px}
+.trainer-page .trainer-classes-page>.trainer-empty-state{margin-top:20px}
 .trainer-page .trainer-attendance-page .trainer-table-wrap:has(tbody:empty){display:none}
 .trainer-page .trainer-attendance-page .trainer-empty-state{margin-top:8px}
 .trainer-page .trainer-breadcrumb-tip{
@@ -611,3 +611,6 @@
   .trainer-page *::before,
   .trainer-page *::after{transition:none!important;animation:none!important;transform:none!important}
 }
+
+.trainer-page .trainer-workflow>div.trainer-workflow-ready{border-color:#9dcfa7;background:linear-gradient(120deg,#e8f8e8,#fbfefb)}
+.trainer-page .trainer-workflow-ready .trainer-step-number{background:#236b45;color:#fff;box-shadow:0 5px 15px #245c4326}
