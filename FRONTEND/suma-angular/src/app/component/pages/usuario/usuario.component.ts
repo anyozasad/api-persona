@@ -1303,7 +1303,7 @@ import {
             </div>
 
             <div class="apex-reservations-metrics">
-              <div><small>ACTIVAS</small><b>{{reservasActivas.length}}</b><span>reservadas</span></div>
+              <div><small>PRÓXIMAS</small><b>{{reservasProximasPortal.length}}</b><span>por asistir</span></div>
               <div><small>ASISTIDAS</small><b>{{reservasAsistidas}}</b><span>completadas</span></div>
               <div><small>CANCELADAS</small><b>{{reservasCanceladas}}</b><span>historial</span></div>
             </div>
@@ -1313,12 +1313,22 @@ import {
 
           <section class="apex-reservations-content">
             <div class="apex-reservations-heading">
-              <div><span>MIS CLASES</span><h2>Próximas reservas</h2></div>
+              <div><span>MI AGENDA PERSONAL</span><h2>{{filtroReservasPortal==='proximas' ? 'Próximas reservas' : filtroReservasPortal==='historial' ? 'Mi historial' : 'Todas mis reservas'}}</h2></div>
               <button type="button" (click)="abrirModulo('clases')">Explorar clases <span>↗</span></button>
             </div>
-
-            <div class="apex-reservation-list" *ngIf="reservas.length">
-              <article *ngFor="let r of reservas">
+            <div class="mg-reservas-toolbar" role="group" aria-label="Seleccionar las reservas que deseas consultar">
+              <button type="button" [class.active]="filtroReservasPortal==='proximas'" [attr.aria-pressed]="filtroReservasPortal==='proximas'" (click)="filtroReservasPortal='proximas'">
+                Próximas <span>{{reservasProximasPortal.length}}</span>
+              </button>
+              <button type="button" [class.active]="filtroReservasPortal==='historial'" [attr.aria-pressed]="filtroReservasPortal==='historial'" (click)="filtroReservasPortal='historial'">
+                Historial <span>{{reservasHistorialPortal.length}}</span>
+              </button>
+              <button type="button" [class.active]="filtroReservasPortal==='todas'" [attr.aria-pressed]="filtroReservasPortal==='todas'" (click)="filtroReservasPortal='todas'">
+                Todas <span>{{reservas.length}}</span>
+              </button>
+            </div>
+            <div class="apex-reservation-list" *ngIf="reservasVisiblesPortal.length">
+              <article *ngFor="let r of reservasVisiblesPortal">
                 <div class="apex-reservation-number">◷</div>
                 <div class="apex-reservation-main">
                   <small>CLASE</small>
@@ -1333,13 +1343,14 @@ import {
               </article>
             </div>
 
-            <article class="apex-reservations-empty" *ngIf="!reservas.length">
-              <span>AGENDA VACÍA</span>
-              <h3>Tu próxima clase todavía no está reservada.</h3>
-              <p>Explora las clases disponibles y elige el horario que mejor encaje con tu entrenamiento.</p>
+            <article class="apex-reservations-empty mg-reservas-empty" *ngIf="!reservasVisiblesPortal.length">
+              <span>{{filtroReservasPortal==='proximas' ? 'SIN RESERVAS PRÓXIMAS' : filtroReservasPortal==='historial' ? 'SIN HISTORIAL' : 'AGENDA VACÍA'}}</span>
+              <h3>{{filtroReservasPortal==='proximas' ? 'Tu próxima clase está por descubrir.' : filtroReservasPortal==='historial' ? 'Aún no tienes reservas anteriores.' : 'Todavía no tienes reservas.'}}</h3>
+              <p>{{filtroReservasPortal==='proximas' ? 'Explora los horarios reales y elige una clase. Si ya reservaste anteriormente, consulta tu historial.' : filtroReservasPortal==='historial' ? 'Las asistencias, cancelaciones y reservas pasadas aparecerán aquí cuando existan.' : 'Selecciona una clase para comenzar tu agenda personal.'}}</p>
               <div>
-                <button type="button" class="primary" (click)="abrirModulo('clases')">Ver clases <span>→</span></button>
-                <button type="button" class="secondary" (click)="abrirModulo('casa')">Entrenar ahora <span>↗</span></button>
+                <button *ngIf="filtroReservasPortal!=='historial'" type="button" class="primary" (click)="abrirModulo('clases')">Explorar clases <span aria-hidden="true">→</span></button>
+                <button *ngIf="filtroReservasPortal==='proximas' && reservasHistorialPortal.length" type="button" class="secondary" (click)="filtroReservasPortal='historial'">Ver historial <span aria-hidden="true">↗</span></button>
+                <button *ngIf="filtroReservasPortal==='historial'" type="button" class="secondary" (click)="filtroReservasPortal='proximas'">Ver próximas <span aria-hidden="true">→</span></button>
               </div>
             </article>
           </section>
@@ -2205,6 +2216,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   cancelandoSolicitudPagoId=0;
   reservaCreandoId=0;
   reservaCancelandoId=0;
+  filtroReservasPortal: 'proximas' | 'historial' | 'todas' = 'proximas';
   avisosNoLeidos=0;
   mobileMenuAbierto=false;
   confirmandoSalida=false;
@@ -3087,6 +3099,24 @@ export class UsuarioComponent implements OnInit, OnDestroy {
 
   get rutinaActual():any{return this.resumen?.rutina_actual||activeRoutine(this.rutinas);}
   get nombreEntrenador():string{return this.nombrePersona(this.rutinaActual?.entrenador) || 'Personal de Mallqui Gym';}
+  /** Reservas futuras y vigentes; el historial conserva estados finales y fechas pasadas. */
+  get reservasProximasPortal(): any[] {
+    const hoy = localDateIso();
+    return this.reservas.filter((r:any) =>
+      reservationActive(r) && String(r?.fecha_clase || '').slice(0,10) >= hoy)
+      .sort((a:any,b:any) => String(a?.fecha_clase||'').localeCompare(String(b?.fecha_clase||'')));
+  }
+  get reservasHistorialPortal(): any[] {
+    const hoy = localDateIso();
+    return this.reservas.filter((r:any) =>
+      !reservationActive(r) || String(r?.fecha_clase || '').slice(0,10) < hoy)
+      .sort((a:any,b:any) => String(b?.fecha_clase||'').localeCompare(String(a?.fecha_clase||'')));
+  }
+  get reservasVisiblesPortal(): any[] {
+    if (this.filtroReservasPortal === 'proximas') return this.reservasProximasPortal;
+    if (this.filtroReservasPortal === 'historial') return this.reservasHistorialPortal;
+    return [...this.reservasProximasPortal, ...this.reservasHistorialPortal];
+  }
   get reservasActivas():any[]{return this.reservas.filter(reservationActive);}
   get reservasAsistidas():number{return this.reservas.filter(reservationAttended).length;}
   get reservasCanceladas():number{return this.reservas.filter(reservationCancelled).length;}
