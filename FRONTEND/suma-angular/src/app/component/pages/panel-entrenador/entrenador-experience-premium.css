@@ -957,3 +957,46 @@
   .trainer-page .trainer-chart-filter,
   .trainer-page .trainer-routine{transition:none!important;transform:none!important}
 }
+
+/* Datos reales visibles al pasar el cursor o enfocar con teclado. */
+.trainer-page .trainer-chart-ring{position:relative;cursor:help}
+.trainer-page .trainer-chart-ring:focus-visible{
+  outline:3px solid #79bc82!important;outline-offset:10px;
+}
+.trainer-page .trainer-chart-tooltip{
+  position:absolute;z-index:5;left:50%;top:-14px;
+  transform:translate(-50%,-92%) scale(.96);
+  display:grid;gap:7px;
+  min-width:188px;
+  padding:15px 17px;
+  border:1px solid #a8cfb3;border-radius:14px;
+  background:#163f2e;color:#f1fcf1;
+  box-shadow:0 15px 38px #102e1c36;
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .17s,transform .17s,visibility .17s;
+}
+.trainer-page .trainer-chart-tooltip::after{
+  content:"";position:absolute;bottom:-6px;left:calc(50% - 6px);
+  width:12px;height:12px;background:#163f2e;
+  border-right:1px solid #a8cfb3;border-bottom:1px solid #a8cfb3;
+  transform:rotate(45deg);
+}
+.trainer-page .trainer-chart-tooltip b{
+  font-size:11px;color:#d5f3ba;
+  letter-spacing:.1px;
+}
+.trainer-page .trainer-chart-tooltip span{
+  display:flex;justify-content:space-between;gap:16px;
+  font-size:11px;color:#e0ecdf;
+}
+.trainer-page .trainer-chart-tooltip strong{font-weight:850;color:white}
+.trainer-page .trainer-chart-ring:is(:hover,:focus-visible) .trainer-chart-tooltip{
+  opacity:1;visibility:visible;
+  transform:translate(-50%,-100%) scale(1);
+}
+@media(max-width:500px){
+  .trainer-page .trainer-chart-tooltip{top:-7px}
+}
+@media(prefers-reduced-motion:reduce){
+  .trainer-page .trainer-chart-tooltip{transition:none!important}
+}
