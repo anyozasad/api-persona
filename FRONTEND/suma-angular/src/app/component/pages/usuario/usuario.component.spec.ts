@@ -68,7 +68,7 @@ describe('Portal del cliente - sincronización real con MySQL', () => {
     component.clases=[
       {id_clase:1,nombre:'Spinning',dia_semana:'Lunes'},
       {id_clase:2,nombre:'Yoga',dia_semana:'Jueves'},
-      {id_clase:3,nombre:'Circuito funcional',dia_semana:'Viernes'}
+      {id_clase:3,nombre:'Zumba funcional',dia_semana:'Viernes'}
     ];
     component.enfoqueInicioSeleccionado='Cardiovascular';
     expect(component.clasesParaMiPortal).toBe(2);
