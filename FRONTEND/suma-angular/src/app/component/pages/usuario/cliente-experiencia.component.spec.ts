@@ -91,6 +91,18 @@ describe('Portal del usuario - operaciones complementarias', () => {
     expect(component.consultasVisibles.map(s=>s.id_soporte)).toEqual([7]);
   });
 
+  it('el botón de consulta se habilita únicamente con asunto y mensaje válidos', () => {
+    component.soporteForm={asunto:'',mensaje:''};
+    expect(component.consultaSoporteLista).toBeFalse();
+    component.soporteForm={asunto:'Membresía',mensaje:'Hola'};
+    expect(component.consultaSoporteLista).toBeFalse();
+    component.soporteForm.mensaje='Necesito confirmar mi membresía';
+    expect(component.consultaSoporteLista).toBeTrue();
+    component.soporteForm.asunto='   ';
+    expect(component.consultaSoporteLista).toBeFalse();
+    expect(api.crearSoporteCliente).not.toHaveBeenCalled();
+  });
+
   it('impide registrar dos consultas de soporte iguales', () => {
     const pendiente = new Subject<any>();
     api.crearSoporteCliente.and.returnValue(pendiente.asObservable());
