@@ -336,6 +336,70 @@ class ReservaController extends Controller
         );
     }
 
+    /**
+     * Cambio de fecha solicitado por el socio. No registra una segunda reserva:
+     * modifica la fecha existente, conservando la identidad y su historial.
+     * El cupo se vuelve a validar dentro de una transacción con bloqueo.
+     */
+    public function reprogramarMia(Request $request, string $id)
+    {
+        $datos = $request->validate([
+            'fecha_clase' => 'required|date|after_or_equal:today',
+        ]);
+        $cliente = $this->clienteDelUsuario($request);
+
+        $reserva = DB::transaction(function () use ($id, $datos, $cliente) {
+            // Igual orden de bloqueo que el dashboard: clase -> reserva.
+            $original = Reserva::query()
+                ->where('id_reserva', $id)
+                ->where('id_cliente', $cliente->id_cliente)
+                ->firstOrFail();
+            $clase = Clase::query()->where('id_clase', $original->id_clase)
+                ->lockForUpdate()->firstOrFail();
+            $reserva = Reserva::query()
+                ->where('id_reserva', $id)
+                ->where('id_cliente', $cliente->id_cliente)
+                ->lockForUpdate()->firstOrFail();
+
+            if (!in_array((string) $reserva->estado, ['Reservada', 'Confirmada'], true)) {
+                throw ValidationException::withMessages([
+                    'reserva' => ['Esta reserva ya no está activa y no se puede reprogramar.'],
+                ]);
+            }
+
+            $inicioOriginal = Carbon::parse($reserva->fecha_clase->toDateString().' '.$clase->hora_inicio);
+            if (now()->greaterThan($inicioOriginal->copy()->subHours(2))) {
+                throw ValidationException::withMessages([
+                    'reserva' => ['Solo puedes reprogramar hasta 2 horas antes de la clase original.'],
+                ]);
+            }
+
+            $fechaNueva = Carbon::parse($datos['fecha_clase'])->startOfDay();
+            if ($fechaNueva->toDateString() === $reserva->fecha_clase->toDateString()) {
+                throw ValidationException::withMessages([
+                    'fecha_clase' => ['Selecciona una fecha distinta de la reserva actual.'],
+                ]);
+            }
+            if ($fechaNueva->gt(Carbon::today()->addDays(59))) {
+                throw ValidationException::withMessages([
+                    'fecha_clase' => ['Puedes elegir una fecha dentro de los próximos 60 días.'],
+                ]);
+            }
+
+            $this->validarReservaAdministrativa(
+                $cliente, $clase, $fechaNueva, (int) $reserva->id_reserva
+            );
+            $reserva->update(['fecha_clase' => $fechaNueva->toDateString()]);
+
+            return $reserva;
+        });
+
+        return response()->json([
+            'mensaje' => 'Reserva reprogramada correctamente. Tu cupo anterior quedó libre.',
+            'reserva' => $reserva->fresh(['clase.entrenador']),
+        ]);
+    }
+
     public function cancelarMia(Request $request, string $id)
     {
         $cliente = $this->clienteDelUsuario($request);

@@ -142,6 +142,55 @@ import {
         </div>
         <div *ngIf="toast" class="member-toast member-toast-success"><span aria-hidden="true">✓</span><b>{{toast}}</b></div>
         <!-- Diálogo fuera de las tarjetas animadas para evitar que se corte en la parte superior. -->
+        <section *ngIf="reservaReprogramacionPendiente" class="mg-booking-overlay"
+          role="presentation" (keydown.escape)="cerrarReprogramacionReserva()">
+          <div class="mg-booking-dialog mg-reprogram-dialog" role="dialog"
+            aria-modal="true" aria-labelledby="mg-reprogram-title"
+            aria-describedby="mg-reprogram-description" tabindex="-1">
+            <div class="mg-booking-top">
+              <span>MIS RESERVAS · REPROGRAMAR</span>
+              <button type="button" [disabled]="reservaReprogramandoId>0"
+                aria-label="Cerrar reprogramación" (click)="cerrarReprogramacionReserva()">×</button>
+            </div>
+            <h2 id="mg-reprogram-title">Cambia la fecha de tu clase</h2>
+            <p id="mg-reprogram-description">La reserva mantiene su número y clase. Elige una nueva fecha con cupo disponible; no necesitas crear otra reserva.</p>
+            <div class="mg-booking-review">
+              <div><small>CLASE</small><strong>{{reservaReprogramacionPendiente.clase?.nombre || 'Clase reservada'}}</strong></div>
+              <div><small>FECHA ACTUAL</small><strong>{{fecha(reservaReprogramacionPendiente.fecha_clase)}}</strong></div>
+            </div>
+            <p class="mg-reprogram-notice">Puedes cambiar tu fecha hasta 2 horas antes de la clase original. La nueva fecha debe estar dentro de tu membresía vigente.</p>
+            <p *ngIf="cargandoReprogramacionReserva" class="mg-calendar-status" role="status">Consultando fechas y cupos disponibles…</p>
+            <div class="mg-calendar-choices" *ngIf="!cargandoReprogramacionReserva && fechasReprogramacionReserva.length"
+                role="group" aria-label="Nuevas fechas disponibles">
+              <button type="button" *ngFor="let d of fechasReprogramacionReserva"
+                [class.selected]="fechaReprogramacionElegida===d.fecha"
+                [attr.aria-pressed]="fechaReprogramacionElegida===d.fecha"
+                [disabled]="reservaReprogramandoId>0"
+                (click)="fechaReprogramacionElegida=d.fecha">
+                <strong>{{fechaCortaPortal(d.fecha)}}</strong>
+                <small>{{d.cupos_disponibles}} {{d.cupos_disponibles===1 ? 'cupo' : 'cupos'}} libres</small>
+              </button>
+            </div>
+            <p *ngIf="!cargandoReprogramacionReserva && !fechasReprogramacionReserva.length && !errorReprogramacionReserva"
+                class="mg-calendar-status" role="status">No hay otras fechas con cupos libres durante los próximos 60 días.</p>
+            <p *ngIf="errorReprogramacionReserva" class="mg-booking-warning" role="alert">{{errorReprogramacionReserva}}</p>
+            <p *ngIf="fechaReprogramacionElegida" class="mg-reprogram-confirmation" role="status">
+              Nueva fecha: <strong>{{fechaCortaPortal(fechaReprogramacionElegida)}}</strong>.
+              No se cambiará tu reserva hasta que confirmes.
+            </p>
+            <div class="mg-booking-actions">
+              <button type="button" class="mg-booking-cancel" [disabled]="reservaReprogramandoId>0"
+                (click)="cerrarReprogramacionReserva()">Conservar mi fecha</button>
+              <button type="button" class="mg-booking-submit" [disabled]="reservaReprogramandoId>0 || cargandoReprogramacionReserva || !fechaReprogramacionElegida"
+                (click)="confirmarReprogramacionReserva()">
+                {{reservaReprogramandoId>0 ? 'Guardando cambio…' : 'Confirmar nueva fecha'}}
+              </button>
+            </div>
+            <button type="button" class="mg-calendar-retry" *ngIf="errorReprogramacionReserva || (!cargandoReprogramacionReserva && !fechasReprogramacionReserva.length)"
+              [disabled]="cargandoReprogramacionReserva || reservaReprogramandoId>0"
+              (click)="cargarFechasReprogramacionReserva()">Actualizar fechas</button>
+          </div>
+        </section>
         <section *ngIf="reservaCancelacionPendiente" class="mg-booking-overlay"
           role="presentation" (keydown.escape)="cerrarCancelacionReserva()">
           <div class="mg-booking-dialog mg-cancel-dialog" role="dialog"
@@ -278,7 +327,7 @@ import {
                     <p class="mallqui-order-note">El pedido se envía a recepción. <b>No se cobra automáticamente</b> ni se descuenta el inventario hasta que el personal confirme la compra.</p>
                     <p *ngIf="pedidoError" class="mallqui-order-error" role="alert">{{pedidoError}}</p>
                     <div class="mallqui-order-buttons">
-                      <button type="button" class="mallqui-order-cancel" (click)="cerrarPedidoProducto()" [disabled]="pedidoProcesando">Cancelar</button>
+                      <button type="button" class="mallqui-order-cancel" (click)="agregarAlCarrito()" [disabled]="pedidoProcesando">Añadir al carrito</button>
                       <button type="button" class="mallqui-order-confirm" (click)="enviarPedidoProducto()" [disabled]="pedidoProcesando || pedidoCantidad<1 || pedidoCantidad>cantidadMaximaPedido || pedidoCantidad%1!==0">{{pedidoProcesando ? 'Enviando…' : 'Enviar pedido a recepción'}}</button>
                     </div>
                   </div>
@@ -299,6 +348,77 @@ import {
                   </ng-template>
                 </div>
               </section>
+
+        <section *ngIf="carritoAbierto" class="mallqui-order-overlay" role="presentation"
+          (keydown.escape)="cerrarCarritoProductos()">
+          <div class="mallqui-order-dialog mg-cart-dialog" role="dialog" aria-modal="true"
+            aria-labelledby="mg-cart-title" tabindex="-1">
+            <header class="mallqui-order-heading">
+              <div><span>PRODUCTOS · MALLQUI GYM</span><h3 id="mg-cart-title">{{carritoConfirmado ? 'Solicitud registrada' : 'Mi carrito'}}</h3></div>
+              <button type="button" [disabled]="carritoProcesando" (click)="cerrarCarritoProductos()" aria-label="Cerrar carrito">×</button>
+            </header>
+            <ng-container *ngIf="!carritoConfirmado; else carritoEnviado">
+              <p class="mg-cart-description">Revisa las cantidades y el importe referencial. Los productos se pagan y retiran en recepción después de su confirmación.</p>
+              <div class="mg-cart-items" *ngIf="carritoProductos.length; else carritoVacio">
+                <article *ngFor="let item of carritoProductos">
+                  <div class="mg-cart-item-image">
+                    <img [src]="item.foto || 'assets/mallqui/producto-sin-imagen.svg'" [alt]="item.nombre_producto">
+                  </div>
+                  <div class="mg-cart-item-info">
+                    <b>{{item.nombre_producto}}</b>
+                    <small>S/ {{item.precio_venta | number:'1.2-2'}} por unidad</small>
+                    <div class="mg-cart-quantity">
+                      <button type="button" [disabled]="carritoProcesando || item.cantidad<=1"
+                        [attr.aria-label]="'Reducir '+item.nombre_producto"
+                        (click)="ajustarCantidadCarrito(item,-1)">−</button>
+                      <strong>{{item.cantidad}}</strong>
+                      <button type="button" [disabled]="carritoProcesando || item.cantidad>=item.stock || item.cantidad>=10"
+                        [attr.aria-label]="'Aumentar '+item.nombre_producto"
+                        (click)="ajustarCantidadCarrito(item,1)">+</button>
+                      <button type="button" class="mg-cart-remove" [disabled]="carritoProcesando"
+                        (click)="quitarDelCarrito(item.id_producto)">Quitar</button>
+                    </div>
+                  </div>
+                  <strong class="mg-cart-item-price">S/ {{item.precio_venta * item.cantidad | number:'1.2-2'}}</strong>
+                </article>
+              </div>
+              <ng-template #carritoVacio>
+                <p class="mg-calendar-status">Tu carrito está vacío. Explora Productos y selecciona un artículo.</p>
+              </ng-template>
+              <div class="mg-cart-total">
+                <span>{{carritoCantidadTotal}} {{carritoCantidadTotal===1 ? 'producto' : 'productos'}} · Total referencial</span>
+                <strong>S/ {{carritoTotalReferencial | number:'1.2-2'}}</strong>
+              </div>
+              <p class="mg-cart-disclaimer">No se realizará ningún cobro desde esta pantalla. Recepción confirmará el stock, el pago y la entrega.</p>
+              <p *ngIf="carritoError" class="mallqui-order-error" role="alert">{{carritoError}}</p>
+              <div class="mallqui-order-buttons">
+                <button type="button" class="mallqui-order-cancel" [disabled]="carritoProcesando"
+                  (click)="cerrarCarritoProductos()">Seguir viendo productos</button>
+                <button type="button" class="mallqui-order-confirm" [disabled]="carritoProcesando || !carritoProductos.length"
+                  (click)="enviarCarritoProductos()">
+                  {{carritoProcesando ? 'Registrando…' : 'Enviar carrito a recepción'}}
+                </button>
+              </div>
+            </ng-container>
+            <ng-template #carritoEnviado>
+              <div class="mallqui-order-success" role="status">
+                <span>✓</span>
+                <h4>Tu solicitud quedó guardada</h4>
+                <div class="mg-order-receipt">
+                  <div><small>N.º DE SOLICITUD</small><b>#{{carritoConfirmado?.id_pedido}}</b></div>
+                  <div><small>ARTÍCULOS</small><b>{{carritoConfirmado?.cantidad}}</b></div>
+                  <div><small>TOTAL REFERENCIAL</small><b>S/ {{carritoConfirmado?.total_referencial | number:'1.2-2'}}</b></div>
+                </div>
+                <p>Recepción revisará tu pedido. No se ha realizado un pago ni se ha descontado el stock todavía.</p>
+                <div class="mallqui-order-buttons">
+                  <button type="button" class="mallqui-order-cancel" (click)="cerrarCarritoProductos()">Cerrar</button>
+                  <button type="button" class="mallqui-order-confirm"
+                    (click)="cerrarCarritoProductos();abrirModulo('pedidos')">Ver seguimiento de mi pedido</button>
+                </div>
+              </div>
+            </ng-template>
+          </div>
+        </section>
 
         <section *ngIf="!['inicio','casa','rutinas','clases','progreso','reservas','pagos','avisos','productos','pedidos','bienestar'].includes(moduloActivo)" class="member-page-context" [class.mg-context-support]="moduloActivo==='soporte'">
           <div>
@@ -537,6 +657,11 @@ import {
                   <span class="mg-shop-result-count" role="status">{{productosInicioVisibles.length}} de {{productosDisponibles.length}} productos</span>
                   <button type="button" class="mg-shop-reset" *ngIf="busquedaProducto || categoriaProductoSeleccionada!=='Todas' || soloProductosConStock || ordenarProductosCliente!=='disponibilidad'"
                     (click)="limpiarFiltrosProductosCliente()">Restablecer filtros</button>
+              </div>
+              <div class="mg-cart-banner" *ngIf="carritoProductos.length" role="region" aria-label="Resumen de productos seleccionados">
+                <span><strong>{{carritoCantidadTotal}} artículo(s) en tu carrito</strong>
+                  <small>Total referencial: S/ {{carritoTotalReferencial | number:'1.2-2'}}</small></span>
+                <button type="button" (click)="abrirCarritoProductos()">Revisar carrito <span aria-hidden="true">→</span></button>
               </div>
               <div class="mg-shop-categories" role="group" aria-label="Filtrar productos por categoría" *ngIf="categoriasProductoInicio.length > 1">
                 <button type="button" [class.active]="categoriaProductoSeleccionada==='Todas'"
@@ -1509,10 +1634,14 @@ import {
                   <p>{{fecha(r.fecha_clase)}} · {{r.clase?.hora_inicio}}</p>
                 </div>
                 <em [class.cancelled]="r.estado!=='Reservada'">{{r.estado}}</em>
-                <button *ngIf="r.estado==='Reservada' || r.estado==='Confirmada'" type="button" [disabled]="reservaCancelandoId!==0"
-                  (click)="solicitarCancelarReserva(r)">
-                  {{reservaCancelandoId===r.id_reserva ? 'Cancelando...' : 'Cancelar'}} <span>→</span>
-                </button>
+                <div class="mg-reservation-manage" *ngIf="(r.estado==='Reservada' || r.estado==='Confirmada') && esReservaFuturaParaCambios(r)">
+                  <button type="button" class="mg-reservation-reschedule" [disabled]="reservaCancelandoId!==0 || reservaReprogramandoId!==0"
+                    (click)="abrirReprogramacionReserva(r)">Reprogramar <span aria-hidden="true">↗</span></button>
+                  <button type="button" class="mg-reservation-cancel" [disabled]="reservaCancelandoId!==0 || reservaReprogramandoId!==0"
+                    (click)="solicitarCancelarReserva(r)">
+                    {{reservaCancelandoId===r.id_reserva ? 'Cancelando...' : 'Cancelar'}} <span aria-hidden="true">→</span>
+                  </button>
+                </div>
               </article>
             </div>
 
@@ -2001,9 +2130,13 @@ import {
                     <option value="Otro">Otro</option>
                   </select>
                 </label>
-                <label class="full">Dirección<input [(ngModel)]="perfil.direccion" (ngModelChange)="perfilEnEdicion=true" name="direccion"></label>
+                <label class="full">Mi dirección de contacto<input [(ngModel)]="perfil.direccion" (ngModelChange)="perfilEnEdicion=true" name="direccion"></label>
                 <div class="mg-profile-save-bar full" role="status">
                   <p>{{perfilEnEdicion ? 'Tienes cambios pendientes de guardar.' : 'Tus datos se muestran tal como están registrados.'}}</p>
+                  <button *ngIf="perfilEnEdicion" class="mg-profile-discard" type="button"
+                    [disabled]="guardandoPerfil || descartandoPerfil" (click)="descartarCambiosPerfil()">
+                    {{descartandoPerfil ? 'Restaurando…' : 'Descartar cambios'}}
+                  </button>
                   <button class="member-form-submit" type="submit" [disabled]="guardandoPerfil || !perfilEnEdicion">
                     {{guardandoPerfil ? 'Guardando datos…' : 'Guardar mis cambios'}} <span aria-hidden="true">→</span>
                   </button>
@@ -2011,6 +2144,21 @@ import {
               </form>
             </article>
           </section>
+
+          <details class="mg-profile-wallet">
+            <summary><span><i aria-hidden="true">▤</i> Mis pagos y métodos utilizados</span>
+              <small>Historial real de pagos registrados por el gimnasio</small></summary>
+            <div class="mg-profile-wallet-content">
+              <p>Consulta los pagos y su estado en MySQL. Mallqui Gym no almacena tarjetas bancarias en esta cuenta ni realiza cargos desde esta pantalla.</p>
+              <article *ngFor="let p of pagos | slice:0:6">
+                <div><strong>{{p.metodo_pago || 'Pago registrado'}}</strong>
+                  <small>{{fecha(p.fecha_pago)}} · {{p.estado_pago==='Completado' ? 'Confirmado' : (p.estado_pago==='Pendiente' ? 'En verificación' : p.estado_pago)}}</small></div>
+                <b>S/ {{p.monto | number:'1.2-2'}}</b>
+              </article>
+              <p *ngIf="!pagos.length">No tienes pagos registrados. Elige un plan desde Membresía para comenzar.</p>
+              <button type="button" (click)="abrirModulo('pagos')">Consultar membresía y comprobantes <span aria-hidden="true">→</span></button>
+            </div>
+          </details>
 
           <details class="mg-profile-security">
             <summary class="mg-profile-security-summary">
@@ -2410,6 +2558,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   erroresDetallePortal: Record<string,{http:number}>={};
   guardandoPreferenciaEntrenamiento=false;
   guardandoPerfil=false;
+  descartandoPerfil=false;
   perfilEnEdicion=false;
   guardandoContrasena=false;
   guardandoSerieGym=false;
@@ -2420,6 +2569,13 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   cancelandoSolicitudPagoId=0;
   reservaCreandoId=0;
   reservaCancelandoId=0;
+  reservaReprogramacionPendiente:any=null;
+  reservaReprogramandoId=0;
+  cargandoReprogramacionReserva=false;
+  fechasReprogramacionReserva:Array<{fecha:string;cupos_disponibles:number}>=[];
+  fechaReprogramacionElegida='';
+  errorReprogramacionReserva='';
+  private idConsultaReprogramacionReserva=0;
   filtroReservasPortal: 'proximas' | 'historial' | 'todas' = 'proximas';
   avisosNoLeidos=0;
   mobileMenuAbierto=false;
@@ -2449,6 +2605,11 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   reservaCancelacionPendiente:any=null;
   private claseReservaOrigenFoco:HTMLElement|null=null;
   horarioClasesPortal: 'todos'|'manana'|'tarde'|'noche'='todos';
+  carritoProductos:Array<{id_producto:number;nombre_producto:string;precio_venta:number;stock:number;foto:string|null;cantidad:number}>=[];
+  carritoAbierto=false;
+  carritoProcesando=false;
+  carritoError='';
+  carritoConfirmado:any=null;
   pedidoProducto:any=null;
   pedidoCantidad=1;
   pedidoProcesando=false;
@@ -3491,6 +3652,81 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     this.pedidoError='';
     this.pedidoCantidad=1;
   }
+  get carritoCantidadTotal():number{
+    return this.carritoProductos.reduce((sum,item)=>sum+item.cantidad,0);
+  }
+  get carritoTotalReferencial():number{
+    return Math.round(this.carritoProductos.reduce((sum,item)=>sum+item.precio_venta*item.cantidad,0)*100)/100;
+  }
+  agregarAlCarrito():void{
+    const p=this.pedidoProducto;
+    if(!p || this.pedidoProcesando)return;
+    const cantidad=Number(this.pedidoCantidad);
+    const id=Number(p.id_producto);
+    if(!Number.isInteger(cantidad)||cantidad<1||cantidad>10||cantidad>Number(p.stock)){
+      this.pedidoError='Selecciona una cantidad válida, dentro del stock disponible.';return;
+    }
+    const existente=this.carritoProductos.find(x=>x.id_producto===id);
+    const total=(existente?.cantidad||0)+cantidad;
+    if(total>10 || total>Number(p.stock)){
+      this.pedidoError='Ya tienes unidades de este artículo en el carrito. Máximo disponible: '+Math.min(10,Number(p.stock))+'.';
+      return;
+    }
+    if(existente){
+      existente.cantidad=total;
+      existente.precio_venta=Number(p.precio_venta);
+      existente.stock=Number(p.stock);
+    }else{
+      this.carritoProductos.push({
+        id_producto:id,nombre_producto:String(p.nombre_producto),precio_venta:Number(p.precio_venta),
+        stock:Number(p.stock),foto:p.foto||null,cantidad
+      });
+    }
+    this.cerrarPedidoProducto();
+    this.ok('Producto añadido. Revisa el carrito antes de enviarlo a recepción.');
+  }
+  quitarDelCarrito(id:number):void{
+    if(this.carritoProcesando)return;
+    this.carritoProductos=this.carritoProductos.filter(x=>x.id_producto!==id);
+  }
+  ajustarCantidadCarrito(item:any,delta:number):void{
+    if(this.carritoProcesando)return;
+    const nueva=Number(item?.cantidad)+delta;
+    if(nueva>=1 && nueva<=10 && nueva<=Number(item?.stock))item.cantidad=nueva;
+  }
+  abrirCarritoProductos():void{
+    this.carritoAbierto=true;
+    this.carritoError='';
+    this.carritoConfirmado=null;
+    setTimeout(()=>{
+      if(this.carritoAbierto)document.querySelector<HTMLElement>('.mg-cart-dialog')?.focus();
+    },0);
+  }
+  cerrarCarritoProductos():void{
+    if(this.carritoProcesando)return;
+    this.carritoAbierto=false;
+    this.carritoError='';
+    this.carritoConfirmado=null;
+  }
+  enviarCarritoProductos():void{
+    if(this.carritoProcesando || !this.carritoProductos.length)return;
+    const items=this.carritoProductos.map(x=>({id_producto:x.id_producto,cantidad:x.cantidad}));
+    this.carritoProcesando=true;
+    this.carritoError='';
+    this.api.solicitarCarritoCliente(items).subscribe({
+      next:pedido=>{
+        this.carritoProcesando=false;
+        this.carritoConfirmado=pedido;
+        this.carritoProductos=[];
+        this.sincronizarDatosCliente(false);
+      },
+      error:e=>{
+        this.carritoProcesando=false;
+        this.carritoError=this.errorApi(e);
+      }
+    });
+  }
+
   enviarPedidoProducto():void {
     if(this.pedidoProcesando||!this.pedidoProducto)return;
     const cantidad=Number(this.pedidoCantidad);
@@ -4561,6 +4797,25 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     if(img)img.style.display='none';
   }
 
+  descartarCambiosPerfil():void{
+    if(!this.perfilEnEdicion || this.guardandoPerfil || this.descartandoPerfil)return;
+    this.descartandoPerfil=true;
+    this.error='';
+    // Releer solo la cuenta del socio, sin cambiar su sesión ni otros módulos.
+    this.api.perfilCliente().subscribe({
+      next:datos=>{
+        this.perfil=this.normalizarPerfil(datos);
+        this.perfilEnEdicion=false;
+        this.descartandoPerfil=false;
+        this.ok('Se descartaron los cambios sin guardar.');
+      },
+      error:e=>{
+        this.descartandoPerfil=false;
+        this.error='No se pudo recuperar tu información guardada: '+this.errorApi(e);
+      }
+    });
+  }
+
   guardarPerfil(){
     if(this.guardandoPerfil)return;
     const datos={
@@ -4852,6 +5107,85 @@ export class UsuarioComponent implements OnInit, OnDestroy {
       }
     });
   }
+  esReservaFuturaParaCambios(r:any):boolean{
+    if(!r || !['Reservada','Confirmada'].includes(String(r.estado||'')))return false;
+    const iso=String(r.fecha_clase||'').slice(0,10);
+    return /^\d{4}-\d{2}-\d{2}$/.test(iso) && iso>=localDateIso();
+  }
+
+  abrirReprogramacionReserva(r:any):void{
+    if(!this.esReservaFuturaParaCambios(r) || this.reservaReprogramandoId)return;
+    this.reservaReprogramacionPendiente=r;
+    this.fechaReprogramacionElegida='';
+    this.errorReprogramacionReserva='';
+    this.cargarFechasReprogramacionReserva();
+    setTimeout(()=>{
+      if(this.reservaReprogramacionPendiente===r)document.querySelector<HTMLElement>('.mg-reprogram-dialog')?.focus();
+    },0);
+  }
+
+  cargarFechasReprogramacionReserva():void{
+    const reserva=this.reservaReprogramacionPendiente;
+    const id=Number(reserva?.id_clase || reserva?.clase?.id_clase || 0);
+    if(!id || this.reservaReprogramandoId)return;
+    const consulta=++this.idConsultaReprogramacionReserva;
+    this.fechasReprogramacionReserva=[];
+    this.fechaReprogramacionElegida='';
+    this.cargandoReprogramacionReserva=true;
+    this.errorReprogramacionReserva='';
+    this.api.disponibilidadClase(id).subscribe({
+      next:data=>{
+        if(consulta!==this.idConsultaReprogramacionReserva || reserva!==this.reservaReprogramacionPendiente)return;
+        const original=String(reserva?.fecha_clase||'').slice(0,10);
+        this.fechasReprogramacionReserva=(Array.isArray(data?.fechas)?data.fechas:[])
+          .filter((x:any)=>x?.disponible && Number(x.cupos_disponibles)>0
+            && /^\d{4}-\d{2}-\d{2}$/.test(String(x.fecha||''))
+            && String(x.fecha)>=(localDateIso()) && String(x.fecha)!==original)
+          .map((x:any)=>({fecha:String(x.fecha),cupos_disponibles:Number(x.cupos_disponibles)}))
+          .sort((a,b)=>a.fecha.localeCompare(b.fecha));
+        this.cargandoReprogramacionReserva=false;
+      },
+      error:()=>{
+        if(consulta!==this.idConsultaReprogramacionReserva || reserva!==this.reservaReprogramacionPendiente)return;
+        this.errorReprogramacionReserva='No se pudo consultar la disponibilidad real. Reintenta sin salir del dashboard.';
+        this.cargandoReprogramacionReserva=false;
+      }
+    });
+  }
+
+  confirmarReprogramacionReserva():void{
+    const reserva=this.reservaReprogramacionPendiente;
+    if(!reserva || this.reservaReprogramandoId || this.cargandoReprogramacionReserva)return;
+    const nueva=this.fechaReprogramacionElegida;
+    if(!this.fechasReprogramacionReserva.some(x=>x.fecha===nueva))return;
+    const id=Number(reserva.id_reserva);
+    this.reservaReprogramandoId=id;
+    this.errorReprogramacionReserva='';
+    this.api.reprogramarReserva(id,nueva).subscribe({
+      next:r=>{
+        this.reservaReprogramandoId=0;
+        this.cerrarReprogramacionReserva();
+        this.ok(r?.mensaje || 'Reserva reprogramada');
+        this.filtroReservasPortal='proximas';
+        this.sincronizarDatosCliente(false);
+      },
+      error:e=>{
+        this.reservaReprogramandoId=0;
+        this.errorReprogramacionReserva=this.errorApi(e);
+      }
+    });
+  }
+
+  cerrarReprogramacionReserva():void{
+    if(this.reservaReprogramandoId)return;
+    ++this.idConsultaReprogramacionReserva;
+    this.reservaReprogramacionPendiente=null;
+    this.fechasReprogramacionReserva=[];
+    this.fechaReprogramacionElegida='';
+    this.errorReprogramacionReserva='';
+    this.cargandoReprogramacionReserva=false;
+  }
+
   solicitarCancelarReserva(r:any):void{
     if(this.reservaCancelandoId || !Number(r?.id_reserva))return;
     if(!['Reservada','Confirmada'].includes(String(r?.estado||'')))return;

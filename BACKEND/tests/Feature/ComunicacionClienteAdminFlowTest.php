@@ -304,4 +304,74 @@ class ComunicacionClienteAdminFlowTest extends TestCase
             ->assertJsonFragment(['id_soporte' => $id]);
     }
 
+    public function test_carrito_guarda_varios_productos_en_una_solicitud_con_total_del_servidor(): void
+    {
+        Schema::dropIfExists('productos');
+        Schema::create('productos', function (Blueprint $table) {
+            $table->id('id_producto');
+            $table->unsignedBigInteger('id_categoria')->nullable();
+            $table->string('codigo_producto')->nullable();
+            $table->string('nombre_producto');
+            $table->text('descripcion')->nullable();
+            $table->string('foto')->nullable();
+            $table->decimal('precio_venta', 10, 2);
+            $table->integer('stock');
+            $table->string('unidad_medida')->default('Unidad');
+            $table->string('estado')->default('Activo');
+        });
+        DB::table('productos')->insert([
+            [
+                'id_producto' => 9801,'nombre_producto' => 'Bebida natural',
+                'precio_venta' => 10,'stock' => 8,'estado' => 'Activo',
+            ],
+            [
+                'id_producto' => 9802,'nombre_producto' => 'Guantes de entrenamiento',
+                'precio_venta' => 35,'stock' => 4,'estado' => 'Activo',
+            ],
+        ]);
+        $this->actingAs(Usuario::findOrFail(2), 'sanctum');
+        $productos = [
+            ['id_producto' => 9801,'cantidad' => 2],
+            ['id_producto' => 9802,'cantidad' => 1],
+        ];
+
+        // Primero un carrito inválido: no debe registrar pedidos parciales.
+        $this->postJson('/api/mi-cuenta/productos/solicitar-carrito', [
+            'items' => [
+                ['id_producto' => 9801,'cantidad' => 2],
+                ['id_producto' => 9802,'cantidad' => 7],
+            ],
+        ])->assertUnprocessable();
+        $this->assertDatabaseCount('solicitudes_soporte', 0);
+
+        $respuesta = $this->postJson('/api/mi-cuenta/productos/solicitar-carrito', [
+            'items' => $productos, 'total_referencial' => 0.01,
+        ])->assertCreated()
+          ->assertJsonPath('cantidad', 3)
+          ->assertJsonPath('total_referencial', 55)
+          ->assertJsonPath('estado', 'Pendiente');
+        $id = $respuesta->json('id_pedido');
+        $this->assertDatabaseCount('solicitudes_soporte', 1);
+        $this->assertDatabaseHas('solicitudes_soporte', [
+            'id_soporte' => $id, 'id_cliente' => 1,'estado' => 'Pendiente',
+        ]);
+        $this->assertSame(8, (int) DB::table('productos')->where('id_producto', 9801)->value('stock'));
+        $this->assertSame(4, (int) DB::table('productos')->where('id_producto', 9802)->value('stock'));
+
+        // Un carrito enviado aparece en el historial propio del socio.
+        // El entorno aislado no tiene compras; incluir la tabla mínima para
+        // comprobar la lectura de pedidos sin inventar ventas registradas.
+        if (!Schema::hasTable('ventas')) {
+            Schema::create('ventas', function (Blueprint $table) {
+                $table->id('id_venta');
+                $table->unsignedBigInteger('id_cliente');
+                $table->dateTime('fecha_venta')->nullable();
+            });
+        }
+        $this->getJson('/api/mi-cuenta/pedidos')->assertOk()
+            ->assertJsonPath('solicitudes.0.id_pedido', $id)
+            ->assertJsonPath('solicitudes.0.total_referencial', 55);
+    }
+
+
 }

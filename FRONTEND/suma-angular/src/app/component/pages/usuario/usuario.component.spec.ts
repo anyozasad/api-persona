@@ -6,7 +6,7 @@ describe('Portal del cliente - sincronización real con MySQL', () => {
   let api: jasmine.SpyObj<any>;
 
   beforeEach(() => {
-    api = jasmine.createSpyObj('GymApiService', ['actualizarPerfilCliente', 'cargarPortalCliente', 'cancelarReserva', 'comprarMembresiaCliente', 'cancelarSolicitudPago', 'iniciarSesionCasaCliente', 'soporteCliente', 'crearSoporteCliente', 'solicitarProductoCliente', 'reservarClase', 'disponibilidadClase']);
+    api = jasmine.createSpyObj('GymApiService', ['actualizarPerfilCliente', 'cargarPortalCliente', 'cancelarReserva', 'comprarMembresiaCliente', 'cancelarSolicitudPago', 'iniciarSesionCasaCliente', 'soporteCliente', 'crearSoporteCliente', 'solicitarProductoCliente', 'solicitarCarritoCliente', 'reprogramarReserva', 'reservarClase', 'disponibilidadClase']);
     component = new UsuarioComponent(api, {} as any, {} as any, {} as any);
     api.soporteCliente.and.returnValue(of([]));
     component.perfil = {
@@ -852,5 +852,63 @@ describe('Portal del cliente - sincronización real con MySQL', () => {
     expect(component.rutinas).toEqual([]);
     expect(component.abrirModulo).toHaveBeenCalledWith('rutinas');
   });
+
+
+  it('reprograma la fecha reservada sin ir al inicio ni crear otra reserva', () => {
+    const fecha=new Date();
+    fecha.setDate(fecha.getDate()+7);
+    const proxima=[fecha.getFullYear(),String(fecha.getMonth()+1).padStart(2,'0'),String(fecha.getDate()).padStart(2,'0')].join('-');
+    const anterior=new Date();
+    anterior.setDate(anterior.getDate()+1);
+    const original=[anterior.getFullYear(),String(anterior.getMonth()+1).padStart(2,'0'),String(anterior.getDate()).padStart(2,'0')].join('-');
+    const reserva={
+      id_reserva:71,id_clase:3,estado:'Reservada',
+      fecha_clase:original,clase:{id_clase:3,nombre:'Yoga'}
+    };
+    api.disponibilidadClase.and.returnValue(of({
+      id_clase:3,fechas:[{fecha:proxima,disponible:true,cupos_disponibles:4}]
+    }));
+    api.reprogramarReserva.and.returnValue(of({mensaje:'Reserva reprogramada'}));
+    spyOn(component,'sincronizarDatosCliente').and.stub();
+    spyOn(component,'ok').and.stub();
+    component.moduloActivo='reservas';
+
+    component.abrirReprogramacionReserva(reserva);
+    expect(component.moduloActivo).toBe('reservas');
+    expect(component.fechasReprogramacionReserva[0]?.fecha).toBe(proxima);
+    expect(api.reprogramarReserva).not.toHaveBeenCalled();
+    component.fechaReprogramacionElegida=proxima;
+    component.confirmarReprogramacionReserva();
+    expect(api.reprogramarReserva).toHaveBeenCalledOnceWith(71,proxima);
+    expect(component.reservaReprogramacionPendiente).toBeNull();
+    expect(component.moduloActivo).toBe('reservas');
+  });
+
+  it('reúne productos y envía una sola solicitud de carrito sin cobrar automáticamente', () => {
+    const primero={id_producto:10,nombre_producto:'Agua',precio_venta:5,stock:8};
+    const segundo={id_producto:11,nombre_producto:'Guantes',precio_venta:40,stock:3};
+    component.pedidoProducto=primero;
+    component.pedidoCantidad=2;
+    spyOn(component,'ok').and.stub();
+    component.agregarAlCarrito();
+    component.pedidoProducto=segundo;
+    component.pedidoCantidad=1;
+    component.agregarAlCarrito();
+    expect(component.carritoProductos).toHaveSize(2);
+    expect(component.carritoTotalReferencial).toBe(50);
+    expect(api.solicitarProductoCliente).not.toHaveBeenCalled();
+    api.solicitarCarritoCliente.and.returnValue(of({
+      id_pedido:102,estado:'Pendiente',cantidad:3,total_referencial:50
+    }));
+    spyOn(component,'sincronizarDatosCliente').and.stub();
+    component.abrirCarritoProductos();
+    component.enviarCarritoProductos();
+    expect(api.solicitarCarritoCliente).toHaveBeenCalledOnceWith([
+      {id_producto:10,cantidad:2},{id_producto:11,cantidad:1}
+    ]);
+    expect(component.carritoConfirmado?.id_pedido).toBe(102);
+    expect(component.carritoProductos).toHaveSize(0);
+  });
+
 
 });

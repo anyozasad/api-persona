@@ -19,6 +19,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 class PortalClienteController extends Controller
@@ -360,10 +361,22 @@ class PortalClienteController extends Controller
                 preg_match('/Cantidad: (\d+)/u', $mensaje, $cantidad);
                 preg_match('/Precio unitario: S\/ ([\d.]+)/u', $mensaje, $precio);
                 preg_match('/Total referencial: S\/ ([\d.]+)/u', $mensaje, $total);
+                // El pedido de carrito usa una línea por artículo, sin crear
+                // ventas cobradas ni exponer pedidos de otros socios.
+                preg_match_all('/^#(\d+) (.+?) · (\d+) x S\/ ([\d.]+) = S\/ ([\d.]+)$/mu',
+                    $mensaje, $renglones, PREG_SET_ORDER);
+                $items = array_map(fn ($r) => [
+                    'id_producto' => (int) $r[1],
+                    'nombre_producto' => $r[2],
+                    'cantidad' => (int) $r[3],
+                    'precio_unitario' => (float) $r[4],
+                    'subtotal' => (float) $r[5],
+                ], $renglones);
 
                 return [
                     'id_pedido' => $solicitud->id_soporte,
-                    'id_producto' => isset($producto[1]) ? (int) $producto[1] : null,
+                    'items' => $items,
+                    'id_producto' => isset($producto[1]) && (int) $producto[1] > 0 ? (int) $producto[1] : null,
                     'producto' => $producto[2] ?? $asunto,
                     'cantidad' => isset($cantidad[1]) ? (int) $cantidad[1] : null,
                     'precio_unitario' => isset($precio[1]) ? (float) $precio[1] : null,
@@ -375,15 +388,21 @@ class PortalClienteController extends Controller
             })
             ->values();
 
-        $compras = Venta::with('detalles.producto')
-            ->where('id_cliente', $cliente->id_cliente)
-            ->orderByDesc('fecha_venta')
-            ->limit(100)
-            ->get();
+        // Las bases antiguas de algunos institutos no tienen id_cliente en ventas.
+        // En ese caso NO consultar compras ajenas ni bloquear los pedidos a recepción.
+        $columnaClienteVenta = !Schema::hasTable('ventas') ? null
+            : (Schema::hasColumn('ventas', 'id_cliente') ? 'id_cliente'
+                : (Schema::hasColumn('ventas', 'cliente_id') ? 'cliente_id' : null));
+        $compras = $columnaClienteVenta
+            ? Venta::with('detalles.producto')->where($columnaClienteVenta, $cliente->id_cliente)
+                ->orderByDesc('fecha_venta')->limit(100)->get()
+            : collect();
 
         return response()->json([
             'solicitudes' => $solicitudes,
             'compras' => $compras,
+            'aviso_compras' => $columnaClienteVenta ? null
+                : 'El historial de ventas no está vinculado al cliente en esta base de datos; las solicitudes a recepción sí están disponibles.',
         ]);
     }
 
@@ -505,6 +524,84 @@ class PortalClienteController extends Controller
             'cantidad' => $cantidad,
             'total_referencial' => $total,
         ], 201);
+    }
+
+    /**
+     * Carrito del socio: una sola solicitud para recepción.
+     * TODOS los precios y cupos de inventario se revalidan desde MySQL.
+     * Este registro NO es una venta ni un pago aprobado.
+     */
+    public function solicitarCarrito(Request $request)
+    {
+        $cliente = $this->clienteDelUsuario($request);
+        $datos = $request->validate([
+            'items' => 'required|array|min:1|max:15',
+            'items.*.id_producto' => 'required|integer|min:1|distinct',
+            'items.*.cantidad' => 'required|integer|min:1|max:10',
+        ]);
+
+        return DB::transaction(function () use ($request, $cliente, $datos) {
+            // Actualizar precios/stock desde servidor, nunca confiar en Angular.
+            $catalogo = collect($this->productos($request)->getData(true))
+                ->keyBy(fn ($p) => (int) ($p['id_producto'] ?? 0));
+            $detalle = [];
+            $total = 0.0;
+            foreach ($datos['items'] as $item) {
+                $id = (int) $item['id_producto'];
+                $cantidad = (int) $item['cantidad'];
+                $producto = $catalogo->get($id);
+                if (!$producto) {
+                    throw ValidationException::withMessages([
+                        'items' => ['Uno de los productos ya no está publicado. Actualiza el carrito.'],
+                    ]);
+                }
+                $stock = (int) ($producto['stock'] ?? 0);
+                $precio = (float) ($producto['precio_venta'] ?? 0);
+                if ($stock < $cantidad || $precio <= 0) {
+                    throw ValidationException::withMessages([
+                        'items' => ['No hay stock suficiente o precio válido para '.(string) ($producto['nombre_producto'] ?? 'un producto').'.'],
+                    ]);
+                }
+                $subtotal = round($cantidad * $precio, 2);
+                $total = round($total + $subtotal, 2);
+                $detalle[] = [
+                    'id_producto' => $id,
+                    'nombre_producto' => (string) $producto['nombre_producto'],
+                    'cantidad' => $cantidad,
+                    'precio_unitario' => $precio,
+                    'subtotal' => $subtotal,
+                ];
+            }
+
+            $lineas = array_map(
+                fn ($p) => '#'.$p['id_producto'].' '.$p['nombre_producto'].' · '
+                    .$p['cantidad'].' x S/ '.number_format($p['precio_unitario'], 2, '.', '')
+                    .' = S/ '.number_format($p['subtotal'], 2, '.', ''),
+                $detalle
+            );
+            $solicitud = SolicitudSoporte::create([
+                'id_cliente' => $cliente->id_cliente,
+                // Se mantiene el prefijo que consulta Mis pedidos y el dashboard de atención.
+                'asunto' => 'Pedido de producto #0 - Carrito de '.count($detalle).' productos',
+                'mensaje' => "PEDIDO DE CARRITO A RECEPCIÓN\n"
+                    .implode("\n", $lineas)."\n"
+                    .'Cantidad: '.array_sum(array_column($detalle, 'cantidad'))."\n"
+                    .'Total referencial: S/ '.number_format($total, 2, '.', '')."\n"
+                    .'PENDIENTE de confirmación, cobro y entrega por recepción. '
+                    .'No se ha cobrado ni descontado inventario automáticamente.',
+                'estado' => 'Pendiente',
+                'fecha' => now(),
+            ]);
+
+            return response()->json([
+                'mensaje' => 'Carrito registrado en recepción. No se ha realizado ningún cobro.',
+                'id_pedido' => $solicitud->id_soporte,
+                'estado' => 'Pendiente',
+                'items' => $detalle,
+                'cantidad' => array_sum(array_column($detalle, 'cantidad')),
+                'total_referencial' => $total,
+            ], 201);
+        });
     }
 
     public function entrenamientoCasa(Request $request)

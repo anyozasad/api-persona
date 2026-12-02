@@ -37,6 +37,7 @@
     </div>
 
     <ng-container *ngIf="!cargando && !error">
+      <p *ngIf="avisoCompras && vista==='compras'" class="mg-orders-message" role="status">{{avisoCompras}}</p>
       <ng-container *ngIf="vista==='solicitudes'">
         <article class="mg-orders-card" *ngFor="let pedido of solicitudes">
           <div class="mg-orders-card-icon" aria-hidden="true">▧</div>
@@ -46,6 +47,11 @@
               <span class="mg-orders-status" [class.pending]="esPendiente(pedido.estado)">{{estadoVisible(pedido.estado)}}</span>
             </div>
             <h3>{{pedido.producto}}</h3>
+            <div class="mg-order-line-items" *ngIf="pedido.items?.length" aria-label="Artículos de esta solicitud">
+              <p *ngFor="let linea of pedido.items"><strong>{{linea.nombre_producto}}</strong>
+                · {{linea.cantidad}} × S/ {{linea.precio_unitario | number:'1.2-2'}}
+                · S/ {{linea.subtotal | number:'1.2-2'}}</p>
+            </div>
             <p><ng-container *ngIf="pedido.cantidad">Cantidad: {{pedido.cantidad}} unidad(es)</ng-container><ng-container *ngIf="pedido.total_referencial !== null && pedido.total_referencial !== undefined"> · Total referencial: S/ {{pedido.total_referencial | number:'1.2-2'}}</ng-container></p>
             <p *ngIf="pedido.respuesta" class="mg-orders-response"><strong>Respuesta de recepción:</strong> {{pedido.respuesta}}</p>
             <p *ngIf="!pedido.respuesta" class="mg-orders-help">Pedido enviado. El personal confirmará la disponibilidad, el cobro y la entrega en recepción.</p>

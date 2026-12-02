@@ -3238,3 +3238,163 @@
     flex:1 1 150px;
   }
 }
+
+
+/* Gestión de citas como Wix: se conserva el dashboard y la reserva real. */
+.member-page .apex-reservation-list .mg-reservation-manage{
+  display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;
+}
+.member-page .apex-reservation-list .mg-reservation-manage button{
+  min-height:42px;padding:10px 14px;border-radius:10px;
+  font-size:13px;font-weight:800;cursor:pointer;
+}
+.member-page .apex-reservation-list .mg-reservation-reschedule{
+  color:#fff;background:#f0445e;border:1px solid #ff8498;
+}
+.member-page .apex-reservation-list .mg-reservation-reschedule:hover{background:#d53250}
+.member-page .apex-reservation-list .mg-reservation-cancel{
+  color:#c4d4df;background:#162937;border:1px solid #537083;
+}
+.member-page .apex-reservation-list .mg-reservation-manage button:focus-visible,
+.member-page .mg-reprogram-dialog button:focus-visible{
+  outline:3px solid #ff9faf;outline-offset:2px;
+}
+.member-page .mg-reprogram-dialog{width:min(100%,655px);max-height:90vh;overflow-y:auto}
+.member-page .mg-reprogram-notice{
+  color:#bed0dc;background:#203341;border:1px solid #45606f;border-radius:10px;
+  padding:12px 15px;font-size:13px;line-height:1.55;
+}
+.member-page .mg-reprogram-confirmation{
+  color:#ffe6eb;background:#533142;border-radius:10px;padding:13px 16px;
+  font-size:14px;
+}
+@media(max-width:660px){
+  .member-page .apex-reservation-list .mg-reservation-manage{
+    justify-content:stretch;width:100%;
+  }
+  .member-page .apex-reservation-list .mg-reservation-manage button{
+    flex:1 1 110px;
+  }
+}
+
+
+/* Carrito real del socio: no se convierte en página pública ni se cobra online. */
+.member-page .member-shop-page .mg-cart-banner{
+  display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
+  margin:0 22px 15px;padding:15px 18px;
+  border-radius:13px;border:1px solid #c84d68;
+  background:linear-gradient(115deg,#253644,#512c3b);
+  color:white;
+}
+.member-page .mg-cart-banner>span{display:flex;flex-direction:column;gap:5px}
+.member-page .mg-cart-banner strong{font-size:15px;color:white}
+.member-page .mg-cart-banner small{font-size:12px;color:#dbe5ee}
+.member-page .mg-cart-banner button{
+  display:inline-flex;align-items:center;justify-content:center;gap:12px;
+  min-height:44px;padding:11px 17px;background:#f0445e;
+  border:1px solid #ff8299;border-radius:10px;font-size:13px;font-weight:850;
+  color:white;cursor:pointer;
+}
+.member-page .mg-cart-banner button:hover{background:#cf3655}
+.member-page .mg-cart-dialog{width:min(100%,720px);max-height:min(90vh,900px);overflow-y:auto}
+.member-page .mg-cart-description,.member-page .mg-cart-disclaimer{
+  margin:12px 0 17px;color:#bfcfda;line-height:1.6;font-size:13px;
+}
+.member-page .mg-cart-items{display:flex;flex-direction:column;gap:10px;margin:12px 0 18px}
+.member-page .mg-cart-items article{
+  display:grid;grid-template-columns:73px minmax(0,1fr) auto;gap:16px;
+  align-items:center;padding:12px;border:1px solid #465c69;
+  border-radius:12px;background:#1a2b38;
+}
+.member-page .mg-cart-item-image{width:73px;height:73px;border-radius:8px;overflow:hidden;background:#111f2a}
+.member-page .mg-cart-item-image img{width:100%;height:100%;display:block;object-fit:contain}
+.member-page .mg-cart-item-info{min-width:0;display:flex;flex-direction:column;gap:7px}
+.member-page .mg-cart-item-info>b{font-size:14px;color:white;line-height:1.4}
+.member-page .mg-cart-item-info>small{font-size:12px;color:#c5d5df}
+.member-page .mg-cart-quantity{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.member-page .mg-cart-quantity button{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:33px;min-height:33px;padding:5px 9px;border:1px solid #57717f;
+  border-radius:7px;background:#263d4e;color:#fff;cursor:pointer;font-weight:850;
+}
+.member-page .mg-cart-quantity button:disabled{opacity:.4;cursor:not-allowed}
+.member-page .mg-cart-quantity .mg-cart-remove{color:#ffadbd;background:transparent}
+.member-page .mg-cart-item-price{color:#fff;font-size:14px;white-space:nowrap}
+.member-page .mg-cart-total{
+  display:flex;justify-content:space-between;align-items:center;gap:15px;
+  padding:16px 0;border-top:1px solid #536677;border-bottom:1px solid #536677;
+}
+.member-page .mg-cart-total span{color:#cddbe3;font-size:13px}
+.member-page .mg-cart-total strong{color:white;font-size:24px}
+.member-page .mg-cart-dialog button:focus-visible,.member-page .mg-cart-banner button:focus-visible{
+  outline:3px solid #ffb2c0;outline-offset:2px;
+}
+@media(max-width:650px){
+  .member-page .member-shop-page .mg-cart-banner{margin:0 15px 13px}
+  .member-page .mg-cart-items article{grid-template-columns:54px minmax(0,1fr);gap:11px}
+  .member-page .mg-cart-item-image{width:54px;height:54px}
+  .member-page .mg-cart-item-price{grid-column:2}
+  .member-page .mg-cart-total{align-items:flex-start;flex-direction:column}
+}
+
+
+/* Perfil: cuenta, dirección editable, pagos verificables (sin datos de tarjeta). */
+.member-page .mg-profile-discard{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+  padding:10px 16px;color:#f4cfd7;background:transparent;
+  border:1px solid #b66d81;border-radius:10px;
+  font-size:13px;font-weight:800;cursor:pointer;
+}
+.member-page .mg-profile-discard:disabled{opacity:.55;cursor:not-allowed}
+.member-page .mg-profile-wallet{
+  margin:18px 0;border:1px solid #3c5464;border-radius:14px;
+  background:#192c39;overflow:hidden;color:white;
+}
+.member-page .mg-profile-wallet>summary{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  min-height:64px;padding:18px 22px;cursor:pointer;
+  font-size:15px;font-weight:850;list-style:none;
+}
+.member-page .mg-profile-wallet>summary::-webkit-details-marker{display:none}
+.member-page .mg-profile-wallet>summary i{
+  color:#ff7c93;margin-right:10px;font-style:normal;
+}
+.member-page .mg-profile-wallet>summary small{
+  color:#c2d0d9;font-size:12px;font-weight:500;
+}
+.member-page .mg-profile-wallet-content{
+  padding:20px 22px;border-top:1px solid #425c6b;
+}
+.member-page .mg-profile-wallet-content>p{
+  color:#c4d1dc;font-size:13px;line-height:1.6;margin:0 0 15px;
+}
+.member-page .mg-profile-wallet-content article{
+  display:flex;justify-content:space-between;align-items:center;gap:15px;
+  padding:14px 0;border-bottom:1px solid #ffffff1b;
+}
+.member-page .mg-profile-wallet-content article div{
+  display:flex;flex-direction:column;gap:5px;
+}
+.member-page .mg-profile-wallet-content article strong{
+  color:#fff;font-size:14px;
+}
+.member-page .mg-profile-wallet-content article small{
+  color:#c2cdd5;font-size:12px;
+}
+.member-page .mg-profile-wallet-content article>b{
+  color:#fff;font-size:16px;white-space:nowrap;
+}
+.member-page .mg-profile-wallet-content>button{
+  min-height:44px;margin-top:18px;padding:10px 16px;
+  border:1px solid #ff8296;border-radius:10px;
+  background:#f0445e;color:#fff;font-weight:850;cursor:pointer;
+}
+.member-page .mg-profile-wallet :is(button,summary):focus-visible,
+.member-page .mg-profile-discard:focus-visible{
+  outline:3px solid #ffb2bf;outline-offset:2px;
+}
+@media(max-width:750px){
+  .member-page .mg-profile-wallet>summary{
+    align-items:flex-start;flex-direction:column;
+  }
+}

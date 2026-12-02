@@ -17,6 +17,7 @@ export class PedidosClienteComponent implements OnInit {
   vista: 'solicitudes' | 'compras' = 'solicitudes';
   solicitudes: any[] = [];
   compras: any[] = [];
+  avisoCompras = '';
   cargando = true;
   error = '';
 
@@ -34,6 +35,7 @@ export class PedidosClienteComponent implements OnInit {
       next: (datos) => {
         this.solicitudes = Array.isArray(datos?.solicitudes) ? datos.solicitudes : [];
         this.compras = Array.isArray(datos?.compras) ? datos.compras : [];
+        this.avisoCompras = String(datos?.aviso_compras || '');
         if (this.vista === 'solicitudes' && !this.solicitudes.length && this.compras.length) {
           this.vista = 'compras';
         }

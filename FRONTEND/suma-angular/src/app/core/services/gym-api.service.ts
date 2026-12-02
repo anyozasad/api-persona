@@ -38,12 +38,15 @@ export class GymApiService {
   rutinasCliente(): Observable<any[]> { return this.http.get<any[]>('/api/mi-cuenta/rutinas'); }
   asistenciasCliente(): Observable<any[]> { return this.http.get<any[]>('/api/mi-cuenta/asistencias'); }
   comprasCliente(): Observable<any[]> { return this.http.get<any[]>('/api/mi-cuenta/compras'); }
-  pedidosCliente(): Observable<{ solicitudes: any[]; compras: any[] }> {
-    return this.http.get<{ solicitudes: any[]; compras: any[] }>('/api/mi-cuenta/pedidos');
+  pedidosCliente(): Observable<{ solicitudes: any[]; compras: any[]; aviso_compras?:string|null }> {
+    return this.http.get<{ solicitudes: any[]; compras: any[]; aviso_compras?:string|null }>('/api/mi-cuenta/pedidos');
   }
   productosCliente(): Observable<any[]> { return this.http.get<any[]>('/api/mi-cuenta/productos'); }
   solicitarProductoCliente(id_producto:number,cantidad:number):Observable<any> {
     return this.http.post('/api/mi-cuenta/productos/solicitar',{id_producto,cantidad});
+  }
+  solicitarCarritoCliente(items: Array<{id_producto:number;cantidad:number}>): Observable<any> {
+    return this.http.post('/api/mi-cuenta/productos/solicitar-carrito',{items});
   }
   reservasCliente(): Observable<any[]> { return this.http.get<any[]>('/api/mi-cuenta/reservas'); }
 
@@ -103,6 +106,10 @@ export class GymApiService {
 
   reservarClase(id_clase: number, fecha_clase: string): Observable<any> {
     return this.http.post('/api/mi-cuenta/reservas', { id_clase, fecha_clase });
+  }
+
+  reprogramarReserva(id_reserva: number, fecha_clase: string): Observable<any> {
+    return this.http.patch(`/api/mi-cuenta/reservas/${id_reserva}/reprogramar`, {fecha_clase});
   }
 
   cancelarReserva(id_reserva: number): Observable<any> {
