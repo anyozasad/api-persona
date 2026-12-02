@@ -142,6 +142,55 @@ import {
         </div>
         <div *ngIf="toast" class="member-toast member-toast-success"><span aria-hidden="true">✓</span><b>{{toast}}</b></div>
         <!-- Diálogo fuera de las tarjetas animadas para evitar que se corte en la parte superior. -->
+        <section *ngIf="reservaReprogramacionPendiente" class="mg-booking-overlay"
+          role="presentation" (keydown.escape)="cerrarReprogramacionReserva()">
+          <div class="mg-booking-dialog mg-reprogram-dialog" role="dialog"
+            aria-modal="true" aria-labelledby="mg-reprogram-title"
+            aria-describedby="mg-reprogram-description" tabindex="-1">
+            <div class="mg-booking-top">
+              <span>MIS RESERVAS · REPROGRAMAR</span>
+              <button type="button" [disabled]="reservaReprogramandoId>0"
+                aria-label="Cerrar reprogramación" (click)="cerrarReprogramacionReserva()">×</button>
+            </div>
+            <h2 id="mg-reprogram-title">Cambia la fecha de tu clase</h2>
+            <p id="mg-reprogram-description">La reserva mantiene su número y clase. Elige una nueva fecha con cupo disponible; no necesitas crear otra reserva.</p>
+            <div class="mg-booking-review">
+              <div><small>CLASE</small><strong>{{reservaReprogramacionPendiente.clase?.nombre || 'Clase reservada'}}</strong></div>
+              <div><small>FECHA ACTUAL</small><strong>{{fecha(reservaReprogramacionPendiente.fecha_clase)}}</strong></div>
+            </div>
+            <p class="mg-reprogram-notice">Puedes cambiar tu fecha hasta 2 horas antes de la clase original. La nueva fecha debe estar dentro de tu membresía vigente.</p>
+            <p *ngIf="cargandoReprogramacionReserva" class="mg-calendar-status" role="status">Consultando fechas y cupos disponibles…</p>
+            <div class="mg-calendar-choices" *ngIf="!cargandoReprogramacionReserva && fechasReprogramacionReserva.length"
+                role="group" aria-label="Nuevas fechas disponibles">
+              <button type="button" *ngFor="let d of fechasReprogramacionReserva"
+                [class.selected]="fechaReprogramacionElegida===d.fecha"
+                [attr.aria-pressed]="fechaReprogramacionElegida===d.fecha"
+                [disabled]="reservaReprogramandoId>0"
+                (click)="fechaReprogramacionElegida=d.fecha">
+                <strong>{{fechaCortaPortal(d.fecha)}}</strong>
+                <small>{{d.cupos_disponibles}} {{d.cupos_disponibles===1 ? 'cupo' : 'cupos'}} libres</small>
+              </button>
+            </div>
+            <p *ngIf="!cargandoReprogramacionReserva && !fechasReprogramacionReserva.length && !errorReprogramacionReserva"
+                class="mg-calendar-status" role="status">No hay otras fechas con cupos libres durante los próximos 60 días.</p>
+            <p *ngIf="errorReprogramacionReserva" class="mg-booking-warning" role="alert">{{errorReprogramacionReserva}}</p>
+            <p *ngIf="fechaReprogramacionElegida" class="mg-reprogram-confirmation" role="status">
+              Nueva fecha: <strong>{{fechaCortaPortal(fechaReprogramacionElegida)}}</strong>.
+              No se cambiará tu reserva hasta que confirmes.
+            </p>
+            <div class="mg-booking-actions">
+              <button type="button" class="mg-booking-cancel" [disabled]="reservaReprogramandoId>0"
+                (click)="cerrarReprogramacionReserva()">Conservar mi fecha</button>
+              <button type="button" class="mg-booking-submit" [disabled]="reservaReprogramandoId>0 || cargandoReprogramacionReserva || !fechaReprogramacionElegida"
+                (click)="confirmarReprogramacionReserva()">
+                {{reservaReprogramandoId>0 ? 'Guardando cambio…' : 'Confirmar nueva fecha'}}
+              </button>
+            </div>
+            <button type="button" class="mg-calendar-retry" *ngIf="errorReprogramacionReserva || (!cargandoReprogramacionReserva && !fechasReprogramacionReserva.length)"
+              [disabled]="cargandoReprogramacionReserva || reservaReprogramandoId>0"
+              (click)="cargarFechasReprogramacionReserva()">Actualizar fechas</button>
+          </div>
+        </section>
         <section *ngIf="reservaCancelacionPendiente" class="mg-booking-overlay"
           role="presentation" (keydown.escape)="cerrarCancelacionReserva()">
           <div class="mg-booking-dialog mg-cancel-dialog" role="dialog"
@@ -1509,10 +1558,14 @@ import {
                   <p>{{fecha(r.fecha_clase)}} · {{r.clase?.hora_inicio}}</p>
                 </div>
                 <em [class.cancelled]="r.estado!=='Reservada'">{{r.estado}}</em>
-                <button *ngIf="r.estado==='Reservada' || r.estado==='Confirmada'" type="button" [disabled]="reservaCancelandoId!==0"
-                  (click)="solicitarCancelarReserva(r)">
-                  {{reservaCancelandoId===r.id_reserva ? 'Cancelando...' : 'Cancelar'}} <span>→</span>
-                </button>
+                <div class="mg-reservation-manage" *ngIf="(r.estado==='Reservada' || r.estado==='Confirmada') && esReservaFuturaParaCambios(r)">
+                  <button type="button" class="mg-reservation-reschedule" [disabled]="reservaCancelandoId!==0 || reservaReprogramandoId!==0"
+                    (click)="abrirReprogramacionReserva(r)">Reprogramar <span aria-hidden="true">↗</span></button>
+                  <button type="button" class="mg-reservation-cancel" [disabled]="reservaCancelandoId!==0 || reservaReprogramandoId!==0"
+                    (click)="solicitarCancelarReserva(r)">
+                    {{reservaCancelandoId===r.id_reserva ? 'Cancelando...' : 'Cancelar'}} <span aria-hidden="true">→</span>
+                  </button>
+                </div>
               </article>
             </div>
 
@@ -2420,6 +2473,13 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   cancelandoSolicitudPagoId=0;
   reservaCreandoId=0;
   reservaCancelandoId=0;
+  reservaReprogramacionPendiente:any=null;
+  reservaReprogramandoId=0;
+  cargandoReprogramacionReserva=false;
+  fechasReprogramacionReserva:Array<{fecha:string;cupos_disponibles:number}>=[];
+  fechaReprogramacionElegida='';
+  errorReprogramacionReserva='';
+  private idConsultaReprogramacionReserva=0;
   filtroReservasPortal: 'proximas' | 'historial' | 'todas' = 'proximas';
   avisosNoLeidos=0;
   mobileMenuAbierto=false;
@@ -4852,6 +4912,85 @@ export class UsuarioComponent implements OnInit, OnDestroy {
       }
     });
   }
+  esReservaFuturaParaCambios(r:any):boolean{
+    if(!r || !['Reservada','Confirmada'].includes(String(r.estado||'')))return false;
+    const iso=String(r.fecha_clase||'').slice(0,10);
+    return /^\d{4}-\d{2}-\d{2}$/.test(iso) && iso>=localDateIso();
+  }
+
+  abrirReprogramacionReserva(r:any):void{
+    if(!this.esReservaFuturaParaCambios(r) || this.reservaReprogramandoId)return;
+    this.reservaReprogramacionPendiente=r;
+    this.fechaReprogramacionElegida='';
+    this.errorReprogramacionReserva='';
+    this.cargarFechasReprogramacionReserva();
+    setTimeout(()=>{
+      if(this.reservaReprogramacionPendiente===r)document.querySelector<HTMLElement>('.mg-reprogram-dialog')?.focus();
+    },0);
+  }
+
+  cargarFechasReprogramacionReserva():void{
+    const reserva=this.reservaReprogramacionPendiente;
+    const id=Number(reserva?.id_clase || reserva?.clase?.id_clase || 0);
+    if(!id || this.reservaReprogramandoId)return;
+    const consulta=++this.idConsultaReprogramacionReserva;
+    this.fechasReprogramacionReserva=[];
+    this.fechaReprogramacionElegida='';
+    this.cargandoReprogramacionReserva=true;
+    this.errorReprogramacionReserva='';
+    this.api.disponibilidadClase(id).subscribe({
+      next:data=>{
+        if(consulta!==this.idConsultaReprogramacionReserva || reserva!==this.reservaReprogramacionPendiente)return;
+        const original=String(reserva?.fecha_clase||'').slice(0,10);
+        this.fechasReprogramacionReserva=(Array.isArray(data?.fechas)?data.fechas:[])
+          .filter((x:any)=>x?.disponible && Number(x.cupos_disponibles)>0
+            && /^\d{4}-\d{2}-\d{2}$/.test(String(x.fecha||''))
+            && String(x.fecha)>=(localDateIso()) && String(x.fecha)!==original)
+          .map((x:any)=>({fecha:String(x.fecha),cupos_disponibles:Number(x.cupos_disponibles)}))
+          .sort((a,b)=>a.fecha.localeCompare(b.fecha));
+        this.cargandoReprogramacionReserva=false;
+      },
+      error:()=>{
+        if(consulta!==this.idConsultaReprogramacionReserva || reserva!==this.reservaReprogramacionPendiente)return;
+        this.errorReprogramacionReserva='No se pudo consultar la disponibilidad real. Reintenta sin salir del dashboard.';
+        this.cargandoReprogramacionReserva=false;
+      }
+    });
+  }
+
+  confirmarReprogramacionReserva():void{
+    const reserva=this.reservaReprogramacionPendiente;
+    if(!reserva || this.reservaReprogramandoId || this.cargandoReprogramacionReserva)return;
+    const nueva=this.fechaReprogramacionElegida;
+    if(!this.fechasReprogramacionReserva.some(x=>x.fecha===nueva))return;
+    const id=Number(reserva.id_reserva);
+    this.reservaReprogramandoId=id;
+    this.errorReprogramacionReserva='';
+    this.api.reprogramarReserva(id,nueva).subscribe({
+      next:r=>{
+        this.reservaReprogramandoId=0;
+        this.cerrarReprogramacionReserva();
+        this.ok(r?.mensaje || 'Reserva reprogramada');
+        this.filtroReservasPortal='proximas';
+        this.sincronizarDatosCliente(false);
+      },
+      error:e=>{
+        this.reservaReprogramandoId=0;
+        this.errorReprogramacionReserva=this.errorApi(e);
+      }
+    });
+  }
+
+  cerrarReprogramacionReserva():void{
+    if(this.reservaReprogramandoId)return;
+    ++this.idConsultaReprogramacionReserva;
+    this.reservaReprogramacionPendiente=null;
+    this.fechasReprogramacionReserva=[];
+    this.fechaReprogramacionElegida='';
+    this.errorReprogramacionReserva='';
+    this.cargandoReprogramacionReserva=false;
+  }
+
   solicitarCancelarReserva(r:any):void{
     if(this.reservaCancelandoId || !Number(r?.id_reserva))return;
     if(!['Reservada','Confirmada'].includes(String(r?.estado||'')))return;
