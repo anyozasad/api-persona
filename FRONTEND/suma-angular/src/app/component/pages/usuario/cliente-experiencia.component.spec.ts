@@ -9,9 +9,31 @@ describe('Portal del usuario - operaciones complementarias', () => {
     api = jasmine.createSpyObj('GymApiService', [
       'guardarOpinionCliente', 'crearSoporteCliente', 'agregarClaseFavorita',
       'quitarClaseFavorita', 'leerNotificacionCliente',
-      'leerTodasNotificacionesCliente', 'reservarClase'
+      'leerTodasNotificacionesCliente', 'reservarClase', 'guardarMetaCliente'
     ]);
     component = new ClienteExperienciaComponent(api);
+  });
+
+  it('el cliente puede guardar su meta semanal antes de registrar el primer entrenamiento', () => {
+    const pendiente=new Subject<any>();
+    component.progreso=null;
+    component.meta={sesiones_semanales:2,recordatorios:false};
+    api.guardarMetaCliente.and.returnValue(pendiente.asObservable());
+    spyOn(component,'cargarProgreso').and.stub();
+    spyOn(component,'mostrarToast').and.stub();
+
+    component.guardarMeta();
+    component.guardarMeta();
+    expect(api.guardarMetaCliente).toHaveBeenCalledOnceWith({
+      sesiones_semanales:2,recordatorios:false
+    });
+    expect(component.guardandoMeta).toBeTrue();
+
+    pendiente.next({mensaje:'Meta actualizada',meta:{sesiones_semanales:2,recordatorios:false}});
+    pendiente.complete();
+    expect(component.guardandoMeta).toBeFalse();
+    expect(component.meta.sesiones_semanales).toBe(2);
+    expect(component.cargarProgreso).toHaveBeenCalled();
   });
 
   it('impide registrar dos opiniones con clics repetidos', () => {
