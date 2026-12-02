@@ -1284,7 +1284,10 @@ try {
       const guardando=clientePage.waitForResponse(r=>
         /\/api\/mi-cuenta\/perfil$/.test(new URL(r.url()).pathname) &&
         r.request().method()==='PUT',{timeout:25000});
-      await perfil.getByRole('button',{name:/Guardar cambios/}).click();
+      const guardarPerfilCliente=perfil.getByRole('button',{name:/Guardar mis cambios/i});
+      assert.equal(await guardarPerfilCliente.isEnabled(),true,
+        'El formulario debe habilitar Guardar después de editar el teléfono.');
+      await guardarPerfilCliente.click();
       const guardado=await guardando;
       assert.equal(guardado.status(),200,'El perfil del socio no se guardó en MySQL.');
       await clientePage.reload({waitUntil:'domcontentloaded'});
