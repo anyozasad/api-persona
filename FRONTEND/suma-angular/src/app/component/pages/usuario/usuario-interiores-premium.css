@@ -3186,3 +3186,55 @@
     padding:15px!important;
   }
 }
+
+
+/* Accesos únicos del socio: no repetir membresía, rutina ni el recorrido. */
+.member-page .module-training-v34 .mg-training-quicklinks{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  flex-wrap:wrap;
+  margin:16px max(28px,2.2vw) 20px;
+  padding:12px 0;
+  border-top:1px solid #354957;
+  border-bottom:1px solid #354957;
+}
+.member-page .module-training-v34 .mg-training-quicklinks button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:13px;
+  min-height:45px;
+  padding:11px 16px;
+  color:#f3f6f8;
+  font-size:13px;
+  font-weight:800;
+  border:1px solid #405a69;
+  background:#1b303e;
+  border-radius:11px;
+  cursor:pointer;
+  transition:background .17s,border-color .17s;
+}
+.member-page .module-training-v34 .mg-training-quicklinks button:hover{
+  background:#294556;
+  border-color:#fa748a;
+}
+.member-page .module-training-v34 .mg-training-quicklinks button:focus-visible{
+  outline:3px solid #fa899c;
+  outline-offset:2px;
+}
+.member-page .module-training-v34 .mg-training-quicklinks button span{
+  color:#ff738b;
+}
+.member-page .module-training-v34 .training-profile-actions{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+}
+@media(max-width:650px){
+  .member-page .module-training-v34 .mg-training-quicklinks{
+    margin:12px 14px 20px;
+  }
+  .member-page .module-training-v34 .mg-training-quicklinks button{
+    flex:1 1 150px;
+  }
+}
