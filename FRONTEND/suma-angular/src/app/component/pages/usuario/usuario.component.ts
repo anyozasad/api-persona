@@ -943,8 +943,8 @@ import {
                 <span>{{tieneRutinaAsignadaGym ? '✓' : '2'}}</span>
                 <div><strong>Rutina</strong>
                   <small>{{tieneRutinaAsignadaGym ? (ejerciciosCasaActuales.length+' ejercicios asignados') : (solicitudRutinaPendiente ? 'En revisión del entrenador' : 'Por solicitar')}}</small></div>
-                <button type="button" (click)="tieneRutinaAsignadaGym ? abrirModulo('rutinas') : (solicitudRutinaPendiente ? abrirModulo('soporte') : mostrarFormularioRutina())">
-                  {{tieneRutinaAsignadaGym ? 'Ver' : (solicitudRutinaPendiente ? 'Estado' : 'Elegir')}} <span aria-hidden="true">→</span></button>
+                <button type="button" (click)="tieneRutinaAsignadaGym ? abrirModulo('rutinas') : (solicitudRutinaPendiente ? abrirModulo('soporte') : (!membresiaActual ? abrirModulo('pagos') : mostrarFormularioRutina()))">
+                  {{tieneRutinaAsignadaGym ? 'Ver' : (solicitudRutinaPendiente ? 'Estado' : (!membresiaActual ? 'Planes' : 'Elegir'))}} <span aria-hidden="true">→</span></button>
               </div>
               <div class="mg-focus-stage" [class.is-done]="puedeEntrenarRutinaGym">
                 <span>{{puedeEntrenarRutinaGym ? '✓' : '3'}}</span>
@@ -1395,7 +1395,7 @@ import {
               </div>
             </details>
 
-            <div *ngIf="!rutinasVisiblesCliente.length" class="mg-routine-no-record">
+            <div *ngIf="!rutinasVisiblesCliente.length && !solicitudRutinaPendiente" class="mg-routine-no-record">
               <div class="mg-routine-no-record-icon" aria-hidden="true">✦</div>
               <div><strong>{{solicitudRutinaPendiente ? 'Estamos preparando tu primer plan.' : 'El primer paso es solicitar tu rutina.'}}</strong>
                 <p>{{solicitudRutinaPendiente ? 'La solicitud está registrada. Revisa su estado desde el botón principal de arriba.' : 'Tu entrenador configurará las series, repeticiones y descansos. Se mostrarán cuando publique la rutina.'}}</p>
