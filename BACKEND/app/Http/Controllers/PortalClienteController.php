@@ -300,6 +300,11 @@ class PortalClienteController extends Controller
             ->whereHas('clienteMembresia', fn ($q) => $q->where('id_cliente', $cliente->id_cliente))
             ->firstOrFail();
 
+        // La referencia del pago NO constituye comprobante. Solo se emiten
+        // constancias cuando recepción haya confirmado el cobro.
+        abort_unless($pago->estado_pago === 'Completado', 409,
+            'El pago todavía no está confirmado. No se puede emitir una boleta pendiente.');
+
         return response()->json([
             'empresa' => $comprobantes->formatear($pago)['empresa'],
             'comprobante' => $comprobantes->formatear($pago),
