@@ -126,6 +126,7 @@ Route::get('/estado-sistema', function () {
 });
 
 Route::get('/informacion-gym', [ConfiguracionSistemaController::class, 'publico']);
+Route::get('/disponibilidad-clase/{id}', [ReservaController::class, 'disponibilidadPublica'])->middleware('throttle:60,1');
 
 // AUTENTICACIÓN PRINCIPAL DEL SISTEMA: SANCTUM
 Route::prefix('auth')->group(function () {
