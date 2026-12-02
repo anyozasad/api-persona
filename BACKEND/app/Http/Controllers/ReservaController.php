@@ -56,6 +56,54 @@ class ReservaController extends Controller
         return response()->json($query->get());
     }
 
+    /**
+     * Disponibilidad pública, calculada desde las reservas y los cupos reales.
+     * No expone información de socios, pagos ni datos personales.
+     */
+    public function disponibilidadPublica(string $id)
+    {
+        $clase = Clase::query()->where('estado', 'Activo')->findOrFail($id);
+        $inicio = Carbon::today();
+        $fin = $inicio->copy()->addDays(59);
+
+        $ocupaciones = Reserva::query()
+            ->where('id_clase', $clase->id_clase)
+            ->whereBetween('fecha_clase', [$inicio->toDateString(), $fin->toDateString()])
+            ->whereIn('estado', ['Reservada', 'Confirmada', 'Asistio'])
+            ->get(['fecha_clase'])
+            ->countBy(fn ($reserva) => Carbon::parse($reserva->fecha_clase)->toDateString());
+
+        $dias = [1 => 'Lunes', 2 => 'Martes', 3 => 'Miércoles', 4 => 'Jueves',
+                 5 => 'Viernes', 6 => 'Sábado', 7 => 'Domingo'];
+        $fechas = [];
+        for ($i = 0; $i < 60; $i++) {
+            $dia = $inicio->copy()->addDays($i);
+            if (filled($clase->dia_semana)
+                && ($dias[$dia->dayOfWeekIso] ?? '') !== $clase->dia_semana) {
+                continue;
+            }
+            $comienza = Carbon::parse($dia->toDateString().' '.$clase->hora_inicio);
+            if ($comienza->isPast()) continue;
+
+            $reservadas = (int) ($ocupaciones[$dia->toDateString()] ?? 0);
+            $libres = max(0, (int) $clase->cupo_maximo - $reservadas);
+            $fechas[] = [
+                'fecha' => $dia->toDateString(),
+                'cupos_disponibles' => $libres,
+                'disponible' => $libres > 0,
+            ];
+        }
+
+        return response()->json([
+            'id_clase' => $clase->id_clase,
+            'nombre' => $clase->nombre,
+            'hora_inicio' => $clase->hora_inicio,
+            'hora_fin' => $clase->hora_fin,
+            'fechas' => $fechas,
+            'aviso' => 'Disponibilidad informativa; el cupo se vuelve a validar al confirmar.',
+        ]);
+    }
+
     public function reservar(Request $request)
     {
         $datos = $request->validate([
