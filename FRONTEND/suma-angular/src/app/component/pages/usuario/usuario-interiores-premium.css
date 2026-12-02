@@ -1716,3 +1716,121 @@
     transition:none!important;transform:none!important;
   }
 }
+
+
+/* Historial de rutinas: filas consultables en lugar de tarjetas enormes */
+.member-page .mg-routines-page .mg-routine-history-body{
+  display:flex!important;
+  flex-direction:column!important;
+  gap:10px!important;
+  padding:16px!important;
+}
+.member-page .mg-routines-page .mg-archive-item{
+  width:100%!important;
+  overflow:hidden;
+  border:1px solid #425967!important;
+  background:linear-gradient(120deg,#1a2b39,#14232f)!important;
+  border-radius:15px!important;
+  color:#f8fbfd!important;
+  box-shadow:0 8px 23px #0000001d!important;
+}
+.member-page .mg-routines-page .mg-archive-row{
+  display:flex!important;
+  align-items:center!important;
+  gap:17px!important;
+  min-height:95px!important;
+  padding:17px 19px!important;
+  list-style:none!important;
+  cursor:pointer!important;
+  transition:background .15s,border-color .15s;
+}
+.member-page .mg-routines-page .mg-archive-row::-webkit-details-marker{display:none!important}
+.member-page .mg-routines-page .mg-archive-row:hover{
+  background:#253948!important;
+}
+.member-page .mg-routines-page .mg-archive-row:focus-visible{
+  outline:3px solid #ff839e!important;outline-offset:-3px!important;
+}
+.member-page .mg-routines-page .mg-archive-icon{
+  flex:0 0 46px!important;width:46px!important;height:46px!important;
+  display:grid!important;place-items:center!important;
+  border-radius:13px!important;
+  background:#393c49!important;
+  border:1px solid #7a7483!important;
+  color:#f1e2db!important;font-size:20px!important;
+}
+.member-page .mg-routines-page .mg-archive-main{
+  display:flex!important;flex-direction:column!important;
+  min-width:0!important;flex:1 1 auto!important;gap:5px!important;
+}
+.member-page .mg-routines-page .mg-archive-main>small{
+  color:#e9afbd!important;
+  font-size:10px!important;
+  font-weight:900!important;letter-spacing:1.1px!important;
+}
+.member-page .mg-routines-page .mg-archive-main>strong{
+  color:#fff!important;
+  font-size:clamp(17px,1.7vw,22px)!important;
+  font-weight:900!important;letter-spacing:-.55px!important;
+  line-height:1.25!important;
+}
+.member-page .mg-routines-page .mg-archive-main>span{
+  color:#b9c9d5!important;font-size:12px!important;line-height:1.45!important;
+}
+.member-page .mg-routines-page .mg-archive-end-date{
+  color:#aec3d1!important;
+  font-size:11px!important;white-space:nowrap!important;
+}
+.member-page .mg-routines-page .mg-archive-expand{
+  display:inline-flex!important;
+  gap:9px!important;align-items:center!important;
+  flex-shrink:0!important;
+  min-height:38px!important;
+  padding:7px 12px!important;
+  background:#314254!important;
+  border:1px solid #667a8b!important;
+  border-radius:10px!important;
+  color:#f5f9fb!important;font-size:11px!important;font-weight:850!important;
+}
+.member-page .mg-routines-page .mg-archive-expand>b{
+  font-size:18px!important;transition:transform .18s;
+}
+.member-page .mg-routines-page .mg-archive-item[open] .mg-archive-expand>b{
+  transform:rotate(180deg);
+}
+.member-page .mg-routines-page .mg-archive-details{
+  padding:17px 20px 20px!important;
+  border-top:1px solid #3f5565!important;
+  background:#162534!important;
+}
+.member-page .mg-routines-page .mg-archive-hint{
+  margin:0 0 14px!important;
+  padding:11px 14px!important;
+  border:1px solid #67576a!important;
+  border-radius:11px!important;
+  background:#302838!important;
+  color:#f2dbe2!important;
+  font-size:12px!important;line-height:1.6!important;
+}
+.member-page .mg-routines-page .mg-archive-range{
+  display:block;margin-top:13px!important;
+  color:#b7c9d4!important;font-size:11px!important;
+}
+@media(max-width:650px){
+  .member-page .mg-routines-page .mg-archive-row{
+    gap:10px!important;
+    flex-wrap:wrap!important;
+    padding:15px!important;
+  }
+  .member-page .mg-routines-page .mg-archive-icon{
+    width:39px!important;height:39px!important;flex-basis:39px!important;
+  }
+  .member-page .mg-routines-page .mg-archive-end-date{display:none!important;}
+  .member-page .mg-routines-page .mg-archive-expand{
+    margin-left:auto!important;
+  }
+  .member-page .mg-routines-page .mg-archive-main{
+    flex:1 1 calc(100% - 58px)!important;
+  }
+  .member-page .mg-routines-page .mg-archive-details{padding:13px!important;}
+}
