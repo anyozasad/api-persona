@@ -1504,6 +1504,7 @@ try {
           && r.request().method()==='PUT',{timeout:25000});
         const rutinaVisible=coach.locator('.trainer-routine').filter({hasText:nombreRutina});
         await rutinaVisible.getByRole('button',{name:'Finalizar rutina'}).click();
+        await coach.locator('.trainer-confirm-dialog').getByRole('button',{name:'Sí, finalizar'}).click();
         const finalizada=await finalizando;
         assert.equal(finalizada.status(),200,'Finalizar rutina no guardó el historial.');
         assert.equal((await finalizada.json()).estado,'Finalizado');
