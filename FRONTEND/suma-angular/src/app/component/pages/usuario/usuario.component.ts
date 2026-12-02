@@ -1112,90 +1112,130 @@ import {
           </section>
         </section>
 
-        <section *ngIf="moduloActivo==='rutinas'" class="member-module module-routines-v34 member-enter-up">
-          <section class="module-portal-head module-portal-routines" [class.mg-routines-empty]="!rutinasVisiblesCliente.length">
-            <article class="module-portal-hero module-portal-routines-hero">
-              <div class="module-portal-copy">
-                <span>ENTRENAMIENTO PERSONAL</span>
-                <h1>Mis rutinas</h1>
-                <p>{{rutinasVisiblesCliente.length ? 'Consulta tus ejercicios y empieza a entrenar.' : (solicitudRutinaPendiente ? 'Tu solicitud ya fue enviada. Aquí verás el plan cuando el entrenador lo publique.' : 'Solicita una rutina y tu entrenador preparará el plan.')}}</p>
-                <div class="module-portal-actions">
-                  <button type="button" class="portal-action-primary"
-                          (click)="tieneRutinaAsignadaGym ? abrirModulo('casa') : (solicitudRutinaPendiente ? abrirModulo('soporte') : solicitarRutinaConPerfil())"
-                          [disabled]="procesandoSolicitudRutina">
-                    <i>⚡</i><span>
-                      <b>{{tieneRutinaAsignadaGym ? 'Empezar mi rutina' : (solicitudRutinaPendiente ? 'Ver estado de solicitud' : 'Solicitar una rutina')}}</b>
-                      <small>{{tieneRutinaAsignadaGym ? 'Entrenar con mis ejercicios' : (solicitudRutinaPendiente ? 'Esperando al entrenador' : 'Pedir mi entrenamiento personalizado')}}</small>
-                    </span><em>→</em>
-                  </button>
-                  <button type="button" class="portal-action-secondary" (click)="actualizarSeccion('rutinas')" [disabled]="actualizandoModulo">
-                    <i>↻</i><b>{{actualizandoModulo ? 'Consultando...' : 'Actualizar'}}</b>
-                  </button>
+        <section *ngIf="moduloActivo==='rutinas'" class="member-module module-routines-v34 mg-routines-page member-enter-up" aria-label="Mis rutinas de entrenamiento">
+          <header class="mg-routine-hero" [class.mg-routine-hero-ready]="estadoPlanCliente==='listo'">
+            <div class="mg-routine-intro">
+              <span class="mg-routine-eyebrow">MI ENTRENAMIENTO · MALLQUI GYM</span>
+              <h1>Mis rutinas</h1>
+              <p class="mg-routine-subtitle">Aquí puedes consultar tu plan actual y revisar tus entrenamientos anteriores.</p>
+              <div class="mg-routine-status" [class.is-ready]="estadoPlanCliente==='listo'"
+                [class.is-warning]="estadoPlanCliente==='error'" role="status" aria-live="polite">
+                <div class="mg-routine-status-icon" aria-hidden="true">
+                  <svg *ngIf="estadoPlanCliente==='listo'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/><circle cx="12" cy="12" r="10"/></svg>
+                  <svg *ngIf="estadoPlanCliente!=='listo'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5m0 4h.01"/></svg>
+                </div>
+                <div>
+                  <span class="mg-routine-status-label">{{estadoPlanCliente==='listo' ? 'LISTO PARA COMENZAR' : estadoPlanCliente==='pendiente' ? 'SOLICITUD EN REVISIÓN' : estadoPlanCliente==='error' ? 'CONSULTA PENDIENTE' : estadoPlanCliente==='historial' ? 'SIN PLAN ACTIVO' : estadoPlanCliente==='publicado' ? 'PENDIENTE DE EJERCICIOS' : 'PRIMER PASO'}}</span>
+                  <h2>{{tituloEstadoPlanCliente}}</h2>
+                  <p>{{detalleEstadoPlanCliente}}</p>
                 </div>
               </div>
-              <div class="module-portal-badge" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M5 8v8M3 10v4M19 8v8M21 10v4M7 12h10"/></svg>
+              <div class="mg-routine-actions">
+                <button *ngIf="estadoPlanCliente==='listo'" type="button" class="mg-routine-main-action" (click)="abrirModulo('casa')">
+                  <span aria-hidden="true">▶</span> Empezar mi entrenamiento <b aria-hidden="true">→</b>
+                </button>
+                <button *ngIf="estadoPlanCliente==='pendiente'" type="button" class="mg-routine-main-action" (click)="abrirModulo('soporte')">
+                  <span aria-hidden="true">✉</span> Consultar mi solicitud <b aria-hidden="true">→</b>
+                </button>
+                <button *ngIf="estadoPlanCliente==='publicado'" type="button" class="mg-routine-main-action" (click)="abrirModulo('soporte')">
+                  <span aria-hidden="true">✉</span> Consultar con el entrenador <b aria-hidden="true">→</b>
+                </button>
+                <button *ngIf="estadoPlanCliente==='nuevo' || estadoPlanCliente==='historial'" type="button" class="mg-routine-main-action"
+                  [disabled]="procesandoSolicitudRutina"
+                  (click)="membresiaActual ? solicitarRutinaConPerfil() : abrirModulo('pagos')">
+                  <span aria-hidden="true">＋</span>
+                  {{procesandoSolicitudRutina ? 'Enviando solicitud...' : (membresiaActual ? 'Solicitar nueva rutina' : 'Ver membresías para empezar')}}
+                  <b aria-hidden="true">→</b>
+                </button>
+                <button type="button" class="mg-routine-update" (click)="actualizarSeccion('rutinas')" [disabled]="actualizandoModulo"
+                  [attr.aria-label]="actualizandoModulo ? 'Actualizando rutinas' : 'Actualizar estado de las rutinas'">
+                  <span aria-hidden="true">↻</span> {{actualizandoModulo ? 'Actualizando...' : (estadoPlanCliente==='error' ? 'Volver a intentar' : 'Actualizar estado')}}
+                </button>
               </div>
-            </article>
-
-            <aside class="module-portal-side" *ngIf="rutinasVisiblesCliente.length">
-              <div class="portal-side-head">
-                <span>RESUMEN</span>
-                <b>Tu entrenamiento</b>
+            </div>
+            <aside class="mg-routine-overview" aria-label="Resumen de tus rutinas registradas">
+              <div class="mg-routine-overview-head">
+                <span>ESTADO DE TUS PLANES</span>
+                <div class="mg-routine-overview-symbol" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8v8M3 10v4M19 8v8M21 10v4M7 12h10"/></svg>
+                </div>
               </div>
-              <div class="portal-mini-stats" *ngIf="rutinasVisiblesCliente.length">
-                <article><i>🏋</i><div><strong>{{rutinasVisiblesCliente.length}}</strong><small>rutinas asignadas</small></div></article>
-                <article><i>✓</i><div><strong>{{rutinaActual?.detalles?.length || 0}}</strong><small>ejercicios activos</small></div></article>
-                <article><i>◎</i><div><strong>{{rutinaActual?.entrenador ? '1' : '0'}}</strong><small>entrenador asignado</small></div></article>
-              </div>
-               <button type="button" class="portal-side-link" (click)="abrirModulo('progreso')">
-                <span>Ver mi progreso</span><b>→</b>
-              </button>
+              <ng-container *ngIf="estadoPlanCliente!=='error'; else mgRutinaDatosError">
+                <div class="mg-routine-overview-list">
+                  <div><span class="mg-stat-dot ready"></span><span>Rutinas activas</span><strong>{{rutinasActivasCliente.length}}</strong></div>
+                  <div><span class="mg-stat-dot finished"></span><span>Rutinas finalizadas</span><strong>{{rutinasFinalizadasCliente.length}}</strong></div>
+                  <div><span class="mg-stat-dot exercises"></span><span>Ejercicios disponibles</span><strong>{{ejerciciosDisponiblesCliente}}</strong></div>
+                </div>
+                <p class="mg-routine-overview-note">
+                  {{ejerciciosDisponiblesCliente ? 'Tu plan actual tiene ejercicios registrados que puedes entrenar.' : (rutinasFinalizadasCliente.length ? 'Tus ejercicios anteriores siguen guardados en el historial, pero ya no están activos.' : 'Cuando tu entrenador active un plan, los ejercicios aparecerán aquí.')}}
+                </p>
+              </ng-container>
+              <ng-template #mgRutinaDatosError><p class="mg-routine-overview-note">No se muestran cantidades hasta volver a consultar el sistema.</p></ng-template>
             </aside>
-          </section>
+          </header>
 
-          <div class="module-window-title">
-            <div><span>RUTINAS ASIGNADAS</span><h2>{{rutinasVisiblesCliente.length ? 'Tu plan de entrenamiento' : 'Tu rutina estará aquí'}}</h2><p>{{rutinasVisiblesCliente.length ? 'Revisa ejercicios, series y descansos.' : 'Solicita una rutina para comenzar con tu entrenador.'}}</p></div>
-          </div>
-
-          <p *ngIf="rutinasVisiblesCliente.length && !tieneRutinaAsignadaGym" class="mg-rutinas-archive-notice" role="status">
-            Tus planes anteriores siguen disponibles como historial. Para iniciar un nuevo entrenamiento necesitas una rutina activa publicada por tu entrenador.
-          </p>
-          <div class="module-grid routine-grid">
-            <article class="member-module-card routine-card" *ngFor="let r of rutinasVisiblesCliente">
-              <div class="routine-card-head">
-                <div><span>PLAN DE ENTRENAMIENTO</span><h2>{{r.nombre_rutina}}</h2></div>
-                <span class="member-routine-state" [class.active]="r.estado==='Activo'">
-                  {{r.estado==='Activo' ? 'Activa' : (r.estado==='Finalizado' ? 'Finalizada' : 'Borrador')}}
-                </span>
-              </div>
-              <p>{{r.objetivo || 'Objetivo por definir con tu entrenador'}}</p>
-              <div class="member-routine-meta">
-                <span>▦ {{r.detalles?.length || 0}} ejercicios</span>
-                <span>◷ {{fechaCortaPortal(r.fecha_inicio)}} — {{r.fecha_fin ? fechaCortaPortal(r.fecha_fin) : 'Sin fecha final'}}</span>
-              </div>
-              <div class="routine-exercises" *ngIf="r.detalles?.length; else sinEjerciciosPlan">
-                <div *ngFor="let e of r.detalles; let i=index">
-                  <span class="routine-exercise-number">{{i+1}}</span>
-                  <p><b>{{e.ejercicio}}</b><small>{{e.series}} series × {{e.repeticiones}} repeticiones · {{e.peso_recomendado ? (e.peso_recomendado+' kg') : 'peso por definir'}} · {{e.descanso_segundos || 0}} s descanso</small></p>
+          <section class="mg-routine-area" *ngIf="estadoPlanCliente!=='error'">
+            <div *ngIf="rutinasActivasCliente.length" class="mg-routine-list-head">
+              <div><span>PLAN DE ENTRENAMIENTO</span><h2>Mi rutina actual</h2><p>Ejercicios publicados por tu entrenador para tu entrenamiento.</p></div>
+              <span class="mg-routine-count">{{rutinasActivasCliente.length}} {{rutinasActivasCliente.length===1?'plan activo':'planes activos'}}</span>
+            </div>
+            <div class="mg-routine-live-list" *ngIf="rutinasActivasCliente.length">
+              <article class="mg-routine-detail-card" *ngFor="let r of rutinasActivasCliente">
+                <div class="mg-routine-detail-header">
+                  <div><span>RUTINA PUBLICADA</span><h3>{{r.nombre_rutina}}</h3><p>{{r.objetivo || 'Objetivo por definir con el entrenador'}}</p></div>
+                  <span class="mg-routine-state-chip active">ACTIVA</span>
                 </div>
-              </div>
-              <ng-template #sinEjerciciosPlan>
-                <p class="member-routine-waiting">El entrenador todavía no ha agregado ejercicios a este plan.</p>
-              </ng-template>
-              <button *ngIf="r.estado==='Activo' && r.detalles?.length" type="button" class="member-routine-start"
-                (click)="abrirModulo('casa')">Comenzar entrenamiento <span aria-hidden="true">→</span></button>
-            </article>
+                <div class="mg-routine-facts">
+                  <span><b>{{r.detalles?.length || 0}}</b> ejercicios</span>
+                  <span>Inicio: {{r.fecha_inicio ? fechaCortaPortal(r.fecha_inicio) : 'No indicado'}}</span>
+                  <span>Fin: {{r.fecha_fin ? fechaCortaPortal(r.fecha_fin) : 'Sin fecha definida'}}</span>
+                </div>
+                <div class="mg-routine-exercises" *ngIf="r.detalles?.length">
+                  <div *ngFor="let e of r.detalles; let i=index">
+                    <span class="mg-routine-number">{{i+1}}</span>
+                    <div><strong>{{e.ejercicio}}</strong><p>{{e.series || 0}} series · {{e.repeticiones || 0}} repeticiones <span *ngIf="e.peso_recomendado">· {{e.peso_recomendado}} kg</span> · {{e.descanso_segundos || 0}} s de descanso</p></div>
+                  </div>
+                </div>
+                <p *ngIf="!r.detalles?.length" class="mg-routine-missing">Este plan todavía no tiene ejercicios. Consulta con el entrenador antes de iniciar.</p>
+                <button *ngIf="tieneRutinaAsignadaGym && r.id_rutina===rutinaActual?.id_rutina" type="button" class="mg-routine-card-start" (click)="abrirModulo('casa')">Entrenar con este plan <span aria-hidden="true">→</span></button>
+              </article>
+            </div>
 
-            <article class="member-empty-card member-empty-guided empty-routines-panel mg-empty-compact" *ngIf="!rutinasVisiblesCliente.length">
-              <span class="empty-state-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M5 8v8M3 10v4M19 8v8M21 10v4M7 12h10"/></svg>
-              </span>
-              <small class="empty-state-kicker">RUTINAS PERSONALIZADAS</small>
-              <h3>{{solicitudRutinaPendiente ? 'Solicitud enviada al entrenador' : 'Todavía no tienes una rutina'}}</h3>
-              <p>{{solicitudRutinaPendiente ? 'Estamos esperando que tu entrenador publique los ejercicios. Puedes revisar la respuesta con el botón de arriba.' : 'Usa el botón «Solicitar una rutina» para pedir tu primer plan.'}}</p>
-            </article>
-          </div>
+            <details *ngIf="rutinasFinalizadasCliente.length" class="mg-routine-history" [attr.open]="!rutinasActivasCliente.length ? '' : null">
+              <summary>
+                <span class="mg-routine-history-icon" aria-hidden="true">▦</span>
+                <span class="mg-routine-history-title"><small>PLANES ANTERIORES</small><strong>Historial de rutinas</strong><em>No disponibles para iniciar sesiones nuevas</em></span>
+                <span class="mg-routine-history-counter">{{rutinasFinalizadasCliente.length}} {{rutinasFinalizadasCliente.length===1?'finalizada':'finalizadas'}}</span>
+                <span class="mg-routine-history-chevron" aria-hidden="true">⌄</span>
+              </summary>
+              <div class="mg-routine-history-body">
+                <article class="mg-routine-detail-card archived" *ngFor="let r of rutinasFinalizadasCliente">
+                  <div class="mg-routine-detail-header">
+                    <div><span>REGISTRO ANTERIOR</span><h3>{{r.nombre_rutina}}</h3><p>{{r.objetivo || 'Rutina de entrenamiento anterior'}}</p></div>
+                    <span class="mg-routine-state-chip finished">FINALIZADA</span>
+                  </div>
+                  <div class="mg-routine-facts">
+                    <span><b>{{r.detalles?.length || 0}}</b> ejercicios guardados</span>
+                    <span>Inicio: {{r.fecha_inicio ? fechaCortaPortal(r.fecha_inicio) : 'No indicado'}}</span>
+                    <span>Fin: {{r.fecha_fin ? fechaCortaPortal(r.fecha_fin) : 'No indicada'}}</span>
+                  </div>
+                  <div class="mg-routine-exercises" *ngIf="r.detalles?.length">
+                    <div *ngFor="let e of r.detalles; let i=index">
+                      <span class="mg-routine-number">{{i+1}}</span>
+                      <div><strong>{{e.ejercicio}}</strong><p>{{e.series || 0}} series · {{e.repeticiones || 0}} repeticiones <span *ngIf="e.peso_recomendado">· {{e.peso_recomendado}} kg</span> · {{e.descanso_segundos || 0}} s de descanso</p></div>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </details>
+
+            <div *ngIf="!rutinasVisiblesCliente.length" class="mg-routine-no-record">
+              <div class="mg-routine-no-record-icon" aria-hidden="true">✦</div>
+              <div><strong>{{solicitudRutinaPendiente ? 'Estamos preparando tu primer plan.' : 'El primer paso es solicitar tu rutina.'}}</strong>
+                <p>{{solicitudRutinaPendiente ? 'La solicitud está registrada. Revisa su estado desde el botón principal de arriba.' : 'Tu entrenador configurará las series, repeticiones y descansos. Se mostrarán cuando publique la rutina.'}}</p>
+              </div>
+            </div>
+          </section>
         </section>
 
         <section *ngIf="moduloActivo==='clases'" class="member-module classes-live-page member-enter-up">
@@ -3147,7 +3187,57 @@ export class UsuarioComponent implements OnInit, OnDestroy {
       String(r?.estado || '').trim().toLowerCase()));
   }
 
-  get rutinaActual():any{return this.resumen?.rutina_actual||activeRoutine(this.rutinas);}
+
+  /** Separación de estados reales para que el cliente no confunda un historial con un plan activo. */
+  get rutinasActivasCliente():any[]{
+    return this.rutinasVisiblesCliente.filter((r:any)=>
+      String(r?.estado||'').trim().toLowerCase()==='activo');
+  }
+  get rutinasFinalizadasCliente():any[]{
+    return this.rutinasVisiblesCliente.filter((r:any)=>
+      String(r?.estado||'').trim().toLowerCase()==='finalizado');
+  }
+  get ejerciciosHistorialCliente():number{
+    return this.rutinasFinalizadasCliente.reduce((total:number,r:any)=>
+      total+(Array.isArray(r?.detalles)?r.detalles.length:0),0);
+  }
+  get ejerciciosDisponiblesCliente():number{
+    return Array.isArray(this.rutinaActual?.detalles)?this.rutinaActual.detalles.length:0;
+  }
+  get estadoPlanCliente():'error'|'listo'|'pendiente'|'publicado'|'historial'|'nuevo'{
+    if(this.modulosConError.includes('Rutinas'))return 'error';
+    if(this.tieneRutinaAsignadaGym)return 'listo';
+    if(this.solicitudRutinaPendiente)return 'pendiente';
+    if(this.rutinasActivasCliente.length)return 'publicado';
+    if(this.rutinasFinalizadasCliente.length)return 'historial';
+    return 'nuevo';
+  }
+  get tituloEstadoPlanCliente():string{
+    switch(this.estadoPlanCliente){
+      case 'error':return 'No se pudo consultar tu plan';
+      case 'listo':return 'Tienes una rutina lista para entrenar';
+      case 'pendiente':return 'Tu nueva rutina está en preparación';
+      case 'publicado':return 'Tu plan está registrado';
+      case 'historial':return 'Tu rutina anterior ya finalizó';
+      default:return 'Aún no tienes una rutina activa';
+    }
+  }
+  get detalleEstadoPlanCliente():string{
+    switch(this.estadoPlanCliente){
+      case 'error':return 'No podemos confirmar los datos de MySQL en este momento. Vuelve a consultar antes de solicitar otro plan.';
+      case 'listo':return 'Tu entrenador publicó los ejercicios. Puedes ver cada serie, repetición y descanso o iniciar tu entrenamiento.';
+      case 'pendiente':return 'Tu solicitud ya fue enviada. El gimnasio debe preparar y publicar los ejercicios. No necesitas enviarla otra vez.';
+      case 'publicado':return 'Tu entrenador registró un plan, pero todavía no hay ejercicios disponibles para iniciar una sesión. Consulta con el gimnasio.';
+      case 'historial':return 'Tu último plan terminó y puedes revisarlo abajo. Para volver a entrenar, solicita una nueva rutina.';
+      default:return 'Solicita un plan personalizado. Cuando tu entrenador lo publique, aquí verás tus ejercicios.';
+    }
+  }
+  /** Solo devuelve planes activos dentro de sus fechas; nunca revive un plan finalizado del resumen. */
+  get rutinaActual():any{
+    const preferida=this.resumen?.rutina_actual;
+    const candidatas=preferida?[preferida,...this.rutinas]:this.rutinas;
+    return activeRoutine(candidatas);
+  }
   get nombreEntrenador():string{return this.nombrePersona(this.rutinaActual?.entrenador) || 'Personal de Mallqui Gym';}
   /** Reservas futuras y vigentes; el historial conserva estados finales y fechas pasadas. */
   get reservasProximasPortal(): any[] {
