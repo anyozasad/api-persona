@@ -1358,7 +1358,7 @@ import {
             <div class="classes-live-copy">
               <span>CLASES · MALLQUI GYM</span>
               <h1>Elige tu próxima clase</h1>
-              <p>Elige una clase, revisa su horario y pulsa <b>Reservar clase</b>. Tu reserva aparecerá en Mis reservas.</p>
+              <p>Selecciona la clase, abre su calendario y elige una fecha con cupos. Después revisa y confirma la reserva.</p>
               <div class="classes-live-actions">
                 <button type="button" class="primary" (click)="abrirModulo('reservas')">Ver mis reservas <span>→</span></button>
                 <button type="button" class="secondary" (click)="abrirModulo('calendario')">Ver agenda</button>
@@ -1382,7 +1382,7 @@ import {
             </header>
 
             <div class="mg-class-finder" *ngIf="clases.length">
-              <div class="mg-class-finder-copy"><span>RESERVA EN DOS PASOS</span><b>Encuentra la clase ideal</b><small>Busca una clase, revisa el horario y confirma.</small></div>
+              <div class="mg-class-finder-copy"><span>RESERVAS CON CUPO REAL</span><b>Encuentra la clase ideal</b><small>Elige clase → fecha disponible → confirma tu reserva.</small></div>
               <label for="mg-class-search">
                 <span class="mg-class-search-icon" aria-hidden="true">⌕</span>
                 <input id="mg-class-search" type="search" name="buscarClasePortal"
@@ -1443,10 +1443,10 @@ import {
                   <span *ngIf="claseAfinObjetivo(c)">Coincide con tu objetivo: {{enfoqueInicioSeleccionado}}</span>
                   <span *ngIf="!claseAfinObjetivo(c)">Horario calculado automáticamente</span>
                   <button type="button"
-                          (click)="reservaActivaParaClase(c) ? abrirModulo('reservas') : abrirConfirmacionReserva(c)"
+                          (click)="reservaActivaParaClase(c) ? abrirModulo('reservas') : abrirCalendarioReserva(c)"
                           [class.reserva-existente]="!!reservaActivaParaClase(c)"
                           [disabled]="reservaCreandoId>0 || modulosConError.includes('Reservas') || modulosConError.includes('Clases')">
-                    {{reservaActivaParaClase(c) ? 'Ver mi reserva' : (reservaCreandoId===c.id_clase ? 'Guardando...' : 'Revisar y reservar')}} <b>→</b>
+                    {{reservaActivaParaClase(c) ? 'Ver mi reserva' : 'Elegir fecha y reservar'}} <b>→</b>
                   </button>
                 </div>
               </article>
@@ -1711,7 +1711,7 @@ import {
             <div class="membership-section-head">
               <div>
                 <span>MENSUALIDADES Y PROMOCIONES</span>
-                <h2>Paso 1 · Elige tu plan</h2>
+                <h2>Paso 1 · Planes y precios</h2>
                 <p>Tarifas reales del gimnasio: 1 mes, 2 meses o 3 meses.</p>
               </div>
               <span class="membership-data-live"><i></i> Datos del sistema</span>
@@ -1764,7 +1764,7 @@ import {
             <article class="member-module-card membership-checkout-card">
               <div class="card-title-block">
                 <span>COMPRA DE MEMBRESÍA</span>
-                <h2>Paso 2 · {{membresiaActual ? 'Renovar membresía' : 'Registrar mi pago'}}</h2>
+                <h2>Paso 2 · Personalización del plan y pago</h2>
                 <p>Ingresa los datos de pago del plan elegido. Después podrás revisar tu comprobante en Mis pagos.</p>
               </div>
 
@@ -1888,7 +1888,7 @@ import {
             <article class="member-module-card membership-payment-history-card">
               <div class="card-title-block">
                 <span>HISTORIAL REAL</span>
-                <h2>Mis pagos</h2>
+                <h2>Comprobantes e historial de pagos</h2>
                 <p>Movimientos guardados en tu cuenta.</p>
               </div>
 
@@ -4664,6 +4664,17 @@ export class UsuarioComponent implements OnInit, OnDestroy {
       Number(r?.id_clase||0)===id &&
       ['Reservada','Confirmada'].includes(String(r?.estado||'')) &&
       String(r?.fecha_clase||'').slice(0,10)===proxima) || null;
+  }
+
+  abrirCalendarioReserva(c:any):void{
+    const id=Number(c?.id_clase||0);
+    if(!Number.isInteger(id) || id<1){
+      this.error='Esta clase todavía no tiene un horario válido registrado.';
+      return;
+    }
+    // Se reutiliza la pantalla REAL de disponibilidad de Laravel/MySQL;
+    // no se confirma ni guarda una reserva antes de elegir fecha.
+    void this.router.navigate(['/reservar'],{queryParams:{clase:id,origen:'portal'}});
   }
 
   abrirConfirmacionReserva(c:any):void{
