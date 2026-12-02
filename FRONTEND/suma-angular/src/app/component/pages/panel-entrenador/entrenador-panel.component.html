@@ -174,12 +174,18 @@
                 <small>Selecciona un estado para ver sus planes</small>
               </div>
               <div class="trainer-chart-shell">
-                <div class="trainer-chart-ring" [style.background]="gradienteRutinas"
+                <div class="trainer-chart-ring" [style.background]="gradienteRutinas" tabindex="0"
                   role="img" [attr.aria-label]="'Rutinas registradas: '+rutinas.length+'. '+rutinasActivas+' activas, '+borradoresDeRutina+' borradores, '+rutinasFinalizadas+' finalizadas'">
                   <div class="trainer-chart-center">
                     <small>TOTAL DE PLANES</small>
                     <strong>{{rutinas.length}}</strong>
                     <span>{{rutinas.length===1 ? 'rutina registrada' : 'rutinas registradas'}}</span>
+                  </div>
+                  <div class="trainer-chart-tooltip" aria-hidden="true">
+                    <b>Distribución actual</b>
+                    <span>Activas: <strong>{{rutinasActivas}}</strong></span>
+                    <span>En borrador: <strong>{{borradoresDeRutina}}</strong></span>
+                    <span>Finalizadas: <strong>{{rutinasFinalizadas}}</strong></span>
                   </div>
                 </div>
                 <div class="trainer-chart-legend" aria-label="Filtrar rutinas desde el gráfico">
