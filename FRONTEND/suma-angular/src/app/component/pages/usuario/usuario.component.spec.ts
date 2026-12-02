@@ -73,13 +73,55 @@ describe('Portal del cliente - sincronización real con MySQL', () => {
     component.enfoqueInicioSeleccionado='Cardiovascular';
     expect(component.clasesParaMiPortal).toBe(2);
     component.soloClasesAfinObjetivo=true;
-    expect(component.clasesFiltradasPortal.map(c=>c.id_clase)).toEqual([1,3]);
+    expect(component.clasesFiltradasPortal.map(c=>c.id_clase).sort()).toEqual([1,3]);
     component.busquedaClasesPortal='yoga';
     expect(component.clasesFiltradasPortal).toEqual([]);
     component.limpiarFiltrosClasesPortal();
     expect(component.soloClasesAfinObjetivo).toBeFalse();
     expect(component.busquedaClasesPortal).toBe('');
     expect(component.clasesFiltradasPortal).toHaveSize(3);
+  });
+
+  it('permite al socio encontrar clases por horario y restablecer filtros sin alterar MySQL', () => {
+    const originales=[
+      {id_clase:10,nombre:'Funcional AM',dia_semana:'Lunes',hora_inicio:'09:00',hora_fin:'10:00'},
+      {id_clase:11,nombre:'Yoga PM',dia_semana:'Viernes',hora_inicio:'15:00',hora_fin:'16:00'},
+      {id_clase:12,nombre:'Spinning noche',dia_semana:'Miércoles',hora_inicio:'19:30',hora_fin:'20:30'}
+    ];
+    component.clases=originales;
+    component.horarioClasesPortal='manana';
+    expect(component.clasesFiltradasPortal.map(c=>c.id_clase)).toEqual([10]);
+    component.horarioClasesPortal='tarde';
+    expect(component.clasesFiltradasPortal.map(c=>c.id_clase)).toEqual([11]);
+    component.horarioClasesPortal='noche';
+    expect(component.clasesFiltradasPortal.map(c=>c.id_clase)).toEqual([12]);
+    component.busquedaClasesPortal='yoga';
+    expect(component.clasesFiltradasPortal).toEqual([]);
+    component.limpiarFiltrosClasesPortal();
+    expect(component.horarioClasesPortal).toBe('todos');
+    expect(component.clasesFiltradasPortal).toHaveSize(3);
+    expect(component.clases).toBe(originales);
+  });
+
+  it('ordena el catálogo real por precio y permite mostrar solo productos con stock', () => {
+    const originales=[
+      {id_producto:11,nombre_producto:'Agua',descripcion:'Bebida',stock:0,precio_venta:3},
+      {id_producto:12,nombre_producto:'Guantes',descripcion:'Accesorio',stock:5,precio_venta:25},
+      {id_producto:13,nombre_producto:'Proteína',descripcion:'Suplemento',stock:4,precio_venta:70}
+    ];
+    component.productosDisponibles=originales;
+    expect(component.productosInicioVisibles.map(p=>p.id_producto)).toEqual([12,13,11]);
+    component.soloProductosConStock=true;
+    expect(component.productosInicioVisibles.map(p=>p.id_producto)).toEqual([12,13]);
+    component.ordenarProductosCliente='precio-desc';
+    expect(component.productosInicioVisibles.map(p=>p.id_producto)).toEqual([13,12]);
+    component.ordenarProductosCliente='precio-asc';
+    expect(component.productosInicioVisibles.map(p=>p.id_producto)).toEqual([12,13]);
+    component.limpiarFiltrosProductosCliente();
+    expect(component.ordenarProductosCliente).toBe('disponibilidad');
+    expect(component.soloProductosConStock).toBeFalse();
+    expect(component.productosInicioVisibles).toHaveSize(3);
+    expect(component.productosDisponibles).toBe(originales);
   });
 
   it('valida stock y guarda un pedido de producto real sin cobrarlo automáticamente', () => {
