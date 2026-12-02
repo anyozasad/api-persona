@@ -2470,6 +2470,11 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   abrirModulo(m:string,desdeUrl=false){
     this.mobileMenuAbierto=false;
     m=safeModule(m);
+    // Al abrir Mis reservas desde una clase, mostrar la reserva actual y no
+    // conservar accidentalmente el filtro Historial de una visita anterior.
+    if(m==='reservas' && this.moduloActivo!=='reservas'){
+      this.filtroReservasPortal='proximas';
+    }
     this.moduloActivo=m;
     try{localStorage.setItem('mallqui_modulo_cliente',m);}catch{}
     if(!desdeUrl){
