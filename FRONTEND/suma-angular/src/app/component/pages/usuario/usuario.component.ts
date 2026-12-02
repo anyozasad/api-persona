@@ -1707,6 +1707,29 @@ import {
             </article>
           </section>
 
+          <section class="membership-subscription-history" *ngIf="historialMembresiasAnteriores.length">
+            <details class="membership-subscription-disclosure">
+              <summary>
+                <span><small>HISTORIAL DE SUSCRIPCIONES</small><strong>Mis planes anteriores y solicitudes</strong></span>
+                <b>{{historialMembresiasAnteriores.length}} registro(s) <span aria-hidden="true">⌄</span></b>
+              </summary>
+              <div class="membership-subscription-list">
+                <article *ngFor="let suscripcion of historialMembresiasAnteriores">
+                  <div>
+                    <small>PLAN DEL SOCIO</small>
+                    <h3>{{nombreMembresiaVisible(suscripcion)}}</h3>
+                    <p>Del {{fechaCortaPortal(suscripcion.fecha_inicio)}} al {{fechaCortaPortal(suscripcion.fecha_fin)}}</p>
+                  </div>
+                  <span class="membership-subscription-state"
+                    [class.pending]="suscripcion.estado==='PendientePago'"
+                    [class.expired]="suscripcion.estado==='Vencido' || suscripcion.estado==='Cancelado'">
+                    {{suscripcion.estado==='PendientePago' ? 'Pendiente de verificación' : suscripcion.estado}}
+                  </span>
+                </article>
+              </div>
+            </details>
+          </section>
+
           <section class="membership-plan-section">
             <div class="membership-section-head">
               <div>
@@ -2442,7 +2465,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   dbConectada=false;
   dbOperativa=false;
   dbMotor='MySQL';
-  resumen:any=null; perfil:any={}; membresiaActual:any=null; membresiaProxima:any=null; membresiasDisponibles:any[]=[]; gymInfo:any={};
+  resumen:any=null; perfil:any={}; membresiaActual:any=null; membresiaProxima:any=null; historialMembresias:any[]=[]; membresiasDisponibles:any[]=[]; gymInfo:any={};
   pagos:any[]=[]; rutinas:any[]=[]; asistencias:any[]=[]; reservas:any[]=[]; clases:any[]=[]; compras:any[]=[]; productosDisponibles:any[]=[];
   mostrarTodosProductosInicio=false;
   busquedaProducto='';
@@ -2592,7 +2615,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
         }
         if(disponible('Membresía')){
           this.membresiaActual=r.membresia?.actual||null;
-          this.membresiaProxima=r.membresia?.proxima||null;
+          this.membresiaProxima=r.membresia?.proxima||null;this.historialMembresias=safeArray(r.membresia?.historial);
         }
         if(disponible('Planes')) this.membresiasDisponibles=safeArray(r.membresiasDisponibles);
         if(disponible('Configuración')) this.gymInfo=r.gymInfo||{};
@@ -2637,7 +2660,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   cargar():void{
     this.cargando=true; this.error='';
     this.api.cargarPortalCliente().subscribe({
-      next:r=>{this.modulosConError=Array.isArray(r?.erroresModulos) ? r.erroresModulos : [];this.erroresDetallePortal=r?.erroresDetalle||{};this.resumen=r.resumen;this.perfil=this.normalizarPerfil(r.perfil);this.aplicarPreferenciasPerfil();this.membresiaActual=r.membresia?.actual;this.membresiaProxima=r.membresia?.proxima||null;this.membresiasDisponibles=safeArray(r.membresiasDisponibles);this.gymInfo=r.gymInfo||{};this.pagos=sortNewest(uniqueById(safeArray(r.pagos),['id_pago']),'fecha_pago');this.rutinas=sortNewest(uniqueById(safeArray(r.rutinas),['id_rutina']),'fecha_inicio');this.asistencias=sortNewest(uniqueById(safeArray(r.asistencias),['id_asistencia']),'fecha_hora_entrada');this.reservas=sortNewest(uniqueById(safeArray(r.reservas),['id_reserva']),'fecha_clase');this.clases=activeClasses(uniqueById(safeArray(r.clases),['id_clase']));this.compras=sortNewest(uniqueById(safeArray(r.compras),['id_venta']),'fecha_venta');this.productosDisponibles=this.normalizarProductosPortal(r.productos);this.preseleccionarPlanActual();this.aplicarPlanSolicitadoRuta();this.cargando=false;this.cargarFotoPerfil();this.cargarEntrenamientoCasa();this.cargarContadorAvisos();},
+      next:r=>{this.modulosConError=Array.isArray(r?.erroresModulos) ? r.erroresModulos : [];this.erroresDetallePortal=r?.erroresDetalle||{};this.resumen=r.resumen;this.perfil=this.normalizarPerfil(r.perfil);this.aplicarPreferenciasPerfil();this.membresiaActual=r.membresia?.actual;this.membresiaProxima=r.membresia?.proxima||null;this.historialMembresias=safeArray(r.membresia?.historial);this.membresiasDisponibles=safeArray(r.membresiasDisponibles);this.gymInfo=r.gymInfo||{};this.pagos=sortNewest(uniqueById(safeArray(r.pagos),['id_pago']),'fecha_pago');this.rutinas=sortNewest(uniqueById(safeArray(r.rutinas),['id_rutina']),'fecha_inicio');this.asistencias=sortNewest(uniqueById(safeArray(r.asistencias),['id_asistencia']),'fecha_hora_entrada');this.reservas=sortNewest(uniqueById(safeArray(r.reservas),['id_reserva']),'fecha_clase');this.clases=activeClasses(uniqueById(safeArray(r.clases),['id_clase']));this.compras=sortNewest(uniqueById(safeArray(r.compras),['id_venta']),'fecha_venta');this.productosDisponibles=this.normalizarProductosPortal(r.productos);this.preseleccionarPlanActual();this.aplicarPlanSolicitadoRuta();this.cargando=false;this.cargarFotoPerfil();this.cargarEntrenamientoCasa();this.cargarContadorAvisos();},
       error:e=>{this.modulosConError=[];this.error=this.errorApi(e);this.cargando=false;}
     });
   }
@@ -3079,7 +3102,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
         const disponible=(nombre:string)=>!this.modulosConError.includes(nombre);
         if(disponible('Resumen')) this.resumen=r.resumen;
         if(disponible('Perfil') && !this.perfilEnEdicion && !this.guardandoPerfil){this.perfil=this.normalizarPerfil(r.perfil||{});this.aplicarPreferenciasPerfil();}
-        if(disponible('Membresía')){this.membresiaActual=r.membresia?.actual||null;this.membresiaProxima=r.membresia?.proxima||null;}
+        if(disponible('Membresía')){this.membresiaActual=r.membresia?.actual||null;this.membresiaProxima=r.membresia?.proxima||null;this.historialMembresias=safeArray(r.membresia?.historial);}
         if(disponible('Planes')) this.membresiasDisponibles=safeArray(r.membresiasDisponibles);
         if(disponible('Configuración')) this.gymInfo=r.gymInfo||{};
         if(disponible('Pagos')) this.pagos=sortNewest(uniqueById(safeArray(r.pagos),['id_pago']),'fecha_pago');
@@ -3162,6 +3185,15 @@ export class UsuarioComponent implements OnInit, OnDestroy {
       pedidos:'Consulta los pedidos enviados a recepción y las compras efectivamente registradas.'
     };
     return textos[this.moduloActivo] || '';
+  }
+
+  get historialMembresiasAnteriores():any[]{
+    const actual=Number(this.membresiaActual?.id_cliente_membresia||0);
+    const proxima=Number(this.membresiaProxima?.id_cliente_membresia||0);
+    return safeArray(this.historialMembresias).filter((item:any)=>{
+      const id=Number(item?.id_cliente_membresia||0);
+      return id>0 && id!==actual && id!==proxima;
+    });
   }
 
   get planesRenovacion():any[]{
