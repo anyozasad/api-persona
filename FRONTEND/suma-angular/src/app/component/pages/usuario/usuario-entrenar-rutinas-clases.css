@@ -557,14 +557,14 @@
    Se aplica solo a las pantallas internas: Inicio no cambia.
    =========================================================== */
 .member-page.mg-black-interiors{
-  --final-bg:#050607;
-  --final-card:#141518;
-  --final-card2:#1c1e23;
-  --final-field:#0e1014;
-  --final-line:#393d44;
+  --final-bg:#0b1114;
+  --final-card:#172025;
+  --final-card2:#1c292e;
+  --final-field:#10191d;
+  --final-line:#303d40;
   --final-text:#f9f9fa;
-  --final-muted:#c2c3c8;
-  --final-coral:#f0445e;
+  --final-muted:#b8c4c5;
+  --final-coral:#ff657b;
   --final-pink:#ff8699;
   color:var(--final-text)!important;
   background:var(--final-bg)!important;
@@ -575,25 +575,25 @@
   min-height:calc(100vh - 90px);
 }
 .member-page.mg-black-interiors.wix-reference-interior{
-  --wix-bg:#050607;
-  --wix-page:#050607;
-  --wix-surface:#17191d;
-  --wix-surface-2:#1b1d22;
-  --wix-card:#1a1b20;
-  --wix-card-deep:#202026;
-  --wix-field:#101216;
-  --wix-subtle:#27232c;
-  --wix-line:#42444c;
-  --wix-border:#42444c;
+  --wix-bg:#0b1114;
+  --wix-page:#0b1114;
+  --wix-surface:#172025;
+  --wix-surface-2:#1c292e;
+  --wix-card:#1c292e;
+  --wix-card-deep:#243238;
+  --wix-field:#10191d;
+  --wix-subtle:#243238;
+  --wix-line:#303d40;
+  --wix-border:#303d40;
   --wix-white:#fff;
-  --wix-muted:#c9c7cf;
+  --wix-muted:#b8c4c5;
   --wix-label:#ff9aaa;
-  --wix-accent:#f36a74;
-  --wix-coral:#f36a74;
-  background:#050607!important;
+  --wix-accent:#ff657b;
+  --wix-coral:#ff657b;
+  background:#0b1114!important;
 }
 .member-page.mg-black-interiors.wix-reference-interior .member-main{
-  background:#050607!important;
+  background:#0b1114!important;
 }
 .member-page.mg-black-interiors .member-main>section:is(
   .member-module,.member-shop-page,.membership-real-module,.classes-live-page,
@@ -633,10 +633,10 @@
 /* Entrenar: portada compacta con fotografía real, estado y CTA principal. */
 .member-page.mg-black-interiors .module-training-v34 .mg-focus-train{
   margin-bottom:17px!important;
-  border:1px solid #46464e!important;
+  border:1px solid #303d40!important;
   border-radius:18px!important;
   overflow:hidden!important;
-  background:linear-gradient(115deg,#1a1b1f 0%,#101113 70%,#201720 100%)!important;
+  background:linear-gradient(115deg,#172025 0%,#10191d 70%,#243238 100%)!important;
   box-shadow:0 18px 45px #0008!important;
 }
 .member-page.mg-black-interiors .module-training-v34 .mg-focus-train-body{
@@ -665,7 +665,7 @@
   margin-bottom:20px!important;
 }
 .member-page.mg-black-interiors .module-training-v34 .mg-focus-train-visual{
-  border:1px solid #50545a!important;
+  border:1px solid #415156!important;
   border-radius:15px!important;
   min-height:222px!important;
   height:100%!important;
@@ -678,26 +678,26 @@
 .member-page.mg-black-interiors .module-training-v34 .mg-focus-train-progress{
   display:grid!important;
   grid-template-columns:repeat(3,minmax(0,1fr))!important;
-  background:#111317!important;
-  border-color:#3b3e45!important;
+  background:#10191d!important;
+  border-color:#303d40!important;
 }
 .member-page.mg-black-interiors .module-training-v34 .mg-focus-stage{
   min-height:83px!important;
   padding:17px clamp(13px,1.6vw,26px)!important;
-  border-color:#3a3d44!important;
+  border-color:#303d40!important;
 }
 .member-page.mg-black-interiors .module-training-v34 .mg-focus-stage strong{
   color:#fff!important;
 }
 .member-page.mg-black-interiors .module-training-v34 .mg-focus-stage small{
-  color:#bfc3cb!important;
+  color:#b8c4c5!important;
 }
 .member-page.mg-black-interiors .module-training-v34 .mg-focus-stage>button{
   color:#ff9caf!important;border-bottom-color:#ff8aa0!important;
 }
 .member-page.mg-black-interiors .module-training-v34 .mg-focus-primary,
 .member-page.mg-black-interiors .mg-routines-page .mg-focus-primary{
-  background:#f0445e!important;
+  background:#ff657b!important;
   color:#fff!important;
   border:1px solid #ff728a!important;
   min-height:47px!important;
@@ -709,17 +709,17 @@
   transform:translateY(-1px)!important;
 }
 .member-page.mg-black-interiors :is(.module-training-v34,.mg-routines-page) :is(.mg-focus-text-button,.mg-focus-minor){
-  background:#25262c!important;color:#fff!important;
-  border:1px solid #585b65!important;border-radius:10px!important;
+  background:#243238!important;color:#fff!important;
+  border:1px solid #415156!important;border-radius:10px!important;
   min-height:45px!important;
 }
 .member-page.mg-black-interiors .module-training-v34 :is(
   .training-profile-guide,.training-profile-guide-head,.mg-focus-train-step,.mg-training-quicklinks button
 ){
-  border-color:#454750!important;
+  border-color:#303d40!important;
 }
 .member-page.mg-black-interiors .module-training-v34 .mg-training-quicklinks button{
-  background:#202228!important;color:#fff!important;border-radius:10px!important;
+  background:#243238!important;color:#fff!important;border-radius:10px!important;
 }
 
 /* Mis rutinas: editorial izquierda, estado operativo derecha; historial visible. */
@@ -730,8 +730,8 @@
   gap:clamp(20px,2.1vw,36px)!important;
   margin-bottom:18px!important;
   padding:clamp(24px,2.9vw,44px)!important;
-  background:linear-gradient(117deg,#191a1e,#111215 76%)!important;
-  border:1px solid #44474d!important;
+  background:linear-gradient(117deg,#172025,#10191d 76%)!important;
+  border:1px solid #303d40!important;
   border-radius:18px!important;
   box-shadow:0 17px 40px #0007!important;
 }
@@ -752,15 +752,15 @@
 .member-page.mg-black-interiors .mg-routines-page .mg-focus-routine-status{
   min-height:0!important;
   padding:clamp(21px,2.4vw,33px)!important;
-  background:#242127!important;
-  border:1px solid #61535e!important;
+  background:#243238!important;
+  border:1px solid #ac6172!important;
   border-radius:15px!important;
 }
 .member-page.mg-black-interiors .mg-routines-page .mg-focus-routine-status h2{
   font-size:clamp(22px,2.2vw,30px)!important;color:#fff!important;
 }
 .member-page.mg-black-interiors .mg-routines-page .mg-focus-routine-status>p{
-  color:#d2cfd5!important;line-height:1.6!important;
+  color:#b8c4c5!important;line-height:1.6!important;
 }
 .member-page.mg-black-interiors .mg-routines-page .mg-focus-routine-actions{
   gap:11px!important;flex-wrap:wrap!important;
@@ -768,7 +768,7 @@
 .member-page.mg-black-interiors .mg-routines-page :is(
   .mg-routine-history,.mg-routine-detail-card,.mg-routine-no-record,.mg-routine-area
 ){
-  background:#17191d!important;border-color:#3e4249!important;
+  background:#172025!important;border-color:#303d40!important;
   border-radius:15px!important;
 }
 .member-page.mg-black-interiors .mg-routines-page .mg-routine-history{
@@ -780,9 +780,9 @@
 .member-page.mg-black-interiors .classes-live-page .classes-live-head{
   display:flex!important;align-items:center!important;
   min-height:195px!important;
-  border:1px solid #41434b!important;
+  border:1px solid #303d40!important;
   border-radius:18px!important;
-  background:linear-gradient(110deg,#191b20 0%,#111318 64%,#231721 100%)!important;
+  background:linear-gradient(110deg,#1c292e 0%,#10191d 64%,#243238 100%)!important;
   box-shadow:0 15px 33px #0006!important;
 }
 .member-page.mg-black-interiors .classes-live-page .classes-live-head .classes-live-copy{
@@ -796,7 +796,7 @@
 }
 .member-page.mg-black-interiors .classes-live-page .classes-live-head p{
   font-size:14px!important;
-  color:#c7c8cf!important;
+  color:#b8c4c5!important;
 }
 .member-page.mg-black-interiors .classes-live-page .classes-live-actions button{
   border-radius:10px!important;
@@ -807,27 +807,27 @@
   border:1px solid #ff788c!important;
 }
 .member-page.mg-black-interiors .classes-live-page .classes-live-actions .secondary{
-  background:#24262d!important;color:#fff!important;
-  border:1px solid #5a6069!important;
+  background:#243238!important;color:#fff!important;
+  border:1px solid #415156!important;
 }
 .member-page.mg-black-interiors .classes-live-page .classes-live-content{
   margin-top:24px!important;
 }
 .member-page.mg-black-interiors .classes-live-page .classes-live-section-head{
   margin-bottom:16px!important;
-  border-bottom-color:#41454d!important;
+  border-bottom-color:#303d40!important;
 }
 .member-page.mg-black-interiors .classes-live-page .mg-class-finder{
-  background:#1a1c21!important;
-  border:1px solid #444852!important;
+  background:#1c292e!important;
+  border:1px solid #303d40!important;
   border-radius:14px!important;
   box-shadow:none!important;
   gap:14px!important;
   padding:16px!important;
 }
 .member-page.mg-black-interiors .classes-live-page .mg-class-finder :is(input,select){
-  background:#0d1014!important;color:#fff!important;
-  border:1px solid #505660!important;border-radius:9px!important;
+  background:#10191d!important;color:#fff!important;
+  border:1px solid #415156!important;border-radius:9px!important;
 }
 .member-page.mg-black-interiors .classes-live-page .classes-live-grid{
   grid-template-columns:repeat(3,minmax(0,1fr))!important;
@@ -837,14 +837,14 @@
   display:flex!important;flex-direction:column!important;
   min-height:342px!important;
   padding:clamp(14px,1.55vw,23px)!important;
-  background:#1b1d22!important;
-  border:1px solid #4c4f58!important;
+  background:#1c292e!important;
+  border:1px solid #415156!important;
   border-radius:15px!important;
   box-shadow:0 12px 31px #0005!important;
 }
 .member-page.mg-black-interiors .classes-live-page .classes-live-card:hover{
   border-color:#ed718b!important;
-  background:#232329!important;
+  background:#243238!important;
 }
 .member-page.mg-black-interiors .classes-live-page .classes-live-card-bottom{
   margin-top:auto!important;
@@ -853,7 +853,7 @@
   min-height:44px!important;border-radius:10px!important;
 }
 .member-page.mg-black-interiors .classes-live-page .classes-live-date{
-  background:#121418!important;border-color:#42464f!important;
+  background:#10191d!important;border-color:#303d40!important;
 }
 
 /* Membresía: sin hueco superior; pestañas y pagos alineados a la página. */
@@ -865,39 +865,39 @@
 .member-page.mg-black-interiors .membership-real-module .wix-membership-tabs{
   display:flex!important;align-items:center!important;flex-wrap:wrap!important;
   margin:0!important;padding:0 0 11px!important;
-  border-bottom:1px solid #3d4047!important;
+  border-bottom:1px solid #303d40!important;
   background:transparent!important;
 }
 .member-page.mg-black-interiors .membership-real-module .wix-membership-tabs>button{
   padding:11px 16px!important;
   min-height:44px!important;
-  background:transparent!important;color:#cfd0d5!important;
+  background:transparent!important;color:#b8c4c5!important;
   border:0!important;border-bottom:2px solid transparent!important;
   border-radius:0!important;font-weight:700!important;
 }
 .member-page.mg-black-interiors .membership-real-module .wix-membership-tabs>button.active{
-  color:#fff!important;background:#242027!important;
-  border-bottom-color:#f36c82!important;
+  color:#fff!important;background:#243238!important;
+  border-bottom-color:#ff657b!important;
 }
 .member-page.mg-black-interiors .membership-real-module>.member-module-hero{
   padding:clamp(21px,2.2vw,36px)!important;
   min-height:146px!important;
-  background:linear-gradient(114deg,#1b1c20,#131418 78%)!important;
-  border:1px solid #454850!important;border-radius:17px!important;
+  background:linear-gradient(114deg,#1c292e,#10191d 78%)!important;
+  border:1px solid #303d40!important;border-radius:17px!important;
 }
 .member-page.mg-black-interiors .membership-real-module>.member-module-hero h1{
   font-size:clamp(30px,3vw,44px)!important;color:#fff!important;
 }
 .member-page.mg-black-interiors .membership-real-module>.member-module-hero p{
-  color:#c9cbd1!important;font-size:14px!important;
+  color:#b8c4c5!important;font-size:14px!important;
 }
 .member-page.mg-black-interiors .membership-real-module :is(
   .membership-current-card,.membership-subscription-history,.membership-real-plan,
   .membership-checkout-card,.membership-selected-summary,.membership-payment-history-card,
   .membership-payment-form,.membership-payment-instruction,.membership-payment-review
 ){
-  background:#181a1e!important;color:#fff!important;
-  border:1px solid #454950!important;
+  background:#172025!important;color:#fff!important;
+  border:1px solid #303d40!important;
   border-radius:14px!important;
   box-shadow:0 12px 29px #0003!important;
 }
@@ -908,8 +908,8 @@
   gap:16px!important;
 }
 .member-page.mg-black-interiors .membership-real-module :is(input,select,textarea){
-  background:#0f1115!important;color:#fff!important;
-  border:1px solid #555a63!important;border-radius:9px!important;
+  background:#10191d!important;color:#fff!important;
+  border:1px solid #415156!important;border-radius:9px!important;
 }
 
 /* Productos: mismo flujo de carrito y categorías; tres tarjetas legibles. */
@@ -922,54 +922,54 @@
 .member-page.mg-black-interiors .member-shop-page .wix-products-head{
   min-height:150px!important;
   padding:clamp(21px,2.7vw,41px)!important;
-  border:1px solid #44474f!important;
+  border:1px solid #303d40!important;
   border-radius:17px!important;
-  background:linear-gradient(110deg,#191b20,#16171a 80%)!important;
+  background:linear-gradient(110deg,#1c292e,#172025 80%)!important;
 }
 .member-page.mg-black-interiors .member-shop-page .wix-products-head-copy h1{
   color:#fff!important;
   font-size:clamp(32px,3.5vw,50px)!important;
 }
 .member-page.mg-black-interiors .member-shop-page .wix-products-head-copy p{
-  color:#c8c7cf!important;
+  color:#b8c4c5!important;
 }
 .member-page.mg-black-interiors .member-shop-page .mallqui-products-home{
-  border:1px solid #484951!important;
+  border:1px solid #303d40!important;
   border-radius:17px!important;
-  background:#141518!important;
+  background:#172025!important;
   overflow:hidden!important;
 }
 .member-page.mg-black-interiors .member-shop-page .mallqui-products-home-head{
   padding:22px clamp(20px,2.4vw,34px)!important;
-  background:#1e1e23!important;
-  border-bottom:1px solid #40434b!important;
+  background:#1c292e!important;
+  border-bottom:1px solid #303d40!important;
 }
 .member-page.mg-black-interiors .member-shop-page .mg-shop-search,
 .member-page.mg-black-interiors .member-shop-page .mg-shop-utility{
-  background:#141518!important;
+  background:#172025!important;
 }
 .member-page.mg-black-interiors .member-shop-page .mg-shop-search>input,
 .member-page.mg-black-interiors .member-shop-page .mg-shop-sort-label select{
-  background:#0e1014!important;color:#fff!important;
-  border:1px solid #5a5b65!important;border-radius:10px!important;
+  background:#10191d!important;color:#fff!important;
+  border:1px solid #415156!important;border-radius:10px!important;
 }
 .member-page.mg-black-interiors .member-shop-page .mg-shop-categories{
-  background:#1b1b20!important;border-color:#3f4148!important;
+  background:#1c292e!important;border-color:#303d40!important;
 }
 .member-page.mg-black-interiors .member-shop-page .mallqui-products-home-grid{
   grid-template-columns:repeat(3,minmax(0,1fr))!important;
   gap:17px!important;padding:clamp(15px,2.2vw,29px)!important;
 }
 .member-page.mg-black-interiors .member-shop-page .mallqui-product-purchase-card{
-  background:#1f2025!important;
-  border:1px solid #44474e!important;border-radius:13px!important;
+  background:#1c292e!important;
+  border:1px solid #303d40!important;border-radius:13px!important;
   box-shadow:0 10px 30px #0005!important;
 }
 .member-page.mg-black-interiors .member-shop-page .mallqui-product-purchase-card:hover{
   border-color:#f0788d!important;
 }
 .member-page.mg-black-interiors .member-shop-page .mallqui-product-home-media{
-  background:#101115!important;
+  background:#10191d!important;
 }
 .member-page.mg-black-interiors .member-shop-page .mallqui-product-home-copy{
   color:#fff!important;
@@ -997,8 +997,8 @@
   justify-content:space-between!important;gap:20px!important;
   min-height:142px!important;
   padding:clamp(22px,2.7vw,40px)!important;
-  background:linear-gradient(110deg,#1b1c20,#111317)!important;
-  border:1px solid #45464f!important;
+  background:linear-gradient(110deg,#1c292e,#10191d)!important;
+  border:1px solid #303d40!important;
   border-radius:18px!important;
 }
 .member-page.mg-black-interiors.mg-six-help .support-center-v2 .wix-support-intro h1{
@@ -1006,20 +1006,20 @@
   line-height:1.1!important;
 }
 .member-page.mg-black-interiors.mg-six-help .support-center-v2 .wix-support-intro p{
-  color:#d0cdd2!important;font-size:14px!important;
+  color:#b8c4c5!important;font-size:14px!important;
 }
 .member-page.mg-black-interiors.mg-six-help .support-center-v2 .wix-support-intro-status{
   flex-shrink:0!important;
   padding:9px 13px!important;
   border-radius:999px!important;
-  background:#2a252d!important;color:#fff!important;
-  border:1px solid #65525e!important;
+  background:#422831!important;color:#fff!important;
+  border:1px solid #ac6172!important;
 }
 .member-page.mg-black-interiors.mg-six-help .support-center-v2 .support-quick-help{
-  border:1px solid #45474f!important;
+  border:1px solid #303d40!important;
   border-radius:16px!important;
   padding:clamp(20px,2.4vw,35px)!important;
-  background:#151619!important;
+  background:#172025!important;
 }
 .member-page.mg-black-interiors.mg-six-help .support-center-v2 .support-quick-grid{
   display:grid!important;
@@ -1028,17 +1028,17 @@
 }
 .member-page.mg-black-interiors.mg-six-help .support-center-v2 .support-quick-grid>button{
   min-height:95px!important;
-  border:1px solid #564850!important;
+  border:1px solid #ac6172!important;
   border-radius:13px!important;
-  background:#252026!important;color:#fff!important;
+  background:#243238!important;color:#fff!important;
   box-shadow:none!important;
 }
 .member-page.mg-black-interiors.mg-six-help .support-center-v2 .support-quick-grid>button:hover,
 .member-page.mg-black-interiors.mg-six-help .support-center-v2 .support-quick-grid>button.selected{
-  border-color:#fc8095!important;background:#35242e!important;
+  border-color:#fc8095!important;background:#422831!important;
 }
 .member-page.mg-black-interiors.mg-six-help .support-center-v2 .support-quick-grid>button small{
-  color:#d4c9d0!important;
+  color:#b8c4c5!important;
 }
 .member-page.mg-black-interiors.mg-six-help .support-center-v2 .support-workspace{
   display:grid!important;
@@ -1050,14 +1050,14 @@
   min-width:0!important;
 }
 .member-page.mg-black-interiors.mg-six-help .support-center-v2 :is(.support-compose-card,.support-tracking-card){
-  border:1px solid #454750!important;
+  border:1px solid #303d40!important;
   border-radius:16px!important;
-  background:#191a1f!important;
+  background:#172025!important;
   padding:clamp(20px,2.3vw,32px)!important;
 }
 .member-page.mg-black-interiors.mg-six-help .support-center-v2 .support-form-v2 :is(input,textarea){
-  border:1px solid #535660!important;border-radius:10px!important;
-  background:#0e1014!important;color:#fff!important;
+  border:1px solid #415156!important;border-radius:10px!important;
+  background:#10191d!important;color:#fff!important;
 }
 .member-page.mg-black-interiors.mg-six-help .support-center-v2 .support-form-v2 textarea{
   min-height:142px!important;
@@ -1066,21 +1066,21 @@
   min-height:48px!important;
   border:1px solid #ff8b9a!important;
   border-radius:10px!important;
-  background:#f0445e!important;color:#fff!important;
+  background:#ff657b!important;color:#fff!important;
 }
 .member-page.mg-black-interiors.mg-six-help .support-center-v2 .support-list-v2{
   max-height:540px!important;
 }
 .member-page.mg-black-interiors.mg-six-help .support-center-v2 .support-list-v2>article{
-  border:1px solid #45474e!important;
+  border:1px solid #303d40!important;
   border-radius:13px!important;
-  background:#232026!important;
+  background:#243238!important;
 }
 .member-page.mg-black-interiors.mg-six-help .support-center-v2 .mg-support-history-tabs>button{
   min-height:40px!important;border-radius:9px!important;
 }
 .member-page.mg-black-interiors.mg-six-help .support-center-v2 .support-contact-v2 article{
-  background:#1a1b20!important;border:1px solid #45474e!important;
+  background:#1c292e!important;border:1px solid #303d40!important;
   border-radius:13px!important;
 }
 
@@ -1092,7 +1092,7 @@
 .member-page.mg-black-interiors.mg-six-profile .member-module:has(.profile-layout)>.member-module-hero{
   min-height:145px!important;
   padding:clamp(21px,2.8vw,40px)!important;
-  border:1px solid #454750!important;
+  border:1px solid #303d40!important;
   border-radius:18px!important;
   background:linear-gradient(95deg,#17181ceF,#101114dc 72%,#0009),
              url('/assets/mallqui/mallqui-hero-interior-4k.webp') center/cover no-repeat!important;
@@ -1110,8 +1110,8 @@
 .member-page.mg-black-interiors.mg-six-profile .member-module:has(.profile-layout) :is(.profile-summary-card,.profile-edit-card){
   min-width:0!important;min-height:0!important;
   height:auto!important;padding:clamp(20px,2.2vw,32px)!important;
-  background:linear-gradient(130deg,#1c1e22,#141517)!important;
-  border:1px solid #454750!important;
+  background:linear-gradient(130deg,#1c292e,#172025)!important;
+  border:1px solid #303d40!important;
   border-radius:17px!important;
 }
 .member-page.mg-black-interiors.mg-six-profile .member-module:has(.profile-layout) .profile-form-grid{
@@ -1119,13 +1119,13 @@
 }
 .member-page.mg-black-interiors.mg-six-profile .member-module:has(.profile-layout) .profile-form-grid :is(input,select){
   min-height:47px!important;
-  background:#0e1014!important;color:#fff!important;
-  border:1px solid #555a63!important;border-radius:10px!important;
+  background:#10191d!important;color:#fff!important;
+  border:1px solid #415156!important;border-radius:10px!important;
 }
 .member-page.mg-black-interiors.mg-six-profile .mg-profile-security,
 .member-page.mg-black-interiors.mg-six-profile .mg-profile-security .member-module-card{
-  background:#1a1b20!important;
-  border:1px solid #454750!important;
+  background:#1c292e!important;
+  border:1px solid #303d40!important;
   border-radius:15px!important;
 }
 
@@ -1137,15 +1137,15 @@
   gap:18px!important;
   min-height:145px!important;
   padding:clamp(20px,2.8vw,40px)!important;
-  background:linear-gradient(100deg,#191b20,#14151a)!important;
-  border:1px solid #42444d!important;
+  background:linear-gradient(100deg,#1c292e,#172025)!important;
+  border:1px solid #303d40!important;
   border-radius:18px!important;
 }
 .member-page.mg-black-interiors.mg-six-notices .client-extra-hero.notices-hero h1{
   font-size:clamp(32px,3.2vw,46px)!important;color:#fff!important;
 }
 .member-page.mg-black-interiors.mg-six-notices .client-extra-hero.notices-hero p{
-  font-size:14px!important;color:#c9cbd0!important;
+  font-size:14px!important;color:#b8c4c5!important;
 }
 .member-page.mg-black-interiors.mg-six-notices .client-notice-list{
   display:grid!important;gap:13px!important;
@@ -1158,19 +1158,19 @@
   display:flex!important;align-items:flex-start!important;
   gap:17px!important;
   padding:clamp(17px,2vw,27px)!important;
-  border:1px solid #44464d!important;
+  border:1px solid #303d40!important;
   border-radius:15px!important;
-  background:#1b1d21!important;
+  background:#1c292e!important;
 }
 .member-page.mg-black-interiors.mg-six-notices .client-notice-list>article.unread{
   border-left:4px solid #ff6b85!important;
-  background:#242029!important;
+  background:#243238!important;
 }
 .member-page.mg-black-interiors.mg-six-notices .client-notice-list>article :is(h3,p){
   color:#fff!important;
 }
 .member-page.mg-black-interiors.mg-six-notices .client-notice-list>article .client-notice-icon{
-  background:#30222c!important;color:#ff8ba2!important;
+  background:#422831!important;color:#ff8ba2!important;
   border-radius:11px!important;
 }
 .member-page.mg-black-interiors.mg-six-notices .client-notice-list>article button{
@@ -1188,14 +1188,14 @@
 .member-page.mg-black-interiors .member-main :is(
   .member-form-submit,.mallqui-product-order-button
 ){
-  background:#f0445e!important;color:#fff!important;
+  background:#ff657b!important;color:#fff!important;
   border:1px solid #ff7f92!important;
 }
 .member-page.mg-black-interiors .member-main :is(
   .module-refresh-btn,.wix-products-orders,.mg-focus-minor
 ){
-  background:#24262c!important;color:#fff!important;
-  border:1px solid #525760!important;
+  background:#243238!important;color:#fff!important;
+  border:1px solid #415156!important;
 }
 .member-page.mg-black-interiors .member-main button:not(:disabled):hover{
   filter:brightness(1.08);
@@ -1244,7 +1244,7 @@
   }
   .member-page.mg-black-interiors .module-training-v34 .mg-focus-stage{
     border-right:0!important;
-    border-bottom:1px solid #393e45!important;
+    border-bottom:1px solid #303d40!important;
   }
   .member-page.mg-black-interiors .mg-routines-page .mg-focus-routine-hero{
     padding:20px!important;
@@ -1281,3 +1281,119 @@
     transition-duration:.01ms!important;
   }
 }
+
+
+/* AJUSTE CROMÁTICO FINAL · REFERENCIA EXACTA DE LA PORTADA:
+   fondo #0b1114 | plomo #172025 | líneas #303d40 | acento #ff657b.
+   Este tramo no cambia dimensiones, HTML, funciones, rutas ni fotografías. */
+.member-page.mg-black-interiors {
+  --member-bg:#0b1114;
+  --member-paper:#172025;
+  --member-border:#303d40;
+  --member-muted:#adb8b9;
+  --member-red:#ff657b;
+  --mq-panel:#172025;
+  --mq-line:#303d40;
+  --mq-mute:#adb8b9;
+  --final-bg:#0b1114;
+  --final-card:#172025;
+  --final-card2:#1c292e;
+  --final-field:#10191d;
+  --final-line:#303d40;
+  --final-muted:#b8c4c5;
+  --final-coral:#ff657b;
+  --final-pink:#ff8397;
+  background-color:#0b1114!important;
+}
+.member-page.mg-black-interiors .member-main {
+  background-color:#0b1114!important;
+}
+.member-page.mg-black-interiors.wix-reference-interior {
+  --wix-bg:#0b1114;
+  --wix-page:#0b1114;
+  --wix-surface:#172025;
+  --wix-surface-2:#1c292e;
+  --wix-card:#172025;
+  --wix-card-deep:#1c292e;
+  --wix-field:#10191d;
+  --wix-subtle:#243238;
+  --wix-line:#303d40;
+  --wix-border:#303d40;
+  --wix-muted:#adb8b9;
+  --wix-white:#f6f7f6;
+  --wix-label:#ff8397;
+  --wix-coral:#ff657b;
+  --wix-accent:#ff657b;
+}
+.member-page.mg-black-interiors.wix-reference-interior .member-main {
+  background-color:#0b1114!important;
+}
+/* Páginas secundarias no cubiertas por las seis vistas principales. */
+.member-page.mg-black-interiors :is(
+  .apex-reservations-page,.member-wellbeing-page,.member-page-context,
+  .member-module:has(.attendance-access-panel)
+) {
+  background-color:#0b1114!important;
+}
+.member-page.mg-black-interiors :is(
+  .apex-reservations-page,.member-wellbeing-page
+) :is(.member-module-card,.apex-reservation-card,.wellbeing-card,.member-module-hero){
+  background-color:#172025!important;
+  border-color:#303d40!important;
+}
+.member-page.mg-black-interiors .member-main :is(
+  .member-form input,.member-form select,.member-form textarea,
+  .profile-form-grid input,.profile-form-grid select
+){
+  background-color:#10191d!important;
+  border-color:#415156!important;
+  color:#f6f7f6!important;
+}
+/* Mis pedidos, calendario y bandeja de cuenta mantienen su propia maquetación. */
+.member-page.mg-black-interiors app-pedidos-cliente .mg-orders,
+.member-page.mg-black-interiors app-cliente-experiencia .client-extra-shell {
+  background-color:#0b1114!important;
+}
+.member-page.mg-black-interiors app-pedidos-cliente :is(
+  .mg-orders-card,.mg-orders-hero,.mg-orders-empty
+){
+  background-color:#172025!important;
+  border-color:#303d40!important;
+}
+.member-page.mg-black-interiors app-cliente-experiencia :is(
+  .calendar-v4-head,.calendar-v4-copy,
+  .calendar-v4-month,.calendar-v4-agenda,.calendar-v4-upcoming
+){
+  background-color:#172025!important;
+  border-color:#303d40!important;
+  color:#f6f7f6!important;
+}
+.member-page.mg-black-interiors app-cliente-herramientas .client-tools {
+  background:#172025!important;
+  border-color:#303d40!important;
+}
+.member-page.mg-black-interiors app-cliente-herramientas .client-tools :is(
+  .tools-list article,.tools-kpis article,.profile-copy-grid button
+){
+  background:#1c292e!important;
+  border-color:#303d40!important;
+}
+/* Jerarquía de botones compartida con Inicio: coral principal, plomo secundario. */
+.member-page.mg-black-interiors .member-main :is(
+  .mg-focus-primary,.mallqui-product-order-button,
+  .support-form-v2 .mg-support-send,.classes-live-actions .primary
+){
+  background-color:#ff657b!important;
+  border-color:#ff657b!important;
+  color:#111619!important;
+}
+.member-page.mg-black-interiors .member-main :is(
+  .mg-focus-text-button,.mg-focus-minor,.wix-products-orders,
+  .classes-live-actions .secondary
+){
+  background-color:#243238!important;
+  border-color:#415156!important;
+  color:#f6f7f6!important;
+}
+/* Colores semánticos (éxito, error, espera) y estados deshabilitados
+   se heredan de los componentes existentes para no crear ambigüedad. */
