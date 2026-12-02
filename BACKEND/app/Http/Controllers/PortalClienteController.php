@@ -388,15 +388,21 @@ class PortalClienteController extends Controller
             })
             ->values();
 
-        $compras = Venta::with('detalles.producto')
-            ->where('id_cliente', $cliente->id_cliente)
-            ->orderByDesc('fecha_venta')
-            ->limit(100)
-            ->get();
+        // Las bases antiguas de algunos institutos no tienen id_cliente en ventas.
+        // En ese caso NO consultar compras ajenas ni bloquear los pedidos a recepción.
+        $columnaClienteVenta = !Schema::hasTable('ventas') ? null
+            : (Schema::hasColumn('ventas', 'id_cliente') ? 'id_cliente'
+                : (Schema::hasColumn('ventas', 'cliente_id') ? 'cliente_id' : null));
+        $compras = $columnaClienteVenta
+            ? Venta::with('detalles.producto')->where($columnaClienteVenta, $cliente->id_cliente)
+                ->orderByDesc('fecha_venta')->limit(100)->get()
+            : collect();
 
         return response()->json([
             'solicitudes' => $solicitudes,
             'compras' => $compras,
+            'aviso_compras' => $columnaClienteVenta ? null
+                : 'El historial de ventas no está vinculado al cliente en esta base de datos; las solicitudes a recepción sí están disponibles.',
         ]);
     }
 
