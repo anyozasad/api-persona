@@ -79,8 +79,8 @@ import { GymApiService } from '../../../core/services/gym-api.service';
               <div class="planes-contact-kicker">CONTACTO</div>
               <h2>ESCRIBE O LLÁMAME SI<br>TIENES ALGUNA PREGUNTA.</h2>
               <a *ngIf="gymInfo?.correo" [href]="'mailto:' + gymInfo.correo">{{gymInfo.correo}}</a>
-              <a [href]="'tel:' + (gymInfo?.telefono || '939398148')">{{gymInfo?.telefono || '939398148'}}</a>
-              <p>{{gymInfo?.direccion || 'Jr. Los Laureles Mz 17 Lt 18'}}</p>
+              <a *ngIf="gymInfo?.telefono" [href]="'tel:' + gymInfo.telefono">{{gymInfo.telefono}}</a>
+              <p *ngIf="gymInfo?.direccion">{{gymInfo.direccion}}</p>
             </div>
 
             <form class="planes-contact-form" (submit)="enviarContacto($event)">
@@ -105,7 +105,7 @@ import { GymApiService } from '../../../core/services/gym-api.service';
                 <textarea name="mensajePlanes" rows="4" required></textarea>
               </label>
 
-              <button type="submit">Enviar</button>
+              <button type="submit">Preparar correo de consulta</button>
             </form>
           </div>
         </section>
@@ -115,7 +115,7 @@ import { GymApiService } from '../../../core/services/gym-api.service';
         <header class="planes-chat-header">
           <div>
             <strong>Mallqui Gym</strong>
-            <span><i></i> Te responderemos tan pronto como podamos.</span>
+            <span><i></i> Contacta mediante tu aplicación de correo.</span>
           </div>
           <button type="button" aria-label="Cerrar chat" (click)="chatAbierto=false">×</button>
         </header>
@@ -141,7 +141,7 @@ import { GymApiService } from '../../../core/services/gym-api.service';
             [(ngModel)]="mensajeChat"
             placeholder="Escribe tu mensaje..."
             autocomplete="off">
-          <button type="submit" aria-label="Enviar mensaje">➤</button>
+          <button type="submit" aria-label="Preparar mensaje por correo">➤</button>
         </form>
       </section>
 
@@ -180,31 +180,36 @@ export class PlanesPublicComponent implements OnInit {
 
   enviarChat(event: Event): void {
     event.preventDefault();
-    const texto = this.mensajeChat.trim();
-    if (!texto) return;
-
-    this.mensajesChat.push({tipo:'usuario',texto});
+    const texto=this.mensajeChat.trim();
+    if(!texto)return;
+    if(!this.gymInfo?.correo){
+      this.toast='No hay un correo de contacto configurado. Consulta el teléfono del gimnasio.';
+      return;
+    }
+    this.abrirCorreo('Consulta desde el chat de Mallqui Gym',texto);
+    this.mensajesChat.push({tipo:'gym',texto:'Revisa tu aplicación de correo y pulsa Enviar para comunicarte con el gimnasio.'});
     this.mensajeChat='';
-
-    setTimeout(()=>{
-      this.mensajesChat.push({
-        tipo:'gym',
-        texto:'Gracias por escribirnos. Hemos recibido tu mensaje y te responderemos lo antes posible.'
-      });
-    },450);
   }
 
   enviarContacto(event: Event): void {
     event.preventDefault();
     const form=event.target as HTMLFormElement;
-    if(!form.checkValidity()){
-      form.reportValidity();
+    if(!form.reportValidity())return;
+    if(!this.gymInfo?.correo){
+      this.toast='El gimnasio no tiene un correo de contacto configurado.';
       return;
     }
-    if(this.toastTimer) clearTimeout(this.toastTimer);
-    this.toast='Mensaje preparado. También puedes comunicarte directamente con Mallqui Gym por teléfono.';
-    this.toastTimer=setTimeout(()=>this.toast='',4200);
-    form.reset();
+    const campo=(nombre:string)=>String((form.elements.namedItem(nombre) as HTMLInputElement | HTMLTextAreaElement | null)?.value||'').trim();
+    const persona=[campo('nombrePlanes'),campo('apellidoPlanes')].filter(Boolean).join(' ');
+    const body='Nombre: '+persona+'\nCorreo: '+campo('emailPlanes')+'\n\n'+campo('mensajePlanes');
+    this.abrirCorreo(campo('asuntoPlanes')||'Consulta sobre membresías',body);
+    this.toast='Abre tu correo y pulsa Enviar. Este formulario no guarda mensajes sin tu confirmación.';
+  }
+
+  private abrirCorreo(asunto:string,mensaje:string):void {
+    const correo=String(this.gymInfo?.correo||'').trim();
+    if(!correo)return;
+    window.location.href='mailto:'+correo+'?subject='+encodeURIComponent(asunto)+'&body='+encodeURIComponent(mensaje);
   }
 
   ngOnInit():void {
