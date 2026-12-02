@@ -334,6 +334,61 @@ class ReservaClienteFlowTest extends TestCase
         app(ReservaController::class)->registrarDesdeAdmin($request);
     }
 
+    public function test_socio_reprograma_misma_reserva_sin_duplicarla_y_libera_su_cupo_anterior(): void
+    {
+        $this->crearMembresia(true);
+        $reservada = $this->reservar();
+        $id = (int) $reservada->getData(true)['reserva']['id_reserva'];
+        $origen = Carbon::now()->next(Carbon::MONDAY)->toDateString();
+        $destino = Carbon::parse($origen)->addWeek()->toDateString();
+
+        $this->actingAs(Usuario::findOrFail(1), 'sanctum');
+        $this->patchJson('/api/mi-cuenta/reservas/'.$id.'/reprogramar', [
+            'fecha_clase' => $destino,
+        ])->assertOk()
+          ->assertJsonPath('reserva.id_reserva', $id)
+          ->assertJsonPath('reserva.estado', 'Reservada');
+
+        $this->assertDatabaseCount('reservas', 1);
+        $this->assertDatabaseHas('reservas', [
+            'id_reserva' => $id, 'fecha_clase' => $destino, 'estado' => 'Reservada',
+        ]);
+        $this->assertDatabaseMissing('reservas', [
+            'id_reserva' => $id, 'fecha_clase' => $origen,
+        ]);
+    }
+
+    public function test_reprogramacion_rechaza_fecha_invalida_y_no_modifica_reserva(): void
+    {
+        $this->crearMembresia(true);
+        $reservada = $this->reservar();
+        $id = (int) $reservada->getData(true)['reserva']['id_reserva'];
+        $origen = Carbon::now()->next(Carbon::MONDAY)->toDateString();
+
+        $this->actingAs(Usuario::findOrFail(1), 'sanctum');
+        $this->patchJson('/api/mi-cuenta/reservas/'.$id.'/reprogramar', [
+            'fecha_clase' => Carbon::parse($origen)->addDay()->toDateString(),
+        ])->assertUnprocessable();
+
+        $this->assertDatabaseHas('reservas', [
+            'id_reserva' => $id, 'fecha_clase' => $origen,
+        ]);
+        $this->assertDatabaseCount('reservas', 1);
+    }
+
+    public function test_socio_no_puede_reprogramar_reserva_ajena(): void
+    {
+        $this->crearMembresia(true);
+        $reservada = $this->reservar();
+        $id = (int) $reservada->getData(true)['reserva']['id_reserva'];
+        DB::table('reservas')->where('id_reserva', $id)->update(['id_cliente' => 99]);
+
+        $this->actingAs(Usuario::findOrFail(1), 'sanctum');
+        $this->patchJson('/api/mi-cuenta/reservas/'.$id.'/reprogramar', [
+            'fecha_clase' => Carbon::now()->next(Carbon::MONDAY)->addWeek()->toDateString(),
+        ])->assertNotFound();
+    }
+
     private function cambiarEstadoReserva(int $id, string $estado)
     {
         $request = Request::create('/api/reservas/'.$id.'/estado', 'PUT', [
