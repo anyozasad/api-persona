@@ -1237,7 +1237,7 @@ import {
                 </button>
                 <button *ngIf="estadoPlanCliente==='nuevo' || estadoPlanCliente==='historial'" type="button" class="mg-routine-main-action"
                   [disabled]="procesandoSolicitudRutina"
-                  (click)="membresiaActual ? solicitarRutinaConPerfil() : abrirModulo('pagos')">
+                  (click)="prepararNuevaRutinaCliente()">
                   <span aria-hidden="true">＋</span>
                   {{procesandoSolicitudRutina ? 'Enviando solicitud...' : (membresiaActual ? 'Solicitar nueva rutina' : 'Ver membresías para empezar')}}
                   <b aria-hidden="true">→</b>
@@ -1300,7 +1300,7 @@ import {
               </article>
             </div>
 
-            <details *ngIf="rutinasFinalizadasCliente.length" class="mg-routine-history" [attr.open]="!rutinasActivasCliente.length ? '' : null">
+            <details *ngIf="rutinasFinalizadasCliente.length" class="mg-routine-history">
               <summary>
                 <span class="mg-routine-history-icon" aria-hidden="true">▦</span>
                 <span class="mg-routine-history-title"><small>PLANES ANTERIORES</small><strong>Historial de rutinas</strong><em>No disponibles para iniciar sesiones nuevas</em></span>
@@ -1745,7 +1745,7 @@ import {
             </ng-template>
           </section>
 
-          <section class="membership-checkout-layout" id="paso-pago-membresia">
+          <section *ngIf="!!planPagoSeleccionado" class="membership-checkout-layout" id="paso-pago-membresia">
             <article class="member-module-card membership-checkout-card">
               <div class="card-title-block">
                 <span>COMPRA DE MEMBRESÍA</span>
@@ -3664,6 +3664,17 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   }
 
   readonly objetivosDisponiblesEntrenamiento=['Cardiovascular','Masa muscular','Tonificación','CrossFit','Pérdida de peso'];
+
+  /** Desde Mis rutinas, el cliente elige el objetivo antes de enviar. */
+  prepararNuevaRutinaCliente():void{
+    if(this.procesandoSolicitudRutina || this.solicitudRutinaPendiente)return;
+    if(!this.membresiaActual){
+      this.abrirModulo('pagos');
+      return;
+    }
+    this.abrirModulo('casa');
+    setTimeout(()=>this.mostrarFormularioRutina(),0);
+  }
 
   mostrarFormularioRutina():void{
     // El botón principal abre las preferencias; NO crea una solicitud automáticamente.
