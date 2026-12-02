@@ -967,3 +967,180 @@
     transform:none!important;transition:none!important;
   }
 }
+
+
+/* 5 · ENTRENAR: paneles con jerarquía + recorrido desplegable,
+   evitando repetir en la misma pantalla la membresía y la rutina. */
+.member-page .module-training-v34 .train-premium-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:19px!important;
+}
+.member-page .module-training-v34 .train-premium-snapshot-card{
+  position:relative;isolation:isolate;overflow:hidden;
+  display:flex!important;flex-direction:column!important;
+  min-height:244px!important;
+  padding:clamp(21px,2.3vw,31px)!important;
+  border:1px solid #43566a!important;
+  border-radius:22px!important;
+  background:linear-gradient(145deg,#1c2d3b,#12212e)!important;
+  box-shadow:0 15px 38px #020a145c!important;
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease!important;
+}
+.member-page .module-training-v34 .train-premium-snapshot-card:before{
+  content:"";position:absolute;inset:0 0 auto;height:4px;
+  background:linear-gradient(90deg,#f0445e,#fc91a1 65%,transparent);
+}
+.member-page .module-training-v34 .train-premium-snapshot-card:nth-child(2):before{
+  background:linear-gradient(90deg,#ff909b,#c18598 65%,transparent);
+}
+.member-page .module-training-v34 .train-premium-snapshot-card:nth-child(3):before{
+  background:linear-gradient(90deg,#8eafc3,#d4dee6 65%,transparent);
+}
+.member-page .module-training-v34 .train-premium-snapshot-card:after{
+  position:absolute;z-index:-1;right:-19px;top:-28px;
+  font-weight:1000;font-size:120px;line-height:1;
+  color:#ffffff0a;pointer-events:none;
+}
+.member-page .module-training-v34 .train-premium-snapshot-card:nth-child(1):after{content:"01";}
+.member-page .module-training-v34 .train-premium-snapshot-card:nth-child(2):after{content:"02";}
+.member-page .module-training-v34 .train-premium-snapshot-card:nth-child(3):after{content:"03";}
+.member-page .module-training-v34 .train-premium-snapshot-card:hover{
+  transform:translateY(-4px)!important;
+  border-color:#fc788c!important;
+  box-shadow:0 24px 51px #00000066!important;
+}
+.member-page .module-training-v34 .train-premium-card-head{
+  align-items:center!important;margin-bottom:17px!important;
+}
+.member-page .module-training-v34 .train-premium-card-icon{
+  display:grid!important;place-items:center!important;
+  width:48px!important;height:48px!important;
+  border-radius:14px!important;
+  border:1px solid #845468!important;
+  background:#4e3041!important;
+  color:#ff9fb0!important;font-size:24px!important;
+}
+.member-page .module-training-v34 .train-premium-state{
+  min-height:29px!important;display:inline-flex!important;align-items:center!important;
+  padding:6px 12px!important;border-radius:100px!important;
+  font-size:10px!important;letter-spacing:.25px!important;
+}
+.member-page .module-training-v34 .train-premium-snapshot-card>small{
+  font-size:10px!important;font-weight:900!important;
+  letter-spacing:1.35px!important;color:#ff96a6!important;
+}
+.member-page .module-training-v34 .train-premium-snapshot-card h2{
+  margin:9px 0 7px!important;
+  color:white!important;
+  font-size:clamp(21px,2.1vw,27px)!important;
+  font-weight:890!important;letter-spacing:-.7px!important;
+  line-height:1.22!important;
+}
+.member-page .module-training-v34 .train-premium-snapshot-card>p{
+  margin:0 0 19px!important;
+  color:#b9ccd8!important;
+  font-size:13px!important;line-height:1.7!important;
+}
+.member-page .module-training-v34 .train-premium-snapshot-card>button{
+  display:flex!important;align-items:center!important;
+  justify-content:space-between!important;
+  width:100%!important;min-height:48px!important;
+  margin-top:auto!important;
+  border:1px solid #587286!important;
+  border-radius:12px!important;
+  padding:12px 15px!important;
+  color:#fff!important;background:#253a49!important;
+  font-size:13px!important;font-weight:840!important;
+}
+.member-page .module-training-v34 .train-premium-snapshot-card>button:hover:not(:disabled){
+  background:#f0445e!important;border-color:#ff91a2!important;
+}
+.member-page .module-training-v34 .mg-journey-disclosure{
+  padding:0!important;margin-top:1px!important;
+  border-radius:19px!important;
+  border:1px solid #394e5d!important;
+  background:linear-gradient(120deg,#172634,#12212e)!important;
+  overflow:hidden!important;
+}
+.member-page .module-training-v34 .mg-journey-disclosure>summary{
+  display:flex!important;align-items:center!important;
+  justify-content:space-between!important;
+  gap:20px!important;
+  min-height:89px!important;
+  padding:17px 24px!important;
+  cursor:pointer!important;list-style:none!important;
+  background:transparent!important;
+}
+.member-page .module-training-v34 .mg-journey-disclosure>summary::-webkit-details-marker{
+  display:none!important;
+}
+.member-page .module-training-v34 .mg-journey-disclosure>summary:hover{
+  background:#1d3342!important;
+}
+.member-page .module-training-v34 .mg-journey-disclosure>summary h2{
+  margin:5px 0 2px!important;
+  font-size:clamp(18px,1.8vw,23px)!important;
+  color:#fff!important;font-weight:860!important;
+}
+.member-page .module-training-v34 .mg-journey-disclosure>summary p{
+  color:#b5c6d0!important;font-size:12px!important;
+}
+.member-page .module-training-v34 .mg-journey-disclosure-toggle{
+  display:inline-flex!important;align-items:center!important;
+  justify-content:center!important;gap:13px!important;
+  min-height:42px!important;
+  padding:9px 15px!important;
+  flex-shrink:0!important;
+  background:#263c49!important;
+  border:1px solid #5b7082!important;border-radius:11px!important;
+  font-size:12px!important;color:#f3f7fa!important;
+  font-weight:840!important;
+}
+.member-page .module-training-v34 .mg-journey-disclosure-toggle b{
+  font-size:18px;transition:transform .2s ease;
+}
+.member-page .module-training-v34 .mg-journey-disclosure[open] .mg-journey-disclosure-toggle b{
+  transform:rotate(180deg);
+}
+.member-page .module-training-v34 .mg-journey-disclosure .train-premium-steps{
+  display:grid!important;gap:13px!important;
+  padding:0 23px 22px!important;
+}
+.member-page .module-training-v34 .mg-journey-disclosure .train-premium-step{
+  border-radius:13px!important;
+  background:#203440!important;border-color:#405767!important;
+}
+@media(max-width:1100px){
+ .member-page .module-training-v34 .train-premium-snapshot{
+   grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ }
+ .member-page .module-training-v34 .train-premium-snapshot-card:last-child{
+   grid-column:1/-1!important;
+ }
+}
+@media(max-width:690px){
+ .member-page .module-training-v34 .train-premium-snapshot{
+   grid-template-columns:1fr!important;gap:13px!important;
+ }
+ .member-page .module-training-v34 .train-premium-snapshot-card:last-child{
+   grid-column:auto!important;
+ }
+ .member-page .module-training-v34 .train-premium-snapshot-card{
+   min-height:210px!important;
+ }
+ .member-page .module-training-v34 .mg-journey-disclosure>summary{
+   padding:16px!important;gap:10px!important;align-items:flex-start!important;
+ }
+ .member-page .module-training-v34 .mg-journey-disclosure-toggle{
+   padding:10px!important;font-size:0!important;
+ }
+ .member-page .module-training-v34 .mg-journey-disclosure-toggle b{
+   font-size:20px!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .member-page .module-training-v34 .train-premium-snapshot-card{
+   transition:none!important;transform:none!important;
+ }
+}
