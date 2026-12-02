@@ -429,3 +429,27 @@
   .wix-calendar-confirm-details>div{grid-template-columns:1fr!important;gap:5px}
   .wix-calendar-confirm-actions button{flex:1 1 100%}
 }
+
+
+/* Mallqui Gym · Productos a ancho útil de pantalla (sin márgenes vacíos)
+   Ajuste exclusivo del contenedor externo. No altera el catálogo, imágenes,
+   filtros, carrito, botones ni el resto del portal. */
+.member-page.wix-reference-interior .member-main > section.member-shop-page{
+  box-sizing:border-box!important;
+  width:calc(100% - clamp(28px,4vw,72px))!important;
+  max-width:1760px!important;
+  min-width:0!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  padding:clamp(12px,1.55vw,25px)!important;
+}
+.member-page.wix-reference-interior .member-main > section.member-shop-page > :is(.wix-products-head,.mallqui-products-home){
+  width:100%!important;
+  min-width:0!important;
+}
+@media(max-width:640px){
+  .member-page.wix-reference-interior .member-main > section.member-shop-page{
+    width:calc(100% - 24px)!important;
+    padding:12px 0 24px!important;
+  }
+}
