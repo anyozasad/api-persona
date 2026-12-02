@@ -351,10 +351,10 @@ class PortalClienteController extends Controller
             ->map(function (SolicitudSoporte $solicitud) {
                 $asunto = (string) $solicitud->asunto;
                 $mensaje = (string) $solicitud->mensaje;
-                preg_match('/^Pedido de producto #(\\d+) - (.+)$/u', $asunto, $producto);
-                preg_match('/Cantidad: (\\d+)/u', $mensaje, $cantidad);
-                preg_match('/Precio unitario: S\\/ ([\\d.]+)/u', $mensaje, $precio);
-                preg_match('/Total referencial: S\\/ ([\\d.]+)/u', $mensaje, $total);
+                preg_match('/^Pedido de producto #(\d+) - (.+)$/u', $asunto, $producto);
+                preg_match('/Cantidad: (\d+)/u', $mensaje, $cantidad);
+                preg_match('/Precio unitario: S\/ ([\d.]+)/u', $mensaje, $precio);
+                preg_match('/Total referencial: S\/ ([\d.]+)/u', $mensaje, $total);
 
                 return [
                     'id_pedido' => $solicitud->id_soporte,
