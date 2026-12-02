@@ -1427,3 +1427,12 @@ nav a:hover{
     opacity:1 !important;
   }
 }
+
+
+/* Planes: estados de datos reales y prevención de precios de muestra */
+.planes-page .planes-feedback{max-width:900px;margin:20px auto;padding:34px;text-align:center;border:1px solid #ffffff30;border-radius:18px;background:#ffffff0b;color:#f4f1f3;font:500 15px/1.6 Inter,"Segoe UI",Arial,sans-serif}
+.planes-page .planes-feedback h2{font-size:23px;color:white;margin:0 0 9px}
+.planes-page .planes-feedback p{color:#c0babf;line-height:1.7}
+.planes-page .planes-feedback.planes-error{border-color:#f27a7380}
+.planes-page .planes-feedback button{min-height:42px;padding:12px 20px;background:#ff6047;color:white;border:0;border-radius:10px;font-weight:800;cursor:pointer}
+.planes-page a:focus-visible,.planes-page button:focus-visible{outline:3px solid #ffd2c5;outline-offset:3px}
