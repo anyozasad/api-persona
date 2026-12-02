@@ -230,7 +230,7 @@ import {
                       <p>Tu solicitud fue recibida. El pago y la entrega se coordinan en recepción. Guarda el número de pedido para cualquier consulta.</p>
                       <div class="mallqui-order-buttons">
                         <button type="button" class="mallqui-order-cancel" (click)="cerrarPedidoProducto()">Cerrar</button>
-                        <button type="button" class="mallqui-order-confirm" (click)="cerrarPedidoProducto(); abrirModulo('soporte')">Ver mi pedido</button>
+                        <button type="button" class="mallqui-order-confirm" (click)="cerrarPedidoProducto(); abrirModulo('soporte')">Consultar pedido en Ayuda</button>
                       </div>
                     </div>
                   </ng-template>
@@ -1239,7 +1239,7 @@ import {
                   [disabled]="procesandoSolicitudRutina"
                   (click)="prepararNuevaRutinaCliente()">
                   <span aria-hidden="true">＋</span>
-                  {{procesandoSolicitudRutina ? 'Enviando solicitud...' : (membresiaActual ? 'Solicitar nueva rutina' : 'Ver membresías para empezar')}}
+                  {{procesandoSolicitudRutina ? 'Abriendo...' : (membresiaActual ? 'Elegir objetivo y solicitar rutina' : 'Ver membresías para empezar')}}
                   <b aria-hidden="true">→</b>
                 </button>
                 <button type="button" class="mg-routine-update" (click)="actualizarSeccion('rutinas')" [disabled]="actualizandoModulo"
@@ -1436,7 +1436,7 @@ import {
                           (click)="reservaActivaParaClase(c) ? abrirModulo('reservas') : abrirConfirmacionReserva(c)"
                           [class.reserva-existente]="!!reservaActivaParaClase(c)"
                           [disabled]="reservaCreandoId>0 || modulosConError.includes('Reservas') || modulosConError.includes('Clases')">
-                    {{reservaActivaParaClase(c) ? 'Ver mi reserva' : (reservaCreandoId===c.id_clase ? 'Reservando...' : 'Reservar clase')}} <b>→</b>
+                    {{reservaActivaParaClase(c) ? 'Ver mi reserva' : (reservaCreandoId===c.id_clase ? 'Guardando...' : 'Revisar y reservar')}} <b>→</b>
                   </button>
                 </div>
               </article>
@@ -1735,7 +1735,7 @@ import {
                 </ul>
 
                 <div class="membership-plan-footer">
-                  <span>{{pagoForm.id_membresia===m.id_membresia ? 'Opción elegida' : 'Elegir'}}</span>
+                  <span>{{pagoForm.id_membresia===m.id_membresia ? 'Plan seleccionado' : 'Elegir y continuar'}}</span>
                   <b>→</b>
                 </div>
               </button>
