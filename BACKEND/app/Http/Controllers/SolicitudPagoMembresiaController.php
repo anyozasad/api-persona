@@ -115,86 +115,28 @@ class SolicitudPagoMembresiaController extends Controller
                 ->addMonthsNoOverflow((int) $membresia->duracion_meses)
                 ->subDay();
 
-            if ($esEfectivo) {
-                if ($pagoExistente) {
-                    $relacion = ClienteMembresia::findOrFail($pagoExistente->id_cliente_membresia);
-                    $relacion->update([
-                        'fecha_inicio' => $fechaInicio->toDateString(),
-                        'fecha_fin' => $fechaFin->toDateString(),
-                        'estado' => 'PendientePago',
-                    ]);
-                    $pagoExistente->update([
-                        'monto' => $membresia->precio,
-                        'observacion' => $datos['observacion'] ?? 'Pago en efectivo pendiente de confirmación en recepción.',
-                    ]);
-                    $pago = $pagoExistente->fresh();
-                } else {
-                    $relacion = ClienteMembresia::create([
-                        'id_cliente' => $cliente->id_cliente,
-                        'id_membresia' => $membresia->id_membresia,
-                        'fecha_inicio' => $fechaInicio->toDateString(),
-                        'fecha_fin' => $fechaFin->toDateString(),
-                        'estado' => 'PendientePago',
-                    ]);
-
-                    $pago = PagoMembresia::create([
-                        'id_cliente_membresia' => $relacion->id_cliente_membresia,
-                        'fecha_pago' => now(),
-                        'monto' => $membresia->precio,
-                        'metodo_pago' => 'Efectivo',
-                        'numero_operacion' => null,
-                        'observacion' => $datos['observacion'] ?? 'Pago en efectivo pendiente de confirmación en recepción.',
-                        'estado_pago' => 'Pendiente',
-                    ]);
-                }
-
-                return compact('relacion', 'pago', 'vigente') + ['pendiente' => true];
-            }
-
-            // Para pagos digitales se cancelan solicitudes antiguas pendientes,
-            // porque la operación validada activa la membresía de forma inmediata.
-            $pendientes = ClienteMembresia::query()
-                ->where('id_cliente', $cliente->id_cliente)
-                ->where('estado', 'PendientePago')
-                ->when(
-                    $pagoExistente,
-                    fn ($q) => $q->where('id_cliente_membresia', '!=', $pagoExistente->id_cliente_membresia)
-                )
-                ->lockForUpdate()
-                ->get();
-
-            foreach ($pendientes as $pendiente) {
-                PagoMembresia::query()
-                    ->where('id_cliente_membresia', $pendiente->id_cliente_membresia)
-                    ->where('estado_pago', 'Pendiente')
-                    ->update([
-                        'estado_pago' => 'Cancelado',
-                        'observacion' => DB::raw("CONCAT(COALESCE(observacion,''), CASE WHEN observacion IS NULL OR observacion='' THEN '' ELSE ' | ' END, 'Reemplazado por pago digital')"),
-                    ]);
-                $pendiente->update(['estado' => 'Cancelado']);
-            }
-
+            // Ningún número de operación prueba por sí solo la recepción del dinero.
+            // TODOS los medios crean una solicitud pendiente; solo el personal
+            // autorizado puede confirmar tras verificar el cobro real.
             if ($pagoExistente) {
                 $relacion = ClienteMembresia::lockForUpdate()
                     ->findOrFail($pagoExistente->id_cliente_membresia);
-
                 $relacion->update([
                     'id_membresia' => $membresia->id_membresia,
                     'fecha_inicio' => $fechaInicio->toDateString(),
                     'fecha_fin' => $fechaFin->toDateString(),
-                    'estado' => 'Activo',
+                    'estado' => 'PendientePago',
                 ]);
-
                 $pagoExistente->update([
-                    'fecha_pago' => now(),
                     'monto' => $membresia->precio,
                     'metodo_pago' => $datos['metodo_pago'],
-                    'numero_operacion' => $numeroOperacion,
+                    'numero_operacion' => $esEfectivo ? null : $numeroOperacion,
                     'observacion' => $datos['observacion']
-                        ?? 'Pago pendiente anterior convertido a compra automática',
-                    'estado_pago' => 'Completado',
+                        ?? ($esEfectivo
+                            ? 'Pago en efectivo pendiente de confirmación en recepción.'
+                            : 'Pago digital pendiente de verificación del abono por recepción.'),
+                    'estado_pago' => 'Pendiente',
                 ]);
-
                 $pago = $pagoExistente->fresh();
             } else {
                 $relacion = ClienteMembresia::create([
@@ -202,7 +144,7 @@ class SolicitudPagoMembresiaController extends Controller
                     'id_membresia' => $membresia->id_membresia,
                     'fecha_inicio' => $fechaInicio->toDateString(),
                     'fecha_fin' => $fechaFin->toDateString(),
-                    'estado' => 'Activo',
+                    'estado' => 'PendientePago',
                 ]);
 
                 $pago = PagoMembresia::create([
@@ -210,36 +152,28 @@ class SolicitudPagoMembresiaController extends Controller
                     'fecha_pago' => now(),
                     'monto' => $membresia->precio,
                     'metodo_pago' => $datos['metodo_pago'],
-                    'numero_operacion' => $numeroOperacion,
+                    'numero_operacion' => $esEfectivo ? null : $numeroOperacion,
                     'observacion' => $datos['observacion']
-                        ?? ($vigente
-                            ? 'Renovación registrada automáticamente por el cliente'
-                            : 'Compra registrada automáticamente por el cliente'),
-                    'estado_pago' => 'Completado',
+                        ?? ($esEfectivo
+                            ? 'Pago en efectivo pendiente de confirmación en recepción.'
+                            : 'Pago digital pendiente de verificación del abono por recepción.'),
+                    'estado_pago' => 'Pendiente',
                 ]);
             }
 
-            return compact('relacion', 'pago', 'vigente') + ['pendiente' => false];
+            return compact('relacion', 'pago');
         });
 
         $pagoCompleto = $resultado['pago']->fresh(['clienteMembresia.membresia']);
 
-        if ($resultado['pendiente']) {
-            return response()->json([
-                'mensaje' => 'Solicitud de pago en efectivo registrada. Confirma el pago en recepción para activar la membresía.',
-                'membresia_cliente' => $resultado['relacion']->load('membresia'),
-                'pago' => $pagoCompleto,
-                'comprobante' => null,
-            ], 201);
-        }
-
         return response()->json([
-            'mensaje' => $resultado['vigente']
-                ? 'Renovación comprada correctamente. El nuevo periodo quedó programado automáticamente.'
-                : 'Membresía comprada y activada correctamente.',
+            'mensaje' => $esEfectivo
+                ? 'Solicitud registrada. Paga en recepción para activar tu membresía.'
+                : 'Solicitud de pago recibida. Tu membresía se activará cuando recepción verifique el abono.',
             'membresia_cliente' => $resultado['relacion']->load('membresia'),
             'pago' => $pagoCompleto,
-            'comprobante' => $comprobantes->formatear($pagoCompleto),
+            // No emitir boleta por una transferencia o referencia sin confirmar.
+            'comprobante' => null,
         ], 201);
     }
 
