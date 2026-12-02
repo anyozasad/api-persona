@@ -483,6 +483,38 @@ describe('Portal del cliente - sincronización real con MySQL', () => {
     expect(component.toast).toBe('');
   });
 
+  it('separa las reservas próximas del historial real sin modificar datos del socio', () => {
+    const hoy=new Date();
+    const mañana=new Date(hoy.getFullYear(),hoy.getMonth(),hoy.getDate()+1);
+    const ayer=new Date(hoy.getFullYear(),hoy.getMonth(),hoy.getDate()-1);
+    const iso=(d:Date)=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+    const registros=[
+      {id_reserva:1,fecha_clase:iso(mañana),estado:'Reservada'},
+      {id_reserva:2,fecha_clase:iso(ayer),estado:'Reservada'},
+      {id_reserva:3,fecha_clase:iso(ayer),estado:'Asistio'},
+      {id_reserva:4,fecha_clase:iso(mañana),estado:'Cancelada'},
+      {id_reserva:5,fecha_clase:iso(mañana),estado:'Confirmada'}
+    ];
+    component.reservas=registros;
+    expect(component.reservasProximasPortal.map(r=>r.id_reserva)).toEqual([1,5]);
+    expect(component.reservasHistorialPortal.map(r=>r.id_reserva)).toEqual([2,3,4]);
+    expect(component.reservasVisiblesPortal.length).toBe(2);
+    component.filtroReservasPortal='historial';
+    expect(component.reservasVisiblesPortal.map(r=>r.id_reserva)).toEqual([2,3,4]);
+    component.filtroReservasPortal='todas';
+    expect(component.reservasVisiblesPortal.length).toBe(5);
+    expect(component.reservas).toBe(registros);
+    expect(api.cancelarReserva).not.toHaveBeenCalled();
+  });
+
+  it('muestra estados vacíos reales al filtrar reservas sin registros', () => {
+    component.reservas=[];
+    expect(component.reservasProximasPortal).toEqual([]);
+    expect(component.reservasHistorialPortal).toEqual([]);
+    component.filtroReservasPortal='historial';
+    expect(component.reservasVisiblesPortal).toEqual([]);
+  });
+
   it('ofrece ver una reserva existente y no envía una reserva duplicada', () => {
     const dias=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
     const dia=dias[(new Date().getDay()+2)%7];
