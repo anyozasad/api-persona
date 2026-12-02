@@ -117,8 +117,9 @@
 .member-page .mg-guide-simple-status>div.done>span{
   background:#512d39!important;border-color:#d86b7e!important;
 }
-/* El CTA ya está disponible arriba; evitar otra copia idéntica. */
-.member-page .mg-guide-simple-action{display:none!important}
+/* Mantener la acción guiada visible: la portada tiene una acción general,
+   esta tarjeta explica el siguiente paso real. Además permite navegar por teclado. */
+.member-page .mg-guide-simple-action{display:inline-flex!important;align-items:center;min-height:48px!important}
 .member-page .mallqui-apex-dashboard{background:#101114!important}
 .member-page .mallqui-apex-section-title>div>span,
 .member-page :is(.apex-next-class,.apex-membership,.apex-profile-card)>span{
