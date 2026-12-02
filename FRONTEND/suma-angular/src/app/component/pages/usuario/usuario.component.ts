@@ -139,7 +139,7 @@ import {
         <!-- Diálogo fuera de las tarjetas animadas para evitar que se corte en la parte superior. -->
         <section *ngIf="clasePendienteConfirmacion" class="mg-booking-overlay"
           role="presentation" (keydown.escape)="cerrarConfirmacionReserva()">
-          <div class="mg-booking-dialog" role="dialog" aria-modal="true"
+          <div class="mg-booking-dialog" role="dialog" aria-modal="true" [attr.aria-busy]="reservaCreandoId>0"
             aria-labelledby="mg-booking-title" aria-describedby="mg-booking-help" tabindex="-1">
             <div class="mg-booking-top">
               <span>CONFIRMA TU HORARIO</span>
@@ -2401,6 +2401,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   busquedaClasesPortal='';
   soloClasesAfinObjetivo=false;
   clasePendienteConfirmacion:any=null;
+  private claseReservaOrigenFoco:HTMLElement|null=null;
   horarioClasesPortal: 'todos'|'manana'|'tarde'|'noche'='todos';
   pedidoProducto:any=null;
   pedidoCantidad=1;
@@ -4608,12 +4609,22 @@ export class UsuarioComponent implements OnInit, OnDestroy {
       return;
     }
     this.error='';
+    this.claseReservaOrigenFoco=document.activeElement instanceof HTMLElement
+      ? document.activeElement : null;
     this.clasePendienteConfirmacion=c;
+    setTimeout(()=>{
+      if(this.clasePendienteConfirmacion===c){
+        document.querySelector<HTMLElement>('.mg-booking-dialog')?.focus();
+      }
+    },0);
   }
   cerrarConfirmacionReserva():void{
     if(this.reservaCreandoId)return;
     this.clasePendienteConfirmacion=null;
     this.error='';
+    const origen=this.claseReservaOrigenFoco;
+    this.claseReservaOrigenFoco=null;
+    setTimeout(()=>origen?.focus(),0);
   }
   confirmarReservaPendiente():void{
     if(!this.clasePendienteConfirmacion || this.reservaCreandoId)return;
