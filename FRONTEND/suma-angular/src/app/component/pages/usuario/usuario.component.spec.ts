@@ -39,6 +39,49 @@ describe('Portal del cliente - sincronización real con MySQL', () => {
     expect(component.productosDisponibles.length).toBe(3);
   });
 
+  it('busca clases reales por nombre, día, sala y entrenador sin inventar registros', () => {
+    const registros=[
+      {id_clase:1,nombre:'Yoga suave',descripcion:'Movilidad',dia_semana:'Lunes',
+        sala:'Salón A',entrenador:{nombres:'Ana',apellidos:'Flores'}},
+      {id_clase:2,nombre:'Spinning intenso',descripcion:'Cardio',dia_semana:'Miércoles',
+        sala:'Sala bicicletas',entrenador:{nombres:'Juan',apellidos:'Pérez'}},
+      {id_clase:3,nombre:'Circuito de fuerza',descripcion:'Pesas',dia_semana:'Viernes',
+        sala:'Sala fuerza',entrenador:{nombres:'Carlos',apellidos:'López'}}
+    ];
+    component.clases=registros;
+    component.busquedaClasesPortal='YOGA';
+    expect(component.clasesFiltradasPortal.map(c=>c.id_clase)).toEqual([1]);
+    component.busquedaClasesPortal='miercoles';
+    expect(component.clasesFiltradasPortal.map(c=>c.id_clase)).toEqual([2]);
+    component.busquedaClasesPortal='flores';
+    expect(component.clasesFiltradasPortal.map(c=>c.id_clase)).toEqual([1]);
+    component.busquedaClasesPortal='bicicletas';
+    expect(component.clasesFiltradasPortal.map(c=>c.id_clase)).toEqual([2]);
+    component.busquedaClasesPortal='inexistente';
+    expect(component.clasesFiltradasPortal).toEqual([]);
+    component.limpiarFiltrosClasesPortal();
+    expect(component.clasesFiltradasPortal).toHaveSize(3);
+    expect(component.clases).toBe(registros);
+  });
+
+  it('solo recomienda clases que coinciden con el objetivo real del cliente', () => {
+    component.clases=[
+      {id_clase:1,nombre:'Spinning',dia_semana:'Lunes'},
+      {id_clase:2,nombre:'Yoga',dia_semana:'Jueves'},
+      {id_clase:3,nombre:'Circuito funcional',dia_semana:'Viernes'}
+    ];
+    component.enfoqueInicioSeleccionado='Cardiovascular';
+    expect(component.clasesParaMiPortal).toBe(2);
+    component.soloClasesAfinObjetivo=true;
+    expect(component.clasesFiltradasPortal.map(c=>c.id_clase)).toEqual([1,3]);
+    component.busquedaClasesPortal='yoga';
+    expect(component.clasesFiltradasPortal).toEqual([]);
+    component.limpiarFiltrosClasesPortal();
+    expect(component.soloClasesAfinObjetivo).toBeFalse();
+    expect(component.busquedaClasesPortal).toBe('');
+    expect(component.clasesFiltradasPortal).toHaveSize(3);
+  });
+
   it('no muestra categorías ficticias cuando el catálogo todavía está vacío', () => {
     component.productosDisponibles=[];
     expect(component.categoriasProductoInicio).toEqual([]);
