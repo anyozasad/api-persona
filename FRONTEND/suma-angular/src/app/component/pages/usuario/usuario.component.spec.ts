@@ -858,9 +858,12 @@ describe('Portal del cliente - sincronización real con MySQL', () => {
     const fecha=new Date();
     fecha.setDate(fecha.getDate()+7);
     const proxima=[fecha.getFullYear(),String(fecha.getMonth()+1).padStart(2,'0'),String(fecha.getDate()).padStart(2,'0')].join('-');
+    const anterior=new Date();
+    anterior.setDate(anterior.getDate()+1);
+    const original=[anterior.getFullYear(),String(anterior.getMonth()+1).padStart(2,'0'),String(anterior.getDate()).padStart(2,'0')].join('-');
     const reserva={
       id_reserva:71,id_clase:3,estado:'Reservada',
-      fecha_clase:'2026-12-01',clase:{id_clase:3,nombre:'Yoga'}
+      fecha_clase:original,clase:{id_clase:3,nombre:'Yoga'}
     };
     api.disponibilidadClase.and.returnValue(of({
       id_clase:3,fechas:[{fecha:proxima,disponible:true,cupos_disponibles:4}]
