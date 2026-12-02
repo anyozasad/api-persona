@@ -716,3 +716,40 @@
   .member-page.wix-reference-interior *:before,
   .member-page.wix-reference-interior *:after{transition-duration:.01ms!important;animation-duration:.01ms!important}
 }
+/* Integración fina: una cabecera por módulo; nada duplicado. */
+.member-page.wix-reference-interior .member-page-context.mg-context-support{display:none!important}
+.member-page.wix-reference-interior .member-main>app-cliente-experiencia{
+  display:block;box-sizing:border-box;max-width:1280px;margin:0 auto!important;
+}
+/* El diálogo de un producto individual utiliza la misma identidad que el carrito. */
+.member-page.wix-reference-interior .mallqui-order-dialog{
+  background:var(--wix-surface)!important;
+  border:1px solid var(--wix-border)!important;
+  border-radius:8px!important;
+  color:#fff!important;
+}
+.member-page.wix-reference-interior .mallqui-order-heading{
+  border-bottom:1px solid var(--wix-border)!important;
+}
+.member-page.wix-reference-interior .mallqui-order-product,
+.member-page.wix-reference-interior .mallqui-order-total{
+  border-color:var(--wix-border)!important;
+  background:#372c40!important;
+}
+.member-page.wix-reference-interior .mallqui-order-quantity button{
+  background:#4a394e!important;color:#fff!important;
+  border-color:#8c7291!important;
+}
+.member-page.wix-reference-interior .mallqui-order-confirm{
+  background:var(--wix-accent)!important;color:#281e28!important;
+  border-color:var(--wix-accent)!important;border-radius:4px!important;
+}
+.member-page.wix-reference-interior .mallqui-order-cancel{
+  border-color:#a5839d!important;color:#fff!important;
+  background:transparent!important;border-radius:4px!important;
+}
+.member-page.wix-reference-interior .mg-cart-dialog .mallqui-order-heading>button{
+  color:#fff!important;background:transparent!important;
+}
+/* La zona de checkout se ancla debajo de la navegación interna. */
+.member-page.wix-reference-interior #paso-pago-membresia{scroll-margin-top:125px}
