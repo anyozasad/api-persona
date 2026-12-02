@@ -1088,3 +1088,51 @@
     transition-duration:.01ms!important;animation-duration:.01ms!important;
   }
 }
+
+
+/* MALLQUI GYM | FONDO NEGRO GLOBAL SOLO PARA PANTALLAS INTERNAS | 2026-12
+   Petición del socio: mantener íntegramente el diseño actual y únicamente
+   cambiar el fondo de las pantallas de usuario a negro.
+   No altera botones, barras, cabeceras, tarjetas, imágenes ni formularios.
+   La portada Inicio queda expresamente fuera mediante mg-black-interiors. */
+.member-page.mg-black-interiors {
+  background-color:#000!important;
+}
+.member-page.mg-black-interiors .member-main {
+  background-color:#000!important;
+  background-image:none!important;
+}
+/* Wix usa variables de página para Productos, Membresía, Ayuda y Agenda.
+   Solo se sustituyen los fondos de página, no colores de tarjetas o botones. */
+.member-page.mg-black-interiors.wix-reference-interior {
+  --wix-bg:#000;
+  --wix-page:#000;
+  background-color:#000!important;
+}
+.member-page.mg-black-interiors.wix-reference-interior .member-main {
+  background:#000!important;
+}
+/* Lienzo exterior de cada módulo (el estilo de sus elementos internos sigue igual). */
+.member-page.mg-black-interiors .member-main > section.member-module,
+.member-page.mg-black-interiors .member-main > section.member-shop-page,
+.member-page.mg-black-interiors .member-main > section.membership-real-module,
+.member-page.mg-black-interiors .member-main > section.member-dashboard:not(.mallqui-apex-home),
+.member-page.mg-black-interiors .member-main > section.classes-live-page,
+.member-page.mg-black-interiors .member-main > section.mg-routines-page,
+.member-page.mg-black-interiors .member-main > section.module-training-v34 {
+  background-color:#000!important;
+  background-image:none!important;
+}
+.member-page.mg-black-interiors .member-main > app-cliente-experiencia,
+.member-page.mg-black-interiors .member-main > app-pedidos-cliente {
+  background-color:#000!important;
+}
+.member-page.mg-black-interiors app-cliente-experiencia > .client-extra-shell,
+.member-page.mg-black-interiors app-pedidos-cliente .mg-orders {
+  background-color:#000!important;
+}
+/* Queda negro el espacio exterior de los contenidos sin convertir tarjetas
+   ni paneles de acciones a negro: conservan la misma jerarquía visual. */
+.member-page.mg-black-interiors .member-main > section.member-module:has(.profile-layout) {
+  background-color:#000!important;
+}
