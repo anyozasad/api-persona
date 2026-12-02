@@ -520,7 +520,8 @@ import {
                 <label for="mg-product-search">¿Qué producto necesitas?</label>
                 <input id="mg-product-search" type="search" name="busquedaProducto"
                   [(ngModel)]="busquedaProducto" placeholder="Busca por nombre o categoría..." autocomplete="off">
-                <div class="mg-shop-utility" aria-label="Preferencias del catálogo">
+              </div>
+              <div class="mg-shop-utility" aria-label="Preferencias del catálogo">
                   <label class="mg-shop-stock-only">
                     <input type="checkbox" [(ngModel)]="soloProductosConStock" name="soloStockCliente">
                     <span>Solo disponibles</span>
@@ -536,7 +537,6 @@ import {
                   <span class="mg-shop-result-count" role="status">{{productosInicioVisibles.length}} de {{productosDisponibles.length}} productos</span>
                   <button type="button" class="mg-shop-reset" *ngIf="busquedaProducto || categoriaProductoSeleccionada!=='Todas' || soloProductosConStock || ordenarProductosCliente!=='disponibilidad'"
                     (click)="limpiarFiltrosProductosCliente()">Restablecer filtros</button>
-                </div>
               </div>
               <div class="mg-shop-categories" role="group" aria-label="Filtrar productos por categoría" *ngIf="categoriasProductoInicio.length > 1">
                 <button type="button" [class.active]="categoriaProductoSeleccionada==='Todas'"
@@ -880,55 +880,11 @@ import {
               </button>
             </div>
 
-            <div class="training-profile-cards">
-              <article>
-                <small>OBJETIVO</small>
-                <b>{{enfoqueInicioSeleccionado || 'Cardiovascular'}}</b>
-                <p>Objetivo guardado en tu cuenta.</p>
-              </article>
-              <article>
-                <small>TIPO DE ENTRENAMIENTO</small>
-                <b>{{guiaEnfoqueInicio.tipo}}</b>
-                <p>Clasificación general de la sesión.</p>
-              </article>
-              <article>
-                <small>CLASE DE SESIÓN</small>
-                <b>{{guiaEnfoqueInicio.clase}}</b>
-                <p>{{guiaEnfoqueInicio.descripcion}}</p>
-              </article>
-              <article>
-                <small>NIVEL</small>
-                <b>{{nivelEntrenamiento}}</b>
-                <p *ngIf="nivelEntrenamiento==='Principiante'">Inicio con técnica, adaptación y supervisión del personal.</p>
-                <p *ngIf="nivelEntrenamiento==='Intermedio'">Para usuarios con experiencia previa y técnica estable.</p>
-                <p *ngIf="nivelEntrenamiento==='Avanzado'">Debe ajustarse con el entrenador según experiencia y rutina registrada.</p>
-              </article>
-            </div>
-
-            <div class="training-exercise-preview">
-              <div class="training-exercise-preview-title">
-                <div>
-                  <small>EJERCICIOS DE REFERENCIA</small>
-                  <h3>Ejemplos para esta clase de entrenamiento</h3>
-                </div>
-                <b>{{guiaEnfoqueInicio.ejercicios.length}} ejercicios</b>
-              </div>
-              <div class="training-exercise-preview-list">
-                <div class="training-reference-exercise"
-                     *ngFor="let ejercicio of guiaEnfoqueInicio.ejercicios; let i=index">
-                  <div class="training-reference-photo">
-                    <img [src]="imagenEjercicioReferencia(ejercicio)"
-                         [alt]="ejercicio"
-                         loading="lazy"
-                         (error)="imagenReferenciaFallback($event)">
-                    <span>{{i+1}}</span>
-                  </div>
-                  <div class="training-reference-copy">
-                    <b>{{ejercicio}}</b>
-                    <small>Ejercicio real de referencia. El entrenador define series, repeticiones, carga y descanso.</small>
-                  </div>
-                </div>
-              </div>
+            <div class="mg-training-profile-summary" role="status" aria-live="polite">
+              <span>DATOS PARA TU ENTRENADOR</span>
+              <p><strong>Objetivo:</strong> {{enfoqueInicioSeleccionado}} <b aria-hidden="true">·</b>
+                 <strong>Nivel:</strong> {{nivelEntrenamiento}}</p>
+              <small>Se utilizarán para preparar tu rutina. Solo aparecerán ejercicios cuando el entrenador asigne un plan real a tu cuenta.</small>
             </div>
 
             <div class="training-profile-actions">
@@ -949,62 +905,6 @@ import {
             <p class="training-profile-note">
               Esta guía no reemplaza la rutina asignada por el entrenador. Cuando el personal registre tu plan, la sección Entrenar mostrará los ejercicios reales, sus series, repeticiones, carga y descansos.
             </p>
-          </details>
-
-          <details *ngIf="membresiaActual && !sesionCasaActiva && !sesionCasaTerminada" class="membership-unlocked-panel member-extra-details">
-            <summary><span><i aria-hidden="true">02</i> Mi membresía y acceso</span><small>Credencial, pagos y asistencias</small></summary>
-            <div class="membership-unlocked-head">
-              <div>
-                <small>MEMBRESÍA HABILITADA</small>
-                <h2>Tu acceso al gimnasio ya está activo</h2>
-                <p>Ahora puedes usar las funciones de tu cuenta aunque todavía estés esperando que el personal registre una rutina.</p>
-              </div>
-              <span>{{diasRestantesMembresia}} días restantes</span>
-            </div>
-
-            <div class="membership-unlocked-summary">
-              <article><small>MEMBRESÍA</small><b>{{nombreMembresiaVisible(membresiaActual)}}</b><p>{{fechaCortaPortal(membresiaActual.fecha_inicio)}} → {{fechaCortaPortal(membresiaActual.fecha_fin)}}</p></article>
-              <article><small>ÚLTIMO PAGO</small><b>{{ultimoPagoCompletado ? ('S/ '+(ultimoPagoCompletado.monto | number:'1.2-2')) : 'Sin pago reciente'}}</b><p>{{ultimoPagoCompletado ? (ultimoPagoCompletado.metodo_pago+' · Op. '+(ultimoPagoCompletado.numero_operacion || '-')) : 'Consulta tu historial en Membresía'}}</p></article>
-              <article><small>RUTINA</small><b>{{tieneRutinaAsignadaGym ? rutinaActual?.nombre_rutina : 'Pendiente del personal'}}</b><p>{{tieneRutinaAsignadaGym ? (ejerciciosCasaActuales.length+' ejercicios registrados') : 'Puedes solicitarla desde aquí'}}</p></article>
-              <article><small>ACCESO</small><b>Credencial habilitada</b><p>Usa tu código de barras en recepción.</p></article>
-            </div>
-
-            <div class="membership-unlocked-actions">
-              <button type="button" (click)="abrirModulo('club')"><span>▥</span><b>Credencial de acceso</b><small>Mostrar código de barras</small></button>
-              <button type="button" (click)="ultimoPagoCompletado ? comprobante(ultimoPagoCompletado) : abrirModulo('pagos')"><span>▤</span><b>Mi comprobante</b><small>Ver último comprobante</small></button>
-              <button type="button" (click)="abrirModulo('clases')"><span>▣</span><b>Clases</b><small>Ver horarios y reservar</small></button>
-              <button type="button" (click)="abrirModulo('asistencias')"><span>✓</span><b>Asistencias</b><small>Entradas y salidas</small></button>
-              <button type="button" (click)="tieneRutinaAsignadaGym ? abrirModulo('rutinas') : (solicitudRutinaPendiente ? abrirModulo('soporte') : mostrarFormularioRutina())" [disabled]="procesandoSolicitudRutina"><span>🏋</span><b>{{tieneRutinaAsignadaGym ? 'Mi rutina' : (solicitudRutinaPendiente ? 'Ver solicitud' : 'Preparar rutina')}}</b><small>{{tieneRutinaAsignadaGym ? 'Ver ejercicios' : 'Enviar solicitud al personal'}}</small></button>
-              <button type="button" (click)="abrirModulo('perfil')"><span>♙</span><b>Mi perfil</b><small>Datos de la cuenta</small></button>
-            </div>
-
-            <div class="membership-upcoming-card" *ngIf="membresiaProxima">
-              <span>PRÓXIMA MEMBRESÍA PROGRAMADA</span>
-              <b>{{nombreMembresiaVisible(membresiaProxima)}}</b>
-              <p>Comienza el {{fechaCortaPortal(membresiaProxima.fecha_inicio)}} y termina el {{fechaCortaPortal(membresiaProxima.fecha_fin)}}.</p>
-            </div>
-          </details>
-
-          <details class="member-extra-details train-more-steps" *ngIf="!sesionCasaActiva && !sesionCasaTerminada">
-            <summary><span><i aria-hidden="true">03</i> Mi progreso y otras opciones</span><small>Asistencias, seguimiento e historial</small></summary>
-            <section class="gym-session-flow">
-            <button type="button" (click)="abrirModulo('asistencias')">
-              <span>1</span>
-              <div><small>INGRESO</small><b>Asistencia</b><p>Consulta tus entradas y salidas registradas en recepción.</p></div>
-            </button>
-            <button type="button" (click)="irDetalleEntrenamiento()">
-              <span>2</span>
-              <div><small>PREPARACIÓN</small><b>Guía de la sesión</b><p>Revisa ejercicios, descansos e indicaciones antes de comenzar.</p></div>
-            </button>
-            <button type="button" (click)="tieneRutinaAsignadaGym ? abrirModulo('rutinas') : (solicitudRutinaPendiente ? abrirModulo('soporte') : mostrarFormularioRutina())">
-              <span>3</span>
-              <div><small>RUTINA EN SALA</small><b>Máquinas y pesas</b><p>{{tieneRutinaAsignadaGym ? 'Ver ejercicios asignados' : 'Solicitar rutina al personal'}}</p></div>
-            </button>
-            <button type="button" (click)="abrirModulo('progreso')">
-              <span>4</span>
-              <div><small>CIERRE</small><b>Progreso e historial</b><p>Consulta las sesiones y actividades que ya fueron guardadas.</p></div>
-            </button>
-            </section>
           </details>
 
           <div *ngIf="errorCasa" class="home-training-alert">{{errorCasa}}</div>
