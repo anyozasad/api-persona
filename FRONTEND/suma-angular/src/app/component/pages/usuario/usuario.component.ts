@@ -21,7 +21,7 @@ import {
   selector: 'app-usuario',
   standalone: true,
   imports: [CommonModule, FormsModule, ClienteExperienciaComponent, ClienteHerramientasComponent, PedidosClienteComponent],
-  styleUrls: ['../mallqui-member.css', '../ui-readable.css', './usuario-productos.css', './usuario-clases.css', './usuario-perfil.css', './usuario-ux-claro.css', './usuario-ux-final.css', './usuario-ux-compacto.css', './usuario-rojo-ux.css', './usuario-paleta-carbon.css', './usuario-entrenamiento-profesional.css', './usuario-experiencia-final.css', './usuario-rutinas-claro.css', './usuario-interiores-premium.css', './usuario-cuenta-wix.css'],
+  styleUrls: ['../mallqui-member.css', '../ui-readable.css', './usuario-productos.css', './usuario-clases.css', './usuario-perfil.css', './usuario-ux-claro.css', './usuario-ux-final.css', './usuario-ux-compacto.css', './usuario-rojo-ux.css', './usuario-paleta-carbon.css', './usuario-entrenamiento-profesional.css', './usuario-experiencia-final.css', './usuario-rutinas-claro.css', './usuario-interiores-premium.css'],
   encapsulation: ViewEncapsulation.None,
   template: `
     <div class="member-page">
@@ -38,7 +38,7 @@ import {
             <button type="button" [class.active]="moduloActivo==='rutinas'" (click)="abrirModulo('rutinas')">Mis rutinas</button>
             <button type="button" [class.active]="moduloActivo==='clases' || moduloActivo==='reservas' || moduloActivo==='calendario'" (click)="abrirModulo('clases')">Clases</button>
             <button type="button" [class.active]="moduloActivo==='pagos'" (click)="abrirModulo('pagos')">Membresía</button>
-            <button type="button" [class.active]="moduloActivo==='productos'" (click)="abrirModulo('productos')">Productos</button>
+            <button type="button" [class.active]="moduloActivo==='productos' || moduloActivo==='pedidos'" (click)="abrirModulo('productos')">Productos</button>
             <button type="button" [class.active]="moduloActivo==='soporte'" (click)="abrirModulo('soporte')">Ayuda</button>
           </nav>
 
@@ -141,12 +141,6 @@ import {
           </button>
         </div>
         <div *ngIf="toast" class="member-toast member-toast-success"><span aria-hidden="true">✓</span><b>{{toast}}</b></div>
-        <nav *ngIf="['pagos','reservas','perfil','pedidos'].includes(moduloActivo)" class="mg-account-tabs" aria-label="Apartados de mi cuenta">
-          <button type="button" [class.active]="moduloActivo==='pagos'" [attr.aria-current]="moduloActivo==='pagos' ? 'page' : null" (click)="abrirModulo('pagos')">Mis suscripciones</button>
-          <button type="button" [class.active]="moduloActivo==='reservas'" [attr.aria-current]="moduloActivo==='reservas' ? 'page' : null" (click)="abrirModulo('reservas')">Mis reservas</button>
-          <button type="button" [class.active]="moduloActivo==='perfil'" [attr.aria-current]="moduloActivo==='perfil' ? 'page' : null" (click)="abrirModulo('perfil')">Ajustes de la cuenta</button>
-          <button type="button" [class.active]="moduloActivo==='pedidos'" [attr.aria-current]="moduloActivo==='pedidos' ? 'page' : null" (click)="abrirModulo('pedidos')">Mis pedidos</button>
-        </nav>
         <!-- Diálogo fuera de las tarjetas animadas para evitar que se corte en la parte superior. -->
         <section *ngIf="reservaCancelacionPendiente" class="mg-booking-overlay"
           role="presentation" (keydown.escape)="cerrarCancelacionReserva()">
@@ -248,7 +242,7 @@ import {
                 </div>
               </section>
 
-        <section *ngIf="!['inicio','casa','rutinas','clases','progreso','reservas','pagos','avisos','productos','bienestar'].includes(moduloActivo)" class="member-page-context" [class.mg-context-support]="moduloActivo==='soporte'">
+        <section *ngIf="!['inicio','casa','rutinas','clases','progreso','reservas','pagos','avisos','productos','pedidos','bienestar'].includes(moduloActivo)" class="member-page-context" [class.mg-context-support]="moduloActivo==='soporte'">
           <div>
             <span>MI ESPACIO · MALLQUI GYM</span>
             <h2>{{tituloModuloActual}}</h2>
@@ -449,7 +443,7 @@ import {
     <img src="assets/mallqui/mallqui-referencia-gym-equipos-4k.webp" alt="" loading="lazy">
     <span>Tu esfuerzo merece buenos accesorios.</span>
   </div>
-  <button type="button" class="mg-shop-return" (click)="abrirModulo('inicio')">← Inicio</button>
+  <button type="button" class="mg-shop-return" (click)="abrirModulo('pedidos')" aria-label="Ver los pedidos que hice en el gimnasio">Mis pedidos →</button>
 </header>
             <section class="mallqui-products-home" [class.order-open]="!!pedidoProducto">
               <header class="mallqui-products-home-head">
