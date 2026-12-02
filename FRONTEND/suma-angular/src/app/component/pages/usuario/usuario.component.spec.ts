@@ -133,6 +133,22 @@ describe('Portal del cliente - sincronización real con MySQL', () => {
     });
   });
 
+  it('al volver de Clases a Mis reservas muestra las próximas y no un filtro antiguo', () => {
+    const router={navigate:jasmine.createSpy('navigate').and.returnValue(Promise.resolve(true))} as any;
+    const route={snapshot:{queryParamMap:{get:()=>null}}} as any;
+    const c=new UsuarioComponent(api as any,{} as any,router,route);
+    c.moduloActivo='clases';
+    c.filtroReservasPortal='historial';
+    spyOn(window,'scrollTo').and.stub();
+    spyOn(c,'sincronizarDatosCliente').and.stub();
+    c.abrirModulo('reservas');
+    expect(c.moduloActivo).toBe('reservas');
+    expect(c.filtroReservasPortal).toBe('proximas');
+    c.filtroReservasPortal='historial';
+    c.abrirModulo('reservas');
+    expect(c.filtroReservasPortal).toBe('historial');
+  });
+
   it('al restaurar historial no crea nuevas entradas en el navegador', () => {
     const router={navigate:jasmine.createSpy('navigate')} as any;
     const route={snapshot:{queryParamMap:{get:()=>null}}} as any;
