@@ -1765,7 +1765,7 @@ import {
               <div class="card-title-block">
                 <span>COMPRA DE MEMBRESÍA</span>
                 <h2>Paso 2 · Personalización del plan y pago</h2>
-                <p>Ingresa los datos de pago del plan elegido. Después podrás revisar tu comprobante en Mis pagos.</p>
+                <p>Ingresa la información de tu pago. Recepción verificará el abono antes de activar tu plan; el comprobante aparecerá una vez confirmado.</p>
               </div>
 
               <div class="membership-selected-summary" *ngIf="planPagoSeleccionado; else seleccionaPlanPago">
@@ -1848,7 +1848,7 @@ import {
                 <button class="member-form-submit"
                         type="submit"
                         [disabled]="procesandoCompra || !planPagoSeleccionado || (pagoForm.metodo_pago!=='Efectivo' && !pagoForm.numero_operacion.trim())">
-                  {{procesandoCompra ? 'Procesando...' : (pagoForm.metodo_pago==='Efectivo' ? 'Registrar pago en recepción' : (membresiaActual ? 'Renovar y generar boleta' : 'Comprar y generar boleta'))}}
+                  {{procesandoCompra ? 'Enviando solicitud...' : (pagoForm.metodo_pago==='Efectivo' ? 'Solicitar pago en recepción' : 'Enviar pago para verificación')}}
                   <span>→</span>
                 </button>
 
@@ -1856,9 +1856,9 @@ import {
                   <span>✓</span>
                   <div>
                     <ng-container *ngIf="pagoForm.metodo_pago!=='Efectivo'; else pagoEfectivoInfo">
-                      Al confirmar, el sistema registra el pago como <b>Completado</b>,
-                      activa o programa la membresía y genera la boleta automáticamente.
-                      <strong>No necesita aprobación del dashboard.</strong>
+                      El número de operación no confirma que se recibió el dinero.
+                      Recepción verificará el abono real y, si corresponde, activará o programará tu membresía.
+                      <strong>La boleta aparecerá después de confirmar el pago.</strong>
                     </ng-container>
                     <ng-template #pagoEfectivoInfo>
                       El pago en <b>Efectivo</b> queda pendiente hasta que recepción confirme el dinero.
@@ -1906,8 +1906,8 @@ import {
                   <button *ngIf="p.estado_pago==='Pendiente' && p.metodo_pago!=='Efectivo'"
                           type="button"
                           class="payment-cancel"
-                          (click)="usarPagoPendiente(p)">
-                    Completar compra
+                          (click)="sincronizarDatosCliente(false)">
+                    Actualizar estado
                   </button>
                   <button *ngIf="p.estado_pago==='Pendiente' && p.metodo_pago==='Efectivo'"
                           type="button"
@@ -3270,16 +3270,16 @@ export class UsuarioComponent implements OnInit, OnDestroy {
 
   get instruccionMetodoPago():string{
     const metodo=String(this.pagoForm?.metodo_pago||'Yape');
+    if(metodo==='Efectivo'){
+      return 'Paga en recepción. La solicitud permanecerá pendiente hasta que el personal confirme el efectivo recibido.';
+    }
     if(metodo==='Yape' || metodo==='Plin'){
-      return 'Realiza el pago por el monto exacto y registra el número de operación.';
+      return 'Registra el número real de operación. El personal verificará el abono antes de activar tu plan.';
     }
     if(metodo==='Transferencia'){
-      return 'Realiza la transferencia por el monto exacto y registra el código de operación.';
+      return 'Registra el código de tu transferencia. Recepción comprobará el ingreso antes de activar tu plan.';
     }
-    if(metodo==='Efectivo'){
-      return 'Paga en recepción. La membresía se activará cuando el administrador confirme el efectivo.';
-    }
-    return 'Registra el número de operación o comprobante entregado al realizar el pago.';
+    return 'Ingresa la referencia real de la operación. Esto NO realiza un cobro ni confirma automáticamente el pago.';
   }
 
   get siguientePasoModulo():string{
