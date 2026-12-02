@@ -1372,26 +1372,31 @@ import {
             </header>
 
             <div class="mg-class-finder" *ngIf="clases.length">
-              <div class="mg-class-finder-copy"><span>ENCUENTRA TU HORARIO</span><b>¿Qué clase quieres reservar?</b><small>Busca por nombre, entrenador, sala o día.</small></div>
+              <div class="mg-class-finder-copy"><span>RESERVA EN DOS PASOS</span><b>Encuentra la clase ideal</b><small>Busca una clase, revisa el horario y confirma.</small></div>
               <label for="mg-class-search">
                 <span class="mg-class-search-icon" aria-hidden="true">⌕</span>
                 <input id="mg-class-search" type="search" name="buscarClasePortal"
                   [(ngModel)]="busquedaClasesPortal" autocomplete="off"
                   placeholder="Ej.: funcional, lunes, yoga..." aria-label="Buscar clases del gimnasio">
               </label>
-              <label class="mg-class-time-filter" for="mg-class-time">Horario
-                <select id="mg-class-time" [(ngModel)]="horarioClasesPortal" name="horarioClasesPortal">
-                  <option value="todos">Cualquier hora</option>
-                  <option value="manana">Mañana · antes de las 12</option>
-                  <option value="tarde">Tarde · 12 a 18</option>
-                  <option value="noche">Noche · desde las 18</option>
-                </select>
-              </label>
-              <button *ngIf="clasesParaMiPortal" type="button" class="mg-class-only-match"
-                [class.active]="soloClasesAfinObjetivo" [attr.aria-pressed]="soloClasesAfinObjetivo"
-                (click)="soloClasesAfinObjetivo=!soloClasesAfinObjetivo">
-                <span aria-hidden="true">✦</span> Para mi objetivo <b>{{clasesParaMiPortal}}</b>
-              </button>
+              <details class="mg-class-more" aria-label="Opciones de filtro">
+                <summary>Filtrar horarios <span aria-hidden="true">⌄</span><b *ngIf="horarioClasesPortal!=='todos' || soloClasesAfinObjetivo" class="mg-filters-applied">Activo</b></summary>
+                <div class="mg-class-more-body">
+                  <label class="mg-class-time-filter" for="mg-class-time">Horario que prefieres
+                    <select id="mg-class-time" [(ngModel)]="horarioClasesPortal" name="horarioClasesPortal">
+                      <option value="todos">Cualquier hora</option>
+                      <option value="manana">Mañana · antes de las 12</option>
+                      <option value="tarde">Tarde · 12 a 18</option>
+                      <option value="noche">Noche · desde las 18</option>
+                    </select>
+                  </label>
+                  <button *ngIf="clasesParaMiPortal" type="button" class="mg-class-only-match"
+                    [class.active]="soloClasesAfinObjetivo" [attr.aria-pressed]="soloClasesAfinObjetivo"
+                    (click)="soloClasesAfinObjetivo=!soloClasesAfinObjetivo">
+                    <span aria-hidden="true">✦</span> Solo para mi objetivo <b>{{clasesParaMiPortal}}</b>
+                  </button>
+                </div>
+              </details>
             </div>
             <div class="mg-class-results-info" role="status" *ngIf="clases.length">
               <span><b>{{clasesFiltradasPortal.length}}</b> {{clasesFiltradasPortal.length===1 ? 'clase encontrada' : 'clases encontradas'}} de {{clases.length}} registradas</span>
