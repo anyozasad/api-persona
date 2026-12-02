@@ -21,10 +21,10 @@ import {
   selector: 'app-usuario',
   standalone: true,
   imports: [CommonModule, FormsModule, ClienteExperienciaComponent, ClienteHerramientasComponent, PedidosClienteComponent],
-  styleUrls: ['../mallqui-member.css', '../ui-readable.css', './usuario-productos.css', './usuario-clases.css', './usuario-perfil.css', './usuario-ux-claro.css', './usuario-ux-final.css', './usuario-ux-compacto.css', './usuario-rojo-ux.css', './usuario-paleta-carbon.css', './usuario-entrenamiento-profesional.css', './usuario-experiencia-final.css', './usuario-rutinas-claro.css', './usuario-interiores-premium.css'],
+  styleUrls: ['../mallqui-member.css', '../ui-readable.css', './usuario-productos.css', './usuario-clases.css', './usuario-perfil.css', './usuario-ux-claro.css', './usuario-ux-final.css', './usuario-ux-compacto.css', './usuario-rojo-ux.css', './usuario-paleta-carbon.css', './usuario-entrenamiento-profesional.css', './usuario-experiencia-final.css', './usuario-rutinas-claro.css', './usuario-interiores-premium.css', './usuario-wix-refinado.css'],
   encapsulation: ViewEncapsulation.None,
   template: `
-    <div class="member-page">
+    <div class="member-page" [class.wix-reference-interior]="['productos','pagos','soporte','calendario'].includes(moduloActivo)">
       <header class="member-topbar mallqui-apex-header member-enter-down">
         <div class="mallqui-apex-nav">
           <button type="button" class="mallqui-apex-brand" (click)="abrirModulo('inicio')" aria-label="Ir al inicio de Mallqui Gym">
@@ -621,7 +621,12 @@ import {
     <img src="assets/mallqui/mallqui-referencia-gym-equipos-4k.webp" alt="" loading="lazy">
     <span>Tu esfuerzo merece buenos accesorios.</span>
   </div>
-  <button type="button" class="mg-shop-return" (click)="abrirModulo('pedidos')" aria-label="Ver los pedidos que hice en el gimnasio">Mis pedidos →</button>
+  <div class="wix-shop-header-actions">
+    <button type="button" class="mg-shop-cart-access" (click)="abrirCarritoProductos()" [attr.aria-label]="'Revisar carrito, '+carritoCantidadTotal+' productos'">
+      Mi carrito <b>{{carritoCantidadTotal}}</b>
+    </button>
+    <button type="button" class="mg-shop-return" (click)="abrirModulo('pedidos')" aria-label="Ver los pedidos que hice en el gimnasio">Mis pedidos →</button>
+  </div>
 </header>
             <section class="mallqui-products-home" [class.order-open]="!!pedidoProducto">
               <header class="mallqui-products-home-head">
@@ -1758,6 +1763,11 @@ import {
         </section>
 
         <section *ngIf="moduloActivo==='pagos'" class="member-module membership-real-module member-enter-up">
+          <nav class="wix-membership-tabs" aria-label="Secciones de mi membresía">
+            <button type="button" (click)="irSeccionMembresia('membresia-actual')">Mis suscripciones</button>
+            <button type="button" (click)="irSeccionMembresia('membresia-planes')">Planes y precios</button>
+            <button type="button" (click)="irSeccionMembresia('membresia-historial')">Mis pagos y boletas</button>
+          </nav>
           <div class="member-module-hero hero-photo hero-photo-pagos">
             <div>
               <span>MEMBRESÍA</span>
@@ -1770,7 +1780,7 @@ import {
             <div class="module-hero-icon">▤</div>
           </div>
 
-          <section class="membership-current-status">
+          <section class="membership-current-status" id="membresia-actual">
             <article class="membership-current-card" [class.inactive]="!membresiaActual">
               <div class="membership-current-icon">{{membresiaActual ? '✓' : '!'}}</div>
               <div class="membership-current-copy">
@@ -1824,7 +1834,7 @@ import {
             </details>
           </section>
 
-          <section class="membership-plan-section">
+          <section class="membership-plan-section" id="membresia-planes">
             <div class="membership-section-head">
               <div>
                 <span>MENSUALIDADES Y PROMOCIONES</span>
@@ -2002,7 +2012,7 @@ import {
               </form>
             </article>
 
-            <article class="member-module-card membership-payment-history-card">
+            <article class="member-module-card membership-payment-history-card" id="membresia-historial">
               <div class="card-title-block">
                 <span>HISTORIAL REAL</span>
                 <h2>Comprobantes e historial de pagos</h2>
@@ -2202,7 +2212,7 @@ import {
           *ngIf="['clases','reservas','asistencias','pagos','perfil'].includes(moduloActivo)">
           <summary>
             <span class="member-tools-summary-icon" aria-hidden="true">+</span>
-            <span><b>Herramientas adicionales</b><small>Filtros, consultas y exportación de tus registros</small></span>
+            <span><b>{{moduloActivo==='pagos' ? 'Filtros y exportación de pagos' : 'Herramientas adicionales'}}</b><small>{{moduloActivo==='pagos' ? 'Consulta o descarga tus movimientos cuando lo necesites' : 'Filtros, consultas y exportación de tus registros'}}</small></span>
             <span class="member-tools-summary-action">Mostrar opciones</span>
           </summary>
         <app-cliente-herramientas
@@ -4814,6 +4824,12 @@ export class UsuarioComponent implements OnInit, OnDestroy {
         this.error='No se pudo recuperar tu información guardada: '+this.errorApi(e);
       }
     });
+  }
+
+  irSeccionMembresia(id:string):void{
+    const permitidas=['membresia-actual','membresia-planes','membresia-historial'];
+    if(!permitidas.includes(id) || this.moduloActivo!=='pagos')return;
+    document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'});
   }
 
   guardarPerfil(){
