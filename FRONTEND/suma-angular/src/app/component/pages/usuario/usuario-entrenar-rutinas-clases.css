@@ -422,3 +422,130 @@
     grid-template-columns:1fr!important;min-width:0!important;width:min(80vw,340px)!important;
   }
 }
+
+
+
+/* MALLQUI GYM · continuidad de interiores Wix: perfil, avisos y herramientas.
+   Sólo componentes internos del socio, sin afectar portada ni topbar. */
+.member-page .member-tools-disclosure{
+  border-radius:16px!important;border:1px solid #445869!important;
+  background:#142431!important;overflow:hidden!important;
+  box-shadow:0 12px 32px #00000027!important;
+}
+.member-page .member-tools-disclosure>summary{
+  display:flex!important;align-items:center!important;
+  gap:16px!important;min-height:72px!important;
+  padding:16px 19px!important;color:#fff!important;
+}
+.member-page .member-tools-disclosure[open]>summary{
+  border-bottom:1px solid #425769!important;
+}
+.member-page .member-tools-disclosure>summary:hover{
+  background:#1c3240!important;
+}
+.member-page .member-tools-disclosure .member-tools-summary-icon{
+  display:grid!important;place-items:center!important;
+  flex:0 0 39px!important;width:39px!important;height:39px!important;
+  border:1px solid #ff8294!important;border-radius:11px!important;
+  background:#ec455e!important;color:#fff!important;
+  font-size:22px!important;font-weight:600!important;
+}
+.member-page .member-tools-disclosure>summary b{
+  color:#fff!important;font-size:16px!important;line-height:1.3!important;
+}
+.member-page .member-tools-disclosure>summary small{
+  color:#c1ced9!important;font-size:12px!important;line-height:1.45!important;
+}
+.member-page .member-tools-disclosure .member-tools-summary-action{
+  margin-left:auto!important;color:#ffd7df!important;
+  font-size:12px!important;font-weight:750!important;white-space:nowrap!important;
+}
+/* Perfil: el resumen lateral se ajusta al contenido, no deja una columna vacía. */
+.member-page .member-module:has(.profile-layout) .profile-layout{
+  align-items:start!important;gap:20px!important;
+}
+.member-page .member-module:has(.profile-layout) .profile-summary-card{
+  align-self:start!important;height:auto!important;min-height:0!important;
+}
+.member-page .member-module:has(.profile-layout) .profile-edit-card{
+  min-width:0!important;height:auto!important;
+  border-radius:18px!important;
+}
+.member-page .member-module:has(.profile-layout) .profile-form-grid{
+  gap:16px!important;
+}
+.member-page .member-module:has(.profile-layout) .profile-form-grid :is(input,select){
+  min-height:48px!important;border-radius:10px!important;
+}
+.member-page .member-module:has(.profile-layout) .mg-profile-save-bar{
+  gap:15px!important;border-radius:12px!important;
+}
+.member-page .member-module:has(.profile-layout) .mg-profile-save-bar button:disabled{
+  cursor:not-allowed!important;opacity:.65!important;
+}
+/* Seguridad: dos tarjetas equivalentes con acciones distinguibles. */
+.member-page .mg-profile-security>.profile-security-grid{
+  align-items:stretch!important;gap:18px!important;
+}
+.member-page .mg-profile-security>.profile-security-grid>.member-module-card{
+  background:#1b2d3c!important;border:1px solid #415b6b!important;
+  border-radius:16px!important;
+}
+.member-page .mg-profile-security .member-form input{
+  min-height:48px!important;background:#0e1d2b!important;
+  border:1px solid #51677a!important;color:#fff!important;
+  border-radius:10px!important;
+}
+.member-page .mg-profile-security .member-form button[type=submit]{
+  min-height:49px!important;color:#fff!important;
+  background:#ed465f!important;border:1px solid #fa7588!important;
+  border-radius:11px!important;text-shadow:none!important;
+}
+.member-page .mg-profile-security .member-form button[type=submit]:hover:not(:disabled){
+  background:#d52e4b!important;
+}
+.member-page .mg-profile-security :is(button,input):focus-visible{
+  outline:3px solid #ff9baa!important;outline-offset:3px!important;
+}
+/* Notificaciones: lectura rápida, menos espacio muerto y estado no leído claro. */
+.member-page app-cliente-experiencia .client-extra-hero.notices-hero{
+  min-height:198px!important;padding:clamp(24px,3vw,42px)!important;
+  border:1px solid #3b5364!important;border-radius:18px!important;
+  background:radial-gradient(circle at 85% 0%,#e7465c1b,transparent 42%),#172b37!important;
+}
+.member-page app-cliente-experiencia .client-extra-hero.notices-hero h1{
+  font-size:clamp(32px,3.5vw,50px)!important;color:#fff!important;
+}
+.member-page app-cliente-experiencia .client-notice-list{
+  display:grid!important;gap:13px!important;
+  margin-top:20px!important;padding-bottom:26px!important;
+}
+.member-page app-cliente-experiencia .client-notice-list>article{
+  border:1px solid #3c5362!important;border-radius:15px!important;
+  background:#1a2d38!important;min-height:104px!important;
+  padding:20px!important;
+}
+.member-page app-cliente-experiencia .client-notice-list>article.unread{
+  border-left:4px solid #ff617b!important;
+  background:#1c343c!important;
+}
+.member-page app-cliente-experiencia .client-notice-list>article :is(h3,p){color:#f2f6fa!important}
+.member-page app-cliente-experiencia .client-notice-list>article small{color:#b9cbd6!important}
+.member-page app-cliente-experiencia .client-notice-list>article button{
+  background:#f0445e!important;color:#fff!important;
+  border-radius:10px!important;min-height:43px!important;
+}
+@media(max-width:760px){
+  .member-page .member-tools-disclosure>summary{
+    padding:13px!important;gap:12px!important;
+    align-items:flex-start!important;
+  }
+  .member-page .member-tools-disclosure .member-tools-summary-action{font-size:11px!important}
+  .member-page .mg-profile-security>.profile-security-grid{grid-template-columns:1fr!important}
+  .member-page app-cliente-experiencia .client-notice-list>article{
+    padding:15px!important;min-height:0!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .member-page .member-tools-disclosure :is(button,summary){transition:none!important}
+}
