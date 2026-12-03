@@ -3155,68 +3155,67 @@ app-usuario>.member-page{
 
 
 /* ==========================================================
-  INICIO DEL SOCIO · ENTRADA COREOGRAFIADA SIN CAMBIOS DE LAYOUT
-  Se ejecuta al crear de nuevo el módulo Inicio por *ngIf.
-  No modifica carrusel, rutas, botones ni efectos al pasar el mouse.
-  ========================================================== */
-@keyframes mg-home-hero-arrive-2026 {
-  from { opacity:0; transform:translate3d(0,14px,0); }
+ INICIO DEL SOCIO · SOLO TEXTO ANIMADO
+ La foto permanece totalmente fija: sin mover el hero, sin
+ animar el carrusel ni las tarjetas. Colores y botones intactos.
+ ========================================================== */
+@keyframes mg-home-text-only-2026 {
+  from { opacity:0; transform:translate3d(0,18px,0); }
   to { opacity:1; transform:translate3d(0,0,0); }
 }
-@keyframes mg-home-copy-arrive-2026 {
-  from { opacity:0; transform:translate3d(0,24px,0); }
-  to { opacity:1; transform:translate3d(0,0,0); }
-}
-@keyframes mg-home-action-arrive-2026 {
-  from { opacity:0; transform:translate3d(0,14px,0) scale(.98); }
-  to { opacity:1; transform:translate3d(0,0,0) scale(1); }
-}
-.member-page .member-main > section.mallqui-apex-home.member-enter-up {
+
+/* El fondo y todo su contenedor son estáticos. */
+.member-page .member-main > section.mallqui-apex-home.member-enter-up,
+.member-page .mallqui-apex-home > .mallqui-apex-hero,
+.member-page .mallqui-apex-home .mallqui-apex-copy,
+.member-page .mallqui-apex-home .mallqui-apex-coach,
+.member-page .mallqui-apex-home .mallqui-apex-bottom,
+.member-page .mallqui-apex-home > .mallqui-apex-dashboard,
+.member-page .mallqui-apex-home > .mg-home-shortcuts,
+.member-page .mallqui-apex-home .mallqui-apex-grid > article,
+.member-page .mallqui-apex-home .mg-home-shortcuts-grid > button {
   animation:none!important;
+  transform:none;
 }
-.member-page .mallqui-apex-home > .mallqui-apex-hero {
-  animation:mg-home-hero-arrive-2026 .62s cubic-bezier(.2,.75,.3,1) both!important;
+/* Mostrar solamente la fotografía local aprobada. Al ocultar
+   las diapositivas se evita que la imagen cambie automáticamente. */
+.member-page .mallqui-apex-home .mallqui-apex-carousel {
+  display:none!important;
 }
-.member-page .mallqui-apex-home .mallqui-apex-copy {
-  animation:none!important; /* evita duplicar el viejo member-rise */
+.member-page .mallqui-apex-home .mallqui-apex-static {
+  animation:none!important;
+  transition:none!important;
+  opacity:1!important;
+  transform:none!important;
 }
+.member-page .mallqui-apex-home .mallqui-apex-shade {
+  animation:none!important;
+  transition:none!important;
+  transform:none!important;
+  opacity:1!important;
+}
+
+/* SOLO la tipografía se revela en orden. */
 .member-page .mallqui-apex-home .mallqui-apex-copy > .mallqui-apex-kicker {
-  animation:mg-home-copy-arrive-2026 .55s cubic-bezier(.2,.75,.3,1) .12s both!important;
+  animation:mg-home-text-only-2026 .48s cubic-bezier(.2,.75,.3,1) .08s both!important;
 }
 .member-page .mallqui-apex-home .mallqui-apex-copy > h1 {
-  animation:mg-home-copy-arrive-2026 .70s cubic-bezier(.2,.75,.3,1) .22s both!important;
+  animation:mg-home-text-only-2026 .66s cubic-bezier(.2,.75,.3,1) .18s both!important;
 }
 .member-page .mallqui-apex-home .mallqui-apex-copy > h2 {
-  animation:mg-home-copy-arrive-2026 .55s cubic-bezier(.2,.75,.3,1) .37s both!important;
+  animation:mg-home-text-only-2026 .52s cubic-bezier(.2,.75,.3,1) .32s both!important;
 }
 .member-page .mallqui-apex-home .mallqui-apex-copy > p {
-  animation:mg-home-copy-arrive-2026 .55s cubic-bezier(.2,.75,.3,1) .45s both!important;
+  animation:mg-home-text-only-2026 .52s cubic-bezier(.2,.75,.3,1) .42s both!important;
 }
-.member-page .mallqui-apex-home .mallqui-apex-copy > .mallqui-apex-actions {
-  animation:mg-home-action-arrive-2026 .56s cubic-bezier(.2,.75,.3,1) .56s both!important;
+/* Botones y estadísticas quietos: ni contenedor ni imagen animados. */
+.member-page .mallqui-apex-home .mallqui-apex-actions,
+.member-page .mallqui-apex-home .mallqui-apex-actions > button,
+.member-page .mallqui-apex-home .mallqui-apex-proof {
+  animation:none!important;
 }
-.member-page .mallqui-apex-home .mallqui-apex-copy > .mallqui-apex-proof {
-  animation:mg-home-copy-arrive-2026 .5s cubic-bezier(.2,.75,.3,1) .70s both!important;
-}
-.member-page .mallqui-apex-home .mallqui-apex-coach {
-  animation:mg-home-copy-arrive-2026 .53s cubic-bezier(.2,.75,.3,1) .67s both!important;
-}
-.member-page .mallqui-apex-home .mallqui-apex-bottom {
-  animation:mg-home-copy-arrive-2026 .55s cubic-bezier(.2,.75,.3,1) .77s both!important;
-}
-.member-page .mallqui-apex-home > .mallqui-apex-dashboard,
-.member-page .mallqui-apex-home > .mg-home-shortcuts {
-  animation:mg-home-copy-arrive-2026 .55s cubic-bezier(.2,.75,.3,1) .31s both!important;
-}
-/* Instrucción de accesibilidad: todo visible de inmediato si el
-   dispositivo prefiere reducir el movimiento. */
 @media (prefers-reduced-motion:reduce) {
-  .member-page .member-main > section.mallqui-apex-home.member-enter-up,
-  .member-page .mallqui-apex-home > .mallqui-apex-hero,
-  .member-page .mallqui-apex-home .mallqui-apex-copy,
-  .member-page .mallqui-apex-home .mallqui-apex-copy > :is(.mallqui-apex-kicker,h1,h2,p,.mallqui-apex-actions,.mallqui-apex-proof),
-  .member-page .mallqui-apex-home :is(.mallqui-apex-coach,.mallqui-apex-bottom),
-  .member-page .mallqui-apex-home > :is(.mallqui-apex-dashboard,.mg-home-shortcuts) {
+  .member-page .mallqui-apex-home .mallqui-apex-copy > :is(.mallqui-apex-kicker,h1,h2,p) {
     animation:none!important;
     opacity:1!important;
     transform:none!important;
