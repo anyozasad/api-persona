@@ -802,3 +802,90 @@
     flex:1 1 auto!important;
   }
 }
+
+
+
+/* MALLQUI GYM | AJUSTES DE COLOR BASADOS EN CAPTURAS, SIN MOVER LA INTERFAZ | 20261203
+   Revisadas las pantallas reales de Productos, Membresía, Entrenar,
+   Rutinas, Clases, Ayuda, Perfil, Avisos y Herramientas.
+   EXCLUSIVAMENTE color y contraste. Sin propiedades de geometría,
+   sin cambiar fotografías, secciones, rutas ni acciones Angular. */
+
+/* Planes de Membresía: las promociones no deben quedar moradas frente
+   al diseño plomo. La selección mantiene su contorno rosado. */
+.member-page.mg-black-interiors .membership-real-module .membership-real-plan,
+.member-page.mg-black-interiors .membership-real-module .membership-plan-section,
+.member-page.mg-black-interiors .membership-real-module .membership-current-card,
+.member-page.mg-black-interiors .membership-real-module :is(
+  .membership-payment-history-card,.membership-checkout-card,.membership-selected-summary
+){
+  background:#222b2f!important;
+  background-image:none!important;
+  border-color:#465158!important;
+  color:#fff!important;
+}
+.member-page.mg-black-interiors .membership-real-module .membership-real-plan.selected{
+  background:#2c363b!important;
+  background-image:none!important;
+  border-color:#ff657b!important;
+}
+.member-page.mg-black-interiors .membership-real-module .membership-real-plan:not(.selected):hover{
+  background:#2c363b!important;
+  border-color:#ed7f92!important;
+}
+
+/* Tarjetas de ayuda, avisos y rutinas: misma profundidad y tono plomo.
+   No cambiar tarjetas de éxito, error ni estados de lectura. */
+.member-page.mg-black-interiors.mg-six-help .support-center-v2 :is(
+  .support-quick-help,.support-compose-card,.support-tracking-card
+),
+.member-page.mg-black-interiors.mg-six-notices .client-notice-list>article,
+.member-page.mg-black-interiors .mg-routines-page :is(
+  .mg-routine-history,.mg-routine-detail-card
+),
+.member-page.mg-black-interiors .classes-live-page :is(
+  .mg-class-finder,.classes-live-card
+),
+.member-page.mg-black-interiors.mg-six-profile .profile-layout :is(
+  .profile-summary-card,.profile-edit-card
+){
+  background:#222b2f!important;
+  background-image:none!important;
+  border-color:#465158!important;
+}
+.member-page.mg-black-interiors.mg-six-help .support-center-v2 .support-quick-grid>button{
+  background:#2c363b!important;
+  background-image:none!important;
+  border-color:#52636a!important;
+  color:#f8fafb!important;
+}
+.member-page.mg-black-interiors.mg-six-help .support-center-v2 .support-quick-grid>button.selected{
+  background:#423139!important;
+  border-color:#ff8196!important;
+}
+
+/* Herramientas adicionales: quitar los controles verdosos/azulados,
+   mantener sus filtros, acciones de exportación, registros y botones. */
+.member-page.mg-black-interiors app-cliente-herramientas .client-tools{
+  background:#222b2f!important;
+  background-image:none!important;
+  border-color:#465158!important;
+}
+.member-page.mg-black-interiors app-cliente-herramientas .client-tools :is(
+  .tools-controls input,.tools-controls select,.tools-controls button
+){
+  background:#11191d!important;
+  border-color:#52636a!important;
+  color:#f8fafb!important;
+}
+.member-page.mg-black-interiors app-cliente-herramientas .client-tools :is(
+  .tools-list article,.tools-kpis article,.profile-copy-grid button
+){
+  background:#2c363b!important;
+  background-image:none!important;
+  border-color:#52636a!important;
+}
+.member-page.mg-black-interiors app-cliente-herramientas .client-tools .tools-controls button.active{
+  background:#423139!important;
+  border-color:#ff8196!important;
+}
