@@ -2120,3 +2120,36 @@ body:has(.member-page .mg-booking-overlay){
     transform:none!important;
   }
 }
+
+
+/* ===========================================================
+ INICIO · evita un fondo blanco al terminar el contenido.
+ El color se aplica sólo mientras el usuario está en app-usuario;
+ no modifica el login, dashboard administrativo ni página pública.
+ =========================================================== */
+html:has(app-usuario),
+body:has(app-usuario),
+app-root:has(app-usuario),
+app-usuario{
+  background-color:#080f13!important;
+}
+app-usuario{
+  display:block!important;
+  min-height:100dvh!important;
+  width:100%!important;
+}
+app-usuario>.member-page,
+app-usuario .member-main{
+  background-color:#080f13!important;
+}
+app-usuario>.member-page{
+  min-height:100dvh!important;
+}
+.member-page .mallqui-apex-home .mallqui-apex-dashboard{
+  margin-top:0!important;
+}
+.member-page .member-main>.mg-home-gym-details:last-of-type{
+  margin-bottom:0!important;
+}
+/* El bloque innecesario de "Tu siguiente paso" se eliminó del template:
+   la portada contiene la única acción principal y las tarjetas los datos. */
