@@ -1490,3 +1490,115 @@
     .wix-products-head,.client-extra-hero.notices-hero
   ){box-shadow:none!important;}
 }
+
+
+
+/* MALLQUI GYM | AJUSTE PLOMO VISUAL R2 | verificacion-en-local
+   Los anteriores #20292d se parecían demasiado al azul del portal.
+   Plomo neutro y discernible, basado en la identidad carbón de Inicio.
+   Sólo apariencia: el HTML, los eventos y estados no se modifican. */
+.member-page.mg-black-interiors{
+  --member-bg:#0b1114;
+  --member-paper:#292e31;
+  --member-border:#566065;
+  --final-bg:#0b1114;
+  --final-card:#292e31;
+  --final-card2:#33393c;
+  --final-field:#15191c;
+  --final-line:#566065;
+  --mq-panel:#292e31;
+  --mq-line:#566065;
+  --wix-page:#0b1114;
+  --wix-bg:#0b1114;
+  --wix-card:#292e31;
+  --wix-card-deep:#33393c;
+  --wix-surface:#292e31;
+  --wix-surface-2:#33393c;
+  --wix-field:#15191c;
+  --wix-line:#566065;
+  --wix-border:#566065;
+}
+.member-page.mg-black-interiors .member-main{
+  background:#0b1114!important;
+}
+.member-page.mg-black-interiors .module-training-v34 .mg-focus-train,
+.member-page.mg-black-interiors .mg-routines-page .mg-focus-routine-hero,
+.member-page.mg-black-interiors .classes-live-page .classes-live-head,
+.member-page.mg-black-interiors .membership-real-module>.member-module-hero,
+.member-page.mg-black-interiors .member-shop-page .wix-products-head,
+.member-page.mg-black-interiors.mg-six-help .support-center-v2 .wix-support-intro,
+.member-page.mg-black-interiors.mg-six-notices .client-extra-hero.notices-hero{
+  background:#292e31!important;
+  background-image:none!important;
+  border-color:#566065!important;
+}
+.member-page.mg-black-interiors .module-training-v34 .mg-focus-train-progress,
+.member-page.mg-black-interiors .mg-routines-page :is(.mg-routine-area,.mg-routine-history,.mg-routine-detail-card),
+.member-page.mg-black-interiors .classes-live-page :is(.mg-class-finder,.classes-live-card),
+.member-page.mg-black-interiors .membership-real-module :is(
+  .membership-current-card,.membership-subscription-history,.membership-real-plan,
+  .membership-checkout-card,.membership-selected-summary,.membership-payment-history-card,
+  .membership-payment-form,.membership-payment-instruction,.membership-payment-review
+),
+.member-page.mg-black-interiors .member-shop-page .mallqui-products-home,
+.member-page.mg-black-interiors.mg-six-help .support-center-v2 :is(
+  .support-quick-help,.support-compose-card,.support-tracking-card
+),
+.member-page.mg-black-interiors.mg-six-notices .client-notice-list>article,
+.member-page.mg-black-interiors.mg-six-profile .member-module:has(.profile-layout) :is(.profile-summary-card,.profile-edit-card),
+.member-page.mg-black-interiors.mg-six-profile .mg-profile-security,
+.member-page.mg-black-interiors.mg-six-profile .mg-profile-security .member-module-card{
+  background:#252a2d!important;
+  background-image:none!important;
+  border-color:#566065!important;
+}
+.member-page.mg-black-interiors .mg-routines-page .mg-focus-routine-status,
+.member-page.mg-black-interiors .member-shop-page :is(.mallqui-products-home-head,.mallqui-product-purchase-card),
+.member-page.mg-black-interiors.mg-six-help .support-center-v2 .support-quick-grid>button,
+.member-page.mg-black-interiors.mg-six-help .support-center-v2 .support-list-v2>article,
+.member-page.mg-black-interiors.mg-six-notices .client-notice-list>article.unread{
+  background:#33393c!important;
+  background-image:none!important;
+  border-color:#697176!important;
+}
+.member-page.mg-black-interiors .member-shop-page .mg-shop-search,
+.member-page.mg-black-interiors .member-shop-page .mg-shop-utility{
+  background:#252a2d!important;
+}
+.member-page.mg-black-interiors.mg-six-help .support-center-v2 .support-quick-grid>button.selected{
+  background:#422831!important;
+  border-color:#ff879a!important;
+}
+.member-page.mg-black-interiors.mg-six-notices .client-notice-list>article.unread{
+  border-left:4px solid #ff657b!important;
+}
+.member-page.mg-black-interiors :is(
+ .module-training-v34,.mg-routines-page,.classes-live-page,
+ .membership-real-module,.member-shop-page
+) :is(input,select,textarea){
+  background:#15191c!important;
+  color:#f7f9f9!important;
+  border-color:#697176!important;
+}
+.member-page.mg-black-interiors.mg-six-help .support-center-v2 .support-form-v2 :is(input,textarea),
+.member-page.mg-black-interiors.mg-six-profile .profile-form-grid :is(input,select){
+  background:#15191c!important;
+  border-color:#697176!important;
+  color:#f7f9f9!important;
+}
+.member-page.mg-black-interiors app-pedidos-cliente :is(.mg-orders-card,.mg-orders-hero,.mg-orders-empty),
+.member-page.mg-black-interiors app-cliente-experiencia :is(
+  .calendar-v4-head,.calendar-v4-month,.calendar-v4-agenda,.calendar-v4-upcoming
+),
+.member-page.mg-black-interiors app-cliente-herramientas .client-tools{
+  background:#292e31!important;
+  background-image:none!important;
+  border-color:#566065!important;
+}
+.member-page.mg-black-interiors .member-main :is(
+ .mg-focus-primary,.classes-live-actions .primary,.mg-support-send,
+ .wix-products-cart,.mallqui-product-order-button
+){
+  background:#ff657b!important;
+  border-color:#ff879a!important;
+}
