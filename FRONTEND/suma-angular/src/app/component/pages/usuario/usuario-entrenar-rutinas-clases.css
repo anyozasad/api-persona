@@ -1602,3 +1602,117 @@
   background:#ff657b!important;
   border-color:#ff879a!important;
 }
+
+
+
+/* MALLQUI GYM · RESTAURAR GEOMETRIA MEMBRESIA SIN TOCAR COLORES · 20261203
+   Reversión específica de las modificaciones de ancho, márgenes y cabecera
+   hechas por error. Mantener el gris plomo y la interacción existente.
+   La portada, otras páginas y la lógica de Angular NO se modifican. */
+@media(min-width:761px){
+  .member-page.mg-black-interiors.wix-reference-interior .member-main
+  >section.membership-real-module{
+    box-sizing:border-box!important;
+    width:calc(100% - 40px)!important;
+    max-width:1216px!important;
+    margin-inline:auto!important;
+    padding:clamp(16px,2.6vw,32px) 16px 35px!important;
+    padding-top:clamp(52px,7.2vw,111px)!important;
+    display:flex!important;
+    flex-direction:column!important;
+    gap:21px!important;
+  }
+}
+.member-page.mg-black-interiors.wix-reference-interior
+.membership-real-module .wix-membership-tabs{
+  margin:0!important;
+  padding:0!important;
+  gap:3px!important;
+  flex-wrap:nowrap!important;
+  justify-content:flex-start!important;
+  align-items:center!important;
+  border-bottom:1px solid #566065!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.member-page.mg-black-interiors.wix-reference-interior
+.membership-real-module .wix-membership-tabs>button{
+  min-height:48px!important;
+  flex:0 0 auto!important;
+  padding:11px 21px!important;
+  border:0!important;
+  border-bottom:3px solid transparent!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#c9d4d5!important;
+  font-weight:640!important;
+}
+.member-page.mg-black-interiors.wix-reference-interior
+.membership-real-module .wix-membership-tabs>button.active{
+  background:#2e3034!important;
+  color:#fff!important;
+  border-bottom-color:#ff657b!important;
+}
+.member-page.mg-black-interiors.wix-reference-interior
+.membership-real-module>.member-module-hero.hero-photo-pagos{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  min-height:0!important;
+  max-height:none!important;
+  gap:22px!important;
+  margin:0!important;
+  padding:14px 0 21px!important;
+  border:0!important;
+  border-bottom:1px solid #566065!important;
+  border-radius:0!important;
+  background:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+}
+.member-page.mg-black-interiors.wix-reference-interior
+.membership-real-module>.member-module-hero.hero-photo-pagos h1{
+  margin:6px 0!important;
+  font-size:clamp(29px,3vw,39px)!important;
+}
+.member-page.mg-black-interiors.wix-reference-interior
+.membership-real-module>.member-module-hero.hero-photo-pagos .module-refresh-btn{
+  flex:0 0 auto!important;
+}
+/* Mantener las tarjetas en el mismo contenido centrado, sin alterar
+   los registros o las operaciones que aparecen en ellas. */
+.member-page.mg-black-interiors.wix-reference-interior
+.membership-real-module :is(.membership-current-status,.membership-subscription-history,
+.membership-plan-section,.membership-payment-history-card){
+  width:100%!important;
+  max-width:100%!important;
+  margin-inline:0!important;
+}
+@media(max-width:760px){
+  .member-page.mg-black-interiors.wix-reference-interior
+  .member-main>section.membership-real-module{
+    box-sizing:border-box!important;
+    width:100%!important;
+    max-width:100%!important;
+    padding:17px 14px 28px!important;
+    margin:0 auto!important;
+    gap:18px!important;
+  }
+  .member-page.mg-black-interiors.wix-reference-interior
+  .membership-real-module .wix-membership-tabs{
+    overflow-x:auto!important;
+    scrollbar-width:thin;
+  }
+  .member-page.mg-black-interiors.wix-reference-interior
+  .membership-real-module .wix-membership-tabs>button{
+    padding:12px 15px!important;
+  }
+  .member-page.mg-black-interiors.wix-reference-interior
+  .membership-real-module>.member-module-hero.hero-photo-pagos{
+    flex-direction:column!important;
+    align-items:flex-start!important;
+    padding:16px 0 20px!important;
+    gap:14px!important;
+  }
+}
