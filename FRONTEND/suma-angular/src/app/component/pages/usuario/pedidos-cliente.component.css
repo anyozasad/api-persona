@@ -629,3 +629,41 @@
     margin:0!important;
   }
 }
+
+
+/* Entrada suave cuando Angular abre Mis pedidos. Las ventas y los pedidos
+   siguen siendo datos reales y no hay animaciones en bucle. */
+@keyframes mg-orders-enter-2026 {
+  from { opacity:0; transform:translate3d(0,15px,0); }
+  to { opacity:1; transform:translate3d(0,0,0); }
+}
+@keyframes mg-orders-item-enter-2026 {
+  from { opacity:0; transform:translate3d(0,10px,0); }
+  to { opacity:1; transform:translate3d(0,0,0); }
+}
+.mg-orders{
+  animation:mg-orders-enter-2026 .46s cubic-bezier(.2,.75,.3,1) both;
+}
+.mg-orders-hero{
+  animation:mg-orders-item-enter-2026 .49s cubic-bezier(.2,.75,.3,1) .06s both;
+}
+.mg-orders-summary>div,
+.mg-orders-card,
+.mg-orders-empty{
+  animation:mg-orders-item-enter-2026 .42s cubic-bezier(.2,.7,.35,1) .12s both;
+}
+.mg-orders-summary>div:nth-child(2),
+.mg-orders-card:nth-child(2){animation-delay:.18s}
+.mg-orders-summary>div:nth-child(3),
+.mg-orders-card:nth-child(3){animation-delay:.24s}
+@media(prefers-reduced-motion:reduce){
+  .mg-orders,
+  .mg-orders-hero,
+  .mg-orders-summary>div,
+  .mg-orders-card,
+  .mg-orders-empty{
+    animation:none!important;
+    opacity:1!important;
+    transform:none!important;
+  }
+}
