@@ -967,3 +967,226 @@
     transition:none!important;
   }
 }
+
+
+
+/* MALLQUI GYM | PULIDO DE LAS SEIS CAPTURAS | 2026-12-03 */
+/* Fotografía y estructura originales intactas. Solo se ajustan
+   superficies, contraste, estados y jerarquía tipográfica.
+   No se definen anchos, márgenes, padding, grids, posiciones o alturas. */
+
+/* 1. Entrenar: que la foto siga siendo protagonista sin perder contraste. */
+.member-page.mg-black-interiors .module-training-v34 .mg-focus-train{
+  border-color:#52616a!important;
+  box-shadow:0 16px 40px rgba(0,0,0,.25)!important;
+}
+.member-page.mg-black-interiors .module-training-v34 .mg-focus-train-progress{
+  background:#202a2e!important;
+  border-color:#48575f!important;
+  box-shadow:0 10px 28px rgba(0,0,0,.13)!important;
+}
+.member-page.mg-black-interiors .module-training-v34 :is(
+  .mg-training-quicklinks button,.mg-focus-minor,.mg-focus-text-button
+){
+  background:#29363c!important;
+  border-color:#52616a!important;
+  color:#f8fafa!important;
+}
+.member-page.mg-black-interiors .module-training-v34 :is(
+  .mg-training-quicklinks button,.mg-focus-minor,.mg-focus-text-button
+):hover:not(:disabled){
+  background:#35434a!important;
+  border-color:#ff899d!important;
+}
+
+/* 2. Mis rutinas: solicitud pendiente y planes anteriores diferenciados. */
+.member-page.mg-black-interiors .mg-routines-page .mg-focus-routine-hero{
+  border-color:#52616a!important;
+  box-shadow:0 16px 40px rgba(0,0,0,.24)!important;
+}
+.member-page.mg-black-interiors .mg-routines-page .mg-focus-routine-status{
+  background:rgba(30,40,45,.94)!important;
+  border-color:#607079!important;
+  box-shadow:0 12px 26px rgba(0,0,0,.17)!important;
+}
+.member-page.mg-black-interiors .mg-routines-page .mg-routine-history{
+  background:#222c31!important;
+  background-image:none!important;
+  border-color:#52616a!important;
+  box-shadow:0 10px 28px rgba(0,0,0,.13)!important;
+}
+.member-page.mg-black-interiors .mg-routines-page .mg-routine-history>summary{
+  color:#f6f9f9!important;
+  cursor:pointer!important;
+}
+.member-page.mg-black-interiors .mg-routines-page .mg-routine-history>summary:hover{
+  background-color:rgba(255,255,255,.045)!important;
+}
+.member-page.mg-black-interiors .mg-routines-page :is(
+  .mg-routine-history-chevron,.mg-routine-history-counter
+){
+  color:#f4c0cb!important;
+}
+
+/* 3. Clases: mismos horarios y reservas, acabado menos plano. */
+.member-page.mg-black-interiors .classes-live-page .classes-live-head{
+  border-color:#52616a!important;
+  box-shadow:0 16px 40px rgba(0,0,0,.24)!important;
+}
+.member-page.mg-black-interiors .classes-live-page :is(
+  .mg-class-finder,.classes-live-card
+){
+  background:#242f34!important;
+  background-image:none!important;
+  border-color:#50616a!important;
+  box-shadow:0 10px 25px rgba(0,0,0,.14)!important;
+}
+.member-page.mg-black-interiors .classes-live-page .classes-live-card:hover{
+  background:#29363b!important;
+  border-color:#71828a!important;
+  box-shadow:0 15px 32px rgba(0,0,0,.20)!important;
+}
+.member-page.mg-black-interiors .classes-live-page .classes-live-card :is(
+  h3,strong
+){color:#fff!important;}
+.member-page.mg-black-interiors .classes-live-page :is(
+  .mg-class-finder input,.mg-class-finder select
+){
+  background-color:#111a1f!important;
+  color:#f9fbfb!important;
+  border-color:#64737b!important;
+}
+.member-page.mg-black-interiors .classes-live-page :is(
+  .mg-class-finder input,.mg-class-finder select
+):focus-visible{
+  border-color:#ff899d!important;
+  outline:2px solid rgba(255,137,157,.55)!important;
+}
+
+/* 4. Ayuda: el formulario y el historial dejan de ser morados. */
+.member-page.mg-black-interiors.mg-six-help .support-center-v2 :is(
+  .support-compose-card,.support-tracking-card,.support-quick-help
+){
+  background:#222c31!important;
+  background-image:none!important;
+  border-color:#516069!important;
+  box-shadow:0 12px 32px rgba(0,0,0,.17)!important;
+}
+.member-page.mg-black-interiors.mg-six-help .support-center-v2 .support-quick-grid>button{
+  background:#2b363b!important;
+  border-color:#54646c!important;
+  color:#f9fbfb!important;
+}
+.member-page.mg-black-interiors.mg-six-help .support-center-v2 .support-list-v2>article{
+  background:#293238!important;
+  background-image:none!important;
+  border-color:#53616b!important;
+  color:#f5f8f8!important;
+}
+.member-page.mg-black-interiors.mg-six-help .support-center-v2 .support-list-v2>article.support-answered{
+  background:#24342f!important;
+  border-color:#608272!important;
+}
+.member-page.mg-black-interiors.mg-six-help .support-center-v2 .support-list-v2>article :is(
+  h3,p
+){color:#edf2f3!important;}
+.member-page.mg-black-interiors.mg-six-help .support-center-v2 .mg-support-history-tabs button{
+  background:#27343a!important;
+  border-color:#52626b!important;
+  color:#e9eff0!important;
+}
+.member-page.mg-black-interiors.mg-six-help .support-center-v2 .mg-support-history-tabs button.active{
+  background:#423238!important;
+  border-color:#ff879b!important;
+  color:#fff!important;
+}
+.member-page.mg-black-interiors.mg-six-help .support-center-v2 .support-form-v2 :is(
+  input,textarea
+){
+  background:#11191d!important;
+  background-image:none!important;
+  border-color:#63747b!important;
+  color:#fafcfc!important;
+}
+.member-page.mg-black-interiors.mg-six-help .support-center-v2 .support-form-v2 :is(
+  input,textarea
+)::placeholder{
+  color:#b0bdc3!important;
+  opacity:1!important;
+}
+.member-page.mg-black-interiors.mg-six-help .support-center-v2 .support-form-v2 :is(
+  input,textarea
+):focus-visible{
+  border-color:#ff92a4!important;
+  outline:2px solid rgba(255,146,164,.55)!important;
+}
+.member-page.mg-black-interiors.mg-six-help .support-center-v2 .mg-support-compose-hint{
+  background:#213238!important;
+  border-color:#476777!important;
+  color:#dae7ed!important;
+}
+.member-page.mg-black-interiors.mg-six-help .support-center-v2 .mg-support-send:not(:disabled){
+  background:#ff657b!important;
+  color:#152024!important;
+  border-color:#ff8197!important;
+}
+
+/* 5. Avisos: fondo limpio, estados de lectura fáciles de distinguir. */
+.member-page.mg-black-interiors.mg-six-notices .client-extra-hero.notices-hero{
+  border-color:#52616a!important;
+  box-shadow:0 16px 40px rgba(0,0,0,.22)!important;
+}
+.member-page.mg-black-interiors.mg-six-notices .client-notice-list>article{
+  background:#222e32!important;
+  border-color:#52616a!important;
+  box-shadow:0 10px 27px rgba(0,0,0,.15)!important;
+}
+.member-page.mg-black-interiors.mg-six-notices .client-notice-list>article.unread{
+  background:#30363b!important;
+  border-left-color:#ff657b!important;
+}
+.member-page.mg-black-interiors.mg-six-notices .client-notice-list>article :is(
+  h3,p
+){color:#f3f7f8!important;}
+.member-page.mg-black-interiors.mg-six-notices .client-notice-list>article small{
+  color:#b8c9d0!important;
+}
+.member-page.mg-black-interiors.mg-six-notices .client-notice-list>article button:not(:disabled){
+  background:#34464b!important;
+  border-color:#667b81!important;
+  color:#fff!important;
+}
+.member-page.mg-black-interiors.mg-six-notices .client-notice-list>article button:not(:disabled):hover{
+  background:#42585f!important;
+  border-color:#ff91a4!important;
+}
+
+/* 6. Mi perfil: mantener imagen y columnas originales. */
+.member-page.mg-black-interiors.mg-six-profile .profile-layout :is(
+  .profile-summary-card,.profile-edit-card
+){
+  background:#242e33!important;
+  border-color:#52616a!important;
+  box-shadow:0 12px 35px rgba(0,0,0,.16)!important;
+}
+.member-page.mg-black-interiors.mg-six-profile .profile-layout :is(
+  .profile-form-grid input,.profile-form-grid select
+){
+  background:#111a1e!important;
+  color:#fbfdfd!important;
+  border-color:#63747b!important;
+}
+.member-page.mg-black-interiors.mg-six-profile .profile-layout :is(
+  .profile-form-grid input,.profile-form-grid select
+):focus-visible{
+  border-color:#ff8da1!important;
+  outline:2px solid rgba(255,141,161,.55)!important;
+}
+.member-page.mg-black-interiors.mg-six-profile .profile-layout .profile-form-grid>label{
+  color:#f0f4f5!important;
+}
+.member-page.mg-black-interiors.mg-six-profile .profile-layout :is(
+  .profile-summary-card,.profile-edit-card
+) :is(p,small){
+  color:#c8d2d5!important;
+}
