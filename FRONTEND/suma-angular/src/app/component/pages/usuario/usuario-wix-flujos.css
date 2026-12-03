@@ -43,7 +43,9 @@
   display:flex!important;justify-content:space-between!important;align-items:flex-end!important;
   gap:24px!important;flex-wrap:wrap!important;
   margin-bottom:0!important;padding:16px 0 23px!important;
-  border-bottom:1px solid var(--wix-line)!important;background:none!important;
+  border-bottom:1px solid var(--wix-line)!important;
+  background:linear-gradient(100deg,rgba(11,17,20,.96),rgba(16,23,27,.90) 62%,rgba(16,23,27,.67)),
+             url('/assets/mallqui/mallqui-referencia-gym-equipos-4k.webp') center/cover no-repeat!important;
   color:#fff!important;
 }
 .member-page.wix-reference-interior .wix-products-head-copy{min-width:0;flex:1 1 480px}
