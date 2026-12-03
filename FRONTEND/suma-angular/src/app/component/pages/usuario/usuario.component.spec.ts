@@ -685,6 +685,9 @@ describe('Portal del cliente - sincronización real con MySQL', () => {
     const router={navigate:jasmine.createSpy('navigate')} as any;
     const socio=new UsuarioComponent(api as any,{} as any,router,{} as any);
     socio.moduloActivo='clases';
+    // El flujo solo reserva con membresía vigente; preparar datos válidos.
+    socio.membresiaActual={id_cliente_membresia:501,estado:'Activo',
+      fecha_inicio:'2020-01-01',fecha_fin:'2099-12-31'};
     const fecha=new Date();
     fecha.setDate(fecha.getDate()+2);
     const iso=[fecha.getFullYear(),String(fecha.getMonth()+1).padStart(2,'0'),
@@ -891,6 +894,9 @@ describe('Portal del cliente - sincronización real con MySQL', () => {
     spyOn(component,'sincronizarDatosCliente').and.stub();
     spyOn(component,'ok').and.stub();
     component.moduloActivo='reservas';
+    // Reprogramar también requiere fecha dentro de la membresía.
+    component.membresiaActual={id_cliente_membresia:502,estado:'Activo',
+      fecha_inicio:'2020-01-01',fecha_fin:'2099-12-31'};
 
     component.abrirReprogramacionReserva(reserva);
     expect(component.moduloActivo).toBe('reservas');
