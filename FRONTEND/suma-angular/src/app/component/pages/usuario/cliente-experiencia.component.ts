@@ -500,7 +500,7 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
           <div class="mg-notice-hero-side">
             <div class="mg-notice-total-pill" role="status">
               <strong>{{notificaciones?.no_leidas || 0}}</strong>
-              <span>{{(notificaciones?.no_leidas || 0)===1 ? 'aviso pendiente' : 'avisos pendientes'}}</span>
+              <span>{{(notificaciones?.no_leidas || 0)===1 ? 'actividad nueva' : 'actividades nuevas'}}</span>
             </div>
             <button *ngIf="hayAvisosPersistentesSinLeer" type="button"
               (click)="leerTodas()" [disabled]="marcandoTodosAvisos || !!marcandoAvisoId">
@@ -508,7 +508,7 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
             </button>
             <span *ngIf="!hayAvisosPersistentesSinLeer" class="mg-notices-all-read" role="status">
               <span aria-hidden="true">✓</span>
-              {{(notificaciones?.no_leidas || 0)>0 ? 'Mensajes al día · recordatorios pendientes' : 'Todos tus avisos están al día'}}
+              {{(notificaciones?.no_leidas || 0)>0 ? 'Mensajes leídos · revisa tus próximas actividades' : 'Todos tus mensajes están al día'}}
             </span>
           </div>
         </header>
