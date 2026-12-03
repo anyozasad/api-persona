@@ -1485,7 +1485,12 @@ import {
                    <b>{{c.dia_semana}}</b>
                  </div>
                  <div class="mg-focus-class-heading">
-                   <span class="mg-focus-class-glyph" aria-hidden="true">◆</span>
+                   <span class="mg-focus-class-glyph" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M5 8v8M8 6v12M16 6v12M19 8v8M3 10v4M21 10v4M8 12h8"/>
+                    </svg>
+                  </span>
                    <div>
                      <small>CLASE DEL GIMNASIO</small>
                      <h3>{{c.nombre}}</h3>
