@@ -2381,3 +2381,386 @@ app-usuario>.member-page{
     transition:none!important;
   }
 }
+
+
+/* ==============================================================
+  AJUSTES FINOS DICIEMBRE 2026
+  Clases sin coincidencias, Ayuda contacto, Calendario a ancho
+  correcto, Membresías estado + precio. Sólo portal del socio.
+ ============================================================== */
+
+/* Clases: aviso pequeño en vez de tarjeta vacía de altura desproporcionada. */
+.member-page.mg-black-interiors .classes-live-page .mg-class-no-results{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:18px!important;
+  min-height:0!important;
+  padding:21px 25px!important;
+  margin-top:12px!important;
+  border:1px solid #4c5f68!important;
+  border-left:4px solid #fa637e!important;
+  border-radius:6px!important;
+  background:#192a33!important;
+  box-shadow:none!important;
+}
+.member-page.mg-black-interiors .classes-live-page .mg-class-no-results-icon{
+  flex:0 0 46px!important;
+  display:grid!important;place-items:center!important;
+  width:46px!important;height:46px!important;
+  font-size:24px!important;
+  color:#ff91aa!important;background:#3c2d3a!important;
+  border:1px solid #865769!important;border-radius:5px!important;
+}
+.member-page.mg-black-interiors .classes-live-page .mg-class-no-results-text{
+  flex:1!important;min-width:0!important;
+}
+.member-page.mg-black-interiors .classes-live-page .mg-class-no-results-text>span{
+  display:block!important;
+  color:#ff96a9!important;
+  font-size:10px!important;letter-spacing:1.5px!important;
+  font-weight:850!important;
+}
+.member-page.mg-black-interiors .classes-live-page .mg-class-no-results-text>h3{
+  font-size:clamp(17px,2vw,23px)!important;font-weight:880!important;
+  color:white!important;line-height:1.2!important;
+  margin:6px 0 6px!important;
+}
+.member-page.mg-black-interiors .classes-live-page .mg-class-no-results-text>p{
+  margin:0!important;max-width:700px!important;
+  font-size:13px!important;color:#bdced4!important;line-height:1.6!important;
+}
+.member-page.mg-black-interiors .classes-live-page .mg-class-no-results>button{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  flex:0 0 auto!important;gap:13px!important;
+  min-height:46px!important;
+  padding:11px 17px!important;
+  border:1px solid #ff8298!important;
+  border-radius:5px!important;
+  color:#131d23!important;background:#ff617b!important;
+  font-weight:850!important;font-size:12px!important;white-space:normal!important;
+  box-shadow:none!important;cursor:pointer!important;
+}
+.member-page.mg-black-interiors .classes-live-page .mg-class-no-results>button:hover{
+  background:#ff869b!important;
+}
+.member-page.mg-black-interiors .classes-live-page .mg-class-no-results>button:focus-visible{
+  outline:3px solid #ffadbd!important;outline-offset:3px!important;
+}
+
+/* Ayuda: la información de contacto es un único pie de sección,
+   no tres tarjetas enormes que compiten con los mensajes. */
+.member-page.mg-black-interiors.mg-six-help app-cliente-experiencia .support-contact-v2,
+.member-page.wix-reference-interior.mg-black-interiors.mg-six-help .member-main > app-cliente-experiencia .support-contact-v2{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  width:100%!important;
+  gap:0!important;
+  margin:0 0 18px!important;
+  padding:0!important;
+  border:1px solid #465963!important;
+  border-radius:6px!important;
+  background:#132228!important;
+  overflow:hidden!important;
+}
+.member-page.mg-black-interiors.mg-six-help app-cliente-experiencia .support-contact-v2>article{
+  box-sizing:border-box!important;
+  display:flex!important;
+  align-items:flex-start!important;
+  gap:13px!important;
+  min-width:0!important;
+  min-height:113px!important;
+  padding:22px 19px!important;
+  background:transparent!important;
+  border:0!important;
+  border-right:1px solid #3d4e58!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+.member-page.mg-black-interiors.mg-six-help app-cliente-experiencia .support-contact-v2>article:last-child{
+  border-right:0!important;
+}
+.member-page.mg-black-interiors.mg-six-help app-cliente-experiencia .support-contact-v2>article>span{
+  display:grid!important;place-items:center!important;
+  flex:0 0 39px!important;
+  width:39px!important;height:39px!important;
+  border:1px solid #7f5063!important;border-radius:5px!important;
+  background:#392c38!important;color:#ff8da3!important;
+  font-size:20px!important;
+}
+.member-page.mg-black-interiors.mg-six-help app-cliente-experiencia .support-contact-v2 article>div{
+  min-width:0!important;display:flex!important;flex-direction:column!important;
+  gap:5px!important;
+}
+.member-page.mg-black-interiors.mg-six-help app-cliente-experiencia .support-contact-v2 article small{
+  color:#ff9bb0!important;letter-spacing:1.2px!important;
+  font-size:10px!important;font-weight:830!important;
+}
+.member-page.mg-black-interiors.mg-six-help app-cliente-experiencia .support-contact-v2 article b{
+  display:block!important;
+  overflow-wrap:anywhere!important;
+  color:#fff!important;font-size:15px!important;
+  line-height:1.45!important;font-weight:850!important;
+}
+.member-page.mg-black-interiors.mg-six-help app-cliente-experiencia .support-contact-v2 article p{
+  color:#b6c8cf!important;
+  font-size:12px!important;line-height:1.5!important;
+  margin:0!important;
+}
+
+/* Calendario: eliminar el límite anterior de 1280 px y el padding
+   doble añadido por dos hojas heredadas. */
+.member-page.wix-reference-interior.mg-black-interiors .member-main > app-cliente-experiencia:has(.calendar-v4){
+  display:block!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:0!important;
+  background:#080f13!important;
+}
+.member-page.wix-reference-interior.mg-black-interiors .member-main > app-cliente-experiencia:has(.calendar-v4) > .client-extra-shell{
+  width:100%!important;max-width:none!important;min-width:0!important;
+  margin:0!important;padding:0!important;background:#080f13!important;
+}
+.member-page.wix-reference-interior.mg-black-interiors .member-main > app-cliente-experiencia .calendar-v4{
+  box-sizing:border-box!important;
+  width:calc(100% - 48px)!important;
+  max-width:1480px!important;
+  min-width:0!important;
+  margin:clamp(20px,3vw,43px) auto 36px!important;
+  padding:0!important;
+  gap:17px!important;
+  background:transparent!important;
+  color:#fff!important;
+}
+.member-page.wix-reference-interior.mg-black-interiors .calendar-v4-head{
+  min-height:255px!important;
+  grid-template-columns:minmax(0,1.5fr) minmax(285px,.5fr)!important;
+  background:#14232b!important;
+  border:1px solid #41545d!important;
+  border-radius:6px!important;
+  overflow:hidden!important;
+}
+.member-page.wix-reference-interior.mg-black-interiors .calendar-v4-copy{
+  display:flex!important;flex-direction:column!important;justify-content:center!important;
+  background:linear-gradient(95deg,rgba(7,16,21,.95),rgba(7,16,21,.85) 62%,rgba(7,16,21,.36)),
+  url('/assets/mallqui/mallqui-hero-interior-4k.webp') center / cover no-repeat!important;
+  padding:clamp(24px,3.3vw,42px)!important;
+}
+.member-page.wix-reference-interior.mg-black-interiors .calendar-v4-copy h1{
+  font-size:clamp(32px,3.4vw,45px)!important;
+  font-weight:900!important;color:#fff!important;
+  letter-spacing:-1.5px!important;line-height:1.11!important;
+}
+.member-page.wix-reference-interior.mg-black-interiors .calendar-v4-next{
+  background:#213038!important;
+  border-left:1px solid #3d515b!important;
+  border-radius:0!important;
+}
+.member-page.wix-reference-interior.mg-black-interiors .calendar-v4-next-date{
+  background:#fc5c78!important;color:#141f24!important;
+  border-radius:4px!important;
+}
+.member-page.wix-reference-interior.mg-black-interiors .calendar-v4-workspace{
+  display:grid!important;
+  grid-template-columns:minmax(0,1.45fr) minmax(300px,.55fr)!important;
+  gap:16px!important;
+  min-width:0!important;
+}
+.member-page.wix-reference-interior.mg-black-interiors .calendar-v4-month,
+.member-page.wix-reference-interior.mg-black-interiors .calendar-v4-agenda,
+.member-page.wix-reference-interior.mg-black-interiors .calendar-v4-upcoming{
+  background:#17262e!important;
+  border:1px solid #40525b!important;
+  border-radius:5px!important;
+  color:#fff!important;
+  min-width:0!important;
+}
+.member-page.wix-reference-interior.mg-black-interiors .calendar-v4-month{
+  padding:clamp(17px,2.3vw,29px)!important;
+}
+.member-page.wix-reference-interior.mg-black-interiors .calendar-v4-month>header h2,
+.member-page.wix-reference-interior.mg-black-interiors .calendar-v4-agenda>header h2{
+  color:#fff!important;
+  font-size:clamp(21px,2.5vw,30px)!important;
+}
+.member-page.wix-reference-interior.mg-black-interiors .calendar-v4-month .calendar-day.calendar-v4-day{
+  background:#20313b!important;
+  color:#eaf1f3!important;
+  border:1px solid #50626c!important;
+  min-height:70px!important;
+}
+.member-page.wix-reference-interior.mg-black-interiors .calendar-v4-month .calendar-day.calendar-v4-day.outside{
+  background:#142129!important;color:#87969e!important;
+}
+.member-page.wix-reference-interior.mg-black-interiors .calendar-v4-month .calendar-day.calendar-v4-day.selected{
+  background:#482e3d!important;
+  border:2px solid #ff7290!important;
+}
+.member-page.wix-reference-interior.mg-black-interiors .calendar-v4-month .calendar-day.calendar-v4-day.today{
+  border-color:#ff829b!important;
+}
+.member-page.wix-reference-interior.mg-black-interiors .calendar-v4-month .calendar-day.calendar-v4-day>span{
+  color:inherit!important;
+}
+.member-page.wix-reference-interior.mg-black-interiors .calendar-v4-month .calendar-v4-nav>button{
+  min-height:37px!important;
+  color:#fff!important;
+  background:#2a3b45!important;
+  border:1px solid #64747d!important;
+  border-radius:5px!important;
+}
+.member-page.wix-reference-interior.mg-black-interiors .calendar-v4-agenda{
+  padding:20px!important;
+}
+.member-page.wix-reference-interior.mg-black-interiors .calendar-v4-agenda .calendar-selected-event{
+  background:#263740!important;
+  border:1px solid #64737e!important;
+  border-left:3px solid #ff758d!important;
+  border-radius:5px!important;
+}
+.member-page.wix-reference-interior.mg-black-interiors .calendar-v4-agenda .calendar-selected-event :is(b,p,span){
+  color:#eaf0f2!important;
+}
+
+/* Membresía: estado y precio son dos elementos jerárquicos,
+   el monto nunca se recorta dentro del distintivo pequeño. */
+.member-page.wix-reference-interior.mg-black-interiors .membership-real-module .membership-current-card{
+  box-sizing:border-box!important;
+  display:flex!important;
+  align-items:center!important;
+  gap:clamp(15px,2.6vw,28px)!important;
+  padding:clamp(20px,2.5vw,32px)!important;
+  min-height:148px!important;
+  background:#17262e!important;
+  border:1px solid #45565e!important;
+  border-radius:6px!important;
+}
+.member-page.wix-reference-interior.mg-black-interiors .membership-real-module .membership-current-icon{
+  flex:0 0 52px!important;
+  width:52px!important;height:52px!important;
+  display:grid!important;place-items:center!important;
+  border-radius:6px!important;
+  color:#ff8eaa!important;
+  background:#3d303b!important;
+  border:1px solid #795467!important;
+  font-size:27px!important;
+}
+.member-page.wix-reference-interior.mg-black-interiors .membership-real-module .membership-current-copy{
+  min-width:0!important;flex:1 1 auto!important;
+}
+.member-page.wix-reference-interior.mg-black-interiors .membership-real-module .membership-current-copy>small{
+  color:#ff90a7!important;font-weight:850!important;
+  letter-spacing:1.4px!important;font-size:11px!important;
+}
+.member-page.wix-reference-interior.mg-black-interiors .membership-real-module .membership-current-copy h2{
+  color:#fff!important;font-weight:880!important;
+  font-size:clamp(21px,2.1vw,27px)!important;
+  margin:7px 0 8px!important;
+}
+.member-page.wix-reference-interior.mg-black-interiors .membership-real-module .membership-current-copy p{
+  color:#c4d0d5!important;font-size:13px!important;
+  line-height:1.55!important;
+}
+.member-page.wix-reference-interior.mg-black-interiors .membership-real-module .membership-current-state{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-end!important;
+  justify-content:center!important;
+  flex:0 0 auto!important;
+  min-width:178px!important;
+  gap:12px!important;
+  padding:0!important;
+  border:0!important;
+  background:transparent!important;
+}
+.member-page.wix-reference-interior.mg-black-interiors .membership-real-module .membership-current-state>span{
+  display:inline-flex!important;
+  align-items:center!important;justify-content:center!important;
+  min-height:34px!important;padding:8px 13px!important;
+  border-radius:5px!important;
+  border:1px solid #467866!important;
+  background:#214938!important;
+  color:#e5f8ee!important;
+  font-size:12px!important;font-weight:850!important;
+}
+.member-page.wix-reference-interior.mg-black-interiors .membership-real-module .mg-membership-price{
+  display:grid!important;gap:5px!important;
+  text-align:right!important;
+  padding:0!important;
+  background:transparent!important;
+  border:0!important;
+}
+.member-page.wix-reference-interior.mg-black-interiors .membership-real-module .mg-membership-price>small{
+  font-size:10px!important;color:#aabbc4!important;
+  letter-spacing:1.2px!important;font-weight:850!important;
+}
+.member-page.wix-reference-interior.mg-black-interiors .membership-real-module .mg-membership-price>b{
+  display:block!important;
+  color:#fff!important;
+  font-size:clamp(22px,2.35vw,30px)!important;
+  font-weight:900!important;
+  letter-spacing:-.8px!important;
+  white-space:nowrap!important;
+  line-height:1.2!important;
+}
+
+/* Responsivo: todo se ajusta a móvil sin scroll horizontal ni tarjetas cortadas. */
+@media(max-width:950px){
+  .member-page.wix-reference-interior.mg-black-interiors .calendar-v4-workspace{
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  .member-page.wix-reference-interior.mg-black-interiors .calendar-v4-head{
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  .member-page.wix-reference-interior.mg-black-interiors .calendar-v4-next{
+    border-left:0!important;border-top:1px solid #40535d!important;
+  }
+  .member-page.mg-black-interiors.mg-six-help app-cliente-experiencia .support-contact-v2{
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  .member-page.mg-black-interiors.mg-six-help app-cliente-experiencia .support-contact-v2>article{
+    min-height:0!important;
+    border-right:0!important;border-bottom:1px solid #43555f!important;
+  }
+  .member-page.mg-black-interiors.mg-six-help app-cliente-experiencia .support-contact-v2>article:last-child{
+    border-bottom:0!important;
+  }
+}
+@media(max-width:650px){
+  .member-page.mg-black-interiors .classes-live-page .mg-class-no-results{
+    padding:19px!important;
+    flex-wrap:wrap!important;
+  }
+  .member-page.mg-black-interiors .classes-live-page .mg-class-no-results>button{
+    flex:1 1 100%!important;width:100%!important;
+  }
+  .member-page.wix-reference-interior.mg-black-interiors .member-main > app-cliente-experiencia .calendar-v4{
+    width:calc(100% - 28px)!important;
+    margin:16px auto 26px!important;
+  }
+  .member-page.wix-reference-interior.mg-black-interiors .calendar-v4-copy{
+    padding:24px 20px!important;
+  }
+  .member-page.wix-reference-interior.mg-black-interiors .calendar-v4-month .calendar-day.calendar-v4-day{
+    min-height:48px!important;
+  }
+  .member-page.wix-reference-interior.mg-black-interiors .membership-real-module .membership-current-card{
+    align-items:flex-start!important;
+    flex-wrap:wrap!important;
+  }
+  .member-page.wix-reference-interior.mg-black-interiors .membership-real-module .membership-current-state{
+    flex:1 1 100%!important;
+    padding-top:14px!important;
+    margin-top:4px!important;
+    border-top:1px solid #40515a!important;
+    flex-direction:row!important;align-items:center!important;
+    justify-content:space-between!important;
+    min-width:0!important;
+  }
+  .member-page.wix-reference-interior.mg-black-interiors .membership-real-module .mg-membership-price{
+    text-align:right!important;
+  }
+}
