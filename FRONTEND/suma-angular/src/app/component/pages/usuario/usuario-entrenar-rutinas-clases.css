@@ -1136,66 +1136,177 @@
   border-color:#ff8197!important;
 }
 
-/* 5. Avisos: fondo limpio, estados de lectura fáciles de distinguir. */
+/* 5. AVISOS: presentación editorial y estados de acción claros.
+   Usa las notificaciones del backend; no altera su contenido ni su lectura. */
 .member-page.mg-black-interiors.mg-six-notices .client-extra-hero.notices-hero{
-  border-color:#52616a!important;
-  box-shadow:0 16px 40px rgba(0,0,0,.22)!important;
+  border:1px solid #59666b!important;
+  background:linear-gradient(100deg,rgba(10,17,21,.95),rgba(13,21,25,.81) 55%,rgba(14,21,25,.53)),
+             url('/assets/mallqui/mallqui-hero-interior-4k.webp') center/cover no-repeat!important;
+  box-shadow:0 15px 38px rgba(0,0,0,.24)!important;
+}
+.member-page.mg-black-interiors.mg-six-notices .notices-hero :is(h1,p){
+  color:#fff!important;
+  text-shadow:0 2px 16px rgba(0,0,0,.65)!important;
+}
+.member-page.mg-black-interiors.mg-six-notices .notices-hero>button:not(:disabled){
+  color:#172125!important;
+  background:#ff657b!important;
+  border:1px solid #ff91a5!important;
+  border-radius:11px!important;
+  box-shadow:0 9px 21px rgba(0,0,0,.23)!important;
+}
+.member-page.mg-black-interiors.mg-six-notices .notices-hero>button:not(:disabled):hover{
+  background:#ff8195!important;
+}
+.member-page.mg-black-interiors.mg-six-notices .mg-notices-all-read{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  color:#e3f6ea!important;
+  font-size:13px;
+  font-weight:750;
+  line-height:1.3;
+  padding:11px 16px;
+  border-radius:100px;
+  border:1px solid #568776;
+  background:rgba(29,70,55,.82);
+  backdrop-filter:blur(4px);
+}
+.member-page.mg-black-interiors.mg-six-notices .mg-notices-all-read>span{
+  display:inline-grid;
+  place-items:center;
+  width:20px;
+  height:20px;
+  border-radius:50%;
+  background:#4e9a79;
+  color:#fff;
 }
 .member-page.mg-black-interiors.mg-six-notices .client-notice-list>article{
-  background:#222e32!important;
-  border-color:#52616a!important;
-  box-shadow:0 10px 27px rgba(0,0,0,.15)!important;
+  background:linear-gradient(112deg,#2a3337,#222c31)!important;
+  border:1px solid #57656b!important;
+  border-left:4px solid #62717b!important;
+  border-radius:16px!important;
+  box-shadow:0 11px 28px rgba(0,0,0,.15)!important;
 }
 .member-page.mg-black-interiors.mg-six-notices .client-notice-list>article.unread{
-  background:#30363b!important;
+  background:linear-gradient(112deg,#30373b,#242e33)!important;
   border-left-color:#ff657b!important;
 }
-.member-page.mg-black-interiors.mg-six-notices .client-notice-list>article :is(
-  h3,p
-){color:#f3f7f8!important;}
+.member-page.mg-black-interiors.mg-six-notices .client-notice-list>article .client-notice-icon{
+  display:inline-grid;
+  place-items:center;
+  color:#ff95a6!important;
+  background:#44353d!important;
+  border:1px solid #765563!important;
+  border-radius:12px!important;
+}
+.member-page.mg-black-interiors.mg-six-notices .client-notice-list>article h3{
+  color:#fff!important;
+  font-size:clamp(17px,1.4vw,21px)!important;
+  font-weight:800!important;
+  line-height:1.3!important;
+}
+.member-page.mg-black-interiors.mg-six-notices .client-notice-list>article p{
+  color:#dbe4e7!important;
+  font-size:14px!important;
+  line-height:1.65!important;
+}
 .member-page.mg-black-interiors.mg-six-notices .client-notice-list>article small{
-  color:#b8c9d0!important;
+  color:#b9cbd0!important;
+  font-size:12px!important;
+}
+.member-page.mg-black-interiors.mg-six-notices .client-notice-list>article :is(em,.mg-notice-reminder-label){
+  color:#cce7db!important;
+  font-size:12px!important;
+  font-style:normal!important;
 }
 .member-page.mg-black-interiors.mg-six-notices .client-notice-list>article button:not(:disabled){
-  background:#34464b!important;
-  border-color:#667b81!important;
+  background:#344449!important;
   color:#fff!important;
+  border-color:#6d8086!important;
+  border-radius:10px!important;
 }
 .member-page.mg-black-interiors.mg-six-notices .client-notice-list>article button:not(:disabled):hover{
-  background:#42585f!important;
-  border-color:#ff91a4!important;
+  background:#43555a!important;
+  border-color:#ff8da0!important;
 }
 
-/* 6. Mi perfil: mantener imagen y columnas originales. */
-.member-page.mg-black-interiors.mg-six-profile .profile-layout :is(
-  .profile-summary-card,.profile-edit-card
-){
-  background:#242e33!important;
-  border-color:#52616a!important;
-  box-shadow:0 12px 35px rgba(0,0,0,.16)!important;
+/* 6. MI PERFIL: acabado Wix oscuro; sin mover foto, campos ni tarjetas. */
+.member-page.mg-black-interiors.mg-six-profile .member-module:has(.profile-layout)>.member-module-hero{
+  background-image:linear-gradient(97deg,rgba(10,17,20,.91),rgba(11,19,22,.78) 51%,rgba(11,19,22,.35)),
+                   url('/assets/mallqui/mallqui-hero-interior-4k.webp')!important;
+  background-size:cover!important;
+  background-position:center!important;
+  border-color:#59666b!important;
+  box-shadow:0 13px 34px rgba(0,0,0,.22)!important;
 }
-.member-page.mg-black-interiors.mg-six-profile .profile-layout :is(
-  .profile-form-grid input,.profile-form-grid select
-){
-  background:#111a1e!important;
-  color:#fbfdfd!important;
-  border-color:#63747b!important;
+.member-page.mg-black-interiors.mg-six-profile .member-module:has(.profile-layout)>.member-module-hero :is(h1,p){
+  color:#fff!important;
+  text-shadow:0 2px 14px rgba(0,0,0,.55)!important;
 }
-.member-page.mg-black-interiors.mg-six-profile .profile-layout :is(
-  .profile-form-grid input,.profile-form-grid select
-):focus-visible{
-  border-color:#ff8da1!important;
-  outline:2px solid rgba(255,141,161,.55)!important;
+.member-page.mg-black-interiors.mg-six-profile .member-module:has(.profile-layout) .module-refresh-btn{
+  color:#fff!important;
+  background:rgba(37,47,51,.87)!important;
+  border:1px solid #95a7ab!important;
+  border-radius:10px!important;
+}
+.member-page.mg-black-interiors.mg-six-profile .member-module:has(.profile-layout) .module-refresh-btn:hover:not(:disabled){
+  background:#3b454a!important;
+  border-color:#ff92a5!important;
+}
+.member-page.mg-black-interiors.mg-six-profile .profile-layout :is(.profile-summary-card,.profile-edit-card){
+  background:linear-gradient(150deg,#2a3438,#202a2f)!important;
+  border:1px solid #59676e!important;
+  box-shadow:0 15px 34px rgba(0,0,0,.17)!important;
+}
+.member-page.mg-black-interiors.mg-six-profile .profile-layout .profile-photo-picker{
+  border-color:#ff91a5!important;
+  box-shadow:0 12px 26px rgba(0,0,0,.25),0 0 0 5px rgba(255,101,123,.08)!important;
+}
+.member-page.mg-black-interiors.mg-six-profile .profile-layout .profile-photo-picker:focus-visible{
+  outline:3px solid #ffd1da!important;
+  outline-offset:4px!important;
+}
+.member-page.mg-black-interiors.mg-six-profile .mg-profile-id-card,
+.member-page.mg-black-interiors.mg-six-profile .mg-profile-form-intro{
+  background:#243238!important;
+  border-color:#586e77!important;
+  color:#e0ebef!important;
+}
+.member-page.mg-black-interiors.mg-six-profile .profile-edit-card .card-title-block{
+  border-bottom-color:#536168!important;
 }
 .member-page.mg-black-interiors.mg-six-profile .profile-layout .profile-form-grid>label{
-  color:#f0f4f5!important;
+  color:#f4f7f8!important;
+  font-size:13px!important;
 }
-.member-page.mg-black-interiors.mg-six-profile .profile-layout :is(
-  .profile-summary-card,.profile-edit-card
-) :is(p,small){
-  color:#c8d2d5!important;
+.member-page.mg-black-interiors.mg-six-profile .profile-layout .profile-form-grid :is(input,select){
+  background:#111a1e!important;
+  border:1px solid #68787f!important;
+  border-radius:10px!important;
+  color:#fff!important;
+  font-size:14px!important;
 }
-
+.member-page.mg-black-interiors.mg-six-profile .profile-layout .profile-form-grid :is(input,select):focus-visible{
+  border-color:#ff90a5!important;
+  outline:2px solid rgba(255,144,165,.74)!important;
+  outline-offset:2px!important;
+}
+.member-page.mg-black-interiors.mg-six-profile .profile-layout .mg-profile-save-bar{
+  border-color:#56676e!important;
+}
+.member-page.mg-black-interiors.mg-six-profile .profile-layout .member-form-submit:not(:disabled){
+  background:#ff657b!important;
+  color:#172125!important;
+  border-color:#ff91a5!important;
+  box-shadow:0 8px 19px rgba(255,101,123,.16)!important;
+}
+.member-page.mg-black-interiors.mg-six-profile .profile-layout .member-form-submit:not(:disabled):hover{
+  background:#ff8095!important;
+}
+.member-page.mg-black-interiors.mg-six-profile .profile-layout :is(.profile-summary-card,.profile-edit-card) :is(p,small){
+  color:#cfdbdf!important;
+}
 
 
 /* MALLQUI GYM | REFINAMIENTO EDITORIAL SIN CAMBIAR GEOMETRIA | 2026-12-03 */
