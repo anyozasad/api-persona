@@ -663,3 +663,99 @@
     transition:none!important;
   }
 }
+
+
+/* Corrección de composición comprobada contra la captura 03-12-2026:
+   el fondo ocupaba sólo la mitad porque .mg-subpage-heading>div
+   heredaba max-width:790px. Se aplica la imagen al contenedor,
+   no a una columna interior. */
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign > .mg-subpage-heading {
+  display:block!important;
+  position:relative!important;
+  isolation:isolate!important;
+  width:100%!important;
+  background:
+    linear-gradient(90deg,rgba(7,16,24,.97) 0%,rgba(7,16,24,.85) 38%,rgba(7,16,24,.27) 100%),
+    url('/assets/mallqui/mallqui-hero-interior-4k.webp') center center / cover no-repeat!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign > .mg-subpage-heading > .mg-wix-bienestar-visual {
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  min-width:100%!important;
+  max-width:none!important;
+  height:100%!important;
+  min-height:0!important;
+  flex:none!important;
+  pointer-events:none!important;
+  background:transparent!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign > .mg-subpage-heading > .mg-wix-bienestar-visual > img,
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign > .mg-subpage-heading > .mg-wix-bienestar-visual::after {
+  display:none!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign > .mg-subpage-heading .mg-wix-bienestar-back {
+  pointer-events:auto!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign > .mg-subpage-heading > .mg-wix-bienestar-copy {
+  position:relative!important;
+  z-index:1!important;
+  max-width:700px!important;
+  width:min(100%,700px)!important;
+  padding:clamp(24px,3.5vw,52px)!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign > .mg-subpage-heading h1 {
+  font-size:clamp(32px,3.4vw,52px)!important;
+  letter-spacing:-1.25px!important;
+  max-width:610px!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign .mg-wix-bienestar-strip {
+  display:none!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign .mallqui-focus-section{
+  margin-top:22px!important;
+}
+/* Cinco tarjetas de tamaño homogéneo, sin dos tarjetas gigantes al final. */
+@media(min-width:1001px){
+  .member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign :is(.mallqui-focus-grid,.mallqui-wellbeing-grid) {
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  }
+  .member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign :is(.mallqui-focus-grid,.mallqui-wellbeing-grid)>article,
+  .member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign :is(.mallqui-focus-grid,.mallqui-wellbeing-grid)>article:nth-child(n+4),
+  .member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign .mallqui-wellbeing-grid>article:first-child{
+    display:flex!important;
+    grid-column:auto!important;
+    grid-template-columns:none!important;
+    grid-template-rows:none!important;
+    gap:0!important;
+  }
+  .member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign .mallqui-wellbeing-grid>article:first-child>.wellbeing-icon.wellbeing-photo{
+    grid-column:auto!important;
+    grid-row:auto!important;
+    width:100%!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:235px!important;
+    aspect-ratio:16/9!important;
+    margin:0 0 13px!important;
+  }
+}
+@media(max-width:680px) {
+  .member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign > .mg-subpage-heading {
+    min-height:0!important;
+    background:
+      linear-gradient(90deg,rgba(7,16,24,.94),rgba(7,16,24,.68)),
+      url('/assets/mallqui/mallqui-hero-interior-4k.webp') center center / cover no-repeat!important;
+  }
+  .member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign > .mg-subpage-heading > .mg-wix-bienestar-copy {
+    padding:74px 18px 24px!important;
+    width:100%!important;
+    max-width:none!important;
+  }
+  .member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign > .mg-subpage-heading h1{
+    font-size:clamp(29px,7.6vw,40px)!important;
+  }
+  .member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign .mallqui-focus-section{
+    margin-top:14px!important;
+  }
+}
