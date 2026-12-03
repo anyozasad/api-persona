@@ -631,7 +631,25 @@ describe('Portal Entrenador - funcionalidad real y acceso seguro', () => {
     expect(component.error).toContain('ya no aparece asignada');
   });
 
-  it('Atender solicitud selecciona socio y prepara objetivo y nivel sin cambiar otras rutinas', () => {
+  it('abrir Rutinas desde el menú muestra campos vacíos y conserva los registros', () => {
+    const lista=component.rutinas;
+    component.rutinaForm={...component.rutinaForm,id_cliente:11,nombre_rutina:'Previo',objetivo:'Fuerza',fecha_inicio:'2026-11-30'};
+    component.detalleForm={...component.detalleForm,ejercicio:'Sentadilla',series:4};
+    component.abrirRutinasEnBlanco();
+    expect(component.seccion).toBe('rutinas');
+    expect(component.rutinaForm.id_cliente).toBe(0);
+    expect(component.rutinaForm.nombre_rutina).toBe('');
+    expect(component.rutinaForm.objetivo).toBe('');
+    expect(component.rutinaForm.fecha_inicio).toBe('');
+    expect(component.detalleForm.ejercicio).toBe('');
+    expect(component.detalleForm.series).toBeNull();
+    expect(component.detalleForm.repeticiones).toBeNull();
+    expect(component.detalleForm.descanso_segundos).toBeNull();
+    expect(component.rutinas).toBe(lista);
+    expect(api.crearRutina).not.toHaveBeenCalled();
+  });
+
+  it('Atender solicitud elige socio sin rellenar los detalles de una rutina nueva', () => {
     const cliente={
       id_cliente:11,nombres:'Luis',apellidos:'Socio',dni:'75123456',estado:'Activo',
       solicitud_rutina:{
@@ -643,11 +661,10 @@ describe('Portal Entrenador - funcionalidad real y acceso seguro', () => {
     component.clientes=[cliente];
     component.prepararRutinaSocio(cliente);
     expect(component.rutinaForm.id_cliente).toBe(11);
-    expect(component.rutinaForm.objetivo).toBe('Cardiovascular');
-    expect(component.rutinaForm.nombre_rutina).toContain('Cardiovascular');
-    expect(component.rutinaForm.descripcion).toContain('Principiante');
-    expect(component.rutinaForm.descripcion).toContain('Aeróbico + anaeróbico');
-    expect(component.rutinaForm.descripcion).toContain('Cardio');
+    expect(component.rutinaForm.objetivo).toBe('');
+    expect(component.rutinaForm.nombre_rutina).toBe('');
+    expect(component.rutinaForm.descripcion).toBe('');
+    expect(component.rutinaForm.fecha_inicio).toBe('');
     expect(component.rutinaForm.estado).toBe('Inactivo');
     expect(component.seccion).toBe('rutinas');
   });

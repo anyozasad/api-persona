@@ -60,14 +60,14 @@ export class EntrenadorPanelComponent implements OnInit {
   private nuevaRutina() {
     return {
       id_cliente: 0, id_entrenador: 0, nombre_rutina: '', objetivo: '',
-      descripcion: '', fecha_inicio: this.fechaLocal(), fecha_fin: '', estado: 'Inactivo'
+      descripcion: '', fecha_inicio: '', fecha_fin: '', estado: 'Inactivo'
     };
   }
 
   private nuevoEjercicio(idRutina = 0) {
     return {
-      id_rutina: idRutina, ejercicio: '', series: 3, repeticiones: 12,
-      peso_recomendado: null, descanso_segundos: 60, observaciones: ''
+      id_rutina: idRutina, ejercicio: '', series: null, repeticiones: null,
+      peso_recomendado: null, descanso_segundos: null, observaciones: ''
     };
   }
 
@@ -327,6 +327,14 @@ export class EntrenadorPanelComponent implements OnInit {
     });
   }
 
+  abrirRutinasEnBlanco(): void {
+    // Un formulario nuevo no hereda información de una solicitud ni de otra edición.
+    if (this.guardandoRutina || this.guardandoEjercicio) return;
+    this.cancelarEdicionRutina();
+    this.cancelarEdicionEjercicio();
+    this.cambiar('rutinas');
+  }
+
   cambiar(seccion: 'resumen' | 'clientes' | 'rutinas' | 'clases' | 'reservas'): void {
     this.seccion = seccion;
     this.confirmacion = null;
@@ -394,29 +402,8 @@ export class EntrenadorPanelComponent implements OnInit {
     this.cancelarEdicionRutina();
     this.cancelarEdicionEjercicio();
     this.rutinaForm.id_cliente=id;
-    const solicitud=String(socio?.solicitud_rutina?.mensaje || '');
-    // Usar únicamente lo que el socio escribió al solicitar su rutina.
-    // El entrenador decide los ejercicios reales y no se fabrican planes.
-    const campo=(clave:string):string => {
-      const etiqueta=(clave+':').toLocaleLowerCase('es');
-      const posicion=solicitud.toLocaleLowerCase('es').indexOf(etiqueta);
-      if (posicion < 0) return '';
-      return solicitud.slice(posicion+clave.length+1).trim()
-        .split(/[.\r\n]/, 1)[0].trim();
-    };
-    const objetivo=campo('Objetivo');
-    const nivel=campo('Nivel');
-    const tipo=campo('Tipo de entrenamiento');
-    const clase=campo('Clase de sesión');
-    if (objetivo) {
-      this.rutinaForm.nombre_rutina=('Rutina de '+objetivo).slice(0,150);
-      this.rutinaForm.objetivo=objetivo.slice(0,150);
-    }
-    this.rutinaForm.descripcion=[
-      nivel ? 'Nivel solicitado: '+nivel : '',
-      tipo ? 'Tipo solicitado: '+tipo : '',
-      clase ? 'Sesión preferida: '+clase : ''
-    ].filter(Boolean).join('\n').slice(0,1000);
+    // No copiar nombre, objetivo ni indicaciones de la solicitud.
+    // Solo conservar el socio elegido al pulsar «Atender».
     this.cambiar('rutinas');
     this.enfocarPasoRutina();
   }
