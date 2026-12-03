@@ -303,8 +303,13 @@
   min-height:46px!important;color:#261a23!important;background:var(--wix-coral)!important;
   border-color:var(--wix-coral)!important;border-radius:3px!important;
 }
+/* Ayuda: el historial debe crecer con sus consultas.
+   El límite anterior de 560px dejaba tarjetas desbordadas encima del contacto. */
 .member-page.wix-reference-interior .support-center-v2 .support-list-v2{
-  max-height:560px!important;background:transparent!important;
+  max-height:none!important;
+  height:auto!important;
+  overflow:visible!important;
+  background:transparent!important;
 }
 .member-page.wix-reference-interior .support-center-v2 .support-list-v2>article{
   background:var(--wix-card-deep)!important;border:1px solid var(--wix-line)!important;
