@@ -2192,11 +2192,19 @@ import {
         <!-- Herramientas opcionales: se mantienen disponibles pero no saturan
              el formulario principal ni la navegación del socio. -->
         <details class="member-tools-disclosure"
+          [class.mg-account-tools]="moduloActivo==='perfil'"
           *ngIf="['reservas','asistencias','perfil'].includes(moduloActivo) || (moduloActivo==='pagos' && pestanaMembresia==='pagos')">
           <summary>
             <span class="member-tools-summary-icon" aria-hidden="true">+</span>
-            <span><b>{{moduloActivo==='pagos' ? 'Filtros y exportación de pagos' : 'Herramientas adicionales'}}</b><small>{{moduloActivo==='pagos' ? 'Consulta o descarga tus movimientos cuando lo necesites' : 'Filtros, consultas y exportación de tus registros'}}</small></span>
-            <span class="member-tools-summary-action">Mostrar opciones</span>
+            <span>
+              <b>{{moduloActivo==='pagos' ? 'Filtros y exportación de pagos' : (moduloActivo==='perfil' ? 'Copiar o descargar mis datos' : 'Herramientas adicionales')}}</b>
+              <small>{{moduloActivo==='pagos' ? 'Consulta o descarga tus movimientos cuando lo necesites' : (moduloActivo==='perfil' ? 'Elige cómo compartir tu información personal' : 'Filtros, consultas y exportación de tus registros')}}</small>
+            </span>
+            <span class="member-tools-summary-action">
+              <span class="mg-tools-closed">Ver opciones</span>
+              <span class="mg-tools-open">Ocultar opciones</span>
+              <span class="mg-tools-chevron" aria-hidden="true">⌄</span>
+            </span>
           </summary>
         <app-cliente-herramientas
           [modulo]="moduloActivo"
