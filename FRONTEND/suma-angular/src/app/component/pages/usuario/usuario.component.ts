@@ -442,7 +442,7 @@ import {
           </div>
         </section>
 
-        <section *ngIf="!['inicio','casa','rutinas','clases','progreso','reservas','pagos','avisos','productos','pedidos','bienestar','perfil'].includes(moduloActivo)" class="member-page-context" [class.mg-context-support]="moduloActivo==='soporte'">
+        <section *ngIf="!['inicio','casa','rutinas','clases','progreso','reservas','pagos','avisos','productos','pedidos','bienestar','perfil','asistencias'].includes(moduloActivo)" class="member-page-context" [class.mg-context-support]="moduloActivo==='soporte'">
           <div>
             <span>MI ESPACIO · MALLQUI GYM</span>
             <h2>{{tituloModuloActual}}</h2>
@@ -871,7 +871,7 @@ import {
         </section>
 
         <details *ngIf="moduloActivo==='inicio'" class="mg-home-gym-details">
-          <summary><strong>Horario, ubicación y contacto del gimnasio</strong><span>Ver información →</span></summary>
+          <summary><strong>Horario, ubicación y contacto del gimnasio</strong><span class="mg-home-info-closed">Ver información <span aria-hidden="true">→</span></span><span class="mg-home-info-open">Ocultar información <span aria-hidden="true">⌃</span></span></summary>
         <section class="gym-real-info-panel member-enter-up">
           <div class="gym-real-info-head">
             <div>
@@ -1661,9 +1661,9 @@ import {
           </section>
         </section>
 
-        <section *ngIf="moduloActivo==='asistencias'" class="member-module member-enter-up">
+        <section *ngIf="moduloActivo==='asistencias'" class="member-module mg-attendance-page member-enter-up">
           <div class="member-module-hero hero-photo hero-photo-asistencias">
-            <div><span>HISTORIAL</span><h1>Mis asistencias</h1><p>Consulta tus entradas y salidas registradas en el gimnasio.</p></div>
+            <div><span>CONTROL DE ACCESO · MALLQUI GYM</span><h1>Mis asistencias</h1><p>Tu credencial de ingreso, estado de acceso e historial de visitas en un solo lugar.</p></div>
             <button type="button" class="module-refresh-btn" (click)="sincronizarDatosCliente()" [disabled]="actualizandoModulo">
               {{actualizandoModulo ? 'Actualizando...' : '↻ Actualizar'}}
             </button>
@@ -1717,20 +1717,20 @@ import {
             </div>
           </section>
 
-          <section class="attendance-how-it-works">
-            <div class="attendance-how-title">
+          <details class="attendance-how-it-works">
+            <summary class="attendance-how-title">
               <span>CÓMO FUNCIONA</span>
-              <h2>Entrada y salida en 4 pasos</h2>
-            </div>
+              <h2>Cómo registrar mi entrada y salida <span aria-hidden="true">⌄</span></h2>
+            </summary>
             <div class="attendance-how-grid">
               <article><span>1</span><div><b>Abre tu credencial</b><p>Desde esta pantalla puedes mostrar tu código de socio.</p></div></article>
               <article><span>2</span><div><b>Escanea en recepción</b><p>El personal valida tu membresía y registra la entrada.</p></div></article>
               <article><span>3</span><div><b>Entrena en el gimnasio</b><p>Tu estado cambia a “Dentro” mientras permanezca abierto el ingreso.</p></div></article>
               <article><span>4</span><div><b>Registra la salida</b><p>Al volver a escanear la credencial, el sistema cierra la visita.</p></div></article>
             </div>
-          </section>
+          </details>
 
-          <section class="client-rf-summary">
+          <section class="client-rf-summary" *ngIf="asistencias.length" aria-label="Resumen de visitas registradas">
             <article><small>ESTE MES</small><b>{{asistenciasMesActual}}</b><span>Visitas registradas</span></article>
             <article><small>TOTAL</small><b>{{asistencias.length}}</b><span>Historial completo</span></article>
             <article><small>ESTADO ACTUAL</small><b>{{asistenciaAbierta ? 'Dentro' : 'Fuera'}}</b><span>{{asistenciaAbierta ? 'Ingreso abierto' : 'Sin ingreso abierto'}}</span></article>
@@ -2216,12 +2216,13 @@ import {
              el formulario principal ni la navegación del socio. -->
         <details class="member-tools-disclosure"
           [class.mg-account-tools]="moduloActivo==='perfil'"
-          *ngIf="['reservas','asistencias','perfil'].includes(moduloActivo) || (moduloActivo==='pagos' && pestanaMembresia==='pagos')">
+          [class.mg-utility-tools]="moduloActivo==='reservas' || moduloActivo==='asistencias'"
+          *ngIf="moduloActivo==='reservas' || (moduloActivo==='asistencias' && asistencias.length>0) || moduloActivo==='perfil' || (moduloActivo==='pagos' && pestanaMembresia==='pagos')">
           <summary>
             <span class="member-tools-summary-icon" aria-hidden="true">+</span>
             <span>
-              <b>{{moduloActivo==='pagos' ? 'Filtros y exportación de pagos' : (moduloActivo==='perfil' ? 'Copiar o descargar mis datos' : 'Herramientas adicionales')}}</b>
-              <small>{{moduloActivo==='pagos' ? 'Consulta o descarga tus movimientos cuando lo necesites' : (moduloActivo==='perfil' ? 'Elige cómo compartir tu información personal' : 'Filtros, consultas y exportación de tus registros')}}</small>
+              <b>{{moduloActivo==='pagos' ? 'Filtros y exportación de pagos' : (moduloActivo==='perfil' ? 'Copiar o descargar mis datos' : (moduloActivo==='reservas' ? 'Buscar y exportar reservas' : 'Filtrar y exportar visitas'))}}</b>
+              <small>{{moduloActivo==='pagos' ? 'Consulta o descarga tus movimientos cuando lo necesites' : (moduloActivo==='perfil' ? 'Elige cómo compartir tu información personal' : (moduloActivo==='reservas' ? 'Solo si necesitas localizar una clase o descargar registros' : 'Consulta fechas y descarga tu historial registrado'))}}</small>
             </span>
             <span class="member-tools-summary-action">
               <span class="mg-tools-closed">Ver opciones</span>
