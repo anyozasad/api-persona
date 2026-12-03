@@ -1469,21 +1469,21 @@ import {
                   [(ngModel)]="busquedaClasesPortal" autocomplete="off"
                   placeholder="Ej.: funcional, lunes, yoga..." aria-label="Buscar clases del gimnasio">
               </label>
-              <details class="mg-class-more" aria-label="Opciones de filtro">
+              <details #filtrosClases class="mg-class-more" aria-label="Opciones de filtro">
                 <summary>Filtrar horarios <span aria-hidden="true">⌄</span><b *ngIf="horarioClasesPortal!=='todos' || soloClasesAfinObjetivo || diaClasesPortal!=='todos' || ordenClasesPortal!=='fecha'" class="mg-filters-applied">Activo</b></summary>
                 <div class="mg-class-more-body">
                   <label class="mg-class-time-filter" for="mg-class-time">Horario que prefieres
                     <select id="mg-class-time" [(ngModel)]="horarioClasesPortal" name="horarioClasesPortal">
                       <option value="todos">Cualquier hora</option>
-                      <option value="manana">Mañana · antes de las 12</option>
-                      <option value="tarde">Tarde · 12 a 18</option>
-                      <option value="noche">Noche · desde las 18</option>
+                      <option value="manana" [disabled]="!hayClasesEnHorarioPortal('manana')">Mañana · antes de las 12</option>
+                      <option value="tarde" [disabled]="!hayClasesEnHorarioPortal('tarde')">Tarde · 12 a 18</option>
+                      <option value="noche" [disabled]="!hayClasesEnHorarioPortal('noche')">Noche · desde las 18</option>
                     </select>
                   </label>
                   <label class="mg-class-day-filter" for="mg-class-day">Día de la semana
                     <select id="mg-class-day" [(ngModel)]="diaClasesPortal" name="diaClasesPortal">
                       <option value="todos">Todos los días</option>
-                      <option *ngFor="let dia of diasDisponiblesClasesPortal" [value]="dia">{{dia}}</option>
+                      <option *ngFor="let dia of diasDisponiblesClasesPortal" [value]="dia" [disabled]="!hayClasesEnDiaPortal(dia)">{{dia}}</option>
                     </select>
                   </label>
                   <label class="mg-class-order-filter" for="mg-class-order">Ordenar resultados
@@ -1494,6 +1494,7 @@ import {
                   </label>
                   <button *ngIf="clasesParaMiPortal" type="button" class="mg-class-only-match"
                     [class.active]="soloClasesAfinObjetivo" [attr.aria-pressed]="soloClasesAfinObjetivo"
+                    [disabled]="!soloClasesAfinObjetivo && !hayClasesAfinConFiltrosPortal()"
                     (click)="soloClasesAfinObjetivo=!soloClasesAfinObjetivo">
                     <span aria-hidden="true">✦</span> Solo para mi objetivo <b>{{clasesParaMiPortal}}</b>
                   </button>
@@ -1503,7 +1504,7 @@ import {
             <div class="mg-class-results-info" role="status" *ngIf="clases.length">
               <span><b>{{clasesFiltradasPortal.length}}</b> {{clasesFiltradasPortal.length===1 ? 'clase encontrada' : 'clases encontradas'}} de {{clases.length}} registradas</span>
               <button type="button" *ngIf="busquedaClasesPortal || soloClasesAfinObjetivo || horarioClasesPortal!=='todos' || diaClasesPortal!=='todos' || ordenClasesPortal!=='fecha'"
-                (click)="limpiarFiltrosClasesPortal()">Quitar filtros <span aria-hidden="true">×</span></button>
+                (click)="limpiarFiltrosClasesPortal(); filtrosClases.open=false">Quitar filtros <span aria-hidden="true">×</span></button>
             </div>
 
             <div class="classes-live-grid" *ngIf="clases.length && clasesFiltradasPortal.length">
@@ -1558,7 +1559,7 @@ import {
                 <h3>No hay clases con esos filtros</h3>
                 <p>Hay {{clases.length}} {{clases.length===1 ? 'clase registrada' : 'clases registradas'}}. Puedes cambiar los filtros o verlas todas.</p>
               </div>
-              <button type="button" (click)="limpiarFiltrosClasesPortal()">
+              <button type="button" (click)="limpiarFiltrosClasesPortal(); filtrosClases.open=false">
                 Mostrar las {{clases.length}} {{clases.length===1 ? 'clase' : 'clases'}} <span aria-hidden="true">→</span>
               </button>
             </section>
@@ -3672,19 +3673,40 @@ export class UsuarioComponent implements OnInit, OnDestroy {
         ['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'].indexOf(b));
   }
 
+  // Consultar horarios publicados en MySQL antes de habilitar una opción.
+  // No se crean clases ni se ignoran filtros elegidos por el usuario.
+  private coincideHorarioClasePortal(
+    c:any, horario:'todos'|'manana'|'tarde'|'noche', dia:string
+  ):boolean{
+    if(dia!=='todos' &&
+      this.normalizarTextoGym(c?.dia_semana)!==this.normalizarTextoGym(dia))return false;
+    if(horario==='todos')return true;
+    const hora=Number(String(c?.hora_inicio||'').slice(0,2));
+    if(!Number.isInteger(hora)||hora<0||hora>23)return false;
+    if(horario==='manana')return hora<12;
+    if(horario==='tarde')return hora>=12&&hora<18;
+    return hora>=18;
+  }
+  hayClasesEnHorarioPortal(horario:'manana'|'tarde'|'noche'):boolean{
+    return this.clases.some((c:any)=>
+      (!this.soloClasesAfinObjetivo||this.claseAfinObjetivo(c)) &&
+      this.coincideHorarioClasePortal(c,horario,this.diaClasesPortal));
+  }
+  hayClasesEnDiaPortal(dia:string):boolean{
+    return this.clases.some((c:any)=>
+      (!this.soloClasesAfinObjetivo||this.claseAfinObjetivo(c)) &&
+      this.coincideHorarioClasePortal(c,this.horarioClasesPortal,dia));
+  }
+  hayClasesAfinConFiltrosPortal():boolean{
+    return this.clases.some((c:any)=>
+      this.claseAfinObjetivo(c) &&
+      this.coincideHorarioClasePortal(c,this.horarioClasesPortal,this.diaClasesPortal));
+  }
   get clasesFiltradasPortal():any[]{
     const q=this.normalizarTextoGym(this.busquedaClasesPortal);
     return this.clases.filter((c:any)=>{
       if(this.soloClasesAfinObjetivo && !this.claseAfinObjetivo(c))return false;
-      if(this.diaClasesPortal!=='todos' &&
-        this.normalizarTextoGym(c?.dia_semana)!==this.normalizarTextoGym(this.diaClasesPortal))return false;
-      if(this.horarioClasesPortal!=='todos'){
-        const hora=Number(String(c?.hora_inicio||'').slice(0,2));
-        if(!Number.isInteger(hora)||hora<0||hora>23)return false;
-        if(this.horarioClasesPortal==='manana' && hora>=12)return false;
-        if(this.horarioClasesPortal==='tarde' && (hora<12||hora>=18))return false;
-        if(this.horarioClasesPortal==='noche' && hora<18)return false;
-      }
+      if(!this.coincideHorarioClasePortal(c,this.horarioClasesPortal,this.diaClasesPortal))return false;
       if(!q)return true;
       return [
         c?.nombre,c?.descripcion,c?.dia_semana,c?.sala,
