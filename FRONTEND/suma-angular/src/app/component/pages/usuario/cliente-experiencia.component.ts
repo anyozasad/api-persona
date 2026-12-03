@@ -497,7 +497,14 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
             <h1>Notificaciones</h1>
             <p>Revisa mensajes del gimnasio, recordatorios de clases, membresía y sesiones programadas.</p>
           </div>
-          <button type="button" (click)="leerTodas()" [disabled]="!hayAvisosPersistentesSinLeer || marcandoTodosAvisos || !!marcandoAvisoId">✓ Marcar leídas</button>
+          <button *ngIf="hayAvisosPersistentesSinLeer" type="button" (click)="leerTodas()"
+            [disabled]="marcandoTodosAvisos || !!marcandoAvisoId"
+            [attr.aria-label]="marcandoTodosAvisos ? 'Marcando mensajes como leídos' : 'Marcar todos los mensajes pendientes como leídos'">
+            {{marcandoTodosAvisos ? 'Actualizando…' : '✓ Marcar leídas'}}
+          </button>
+          <span *ngIf="!hayAvisosPersistentesSinLeer" class="mg-notices-all-read" role="status">
+            <span aria-hidden="true">✓</span> Sin mensajes por marcar
+          </span>
         </header>
 
         <section class="client-notice-list">
@@ -510,6 +517,7 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
             </div>
             <button *ngIf="n.id_notificacion && !n.leida" type="button" [disabled]="!!marcandoAvisoId || marcandoTodosAvisos" (click)="leerNotificacion(n)">Marcar leída</button>
             <em *ngIf="n.leida">Leída</em>
+            <em *ngIf="!n.leida && n.origen !== 'admin' && !n.id_notificacion" class="mg-notice-reminder-label">Recordatorio</em>
           </article>
           <div class="client-empty-block large" *ngIf="!notificaciones?.items?.length">
             <b>{{notificacionesConsultadas ? 'No tienes notificaciones' : 'No se pudieron verificar tus notificaciones'}}</b>
