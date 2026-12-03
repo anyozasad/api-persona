@@ -60,21 +60,19 @@ import { AuthService } from '../../../auth.service';
             </div>
           </div>
 
-          <div *ngIf="planSeleccionado" class="mq-selected-plan">
-            Plan seleccionado: <strong>{{ planSeleccionado }}</strong>
-          </div>
-
-          <form (ngSubmit)="ingresar()" #loginForm="ngForm">
+          <form (ngSubmit)="ingresar()" #loginForm="ngForm" autocomplete="off">
             <label>
               Correo o usuario
               <div class="mq-login-input">
                 <span aria-hidden="true">✉</span>
                 <input
                   type="text"
-                  name="email"
+                  name="identificadorAcceso"
                   [(ngModel)]="email"
-                  placeholder="correo@gmail.com o usuario"
-                  autocomplete="username"
+                  [readOnly]="!campoCorreoActivo"
+                  (focus)="campoCorreoActivo = true"
+                  placeholder="Ingresa tu correo o usuario"
+                  autocomplete="off"
                   required>
               </div>
             </label>
@@ -85,10 +83,12 @@ import { AuthService } from '../../../auth.service';
                 <span aria-hidden="true">●</span>
                 <input
                   [type]="mostrarPassword ? 'text' : 'password'"
-                  name="password"
+                  name="claveAcceso"
                   [(ngModel)]="password"
+                  [readOnly]="!campoClaveActivo"
+                  (focus)="campoClaveActivo = true"
                   placeholder="Ingresa tu contraseña"
-                  autocomplete="current-password"
+                  autocomplete="new-password"
                   required>
                 <button type="button" class="mq-show-password" (click)="mostrarPassword = !mostrarPassword">
                   {{ mostrarPassword ? 'Ocultar' : 'Ver' }}
@@ -135,8 +135,11 @@ import { AuthService } from '../../../auth.service';
   `
 })
 export class LoginComponent implements OnDestroy {
+  // El acceso inicia en blanco: no mostrar credenciales recordadas por el navegador.
   email = '';
   password = '';
+  campoCorreoActivo = false;
+  campoClaveActivo = false;
   recordar = false;
   mostrarPassword = false;
   cargando = false;
