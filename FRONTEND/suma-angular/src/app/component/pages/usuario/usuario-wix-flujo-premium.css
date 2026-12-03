@@ -1,0 +1,431 @@
+/*
+  Mallqui Gym | Área de socios · acabado consistente (diciembre 2026)
+  Alcance: Entrenar, Mis rutinas, Clases y compartir datos del perfil.
+  Se respetan Inicio, menú principal, datos reales y servicios Laravel.
+*/
+
+/* Resuelve el texto duplicado "Mostrar opcionesOcultar opciones" causado
+   por un ::after heredado al abrir detalles. Un solo estado visible. */
+.member-page .member-tools-disclosure>summary .member-tools-summary-action{
+  display:inline-flex!important;
+  align-items:center!important;
+  gap:10px!important;
+  flex:0 0 auto!important;
+  font-size:13px!important;
+  line-height:1.35!important;
+  color:#ff91a6!important;
+  white-space:nowrap!important;
+}
+.member-page .member-tools-disclosure .member-tools-summary-action::after{
+  content:none!important;
+  display:none!important;
+}
+.member-page .member-tools-disclosure .member-tools-summary-action .mg-tools-open{
+  display:none!important;
+}
+.member-page .member-tools-disclosure .member-tools-summary-action .mg-tools-closed{
+  display:inline!important;
+}
+.member-page .member-tools-disclosure[open] .member-tools-summary-action .mg-tools-open{
+  display:inline!important;
+}
+.member-page .member-tools-disclosure[open] .member-tools-summary-action .mg-tools-closed{
+  display:none!important;
+}
+.member-page .member-tools-disclosure .member-tools-summary-action .mg-tools-chevron{
+  display:inline-block!important;
+  font-size:18px!important;
+  line-height:1!important;
+  color:#ff91a6!important;
+  transition:transform .18s ease!important;
+}
+.member-page .member-tools-disclosure[open] .mg-tools-chevron{
+  transform:rotate(180deg)!important;
+}
+
+/* El perfil no necesita repetir una segunda ficha y una segunda barra de
+   progreso al final; exportar es una acción opcional y discreta. */
+.member-page.mg-six-profile .member-tools-disclosure.mg-account-tools{
+  width:min(calc(100% - 48px),1345px)!important;
+  max-width:1345px!important;
+  background:#101a20!important;
+  border:1px solid #34454c!important;
+  border-radius:8px!important;
+  margin:22px auto 48px!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+}
+.member-page.mg-six-profile .mg-account-tools>summary{
+  padding:17px clamp(18px,2.7vw,28px)!important;
+  min-height:80px!important;
+  background:#121f25!important;
+  gap:15px!important;
+}
+.member-page.mg-six-profile .mg-account-tools>summary:hover{
+  background:#1b2b32!important;
+}
+.member-page.mg-six-profile .mg-account-tools .member-tools-summary-icon{
+  background:#3b2c37!important;color:#ff90a6!important;
+  border:1px solid #764d5b!important;
+  border-radius:7px!important;width:42px!important;height:42px!important;
+}
+.member-page.mg-six-profile .mg-account-tools[open] .member-tools-summary-icon{
+  background:#fa5773!important;color:white!important;
+  border-color:#ff8a9d!important;
+}
+.member-page.mg-six-profile .mg-account-tools>summary>span:nth-child(2)>b{
+  color:#fff!important;font-size:16px!important;font-weight:850!important;
+}
+.member-page.mg-six-profile .mg-account-tools>summary>span:nth-child(2)>small{
+  color:#aebfc6!important;font-size:12px!important;line-height:1.5!important;
+}
+.member-page.mg-six-profile .mg-account-tools>app-cliente-herramientas{
+  border-top:1px solid #34464d!important;
+  padding:19px clamp(12px,2.6vw,26px) 26px!important;
+  background:#0e171c!important;
+}
+.member-page.mg-six-profile .mg-account-tools .mg-profile-share-tools{
+  background:#132027!important;
+  border:1px solid #30424b!important;
+  border-radius:8px!important;
+  padding:clamp(18px,2.5vw,28px)!important;
+  color:#fff!important;
+  box-shadow:none!important;
+}
+.member-page.mg-six-profile .mg-profile-share-tools .tools-head{
+  display:block!important;
+  padding:0 0 12px!important;
+  margin:0 0 17px!important;
+  border-bottom:1px solid #37474f!important;
+}
+.member-page.mg-six-profile .mg-profile-share-tools .tools-head>div>span{
+  color:#ff839b!important;
+  font-size:11px!important;
+  letter-spacing:1.8px!important;
+  font-weight:800!important;
+}
+.member-page.mg-six-profile .mg-profile-share-tools .tools-head h2{
+  color:#fff!important;font-size:clamp(21px,2.3vw,28px)!important;
+  font-weight:850!important;letter-spacing:-.6px!important;
+  margin:6px 0 8px!important;
+}
+.member-page.mg-six-profile .mg-profile-share-tools .mg-tools-description{
+  margin:0!important;color:#bbcad0!important;font-size:13px!important;
+  font-weight:400!important;line-height:1.6!important;
+}
+.member-page.mg-six-profile .mg-profile-share-actions{
+  display:flex!important;flex-wrap:wrap!important;align-items:center!important;
+  gap:10px!important;margin:0 0 18px!important;
+}
+.member-page.mg-six-profile .mg-profile-share-actions button{
+  display:inline-flex!important;gap:20px!important;align-items:center!important;
+  justify-content:space-between!important;
+  padding:12px 16px!important;min-height:45px!important;
+  border-radius:6px!important;font-size:13px!important;font-weight:800!important;
+  cursor:pointer!important;
+}
+.member-page.mg-six-profile .mg-profile-share-actions .mg-share-primary{
+  background:#f35270!important;color:#fff!important;border:1px solid #fa7891!important;
+}
+.member-page.mg-six-profile .mg-profile-share-actions .mg-share-secondary{
+  background:#20323c!important;color:#fff!important;border:1px solid #536873!important;
+}
+.member-page.mg-six-profile .mg-profile-share-actions button:hover{
+  filter:brightness(1.09);
+}
+.member-page.mg-six-profile .mg-profile-share-details{
+  border:1px solid #384b55!important;
+  background:#101d23!important;border-radius:6px!important;
+  overflow:hidden!important;
+}
+.member-page.mg-six-profile .mg-profile-share-details>summary{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  padding:14px 18px!important;gap:10px!important;
+  cursor:pointer!important;color:#e9eff1!important;
+  font-size:13px!important;font-weight:750!important;
+  list-style:none!important;
+}
+.member-page.mg-six-profile .mg-profile-share-details>summary::-webkit-details-marker{display:none!important}
+.member-page.mg-six-profile .mg-profile-share-details[open]>summary{
+  border-bottom:1px solid #364c54!important;
+}
+.member-page.mg-six-profile .mg-profile-share-details[open]>summary>span:last-child{
+  transform:rotate(180deg);
+}
+.member-page.mg-six-profile .mg-profile-share-details .profile-copy-grid{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:12px!important;padding:15px!important;
+  margin:0!important;
+}
+.member-page.mg-six-profile .mg-profile-share-details .profile-copy-grid>button{
+  min-width:0!important;padding:16px!important;
+  border:1px solid #425763!important;border-radius:6px!important;
+  background:#1c2f3a!important;color:white!important;cursor:pointer!important;
+  text-align:left!important;
+}
+.member-page.mg-six-profile .mg-profile-share-details .profile-copy-grid>button:hover:not(:disabled){
+  border-color:#ff839d!important;background:#263b47!important;
+}
+.member-page.mg-six-profile .mg-profile-share-details .profile-copy-grid>button:disabled{
+  opacity:.5!important;cursor:not-allowed!important;
+}
+.member-page.mg-six-profile .mg-profile-share-details .profile-copy-grid>button :is(small,span){
+  color:#bacbd3!important;
+}
+.member-page.mg-six-profile .mg-profile-share-hint{
+  color:#9cadb5!important;font-size:12px!important;line-height:1.6!important;
+  margin:14px 0 0!important;
+}
+
+/* Ritmo visual coherente en Entrenar, Mis rutinas y Clases. */
+.member-page.mg-black-interiors :is(.module-training-v34,.mg-routines-page,.classes-live-page){
+  --mg-flow-base:#080f13;
+  --mg-flow-surface:#142027;
+  --mg-flow-surface2:#1b2b32;
+  --mg-flow-line:#43535b;
+  --mg-flow-coral:#fb5975;
+  --mg-flow-coral-light:#ff91a4;
+  --mg-flow-white:#fff;
+  --mg-flow-muted:#c1d0d5;
+  width:100%!important;
+  max-width:1420px!important;
+  margin-inline:auto!important;
+  padding:clamp(18px,2.5vw,34px)!important;
+  color:#f8fbfc!important;
+}
+/* Tarjeta editorial: el estado es el contenido principal, no decoración. */
+.member-page .module-training-v34 .mg-focus-train{
+  background:linear-gradient(130deg,#1b282e,#111c22)!important;
+  border:1px solid #445057!important;
+  border-radius:10px!important;box-shadow:0 18px 40px #00000026!important;
+}
+.member-page .module-training-v34 .mg-focus-train-body{
+  padding:clamp(22px,3vw,39px)!important;
+  min-height:255px!important;gap:26px!important;
+}
+.member-page .module-training-v34 .mg-focus-train-copy h1{
+  font-size:clamp(30px,3.2vw,47px)!important;
+  font-weight:870!important;letter-spacing:-1.5px!important;
+  line-height:1.1!important;
+}
+.member-page .module-training-v34 .mg-focus-train-copy p{
+  color:#c6d1d5!important;font-size:14px!important;
+  max-width:670px!important;
+}
+.member-page .module-training-v34 .mg-focus-train-visual{
+  border-radius:8px!important;border-color:#61717a!important;
+  overflow:hidden!important;
+}
+.member-page .module-training-v34 .mg-focus-phase{
+  border-radius:5px!important;background:#3d3129!important;color:#ffdfb5!important;
+}
+.member-page .module-training-v34 .mg-focus-phase.is-ready{
+  background:#1e4938!important;color:#dcf6ea!important;
+}
+.member-page .module-training-v34 .mg-focus-train-progress{
+  background:#182329!important;border-top:1px solid #39484e!important;
+}
+.member-page .module-training-v34 .mg-focus-stage{
+  border-color:#39484e!important;
+}
+.member-page .module-training-v34 .mg-focus-stage strong{
+  color:#fff!important;font-size:14px!important;
+}
+.member-page .module-training-v34 .mg-focus-stage small{
+  color:#b5c5cb!important;font-size:12px!important;
+}
+.member-page .module-training-v34 .training-profile-guide{
+  border-radius:10px!important;background:#142229!important;
+  border:1px solid #41535d!important;
+}
+.member-page .module-training-v34 .training-profile-guide>summary{
+  min-height:72px!important;
+  background:#13232a!important;
+  border-radius:9px!important;
+}
+.member-page .module-training-v34 .mg-training-quicklinks{
+  display:flex!important;flex-wrap:wrap!important;gap:10px!important;
+  border-top:1px solid #3f4e56!important;
+  border-bottom:1px solid #3f4e56!important;
+  padding:14px 0!important;margin-top:16px!important;
+}
+.member-page .module-training-v34 .mg-training-quicklinks>button{
+  border:1px solid #4f626d!important;border-radius:7px!important;
+  background:#1f3039!important;color:#e7eef0!important;
+  min-height:44px!important;
+}
+.member-page .module-training-v34 .mg-training-quicklinks>button:hover{
+  border-color:#ff859b!important;background:#293d46!important;
+}
+
+/* Mis rutinas: un estado por encima del historial, acceso compacto. */
+.member-page .mg-routines-page .mg-focus-routine-hero{
+  background:linear-gradient(100deg,rgba(8,17,22,.90),rgba(8,17,22,.54)),
+    url('/assets/mallqui/mallqui-hero-interior-4k.webp') center/cover no-repeat!important;
+  border:1px solid #536168!important;
+  border-radius:10px!important;
+  box-shadow:0 18px 44px #0000002b!important;
+  gap:clamp(14px,2vw,28px)!important;
+  padding:clamp(22px,3vw,36px)!important;
+}
+.member-page .mg-routines-page .mg-focus-routine-heading h1{
+  color:#fff!important;font-size:clamp(31px,3.2vw,46px)!important;
+  font-weight:900!important;letter-spacing:-1.5px!important;
+}
+.member-page .mg-routines-page .mg-focus-routine-status{
+  background:rgba(19,30,36,.95)!important;
+  border:1px solid #64747c!important;
+  border-radius:8px!important;
+  padding:clamp(20px,2.5vw,32px)!important;
+  box-shadow:0 12px 25px #00000020!important;
+}
+.member-page .mg-routines-page .mg-focus-routine-status h2{
+  color:#fff!important;font-size:clamp(21px,2.2vw,30px)!important;
+  font-weight:870!important;letter-spacing:-.7px!important;
+}
+.member-page .mg-routines-page .mg-routine-history{
+  background:#15252d!important;border:1px solid #455661!important;
+  border-radius:9px!important;overflow:hidden!important;
+}
+.member-page .mg-routines-page .mg-routine-history>summary{
+  min-height:94px!important;padding:18px 23px!important;
+  background:#192d37!important;
+}
+.member-page .mg-routines-page .mg-routine-history>summary:hover{
+  background:#213540!important;
+}
+.member-page .mg-routines-page .mg-routine-detail-card{
+  border:1px solid #41545d!important;border-radius:9px!important;
+}
+.member-page .mg-routines-page .mg-focus-routine-inline span{
+  border-radius:6px!important;background:#1f323b!important;
+  border:1px solid #516976!important;
+}
+
+/* Clases: una sola banda de búsqueda y fichas legibles con datos del backend. */
+.member-page .classes-live-page .classes-live-head{
+  min-height:222px!important;
+  background:linear-gradient(100deg,rgba(6,13,18,.88),rgba(6,13,18,.63),rgba(6,13,18,.2)),
+    url('/assets/mallqui/mallqui-hero-interior-4k.webp') center/cover no-repeat!important;
+  border:1px solid #506068!important;
+  border-radius:10px!important;
+  box-shadow:none!important;
+}
+.member-page .classes-live-page .classes-live-head .classes-live-copy{
+  max-width:720px!important;padding:clamp(24px,3vw,39px)!important;
+}
+.member-page .classes-live-page .classes-live-head h1{
+  color:#fff!important;font-size:clamp(32px,3.15vw,46px)!important;
+  font-weight:890!important;letter-spacing:-1.5px!important;
+}
+.member-page .classes-live-page .classes-live-actions button{
+  border-radius:7px!important;font-weight:800!important;
+}
+.member-page .classes-live-page .classes-live-section-head h2{
+  font-weight:850!important;font-size:clamp(24px,2.3vw,32px)!important;
+}
+.member-page .classes-live-page .mg-class-finder{
+  background:#172730!important;
+  border:1px solid #435862!important;
+  border-radius:9px!important;
+  padding:16px!important;
+  gap:16px!important;
+}
+.member-page .classes-live-page .mg-class-finder>label>input,
+.member-page .classes-live-page .mg-class-more summary{
+  min-height:47px!important;border-radius:7px!important;
+}
+.member-page .classes-live-page .classes-live-grid{
+  gap:16px!important;
+}
+.member-page .classes-live-page .classes-live-grid .classes-live-card{
+  min-height:325px!important;
+  border:1px solid #435761!important;
+  border-radius:9px!important;
+  background:linear-gradient(150deg,#1c2d36,#111f28)!important;
+  box-shadow:0 12px 25px #00000020!important;
+  padding:21px!important;
+}
+.member-page .classes-live-page .classes-live-grid .classes-live-card.booked{
+  border-color:#5c8a96!important;
+}
+.member-page .classes-live-page .classes-live-grid .classes-live-card:hover{
+  border-color:#ff8ca1!important;transform:translateY(-2px)!important;
+  box-shadow:0 17px 31px #00000030!important;
+}
+.member-page .classes-live-page .classes-live-card .classes-live-date>div{
+  border-radius:7px!important;background:#21323c!important;border:1px solid #4c636e!important;
+}
+.member-page .classes-live-page .classes-live-card .classes-live-card-bottom>button{
+  border-radius:7px!important;min-height:46px!important;font-weight:850!important;
+}
+.member-page .classes-live-page .classes-live-card .mg-focus-class-glyph{
+  border-radius:7px!important;
+}
+
+/* Un solo estilo de botones y foco, sin afectar la portada. */
+.member-page :is(.module-training-v34,.mg-routines-page,.classes-live-page)
+  :is(.mg-focus-primary,.mg-focus-text-button,.mg-focus-minor,.classes-live-card-bottom button){
+  border-radius:7px!important;transition:background-color .17s,border-color .17s!important;
+}
+.member-page :is(.module-training-v34,.mg-routines-page,.classes-live-page,.mg-account-tools)
+  :is(button,input,select,summary):focus-visible{
+  outline:3px solid #ff99ab!important;
+  outline-offset:3px!important;
+}
+@media(max-width:1100px){
+  .member-page .classes-live-page .classes-live-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+}
+@media(max-width:800px){
+  .member-page .module-training-v34 .mg-focus-train-body{
+    grid-template-columns:1fr!important;
+  }
+  .member-page .module-training-v34 .mg-focus-train-visual{
+    min-height:210px!important;
+  }
+  .member-page .mg-routines-page .mg-focus-routine-hero{
+    grid-template-columns:1fr!important;
+  }
+  .member-page .classes-live-page .mg-class-finder{
+    grid-template-columns:1fr!important;
+  }
+  .member-page.mg-six-profile .mg-profile-share-details .profile-copy-grid{
+    grid-template-columns:1fr!important;
+  }
+}
+@media(max-width:620px){
+  .member-page .module-training-v34 .mg-focus-train-body{padding:20px!important;}
+  .member-page .module-training-v34 .mg-focus-train-progress{
+    grid-template-columns:1fr!important;
+  }
+  .member-page .module-training-v34 .mg-focus-stage{
+    border-right:0!important;border-bottom:1px solid #39484e!important;
+    min-height:76px!important;
+  }
+  .member-page .mg-routines-page .mg-focus-routine-hero{padding:20px!important;}
+  .member-page .classes-live-page .classes-live-grid{
+    grid-template-columns:1fr!important;
+  }
+  .member-page .classes-live-page .classes-live-head .classes-live-copy{padding:21px!important;}
+  .member-page.mg-six-profile .mg-account-tools>summary{
+    flex-wrap:wrap!important;
+  }
+  .member-page.mg-six-profile .mg-account-tools>summary .member-tools-summary-action{
+    margin-left:auto!important;
+  }
+  .member-page.mg-six-profile .mg-profile-share-actions{
+    flex-direction:column!important;align-items:stretch!important;
+  }
+  .member-page.mg-six-profile .mg-profile-share-actions button{
+    width:100%!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .member-page :is(.module-training-v34,.mg-routines-page,.classes-live-page)
+    :is(button,.classes-live-card){
+    transition:none!important;transform:none!important;
+  }
+}
