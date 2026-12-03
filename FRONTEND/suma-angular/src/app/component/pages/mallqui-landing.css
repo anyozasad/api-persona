@@ -3763,3 +3763,48 @@ html{scroll-behavior:smooth}
 .mq-level-card.mq-level-pro{
   background-image:url('/assets/mallqui/mallqui-pro-ai-4k.webp')!important;
 }
+
+
+/* ===========================================================
+  PANTALLA PRINCIPAL PÚBLICA · ANIMACIÓN AL ENTRAR
+  Complementa la secuencia Wix de escritorio que ya existía.
+  Sin cambiar fotografía, textos, botones o funcionamiento.
+  =========================================================== */
+@keyframes mq-public-cover-enter-2026 {
+  from {opacity:0;transform:translate3d(0,10px,0)}
+  to {opacity:1;transform:translate3d(0,0,0)}
+}
+.mq-public-home #inicio.mq-hero{
+  animation:mq-public-cover-enter-2026 .58s cubic-bezier(.2,.75,.3,1) both;
+}
+/* El diseño principal de escritorio ya tiene su entrada escalonada.
+   Añadimos la misma experiencia a las pantallas pequeñas. */
+@media(max-width:820px){
+  .mq-public-home .mq-topbar{
+    animation:mqNavEnter .45s cubic-bezier(.22,.8,.22,1) both;
+  }
+  .mq-public-home #inicio .mq-overline{
+    animation:mqHeroTextIn .48s ease-out .13s both;
+  }
+  .mq-public-home #inicio h1{
+    animation:mqHeroTextIn .64s cubic-bezier(.22,.8,.22,1) .22s both;
+  }
+  .mq-public-home #inicio .mq-hero-sub{
+    animation:mqHeroTextIn .52s ease-out .36s both;
+  }
+  .mq-public-home #inicio .mq-hero-actions{
+    animation:mqHeroButtonIn .54s ease-out .48s both;
+  }
+  .mq-public-home #inicio .mq-hero-dots{
+    animation:mqHeroTextIn .44s ease-out .58s both;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .mq-public-home #inicio.mq-hero,
+  .mq-public-home #inicio :is(.mq-overline,h1,.mq-hero-sub,.mq-hero-actions,.mq-hero-dots),
+  .mq-public-home .mq-topbar{
+    animation:none!important;
+    opacity:1!important;
+    transform:none!important;
+  }
+}
