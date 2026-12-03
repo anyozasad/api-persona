@@ -73,14 +73,6 @@ import { GymApiService } from '../../../core/services/gym-api.service';
             </div>
           </div>
 
-          <div class="mq-hero-dots" role="group" aria-label="Imágenes del gimnasio">
-            <button *ngFor="let img of heroImages; let i = index"
-                    type="button"
-                    [class.active]="i === heroIndex"
-                    [attr.aria-label]="'Mostrar imagen ' + (i + 1)"
-                    [attr.aria-pressed]="i === heroIndex"
-                    (click)="cambiarHero(i)"></button>
-          </div>
         </section>
 
         <section id="entrenamiento" class="mq-levels">
