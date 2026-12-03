@@ -152,24 +152,33 @@ import {
               <button type="button" [disabled]="reservaReprogramandoId>0"
                 aria-label="Cerrar reprogramación" (click)="cerrarReprogramacionReserva()">×</button>
             </div>
+            <div class="mg-booking-scrollarea">
             <h2 id="mg-reprogram-title">Cambia la fecha de tu clase</h2>
             <p id="mg-reprogram-description">La reserva mantiene su número y clase. Elige una nueva fecha con cupo disponible; no necesitas crear otra reserva.</p>
             <div class="mg-booking-review">
               <div><small>CLASE</small><strong>{{reservaReprogramacionPendiente.clase?.nombre || 'Clase reservada'}}</strong></div>
-              <div><small>FECHA ACTUAL</small><strong>{{fecha(reservaReprogramacionPendiente.fecha_clase)}}</strong></div>
+              <div><small>FECHA ACTUAL</small><strong>{{fechaCortaPortal(reservaReprogramacionPendiente.fecha_clase)}} · {{reservaReprogramacionPendiente.clase?.hora_inicio ? horaClaseCorta(reservaReprogramacionPendiente.clase.hora_inicio) : 'Horario no indicado'}}</strong></div>
             </div>
             <p class="mg-reprogram-notice">Puedes cambiar tu fecha hasta 2 horas antes de la clase original. La nueva fecha debe estar dentro de tu membresía vigente.</p>
             <p *ngIf="cargandoReprogramacionReserva" class="mg-calendar-status" role="status">Consultando fechas y cupos disponibles…</p>
+            <div class="mg-calendar-section-label" *ngIf="!cargandoReprogramacionReserva && fechasReprogramacionReserva.length">
+              <span>ELIGE UNA NUEVA FECHA</span><small>{{fechasReprogramacionReserva.length}} fechas con cupos</small>
+            </div>
             <div class="mg-calendar-choices" *ngIf="!cargandoReprogramacionReserva && fechasReprogramacionReserva.length"
                 role="group" aria-label="Nuevas fechas disponibles">
               <button type="button" *ngFor="let d of fechasReprogramacionReserva"
                 [class.selected]="fechaReprogramacionElegida===d.fecha"
                 [attr.aria-pressed]="fechaReprogramacionElegida===d.fecha"
-                [disabled]="reservaReprogramandoId>0"
+                [disabled]="reservaReprogramandoId>0 || !fechaDentroDeMembresia(d.fecha)"
                 (click)="fechaReprogramacionElegida=d.fecha">
                 <strong>{{fechaCortaPortal(d.fecha)}}</strong>
-                <small>{{d.cupos_disponibles}} {{d.cupos_disponibles===1 ? 'cupo' : 'cupos'}} libres</small>
+                <small>{{fechaDentroDeMembresia(d.fecha) ? (d.cupos_disponibles+' '+(d.cupos_disponibles===1 ? 'cupo libre' : 'cupos libres')) : 'Fuera de tu membresía'}}</small>
               </button>
+            </div>
+            <div class="mg-membership-limit" *ngIf="fechasReprogramacionReserva.length && !hayFechaReprogramablePorMembresia">
+              <strong>Estas fechas no están cubiertas por tu membresía.</strong>
+              <p>Consulta la vigencia de tu plan antes de cambiar la reserva.</p>
+              <button type="button" (click)="cerrarReprogramacionReserva(); abrirModulo('pagos')">Ver mi membresía →</button>
             </div>
             <p *ngIf="!cargandoReprogramacionReserva && !fechasReprogramacionReserva.length && !errorReprogramacionReserva"
                 class="mg-calendar-status" role="status">No hay otras fechas con cupos libres durante los próximos 60 días.</p>
@@ -178,6 +187,10 @@ import {
               Nueva fecha: <strong>{{fechaCortaPortal(fechaReprogramacionElegida)}}</strong>.
               No se cambiará tu reserva hasta que confirmes.
             </p>
+            <button type="button" class="mg-calendar-retry" *ngIf="errorReprogramacionReserva || (!cargandoReprogramacionReserva && !fechasReprogramacionReserva.length)"
+              [disabled]="cargandoReprogramacionReserva || reservaReprogramandoId>0"
+              (click)="cargarFechasReprogramacionReserva()">Actualizar fechas</button>
+            </div>
             <div class="mg-booking-actions">
               <button type="button" class="mg-booking-cancel" [disabled]="reservaReprogramandoId>0"
                 (click)="cerrarReprogramacionReserva()">Conservar mi fecha</button>
@@ -186,9 +199,6 @@ import {
                 {{reservaReprogramandoId>0 ? 'Guardando cambio…' : 'Confirmar nueva fecha'}}
               </button>
             </div>
-            <button type="button" class="mg-calendar-retry" *ngIf="errorReprogramacionReserva || (!cargandoReprogramacionReserva && !fechasReprogramacionReserva.length)"
-              [disabled]="cargandoReprogramacionReserva || reservaReprogramandoId>0"
-              (click)="cargarFechasReprogramacionReserva()">Actualizar fechas</button>
           </div>
         </section>
         <section *ngIf="reservaCancelacionPendiente" class="mg-booking-overlay"
@@ -201,14 +211,16 @@ import {
               <button type="button" aria-label="Cerrar confirmación de cancelación"
                 [disabled]="reservaCancelandoId>0" (click)="cerrarCancelacionReserva()">×</button>
             </div>
+            <div class="mg-booking-scrollarea">
             <h2 id="mg-cancel-title">¿Cancelar esta reserva?</h2>
             <p id="mg-cancel-help">Si la cancelas, esta clase dejará de estar reservada en tu cuenta.</p>
             <div class="mg-booking-review">
               <div><small>CLASE</small><strong>{{reservaCancelacionPendiente.clase?.nombre || 'Clase reservada'}}</strong></div>
-              <div><small>FECHA</small><strong>{{fecha(reservaCancelacionPendiente.fecha_clase)}}</strong></div>
+              <div><small>FECHA</small><strong>{{fechaCortaPortal(reservaCancelacionPendiente.fecha_clase)}} · {{reservaCancelacionPendiente.clase?.hora_inicio ? horaClaseCorta(reservaCancelacionPendiente.clase.hora_inicio) : 'Horario no indicado'}}</strong></div>
               <div><small>ESTADO ACTUAL</small><strong>{{reservaCancelacionPendiente.estado}}</strong></div>
             </div>
             <p class="mg-booking-warning" *ngIf="error" role="alert">{{error}}</p>
+            </div>
             <div class="mg-booking-actions">
               <button type="button" class="mg-booking-cancel" [disabled]="reservaCancelandoId>0"
                 (click)="cerrarCancelacionReserva()">Mantener reserva</button>
@@ -229,6 +241,7 @@ import {
               <button type="button" aria-label="Cerrar calendario y continuar en Clases"
                 [disabled]="reservaCreandoId>0" (click)="cerrarCalendarioReserva()">×</button>
             </div>
+            <div class="mg-booking-scrollarea">
             <h2 id="mg-booking-calendar-title">Elige tu fecha</h2>
             <p id="mg-booking-calendar-help">
               <strong>{{claseCalendarioReserva.nombre}}</strong> ·
@@ -239,16 +252,24 @@ import {
             <p class="mg-calendar-status" *ngIf="cargandoCalendarioReserva" role="status">
               Consultando la disponibilidad real del gimnasio…
             </p>
+            <div class="mg-calendar-section-label" *ngIf="!cargandoCalendarioReserva && fechasDisponiblesCalendario.length">
+              <span>FECHAS CON CUPOS</span><small>{{fechasDisponiblesCalendario.length}} opciones encontradas</small>
+            </div>
             <div *ngIf="!cargandoCalendarioReserva && fechasDisponiblesCalendario.length"
                  class="mg-calendar-choices" role="group" aria-label="Seleccionar fecha disponible">
               <button *ngFor="let dia of fechasDisponiblesCalendario" type="button"
                 [class.selected]="fechaElegidaCalendario===dia.fecha"
                 [attr.aria-pressed]="fechaElegidaCalendario===dia.fecha"
-                [disabled]="reservaCreandoId>0"
+                [disabled]="reservaCreandoId>0 || !fechaDentroDeMembresia(dia.fecha)"
                 (click)="seleccionarFechaCalendario(dia.fecha)">
                 <strong>{{fechaCortaPortal(dia.fecha)}}</strong>
-                <small>{{dia.cupos_disponibles}} {{dia.cupos_disponibles===1 ? 'cupo libre' : 'cupos libres'}}</small>
+                <small>{{fechaDentroDeMembresia(dia.fecha) ? (dia.cupos_disponibles+' '+(dia.cupos_disponibles===1 ? 'cupo libre' : 'cupos libres')) : 'Membresía no cubre esta fecha'}}</small>
               </button>
+            </div>
+            <div class="mg-membership-limit" *ngIf="fechasDisponiblesCalendario.length && !hayFechaReservablePorMembresia">
+              <strong>Tu membresía no cubre estas fechas.</strong>
+              <p>Revisa tu fecha de vencimiento para poder reservar una próxima clase.</p>
+              <button type="button" (click)="cerrarCalendarioReserva(); abrirModulo('pagos')">Ver membresías →</button>
             </div>
             <div *ngIf="!cargandoCalendarioReserva && !fechasDisponiblesCalendario.length && !errorDisponibilidadCalendario"
                 class="mg-calendar-status" role="status">
@@ -263,6 +284,10 @@ import {
               <strong>{{claseCalendarioReserva.nombre}} · {{fechaCortaPortal(fechaElegidaCalendario)}}</strong>
               <span>{{horaClaseCorta(claseCalendarioReserva.hora_inicio)}}–{{horaClaseCorta(claseCalendarioReserva.hora_fin)}}</span>
             </div>
+            <button *ngIf="errorDisponibilidadCalendario || (!cargandoCalendarioReserva && !fechasDisponiblesCalendario.length)"
+              type="button" class="mg-calendar-retry" [disabled]="cargandoCalendarioReserva || reservaCreandoId>0"
+              (click)="cargarDisponibilidadCalendario()">Actualizar disponibilidad</button>
+            </div>
             <div class="mg-booking-actions">
               <button type="button" class="mg-booking-cancel"
                 [disabled]="reservaCreandoId>0" (click)="cerrarCalendarioReserva()">Volver a Clases</button>
@@ -272,9 +297,6 @@ import {
                 {{reservaCreandoId>0 ? 'Guardando reserva…' : 'Confirmar esta fecha'}} <span aria-hidden="true">→</span>
               </button>
             </div>
-            <button *ngIf="errorDisponibilidadCalendario || (!cargandoCalendarioReserva && !fechasDisponiblesCalendario.length)"
-              type="button" class="mg-calendar-retry" [disabled]="cargandoCalendarioReserva || reservaCreandoId>0"
-              (click)="cargarDisponibilidadCalendario()">Actualizar disponibilidad</button>
           </div>
         </section>
         <section *ngIf="clasePendienteConfirmacion" class="mg-booking-overlay"
@@ -1558,43 +1580,42 @@ import {
         </section>
 
         <section *ngIf="moduloActivo==='reservas'" class="member-module apex-reservations-page member-enter-up">
-          <section class="apex-reservations-hero">
-            <img class="apex-reservations-photo"
-                 src="assets/mallqui/mallqui-hero-interior-4k.webp"
-                 alt="" aria-hidden="true">
+          <section class="apex-reservations-hero" aria-label="Mis reservas en Mallqui Gym">
+            <img class="apex-reservations-photo" src="assets/mallqui/mallqui-hero-interior-4k.webp"
+                 alt="" aria-hidden="true" loading="lazy">
             <div class="apex-reservations-shade" aria-hidden="true"></div>
-
-            <div class="apex-reservations-side" aria-hidden="true">
-              <span>MG</span><i></i><small>RESERVAS</small>
-            </div>
-
             <div class="apex-reservations-copy">
-              <span class="apex-reservations-kicker">AGENDA PERSONAL · MALLQUI GYM</span>
-              <h1>ORGANIZA<br>TU <strong>RITMO.</strong></h1>
-              <p>Consulta tus próximas clases, administra tus reservas y mantén tu entrenamiento bajo control.</p>
-              <button type="button" class="apex-reservations-refresh" (click)="sincronizarDatosCliente()" [disabled]="actualizandoModulo">
-                <span>{{actualizandoModulo ? 'Actualizando...' : 'Actualizar reservas'}}</span><em>↻</em>
-              </button>
+              <span class="apex-reservations-kicker">MALLQUI GYM · MI AGENDA</span>
+              <h1>MIS <strong>RESERVAS.</strong></h1>
+              <p>Tus clases en un solo lugar. Revisa tus próximas sesiones, cambia la fecha cuando sea necesario o consulta tu historial.</p>
+              <div class="mg-reservations-hero-actions">
+                <button type="button" class="mg-reservations-discover" (click)="abrirModulo('clases')">
+                  Explorar clases <span aria-hidden="true">→</span>
+                </button>
+                <button type="button" class="apex-reservations-refresh"
+                  (click)="sincronizarDatosCliente()" [disabled]="actualizandoModulo">
+                  {{actualizandoModulo ? 'Actualizando…' : 'Actualizar mis reservas'}} <span aria-hidden="true">↻</span>
+                </button>
+              </div>
             </div>
-
-            <div class="apex-reservations-phrase">
-              <span>PLANIFICA CON PROPÓSITO</span>
-              <b>Tu próxima sesión empieza con una buena organización.</b>
+            <span class="mg-reservations-hero-note" aria-hidden="true">ENTRENA · PROGRESA · REPITE</span>
+          </section>
+          <section class="mg-reservations-overview" aria-label="Resumen de reservas">
+            <div><span class="mg-reservations-overview-icon" aria-hidden="true">◷</span>
+              <div><small>PRÓXIMAS CLASES</small><b>{{reservasProximasPortal.length}}</b><span>Por asistir</span></div>
             </div>
-
-            <div class="apex-reservations-metrics">
-              <div><small>PRÓXIMAS</small><b>{{reservasProximasPortal.length}}</b><span>por asistir</span></div>
-              <div><small>ASISTIDAS</small><b>{{reservasAsistidas}}</b><span>completadas</span></div>
-              <div><small>CANCELADAS</small><b>{{reservasCanceladas}}</b><span>historial</span></div>
+            <div><span class="mg-reservations-overview-icon" aria-hidden="true">✓</span>
+              <div><small>ASISTIDAS</small><b>{{reservasAsistidas}}</b><span>Completadas</span></div>
             </div>
-
-            <div class="apex-reservations-scroll" aria-hidden="true"><span>SCROLL</span><i>↓</i></div>
+            <div><span class="mg-reservations-overview-icon" aria-hidden="true">▤</span>
+              <div><small>CANCELADAS</small><b>{{reservasCanceladas}}</b><span>En el historial</span></div>
+            </div>
           </section>
 
           <section class="apex-reservations-content">
             <div class="apex-reservations-heading">
-              <div><span>MI AGENDA PERSONAL</span><h2>{{filtroReservasPortal==='proximas' ? 'Próximas reservas' : filtroReservasPortal==='historial' ? 'Mi historial' : 'Todas mis reservas'}}</h2></div>
-              <button type="button" (click)="abrirModulo('clases')">Explorar clases <span>↗</span></button>
+              <div><span>MI AGENDA PERSONAL</span><h2>{{filtroReservasPortal==='proximas' ? 'Próximas reservas' : filtroReservasPortal==='historial' ? 'Mi historial' : 'Todas mis reservas'}}</h2>
+                <p>Selecciona una reserva para gestionarla. Los cambios se guardan al confirmar.</p></div>
             </div>
             <div class="mg-reservas-toolbar" role="group" aria-label="Seleccionar las reservas que deseas consultar">
               <button type="button" [class.active]="filtroReservasPortal==='proximas'" [attr.aria-pressed]="filtroReservasPortal==='proximas'" (click)="filtroReservasPortal='proximas'">
@@ -1613,7 +1634,7 @@ import {
                 <div class="apex-reservation-main">
                   <small>CLASE</small>
                   <h3>{{r.clase?.nombre || 'Clase'}}</h3>
-                  <p>{{fecha(r.fecha_clase)}} · {{r.clase?.hora_inicio}}</p>
+                  <p>{{fechaCortaPortal(r.fecha_clase)}} · {{r.clase?.hora_inicio ? horaClaseCorta(r.clase.hora_inicio) : 'Horario no indicado'}}</p>
                 </div>
                 <em [class.cancelled]="r.estado!=='Reservada'">{{r.estado}}</em>
                 <div class="mg-reservation-manage" *ngIf="(r.estado==='Reservada' || r.estado==='Confirmada') && esReservaFuturaParaCambios(r)">
@@ -5006,9 +5027,30 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     });
   }
 
+  fechaDentroDeMembresia(fecha:string):boolean{
+    const f=String(fecha||'').slice(0,10);
+    const inicio=String(this.membresiaActual?.fecha_inicio||'').slice(0,10);
+    const fin=String(this.membresiaActual?.fecha_fin||'').slice(0,10);
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(f) || !/^\d{4}-\d{2}-\d{2}$/.test(fin))return false;
+    return !!this.membresiaActual && f<=fin &&
+      (!/^\d{4}-\d{2}-\d{2}$/.test(inicio) || f>=inicio);
+  }
+
+  get hayFechaReservablePorMembresia():boolean{
+    return this.fechasDisponiblesCalendario.some(d=>this.fechaDentroDeMembresia(d.fecha));
+  }
+
+  get hayFechaReprogramablePorMembresia():boolean{
+    return this.fechasReprogramacionReserva.some(d=>this.fechaDentroDeMembresia(d.fecha));
+  }
+
   seleccionarFechaCalendario(fecha:string):void{
     if(this.cargandoCalendarioReserva || this.reservaCreandoId)return;
     if(!this.fechasDisponiblesCalendario.some(x=>x.fecha===fecha))return;
+    if(!this.fechaDentroDeMembresia(fecha)){
+      this.error='Tu membresía no cubre la fecha seleccionada.';
+      return;
+    }
     this.fechaElegidaCalendario=fecha;
     this.error='';
   }
@@ -5019,6 +5061,10 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     if(!id || this.cargandoCalendarioReserva || this.reservaCreandoId)return;
     if(!this.fechasDisponiblesCalendario.some(x=>x.fecha===this.fechaElegidaCalendario)){
       this.error='Selecciona primero una fecha con cupos disponibles.';
+      return;
+    }
+    if(!this.fechaDentroDeMembresia(this.fechaElegidaCalendario)){
+      this.error='Tu membresía no cubre esta fecha. Revisa tu plan antes de reservar.';
       return;
     }
     this.fechasReserva[id]=this.fechaElegidaCalendario;
@@ -5189,6 +5235,10 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     if(!reserva || this.reservaReprogramandoId || this.cargandoReprogramacionReserva)return;
     const nueva=this.fechaReprogramacionElegida;
     if(!this.fechasReprogramacionReserva.some(x=>x.fecha===nueva))return;
+    if(!this.fechaDentroDeMembresia(nueva)){
+      this.errorReprogramacionReserva='La fecha debe estar dentro de tu membresía vigente.';
+      return;
+    }
     const id=Number(reserva.id_reserva);
     this.reservaReprogramandoId=id;
     this.errorReprogramacionReserva='';
