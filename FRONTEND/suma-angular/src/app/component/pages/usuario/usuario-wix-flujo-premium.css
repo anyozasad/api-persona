@@ -3365,3 +3365,77 @@ app-usuario>.member-page{
     padding:15px!important;
   }
 }
+
+
+/* AYUDA · AJUSTE EXCLUSIVO DE COLORES (03/12/2026).
+   No cambia geometría, tipografía, distribución ni comportamiento.
+   Sustituye el fondo morado heredado por carbón/azul profundo y coral. */
+.member-page.wix-reference-interior.mg-black-interiors.mg-six-help
+app-cliente-experiencia .support-center-v2{
+  --support-lime:#ff6f89!important;
+  --support-line:#42555f!important;
+  --support-card:#182830!important;
+  --support-ink:#0b171e!important;
+}
+.member-page.wix-reference-interior.mg-black-interiors.mg-six-help
+app-cliente-experiencia .support-center-v2 :is(
+  .support-quick-help,.support-compose-card,.support-tracking-card
+){
+  background:#17262e!important;
+  border-color:#40535d!important;
+  color:#f7fbfc!important;
+}
+.member-page.wix-reference-interior.mg-black-interiors.mg-six-help
+app-cliente-experiencia .support-center-v2 .support-quick-grid>button{
+  background:#1c2d36!important;
+  border-color:#465b66!important;
+  color:#f7fbfc!important;
+}
+.member-page.wix-reference-interior.mg-black-interiors.mg-six-help
+app-cliente-experiencia .support-center-v2 .support-quick-grid>button:is(:hover,:focus-visible){
+  background:#263943!important;
+  border-color:#ff829b!important;
+}
+.member-page.wix-reference-interior.mg-black-interiors.mg-six-help
+app-cliente-experiencia .support-center-v2 .support-quick-grid>button.selected{
+  background:#2a3540!important;
+  border-color:#ff6f89!important;
+}
+.member-page.wix-reference-interior.mg-black-interiors.mg-six-help
+app-cliente-experiencia .support-center-v2 .support-quick-grid>button>span{
+  background:#2c3944!important;
+  border-color:#765767!important;
+  color:#ff8ea3!important;
+}
+.member-page.wix-reference-interior.mg-black-interiors.mg-six-help
+app-cliente-experiencia .support-center-v2 .support-quick-grid>button :is(b,small){
+  color:#f1f6f8!important;
+}
+.member-page.wix-reference-interior.mg-black-interiors.mg-six-help
+app-cliente-experiencia .support-center-v2 .support-quick-grid>button em,
+.member-page.wix-reference-interior.mg-black-interiors.mg-six-help
+app-cliente-experiencia .support-center-v2 :is(.support-card-head,.support-section-head)>div>span{
+  color:#ff829b!important;
+}
+.member-page.wix-reference-interior.mg-black-interiors.mg-six-help
+app-cliente-experiencia .support-center-v2 .support-form-v2 :is(input,textarea){
+  background:#0d1b23!important;
+  border-color:#526672!important;
+  color:#f6fafb!important;
+  box-shadow:none!important;
+}
+.member-page.wix-reference-interior.mg-black-interiors.mg-six-help
+app-cliente-experiencia .support-center-v2 .support-form-v2 :is(input,textarea)::placeholder{
+  color:#a9bbc5!important;
+  opacity:1!important;
+}
+.member-page.wix-reference-interior.mg-black-interiors.mg-six-help
+app-cliente-experiencia .support-center-v2 .support-form-v2 :is(input,textarea):focus{
+  background:#12232b!important;
+  border-color:#ff839e!important;
+  box-shadow:0 0 0 2px rgba(255,111,137,.18)!important;
+}
+.member-page.wix-reference-interior.mg-black-interiors.mg-six-help
+app-cliente-experiencia .support-center-v2 .support-form-v2 label{
+  color:#edf4f6!important;
+}
