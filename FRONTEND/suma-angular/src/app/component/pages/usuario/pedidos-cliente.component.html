@@ -1,23 +1,23 @@
 <section class="mg-orders" aria-labelledby="mg-orders-title">
-  <div class="mg-orders-hero">
+  <header class="mg-orders-hero">
     <div class="mg-orders-intro">
       <span class="mg-orders-kicker">MI CUENTA · MALLQUI GYM</span>
       <h1 id="mg-orders-title">Mis <strong>pedidos.</strong></h1>
-      <p>Consulta tus solicitudes de productos y tus compras registradas en el gimnasio, sin perder de vista el estado de cada operación.</p>
+      <p>Revisa los productos solicitados, las respuestas de recepción y tus compras registradas. Todo en un solo lugar.</p>
       <button type="button" class="mg-orders-refresh" (click)="actualizar()" [disabled]="cargando">
         <span aria-hidden="true">↻</span> {{cargando ? 'Actualizando…' : 'Actualizar mis pedidos'}}
       </button>
     </div>
-    <div class="mg-orders-summary" aria-label="Resumen de pedidos">
+  </header>
+  <section class="mg-orders-summary" aria-label="Resumen de pedidos">
       <div><small>SOLICITUDES ENVIADAS</small><b>{{solicitudes.length}}</b></div>
       <div><small>PENDIENTES EN RECEPCIÓN</small><b>{{pendientes}}</b></div>
       <div><small>COMPRAS REGISTRADAS</small><b>{{compras.length}}</b></div>
-    </div>
-  </div>
+  </section>
 
   <div class="mg-orders-workspace">
     <div class="mg-orders-heading">
-      <div><span>SEGUIMIENTO REAL</span><h2>Tu historial, en un solo lugar</h2></div>
+      <div><span>SEGUIMIENTO DE PEDIDOS</span><h2>Tu historial de movimientos</h2><p>Consulta cada solicitud y su estado, o revisa tus compras confirmadas.</p></div>
       <button type="button" class="mg-orders-secondary" (click)="verProductos.emit()">Explorar productos <span aria-hidden="true">→</span></button>
     </div>
 
