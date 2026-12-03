@@ -842,11 +842,23 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
             </article>
           </section>
 
-          <section class="client-support-contact-strip support-contact-v2" aria-label="Contacto del gimnasio">
+          <details class="mg-support-contact-details">
+            <summary>
+              <span class="mg-support-contact-icon" aria-hidden="true">☎</span>
+              <span class="mg-support-contact-heading">
+                <small>INFORMACIÓN DEL GIMNASIO</small>
+                <strong>Contacto, ubicación y horario</strong>
+                <span>Consulta los datos de atención cuando los necesites.</span>
+              </span>
+              <span class="mg-support-contact-open">Ver información <span aria-hidden="true">⌄</span></span>
+              <span class="mg-support-contact-close">Ocultar información <span aria-hidden="true">⌃</span></span>
+            </summary>
+            <section class="client-support-contact-strip support-contact-v2" aria-label="Contacto del gimnasio">
             <article><span>☎</span><div><small>CONTACTO DIRECTO</small><b>{{gymInfo?.telefono || '939398148'}}</b><p>Personal de Mallqui Gym</p></div></article>
             <article><span>⌖</span><div><small>UBICACIÓN</small><b>{{gymInfo?.direccion || 'Jr. Los Laureles Mz 17 Lt 18'}}</b><p>{{gymInfo?.referencia || 'Referencia: Plaza de Laura Bosso'}}</p></div></article>
             <article><span>◷</span><div><small>HORARIO</small><b>Atención semanal</b><p>{{gymInfo?.horario_detalle || 'Consulta el horario de atención de Mallqui Gym.'}}</p></div></article>
-          </section>
+            </section>
+          </details>
 
         </section>
       </ng-container>
