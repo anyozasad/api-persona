@@ -3221,3 +3221,54 @@ app-usuario>.member-page{
     transform:none!important;
   }
 }
+
+
+/* CORRECCIÓN PUNTUAL · Etiquetas cortadas en las tres etapas de Entrenar.
+   Mantiene imagen, colores, textos y acciones; solo ordena cada etiqueta
+   debajo de su descripción para que se lea completa en cualquier ancho. */
+.member-page.mg-black-interiors .module-training-v34
+.mg-focus-train-progress > .mg-focus-stage{
+  display:grid!important;
+  grid-template-columns:38px minmax(0,1fr)!important;
+  grid-template-rows:auto auto!important;
+  column-gap:12px!important;
+  row-gap:7px!important;
+  align-content:center!important;
+  min-width:0!important;
+  height:auto!important;
+  overflow:visible!important;
+}
+.member-page.mg-black-interiors .module-training-v34
+.mg-focus-train-progress > .mg-focus-stage > span:first-child{
+  grid-column:1!important;
+  grid-row:1 / span 2!important;
+  align-self:center!important;
+}
+.member-page.mg-black-interiors .module-training-v34
+.mg-focus-train-progress > .mg-focus-stage > div{
+  grid-column:2!important;
+  grid-row:1!important;
+  min-width:0!important;
+  overflow-wrap:break-word!important;
+}
+.member-page.mg-black-interiors .module-training-v34
+.mg-focus-train-progress > .mg-focus-stage > .mg-focus-stage-state{
+  grid-column:2!important;
+  grid-row:2!important;
+  justify-self:start!important;
+  align-self:start!important;
+  display:inline-flex!important;
+  max-width:100%!important;
+  width:max-content!important;
+  white-space:normal!important;
+  overflow-wrap:break-word!important;
+  text-align:left!important;
+  line-height:1.35!important;
+}
+@media(max-width:650px){
+  .member-page.mg-black-interiors .module-training-v34
+  .mg-focus-train-progress > .mg-focus-stage{
+    grid-template-columns:34px minmax(0,1fr)!important;
+    min-height:90px!important;
+  }
+}
