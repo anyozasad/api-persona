@@ -27,45 +27,51 @@ import { normalizeStatus, parseLocalDate, safeTime } from './portal-cliente-qual
       <div class="tools-foot"><span>{{resumenProximaClase()}}</span><button type="button" (click)="copiarResumenClase()">Copiar próxima clase</button></div>
     </section>
 
-    <section class="client-tools" *ngIf="modulo==='reservas'" data-capability-group="111-120">
-      <div class="tools-head"><div><span>ORGANIZADOR</span><h2>Controla tus reservas</h2></div><b>{{contarReservasResultado()}} visibles</b></div>
+
+    <section class="client-tools mg-reservations-tools" *ngIf="modulo==='reservas'" data-capability-group="111-120">
+      <div class="tools-head">
+        <div><span>CONSULTAS DE RESERVAS</span><h2>Encuentra una clase guardada</h2><p>Filtra por nombre o estado, o descarga tu historial cuando lo necesites.</p></div>
+        <b>{{contarReservasResultado()}} resultado(s)</b>
+      </div>
       <div class="tools-controls">
-        <label>Buscar<input [(ngModel)]="busquedaReserva" placeholder="Nombre de clase"></label>
+        <label>Nombre de clase<input [(ngModel)]="busquedaReserva" placeholder="Ej. Fuerza y masa muscular" autocomplete="off"></label>
         <label>Estado<select [(ngModel)]="estadoReserva"><option value="">Todas</option><option value="Reservada">Activas</option><option value="Asistio">Asistidas</option><option value="Cancelada">Canceladas</option></select></label>
         <label>Orden<select [(ngModel)]="ordenReserva"><option value="reciente">Más recientes</option><option value="antigua">Más antiguas</option></select></label>
-        <button type="button" (click)="limpiarFiltrosReservas()">Limpiar</button>
-        <button type="button" (click)="exportarReservasCsv()">Exportar CSV</button>
       </div>
-      <div class="tools-kpis">
-        <article><small>ACTIVAS</small><b>{{mostrarReservasActivas().length}}</b></article>
-        <article><small>ASISTIDAS</small><b>{{mostrarReservasAsistidas().length}}</b></article>
-        <article><small>CANCELADAS</small><b>{{mostrarReservasCanceladas().length}}</b></article>
+      <div class="mg-tools-filter-actions">
+        <button type="button" class="mg-tools-clear" (click)="limpiarFiltrosReservas()">Limpiar filtros</button>
+        <button type="button" class="mg-tools-export" [disabled]="!filtrarReservas().length" (click)="exportarReservasCsv()">Descargar CSV <span aria-hidden="true">↓</span></button>
       </div>
-      <div class="tools-list">
-        <article *ngFor="let r of filtrarReservas() | slice:0:6"><div><small>{{fechaCorta(r.fecha_clase)}}</small><b>{{r.clase?.nombre || 'Clase'}}</b></div><em>{{r.estado}}</em></article>
-        <article class="empty" *ngIf="!filtrarReservas().length"><b>No hay reservas con esos filtros.</b></article>
-      </div>
-      <div class="tools-foot"><span>Próxima: {{proximaReserva()?.clase?.nombre || 'Sin reserva próxima'}}</span></div>
+      <details class="mg-tools-results">
+        <summary>Mostrar reservas encontradas <b>{{filtrarReservas().length}}</b><span aria-hidden="true">⌄</span></summary>
+        <div class="tools-list">
+          <article *ngFor="let r of filtrarReservas()"><div><small>{{fechaCorta(r.fecha_clase)}}</small><b>{{r.clase?.nombre || 'Clase'}}</b></div><em>{{r.estado}}</em></article>
+          <article class="empty" *ngIf="!filtrarReservas().length"><b>No hay reservas con estos filtros.</b></article>
+        </div>
+      </details>
     </section>
 
-    <section class="client-tools" *ngIf="modulo==='asistencias'" data-capability-group="121-130">
-      <div class="tools-head"><div><span>ACTIVIDAD</span><h2>Analiza tus visitas</h2></div><b>{{filtrarAsistencias().length}} registros</b></div>
+    <section class="client-tools mg-attendance-tools" *ngIf="modulo==='asistencias'" data-capability-group="121-130">
+      <div class="tools-head">
+        <div><span>CONSULTAS DE ASISTENCIA</span><h2>Consulta tus visitas</h2><p>Utiliza estos filtros si buscas una fecha específica o necesitas descargar tu historial.</p></div>
+        <b>{{filtrarAsistencias().length}} resultado(s)</b>
+      </div>
       <div class="tools-controls">
-        <label>Periodo<select [(ngModel)]="periodoAsistencia"><option value="">Todo</option><option value="mes">Este mes</option></select></label>
+        <label>Periodo<select [(ngModel)]="periodoAsistencia"><option value="">Todo el historial</option><option value="mes">Este mes</option></select></label>
         <label>Estado<select [(ngModel)]="estadoAsistencia"><option value="">Todas</option><option value="completada">Completadas</option><option value="abierta">En curso</option></select></label>
         <label>Orden<select [(ngModel)]="ordenAsistencia"><option value="reciente">Más recientes</option><option value="antigua">Más antiguas</option></select></label>
-        <button type="button" (click)="limpiarFiltrosAsistencias()">Limpiar</button>
-        <button type="button" (click)="exportarAsistenciasCsv()">Exportar CSV</button>
       </div>
-      <div class="tools-kpis">
-        <article><small>ESTE MES</small><b>{{mostrarAsistenciasMes().length}}</b></article>
-        <article><small>MINUTOS</small><b>{{minutosTotalesAsistencia()}}</b></article>
-        <article><small>PROMEDIO</small><b>{{promedioMinutosAsistencia()}} min</b></article>
+      <div class="mg-tools-filter-actions">
+        <button type="button" class="mg-tools-clear" (click)="limpiarFiltrosAsistencias()">Limpiar filtros</button>
+        <button type="button" class="mg-tools-export" [disabled]="!filtrarAsistencias().length" (click)="exportarAsistenciasCsv()">Descargar CSV <span aria-hidden="true">↓</span></button>
       </div>
-      <div class="tools-list">
-        <article *ngFor="let a of filtrarAsistencias() | slice:0:6"><div><small>{{fechaCorta(a.fecha_hora_entrada)}}</small><b>{{a.fecha_hora_salida ? 'Visita completada' : 'Ingreso abierto'}}</b></div><em>{{duracionMinutos(a)}} min</em></article>
-        <article class="empty" *ngIf="!filtrarAsistencias().length"><b>No hay asistencias con esos filtros.</b></article>
-      </div>
+      <details class="mg-tools-results">
+        <summary>Mostrar visitas encontradas <b>{{filtrarAsistencias().length}}</b><span aria-hidden="true">⌄</span></summary>
+        <div class="tools-list">
+          <article *ngFor="let a of filtrarAsistencias()"><div><small>{{fechaCorta(a.fecha_hora_entrada)}}</small><b>{{a.fecha_hora_salida ? 'Visita completada' : 'Ingreso abierto'}}</b></div><em>{{duracionMinutos(a)}} min</em></article>
+          <article class="empty" *ngIf="!filtrarAsistencias().length"><b>No hay visitas con estos filtros.</b></article>
+        </div>
+      </details>
     </section>
 
     <section class="client-tools" *ngIf="modulo==='pagos'" data-capability-group="131-140">
