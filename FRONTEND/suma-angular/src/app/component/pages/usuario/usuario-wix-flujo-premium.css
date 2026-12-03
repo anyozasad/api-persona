@@ -4040,7 +4040,7 @@ app-cliente-experiencia .support-center-v2 .support-form-v2 label{
   border-radius:12px!important;
   background:
     linear-gradient(90deg,rgba(10,20,27,.96) 0%,rgba(10,20,27,.87) 48%,rgba(10,20,27,.32) 100%),
-    url('assets/mallqui/mallqui-hero-interior-4k.webp') center 46% / cover no-repeat!important;
+    url('/assets/mallqui/mallqui-hero-interior-4k.webp') center 46% / cover no-repeat!important;
   box-shadow:none!important;
 }
 .member-page.mg-black-interiors .member-wellbeing-page>.mg-subpage-heading>div{
