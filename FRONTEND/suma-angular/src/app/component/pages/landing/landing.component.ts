@@ -338,13 +338,9 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
   };
 
   private readonly parallaxHandler = (): void => {
-    const hero = document.querySelector('.mq-hero') as HTMLElement | null;
+    // La fotografía de Inicio queda fija; solo Entrenamiento conserva
+    // su efecto existente fuera de la portada principal.
     const training = document.getElementById('entrenamiento');
-
-    if (hero) {
-      const heroOffset = Math.min(72, window.scrollY * 0.14);
-      hero.style.setProperty('--mq-hero-parallax', `${heroOffset}px`);
-    }
 
     if (training) {
       const rect = training.getBoundingClientRect();
@@ -522,12 +518,13 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   private iniciarCarruselHero(): void {
-    if (this.heroTimer) clearInterval(this.heroTimer);
-    if (this.heroImages.length < 2 || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
-
-    this.heroTimer = setInterval(() => {
-      this.heroIndex = (this.heroIndex + 1) % this.heroImages.length;
-    }, 6000);
+    // No cambiar imágenes automáticamente: la foto de Inicio permanece
+    // quieta y solo los textos tienen animación de entrada.
+    // El visitante puede elegir otra imagen con los controles existentes.
+    if (this.heroTimer) {
+      clearInterval(this.heroTimer);
+      this.heroTimer = undefined;
+    }
   }
 
   cambiarHero(index: number): void {
