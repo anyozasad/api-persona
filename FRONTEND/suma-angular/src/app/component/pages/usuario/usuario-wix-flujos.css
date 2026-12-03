@@ -12,10 +12,21 @@
 .member-page.wix-reference-interior .member-main{
   background:var(--wix-page)!important;min-height:calc(100vh - 95px);
 }
-.member-page.wix-reference-interior .member-main>section.member-shop-page,
+/* Productos usa el ancho completo útil del escritorio, sin cambiar
+   los filtros, el carrito ni el grid de tarjetas. */
+.member-page.wix-reference-interior .member-main>section.member-shop-page{
+  width:100%!important;
+  max-width:1520px!important;
+  margin:0 auto!important;
+  padding:clamp(16px,2.4vw,35px)!important;
+  box-sizing:border-box!important;
+}
+/* Membresía conserva su ancho anterior: no mover esa interfaz. */
 .member-page.wix-reference-interior .member-main>section.membership-real-module{
-  max-width:1160px!important;margin:0 auto!important;
-  padding:clamp(16px,3vw,35px)!important;box-sizing:border-box!important;
+  max-width:1160px!important;
+  margin:0 auto!important;
+  padding:clamp(16px,3vw,35px)!important;
+  box-sizing:border-box!important;
 }
 .member-page.wix-reference-interior :is(.member-shop-page,.membership-real-module,.support-center-v2,.calendar-v4) h1{
   color:var(--wix-white)!important;font-family:'Segoe UI',Arial,sans-serif!important;
