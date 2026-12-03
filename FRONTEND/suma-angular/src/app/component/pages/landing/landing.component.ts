@@ -339,8 +339,8 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
   };
 
   private readonly parallaxHandler = (): void => {
-    // La fotografía de Inicio queda fija; solo Entrenamiento conserva
-    // su efecto existente fuera de la portada principal.
+    // El carrusel de Inicio funciona por temporizador; el efecto de
+    // desplazamiento solo se aplica a Entrenamiento.
     const training = document.getElementById('entrenamiento');
 
     if (training) {
@@ -354,7 +354,7 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
   // Imágenes locales en alta definición, sin dependencias de Internet.
   heroImages = [
     '/assets/mallqui/mallqui-fondo-referencia-exacto.webp',
-    '/assets/mallqui/fotos-reales/foto-05.jpg',
+    '/assets/mallqui/mallqui-referencia-gym-equipos-4k.webp',
     '/assets/mallqui/mallqui-hero-interior-4k.webp'
   ];
 
@@ -519,13 +519,13 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   private iniciarCarruselHero(): void {
-    // No cambiar imágenes automáticamente: la foto de Inicio permanece
-    // quieta y solo los textos tienen animación de entrada.
-    // El visitante puede elegir otra imagen con los controles existentes.
-    if (this.heroTimer) {
-      clearInterval(this.heroTimer);
-      this.heroTimer = undefined;
-    }
+    // Cambiar únicamente las imágenes de la portada, sin alterar textos ni botones.
+    // Al elegir una imagen manualmente se reinicia el tiempo del carrusel.
+    if (this.heroTimer) clearInterval(this.heroTimer);
+    if (this.heroImages.length < 2) return;
+    this.heroTimer = setInterval(() => {
+      this.heroIndex = (this.heroIndex + 1) % this.heroImages.length;
+    }, 5000);
   }
 
   cambiarHero(index: number): void {
