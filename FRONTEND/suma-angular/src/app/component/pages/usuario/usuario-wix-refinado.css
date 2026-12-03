@@ -5,16 +5,16 @@
  * Paleta: violeta carbón, coral cálido y tipografía legible.
  */
 .member-page.wix-reference-interior{
-  --wix-bg:#211c2b;
-  --wix-surface:#30293c;
-  --wix-surface-2:#292332;
-  --wix-field:#272230;
-  --wix-border:#5b5067;
-  --wix-subtle:#40364a;
-  --wix-accent:#f06a62;
-  --wix-accent-hover:#ff837a;
-  --wix-white:#fff8fc;
-  --wix-muted:#d4cad8;
+  --wix-bg:#0b1114;
+  --wix-surface:#23292c;
+  --wix-surface-2:#2b3236;
+  --wix-field:#10181b;
+  --wix-border:#4b555b;
+  --wix-subtle:#343b3f;
+  --wix-accent:#ff657b;
+  --wix-accent-hover:#ff8197;
+  --wix-white:#fcfdfd;
+  --wix-muted:#c2cbd0;
   background:var(--wix-bg)!important;
   color:var(--wix-white);
 }
