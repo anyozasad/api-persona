@@ -495,35 +495,68 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
           <div>
             <span>CENTRO DE AVISOS</span>
             <h1>Notificaciones</h1>
-            <p>Revisa mensajes del gimnasio, recordatorios de clases, membresía y sesiones programadas.</p>
+            <p>Tus mensajes del gimnasio, clases programadas y recordatorios, todo en un solo lugar.</p>
           </div>
-          <button *ngIf="hayAvisosPersistentesSinLeer" type="button" (click)="leerTodas()"
-            [disabled]="marcandoTodosAvisos || !!marcandoAvisoId"
-            [attr.aria-label]="marcandoTodosAvisos ? 'Marcando mensajes como leídos' : 'Marcar todos los mensajes pendientes como leídos'">
-            {{marcandoTodosAvisos ? 'Actualizando…' : '✓ Marcar leídas'}}
-          </button>
-          <span *ngIf="!hayAvisosPersistentesSinLeer" class="mg-notices-all-read" role="status">
-            <span aria-hidden="true">✓</span> Sin mensajes por marcar
-          </span>
+          <div class="mg-notice-hero-side">
+            <div class="mg-notice-total-pill" role="status">
+              <strong>{{notificaciones?.no_leidas || 0}}</strong>
+              <span>{{(notificaciones?.no_leidas || 0)===1 ? 'aviso pendiente' : 'avisos pendientes'}}</span>
+            </div>
+            <button *ngIf="hayAvisosPersistentesSinLeer" type="button"
+              (click)="leerTodas()" [disabled]="marcandoTodosAvisos || !!marcandoAvisoId">
+              {{marcandoTodosAvisos ? 'Marcando mensajes…' : 'Marcar mensajes como leídos'}}
+            </button>
+            <span *ngIf="!hayAvisosPersistentesSinLeer" class="mg-notices-all-read" role="status">
+              <span aria-hidden="true">✓</span>
+              {{(notificaciones?.no_leidas || 0)>0 ? 'Mensajes al día · recordatorios pendientes' : 'Todos tus avisos están al día'}}
+            </span>
+          </div>
         </header>
 
-        <section class="client-notice-list">
-          <article *ngFor="let n of notificaciones?.items" [class.unread]="!n.leida">
-            <span class="client-notice-icon">{{iconoNotificacion(n.tipo)}}</span>
-            <div>
-              <small>{{n.tipo || 'Información'}} · {{fecha(n.fecha)}}</small>
-              <h3>{{n.titulo}}</h3>
-              <p>{{n.mensaje}}</p>
+        <section class="mg-notice-board" aria-label="Bandeja de notificaciones">
+          <header class="mg-notice-board-header">
+            <div><span>TU BANDEJA</span><h2>Actividad y mensajes</h2></div>
+            <div class="mg-notice-filters" role="group" aria-label="Filtrar notificaciones">
+              <button type="button" [class.active]="filtroAvisos==='todas'"
+                [attr.aria-pressed]="filtroAvisos==='todas'" (click)="filtroAvisos='todas'">
+                Todas <b>{{notificaciones?.items?.length || 0}}</b>
+              </button>
+              <button type="button" [class.active]="filtroAvisos==='no_leidas'"
+                [attr.aria-pressed]="filtroAvisos==='no_leidas'" (click)="filtroAvisos='no_leidas'">
+                Pendientes <b>{{notificaciones?.no_leidas || 0}}</b>
+              </button>
             </div>
-            <button *ngIf="n.id_notificacion && !n.leida" type="button" [disabled]="!!marcandoAvisoId || marcandoTodosAvisos" (click)="leerNotificacion(n)">Marcar leída</button>
-            <em *ngIf="n.leida">Leída</em>
-            <em *ngIf="!n.leida && n.origen !== 'admin' && !n.id_notificacion" class="mg-notice-reminder-label">Recordatorio</em>
-          </article>
-          <div class="client-empty-block large" *ngIf="!notificaciones?.items?.length">
-            <b>{{notificacionesConsultadas ? 'No tienes notificaciones' : 'No se pudieron verificar tus notificaciones'}}</b>
-            <p>{{notificacionesConsultadas ? 'Los avisos importantes aparecerán en este espacio.' : 'No se mostrará una lista vacía como si fuese un resultado confirmado.'}}</p>
-            <button type="button" *ngIf="!notificacionesConsultadas" (click)="cargarNotificaciones()">Volver a intentar</button>
+          </header>
+          <div class="client-notice-list">
+            <article *ngFor="let n of avisosVisibles" [class.unread]="!n.leida">
+              <span class="client-notice-icon" aria-hidden="true">{{iconoNotificacion(n.tipo)}}</span>
+              <div>
+                <small>{{n.tipo || 'Información'}} · {{fecha(n.fecha)}}</small>
+                <h3>{{n.titulo}}</h3>
+                <p>{{n.mensaje}}</p>
+              </div>
+              <button *ngIf="n.id_notificacion && !n.leida" type="button"
+                [disabled]="!!marcandoAvisoId || marcandoTodosAvisos"
+                (click)="leerNotificacion(n)">
+                {{marcandoAvisoId===n.id_notificacion ? 'Guardando…' : 'Marcar leída'}}
+              </button>
+              <button *ngIf="esAvisoClase(n) && (!n.id_notificacion || n.leida)"
+                type="button" (click)="navegar.emit('clases')">Ver clases →</button>
+              <em *ngIf="n.leida && !esAvisoClase(n)">Leída</em>
+              <em *ngIf="!n.leida && !n.id_notificacion && !esAvisoClase(n)" class="mg-notice-reminder-label">Recordatorio</em>
+            </article>
+            <div class="client-empty-block large" *ngIf="notificaciones?.items?.length && !avisosVisibles.length">
+              <b>Sin avisos pendientes</b>
+              <p>Ya revisaste todos tus mensajes. Los demás siguen disponibles en la pestaña Todas.</p>
+              <button type="button" (click)="filtroAvisos='todas'">Ver todos los avisos</button>
+            </div>
+            <div class="client-empty-block large" *ngIf="!notificaciones?.items?.length">
+              <b>{{notificacionesConsultadas ? 'Todavía no tienes notificaciones' : 'No se pudieron verificar las notificaciones'}}</b>
+              <p>{{notificacionesConsultadas ? 'Cuando el gimnasio envíe mensajes o tengas clases programadas, aparecerán aquí.' : 'No hay resultados confirmados. Intenta consultar de nuevo.'}}</p>
+              <button type="button" *ngIf="!notificacionesConsultadas" (click)="cargarNotificaciones()">Reintentar consulta</button>
+            </div>
           </div>
+          <p class="mg-notices-help">Los recordatorios de clases se calculan desde tu programación y no necesitan marcarse manualmente.</p>
         </section>
       </ng-container>
 
@@ -1244,6 +1277,7 @@ export class ClienteExperienciaComponent implements OnInit, OnChanges, OnDestroy
   guardandoOpinion = false;
   notificaciones: any = { no_leidas: 0, items: [] };
   notificacionesConsultadas = false;
+  filtroAvisos: 'todas' | 'no_leidas' = 'todas';
   entrenadorInfo: any = null;
   historial: any = null;
   historialTab: 'casa' | 'gym' | 'reservas' | 'pagos' = 'casa';
@@ -1910,6 +1944,15 @@ export class ClienteExperienciaComponent implements OnInit, OnChanges, OnDestroy
       },
       error: e => { this.marcandoAvisoId=0; this.error = this.mensajeError(e); }
     });
+  }
+
+  get avisosVisibles(): any[] {
+    const items = Array.isArray(this.notificaciones?.items) ? this.notificaciones.items : [];
+    return this.filtroAvisos === 'no_leidas' ? items.filter((n: any) => !n.leida) : items;
+  }
+
+  esAvisoClase(n: any): boolean {
+    return /clase|sesion|sesión|reserva/i.test(String(n?.tipo || '') + ' ' + String(n?.titulo || ''));
   }
 
   get hayAvisosPersistentesSinLeer(): boolean {
