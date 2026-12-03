@@ -35,30 +35,27 @@
 /* Hero con foto REAL que ya existe en assets. Se conserva el grid
    de introducción a la izquierda y tres indicadores a la derecha. */
 .mg-orders-hero{
-  position:relative;
-  isolation:isolate;
-  display:grid;
-  grid-template-columns:minmax(0,1.35fr) minmax(280px,.65fr);
-  align-items:center;
-  gap:clamp(24px,4vw,58px);
-  padding:clamp(31px,4vw,58px);
-  border:1px solid #536269;
-  border-radius:20px;
-  overflow:hidden;
-  background:
-    linear-gradient(100deg,rgba(12,18,21,.96) 0%,rgba(15,22,26,.91) 43%,rgba(17,24,27,.72) 72%,rgba(12,18,21,.80) 100%),
-    url('/assets/mallqui/mallqui-hero-interior-4k.webp') center/cover no-repeat;
-  box-shadow:0 16px 42px rgba(0,0,0,.2);
+ position:relative;isolation:isolate;display:grid;
+ grid-template-columns:minmax(0,1fr);align-content:end;gap:35px;
+ min-height:440px;padding:clamp(38px,5vw,76px);
+ overflow:hidden;border:1px solid #586269;border-radius:15px;
+ background:#0b0f12;box-shadow:0 22px 45px rgba(0,0,0,.34);
+}
+.mg-orders-hero::before{
+ content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;
+ background:url('/assets/mallqui/mallqui-hero-interior-4k.webp') center 47%/cover no-repeat;
+ filter:grayscale(.86) contrast(1.12);opacity:.85;
 }
 .mg-orders-hero::after{
-  content:"";
-  position:absolute;
-  inset:0;
-  z-index:-1;
-  pointer-events:none;
-  background:linear-gradient(90deg,rgba(255,101,123,.07),transparent 56%);
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:linear-gradient(90deg,rgba(7,11,13,.94) 0%,rgba(8,12,14,.77) 40%,rgba(9,14,17,.45) 77%,rgba(9,14,17,.52) 100%),
+ linear-gradient(0deg,rgba(6,9,11,.73),transparent 42%);
 }
-.mg-orders-intro,.mg-orders-summary{position:relative;min-width:0}
+.mg-orders-intro,.mg-orders-summary{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;
+ padding-top:17px;border-top:2px solid #f0445e;
+ background:linear-gradient(90deg,rgba(8,13,16,.2),rgba(8,13,16,.46));
+}
 .mg-orders-kicker,.mg-orders-heading>div>span{
   display:block;
   color:#ff93a6;
@@ -67,71 +64,40 @@
   font-weight:800;
 }
 .mg-orders-intro h1{
-  margin:14px 0 15px;
-  color:#fff;
-  font-size:clamp(36px,4.3vw,60px);
-  line-height:1.07;
-  letter-spacing:-1.6px;
-  font-weight:800;
-  text-wrap:balance;
-  text-shadow:0 3px 18px rgba(0,0,0,.36);
+ margin:13px 0 16px;max-width:780px;color:#fff;
+ font-size:clamp(45px,6vw,84px);line-height:.96;letter-spacing:-2.4px;
+ font-weight:900;text-transform:uppercase;text-wrap:balance;
+ text-shadow:0 3px 20px rgba(0,0,0,.45);
 }
-.mg-orders-intro h1 strong{color:#ff7188}
+.mg-orders-intro h1 strong{color:#ff657b;font-weight:950;}
 .mg-orders-intro p{
-  max-width:650px;
-  margin:0 0 20px;
-  color:#e4e9eb;
-  font-size:15px;
-  line-height:1.65;
-  text-shadow:0 2px 8px rgba(0,0,0,.4);
+ max-width:650px;margin:0 0 23px;color:#eaf0f1;
+ font-size:16px;line-height:1.75;text-shadow:0 2px 9px rgba(0,0,0,.47);
 }
 .mg-orders-refresh{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:8px;
-  min-height:48px;
-  padding:12px 20px;
-  border-radius:11px;
-  border:1px solid #ff879c;
-  color:#152025;
-  background:#ff657b;
-  font-size:14px;
-  font-weight:800;
-  box-shadow:0 8px 22px rgba(255,101,123,.17);
+ display:inline-flex;align-items:center;justify-content:center;gap:9px;
+ min-height:49px;padding:13px 24px;border-radius:5px;border:1px solid #ff657b;
+ color:#fff;background:#f03c57;font-size:14px;font-weight:800;
+ box-shadow:0 8px 22px rgba(240,60,87,.23);
 }
-.mg-orders-refresh:hover:not(:disabled){
-  background:#ff8194;
-  box-shadow:0 10px 26px rgba(255,101,123,.25);
-}
+.mg-orders-refresh:hover:not(:disabled){background:#ff657b;box-shadow:0 10px 27px rgba(240,60,87,.32);}
 .mg-orders-summary{display:grid;gap:11px}
 .mg-orders-summary>div{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
-  padding:17px 20px;
-  border:1px solid rgba(170,191,200,.48);
-  border-radius:13px;
-  background:rgba(27,37,43,.86);
-  backdrop-filter:blur(8px);
+ display:flex;align-items:center;justify-content:space-between;gap:16px;
+ min-width:0;padding:12px 22px 12px 0;border:0;
+ border-right:1px solid rgba(208,225,230,.25);
+ border-radius:0;background:none;backdrop-filter:none;
 }
 .mg-orders-summary small{
-  color:#dbe5e8;
-  font-size:11px;
-  line-height:1.4;
-  letter-spacing:.55px;
-  font-weight:800;
+ color:#d7e3e7;font-size:11px;line-height:1.45;letter-spacing:.8px;font-weight:800;
 }
 .mg-orders-summary b{
-  color:#fff;
-  font-size:29px;
-  font-weight:800;
-  font-variant-numeric:tabular-nums;
+ color:#fff;font-size:clamp(25px,3vw,38px);
+ line-height:1;font-weight:900;font-variant-numeric:tabular-nums;
 }
 
 /* Historial. Controles y consultas conservan su estado real. */
-.mg-orders-workspace{max-width:1430px;margin:0 auto;padding:33px 0 0}
+.mg-orders-workspace{max-width:1430px;margin:0 auto;padding:43px 0 0;}
 .mg-orders-heading{
   display:flex;
   align-items:end;
@@ -183,12 +149,7 @@
   background:#343f45;
   border-color:#ff91a3;
 }
-.mg-orders-tabs button.active{
-  color:#fff;
-  border-color:#ff8196;
-  background:#46353b;
-  box-shadow:inset 0 -2px #ff657b;
-}
+.mg-orders-tabs button.active{color:#fff;border-color:#f66a82;background:#3a3034;box-shadow:inset 0 -3px #ff657b;}
 .mg-orders-tabs b{
   padding:3px 9px;
   border-radius:100px;
@@ -362,17 +323,18 @@
   font-weight:800;
 }
 @media(max-width:960px){
-  .mg-orders-hero{grid-template-columns:1fr}
+  .mg-orders-hero{min-height:400px}
   .mg-orders-summary{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .mg-orders-summary>div{display:grid;gap:9px}
+  .mg-orders-summary>div{display:grid;gap:9px;padding-right:16px}
   .mg-orders-summary small{font-size:10px}
 }
 @media(max-width:640px){
   .mg-orders{padding:12px 12px 30px}
-  .mg-orders-hero{padding:26px 19px;gap:18px}
-  .mg-orders-intro h1{font-size:37px;letter-spacing:-1px}
-  .mg-orders-summary{grid-template-columns:1fr}
-  .mg-orders-summary>div{display:flex}
+  .mg-orders-hero{padding:32px 22px;gap:20px;min-height:420px}
+  .mg-orders-intro h1{font-size:clamp(36px,9vw,56px);letter-spacing:-1.2px}
+  .mg-orders-summary{grid-template-columns:1fr;padding-top:13px}
+  .mg-orders-summary>div{display:flex;padding:8px 0;border-right:0;border-bottom:1px solid rgba(208,225,230,.18)}
+  .mg-orders-summary>div:last-child{border-bottom:0}
   .mg-orders-heading{align-items:start;flex-direction:column}
   .mg-orders-heading h2{font-size:23px}
   .mg-orders-tabs button{font-size:12px;padding:10px 13px}
