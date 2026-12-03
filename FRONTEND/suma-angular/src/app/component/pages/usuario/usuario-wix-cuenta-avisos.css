@@ -227,6 +227,12 @@
 .member-page.mg-black-interiors.mg-six-notices .client-empty-block :is(b,p){
   color:#cbd8dc!important;
 }
+/* En Perfil se usa una fotografía distinta para que no se repita el banner.
+   El archivo ya existe en /public/assets/mallqui. */
+.member-page.mg-black-interiors.mg-six-profile .member-module:has(.profile-layout)>.member-module-hero{
+  background:linear-gradient(90deg,#071016 0%,rgba(7,16,22,.96) 30%,rgba(7,16,22,.78) 57%,rgba(7,16,22,.19) 100%),
+    url('/assets/mallqui/mallqui-referencia-foto-personas-4k.webp') center/cover no-repeat!important;
+}
 /* Perfil con la misma dirección artística que los avisos. */
 .member-page.mg-black-interiors.mg-six-profile .member-module:has(.profile-layout){
   max-width:1450px!important;margin:0 auto!important;
