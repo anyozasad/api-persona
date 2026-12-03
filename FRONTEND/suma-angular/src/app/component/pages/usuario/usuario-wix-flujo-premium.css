@@ -3011,3 +3011,144 @@ app-usuario>.member-page{
     margin-left:auto!important;
   }
 }
+
+
+/* ==============================================================
+   MALLQUI GYM · ANIMACIONES DE ENTRADA POR MÓDULO
+   Diciembre 2026 — una vez al entrar, sin loops ni cambios de diseño.
+   Los *ngIf de Angular crean el módulo al navegar entre pantallas.
+   =============================================================== */
+@keyframes mg-enter-page-2026 {
+  0% { opacity:0; transform:translate3d(0,16px,0); }
+  100% { opacity:1; transform:translate3d(0,0,0); }
+}
+@keyframes mg-enter-item-2026 {
+  0% { opacity:0; transform:translate3d(0,12px,0); }
+  100% { opacity:1; transform:translate3d(0,0,0); }
+}
+@keyframes mg-enter-dialog-2026 {
+  0% { opacity:0; transform:translate3d(0,11px,0) scale(.985); }
+  100% { opacity:1; transform:translate3d(0,0,0) scale(1); }
+}
+
+/* El encabezado de navegación no se mueve: sólo cambia el contenido.
+   Se reemplaza la entrada previa de 0,3 s por una más fluida. */
+.member-page .member-main > section.member-enter-up,
+.member-page .member-main > .member-dashboard.member-enter-up {
+  animation:mg-enter-page-2026 .48s cubic-bezier(.2,.75,.3,1) both!important;
+}
+
+/* Vistas alojadas en un único componente: sus secciones *ngIf vuelven
+   a crearse al cambiar de módulo (Ayuda, Calendario, Progreso, Avisos). */
+.member-page .member-main > app-cliente-experiencia .client-extra-shell > section,
+.member-page .member-main > app-cliente-experiencia .client-extra-shell > .club-access-v2,
+.member-page .member-main > app-cliente-experiencia .client-extra-shell > .support-center-v2,
+.member-page .member-main > app-cliente-experiencia .client-extra-shell > .calendar-v4 {
+  animation:mg-enter-page-2026 .48s cubic-bezier(.2,.75,.3,1) both!important;
+}
+
+/* Secciones destacadas: aparecen suavemente después del título. */
+.member-page .mallqui-apex-home > .mallqui-apex-hero,
+.member-page .module-training-v34 .mg-focus-train,
+.member-page .mg-routines-page .mg-focus-routine-hero,
+.member-page .classes-live-page .classes-live-head,
+.member-page .apex-reservations-page .apex-reservations-hero,
+.member-page .mg-attendance-page > .member-module-hero,
+.member-page .membership-real-module .membership-current-card,
+.member-page .member-shop-page .member-shop-hero,
+.member-page .client-extra-shell .wix-support-intro,
+.member-page .client-extra-shell .calendar-v4-head {
+  animation:mg-enter-item-2026 .52s cubic-bezier(.2,.75,.3,1) .06s both!important;
+}
+
+/* Componentes secundarios: entrada ordenada, no se repite al pasar
+   el mouse por encima ni al escribir en los formularios. */
+.member-page .mallqui-apex-home .mallqui-apex-grid > article,
+.member-page .mallqui-apex-home .mg-home-shortcuts-grid > button,
+.member-page .classes-live-page .classes-live-grid .classes-live-card,
+.member-page .apex-reservations-page .apex-reservation-list > article,
+.member-page .mg-routines-page .mg-routine-detail-card,
+.member-page .membership-real-module .membership-current-card,
+.member-page .member-main .mg-reservations-overview > div,
+.member-page .client-extra-shell .support-quick-grid > button,
+.member-page .client-extra-shell .support-list-v2 > article,
+.member-page .client-extra-shell .calendar-v4-workspace > *,
+.member-page .client-extra-shell .support-contact-v2 > article {
+  animation:mg-enter-item-2026 .42s cubic-bezier(.2,.7,.35,1) .10s both!important;
+}
+.member-page .mallqui-apex-home .mallqui-apex-grid > article:nth-child(2),
+.member-page .mallqui-apex-home .mg-home-shortcuts-grid > button:nth-child(2),
+.member-page .classes-live-page .classes-live-grid .classes-live-card:nth-child(2),
+.member-page .apex-reservations-page .apex-reservation-list > article:nth-child(2),
+.member-page .member-main .mg-reservations-overview > div:nth-child(2),
+.member-page .client-extra-shell .support-quick-grid > button:nth-child(2),
+.member-page .client-extra-shell .support-contact-v2 > article:nth-child(2) {
+  animation-delay:.16s!important;
+}
+.member-page .mallqui-apex-home .mallqui-apex-grid > article:nth-child(3),
+.member-page .mallqui-apex-home .mg-home-shortcuts-grid > button:nth-child(3),
+.member-page .classes-live-page .classes-live-grid .classes-live-card:nth-child(3),
+.member-page .apex-reservations-page .apex-reservation-list > article:nth-child(3),
+.member-page .member-main .mg-reservations-overview > div:nth-child(3),
+.member-page .client-extra-shell .support-quick-grid > button:nth-child(3),
+.member-page .client-extra-shell .support-contact-v2 > article:nth-child(3) {
+  animation-delay:.22s!important;
+}
+.member-page .mallqui-apex-home .mg-home-shortcuts-grid > button:nth-child(4),
+.member-page .client-extra-shell .support-quick-grid > button:nth-child(4) {
+  animation-delay:.28s!important;
+}
+.member-page .client-extra-shell .support-quick-grid > button:nth-child(5) {
+  animation-delay:.33s!important;
+}
+.member-page .client-extra-shell .support-quick-grid > button:nth-child(6) {
+  animation-delay:.38s!important;
+}
+
+/* Cada modal aparece cuando se abre y no anima el fondo fijo
+   ni interrumpe el clic de confirmación/cancelación. */
+.member-page .mg-booking-overlay .mg-booking-dialog,
+.member-page .mallqui-logout-overlay .mallqui-logout-dialog,
+.member-page .mallqui-order-overlay .mallqui-order-dialog {
+  animation:mg-enter-dialog-2026 .30s cubic-bezier(.2,.75,.3,1) both!important;
+}
+
+/* Modo reducido: no hacer aparecer ni mover elementos gradualmente.
+   Esta regla anula también las clases de entrada antiguas. */
+@media (prefers-reduced-motion: reduce) {
+  .member-page .member-main > section.member-enter-up,
+  .member-page .member-main > .member-dashboard.member-enter-up,
+  .member-page .member-main > app-cliente-experiencia .client-extra-shell > section,
+  .member-page .member-main > app-cliente-experiencia .client-extra-shell > .club-access-v2,
+  .member-page .member-main :is(
+    .mallqui-apex-home > .mallqui-apex-hero,
+    .module-training-v34 .mg-focus-train,
+    .mg-routines-page .mg-focus-routine-hero,
+    .classes-live-page .classes-live-head,
+    .apex-reservations-page .apex-reservations-hero,
+    .mg-attendance-page > .member-module-hero,
+    .membership-real-module .membership-current-card,
+    .member-shop-page .member-shop-hero,
+    .mallqui-apex-grid > article,
+    .mg-home-shortcuts-grid > button,
+    .classes-live-card,
+    .apex-reservation-list > article,
+    .mg-routine-detail-card,
+    .mg-reservations-overview > div
+  ),
+  .member-page .client-extra-shell :is(
+    .wix-support-intro,
+    .calendar-v4-head,
+    .support-quick-grid > button,
+    .support-list-v2 > article,
+    .calendar-v4-workspace > *,
+    .support-contact-v2 > article
+  ),
+  .member-page .mg-booking-overlay .mg-booking-dialog,
+  .member-page .mallqui-logout-overlay .mallqui-logout-dialog,
+  .member-page .mallqui-order-overlay .mallqui-order-dialog {
+    animation:none!important;
+    opacity:1!important;
+    transform:none!important;
+  }
+}
