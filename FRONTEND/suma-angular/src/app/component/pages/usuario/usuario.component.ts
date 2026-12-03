@@ -1485,13 +1485,13 @@ import {
                    <b>{{c.dia_semana}}</b>
                  </div>
                  <div class="mg-focus-class-heading">
-                   <span class="mg-focus-class-glyph" aria-hidden="true">▣</span>
+                   <span class="mg-focus-class-glyph" aria-hidden="true">◆</span>
                    <div>
                      <small>CLASE DEL GIMNASIO</small>
                      <h3>{{c.nombre}}</h3>
                    </div>
                  </div>
-                <p class="classes-live-trainer">{{nombrePersona(c.entrenador) || 'Entrenador por confirmar'}}</p>
+                <p class="classes-live-trainer"><span aria-hidden="true">●</span> {{nombrePersona(c.entrenador) && nombrePersona(c.entrenador)!=='-' ? nombrePersona(c.entrenador) : 'Entrenador no indicado'}}</p>
 
                 <div class="classes-live-date">
                   <div>
@@ -1529,7 +1529,7 @@ import {
 
             <section class="classes-live-empty" *ngIf="!clases.length">
                 <div class="classes-live-empty-main">
-                  <span class="classes-live-empty-icon">▣</span>
+                  <span class="classes-live-empty-icon">◆</span>
                   <div>
                     <small>{{modulosConError.includes('Clases') ? 'CONSULTA NO DISPONIBLE' : 'SIN CLASES GRUPALES ACTIVAS'}}</small>
                     <h3>{{modulosConError.includes('Clases') ? 'No se pudieron consultar las clases.' : 'Todavía no hay clases grupales activas.'}}</h3>
