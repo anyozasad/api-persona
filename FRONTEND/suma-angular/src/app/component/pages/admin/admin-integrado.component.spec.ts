@@ -125,35 +125,35 @@ describe('AdminIntegradoComponent - pruebas funcionales del dashboard', () => {
       membresia:{nombre:'Mensualidad'}},metodo_pago:'Yape',estado_pago:'Completado',
       numero_operacion:'AB123',fecha_pago:'2026-12-03'}];
     component.pagos=pagos;
-    component.busquedasTablas.pagos='cesar';
+    component.busquedasTablas['pagos']='cesar';
     expect(component.pagosBuscados).toEqual(pagos);
-    component.busquedasTablas.pagos='03/12/2026';
+    component.busquedasTablas['pagos']='03/12/2026';
     expect(component.pagosBuscados).toEqual(pagos);
-    component.busquedasTablas.pagos='no-existe';
+    component.busquedasTablas['pagos']='no-existe';
     expect(component.pagosBuscados).toEqual([]);
-    component.busquedasTablas.pagos='';
+    component.busquedasTablas['pagos']='';
     expect(component.pagosBuscados).toBe(pagos);
 
     const clases=[{nombre:'Acondicionamiento',dia_semana:'Miércoles',hora_inicio:'18:00',estado:'Activo'}];
     component.clases=clases;
-    component.busquedasTablas.clases='miercoles';
+    component.busquedasTablas['clases']='miercoles';
     expect(component.clasesBuscadas).toEqual(clases);
 
     const proveedores=[{ruc:'20123456789',razon_social:'Servicios Deportivos',estado:'Activo'}];
     component.proveedores=proveedores;
-    component.busquedasTablas.proveedores='20123456789';
+    component.busquedasTablas['proveedores']='20123456789';
     expect(component.proveedoresBuscados).toEqual(proveedores);
 
     const movimientos=[{id_producto:0,nombre_producto:'Proteína',tipo:'Entrada',motivo:'Compra'}];
     component.kardex=movimientos;
-    component.busquedasTablas.kardex='proteina';
+    component.busquedasTablas['kardex']='proteina';
     expect(component.kardexBuscado).toEqual(movimientos);
 
     const usuarios=[{nombre_usuario:'empleado1',nombres:'Marcos',rol:'Entrenador'}];
     component.usuarios=usuarios;
-    component.busquedasTablas.usuarios='entrenador';
+    component.busquedasTablas['usuarios']='entrenador';
     expect(component.usuariosBuscados).toEqual(usuarios);
-    component.busquedasTablas.usuarios='';
+    component.busquedasTablas['usuarios']='';
     expect(component.usuariosBuscados).toBe(usuarios);
     expect(component.usuarios).toBe(usuarios);
   });
@@ -162,28 +162,28 @@ describe('AdminIntegradoComponent - pruebas funcionales del dashboard', () => {
     const compra=[{id_compra:33,proveedor:{razon_social:'Distribuidora Sur'},
       numero_comprobante:'F001-10',tipo_comprobante:'Factura',fecha_compra:'2026-12-03'}];
     component.compras=compra;
-    component.busquedasTablas.compras='distribuidora';
+    component.busquedasTablas['compras']='distribuidora';
     expect(component.comprasBuscadas).toEqual(compra);
     const venta=[{id_venta:2,cliente:{nombres:'Ana',apellidos:'López'},
       numero_comprobante:'B002-20',metodo_pago:'Efectivo',fecha_venta:'2026-11-29'}];
     component.ventas=venta;
-    component.busquedasTablas.historialVentas='b002';
+    component.busquedasTablas['historialVentas']='b002';
     expect(component.ventasBuscadas).toEqual(venta);
     const asistencia=[{cliente:{nombres:'Luis',apellidos:'Soto',dni:'70000000'},
       fecha_hora_entrada:'2026-12-03T10:00:00Z',estado:'Entrada'}];
     component.asistencias=asistencia;
-    component.busquedasTablas.asistencias='03/12/2026';
+    component.busquedasTablas['asistencias']='03/12/2026';
     expect(component.asistenciasBuscadas).toEqual(asistencia);
     const categorias=[{id_categoria:1,nombre_categoria:'Accesorios',estado:'Activo'}];
     component.categorias=categorias;
-    component.busquedasTablas.categorias='accesorios';
+    component.busquedasTablas['categorias']='accesorios';
     expect(component.categoriasBuscadas).toEqual(categorias);
     const rutinas=[{id_rutina:3,nombre_rutina:'Fuerza inicial',objetivo:'Masa muscular',
       cliente:{nombres:'Luis',apellidos:'Soto'},estado:'Activo'}];
     component.rutinas=rutinas;
-    component.busquedasTablas.rutinas='masa muscular';
+    component.busquedasTablas['rutinas']='masa muscular';
     expect(component.rutinasBuscadas).toEqual(rutinas);
-    component.busquedasTablas.rutinas='no hay';
+    component.busquedasTablas['rutinas']='no hay';
     expect(component.rutinasBuscadas).toEqual([]);
     expect(component.rutinas).toBe(rutinas);
   });

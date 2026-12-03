@@ -1266,19 +1266,19 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
             <div class="mg-membership-search mg-context-search" role="search" aria-label="Buscar pagos registrados">
               <label class="mg-membership-search-input" for="mg-buscar-pagos">
                 <span aria-hidden="true">⌕</span>
-                <input id="mg-buscar-pagos" type="search" [(ngModel)]="busquedasTablas.pagos"
+                <input id="mg-buscar-pagos" type="search" [(ngModel)]="busquedasTablas['pagos']"
                   placeholder="Socio, plan, método, operación, fecha o estado" aria-label="Buscar pagos: Socio, plan, método, operación, fecha o estado"
                   autocomplete="off" spellcheck="false">
               </label>
-              <button type="button" *ngIf="busquedasTablas.pagos" class="mg-membership-search-clear"
-                (click)="busquedasTablas.pagos=''" aria-label="Limpiar búsqueda de pagos">Limpiar</button>
+              <button type="button" *ngIf="busquedasTablas['pagos']" class="mg-membership-search-clear"
+                (click)="busquedasTablas['pagos']=''" aria-label="Limpiar búsqueda de pagos">Limpiar</button>
               <span class="mg-membership-search-count" role="status" aria-live="polite">
                 {{pagosBuscados.length}} de {{pagos.length}} pagos
               </span>
             </div>
             <p class="mg-context-empty" *ngIf="pagos.length && !pagosBuscados.length">
               No se encontraron pagos con ese criterio.
-              <button type="button" (click)="busquedasTablas.pagos=''">Ver todos</button>
+              <button type="button" (click)="busquedasTablas['pagos']=''">Ver todos</button>
             </p>
             <div class="table-wrap"><table class="management-table"><thead><tr><th>ID</th><th>Cliente</th><th>Plan</th><th>Monto</th><th>Método</th><th>N° operación</th><th>Fecha</th><th>Estado</th><th>Acción</th></tr></thead><tbody>
             <tr *ngFor="let p of pagosBuscados">
@@ -1415,19 +1415,19 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
             <div class="mg-membership-search mg-context-search" role="search" aria-label="Buscar clases registrados">
               <label class="mg-membership-search-input" for="mg-buscar-clases">
                 <span aria-hidden="true">⌕</span>
-                <input id="mg-buscar-clases" type="search" [(ngModel)]="busquedasTablas.clases"
+                <input id="mg-buscar-clases" type="search" [(ngModel)]="busquedasTablas['clases']"
                   placeholder="Nombre, día, entrenador, horario o estado" aria-label="Buscar clases: Nombre, día, entrenador, horario o estado"
                   autocomplete="off" spellcheck="false">
               </label>
-              <button type="button" *ngIf="busquedasTablas.clases" class="mg-membership-search-clear"
-                (click)="busquedasTablas.clases=''" aria-label="Limpiar búsqueda de clases">Limpiar</button>
+              <button type="button" *ngIf="busquedasTablas['clases']" class="mg-membership-search-clear"
+                (click)="busquedasTablas['clases']=''" aria-label="Limpiar búsqueda de clases">Limpiar</button>
               <span class="mg-membership-search-count" role="status" aria-live="polite">
                 {{clasesBuscadas.length}} de {{clases.length}} clases
               </span>
             </div>
             <p class="mg-context-empty" *ngIf="clases.length && !clasesBuscadas.length">
               No se encontraron clases con ese criterio.
-              <button type="button" (click)="busquedasTablas.clases=''">Ver todos</button>
+              <button type="button" (click)="busquedasTablas['clases']=''">Ver todos</button>
             </p>
             <div class="table-wrap"><table class="management-table mg-class-table">
                 <thead><tr><th>Clase</th><th>Entrenador</th><th>Día</th><th>Horario</th><th>Cupo</th><th>Estado</th><th>Acciones</th></tr></thead>
@@ -1494,19 +1494,19 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
             <div class="mg-membership-search mg-context-search" role="search" aria-label="Buscar asistencias registrados">
               <label class="mg-membership-search-input" for="mg-buscar-asistencias">
                 <span aria-hidden="true">⌕</span>
-                <input id="mg-buscar-asistencias" type="search" [(ngModel)]="busquedasTablas.asistencias"
+                <input id="mg-buscar-asistencias" type="search" [(ngModel)]="busquedasTablas['asistencias']"
                   placeholder="Socio, DNI, fecha de entrada o estado" aria-label="Buscar asistencias: Socio, DNI, fecha de entrada o estado"
                   autocomplete="off" spellcheck="false">
               </label>
-              <button type="button" *ngIf="busquedasTablas.asistencias" class="mg-membership-search-clear"
-                (click)="busquedasTablas.asistencias=''" aria-label="Limpiar búsqueda de asistencias">Limpiar</button>
+              <button type="button" *ngIf="busquedasTablas['asistencias']" class="mg-membership-search-clear"
+                (click)="busquedasTablas['asistencias']=''" aria-label="Limpiar búsqueda de asistencias">Limpiar</button>
               <span class="mg-membership-search-count" role="status" aria-live="polite">
                 {{asistenciasBuscadas.length}} de {{asistencias.length}} asistencias
               </span>
             </div>
             <p class="mg-context-empty" *ngIf="asistencias.length && !asistenciasBuscadas.length">
               No se encontraron asistencias con ese criterio.
-              <button type="button" (click)="busquedasTablas.asistencias=''">Ver todos</button>
+              <button type="button" (click)="busquedasTablas['asistencias']=''">Ver todos</button>
             </p>
             <div class="table-wrap"><table class="management-table"><thead><tr><th>Cliente</th><th>Entrada</th><th>Salida</th><th>Estado</th></tr></thead><tbody>
               <tr *ngFor="let a of asistenciasBuscadas"><td>{{nombreCliente(a.cliente)}}</td><td>{{fecha(a.fecha_hora_entrada)}}</td><td>{{fecha(a.fecha_hora_salida)}}</td><td>{{a.estado}}</td></tr>
@@ -1541,19 +1541,19 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
             <div class="mg-membership-search mg-context-search" role="search" aria-label="Buscar proveedores registrados">
               <label class="mg-membership-search-input" for="mg-buscar-proveedores">
                 <span aria-hidden="true">⌕</span>
-                <input id="mg-buscar-proveedores" type="search" [(ngModel)]="busquedasTablas.proveedores"
+                <input id="mg-buscar-proveedores" type="search" [(ngModel)]="busquedasTablas['proveedores']"
                   placeholder="RUC, razón social, contacto o teléfono" aria-label="Buscar proveedores: RUC, razón social, contacto o teléfono"
                   autocomplete="off" spellcheck="false">
               </label>
-              <button type="button" *ngIf="busquedasTablas.proveedores" class="mg-membership-search-clear"
-                (click)="busquedasTablas.proveedores=''" aria-label="Limpiar búsqueda de proveedores">Limpiar</button>
+              <button type="button" *ngIf="busquedasTablas['proveedores']" class="mg-membership-search-clear"
+                (click)="busquedasTablas['proveedores']=''" aria-label="Limpiar búsqueda de proveedores">Limpiar</button>
               <span class="mg-membership-search-count" role="status" aria-live="polite">
                 {{proveedoresBuscados.length}} de {{proveedores.length}} proveedores
               </span>
             </div>
             <p class="mg-context-empty" *ngIf="proveedores.length && !proveedoresBuscados.length">
               No se encontraron proveedores con ese criterio.
-              <button type="button" (click)="busquedasTablas.proveedores=''">Ver todos</button>
+              <button type="button" (click)="busquedasTablas['proveedores']=''">Ver todos</button>
             </p>
             <div class="table-wrap"><table class="management-table"><thead><tr><th>RUC</th><th>Razón social</th><th>Contacto</th><th>Teléfono</th><th>Estado</th><th>Acción</th></tr></thead><tbody>
               <tr *ngFor="let p of proveedoresBuscados"><td>{{p.ruc}}</td><td><b>{{p.razon_social}}</b></td><td>{{p.contacto}}</td><td>{{p.telefono}}</td><td>{{p.estado}}</td><td><button class="table-action" type="button" (click)="editarProveedor(p)">Editar</button> <button *ngIf="p.estado==='Activo'" class="table-danger" type="button" (click)="desactivarProveedor(p.id_proveedor)">Desactivar</button></td></tr>
@@ -1578,19 +1578,19 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
             <div class="mg-membership-search mg-context-search" role="search" aria-label="Buscar compras registrados">
               <label class="mg-membership-search-input" for="mg-buscar-compras">
                 <span aria-hidden="true">⌕</span>
-                <input id="mg-buscar-compras" type="search" [(ngModel)]="busquedasTablas.compras"
+                <input id="mg-buscar-compras" type="search" [(ngModel)]="busquedasTablas['compras']"
                   placeholder="Proveedor, comprobante, fecha o estado" aria-label="Buscar compras: Proveedor, comprobante, fecha o estado"
                   autocomplete="off" spellcheck="false">
               </label>
-              <button type="button" *ngIf="busquedasTablas.compras" class="mg-membership-search-clear"
-                (click)="busquedasTablas.compras=''" aria-label="Limpiar búsqueda de compras">Limpiar</button>
+              <button type="button" *ngIf="busquedasTablas['compras']" class="mg-membership-search-clear"
+                (click)="busquedasTablas['compras']=''" aria-label="Limpiar búsqueda de compras">Limpiar</button>
               <span class="mg-membership-search-count" role="status" aria-live="polite">
                 {{comprasBuscadas.length}} de {{compras.length}} compras
               </span>
             </div>
             <p class="mg-context-empty" *ngIf="compras.length && !comprasBuscadas.length">
               No se encontraron compras con ese criterio.
-              <button type="button" (click)="busquedasTablas.compras=''">Ver todos</button>
+              <button type="button" (click)="busquedasTablas['compras']=''">Ver todos</button>
             </p>
             <div class="table-wrap"><table class="management-table"><thead><tr><th>ID</th><th>Proveedor</th><th>Comprobante</th><th>Fecha</th><th>Total</th><th>Estado</th><th>Acción</th></tr></thead><tbody><tr *ngFor="let c of comprasBuscadas"><td>{{c.id_compra}}</td><td>{{c.proveedor?.razon_social}}</td><td>{{c.tipo_comprobante}} {{c.numero_comprobante}}</td><td>{{fecha(c.fecha_compra)}}</td><td>S/ {{c.total | number:'1.2-2'}}</td><td>{{c.estado}}</td><td><button *ngIf="c.estado!=='Anulado'" class="table-danger" type="button" (click)="anularCompra(c.id_compra)">Anular</button></td></tr></tbody></table></div></article>
         </section>
@@ -1794,19 +1794,19 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
             <div class="mg-membership-search mg-context-search" role="search" aria-label="Buscar ventas registrados">
               <label class="mg-membership-search-input" for="mg-buscar-historialVentas">
                 <span aria-hidden="true">⌕</span>
-                <input id="mg-buscar-historialVentas" type="search" [(ngModel)]="busquedasTablas.historialVentas"
+                <input id="mg-buscar-historialVentas" type="search" [(ngModel)]="busquedasTablas['historialVentas']"
                   placeholder="Cliente, comprobante, fecha, método o estado" aria-label="Buscar ventas: Cliente, comprobante, fecha, método o estado"
                   autocomplete="off" spellcheck="false">
               </label>
-              <button type="button" *ngIf="busquedasTablas.historialVentas" class="mg-membership-search-clear"
-                (click)="busquedasTablas.historialVentas=''" aria-label="Limpiar búsqueda de ventas">Limpiar</button>
+              <button type="button" *ngIf="busquedasTablas['historialVentas']" class="mg-membership-search-clear"
+                (click)="busquedasTablas['historialVentas']=''" aria-label="Limpiar búsqueda de ventas">Limpiar</button>
               <span class="mg-membership-search-count" role="status" aria-live="polite">
                 {{ventasBuscadas.length}} de {{ventas.length}} ventas
               </span>
             </div>
             <p class="mg-context-empty" *ngIf="ventas.length && !ventasBuscadas.length">
               No se encontraron ventas con ese criterio.
-              <button type="button" (click)="busquedasTablas.historialVentas=''">Ver todos</button>
+              <button type="button" (click)="busquedasTablas['historialVentas']=''">Ver todos</button>
             </p>
             <div class="table-wrap">
             <table class="management-table">
@@ -2063,19 +2063,19 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
             <div class="mg-membership-search mg-context-search" role="search" aria-label="Buscar movimientos registrados">
               <label class="mg-membership-search-input" for="mg-buscar-kardex">
                 <span aria-hidden="true">⌕</span>
-                <input id="mg-buscar-kardex" type="search" [(ngModel)]="busquedasTablas.kardex"
+                <input id="mg-buscar-kardex" type="search" [(ngModel)]="busquedasTablas['kardex']"
                   placeholder="Producto, fecha, tipo o motivo" aria-label="Buscar movimientos: Producto, fecha, tipo o motivo"
                   autocomplete="off" spellcheck="false">
               </label>
-              <button type="button" *ngIf="busquedasTablas.kardex" class="mg-membership-search-clear"
-                (click)="busquedasTablas.kardex=''" aria-label="Limpiar búsqueda de movimientos">Limpiar</button>
+              <button type="button" *ngIf="busquedasTablas['kardex']" class="mg-membership-search-clear"
+                (click)="busquedasTablas['kardex']=''" aria-label="Limpiar búsqueda de movimientos">Limpiar</button>
               <span class="mg-membership-search-count" role="status" aria-live="polite">
                 {{kardexBuscado.length}} de {{kardex.length}} movimientos
               </span>
             </div>
             <p class="mg-context-empty" *ngIf="kardex.length && !kardexBuscado.length">
               No se encontraron movimientos con ese criterio.
-              <button type="button" (click)="busquedasTablas.kardex=''">Ver todos</button>
+              <button type="button" (click)="busquedasTablas['kardex']=''">Ver todos</button>
             </p>
             <div class="table-wrap">
               <table class="management-table">
@@ -2138,19 +2138,19 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
             <div class="mg-membership-search mg-context-search" role="search" aria-label="Buscar categorías registrados">
               <label class="mg-membership-search-input" for="mg-buscar-categorias">
                 <span aria-hidden="true">⌕</span>
-                <input id="mg-buscar-categorias" type="search" [(ngModel)]="busquedasTablas.categorias"
+                <input id="mg-buscar-categorias" type="search" [(ngModel)]="busquedasTablas['categorias']"
                   placeholder="Nombre, descripción o estado" aria-label="Buscar categorías: Nombre, descripción o estado"
                   autocomplete="off" spellcheck="false">
               </label>
-              <button type="button" *ngIf="busquedasTablas.categorias" class="mg-membership-search-clear"
-                (click)="busquedasTablas.categorias=''" aria-label="Limpiar búsqueda de categorías">Limpiar</button>
+              <button type="button" *ngIf="busquedasTablas['categorias']" class="mg-membership-search-clear"
+                (click)="busquedasTablas['categorias']=''" aria-label="Limpiar búsqueda de categorías">Limpiar</button>
               <span class="mg-membership-search-count" role="status" aria-live="polite">
                 {{categoriasBuscadas.length}} de {{categorias.length}} categorías
               </span>
             </div>
             <p class="mg-context-empty" *ngIf="categorias.length && !categoriasBuscadas.length">
               No se encontraron categorías con ese criterio.
-              <button type="button" (click)="busquedasTablas.categorias=''">Ver todos</button>
+              <button type="button" (click)="busquedasTablas['categorias']=''">Ver todos</button>
             </p>
             <div class="table-wrap"><table class="management-table"><thead><tr><th>ID</th><th>Nombre</th><th>Descripción</th><th>Productos</th><th>Estado</th><th>Acción</th></tr></thead><tbody>
               <tr *ngFor="let c of categoriasBuscadas"><td>{{c.id_categoria}}</td><td><b>{{c.nombre_categoria}}</b></td><td>{{c.descripcion || '-'}}</td><td>{{c.productos_count ?? 0}}</td><td>{{c.estado}}</td><td><button class="table-action" type="button" (click)="editarCategoria(c)">Editar</button> <button *ngIf="c.estado==='Activo'" class="table-danger" type="button" (click)="desactivarCategoria(c.id_categoria)">Desactivar</button></td></tr>
@@ -2276,19 +2276,19 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
             <div class="mg-membership-search mg-context-search" role="search" aria-label="Buscar rutinas registrados">
               <label class="mg-membership-search-input" for="mg-buscar-rutinas">
                 <span aria-hidden="true">⌕</span>
-                <input id="mg-buscar-rutinas" type="search" [(ngModel)]="busquedasTablas.rutinas"
+                <input id="mg-buscar-rutinas" type="search" [(ngModel)]="busquedasTablas['rutinas']"
                   placeholder="Socio, entrenador, rutina, objetivo o estado" aria-label="Buscar rutinas: Socio, entrenador, rutina, objetivo o estado"
                   autocomplete="off" spellcheck="false">
               </label>
-              <button type="button" *ngIf="busquedasTablas.rutinas" class="mg-membership-search-clear"
-                (click)="busquedasTablas.rutinas=''" aria-label="Limpiar búsqueda de rutinas">Limpiar</button>
+              <button type="button" *ngIf="busquedasTablas['rutinas']" class="mg-membership-search-clear"
+                (click)="busquedasTablas['rutinas']=''" aria-label="Limpiar búsqueda de rutinas">Limpiar</button>
               <span class="mg-membership-search-count" role="status" aria-live="polite">
                 {{rutinasBuscadas.length}} de {{rutinas.length}} rutinas
               </span>
             </div>
             <p class="mg-context-empty" *ngIf="rutinas.length && !rutinasBuscadas.length">
               No se encontraron rutinas con ese criterio.
-              <button type="button" (click)="busquedasTablas.rutinas=''">Ver todos</button>
+              <button type="button" (click)="busquedasTablas['rutinas']=''">Ver todos</button>
             </p>
             <div class="table-wrap">
               <table class="management-table">
@@ -2468,19 +2468,19 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
             <div class="mg-membership-search mg-context-search" role="search" aria-label="Buscar usuarios registrados">
               <label class="mg-membership-search-input" for="mg-buscar-usuarios">
                 <span aria-hidden="true">⌕</span>
-                <input id="mg-buscar-usuarios" type="search" [(ngModel)]="busquedasTablas.usuarios"
+                <input id="mg-buscar-usuarios" type="search" [(ngModel)]="busquedasTablas['usuarios']"
                   placeholder="Usuario, nombre, correo, rol o estado" aria-label="Buscar usuarios: Usuario, nombre, correo, rol o estado"
                   autocomplete="off" spellcheck="false">
               </label>
-              <button type="button" *ngIf="busquedasTablas.usuarios" class="mg-membership-search-clear"
-                (click)="busquedasTablas.usuarios=''" aria-label="Limpiar búsqueda de usuarios">Limpiar</button>
+              <button type="button" *ngIf="busquedasTablas['usuarios']" class="mg-membership-search-clear"
+                (click)="busquedasTablas['usuarios']=''" aria-label="Limpiar búsqueda de usuarios">Limpiar</button>
               <span class="mg-membership-search-count" role="status" aria-live="polite">
                 {{usuariosBuscados.length}} de {{usuarios.length}} usuarios
               </span>
             </div>
             <p class="mg-context-empty" *ngIf="usuarios.length && !usuariosBuscados.length">
               No se encontraron usuarios con ese criterio.
-              <button type="button" (click)="busquedasTablas.usuarios=''">Ver todos</button>
+              <button type="button" (click)="busquedasTablas['usuarios']=''">Ver todos</button>
             </p>
             <div class="table-wrap"><table class="management-table"><thead><tr><th>ID</th><th>Usuario</th><th>Nombre</th><th>Correo</th><th>Rol</th><th>Estado</th><th>Acción</th></tr></thead><tbody>
               <tr *ngFor="let u of usuariosBuscados"><td>{{u.id_usuario}}</td><td>{{u.nombre_usuario}}</td><td>{{u.nombres}} {{u.apellidos}}</td><td>{{u.correo}}</td><td>{{u.rol}}</td><td>{{u.estado}}</td><td><button class="table-action" type="button" (click)="editarUsuario(u)">Editar</button> <button *ngIf="u.estado==='Activo'" class="table-danger" type="button" (click)="desactivarUsuario(u.id_usuario)">Desactivar</button></td></tr>
