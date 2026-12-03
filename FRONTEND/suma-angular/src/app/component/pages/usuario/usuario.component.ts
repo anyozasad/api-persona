@@ -2725,18 +2725,21 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     this.nivelEntrenamiento='Principiante';
     const moduloRuta=String(this.route.snapshot.queryParamMap.get('modulo')||'').trim();
     this.planSolicitadoRuta=String(this.route.snapshot.queryParamMap.get('plan')||'').trim();
+    // Al ingresar normalmente, abrir siempre la pantalla principal.
+    // Solo un enlace explícito (?modulo=...) o un plan elegido debe
+    // abrir directamente otra sección; nunca restaurar la anterior.
     try{
       this.moduloActivo=moduloRuta
         ? safeModule(moduloRuta)
-        : safeModule(localStorage.getItem('mallqui_modulo_cliente')||'inicio');
-    }catch{this.moduloActivo=moduloRuta ? safeModule(moduloRuta) : 'inicio';}
+        : (this.planSolicitadoRuta ? 'pagos' : 'inicio');
+    }catch{this.moduloActivo='inicio';}
     this.cargarEstadoSistema();
     this.cargar();
     // Inicio también necesita saber si el socio ya solicitó una rutina.
     this.cargarSolicitudRutina();
 
     // Al retroceder o avanzar en el navegador, restaurar la sección visible.
-    // La primera carga sin ?modulo sigue respetando la pestaña guardada.
+    // Sin ?modulo la primera entrada siempre empieza en Inicio.
     this.navegacionPortal=this.route?.queryParamMap?.subscribe(parametros=>{
       const valor=parametros.get('modulo');
       if(valor===null && !this.moduloRutaObservado) return;
