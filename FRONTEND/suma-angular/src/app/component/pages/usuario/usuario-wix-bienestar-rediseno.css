@@ -1,0 +1,695 @@
+/*
+  MALLQUI GYM · BIENESTAR — REINTERPRETACIÓN EDITORIAL ESTILO WIX
+  Diseño específico del módulo bienestar: no altera Inicio ni otras pantallas.
+  Se conserva la navegación Angular, imágenes reales y acciones existentes.
+  Las reglas antiguas del portal son reemplazadas por especificidad y orden.
+*/
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign{
+  --mw-ink:#13212a;
+  --mw-muted:#637178;
+  --mw-soft:#ecf7f7;
+  --mw-surface:#f9fbfa;
+  --mw-coral:#fa5d79;
+  --mw-bubble:#d5f4f1;
+  --mw-neon:#e8ff68;
+  display:block!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  margin:0 auto!important;
+  padding:clamp(18px,3vw,46px)!important;
+  background:#f4f8f7!important;
+  color:var(--mw-ink)!important;
+  overflow:hidden!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign *{
+  box-sizing:border-box;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign>.mg-subpage-heading{
+  display:grid!important;
+  grid-template-columns:minmax(0,0.93fr) minmax(0,1.07fr)!important;
+  align-items:stretch!important;
+  flex-wrap:nowrap!important;
+  gap:0!important;
+  min-height:510px!important;
+  width:100%!important;
+  max-width:none!important;
+  padding:0!important;
+  margin:0!important;
+  border:0!important;
+  border-radius:18px 18px 0 0!important;
+  overflow:hidden!important;
+  box-shadow:none!important;
+  background:var(--mw-bubble)!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign>.mg-subpage-heading>.mg-wix-bienestar-copy{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  justify-content:center!important;
+  flex:none!important;
+  gap:0!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  padding:clamp(28px,4.2vw,76px)!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign .mg-wix-bienestar-eyebrow{
+  display:flex!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:0 0 25px!important;
+  color:#1c4248!important;
+  font-size:11px!important;
+  line-height:1.35!important;
+  font-weight:850!important;
+  letter-spacing:1.6px!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign .mg-wix-bienestar-eyebrow i{
+  flex:0 0 8px;
+  height:8px;
+  background:var(--mw-coral);
+  border-radius:50%;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign>.mg-subpage-heading h1{
+  max-width:740px!important;
+  margin:0 0 24px!important;
+  font-family:Impact,"Arial Narrow",Arial,sans-serif!important;
+  font-weight:900!important;
+  font-size:clamp(50px,5.9vw,105px)!important;
+  line-height:.94!important;
+  letter-spacing:-.035em!important;
+  text-transform:uppercase!important;
+  text-wrap:balance!important;
+  color:var(--mw-ink)!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign>.mg-subpage-heading h1 em{
+  display:block!important;
+  font-style:normal!important;
+  color:#e84566!important;
+  line-height:1!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign>.mg-subpage-heading p{
+  max-width:480px!important;
+  margin:0!important;
+  color:#304a52!important;
+  font-size:clamp(14px,1.13vw,17px)!important;
+  line-height:1.65!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign .mg-wix-bienestar-actions{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  gap:12px!important;
+  margin:28px 0 0!important;
+  width:100%!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign .mg-wix-bienestar-actions>a,
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign .mg-wix-bienestar-actions>button{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:18px!important;
+  width:auto!important;
+  min-width:185px!important;
+  min-height:52px!important;
+  margin:0!important;
+  padding:14px 19px!important;
+  border-radius:6px!important;
+  font:inherit!important;
+  font-size:13px!important;
+  font-weight:850!important;
+  text-decoration:none!important;
+  cursor:pointer!important;
+  transition:transform .2s ease,background .2s ease!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign .mg-wix-bienestar-actions .mg-wix-bienestar-start{
+  background:#13212a!important;
+  border:1px solid #13212a!important;
+  color:#fff!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign .mg-wix-bienestar-actions>a{
+  background:transparent!important;
+  border:1px solid #6e9e9e!important;
+  color:#152c37!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign .mg-wix-bienestar-actions :is(a,button):hover{
+  transform:translateY(-2px)!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign .mg-wix-bienestar-proof{
+  display:flex!important;
+  align-items:center!important;
+  gap:18px!important;
+  width:100%!important;
+  margin:34px 0 0!important;
+  padding:20px 0 0!important;
+  border-top:1px solid #8bb4b4!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign .mg-wix-bienestar-proof strong{
+  color:var(--mw-ink)!important;
+  font-size:clamp(27px,2.8vw,37px)!important;
+  line-height:1!important;
+  font-weight:950!important;
+  white-space:nowrap!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign .mg-wix-bienestar-proof strong span{
+  display:block!important;
+  font-size:11px!important;
+  line-height:1.4!important;
+  font-weight:700!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign .mg-wix-bienestar-rule{
+  display:block!important;
+  width:1px!important;
+  height:37px!important;
+  flex:none!important;
+  background:#7daeb1!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign .mg-wix-bienestar-proof p{
+  max-width:300px!important;
+  color:#36555c!important;
+  font-size:12px!important;
+  line-height:1.5!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign .mg-wix-bienestar-visual{
+  position:relative!important;
+  isolation:isolate!important;
+  align-self:stretch!important;
+  min-width:0!important;
+  min-height:510px!important;
+  overflow:hidden!important;
+  background:#17292e!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign .mg-wix-bienestar-visual>img{
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+  object-position:50% 48%!important;
+  filter:brightness(.88) saturate(.94)!important;
+  transform:scale(1.01);
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign .mg-wix-bienestar-visual::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(0deg,rgba(5,13,17,.70),transparent 53%);
+  z-index:0;
+  pointer-events:none;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign .mg-wix-bienestar-photo-label{
+  position:absolute!important;
+  z-index:1!important;
+  bottom:32px!important;
+  left:34px!important;
+  right:24px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  gap:5px!important;
+  color:#fff!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign .mg-wix-bienestar-photo-label small{
+  color:var(--mw-neon)!important;
+  font-size:11px!important;
+  font-weight:850!important;
+  letter-spacing:1.6px!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign .mg-wix-bienestar-photo-label strong{
+  font-size:clamp(22px,2vw,32px)!important;
+  font-weight:900!important;
+  line-height:1.12!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign>.mg-subpage-heading .mg-wix-bienestar-back{
+  position:absolute!important;
+  right:24px!important;
+  top:20px!important;
+  left:auto!important;
+  bottom:auto!important;
+  z-index:2!important;
+  min-height:42px!important;
+  margin:0!important;
+  padding:10px 13px!important;
+  background:#101d23dc!important;
+  color:#fff!important;
+  border:1px solid #a1b1b0!important;
+  border-radius:7px!important;
+  font-size:12px!important;
+  font-weight:780!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign .mg-wix-bienestar-strip{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-around!important;
+  flex-wrap:wrap!important;
+  gap:14px 24px!important;
+  width:100%!important;
+  margin:0 0 40px!important;
+  padding:19px 24px!important;
+  border-radius:0 0 16px 16px!important;
+  background:var(--mw-neon)!important;
+  color:#10212a!important;
+  font-size:12px!important;
+  font-weight:850!important;
+  letter-spacing:.8px!important;
+  text-align:center!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign .mg-wix-bienestar-strip strong{
+  font-size:15px!important;
+  font-weight:950!important;
+  letter-spacing:.1em!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign .mg-wix-bienestar-strip strong span{
+  color:#e84e6d!important;
+  font-size:17px!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign
+:is(.mallqui-focus-section,.mallqui-wellbeing-section){
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  padding:clamp(27px,3.5vw,48px)!important;
+  margin:0 0 30px!important;
+  border:0!important;
+  border-radius:18px!important;
+  background:#fff!important;
+  box-shadow:none!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign
+:is(.mallqui-focus-head,.mallqui-wellbeing-head){
+  display:flex!important;
+  align-items:end!important;
+  flex-direction:row!important;
+  justify-content:space-between!important;
+  gap:18px 34px!important;
+  flex-wrap:wrap!important;
+  margin:0 0 28px!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign
+:is(.mallqui-focus-head,.mallqui-wellbeing-head)>div{
+  flex:1 1 420px!important;
+  min-width:0!important;
+  width:auto!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign
+:is(.mallqui-focus-head,.mallqui-wellbeing-head) span{
+  display:block!important;
+  color:#cf395c!important;
+  font-weight:850!important;
+  font-size:11px!important;
+  letter-spacing:1.6px!important;
+  line-height:1.4!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign
+:is(.mallqui-focus-head,.mallqui-wellbeing-head) h2{
+  margin:8px 0 0!important;
+  color:var(--mw-ink)!important;
+  font-family:Impact,"Arial Narrow",Arial,sans-serif!important;
+  font-size:clamp(38px,4vw,60px)!important;
+  line-height:1.1!important;
+  font-weight:900!important;
+  letter-spacing:-.02em!important;
+  text-wrap:balance!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign
+:is(.mallqui-focus-head,.mallqui-wellbeing-head) h2 em{
+  font-style:normal!important;
+  color:#ed4c6c!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign
+:is(.mallqui-focus-head,.mallqui-wellbeing-head) p{
+  flex:0 1 340px!important;
+  margin:0!important;
+  color:var(--mw-muted)!important;
+  font-size:14px!important;
+  line-height:1.65!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign
+:is(.mallqui-focus-grid,.mallqui-wellbeing-grid){
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  align-items:stretch!important;
+  gap:19px!important;
+  width:100%!important;
+  min-width:0!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign
+:is(.mallqui-focus-grid,.mallqui-wellbeing-grid)>article{
+  position:relative!important;
+  box-sizing:border-box!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  min-width:0!important;
+  width:100%!important;
+  min-height:0!important;
+  height:auto!important;
+  margin:0!important;
+  padding:18px!important;
+  overflow:hidden!important;
+  border:0!important;
+  border-radius:14px!important;
+  background:#f0f7f6!important;
+  box-shadow:none!important;
+  color:var(--mw-ink)!important;
+  transition:transform .2s,box-shadow .2s!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign
+:is(.mallqui-focus-grid,.mallqui-wellbeing-grid)>article:is(:hover,:focus-visible){
+  transform:translateY(-3px)!important;
+  box-shadow:0 17px 40px rgba(25,58,65,.11)!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign .mallqui-focus-grid>.focus-action-card:first-child{
+  grid-column:span 2!important;
+  background:#e2f3f3!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign
+:is(.mallqui-focus-grid,.mallqui-wellbeing-grid) :is(.focus-index,.wellbeing-index){
+  display:block!important;
+  position:static!important;
+  flex:0 0 auto!important;
+  margin:0 0 14px!important;
+  padding:0!important;
+  color:#d83b5d!important;
+  font-size:12px!important;
+  line-height:1.2!important;
+  font-weight:900!important;
+  letter-spacing:1px!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign
+:is(.mallqui-focus-grid,.mallqui-wellbeing-grid)
+:is(.focus-icon.focus-photo,.wellbeing-icon.wellbeing-photo){
+  display:block!important;
+  position:relative!important;
+  flex:0 0 auto!important;
+  min-width:0!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-height:0!important;
+  max-height:none!important;
+  height:auto!important;
+  aspect-ratio:16/10!important;
+  margin:0 0 18px!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:10px!important;
+  overflow:hidden!important;
+  background:#183039!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign .mallqui-focus-grid>.focus-action-card:first-child .focus-icon.focus-photo{
+  aspect-ratio:16/6.7!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign
+:is(.mallqui-focus-grid,.mallqui-wellbeing-grid)
+:is(.focus-icon.focus-photo,.wellbeing-icon.wellbeing-photo)>img{
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  height:100%!important;
+  object-fit:cover!important;
+  border-radius:0!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign
+:is(.mallqui-focus-grid,.mallqui-wellbeing-grid)>article>small{
+  display:block!important;
+  min-height:0!important;
+  height:auto!important;
+  margin:0 0 7px!important;
+  color:#d94667!important;
+  font-size:11px!important;
+  font-weight:900!important;
+  letter-spacing:1.2px!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign
+:is(.mallqui-focus-grid,.mallqui-wellbeing-grid)>article>h3{
+  color:var(--mw-ink)!important;
+  font-family:Arial,sans-serif!important;
+  font-size:clamp(23px,2vw,29px)!important;
+  font-weight:900!important;
+  line-height:1.17!important;
+  margin:0 0 9px!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign
+:is(.mallqui-focus-grid,.mallqui-wellbeing-grid)>article>p{
+  flex:1 1 auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  margin:0 0 19px!important;
+  color:#4c656c!important;
+  font-size:14px!important;
+  line-height:1.65!important;
+  overflow:visible!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign .mallqui-focus-grid>.focus-action-card>.focus-card-action{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:15px!important;
+  flex:0 0 auto!important;
+  min-height:46px!important;
+  width:100%!important;
+  margin:auto 0 0!important;
+  padding:13px 0 0!important;
+  border-top:1px solid #aac5c7!important;
+  background:transparent!important;
+  color:#b93151!important;
+  font-weight:900!important;
+  font-size:13px!important;
+  line-height:1.3!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign .mallqui-focus-grid>.focus-action-card>.focus-card-action>b{
+  color:inherit!important;
+  font-size:20px!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign .mallqui-wellbeing-section{
+  background:#e6f3f3!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign .mallqui-wellbeing-head>b{
+  flex:0 1 auto!important;
+  max-width:100%!important;
+  margin:0!important;
+  padding:10px 15px!important;
+  background:#13212a!important;
+  border:0!important;
+  border-radius:4px!important;
+  color:#e8ff68!important;
+  font-size:11px!important;
+  line-height:1.5!important;
+  font-weight:850!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign .mallqui-wellbeing-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:17px!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign .mallqui-wellbeing-grid>article{
+  background:#fff!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign .mallqui-wellbeing-grid>article:first-child{
+  grid-column:1/-1!important;
+  display:grid!important;
+  grid-template-columns:minmax(0,42%) minmax(0,1fr)!important;
+  grid-template-rows:auto auto auto 1fr auto!important;
+  gap:0 28px!important;
+  padding:18px!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign
+.mallqui-wellbeing-grid>article:first-child>.wellbeing-icon.wellbeing-photo{
+  grid-column:1!important;
+  grid-row:1/6!important;
+  height:100%!important;
+  min-height:265px!important;
+  margin:0!important;
+  aspect-ratio:auto!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign
+.mallqui-wellbeing-grid>article:first-child>.wellbeing-index{grid-column:2;grid-row:1;align-self:start;}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign
+.mallqui-wellbeing-grid>article:first-child>small{grid-column:2;grid-row:2;}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign
+.mallqui-wellbeing-grid>article:first-child>h3{grid-column:2;grid-row:3;}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign
+.mallqui-wellbeing-grid>article:first-child>p{grid-column:2;grid-row:4;}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign
+.mallqui-wellbeing-grid>article:first-child>button{grid-column:2;grid-row:5;}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign
+.mallqui-wellbeing-grid>article>button{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  width:100%!important;
+  min-height:48px!important;
+  flex:0 0 auto!important;
+  margin:auto 0 0!important;
+  padding:11px 15px!important;
+  background:#13212a!important;
+  color:#fff!important;
+  border:1px solid #13212a!important;
+  border-radius:6px!important;
+  font-size:13px!important;
+  font-weight:850!important;
+  line-height:1.35!important;
+  text-align:left!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign
+.mallqui-wellbeing-grid>article>button:hover{
+  background:#263b43!important;
+  border-color:#263b43!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign
+.mallqui-wellbeing-grid>article>button span{
+  color:#e8ff68!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign .mallqui-wellbeing-note{
+  margin:25px 0 0!important;
+  padding:22px 24px!important;
+  border:0!important;
+  border-left:4px solid #fa5d79!important;
+  border-radius:7px!important;
+  background:#15272e!important;
+  color:#fff!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign .mallqui-wellbeing-note>span{
+  color:#ff9cb0!important;
+  font-size:11px!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign .mallqui-wellbeing-note>p{
+  color:#d8e2e4!important;
+  line-height:1.7!important;
+  font-size:13px!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign .mallqui-wellbeing-note b{
+  color:#fff!important;
+}
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign a:focus-visible,
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign button:focus-visible,
+.member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign [role=button]:focus-visible{
+  outline:3px solid #fa5d79!important;
+  outline-offset:3px!important;
+}
+@media(max-width:1100px){
+  .member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign>.mg-subpage-heading{
+    grid-template-columns:1fr 1fr!important;
+  }
+  .member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign>.mg-subpage-heading h1{
+    font-size:clamp(44px,6vw,72px)!important;
+  }
+  .member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign
+  :is(.mallqui-focus-grid,.mallqui-wellbeing-grid){
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+}
+@media(max-width:780px){
+  .member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign{
+    padding:14px!important;
+  }
+  .member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign>.mg-subpage-heading{
+    display:flex!important;
+    flex-direction:column-reverse!important;
+    min-height:0!important;
+    border-radius:14px 14px 0 0!important;
+  }
+  .member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign .mg-wix-bienestar-visual{
+    min-height:250px!important;
+    width:100%!important;
+  }
+  .member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign>.mg-subpage-heading>.mg-wix-bienestar-copy{
+    padding:28px 23px 32px!important;
+  }
+  .member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign>.mg-subpage-heading h1{
+    font-size:clamp(45px,11vw,78px)!important;
+  }
+  .member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign .mg-wix-bienestar-strip{
+    margin-bottom:20px!important;
+    padding:15px!important;
+    font-size:10px!important;
+    gap:10px!important;
+  }
+  .member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign
+  :is(.mallqui-focus-section,.mallqui-wellbeing-section){
+    padding:27px 18px!important;
+    margin-bottom:18px!important;
+  }
+  .member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign
+  :is(.mallqui-focus-head,.mallqui-wellbeing-head){
+    align-items:flex-start!important;
+    flex-direction:column!important;
+  }
+  .member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign
+  :is(.mallqui-focus-head,.mallqui-wellbeing-head)>div{
+    flex:0 1 auto!important;
+    width:100%!important;
+  }
+  .member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign
+  :is(.mallqui-focus-head,.mallqui-wellbeing-head) p{
+    flex:0 1 auto!important;
+    max-width:100%!important;
+    width:100%!important;
+  }
+  .member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign
+  :is(.mallqui-focus-grid,.mallqui-wellbeing-grid){
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:14px!important;
+  }
+  .member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign .mallqui-focus-grid>.focus-action-card:first-child,
+  .member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign .mallqui-wellbeing-grid>article:first-child{
+    grid-column:auto!important;
+  }
+  .member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign .mallqui-wellbeing-grid>article:first-child{
+    display:flex!important;
+    flex-direction:column!important;
+    gap:0!important;
+  }
+  .member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign
+  .mallqui-wellbeing-grid>article:first-child>.wellbeing-icon.wellbeing-photo{
+    order:0!important;
+    height:auto!important;
+    min-height:0!important;
+    aspect-ratio:16/10!important;
+    margin:0 0 18px!important;
+  }
+  .member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign
+  .mallqui-focus-grid>.focus-action-card:first-child .focus-icon.focus-photo{
+    aspect-ratio:16/10!important;
+  }
+  .member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign
+  :is(.mallqui-focus-head,.mallqui-wellbeing-head) h2{
+    font-size:clamp(34px,9vw,54px)!important;
+  }
+}
+@media(max-width:430px){
+  .member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign{
+    padding:10px!important;
+  }
+  .member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign .mg-wix-bienestar-visual{
+    min-height:220px!important;
+  }
+  .member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign .mg-wix-bienestar-actions{
+    display:flex!important;
+    flex-direction:column!important;
+    gap:10px!important;
+  }
+  .member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign .mg-wix-bienestar-actions :is(button,a){
+    width:100%!important;
+  }
+  .member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign .mg-wix-bienestar-proof{
+    gap:13px!important;
+  }
+  .member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign
+  :is(.mallqui-focus-section,.mallqui-wellbeing-section){padding:22px 14px!important}
+  .member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign
+  :is(.mallqui-focus-grid,.mallqui-wellbeing-grid)>article{
+    padding:14px!important;
+  }
+  .member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign
+  :is(.mallqui-focus-grid,.mallqui-wellbeing-grid)>article>h3{
+    font-size:24px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .member-page.mg-black-interiors .member-wellbeing-page.mg-wix-redesign *{
+    scroll-behavior:auto!important;
+    transition:none!important;
+    animation:none!important;
+  }
+}

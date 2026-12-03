@@ -21,7 +21,7 @@ import {
   selector: 'app-usuario',
   standalone: true,
   imports: [CommonModule, FormsModule, ClienteExperienciaComponent, ClienteHerramientasComponent, PedidosClienteComponent],
-  styleUrls: ['../mallqui-member.css', '../ui-readable.css', './usuario-productos.css', './usuario-clases.css', './usuario-perfil.css', './usuario-ux-claro.css', './usuario-ux-final.css', './usuario-ux-compacto.css', './usuario-rojo-ux.css', './usuario-paleta-carbon.css', './usuario-entrenamiento-profesional.css', './usuario-experiencia-final.css', './usuario-rutinas-claro.css', './usuario-interiores-premium.css', './usuario-wix-refinado.css', './usuario-wix-flujos.css', './usuario-entrenar-rutinas-clases.css', './usuario-wix-cuenta-avisos.css', './usuario-wix-flujo-premium.css'],
+  styleUrls: ['../mallqui-member.css', '../ui-readable.css', './usuario-productos.css', './usuario-clases.css', './usuario-perfil.css', './usuario-ux-claro.css', './usuario-ux-final.css', './usuario-ux-compacto.css', './usuario-rojo-ux.css', './usuario-paleta-carbon.css', './usuario-entrenamiento-profesional.css', './usuario-experiencia-final.css', './usuario-rutinas-claro.css', './usuario-interiores-premium.css', './usuario-wix-refinado.css', './usuario-wix-flujos.css', './usuario-entrenar-rutinas-clases.css', './usuario-wix-cuenta-avisos.css', './usuario-wix-flujo-premium.css', './usuario-wix-bienestar-rediseno.css'],
   encapsulation: ViewEncapsulation.None,
   template: `
     <div class="member-page" [class.wix-reference-interior]="['productos','pagos','soporte','calendario'].includes(moduloActivo)" [class.mg-six-help]="moduloActivo==='soporte'" [class.mg-six-notices]="moduloActivo==='avisos'" [class.mg-six-profile]="moduloActivo==='perfil'" [class.mg-black-interiors]="moduloActivo!=='inicio'" data-ui-version="plomo-mallqui-20261202-r2">
@@ -731,13 +731,39 @@ import {
 
         </section>
 
-        <section *ngIf="moduloActivo==='bienestar'" class="member-wellbeing-page member-enter-up" aria-label="Bienestar y entrenamiento">
-          <header class="mg-subpage-heading"><div><small>GUÍA · MALLQUI GYM</small><h1>Consejos para entrenar</h1><p>Información y enfoques de actividad física. Para empezar una rutina, utiliza Entrenar.</p></div><button type="button" (click)="abrirModulo('inicio')">Volver al inicio</button></header>
-          <section class="mallqui-focus-section">
+        <section *ngIf="moduloActivo==='bienestar'" class="member-wellbeing-page mg-wix-redesign member-enter-up" aria-label="Bienestar y entrenamiento">
+          <header class="mg-subpage-heading" aria-labelledby="mg-wix-bienestar-titulo">
+            <div class="mg-wix-bienestar-copy">
+              <span class="mg-wix-bienestar-eyebrow"><i aria-hidden="true"></i> ENTRENAMIENTO PERSONAL · MALLQUI GYM</span>
+              <h1 id="mg-wix-bienestar-titulo">ENTRENA A TU <em>RITMO.</em></h1>
+              <p>Muévete con propósito. Encuentra el enfoque que mejor se adapte a ti y comienza tu entrenamiento acompañado por Mallqui Gym.</p>
+              <div class="mg-wix-bienestar-actions">
+                <button type="button" class="mg-wix-bienestar-start" (click)="abrirModulo('casa')">Empezar a entrenar <span aria-hidden="true">↗</span></button>
+                <a href="#mg-wix-bienestar-enfoques">Explorar los enfoques <span aria-hidden="true">↓</span></a>
+              </div>
+              <div class="mg-wix-bienestar-proof">
+                <strong>05 <span>enfoques</span></strong>
+                <span class="mg-wix-bienestar-rule" aria-hidden="true"></span>
+                <p>Cardio, fuerza, acondicionamiento y movimiento adaptado a tu objetivo.</p>
+              </div>
+            </div>
+            <div class="mg-wix-bienestar-visual">
+              <img src="assets/mallqui/mallqui-hero-interior-4k.webp" alt="Interior real de Mallqui Gym con máquinas de entrenamiento" fetchpriority="high">
+              <div class="mg-wix-bienestar-photo-label"><small>PUCALLPA · PERÚ</small><strong>Tu progreso comienza aquí.</strong></div>
+              <button type="button" class="mg-wix-bienestar-back" (click)="abrirModulo('inicio')">← Volver al inicio</button>
+            </div>
+          </header>
+          <div class="mg-wix-bienestar-strip" aria-label="Orientación del gimnasio">
+            <strong>MALLQUI GYM <span aria-hidden="true">✳</span></strong>
+            <span>ENTRENA MEJOR</span>
+            <span>PROGRESA A TU RITMO</span>
+            <span>ENCUENTRA TU OBJETIVO</span>
+          </div>
+          <section class="mallqui-focus-section" id="mg-wix-bienestar-enfoques">
             <div class="mallqui-focus-head">
               <div>
                 <span>ENFOQUES DE ENTRENAMIENTO</span>
-                <h2>Entrena según tu objetivo.</h2>
+                <h2>Tu entrenamiento, <em>tu objetivo.</em></h2>
               </div>
               <p>Opciones de entrenamiento que Mallqui Gym puede trabajar contigo según tu rutina y la orientación del personal.</p>
             </div>
@@ -810,7 +836,7 @@ import {
             <div class="mallqui-wellbeing-head">
               <div>
                 <span>ACTIVIDAD FÍSICA Y BIENESTAR</span>
-                <h2>Muévete hoy para cuidar tu salud.</h2>
+                <h2>Movimiento que <em>transforma.</em></h2>
                 <p>Referencia informativa basada en el material del gimnasio sobre sedentarismo y actividad física.</p>
               </div>
               <b>MENOS SEDENTARISMO · MÁS MOVIMIENTO</b>
