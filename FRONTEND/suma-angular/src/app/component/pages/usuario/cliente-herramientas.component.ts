@@ -89,22 +89,31 @@ import { normalizeStatus, parseLocalDate, safeTime } from './portal-cliente-qual
       <div class="tools-foot"><span>Último pago: {{ultimoPagoCompletadoHerramienta() ? fechaCorta(ultimoPagoCompletadoHerramienta().fecha_pago) : 'Sin pagos completados'}}</span></div>
     </section>
 
-    <section class="client-tools" *ngIf="modulo==='perfil'" data-capability-group="141-150">
-      <div class="tools-head"><div><span>RESUMEN DE CUENTA</span><h2>Tu información de usuario</h2></div><b>{{porcentajePerfil()}}% completo</b></div>
-      <div class="profile-progress"><i [style.width.%]="porcentajePerfil()"></i></div>
-      <p class="missing" *ngIf="camposFaltantesPerfil().length">Falta completar: {{camposFaltantesPerfil().join(', ')}}</p>
-      <p class="missing ok" *ngIf="!camposFaltantesPerfil().length">Tus datos principales están completos.</p>
-      <div class="profile-copy-grid">
-        <button type="button" (click)="copiarDni()"><small>DNI</small><b>{{perfil?.dni || '-'}}</b><span>Copiar</span></button>
-        <button type="button" (click)="copiarCorreo()"><small>CORREO</small><b>{{perfil?.correo || '-'}}</b><span>Copiar</span></button>
-        <button type="button" (click)="copiarTelefono()"><small>TELÉFONO</small><b>{{perfil?.telefono || '-'}}</b><span>Copiar</span></button>
-        <button type="button" (click)="copiarDireccion()"><small>DIRECCIÓN</small><b>{{perfil?.direccion || '-'}}</b><span>Copiar</span></button>
+    <section class="client-tools mg-profile-share-tools" *ngIf="modulo==='perfil'" data-capability-group="141-150">
+      <div class="tools-head">
+        <div>
+          <span>OPCIONES DE TU CUENTA</span>
+          <h2>Comparte tus datos cuando los necesites</h2>
+          <p class="mg-tools-description">Aquí puedes copiar o descargar la información guardada en tu perfil. No se modifica ningún dato.</p>
+        </div>
       </div>
-      <div class="tools-kpis">
-        <article><small>MEMBRESÍA</small><b>{{estadoMembresiaHerramienta()}}</b></article>
-        <article><small>DÍAS RESTANTES</small><b>{{diasRestantesMembresiaHerramienta()}}</b></article>
+      <div class="mg-profile-share-actions">
+        <button type="button" class="mg-share-primary" (click)="copiarResumenCuenta()">Copiar resumen <span aria-hidden="true">↗</span></button>
+        <button type="button" class="mg-share-secondary" (click)="exportarResumenCuenta()">Exportar resumen <span aria-hidden="true">↓</span></button>
       </div>
-      <div class="tools-foot"><button type="button" (click)="copiarResumenCuenta()">Copiar resumen</button><button type="button" (click)="exportarResumenCuenta()">Exportar resumen</button></div>
+      <details class="mg-profile-share-details">
+        <summary>
+          <span>Copiar un dato específico</span>
+          <span aria-hidden="true">⌄</span>
+        </summary>
+        <div class="profile-copy-grid">
+          <button type="button" (click)="copiarDni()" [disabled]="!perfil?.dni"><small>DNI</small><b>{{perfil?.dni || 'No registrado'}}</b><span>Copiar DNI →</span></button>
+          <button type="button" (click)="copiarCorreo()" [disabled]="!perfil?.correo"><small>CORREO</small><b>{{perfil?.correo || 'No registrado'}}</b><span>Copiar correo →</span></button>
+          <button type="button" (click)="copiarTelefono()" [disabled]="!perfil?.telefono"><small>TELÉFONO</small><b>{{perfil?.telefono || 'No registrado'}}</b><span>Copiar teléfono →</span></button>
+          <button type="button" (click)="copiarDireccion()" [disabled]="!perfil?.direccion"><small>DIRECCIÓN</small><b>{{perfil?.direccion || 'No registrada'}}</b><span>Copiar dirección →</span></button>
+        </div>
+      </details>
+      <p class="mg-profile-share-hint">Para actualizar tu información, utiliza el formulario «Actualizar información» de arriba y guarda los cambios.</p>
     </section>
   `,
 
