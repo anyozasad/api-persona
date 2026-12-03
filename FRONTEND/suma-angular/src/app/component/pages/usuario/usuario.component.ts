@@ -116,7 +116,8 @@ import {
         </aside>
       </div>
 
-      <main class="member-main" *ngIf="!cargando || moduloActivo==='inicio'; else cargandoTpl">
+      <main class="member-main" *ngIf="!cargando || moduloActivo==='inicio' || moduloActivo==='bienestar'; else cargandoTpl">
+        <div *ngIf="sinConexion" class="mg-offline-notice" role="status"><strong>Modo sin internet</strong><span>Los consejos y fotos previamente descargados siguen disponibles. Reservas, pagos y cambios de cuenta requieren conexión a Laravel y MySQL.</span></div>
         <div *ngIf="error" class="member-toast member-toast-error" role="alert"><span aria-hidden="true">!</span><b>{{error}}</b></div>
         <div *ngIf="modulosConError.length" class="member-toast member-toast-error member-sync-banner" role="alert">
           <span class="member-sync-symbol" aria-hidden="true">!</span>
@@ -2624,6 +2625,9 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   saliendo=false;
   apiConectada=false;
   dbConectada=false;
+  sinConexion = typeof navigator !== 'undefined' && !navigator.onLine;
+  private alDesconectar = () => { this.sinConexion = true; };
+  private alReconectar = () => { this.sinConexion = false; this.sincronizarPortalAutomatico(); };
   dbOperativa=false;
   dbMotor='MySQL';
   resumen:any=null; perfil:any={}; membresiaActual:any=null; membresiaProxima:any=null; historialMembresias:any[]=[]; membresiasDisponibles:any[]=[]; gymInfo:any={};
@@ -2731,6 +2735,9 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   ){}
 
   ngOnInit():void{
+    this.sinConexion = !navigator.onLine;
+    window.addEventListener('offline', this.alDesconectar);
+    window.addEventListener('online', this.alReconectar);
     // El perfil almacenado en MySQL es la fuente de verdad. Nunca mostrar
     // preferencias de otra cuenta guardadas en el mismo navegador.
     this.enfoqueInicioSeleccionado='Cardiovascular';
@@ -2763,6 +2770,8 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     this.iniciarSincronizacionAutomatica();
   }
   ngOnDestroy():void{
+    window.removeEventListener('offline', this.alDesconectar);
+    window.removeEventListener('online', this.alReconectar);
     this.portalCarga?.unsubscribe();
     this.navegacionPortal?.unsubscribe();
     this.detenerTimerCasa();
@@ -2780,7 +2789,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   }
 
   sincronizarPortalAutomatico():void{
-    if(document.hidden || this.cargando || this.actualizandoModulo || this.sesionCasaActiva || this.consultaPortalEnCurso)return;
+    if(this.sinConexion || !navigator.onLine || document.hidden || this.cargando || this.actualizandoModulo || this.sesionCasaActiva || this.consultaPortalEnCurso)return;
     this.consultaPortalEnCurso=true;
     this.api.cargarPortalCliente().subscribe({
       next:r=>{
