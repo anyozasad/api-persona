@@ -735,7 +735,7 @@ import {
           <header class="mg-subpage-heading" aria-labelledby="mg-wix-bienestar-titulo">
             <div class="mg-wix-bienestar-copy">
               <span class="mg-wix-bienestar-eyebrow"><i aria-hidden="true"></i> ENTRENAMIENTO PERSONAL · MALLQUI GYM</span>
-              <h1 id="mg-wix-bienestar-titulo">ENTRENA A TU <em>RITMO.</em></h1>
+              <h1 id="mg-wix-bienestar-titulo">CONSEJOS PARA <em>ENTRENAR.</em></h1>
               <p>Muévete con propósito. Encuentra el enfoque que mejor se adapte a ti y comienza tu entrenamiento acompañado por Mallqui Gym.</p>
               <div class="mg-wix-bienestar-actions">
                 <button type="button" class="mg-wix-bienestar-start" (click)="abrirModulo('casa')">Empezar a entrenar <span aria-hidden="true">↗</span></button>
