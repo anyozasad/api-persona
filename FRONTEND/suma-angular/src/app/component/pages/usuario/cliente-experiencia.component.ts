@@ -1043,16 +1043,16 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
 
     /* UX Mallqui Gym · Ayuda del socio: único acento rojo, contenido primero. */
     .support-center-v2{
-      --support-lime:#F0445E!important;--support-line:#633543!important;
-      --support-ink:#231117!important;--support-card:#211920!important;
+      --support-lime:#F0445E!important;--support-line:#53616a!important;
+      --support-ink:#11191d!important;--support-card:#242e33!important;
       display:grid!important;gap:18px!important;background:transparent!important;
       color:#f8f5f7!important;
     }
     .support-center-v2 .support-quick-help,
     .support-center-v2 .support-compose-card,
     .support-center-v2 .support-tracking-card{
-      background:linear-gradient(140deg,#201b22,#19191f)!important;
-      border:1px solid #603742!important;border-radius:16px!important;
+      background:linear-gradient(140deg,#273237,#1c272d)!important;
+      border:1px solid #55666c!important;border-radius:16px!important;
       box-shadow:none!important;min-width:0!important;
     }
     .support-center-v2 .support-quick-help{padding:24px!important}
@@ -1129,7 +1129,7 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
     .support-center-v2 .support-form-v2>button>span,
     .support-center-v2 .support-form-v2>button>b{color:#251319!important}
     .support-center-v2 .support-list-v2>article{
-      background:#282028!important;border:1px solid #61404a!important;
+      background:#293338!important;border:1px solid #55666c!important;
       border-radius:11px!important;
     }
     .support-center-v2 .support-list-v2>article>p{
