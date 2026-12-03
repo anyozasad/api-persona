@@ -119,3 +119,37 @@
   .admin-shell.admin-home-redesign .mg-membership-search-input{flex-basis:100%;}
   .admin-shell.admin-home-redesign .mg-membership-search-count{margin-left:0;}
 }
+
+/* Reservas: contador legible; corrige altura fija heredada del estilo general.
+   Evita que “11 reservas” desborde el fondo verde de 32 px. */
+.admin-shell.admin-home-redesign .mg-current-workspace
+.mg-reservas-ui .management-heading > .mg-reserva-total {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 auto !important;
+  width: max-content !important;
+  min-width: max-content !important;
+  max-width: 100% !important;
+  height: auto !important;
+  min-height: 36px !important;
+  box-sizing: border-box !important;
+  padding: 8px 14px !important;
+  border-radius: 999px !important;
+  font-size: 13px !important;
+  font-weight: 750 !important;
+  line-height: 1.3 !important;
+  letter-spacing: 0 !important;
+  white-space: nowrap !important;
+  background: #edf7d5 !important;
+  color: #29411d !important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace
+.mg-reservas-ui .management-heading:has(> .mg-reserva-total) {
+  flex-wrap: wrap !important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace
+.mg-reservas-ui .management-heading:has(> .mg-reserva-total) > div {
+  min-width: 0 !important;
+  flex: 1 1 230px !important;
+}
