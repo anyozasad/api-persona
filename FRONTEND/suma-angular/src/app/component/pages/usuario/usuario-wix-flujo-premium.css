@@ -429,3 +429,494 @@
     transition:none!important;transform:none!important;
   }
 }
+
+
+/* =============================================================
+ MALLQUI GYM · INTERIORES WIX / DISEÑO DE VERDAD
+ 1. HERO EDITORIAL A ANCHO COMPLETO: sin mini foto de adorno
+ 2. SOLO UNA ACCIÓN PRINCIPAL EN CADA ESTADO
+ 3. SOPORTE CON HISTORIAL Y ESTADOS LEGIBLES
+ ============================================================= */
+
+/* Entrenar: composición fotográfica a ancho completo. */
+.member-page.mg-black-interiors .module-training-v34 .mg-focus-train{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  background:#111b1f!important;border:1px solid #34434b!important;
+  border-radius:5px!important;box-shadow:none!important;
+}
+.member-page.mg-black-interiors .module-training-v34 .mg-focus-train-body{
+  position:relative!important;display:flex!important;align-items:center!important;
+  min-height:375px!important;
+  padding:clamp(35px,5.4vw,78px)!important;
+  background:
+    linear-gradient(95deg,rgba(6,13,17,.99) 0%,rgba(7,15,19,.95) 36%,
+                   rgba(9,18,22,.67) 64%,rgba(8,16,20,.28) 100%),
+    url('/assets/mallqui/mallqui-referencia-gym-equipos-4k.webp') right 48% / cover no-repeat!important;
+}
+.member-page.mg-black-interiors .module-training-v34 .mg-focus-train-copy{
+  position:relative!important;z-index:1!important;
+  width:min(100%,810px)!important;max-width:810px!important;
+  align-self:center!important;
+}
+.member-page.mg-black-interiors .module-training-v34 .mg-focus-train-copy .mg-focus-kicker{
+  display:inline-flex!important;align-items:center!important;
+  color:#ff93a5!important;letter-spacing:2.1px!important;
+  font-size:11px!important;font-weight:850!important;
+  line-height:1.5!important;
+}
+.member-page.mg-black-interiors .module-training-v34 .mg-focus-phase{
+  display:inline-flex!important;align-items:center!important;
+  margin:13px 0 12px!important;padding:8px 12px!important;
+  background:rgba(41,37,34,.92)!important;border:1px solid #aa8164!important;
+  border-radius:4px!important;font-size:12px!important;
+  box-shadow:none!important;
+}
+.member-page.mg-black-interiors .module-training-v34 .mg-focus-train h1{
+  color:#fff!important;max-width:750px!important;
+  font-size:clamp(39px,4.6vw,67px)!important;
+  font-weight:900!important;line-height:1.045!important;
+  letter-spacing:-2.1px!important;
+  margin:10px 0 18px!important;text-wrap:balance!important;
+  text-shadow:0 2px 16px #00000045!important;
+}
+.member-page.mg-black-interiors .module-training-v34 .mg-focus-train-copy p{
+  max-width:655px!important;color:#e0e6e7!important;
+  font-size:clamp(14px,1.15vw,16px)!important;
+  line-height:1.65!important;margin-bottom:22px!important;
+}
+.member-page.mg-black-interiors .module-training-v34 .mg-focus-train-visual{
+  display:none!important;/* Fotografía integrada como banner; no repetida */
+}
+.member-page.mg-black-interiors .module-training-v34 .mg-focus-train-cta{
+  display:flex!important;align-items:center!important;flex-wrap:wrap!important;
+  gap:11px!important;
+}
+.member-page.mg-black-interiors .module-training-v34 .mg-focus-primary,
+.member-page.mg-black-interiors .mg-routines-page .mg-focus-primary{
+  min-height:51px!important;padding:14px 24px!important;
+  background:#ff5e7b!important;border:1px solid #ff8399!important;
+  border-radius:4px!important;color:#131c20!important;
+  font-size:14px!important;font-weight:850!important;
+  box-shadow:0 11px 22px #00000020!important;
+  transform:none!important;
+}
+.member-page.mg-black-interiors .module-training-v34 .mg-focus-primary:hover:not(:disabled),
+.member-page.mg-black-interiors .mg-routines-page .mg-focus-primary:hover:not(:disabled){
+  background:#ff8096!important;border-color:#ffb6c5!important;
+}
+.member-page.mg-black-interiors .module-training-v34 .mg-focus-text-button{
+  min-height:50px!important;padding:12px 20px!important;
+  color:#fff!important;border:1px solid #85949c!important;
+  background:rgba(15,28,35,.83)!important;border-radius:4px!important;
+  font-size:13px!important;
+}
+.member-page.mg-black-interiors .module-training-v34 .mg-focus-train-progress{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  background:#142126!important;border-top:1px solid #43555b!important;
+}
+.member-page.mg-black-interiors .module-training-v34 .mg-focus-stage{
+  grid-template-columns:38px minmax(0,1fr) auto!important;
+  min-height:104px!important;gap:12px!important;
+  padding:18px clamp(15px,2vw,29px)!important;
+  border-right:1px solid #384b52!important;
+}
+.member-page.mg-black-interiors .module-training-v34 .mg-focus-stage>span:first-child{
+  width:36px!important;height:36px!important;font-size:14px!important;
+  font-weight:900!important;
+}
+.member-page.mg-black-interiors .module-training-v34 .mg-focus-stage>div strong{
+  font-size:15px!important;color:#fff!important;
+}
+.member-page.mg-black-interiors .module-training-v34 .mg-focus-stage>div small{
+  margin-top:5px!important;line-height:1.45!important;
+  font-size:12px!important;color:#bfcdd2!important;
+}
+.member-page.mg-black-interiors .module-training-v34 .mg-focus-stage-state{
+  display:inline-block!important;justify-self:end!important;
+  padding:7px 10px!important;border-radius:4px!important;
+  border:1px solid #53666e!important;
+  background:#203039!important;color:#d1dce0!important;
+  font-size:11px!important;font-weight:700!important;white-space:nowrap!important;
+}
+.member-page.mg-black-interiors .module-training-v34 .mg-focus-stage.is-done .mg-focus-stage-state{
+  color:#b9efd7!important;border-color:#376d58!important;
+  background:#183d30!important;
+}
+.member-page.mg-black-interiors .module-training-v34 .mg-train-more{
+  margin:15px 0 0!important;overflow:hidden!important;
+  border:1px solid #35474d!important;border-radius:5px!important;
+  background:#121e24!important;
+}
+.member-page.mg-black-interiors .module-training-v34 .mg-train-more>summary{
+  display:flex!important;justify-content:space-between!important;align-items:center!important;
+  padding:16px 22px!important;cursor:pointer!important;
+  color:#e8eff1!important;font-size:13px!important;font-weight:780!important;
+  list-style:none!important;min-height:53px!important;
+}
+.member-page.mg-black-interiors .module-training-v34 .mg-train-more>summary:hover{
+  background:#1c2b31!important;
+}
+.member-page.mg-black-interiors .module-training-v34 .mg-train-more>summary::-webkit-details-marker{
+  display:none!important;
+}
+.member-page.mg-black-interiors .module-training-v34 .mg-train-more[open]>summary{
+  border-bottom:1px solid #3c4f57!important;
+}
+.member-page.mg-black-interiors .module-training-v34 .mg-train-more[open]>summary span{
+  transform:rotate(180deg)!important;
+}
+.member-page.mg-black-interiors .module-training-v34 .mg-train-more .mg-training-quicklinks{
+  padding:18px!important;margin:0!important;
+  border:0!important;background:#111e24!important;
+  display:flex!important;flex-wrap:wrap!important;gap:11px!important;
+}
+.member-page.mg-black-interiors .module-training-v34 .mg-train-more .mg-training-quicklinks>button{
+  min-height:44px!important;flex:0 1 auto!important;
+  padding:10px 15px!important;background:#23343c!important;color:#fff!important;
+  border:1px solid #4d6470!important;border-radius:4px!important;
+}
+
+/* Rutinas: banner con el estado integrado en un lateral claro. */
+.member-page.mg-black-interiors .mg-routines-page .mg-focus-routine-hero{
+  min-height:345px!important;
+  border:1px solid #3c4c53!important;border-radius:5px!important;
+  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(290px,.85fr)!important;
+  gap:clamp(15px,2.2vw,40px)!important;align-items:center!important;
+  padding:clamp(24px,4vw,55px)!important;
+  background:
+    linear-gradient(100deg,rgba(5,11,16,.97),rgba(6,14,20,.81) 47%,
+                       rgba(5,13,19,.4) 100%),
+    url('/assets/mallqui/mallqui-hero-interior-4k.webp') center/cover no-repeat!important;
+  box-shadow:none!important;
+}
+.member-page.mg-black-interiors .mg-routines-page .mg-focus-routine-heading h1{
+  font-size:clamp(35px,3.65vw,53px)!important;
+  line-height:1.07!important;font-weight:900!important;
+  letter-spacing:-1.8px!important;margin:16px 0!important;
+  text-shadow:0 2px 15px #00000035!important;
+}
+.member-page.mg-black-interiors .mg-routines-page .mg-focus-routine-heading p{
+  font-size:14px!important;line-height:1.65!important;
+  max-width:530px!important;color:#d3dee1!important;
+}
+.member-page.mg-black-interiors .mg-routines-page .mg-focus-routine-inline span{
+  background:rgba(20,37,45,.91)!important;border:1px solid #4f6b77!important;
+  border-radius:4px!important;color:#e8f0f1!important;
+}
+.member-page.mg-black-interiors .mg-routines-page .mg-focus-routine-status{
+  background:rgba(13,24,29,.95)!important;border:1px solid #51616a!important;
+  border-radius:5px!important;box-shadow:none!important;
+  padding:clamp(23px,2.7vw,34px)!important;min-width:0!important;
+}
+.member-page.mg-black-interiors .mg-routines-page .mg-focus-routine-status h2{
+  color:#fff!important;font-size:clamp(24px,2.25vw,31px)!important;
+  line-height:1.19!important;font-weight:890!important;
+  letter-spacing:-.7px!important;
+}
+.member-page.mg-black-interiors .mg-routines-page .mg-focus-routine-status p{
+  color:#cbd9dc!important;font-size:13px!important;
+}
+.member-page.mg-black-interiors .mg-routines-page .mg-focus-minor{
+  min-height:49px!important;
+  background:#203138!important;border:1px solid #627580!important;
+  border-radius:4px!important;color:#d8e7ea!important;
+}
+.member-page.mg-black-interiors .mg-routines-page .mg-routine-history{
+  margin-top:17px!important;background:#14252c!important;
+  border:1px solid #43545d!important;border-radius:5px!important;
+}
+.member-page.mg-black-interiors .mg-routines-page .mg-routine-history>summary{
+  background:#172a32!important;padding:21px 26px!important;
+}
+.member-page.mg-black-interiors .mg-routines-page .mg-routine-history>summary:hover{
+  background:#1e353f!important;
+}
+
+/* Clases: banner fotográfico, catálogo sin cuadros inflados. */
+.member-page.mg-black-interiors .classes-live-page .classes-live-head{
+  min-height:330px!important;
+  display:flex!important;align-items:center!important;
+  background:
+    linear-gradient(95deg,rgba(4,11,16,.97),rgba(5,12,18,.89) 35%,rgba(5,12,18,.43) 100%),
+    url('/assets/mallqui/mallqui-hero-interior-4k.webp') center/cover no-repeat!important;
+  border:1px solid #3f5159!important;border-radius:5px!important;
+  box-shadow:none!important;
+}
+.member-page.mg-black-interiors .classes-live-page .classes-live-head .classes-live-copy{
+  max-width:775px!important;
+  padding:clamp(28px,4.2vw,55px)!important;
+  background:transparent!important;
+}
+.member-page.mg-black-interiors .classes-live-page .classes-live-head h1{
+  color:#fff!important;font-size:clamp(39px,4vw,58px)!important;
+  font-weight:900!important;letter-spacing:-1.9px!important;
+  margin:14px 0!important;line-height:1.07!important;
+}
+.member-page.mg-black-interiors .classes-live-page .classes-live-head p{
+  color:#e2e8e9!important;max-width:640px!important;
+  font-size:15px!important;line-height:1.6!important;
+}
+.member-page.mg-black-interiors .classes-live-page .classes-live-actions button{
+  min-height:47px!important;padding:12px 19px!important;
+  border-radius:4px!important;font-size:13px!important;
+}
+.member-page.mg-black-interiors .classes-live-page .mg-class-finder{
+  grid-template-columns:minmax(160px,.7fr) minmax(250px,1.4fr) auto!important;
+  border-radius:5px!important;min-height:86px!important;
+  background:#19292f!important;border:1px solid #415159!important;
+}
+.member-page.mg-black-interiors .classes-live-page .mg-class-finder>label>input,
+.member-page.mg-black-interiors .classes-live-page .mg-class-more summary{
+  border-radius:4px!important;
+}
+.member-page.mg-black-interiors .classes-live-page .classes-live-grid .classes-live-card{
+  min-height:340px!important;background:#182a31!important;
+  border:1px solid #42545c!important;border-radius:5px!important;
+  box-shadow:none!important;
+}
+.member-page.mg-black-interiors .classes-live-page .classes-live-grid .classes-live-card:hover{
+  box-shadow:0 11px 28px #00000029!important;
+  border-color:#ff718b!important;transform:translateY(-2px)!important;
+}
+.member-page.mg-black-interiors .classes-live-page .classes-live-grid .classes-live-card .mg-focus-class-glyph{
+  background:#3a2934!important;border-color:#755364!important;
+  border-radius:4px!important;color:#ff8ca1!important;
+}
+.member-page.mg-black-interiors .classes-live-page .classes-live-card .classes-live-date>div{
+  background:#202f36!important;border-radius:4px!important;
+}
+
+/* Ayuda: misma identidad y organización; conservar mensajes y respuestas reales. */
+.member-page.mg-black-interiors.mg-six-help app-cliente-experiencia .support-center-v2{
+  --support-lime:#ff6581!important;
+  --support-line:#435660!important;
+  --support-card:#15242b!important;
+  background:#080f13!important;color:#f8f9fa!important;
+  gap:20px!important;max-width:1420px!important;
+  padding:clamp(18px,2.5vw,34px)!important;margin:0 auto!important;
+}
+.member-page.mg-black-interiors.mg-six-help app-cliente-experiencia .wix-support-intro{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  min-height:300px!important;gap:24px!important;
+  padding:clamp(30px,4.3vw,58px)!important;
+  border:1px solid #43545b!important;border-radius:5px!important;
+  background:linear-gradient(95deg,rgba(6,12,17,.97),rgba(7,15,20,.81) 46%,rgba(7,16,21,.43)),
+    url('/assets/mallqui/mallqui-referencia-foto-personas-4k.webp') center/cover no-repeat!important;
+}
+.member-page.mg-black-interiors.mg-six-help app-cliente-experiencia .wix-support-intro h1{
+  color:#fff!important;font-size:clamp(40px,4.4vw,62px)!important;
+  font-weight:900!important;letter-spacing:-2px!important;
+  line-height:1.06!important;margin:15px 0!important;
+}
+.member-page.mg-black-interiors.mg-six-help app-cliente-experiencia .wix-support-intro p{
+  color:#e1e9e9!important;font-size:15px!important;
+  line-height:1.65!important;max-width:550px!important;
+}
+.member-page.mg-black-interiors.mg-six-help app-cliente-experiencia .wix-support-intro-status{
+  flex:0 0 auto!important;
+  background:#15252bd9!important;border:1px solid #597078!important;
+  color:#f0f5f6!important;border-radius:4px!important;
+  padding:12px 18px!important;box-shadow:none!important;
+}
+.member-page.mg-black-interiors.mg-six-help app-cliente-experiencia .support-quick-help{
+  background:#101c22!important;border:1px solid #3b4c54!important;
+  border-radius:5px!important;box-shadow:none!important;
+  padding:clamp(20px,2.7vw,35px)!important;
+}
+.member-page.mg-black-interiors.mg-six-help app-cliente-experiencia .support-section-head h2{
+  color:#fff!important;font-size:clamp(25px,2.7vw,35px)!important;
+  font-weight:890!important;letter-spacing:-.8px!important;
+}
+.member-page.mg-black-interiors.mg-six-help app-cliente-experiencia .support-section-head p{
+  color:#b9cbd0!important;
+}
+.member-page.mg-black-interiors.mg-six-help app-cliente-experiencia .support-quick-grid{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:11px!important;margin-top:20px!important;border:0!important;
+}
+.member-page.mg-black-interiors.mg-six-help app-cliente-experiencia .support-quick-grid>button{
+  min-height:100px!important;
+  background:#1a2a31!important;border:1px solid #43545c!important;
+  border-left:3px solid #ff6b85!important;border-radius:4px!important;
+  box-shadow:none!important;padding:17px!important;color:#fff!important;
+  grid-template-columns:38px minmax(0,1fr) 18px!important;
+}
+.member-page.mg-black-interiors.mg-six-help app-cliente-experiencia .support-quick-grid>button.selected{
+  background:#2b2931!important;border:1px solid #ff738c!important;
+  border-left:4px solid #ff738c!important;
+}
+.member-page.mg-black-interiors.mg-six-help app-cliente-experiencia .support-quick-grid>button:hover{
+  border-color:#ff8da2!important;background:#26333b!important;
+}
+.member-page.mg-black-interiors.mg-six-help app-cliente-experiencia .support-quick-grid>button>span{
+  background:#3a2b36!important;color:#ff91a4!important;
+  border:1px solid #785464!important;border-radius:4px!important;
+}
+.member-page.mg-black-interiors.mg-six-help app-cliente-experiencia .support-quick-grid>button b{
+  font-size:14px!important;color:white!important;
+}
+.member-page.mg-black-interiors.mg-six-help app-cliente-experiencia .support-quick-grid>button small{
+  font-size:12px!important;color:#bed0d4!important;
+}
+.member-page.mg-black-interiors.mg-six-help app-cliente-experiencia .support-workspace{
+  display:grid!important;grid-template-columns:minmax(320px,.9fr) minmax(0,1.1fr)!important;
+  gap:17px!important;align-items:start!important;
+}
+.member-page.mg-black-interiors.mg-six-help app-cliente-experiencia :is(.support-compose-card,.support-tracking-card){
+  background:#111f26!important;border:1px solid #405159!important;
+  border-radius:5px!important;padding:clamp(21px,2.7vw,34px)!important;
+  box-shadow:none!important;
+}
+.member-page.mg-black-interiors.mg-six-help app-cliente-experiencia .support-card-head h2{
+  font-size:clamp(22px,2vw,30px)!important;
+  color:#fff!important;font-weight:850!important;letter-spacing:-.5px!important;
+}
+.member-page.mg-black-interiors.mg-six-help app-cliente-experiencia .support-form-v2 :is(input,textarea){
+  background:#09161c!important;color:#fff!important;
+  border:1px solid #59717b!important;border-radius:4px!important;
+  min-height:48px!important;
+}
+.member-page.mg-black-interiors.mg-six-help app-cliente-experiencia .support-form-v2>button{
+  color:#111b1f!important;background:#ff617d!important;
+  border:1px solid #ff8aa0!important;border-radius:4px!important;
+  font-size:14px!important;
+}
+.member-page.mg-black-interiors.mg-six-help app-cliente-experiencia .support-list-v2>article{
+  background:#1b2b32!important;border:1px solid #4d6068!important;
+  border-left:3px solid #ff6b86!important;border-radius:5px!important;
+  padding:19px!important;box-shadow:none!important;
+}
+.member-page.mg-black-interiors.mg-six-help app-cliente-experiencia .support-list-v2>article>h3{
+  color:#fff!important;font-size:17px!important;
+  font-weight:850!important;line-height:1.35!important;
+}
+.member-page.mg-black-interiors.mg-six-help app-cliente-experiencia .mg-support-sent-message{
+  margin-top:15px!important;background:#15242a!important;
+  border:1px solid #435861!important;border-radius:4px!important;
+  overflow:hidden!important;
+}
+.member-page.mg-black-interiors.mg-six-help app-cliente-experiencia .mg-support-sent-message>summary{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  padding:13px 15px!important;list-style:none!important;
+  cursor:pointer!important;
+  color:#d4e1e5!important;font-size:12px!important;font-weight:730!important;
+}
+.member-page.mg-black-interiors.mg-six-help app-cliente-experiencia .mg-support-sent-message>summary::-webkit-details-marker{display:none!important}
+.member-page.mg-black-interiors.mg-six-help app-cliente-experiencia .mg-support-sent-message[open]>summary span{
+  transform:rotate(180deg)!important;
+}
+.member-page.mg-black-interiors.mg-six-help app-cliente-experiencia .mg-support-sent-message>p{
+  padding:15px!important;margin:0!important;color:#c1d0d5!important;
+  border-top:1px solid #3a4d55!important;
+  overflow-wrap:anywhere!important;font-size:13px!important;line-height:1.65!important;
+}
+.member-page.mg-black-interiors.mg-six-help app-cliente-experiencia .mg-support-request-progress{
+  display:flex!important;align-items:center!important;gap:8px!important;
+  flex-wrap:wrap!important;margin-top:14px!important;padding:12px 0!important;
+  border-top:1px solid #40515a!important;
+}
+.member-page.mg-black-interiors.mg-six-help app-cliente-experiencia .mg-support-request-progress>span{
+  display:inline-flex!important;align-items:center!important;gap:6px!important;
+  color:#b2c3c9!important;background:#24343b!important;
+  border:1px solid #52636a!important;border-radius:4px!important;
+  padding:7px 10px!important;font-size:12px!important;font-weight:750!important;
+}
+.member-page.mg-black-interiors.mg-six-help app-cliente-experiencia .mg-support-request-progress>span.done{
+  color:#d8f5e5!important;background:#1d4235!important;
+  border-color:#3f705d!important;
+}
+.member-page.mg-black-interiors.mg-six-help app-cliente-experiencia .mg-support-request-progress>span i{
+  font-size:14px!important;font-style:normal!important;
+}
+.member-page.mg-black-interiors.mg-six-help app-cliente-experiencia .client-support-answer{
+  background:#13262b!important;border:1px solid #4a686e!important;
+  border-left:3px solid #59af8c!important;border-radius:4px!important;
+  padding:17px!important;
+}
+.member-page.mg-black-interiors.mg-six-help app-cliente-experiencia .client-support-answer p{
+  color:#e1ecef!important;font-size:13px!important;line-height:1.65!important;
+}
+.member-page.mg-black-interiors.mg-six-help app-cliente-experiencia .mg-support-see-routine{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:15px!important;margin-top:12px!important;min-height:45px!important;
+  background:#ff5e7a!important;border:1px solid #ff8599!important;
+  color:#131c20!important;border-radius:4px!important;
+  padding:10px 16px!important;font-size:13px!important;font-weight:840!important;
+  cursor:pointer!important;
+}
+.member-page.mg-black-interiors.mg-six-help app-cliente-experiencia .support-contact-v2{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:12px!important;margin:4px 0 24px!important;
+}
+.member-page.mg-black-interiors.mg-six-help app-cliente-experiencia .support-contact-v2>article{
+  background:#132229!important;border:1px solid #3e5059!important;
+  border-radius:5px!important;box-shadow:none!important;
+  min-height:135px!important;
+}
+.member-page.mg-black-interiors.mg-six-help app-cliente-experiencia .support-contact-v2>article :is(b,p){
+  color:#d3e1e5!important;
+}
+.member-page.mg-black-interiors.mg-six-help app-cliente-experiencia .support-contact-v2>article>span{
+  background:#3b2a34!important;border:1px solid #745161!important;
+  color:#ff8aa0!important;border-radius:4px!important;
+}
+@media(max-width:1000px){
+  .member-page.mg-black-interiors.mg-six-help app-cliente-experiencia .support-workspace{
+    grid-template-columns:1fr!important;
+  }
+  .member-page.mg-black-interiors.mg-six-help app-cliente-experiencia .support-quick-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+  .member-page.mg-black-interiors.mg-six-help app-cliente-experiencia .support-contact-v2{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+}
+@media(max-width:780px){
+  .member-page.mg-black-interiors .mg-routines-page .mg-focus-routine-hero{
+    grid-template-columns:1fr!important;
+  }
+  .member-page.mg-black-interiors .module-training-v34 .mg-focus-train-body{
+    min-height:320px!important;padding:30px!important;
+  }
+  .member-page.mg-black-interiors .module-training-v34 .mg-focus-stage{
+    grid-template-columns:34px minmax(0,1fr)!important;
+  }
+  .member-page.mg-black-interiors .module-training-v34 .mg-focus-stage-state{
+    grid-column:2!important;justify-self:start!important;
+  }
+  .member-page.mg-black-interiors .classes-live-page .mg-class-finder{
+    grid-template-columns:1fr!important;
+  }
+}
+@media(max-width:650px){
+  .member-page.mg-black-interiors.mg-six-help app-cliente-experiencia .support-quick-grid,
+  .member-page.mg-black-interiors.mg-six-help app-cliente-experiencia .support-contact-v2{
+    grid-template-columns:1fr!important;
+  }
+  .member-page.mg-black-interiors.mg-six-help app-cliente-experiencia .wix-support-intro{
+    min-height:240px!important;flex-direction:column!important;
+    align-items:flex-start!important;padding:27px!important;
+  }
+  .member-page.mg-black-interiors .module-training-v34 .mg-focus-train-body{
+    min-height:350px!important;padding:25px!important;
+    background:linear-gradient(95deg,rgba(6,13,17,.95),rgba(6,13,17,.76)),
+      url('/assets/mallqui/mallqui-referencia-gym-equipos-4k.webp') center/cover no-repeat!important;
+  }
+  .member-page.mg-black-interiors .module-training-v34 .mg-focus-train-progress{
+    grid-template-columns:1fr!important;
+  }
+  .member-page.mg-black-interiors .module-training-v34 .mg-focus-stage{
+    grid-template-columns:34px minmax(0,1fr) auto!important;
+    min-height:80px!important;
+    border-right:0!important;border-bottom:1px solid #34484f!important;
+  }
+  .member-page.mg-black-interiors .module-training-v34 .mg-focus-stage-state{
+    grid-column:auto!important;justify-self:end!important;
+  }
+  .member-page.mg-black-interiors .mg-routines-page .mg-focus-routine-hero{
+    padding:25px!important;
+  }
+  .member-page.mg-black-interiors .classes-live-page .classes-live-head{
+    min-height:300px!important;
+  }
+}
