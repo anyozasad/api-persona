@@ -930,15 +930,15 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
     .support-form-v2>button:disabled{opacity:.6;cursor:wait}
     .support-status-legend{display:flex;gap:14px;padding:12px 0;color:#7f8990;font-size:12px}
     .support-status-legend span{display:flex;align-items:center;gap:6px}.support-status-legend i{width:7px;height:7px;border-radius:50%;background:#f0ad4e}.support-status-legend i.answered{background:#dd7387}
-    .support-list-v2{display:grid;gap:10px;max-height:590px;overflow:auto;padding-right:4px}
-    .support-list-v2>article{padding:16px;border:1px solid #2a3136;border-radius:0;background:#11171b}
+    .support-list-v2{display:grid;gap:13px;max-height:none;overflow:visible;padding-right:0}
+    .support-list-v2>article{padding:17px;border:1px solid #48565d;border-radius:13px;background:#222c31;min-width:0;overflow-wrap:anywhere}
     .support-list-v2>article.support-answered{border-left:3px solid #dd7387}
     .support-item-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
     .support-item-top>span{padding:5px 7px;background:rgba(240,173,78,.10);color:#e7b45f;font-size:12px;font-weight:950;text-transform:uppercase}
     .support-item-top>span.done{background:rgba(240,68,94,.09);color:#FF9CAF}
     .support-item-top small{color:#758087;font-size:12px}
     .support-item-kind{display:flex;align-items:center;gap:7px;margin-top:12px;color:#F0445E}.support-item-kind b{font-size:12px;letter-spacing:1px}
-    .support-list-v2 h3{margin:7px 0;color:#fff;font-size:12px}.support-list-v2>article>p{margin:0;color:#99a3a9;font-size:12px;line-height:1.55}
+    .support-list-v2 h3{margin:9px 0;color:#fff;font-size:16px;line-height:1.35}.support-list-v2>article>p{margin:0;color:#d6dfe1;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
     .support-flow{display:grid;grid-template-columns:auto 1fr auto 1fr auto;align-items:center;gap:7px;margin-top:14px;padding-top:12px;border-top:1px solid #262d32}
     .support-flow>span{width:26px;height:26px;display:grid;place-items:center;border:1px solid #333b41;color:#6f7a81;font-size:12px;font-weight:900}
     .support-flow>span.done{border-color:rgba(240,68,94,.38);color:#FF9CAF;background:rgba(240,68,94,.05)}
