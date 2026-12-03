@@ -920,3 +920,524 @@
     min-height:300px!important;
   }
 }
+
+
+/* ===========================================================
+ MALLQUI GYM · RESERVAS Y CALENDARIOS
+ Composición limpia sin contenedores enormes ni botones ocultos.
+ Mantiene los datos reales de clases, cupos y membresías.
+ =========================================================== */
+.member-page.mg-black-interiors .apex-reservations-page{
+  padding:clamp(17px,2.5vw,35px)!important;
+  max-width:1480px!important;width:100%!important;margin-inline:auto!important;
+  background:#080f13!important;color:#fff!important;
+}
+.member-page.mg-black-interiors .apex-reservations-page .apex-reservations-hero{
+  position:relative!important;isolation:isolate!important;display:flex!important;
+  align-items:center!important;justify-content:flex-start!important;
+  min-height:330px!important;max-height:none!important;
+  margin:0!important;padding:clamp(34px,4.5vw,65px)!important;
+  gap:0!important;overflow:hidden!important;
+  background:#0a1519!important;border:1px solid #34464f!important;
+  border-radius:5px!important;box-shadow:none!important;
+}
+.member-page.mg-black-interiors .apex-reservations-page .apex-reservations-photo{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  object-fit:cover!important;object-position:center 52%!important;
+  opacity:.82!important;z-index:-2!important;
+}
+.member-page.mg-black-interiors .apex-reservations-page .apex-reservations-shade{
+  position:absolute!important;inset:0!important;z-index:-1!important;
+  background:linear-gradient(90deg,rgba(5,12,17,.98) 0%,rgba(5,12,17,.92) 29%,
+    rgba(6,15,20,.63) 57%,rgba(6,15,20,.17) 100%)!important;
+}
+.member-page.mg-black-interiors .apex-reservations-page .apex-reservations-copy{
+  position:relative!important;z-index:1!important;
+  width:min(100%,780px)!important;max-width:780px!important;
+}
+.member-page.mg-black-interiors .apex-reservations-page .apex-reservations-kicker{
+  color:#ff8ea2!important;letter-spacing:2px!important;
+  font-size:12px!important;font-weight:850!important;
+}
+.member-page.mg-black-interiors .apex-reservations-page .apex-reservations-copy h1{
+  margin:12px 0 15px!important;color:#fff!important;
+  font-size:clamp(42px,5vw,72px)!important;font-weight:900!important;
+  line-height:1.04!important;letter-spacing:-2.3px!important;
+  text-shadow:0 2px 13px #0004!important;
+}
+.member-page.mg-black-interiors .apex-reservations-page .apex-reservations-copy h1 strong{
+  color:#fb5976!important;font-weight:900!important;
+}
+.member-page.mg-black-interiors .apex-reservations-page .apex-reservations-copy p{
+  color:#e7eff1!important;max-width:590px!important;
+  line-height:1.7!important;font-size:15px!important;margin:0 0 23px!important;
+}
+.member-page.mg-black-interiors .mg-reservations-hero-actions{
+  display:flex!important;align-items:center!important;flex-wrap:wrap!important;
+  gap:10px!important;margin-top:12px!important;
+}
+.member-page.mg-black-interiors .mg-reservations-hero-actions button{
+  display:inline-flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:17px!important;min-height:48px!important;
+  border-radius:4px!important;padding:12px 18px!important;
+  font-size:13px!important;font-weight:850!important;cursor:pointer!important;
+  box-shadow:none!important;
+}
+.member-page.mg-black-interiors .mg-reservations-hero-actions .mg-reservations-discover{
+  background:#ff5975!important;color:#151e22!important;border:1px solid #ff899d!important;
+}
+.member-page.mg-black-interiors .mg-reservations-hero-actions .apex-reservations-refresh{
+  background:rgba(18,36,45,.91)!important;color:#fff!important;
+  border:1px solid #70838d!important;
+}
+.member-page.mg-black-interiors .mg-reservations-hero-actions button:hover:not(:disabled){
+  filter:brightness(1.11)!important;
+}
+.member-page.mg-black-interiors .mg-reservations-hero-actions button:disabled{
+  opacity:.66!important;cursor:wait!important;
+}
+.member-page.mg-black-interiors .mg-reservations-hero-note{
+  position:absolute!important;right:24px!important;top:24px!important;
+  z-index:1!important;font-size:10px!important;font-weight:850!important;
+  color:#e4ecef!important;letter-spacing:1.4px!important;
+  text-shadow:0 1px 7px #000c!important;
+}
+.member-page.mg-black-interiors .mg-reservations-overview{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:13px!important;margin:17px 0 27px!important;
+}
+.member-page.mg-black-interiors .mg-reservations-overview>div{
+  display:flex!important;align-items:center!important;gap:18px!important;
+  min-width:0!important;min-height:105px!important;
+  padding:20px clamp(15px,2vw,26px)!important;
+  background:#142127!important;border:1px solid #364851!important;
+  border-radius:5px!important;box-shadow:none!important;
+}
+.member-page.mg-black-interiors .mg-reservations-overview-icon{
+  display:grid!important;place-items:center!important;flex:0 0 44px!important;
+  width:44px!important;height:44px!important;
+  background:#342c36!important;color:#ff8499!important;
+  border:1px solid #725060!important;border-radius:4px!important;
+  font-size:21px!important;
+}
+.member-page.mg-black-interiors .mg-reservations-overview>div>div{
+  min-width:0!important;display:flex!important;flex-direction:column!important;gap:4px!important;
+}
+.member-page.mg-black-interiors .mg-reservations-overview small{
+  font-size:11px!important;color:#ff9aae!important;font-weight:850!important;
+  letter-spacing:1px!important;
+}
+.member-page.mg-black-interiors .mg-reservations-overview b{
+  color:#fff!important;font-size:clamp(23px,2.4vw,31px)!important;
+  font-weight:900!important;line-height:1.14!important;
+}
+.member-page.mg-black-interiors .mg-reservations-overview>div>div>span{
+  color:#b8cad0!important;font-size:12px!important;
+}
+.member-page.mg-black-interiors .apex-reservations-page .apex-reservations-content{
+  background:transparent!important;border:0!important;
+  box-shadow:none!important;margin-top:0!important;
+  padding:0!important;
+}
+.member-page.mg-black-interiors .apex-reservations-page .apex-reservations-heading{
+  margin:0 0 20px!important;align-items:flex-end!important;
+}
+.member-page.mg-black-interiors .apex-reservations-page .apex-reservations-heading span{
+  font-size:11px!important;letter-spacing:1.5px!important;color:#ff8da2!important;
+  font-weight:850!important;
+}
+.member-page.mg-black-interiors .apex-reservations-page .apex-reservations-heading h2{
+  margin:8px 0 8px!important;font-size:clamp(24px,2.9vw,34px)!important;
+  color:#fff!important;font-weight:900!important;
+  letter-spacing:-1px!important;
+}
+.member-page.mg-black-interiors .apex-reservations-page .apex-reservations-heading p{
+  font-size:13px!important;color:#aebfc7!important;line-height:1.55!important;
+  margin:0!important;
+}
+.member-page.mg-black-interiors .apex-reservations-page .mg-reservas-toolbar{
+  display:inline-flex!important;align-items:center!important;
+  flex-wrap:wrap!important;gap:4px!important;margin-bottom:19px!important;
+  padding:5px!important;border:1px solid #354a55!important;
+  border-radius:5px!important;background:#101e26!important;
+}
+.member-page.mg-black-interiors .apex-reservations-page .mg-reservas-toolbar>button{
+  background:transparent!important;color:#b9c9ce!important;
+  border:0!important;border-radius:4px!important;
+  min-height:43px!important;flex:0 0 auto!important;
+  padding:10px 15px!important;font-size:13px!important;font-weight:800!important;
+}
+.member-page.mg-black-interiors .apex-reservations-page .mg-reservas-toolbar>button.active{
+  background:#30404a!important;color:#fff!important;
+}
+.member-page.mg-black-interiors .apex-reservations-page .mg-reservas-toolbar>button span{
+  border-radius:3px!important;background:#2b3d45!important;
+  color:#e4eced!important;padding:3px 8px!important;font-size:11px!important;
+}
+.member-page.mg-black-interiors .apex-reservations-page .apex-reservation-list{
+  display:grid!important;gap:11px!important;
+}
+.member-page.mg-black-interiors .apex-reservations-page .apex-reservation-list>article{
+  display:flex!important;align-items:center!important;
+  gap:clamp(12px,2vw,24px)!important;
+  padding:20px clamp(17px,2.2vw,29px)!important;
+  min-height:100px!important;
+  border:1px solid #3c4b53!important;border-left:3px solid #fc617b!important;
+  border-radius:5px!important;background:#15242b!important;
+  box-shadow:none!important;
+}
+.member-page.mg-black-interiors .apex-reservations-page .apex-reservation-number{
+  width:44px!important;height:44px!important;flex:0 0 44px!important;
+  background:#342d38!important;color:#ff8fa6!important;
+  border:1px solid #745468!important;border-radius:4px!important;
+}
+.member-page.mg-black-interiors .apex-reservations-page .apex-reservation-main h3{
+  color:#fff!important;font-size:18px!important;font-weight:850!important;
+}
+.member-page.mg-black-interiors .apex-reservations-page .apex-reservation-main p{
+  color:#bbcad1!important;font-size:13px!important;
+}
+.member-page.mg-black-interiors .apex-reservations-page .apex-reservation-list article>em{
+  color:#bce7d4!important;background:#1d4438!important;
+  border:1px solid #3d715b!important;border-radius:4px!important;
+  font-size:12px!important;font-style:normal!important;
+}
+.member-page.mg-black-interiors .apex-reservations-page .apex-reservation-list article>em.cancelled{
+  background:#403039!important;color:#ffd3d9!important;border-color:#81505c!important;
+}
+.member-page.mg-black-interiors .apex-reservations-page .mg-reservation-manage{
+  display:flex!important;flex-wrap:wrap!important;gap:9px!important;
+  align-items:center!important;justify-content:flex-end!important;
+}
+.member-page.mg-black-interiors .apex-reservations-page .mg-reservation-manage button{
+  min-height:44px!important;padding:11px 14px!important;
+  border-radius:4px!important;border:1px solid #586c75!important;
+  font-size:12px!important;font-weight:830!important;
+}
+.member-page.mg-black-interiors .apex-reservations-page .mg-reservation-manage .mg-reservation-reschedule{
+  background:#fc617b!important;color:#101a1f!important;border-color:#ff8aa0!important;
+}
+.member-page.mg-black-interiors .apex-reservations-page .mg-reservation-manage .mg-reservation-cancel{
+  background:#1d3039!important;color:#dfebef!important;border-color:#576c77!important;
+}
+.member-page.mg-black-interiors .apex-reservations-page :is(button,a):focus-visible{
+  outline:3px solid #ff9cad!important;outline-offset:3px!important;
+}
+
+/* Diálogos: un encabezado, una única zona de scroll, acciones fijas. */
+body:has(.member-page .mg-booking-overlay){
+  overflow:hidden!important; /* Evita mover la pantalla de fondo */
+}
+.member-page .mg-booking-overlay{
+  position:fixed!important;inset:0!important;
+  z-index:99999!important;
+  display:flex!important;justify-content:center!important;align-items:center!important;
+  padding:clamp(10px,2.7vw,30px)!important;
+  overflow:hidden!important;
+  background:rgba(3,9,14,.83)!important;
+  backdrop-filter:blur(7px)!important;
+}
+.member-page .mg-booking-overlay .mg-booking-dialog{
+  display:flex!important;flex-direction:column!important;gap:0!important;
+  flex:0 1 auto!important;
+  width:min(100%,720px)!important;
+  max-height:calc(100dvh - 38px)!important;
+  min-height:0!important;
+  overflow:hidden!important;
+  margin:0 auto!important;
+  padding:0!important;
+  border:1px solid #50646d!important;
+  border-radius:8px!important;
+  background:#111f27!important;background-image:none!important;
+  color:#fff!important;
+  box-shadow:0 30px 80px #000a!important;
+}
+.member-page .mg-booking-overlay .mg-booking-dialog.mg-cancel-dialog{
+  width:min(100%,565px)!important;
+}
+.member-page .mg-booking-overlay .mg-booking-top{
+  position:relative!important;z-index:1!important;
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:18px!important;
+  flex:0 0 auto!important;
+  margin:0!important;
+  padding:19px clamp(18px,3vw,33px)!important;
+  background:#14232c!important;
+  border-bottom:1px solid #344852!important;
+}
+.member-page .mg-booking-overlay .mg-booking-top>span{
+  color:#ff829b!important;font-size:11px!important;
+  letter-spacing:1.7px!important;font-weight:850!important;
+}
+.member-page .mg-booking-overlay .mg-booking-top>button{
+  display:grid!important;place-items:center!important;
+  flex:0 0 40px!important;width:40px!important;height:40px!important;
+  padding:0!important;background:#263944!important;color:#fff!important;
+  border:1px solid #60737d!important;border-radius:4px!important;
+  font-size:22px!important;box-shadow:none!important;cursor:pointer!important;
+}
+.member-page .mg-booking-overlay .mg-booking-scrollarea{
+  display:block!important;
+  flex:1 1 auto!important;
+  min-height:0!important;
+  overflow-y:auto!important;overflow-x:hidden!important;
+  overscroll-behavior:contain!important;
+  scrollbar-width:thin;
+  scrollbar-color:#60757f #12212a;
+  padding:clamp(20px,3vw,35px)!important;
+}
+.member-page .mg-booking-overlay .mg-booking-scrollarea>h2{
+  color:#fff!important;
+  font-size:clamp(28px,3.1vw,38px)!important;
+  line-height:1.13!important;letter-spacing:-1.2px!important;
+  font-weight:900!important;
+  margin:0 0 11px!important;
+}
+.member-page .mg-booking-overlay .mg-booking-scrollarea>p{
+  margin:0 0 17px!important;
+  color:#c1d2d9!important;font-size:14px!important;line-height:1.62!important;
+}
+.member-page .mg-booking-overlay .mg-booking-scrollarea>p strong{
+  color:#fff!important;
+}
+.member-page .mg-booking-overlay .mg-booking-review{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:10px!important;margin:18px 0!important;
+}
+.member-page .mg-booking-overlay .mg-booking-review>div{
+  display:grid!important;align-content:center!important;gap:7px!important;
+  padding:15px 17px!important;min-width:0!important;
+  background:#1a2c36!important;border:1px solid #405561!important;
+  border-radius:5px!important;
+}
+.member-page .mg-booking-overlay .mg-booking-review>div:first-child{
+  grid-column:1/-1!important;
+}
+.member-page .mg-booking-overlay .mg-booking-review small{
+  color:#ff93aa!important;font-size:10px!important;
+  letter-spacing:1.3px!important;font-weight:850!important;
+}
+.member-page .mg-booking-overlay .mg-booking-review strong{
+  color:#fff!important;font-size:15px!important;
+  line-height:1.45!important;font-weight:850!important;overflow-wrap:anywhere!important;
+}
+.member-page .mg-booking-overlay .mg-reprogram-notice{
+  background:#1c303a!important;border:1px solid #526a75!important;
+  border-radius:5px!important;color:#c8d7df!important;
+  padding:13px 16px!important;font-size:12px!important;line-height:1.6!important;
+  margin:0 0 20px!important;
+}
+.member-page .mg-booking-overlay .mg-calendar-section-label{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  flex-wrap:wrap!important;gap:10px!important;margin:13px 0!important;
+}
+.member-page .mg-booking-overlay .mg-calendar-section-label>span{
+  color:#ff91a6!important;letter-spacing:1.2px!important;
+  font-size:11px!important;font-weight:850!important;
+}
+.member-page .mg-booking-overlay .mg-calendar-section-label>small{
+  color:#b6c6cd!important;font-size:12px!important;
+}
+.member-page .mg-booking-overlay .mg-calendar-choices{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:10px!important;
+  max-height:none!important;overflow:visible!important;
+  padding:0!important;margin:0 0 17px!important;
+}
+.member-page .mg-booking-overlay .mg-calendar-choices>button{
+  display:flex!important;flex-direction:column!important;
+  align-items:flex-start!important;gap:8px!important;
+  min-width:0!important;min-height:77px!important;
+  padding:15px 18px!important;
+  background:#1b2e38!important;color:#fff!important;
+  border:1px solid #506672!important;
+  border-radius:5px!important;
+  box-shadow:none!important;
+  text-align:left!important;
+  transition:border-color .16s,background-color .16s!important;
+}
+.member-page .mg-booking-overlay .mg-calendar-choices>button:hover:not(:disabled){
+  background:#263e48!important;
+  border-color:#fd829a!important;transform:none!important;
+}
+.member-page .mg-booking-overlay .mg-calendar-choices>button.selected:not(:disabled){
+  background:#503143!important;border-color:#ff758e!important;
+  box-shadow:inset 0 0 0 1px #ff758e!important;
+}
+.member-page .mg-booking-overlay .mg-calendar-choices>button:disabled{
+  background:#17242b!important;border-color:#354850!important;
+  color:#879ba4!important;opacity:1!important;
+  cursor:not-allowed!important;
+}
+.member-page .mg-booking-overlay .mg-calendar-choices>button:disabled strong{
+  color:#91a2ac!important;
+}
+.member-page .mg-booking-overlay .mg-calendar-choices button strong{
+  color:#fff!important;font-size:15px!important;font-weight:850!important;
+}
+.member-page .mg-booking-overlay .mg-calendar-choices button small{
+  color:#aebfc7!important;font-size:12px!important;font-weight:650!important;
+}
+.member-page .mg-booking-overlay .mg-calendar-choices button.selected small{
+  color:#ffe0e8!important;
+}
+.member-page .mg-booking-overlay .mg-calendar-selected,
+.member-page .mg-booking-overlay .mg-reprogram-confirmation{
+  display:grid!important;gap:7px!important;
+  padding:14px 16px!important;margin:16px 0!important;
+  background:#302b3a!important;border:1px solid #945d70!important;
+  border-radius:5px!important;color:#f5e5eb!important;
+  font-size:13px!important;
+}
+.member-page .mg-booking-overlay .mg-calendar-selected strong,
+.member-page .mg-booking-overlay .mg-reprogram-confirmation strong{
+  color:#fff!important;
+}
+.member-page .mg-booking-overlay .mg-calendar-selected small{
+  color:#ff9bad!important;letter-spacing:1.1px!important;
+}
+.member-page .mg-booking-overlay .mg-membership-limit{
+  background:#332c31!important;border:1px solid #a16b76!important;
+  border-left:4px solid #ff8094!important;
+  border-radius:5px!important;padding:16px!important;margin:14px 0!important;
+}
+.member-page .mg-booking-overlay .mg-membership-limit>strong{
+  color:#fff!important;font-size:14px!important;
+}
+.member-page .mg-booking-overlay .mg-membership-limit>p{
+  color:#ecd6db!important;line-height:1.55!important;
+  margin:8px 0 12px!important;font-size:12px!important;
+}
+.member-page .mg-booking-overlay .mg-membership-limit>button{
+  min-height:40px!important;padding:10px 13px!important;
+  color:#fff!important;background:#51323c!important;
+  border:1px solid #bc7181!important;border-radius:4px!important;
+  font-size:12px!important;font-weight:800!important;cursor:pointer!important;
+}
+.member-page .mg-booking-overlay .mg-booking-warning{
+  padding:14px!important;border:1px solid #dc7a89!important;
+  border-radius:5px!important;background:#512c39!important;
+  color:#ffe9ee!important;font-size:13px!important;
+}
+.member-page .mg-booking-overlay .mg-calendar-retry{
+  width:auto!important;min-height:44px!important;
+  padding:11px 16px!important;margin:12px 0 0!important;
+  border:1px solid #687f89!important;border-radius:4px!important;
+  color:#e8f1f3!important;background:#233741!important;
+  font-size:12px!important;font-weight:790!important;cursor:pointer!important;
+}
+.member-page .mg-booking-overlay .mg-booking-actions{
+  display:flex!important;gap:11px!important;align-items:center!important;
+  flex:0 0 auto!important;
+  margin:0!important;
+  padding:16px clamp(18px,3vw,33px)!important;
+  border-top:1px solid #3b505a!important;
+  background:#142630!important;
+  box-shadow:0 -7px 16px #00000022!important;
+}
+.member-page .mg-booking-overlay .mg-booking-actions>button{
+  min-height:49px!important;border-radius:4px!important;
+  font-size:13px!important;font-weight:850!important;
+  padding:12px 16px!important;
+  box-shadow:none!important;
+  text-align:center!important;justify-content:center!important;
+}
+.member-page .mg-booking-overlay .mg-booking-actions>.mg-booking-cancel{
+  color:#fff!important;background:#2a3c46!important;
+  border:1px solid #637b87!important;
+}
+.member-page .mg-booking-overlay .mg-booking-actions>.mg-booking-submit{
+  color:#152229!important;background:#ff5a77!important;
+  border:1px solid #ff879d!important;
+}
+.member-page .mg-booking-overlay .mg-booking-actions>.mg-booking-submit:hover:not(:disabled){
+  background:#ff7d93!important;
+}
+.member-page .mg-booking-overlay .mg-booking-actions>button:disabled{
+  opacity:.5!important;cursor:not-allowed!important;
+}
+.member-page .mg-booking-overlay :is(button,summary):focus-visible{
+  outline:3px solid #ffa1b3!important;outline-offset:3px!important;
+}
+@media(max-width:820px){
+  .member-page.mg-black-interiors .mg-reservations-overview{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+  .member-page.mg-black-interiors .apex-reservations-page .apex-reservation-list>article{
+    align-items:flex-start!important;
+  }
+}
+@media(max-width:640px){
+  .member-page.mg-black-interiors .apex-reservations-page{
+    padding:15px!important;
+  }
+  .member-page.mg-black-interiors .apex-reservations-page .apex-reservations-hero{
+    min-height:330px!important;padding:27px!important;
+  }
+  .member-page.mg-black-interiors .apex-reservations-page .apex-reservations-copy h1{
+    font-size:45px!important;
+  }
+  .member-page.mg-black-interiors .mg-reservations-hero-actions{
+    align-items:stretch!important;
+  }
+  .member-page.mg-black-interiors .mg-reservations-hero-actions>button{
+    width:100%!important;justify-content:space-between!important;
+  }
+  .member-page.mg-black-interiors .mg-reservations-hero-note{
+    display:none!important;
+  }
+  .member-page.mg-black-interiors .mg-reservations-overview{
+    grid-template-columns:1fr!important;gap:9px!important;
+  }
+  .member-page.mg-black-interiors .mg-reservations-overview>div{
+    min-height:78px!important;padding:14px 17px!important;
+  }
+  .member-page.mg-black-interiors .apex-reservations-page .apex-reservation-list>article{
+    display:grid!important;grid-template-columns:42px 1fr!important;
+    gap:12px!important;padding:17px!important;
+  }
+  .member-page.mg-black-interiors .apex-reservations-page .apex-reservation-list article>em{
+    grid-column:2!important;justify-self:start!important;
+  }
+  .member-page.mg-black-interiors .apex-reservations-page .mg-reservation-manage{
+    grid-column:1/-1!important;width:100%!important;justify-content:stretch!important;
+  }
+  .member-page.mg-black-interiors .apex-reservations-page .mg-reservation-manage>button{
+    flex:1 1 120px!important;
+  }
+  .member-page .mg-booking-overlay{padding:9px!important}
+  .member-page .mg-booking-overlay .mg-booking-dialog{
+    max-height:calc(100dvh - 18px)!important;
+    width:100%!important;border-radius:6px!important;
+  }
+  .member-page .mg-booking-overlay .mg-booking-top{
+    padding:13px 17px!important;
+  }
+  .member-page .mg-booking-overlay .mg-booking-scrollarea{
+    padding:18px!important;
+  }
+  .member-page .mg-booking-overlay .mg-booking-scrollarea>h2{
+    font-size:26px!important;
+  }
+  .member-page .mg-booking-overlay .mg-booking-review{
+    grid-template-columns:1fr!important;
+  }
+  .member-page .mg-booking-overlay .mg-booking-review>div:first-child{
+    grid-column:auto!important;
+  }
+  .member-page .mg-booking-overlay .mg-calendar-choices{
+    grid-template-columns:1fr!important;gap:8px!important;
+  }
+  .member-page .mg-booking-overlay .mg-booking-actions{
+    padding:12px 15px!important;gap:8px!important;
+    flex-direction:column-reverse!important;
+  }
+  .member-page .mg-booking-overlay .mg-booking-actions>button{
+    width:100%!important;min-height:45px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .member-page .mg-booking-overlay .mg-calendar-choices>button{
+    transition:none!important;
+  }
+}
