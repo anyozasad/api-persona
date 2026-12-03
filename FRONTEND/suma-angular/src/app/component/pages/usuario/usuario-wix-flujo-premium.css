@@ -2153,3 +2153,231 @@ app-usuario>.member-page{
 }
 /* El bloque innecesario de "Tu siguiente paso" se eliminó del template:
    la portada contiene la única acción principal y las tarjetas los datos. */
+
+
+/* ==============================================================
+  MALLQUI GYM - AJUSTE FINO SOLICITADO
+  1) AYUDA: ancho real de módulo, sin márgenes gigantes a los lados
+  2) SALIDA: diálogo consistente con la identidad carbón/coral
+  Alcance estricto: socio. No modifica API ni flujos de autenticación.
+ ============================================================== */
+
+/* Una regla anterior de usuario-wix-refinado.css limitaba a 1280px
+   todo app-cliente-experiencia. Ayuda debe usar el ancho editorial
+   común a Clases, Entrenar y Mi perfil. */
+.member-page.wix-reference-interior.mg-black-interiors.mg-six-help
+.member-main > app-cliente-experiencia {
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+  box-sizing:border-box!important;
+  background:#080f13!important;
+}
+.member-page.wix-reference-interior.mg-black-interiors.mg-six-help
+.member-main > app-cliente-experiencia > .support-center-v2,
+.member-page.wix-reference-interior.mg-black-interiors.mg-six-help
+.member-main > app-cliente-experiencia .support-center-v2 {
+  box-sizing:border-box!important;
+  display:grid!important;
+  width:calc(100% - 48px)!important;
+  max-width:1480px!important;
+  min-width:0!important;
+  padding:0!important;
+  margin:clamp(24px,3vw,46px) auto 44px!important;
+  gap:20px!important;
+  background:#080f13!important;
+}
+.member-page.wix-reference-interior.mg-black-interiors.mg-six-help
+.member-main > app-cliente-experiencia .wix-support-intro,
+.member-page.wix-reference-interior.mg-black-interiors.mg-six-help
+.member-main > app-cliente-experiencia .support-quick-help,
+.member-page.wix-reference-interior.mg-black-interiors.mg-six-help
+.member-main > app-cliente-experiencia .support-workspace,
+.member-page.wix-reference-interior.mg-black-interiors.mg-six-help
+.member-main > app-cliente-experiencia .support-contact-v2 {
+  width:100%!important;
+  max-width:none!important;
+  margin-left:0!important;
+  margin-right:0!important;
+  box-sizing:border-box!important;
+}
+.member-page.wix-reference-interior.mg-black-interiors.mg-six-help
+.member-main > app-cliente-experiencia .wix-support-intro{
+  min-height:310px!important;
+  padding:clamp(27px,4vw,58px)!important;
+  background:linear-gradient(95deg,rgba(7,15,20,.96),rgba(7,15,20,.85) 43%,rgba(7,15,20,.25) 100%),
+    url('/assets/mallqui/mallqui-referencia-gym-equipos-4k.webp') center / cover no-repeat!important;
+}
+.member-page.wix-reference-interior.mg-black-interiors.mg-six-help
+.member-main > app-cliente-experiencia .support-quick-help{
+  padding:clamp(22px,3vw,37px)!important;
+}
+.member-page.wix-reference-interior.mg-black-interiors.mg-six-help
+.member-main > app-cliente-experiencia .support-quick-grid{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:12px!important;
+}
+.member-page.wix-reference-interior.mg-black-interiors.mg-six-help
+.member-main > app-cliente-experiencia .support-quick-grid > button{
+  min-width:0!important;
+  min-height:104px!important;
+  padding:17px!important;
+}
+.member-page.wix-reference-interior.mg-black-interiors.mg-six-help
+.member-main > app-cliente-experiencia .support-workspace{
+  grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)!important;
+  gap:18px!important;
+}
+@media(max-width:900px){
+  .member-page.wix-reference-interior.mg-black-interiors.mg-six-help
+  .member-main > app-cliente-experiencia .support-workspace{
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  .member-page.wix-reference-interior.mg-black-interiors.mg-six-help
+  .member-main > app-cliente-experiencia .support-quick-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+}
+@media(max-width:600px){
+  .member-page.wix-reference-interior.mg-black-interiors.mg-six-help
+  .member-main > app-cliente-experiencia .support-center-v2{
+    width:calc(100% - 28px)!important;
+    margin:15px auto 24px!important;
+    gap:14px!important;
+  }
+  .member-page.wix-reference-interior.mg-black-interiors.mg-six-help
+  .member-main > app-cliente-experiencia .wix-support-intro{
+    padding:26px 20px!important;
+    min-height:230px!important;
+  }
+  .member-page.wix-reference-interior.mg-black-interiors.mg-six-help
+  .member-main > app-cliente-experiencia .support-quick-grid{
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+}
+
+/* Diálogo de cierre de sesión: nunca vuelve al blanco/verde global.
+   Se reutilizan los mismos handlers existentes del componente. */
+.member-page .mallqui-logout-overlay{
+  position:fixed!important;
+  inset:0!important;
+  z-index:10020!important;
+  display:grid!important;
+  place-items:center!important;
+  padding:clamp(12px,3vw,28px)!important;
+  background:rgba(4,10,14,.83)!important;
+  backdrop-filter:blur(8px)!important;
+}
+.member-page .mallqui-logout-overlay .mallqui-logout-dialog{
+  box-sizing:border-box!important;
+  width:min(100%,492px)!important;
+  max-height:calc(100dvh - 24px)!important;
+  overflow-y:auto!important;
+  padding:clamp(25px,3vw,38px)!important;
+  border-radius:9px!important;
+  border:1px solid #50626b!important;
+  background:#15232b!important;
+  background-image:linear-gradient(145deg,#1d2e37 0%,#111c23 100%)!important;
+  box-shadow:0 27px 76px rgba(0,0,0,.58)!important;
+  color:#fff!important;
+  text-align:left!important;
+  color-scheme:dark!important;
+}
+.member-page .mallqui-logout-dialog .mallqui-logout-icon{
+  box-sizing:border-box!important;
+  display:grid!important;
+  place-items:center!important;
+  width:52px!important;
+  height:52px!important;
+  margin:0 0 17px!important;
+  background:#382d38!important;
+  color:#ff8fa5!important;
+  border:1px solid #825463!important;
+  border-radius:7px!important;
+  font-size:27px!important;
+  font-weight:850!important;
+}
+.member-page .mallqui-logout-dialog h2{
+  color:#fff!important;
+  font-size:clamp(25px,2.3vw,32px)!important;
+  font-weight:880!important;
+  letter-spacing:-.8px!important;
+  line-height:1.17!important;
+  margin:0 0 13px!important;
+}
+.member-page .mallqui-logout-dialog p{
+  color:#c6d3d9!important;
+  font-size:14px!important;
+  font-weight:400!important;
+  line-height:1.65!important;
+  margin:0 0 27px!important;
+}
+.member-page .mallqui-logout-dialog .mallqui-logout-buttons{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  justify-content:flex-end!important;
+  align-items:center!important;
+  gap:11px!important;
+  margin:0!important;
+}
+.member-page .mallqui-logout-dialog .mallqui-logout-buttons>button{
+  box-sizing:border-box!important;
+  min-height:49px!important;
+  padding:12px 17px!important;
+  border-radius:5px!important;
+  font-size:13px!important;
+  font-weight:850!important;
+  line-height:1.3!important;
+  box-shadow:none!important;
+  cursor:pointer!important;
+  transition:background-color .18s,border-color .18s!important;
+}
+.member-page .mallqui-logout-dialog .mallqui-logout-cancel{
+  color:#fff!important;
+  background:#263941!important;
+  border:1px solid #647986!important;
+}
+.member-page .mallqui-logout-dialog .mallqui-logout-cancel:hover:not(:disabled){
+  color:#fff!important;
+  background:#344b57!important;
+  border-color:#9aadb5!important;
+}
+.member-page .mallqui-logout-dialog .mallqui-logout-accept{
+  color:#151c22!important;
+  background:#fa5b76!important;
+  border:1px solid #ff8a9f!important;
+}
+.member-page .mallqui-logout-dialog .mallqui-logout-accept:hover:not(:disabled){
+  background:#ff8097!important;
+  border-color:#ffb0bd!important;
+}
+.member-page .mallqui-logout-dialog .mallqui-logout-buttons>button:disabled{
+  opacity:.56!important;
+  cursor:wait!important;
+}
+.member-page .mallqui-logout-dialog :is(button,[tabindex]):focus-visible{
+  outline:3px solid #ffa7b6!important;
+  outline-offset:3px!important;
+}
+@media(max-width:530px){
+  .member-page .mallqui-logout-overlay .mallqui-logout-dialog{
+    width:100%!important;
+    padding:27px 20px!important;
+  }
+  .member-page .mallqui-logout-dialog .mallqui-logout-buttons{
+    flex-direction:column-reverse!important;
+    align-items:stretch!important;
+  }
+  .member-page .mallqui-logout-dialog .mallqui-logout-buttons>button{
+    width:100%!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .member-page .mallqui-logout-dialog .mallqui-logout-buttons>button{
+    transition:none!important;
+  }
+}
