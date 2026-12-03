@@ -674,104 +674,271 @@
   border-left-color:#ff657b!important;
 }
 
-/* MALLQUI GYM | AJUSTES DE COLOR BASADOS EN CAPTURAS, SIN MOVER LA INTERFAZ | 20261203
-   Revisadas las pantallas reales de Productos, Membresía, Entrenar,
-   Rutinas, Clases, Ayuda, Perfil, Avisos y Herramientas.
-   EXCLUSIVAMENTE color y contraste. Sin propiedades de geometría,
-   sin cambiar fotografías, secciones, rutas ni acciones Angular. */
+/* =======================================================================
+   MALLQUI GYM | LENGUAJE VISUAL ÚNICO DE SOCIO | 2026-12-03
+   Referencia: capturas entregadas de la interfaz de usuario + imagen del
+   portal principal. Gris plomo neutro, negro profundo, coral de la marca.
+   Solución: estilos de SUPERFICIE y ESTADO. Sin recolocar botones,
+   cambiar grids, anchos o márgenes ni modificar el menú principal.
+   ======================================================================= */
 
-/* Planes de Membresía: las promociones no deben quedar moradas frente
-   al diseño plomo. La selección mantiene su contorno rosado. */
-.member-page.mg-black-interiors .membership-real-module .membership-real-plan,
-.member-page.mg-black-interiors .membership-real-module .membership-plan-section,
-.member-page.mg-black-interiors .membership-real-module .membership-current-card,
-.member-page.mg-black-interiors .membership-real-module :is(
-  .membership-payment-history-card,.membership-checkout-card,.membership-selected-summary
-){
-  background:#222b2f!important;
-  background-image:none!important;
-  border-color:#465158!important;
+.member-page.mg-black-interiors{
+  --mg-wix-ink:#0b1114;
+  --mg-wix-plomo:#23292c;
+  --mg-wix-panel:#2b3236;
+  --mg-wix-raised:#343b3f;
+  --mg-wix-border:#4b555b;
+  --mg-wix-soft:#c2cbd0;
+  --mg-wix-white:#fcfdfd;
+  --mg-wix-rose:#ff657b;
+  --wix-page:#0b1114;
+  --wix-bg:#0b1114;
+  --wix-surface:#23292c;
+  --wix-surface-2:#2b3236;
+  --wix-card:#23292c;
+  --wix-card-deep:#2b3236;
+  --wix-field:#10181b;
+  --wix-border:#4b555b;
+  --wix-line:#4b555b;
+  --wix-label:#ff90a2;
+  --wix-coral:#ff657b;
+  --wix-accent:#ff657b;
+  background-color:#0b1114!important;
+  color:#fcfdfd!important;
+}
+.member-page.mg-black-interiors .member-main{
+  background-color:#0b1114!important;
+}
+
+/* Navegación: una sola pestaña destacada y campana/perfil reconocibles.
+   El estado activo se toma de módulo real Angular, no datos ficticios. */
+.member-page .mallqui-apex-menu>button{
+  color:#e3e7e8!important;
+  background:transparent!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+}
+.member-page .mallqui-apex-menu>button:hover:not(.active){
+  background:#273035!important;
   color:#fff!important;
 }
-.member-page.mg-black-interiors .membership-real-module .membership-real-plan.selected{
-  background:#2c363b!important;
-  background-image:none!important;
-  border-color:#ff657b!important;
+.member-page .mallqui-apex-menu>button.active{
+  background:#293038!important;
+  border:1px solid #ff657b!important;
+  box-shadow:inset 0 -2px #ff657b!important;
+  color:#fff!important;
 }
-.member-page.mg-black-interiors .membership-real-module .membership-real-plan:not(.selected):hover{
-  background:#2c363b!important;
-  border-color:#ed7f92!important;
+.member-page .mallqui-apex-user :is(.mallqui-apex-bell,.mallqui-apex-profile,.mallqui-apex-logout){
+  background:#202a2f!important;
+  border-color:#445158!important;
+  color:#fff!important;
+  box-shadow:none!important;
+}
+.member-page .mallqui-apex-user :is(.mallqui-apex-bell,.mallqui-apex-profile).active{
+  background:#303238!important;
+  border-color:#ff657b!important;
+  box-shadow:inset 0 -2px #ff657b!important;
+}
+.member-page .mallqui-apex-profile>span,
+.member-page .mallqui-apex-bell b{
+  background:#ff657b!important;
+  color:#10161a!important;
+}
+.member-page .mallqui-apex-menu>button:focus:not(:focus-visible),
+.member-page .mallqui-apex-user button:focus:not(:focus-visible){
+  outline:none!important;
+}
+.member-page .mallqui-apex-menu>button:focus-visible,
+.member-page .mallqui-apex-user button:focus-visible{
+  outline:2px solid #ffc1ca!important;
+  outline-offset:3px!important;
 }
 
-/* Tarjetas de ayuda, avisos y rutinas: misma profundidad y tono plomo.
-   No cambiar tarjetas de éxito, error ni estados de lectura. */
+/* Entrenar y mis rutinas: superficies y progreso de la misma identidad. */
+.member-page.mg-black-interiors .module-training-v34 .mg-focus-train,
+.member-page.mg-black-interiors .mg-routines-page .mg-focus-routine-hero,
+.member-page.mg-black-interiors .classes-live-page .classes-live-head,
+.member-page.mg-black-interiors .member-module:has(.profile-layout)>.member-module-hero{
+  background:#23292c!important;
+  background-image:none!important;
+  border-color:#4b555b!important;
+  color:#fcfdfd!important;
+  box-shadow:none!important;
+}
+.member-page.mg-black-interiors .module-training-v34 .mg-focus-train-progress,
+.member-page.mg-black-interiors .module-training-v34 .mg-focus-stage,
+.member-page.mg-black-interiors .mg-routines-page .mg-focus-routine-status,
+.member-page.mg-black-interiors .mg-routines-page :is(.mg-routine-history,.mg-routine-detail-card),
+.member-page.mg-black-interiors .classes-live-page :is(.mg-class-finder,.classes-live-card),
+.member-page.mg-black-interiors .member-module:has(.profile-layout) :is(.profile-summary-card,.profile-edit-card),
+.member-page.mg-black-interiors .mg-profile-security,
+.member-page.mg-black-interiors .mg-profile-security .member-module-card{
+  background:#2b3236!important;
+  background-image:none!important;
+  border-color:#4b555b!important;
+  color:#fcfdfd!important;
+}
+.member-page.mg-black-interiors .module-training-v34 .mg-focus-train-visual{
+  background:#151d20!important;
+  border-color:#55636a!important;
+}
+.member-page.mg-black-interiors .module-training-v34 .mg-focus-train-visual img{
+  filter:none!important;
+}
+.member-page.mg-black-interiors .mg-routines-page .mg-focus-routine-status :is(p,small),
+.member-page.mg-black-interiors .classes-live-page :is(.classes-live-head p,.mg-class-finder p){
+  color:#c2cbd0!important;
+}
+.member-page.mg-black-interiors .module-training-v34 .mg-training-quicklinks button,
+.member-page.mg-black-interiors :is(.mg-focus-minor,.mg-focus-text-button){
+  background:#343b3f!important;
+  color:#fff!important;
+  border-color:#59666c!important;
+}
+.member-page.mg-black-interiors .classes-live-page .mg-class-finder :is(input,select){
+  background:#10181b!important;
+  color:#fff!important;
+  border-color:#59666c!important;
+}
+
+/* Ayuda: el usuario ve temas definidos; las seis acciones no deben
+   parecer recuadros violetas distintos a la marca. */
+.member-page.mg-black-interiors.mg-six-help .support-center-v2{
+  background:transparent!important;
+  color:#fcfdfd!important;
+}
+.member-page.mg-black-interiors.mg-six-help .support-center-v2>.wix-support-intro{
+  background:#23292c!important;
+  background-image:none!important;
+  border-color:#4b555b!important;
+  color:#fff!important;
+}
 .member-page.mg-black-interiors.mg-six-help .support-center-v2 :is(
   .support-quick-help,.support-compose-card,.support-tracking-card
-),
-.member-page.mg-black-interiors.mg-six-notices .client-notice-list>article,
-.member-page.mg-black-interiors .mg-routines-page :is(
-  .mg-routine-history,.mg-routine-detail-card
-),
-.member-page.mg-black-interiors .classes-live-page :is(
-  .mg-class-finder,.classes-live-card
-),
+){
+  background:#23292c!important;
+  background-image:none!important;
+  border-color:#4b555b!important;
+  color:#fcfdfd!important;
+}
+.member-page.mg-black-interiors.mg-six-help .support-center-v2 .support-quick-grid>button{
+  background:#2b3236!important;
+  background-image:none!important;
+  color:#fcfdfd!important;
+  border-color:#556167!important;
+  box-shadow:none!important;
+}
+.member-page.mg-black-interiors.mg-six-help .support-center-v2 .support-quick-grid>button.selected,
+.member-page.mg-black-interiors.mg-six-help .support-center-v2 .support-quick-grid>button:hover{
+  background:#3b3137!important;
+  border-color:#ff7890!important;
+}
+.member-page.mg-black-interiors.mg-six-help .support-center-v2 .support-quick-grid>button small{
+  color:#c2cbd0!important;
+}
+.member-page.mg-black-interiors.mg-six-help .support-center-v2 :is(
+  .support-list-v2>article,.support-contact-v2 article
+){
+  background:#2b3236!important;
+  border-color:#556167!important;
+}
+.member-page.mg-black-interiors.mg-six-help .support-center-v2 .support-form-v2 :is(input,textarea){
+  background:#10181b!important;
+  border-color:#59666c!important;
+  color:#fcfdfd!important;
+}
+.member-page.mg-black-interiors.mg-six-help .support-center-v2 .mg-support-send{
+  background:#ff657b!important;
+  color:#111619!important;
+  border-color:#ff8495!important;
+}
+
+/* Avisos: quitar el lienzo azul rectangular, sin ocultar ni inventar
+   notificaciones del backend. Se mantiene distinción leído/pendiente. */
+.member-page.mg-black-interiors.mg-six-notices app-cliente-experiencia,
+.member-page.mg-black-interiors.mg-six-notices .client-extra-shell,
+.member-page.mg-black-interiors.mg-six-notices .client-notice-list{
+  background:#0b1114!important;
+  background-image:none!important;
+}
+.member-page.mg-black-interiors.mg-six-notices .client-extra-hero.notices-hero{
+  background:#23292c!important;
+  background-image:none!important;
+  border-color:#4b555b!important;
+}
+.member-page.mg-black-interiors.mg-six-notices .client-notice-list>article{
+  background:#2b3236!important;
+  background-image:none!important;
+  border-color:#4b555b!important;
+}
+.member-page.mg-black-interiors.mg-six-notices .client-notice-list>article.unread{
+  background:#34363a!important;
+  border-left-color:#ff657b!important;
+}
+.member-page.mg-black-interiors.mg-six-notices .client-notice-list>article :is(h3,p,small){
+  color:#eef3f3!important;
+}
+.member-page.mg-black-interiors.mg-six-notices .client-notice-list>article .client-notice-icon{
+  background:#3b3137!important;
+  color:#ff91a2!important;
+}
+
+/* Perfil: conservar foto, datos y botones. Formulario coherente en plomo. */
+.member-page.mg-black-interiors.mg-six-profile .member-module:has(.profile-layout)>.member-module-hero{
+  background-image:linear-gradient(95deg,rgba(15,22,26,.91),rgba(15,22,26,.38)),url('/assets/mallqui/mallqui-hero-interior-4k.webp')!important;
+  background-size:cover!important;
+  background-position:center!important;
+}
 .member-page.mg-black-interiors.mg-six-profile .profile-layout :is(
   .profile-summary-card,.profile-edit-card
 ){
-  background:#222b2f!important;
+  background:#23292c!important;
   background-image:none!important;
-  border-color:#465158!important;
+  border-color:#4b555b!important;
 }
-.member-page.mg-black-interiors.mg-six-help .support-center-v2 .support-quick-grid>button{
-  background:#2c363b!important;
-  background-image:none!important;
-  border-color:#52636a!important;
-  color:#f8fafb!important;
-}
-.member-page.mg-black-interiors.mg-six-help .support-center-v2 .support-quick-grid>button.selected{
-  background:#423139!important;
-  border-color:#ff8196!important;
+.member-page.mg-black-interiors.mg-six-profile .profile-layout :is(input,select),
+.member-page.mg-black-interiors.mg-six-profile .mg-profile-security input{
+  background:#10181b!important;
+  border-color:#59666c!important;
+  color:#fff!important;
 }
 
-/* Herramientas adicionales: quitar los controles verdosos/azulados,
-   mantener sus filtros, acciones de exportación, registros y botones. */
-.member-page.mg-black-interiors app-cliente-herramientas .client-tools{
-  background:#222b2f!important;
-  background-image:none!important;
-  border-color:#465158!important;
-}
-.member-page.mg-black-interiors app-cliente-herramientas .client-tools :is(
-  .tools-controls input,.tools-controls select,.tools-controls button
+/* Membresía: se mantiene la estructura real de las tres pestañas. */
+.member-page.mg-black-interiors .membership-real-module :is(
+  .membership-real-plan,.membership-current-card,.membership-plan-section,
+  .membership-payment-history-card,.membership-checkout-card,
+  .membership-payment-form,.membership-selected-summary
 ){
-  background:#11191d!important;
-  border-color:#52636a!important;
-  color:#f8fafb!important;
+  background:#23292c!important;
+  background-image:none!important;
+  border-color:#4b555b!important;
 }
-.member-page.mg-black-interiors app-cliente-herramientas .client-tools :is(
-  .tools-list article,.tools-kpis article,.profile-copy-grid button
+.member-page.mg-black-interiors .membership-real-module .membership-real-plan.selected{
+  border-color:#ff657b!important;
+  background:#34363a!important;
+}
+
+/* Productos: las fotos, el grid y el carrito siguen como están.
+   Solo se corrigen tonos de superficie, no posiciones. */
+.member-page.mg-black-interiors .member-shop-page :is(
+  .mallqui-products-home,.mallqui-products-home-head,.mallqui-product-purchase-card
 ){
-  background:#2c363b!important;
-  background-image:none!important;
-  border-color:#52636a!important;
+  background:#23292c!important;
+  border-color:#4b555b!important;
 }
-.member-page.mg-black-interiors app-cliente-herramientas .client-tools .tools-controls button.active{
-  background:#423139!important;
-  border-color:#ff8196!important;
+.member-page.mg-black-interiors .member-shop-page .mallqui-product-home-media{
+  background:#141c20!important;
+  background-image:none!important;
 }
 
-
-/* MALLQUI GYM · PRODUCTOS: SOLO COLORES, RESPETAR GEOMETRIA WIX.
-   No hay width, padding, margin, grid ni flex. Se mantienen el catálogo
-   y los controles existentes; no se recolocan elementos. */
-.member-page.mg-black-interiors.wix-reference-interior .member-shop-page .mallqui-product-home-media,
-.member-page.mg-black-interiors.wix-reference-interior .member-shop-page .mallqui-product-home-media.has-photo{
-  background:#1a262b!important;
-  background-image:none!important;
-  border-color:#465158!important;
+/* Indicaciones de accesibilidad y estados: hover sutil sin animaciones
+   llamativas. No se recolocan elementos de interfaz. */
+.member-page.mg-black-interiors .member-main button:not(:disabled):hover{
+  filter:brightness(1.05);
 }
-.member-page.mg-black-interiors.wix-reference-interior .member-shop-page .mallqui-products-home-meta,
-.member-page.mg-black-interiors.wix-reference-interior .member-shop-page .mallqui-product-home-status:not(.sin-stock){
-  background:#2b363b!important;
-  border-color:#52636a!important;
-  color:#f7f9f9!important;
+@media(prefers-reduced-motion:reduce){
+  .member-page .mallqui-apex-menu button,
+  .member-page .mallqui-apex-user button{
+    transition:none!important;
+  }
 }
