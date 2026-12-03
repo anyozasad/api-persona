@@ -537,19 +537,8 @@ import {
             <div class="mallqui-apex-scroll" aria-hidden="true"><span>SCROLL</span><i>↓</i></div>
           </section>
 
-          <section class="mg-guide-simple" aria-label="Tu siguiente paso y estado de la cuenta">
-            <div class="mg-guide-simple-main">
-              <span class="mg-guide-simple-kicker">TU SIGUIENTE PASO</span>
-              <h2>{{siguientePasoTitulo}}</h2>
-              <p>{{siguientePasoDescripcion}}</p>
-              <button type="button" class="mg-guide-simple-action" (click)="irSiguientePaso()">{{siguientePasoBoton}} <span aria-hidden="true">→</span></button>
-            </div>
-            <div class="mg-guide-simple-status" aria-label="Estado actual de tu membresía, rutina y clases">
-              <div [class.done]="!!membresiaActual"><span>1</span><p><b>Membresía</b><small>{{membresiaActual ? 'Activa' : 'Elige un plan'}}</small></p></div>
-              <div [class.done]="tieneRutinaAsignadaGym"><span>2</span><p><b>Rutina</b><small>{{tieneRutinaAsignadaGym ? 'Asignada' : (solicitudRutinaPendiente ? 'Solicitud enviada' : 'Solicítala al entrenador')}}</small></p></div>
-              <div [class.done]="reservasActivas.length>0"><span>3</span><p><b>Clases</b><small>{{reservasActivas.length ? 'Reserva confirmada' : 'Elige un horario'}}</small></p></div>
-            </div>
-          </section>
+          <!-- La portada conserva el único botón del siguiente paso.
+               El estado detallado se consulta en las tarjetas de Mi actividad. -->
 
           <section class="mallqui-apex-dashboard">
             <div class="mallqui-apex-section-title">
@@ -609,7 +598,9 @@ import {
                   <span><b>{{rutinaActual?.detalles?.length || 0}}</b> ejercicios</span>
                   <span>Entrenador: {{nombreEntrenador}}</span>
                 </div>
-                <button type="button" class="apex-routine-link" (click)="abrirModulo(tieneRutinaAsignadaGym ? 'rutinas' : (solicitudRutinaPendiente ? 'soporte' : 'casa'))">
+                <button type="button" class="apex-routine-link"
+                  *ngIf="!(solicitudRutinaPendiente && siguientePasoModulo==='soporte')"
+                  (click)="abrirModulo(tieneRutinaAsignadaGym ? 'rutinas' : (solicitudRutinaPendiente ? 'soporte' : 'casa'))">
                   {{tieneRutinaAsignadaGym ? 'Ver mi rutina' : (solicitudRutinaPendiente ? 'Revisar mi solicitud' : 'Solicitar rutina')}} <span aria-hidden="true">→</span>
                 </button>
               </article>
