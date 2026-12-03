@@ -21,7 +21,7 @@ import {
   selector: 'app-usuario',
   standalone: true,
   imports: [CommonModule, FormsModule, ClienteExperienciaComponent, ClienteHerramientasComponent, PedidosClienteComponent],
-  styleUrls: ['../mallqui-member.css', '../ui-readable.css', './usuario-productos.css', './usuario-clases.css', './usuario-perfil.css', './usuario-ux-claro.css', './usuario-ux-final.css', './usuario-ux-compacto.css', './usuario-rojo-ux.css', './usuario-paleta-carbon.css', './usuario-entrenamiento-profesional.css', './usuario-experiencia-final.css', './usuario-rutinas-claro.css', './usuario-interiores-premium.css', './usuario-wix-refinado.css', './usuario-wix-flujos.css', './usuario-entrenar-rutinas-clases.css'],
+  styleUrls: ['../mallqui-member.css', '../ui-readable.css', './usuario-productos.css', './usuario-clases.css', './usuario-perfil.css', './usuario-ux-claro.css', './usuario-ux-final.css', './usuario-ux-compacto.css', './usuario-rojo-ux.css', './usuario-paleta-carbon.css', './usuario-entrenamiento-profesional.css', './usuario-experiencia-final.css', './usuario-rutinas-claro.css', './usuario-interiores-premium.css', './usuario-wix-refinado.css', './usuario-wix-flujos.css', './usuario-entrenar-rutinas-clases.css', './usuario-wix-cuenta-avisos.css'],
   encapsulation: ViewEncapsulation.None,
   template: `
     <div class="member-page" [class.wix-reference-interior]="['productos','pagos','soporte','calendario'].includes(moduloActivo)" [class.mg-six-help]="moduloActivo==='soporte'" [class.mg-six-notices]="moduloActivo==='avisos'" [class.mg-six-profile]="moduloActivo==='perfil'" [class.mg-black-interiors]="moduloActivo!=='inicio'" data-ui-version="plomo-mallqui-20261202-r2">
@@ -2094,6 +2094,11 @@ import {
               <h2>{{nombreCorto}}</h2>
               <p>{{perfil?.correo || 'Cliente Mallqui Gym'}}</p>
               <span>{{perfil?.estado || 'Activo'}}</span>
+              <div class="mg-profile-completion" aria-label="Progreso de datos de tu perfil">
+                <div class="mg-profile-completion-head"><strong>Mi información</strong><span>{{porcentajePerfil}}% completo</span></div>
+                <div class="mg-profile-completion-track" role="progressbar" aria-label="Perfil completo" aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="porcentajePerfil"><span [style.width.%]="porcentajePerfil"></span></div>
+                <p>{{porcentajePerfil===100 ? 'Tus datos principales están completos.' : 'Completa los datos que faltan y guarda los cambios.'}}</p>
+              </div>
               <div class="mg-profile-id-card">
                 <small>DOCUMENTO DE IDENTIDAD</small>
                 <strong>{{perfil?.dni || 'No registrado'}}</strong>
