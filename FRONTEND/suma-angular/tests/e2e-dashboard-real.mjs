@@ -60,8 +60,8 @@ try {
 
   await paso('Angular abre login',async()=>{
     await page.goto(base+'/login',{waitUntil:'domcontentloaded'});
-    await page.locator('input[name="email"]').fill(usuario);
-    await page.locator('input[name="password"]').fill(clave);
+    await page.locator('input[name="identificadorAcceso"]').fill(usuario);
+    await page.locator('input[name="claveAcceso"]').fill(clave);
     await page.locator('.mq-login-submit').click();
     await page.waitForURL('**/admin',{timeout:30000});
     await page.locator('.mg-current-topbar h1').waitFor({timeout:30000});
