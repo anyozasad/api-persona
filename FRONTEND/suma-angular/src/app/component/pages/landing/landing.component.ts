@@ -586,7 +586,7 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
   imagenAlternativa(event: Event): void {
     const imagen=event.target as HTMLImageElement;
     if (!imagen) return;
-    const alternativa='/assets/mallqui/mallqui-cover.webp';
+    const alternativa='/assets/mallqui/mallqui-hero-interior-4k.webp';
     if (imagen.dataset['imagenAlternativaAplicada']==='si' || imagen.src.endsWith(alternativa)) {
       imagen.style.visibility='hidden';
       return;
