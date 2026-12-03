@@ -1219,3 +1219,134 @@
     padding:18px 0 30px!important;
   }
 }
+
+
+
+/* MALLQUI GYM · RESTAURACION DE PRODUCTOS SIN REDISEÑAR · 20261203
+   Revertir exclusivamente el cambio no solicitado de la cabecera del
+   catálogo. Se conserva la disposición original Wix: encabezado plano
+   con carrito a la derecha, catálogo inferior y fotos de productos.
+   No se cambian componentes, eventos, rutas, almacenamiento ni botones. */
+.member-page.mg-black-interiors.wix-reference-interior
+.member-main>section.member-shop-page{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  align-content:start!important;
+  gap:17px!important;
+  box-sizing:border-box!important;
+  width:calc(100% - clamp(28px,4vw,72px))!important;
+  max-width:1560px!important;
+  padding:clamp(17px,2.5vw,32px) 0 45px!important;
+  margin-inline:auto!important;
+  background:transparent!important;
+  border:0!important;
+}
+/* No generar un segundo panel gris para un título. */
+.member-page.mg-black-interiors.wix-reference-interior
+.member-main>section.member-shop-page>header.wix-products-head{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:flex-end!important;
+  justify-content:space-between!important;
+  flex-wrap:wrap!important;
+  gap:18px 25px!important;
+  width:100%!important;
+  min-height:0!important;
+  max-height:none!important;
+  margin:0!important;
+  padding:8px 0 23px!important;
+  background:none!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  border-bottom:1px solid #465158!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  outline:0!important;
+}
+.member-page.mg-black-interiors.wix-reference-interior
+.member-main>section.member-shop-page>header.wix-products-head
+.wix-products-head-copy{
+  flex:1 1 440px!important;
+  min-width:0!important;
+  max-width:950px!important;
+  padding:0!important;
+  margin:0!important;
+  background:transparent!important;
+}
+.member-page.mg-black-interiors.wix-reference-interior
+.member-main>section.member-shop-page>header.wix-products-head
+.wix-products-head-copy h1{
+  font-size:clamp(30px,3.15vw,44px)!important;
+  line-height:1.12!important;
+  margin:8px 0 9px!important;
+  color:#fff!important;
+}
+.member-page.mg-black-interiors.wix-reference-interior
+.member-main>section.member-shop-page>header.wix-products-head
+.wix-products-head-copy p{
+  margin:0!important;
+  color:#c0cacc!important;
+  line-height:1.55!important;
+}
+.member-page.mg-black-interiors.wix-reference-interior
+.member-main>section.member-shop-page>header.wix-products-head
+.wix-products-head-actions{
+  display:flex!important;
+  align-items:center!important;
+  flex:0 0 auto!important;
+  gap:10px!important;
+  width:auto!important;
+  padding:0 0 3px!important;
+  margin:0!important;
+}
+.member-page.mg-black-interiors.wix-reference-interior
+.member-main>section.member-shop-page>section.mallqui-products-home{
+  width:100%!important;
+  max-width:100%!important;
+  margin:0!important;
+  min-width:0!important;
+  overflow:hidden!important;
+  border:1px solid #465158!important;
+  border-radius:12px!important;
+  background:#222b2f!important;
+  box-shadow:none!important;
+}
+.member-page.mg-black-interiors.wix-reference-interior
+.member-shop-page .mallqui-products-home-head{
+  min-height:0!important;
+  padding:22px clamp(18px,2vw,30px)!important;
+  border-bottom:1px solid #465158!important;
+  background:#2b3539!important;
+}
+.member-page.mg-black-interiors.wix-reference-interior
+.member-shop-page :is(.mg-shop-search,.mg-shop-utility){
+  background:#222b2f!important;
+}
+.member-page.mg-black-interiors.wix-reference-interior
+.member-shop-page .mg-shop-categories{
+  background:#243035!important;
+}
+@media(max-width:660px){
+  .member-page.mg-black-interiors.wix-reference-interior
+  .member-main>section.member-shop-page{
+    width:calc(100% - 24px)!important;
+    padding:16px 0 30px!important;
+  }
+  .member-page.mg-black-interiors.wix-reference-interior
+  .member-main>section.member-shop-page>header.wix-products-head{
+    align-items:flex-start!important;
+    padding:7px 0 18px!important;
+  }
+  .member-page.mg-black-interiors.wix-reference-interior
+  .member-main>section.member-shop-page>header.wix-products-head
+  .wix-products-head-actions{
+    width:100%!important;
+    flex-wrap:wrap!important;
+  }
+  .member-page.mg-black-interiors.wix-reference-interior
+  .member-main>section.member-shop-page>header.wix-products-head
+  .wix-products-head-actions button{
+    flex:1 1 auto!important;
+  }
+}
