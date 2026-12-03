@@ -801,6 +801,12 @@
   border-color:#59666c!important;
 }
 
+/* El fondo exterior de Ayuda debe coincidir con el del resto del portal. */
+.member-page.mg-black-interiors.mg-six-help app-cliente-experiencia,
+.member-page.mg-black-interiors.mg-six-help .client-extra-shell{
+  background:#0b1114!important;
+  background-image:none!important;
+}
 /* Ayuda: el usuario ve temas definidos; las seis acciones no deben
    parecer recuadros violetas distintos a la marca. */
 .member-page.mg-black-interiors.mg-six-help .support-center-v2{
