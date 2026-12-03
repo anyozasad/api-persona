@@ -686,8 +686,8 @@
   align-content:start!important;
   gap:17px!important;
   box-sizing:border-box!important;
-  width:calc(100% - clamp(28px,4vw,72px))!important;
-  max-width:1560px!important;
+  width:calc(100% - clamp(28px,7vw,100px))!important;
+  max-width:1440px!important;
   padding:clamp(17px,2.5vw,32px) 0 45px!important;
   margin-inline:auto!important;
   background:transparent!important;
@@ -779,6 +779,33 @@
 .member-shop-page .mg-shop-categories{
   background:#243035!important;
 }
+/* Producto: evitar bandas moradas detrás de las fotografías y etiquetas.
+   El tamaño de las imágenes y las posiciones de las tarjetas no cambian. */
+.member-page.mg-black-interiors.wix-reference-interior
+.member-shop-page .mallqui-product-home-media,
+.member-page.mg-black-interiors.wix-reference-interior
+.member-shop-page .mallqui-product-home-media.has-photo {
+  background:linear-gradient(180deg,#263238,#151d21)!important;
+  border-color:#48565e!important;
+}
+.member-page.mg-black-interiors.wix-reference-interior
+.member-shop-page .mallqui-product-purchase-card {
+  background:#222b2f!important;
+  border-color:#465158!important;
+}
+.member-page.mg-black-interiors.wix-reference-interior
+.member-shop-page .mallqui-product-home-status:not(.sin-stock),
+.member-page.mg-black-interiors.wix-reference-interior
+.member-shop-page .mallqui-products-home-meta {
+  background:#2b363b!important;
+  border-color:#52646a!important;
+  color:#f7f9f9!important;
+}
+.member-page.mg-black-interiors.wix-reference-interior
+.member-shop-page .mallqui-product-home-copy {
+  background:#222b2f!important;
+}
+
 @media(max-width:660px){
   .member-page.mg-black-interiors.wix-reference-interior
   .member-main>section.member-shop-page{
