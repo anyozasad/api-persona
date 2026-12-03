@@ -916,11 +916,13 @@ import {
           <section class="mg-focus-train" *ngIf="!sesionCasaActiva && !sesionCasaTerminada" aria-label="Tu espacio de entrenamiento">
             <div class="mg-focus-train-body">
               <div class="mg-focus-train-copy">
-                <span class="mg-focus-kicker">ENTRENAMIENTO PERSONAL · MALLQUI GYM</span>
-                <span class="mg-focus-phase" [class.is-ready]="tieneRutinaAsignadaGym">
-                  <i aria-hidden="true"></i>
-                  {{tieneRutinaAsignadaGym ? 'Rutina publicada' : (solicitudRutinaPendiente ? 'Solicitud en revisión' : (!membresiaActual ? 'Membresía pendiente' : 'Primer paso'))}}
-                </span>
+                <div class="mg-focus-meta">
+                  <span class="mg-focus-kicker">ENTRENAMIENTO PERSONAL · MALLQUI GYM</span>
+                  <span class="mg-focus-phase" [class.is-ready]="tieneRutinaAsignadaGym">
+                    <i aria-hidden="true"></i>
+                    {{tieneRutinaAsignadaGym ? 'Rutina publicada' : (solicitudRutinaPendiente ? 'Solicitud en revisión' : (!membresiaActual ? 'Membresía pendiente' : 'Primer paso'))}}
+                  </span>
+                </div>
                 <h1>{{tieneRutinaAsignadaGym ? 'Tu rutina está lista.' : (solicitudRutinaPendiente ? 'Tu solicitud está en revisión.' : (!membresiaActual ? 'Comienza con tu membresía.' : 'Prepara tu primer entrenamiento.'))}}</h1>
                 <p>{{tieneRutinaAsignadaGym
                   ? 'Tu entrenador ha publicado tus ejercicios. Consulta el plan y comienza cuando estés listo.'
@@ -948,21 +950,24 @@ import {
             <div class="mg-focus-train-progress" aria-label="Progreso de tu entrenamiento">
               <div class="mg-focus-stage" [class.is-done]="!!membresiaActual">
                 <span>{{membresiaActual ? '✓' : '1'}}</span>
-                <div><strong>Membresía</strong>
-                  <small>{{membresiaActual ? ('Vigente hasta '+fechaCortaPortal(membresiaActual.fecha_fin)) : 'Por activar'}}</small></div>
-                <span class="mg-focus-stage-state">{{membresiaActual ? 'Confirmada' : 'Pendiente'}}</span>
+                <div class="mg-focus-stage-copy"><strong>Membresía</strong>
+                  <small>{{membresiaActual ? ('Vigente hasta '+fechaCortaPortal(membresiaActual.fecha_fin)) : 'Por activar'}}</small>
+                  <span class="mg-focus-stage-state">{{membresiaActual ? 'Confirmada' : 'Pendiente'}}</span>
+                </div>
               </div>
               <div class="mg-focus-stage" [class.is-done]="tieneRutinaAsignadaGym" [class.is-current]="!tieneRutinaAsignadaGym && !!membresiaActual">
                 <span>{{tieneRutinaAsignadaGym ? '✓' : '2'}}</span>
-                <div><strong>Rutina</strong>
-                  <small>{{tieneRutinaAsignadaGym ? (ejerciciosCasaActuales.length+' ejercicios asignados') : (solicitudRutinaPendiente ? 'En revisión del entrenador' : 'Por solicitar')}}</small></div>
-                <span class="mg-focus-stage-state">{{tieneRutinaAsignadaGym ? 'Publicada' : (solicitudRutinaPendiente ? 'En revisión' : 'Por solicitar')}}</span>
+                <div class="mg-focus-stage-copy"><strong>Rutina</strong>
+                  <small>{{tieneRutinaAsignadaGym ? (ejerciciosCasaActuales.length+' ejercicios asignados') : (solicitudRutinaPendiente ? 'En revisión del entrenador' : 'Por solicitar')}}</small>
+                  <span class="mg-focus-stage-state">{{tieneRutinaAsignadaGym ? 'Publicada' : (solicitudRutinaPendiente ? 'En revisión' : 'Por solicitar')}}</span>
+                </div>
               </div>
               <div class="mg-focus-stage" [class.is-done]="puedeEntrenarRutinaGym">
                 <span>{{puedeEntrenarRutinaGym ? '✓' : '3'}}</span>
-                <div><strong>Entrenamiento</strong>
-                  <small>{{puedeEntrenarRutinaGym ? 'Disponible para comenzar' : 'Después de publicar tu rutina'}}</small></div>
-                <span class="mg-focus-stage-state">{{puedeEntrenarRutinaGym ? 'Disponible' : 'Por activar'}}</span>
+                <div class="mg-focus-stage-copy"><strong>Entrenamiento</strong>
+                  <small>{{puedeEntrenarRutinaGym ? 'Disponible para comenzar' : 'Después de publicar tu rutina'}}</small>
+                  <span class="mg-focus-stage-state">{{puedeEntrenarRutinaGym ? 'Disponible' : 'Por activar'}}</span>
+                </div>
               </div>
             </div>
           </section>
