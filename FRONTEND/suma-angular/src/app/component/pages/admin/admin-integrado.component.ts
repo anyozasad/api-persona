@@ -2229,11 +2229,26 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
               <strong>Aún no hay reservas</strong>
               <p>Selecciona un socio, una clase y una fecha para registrar la primera. Después aparecerá aquí y podrás administrar su asistencia.</p>
             </div>
+            <div *ngIf="!reservasCargando && !reservasError && reservas.length"
+                 class="mg-membership-search" role="search" aria-label="Buscar reservas registradas">
+              <label class="mg-membership-search-input" for="mg-buscar-reservas">
+                <span aria-hidden="true">⌕</span>
+                <input id="mg-buscar-reservas" type="search" [(ngModel)]="reservasBusqueda"
+                  placeholder="Buscar socio, DNI, clase, fecha o estado..."
+                  aria-label="Buscar una reserva por socio, DNI, clase, fecha o estado"
+                  autocomplete="off" spellcheck="false">
+              </label>
+              <button type="button" *ngIf="reservasBusqueda" class="mg-membership-search-clear"
+                (click)="reservasBusqueda=''" aria-label="Limpiar búsqueda de reservas">Limpiar</button>
+              <span class="mg-membership-search-count" role="status" aria-live="polite">
+                {{reservasFiltradas.length}} de {{reservas.length}} reservas
+              </span>
+            </div>
             <div class="table-wrap mg-reservas-lista" *ngIf="!reservasCargando && !reservasError && reservas.length">
               <table class="management-table">
                 <thead><tr><th>Socio</th><th>Clase y entrenador</th><th>Fecha</th><th>Estado</th><th>Acciones</th></tr></thead>
                 <tbody>
-                  <tr *ngFor="let r of reservas">
+                  <tr *ngFor="let r of reservasFiltradas">
                     <td><strong>{{nombreCliente(r.cliente)}}</strong><small>Reserva #{{r.id_reserva}}</small></td>
                     <td><strong>{{r.clase?.nombre || 'Clase no disponible'}}</strong><small>{{nombreEntrenador(r.clase?.entrenador)}}</small></td>
                     <td>{{r.fecha_clase | date:'dd/MM/yyyy'}}</td>
@@ -2253,6 +2268,12 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
                             (click)="cancelarReservaAdmin(r)">Cancelar reserva</button>
                         </div>
                       </details>
+                    </td>
+                  </tr>
+                  <tr *ngIf="reservas.length && !reservasFiltradas.length">
+                    <td colspan="5" class="mg-membership-search-empty">
+                      No se encontraron reservas con ese criterio.
+                      <button type="button" (click)="reservasBusqueda=''">Ver todas</button>
                     </td>
                   </tr>
                 </tbody>
@@ -3294,6 +3315,32 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   categorias: any[] = [];
   rutinas: any[] = [];
   reservas: any[] = [];
+  reservasBusqueda = '';
+
+  /** Filtra únicamente reservas consultadas; no altera estados, pagos ni operaciones. */
+  get reservasFiltradas(): any[] {
+    const termino = this.textoBusqueda(this.reservasBusqueda);
+    if (!termino) return this.reservas;
+    return this.reservas.filter((reserva: any) => {
+      const fechaIso = String(reserva?.fecha_clase ?? '').split('T')[0];
+      const fechaPartes = /^(\d{4})-(\d{2})-(\d{2})$/.exec(fechaIso);
+      const fechaMostrada = fechaPartes
+        ? fechaPartes[3] + '/' + fechaPartes[2] + '/' + fechaPartes[1] : fechaIso;
+      const campos = [
+        reserva?.id_reserva,
+        reserva?.id_cliente,
+        this.nombreCliente(reserva?.cliente),
+        reserva?.cliente?.dni,
+        reserva?.cliente?.numero_documento,
+        reserva?.clase?.nombre,
+        this.nombreEntrenador(reserva?.clase?.entrenador),
+        fechaIso, fechaMostrada,
+        reserva?.estado
+      ];
+      return this.textoBusqueda(campos.filter((v: unknown) => v != null).join(' ')).includes(termino);
+    });
+  }
+
   reservasCargando = false;
   reservasError = '';
   reservaEditandoId = 0;

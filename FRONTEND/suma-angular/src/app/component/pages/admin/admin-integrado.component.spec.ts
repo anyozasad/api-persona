@@ -91,6 +91,34 @@ describe('AdminIntegradoComponent - pruebas funcionales del dashboard', () => {
     expect(api.clienteMembresias).not.toHaveBeenCalled();
   });
 
+  it('filtra las reservas por socio, DNI, clase, fecha o estado sin modificar datos', () => {
+    const reservas=[
+      {id_reserva:1,id_cliente:7,cliente:{nombres:'César',apellidos:'Pérez',dni:'12345678'},
+        clase:{nombre:'Entrenamiento inicial',entrenador:{nombres:'Germain',apellidos:'Bravo'}},
+        fecha_clase:'2026-12-25T05:00:00.000000Z',estado:'Reservada'},
+      {id_reserva:2,id_cliente:8,cliente:{nombres:'Marcos',apellidos:'Zumaran',dni:'87654321'},
+        clase:{nombre:'Fuerza y masa muscular',entrenador:{nombres:'Andy',apellidos:'Grifa'}},
+        fecha_clase:'2026-12-18',estado:'Cancelada'}
+    ];
+    component.reservas=reservas;
+    const casos: Array<[string, any]> = [
+      ['cesar',reservas[0]],['12345678',reservas[0]],
+      ['entrenamiento',reservas[0]],['germain',reservas[0]],
+      ['25/12/2026',reservas[0]],['2026-12-18',reservas[1]],
+      ['cancelada',reservas[1]],['87654321',reservas[1]]
+    ];
+    for (const [buscar,resultado] of casos) {
+      component.reservasBusqueda=buscar;
+      expect(component.reservasFiltradas).toEqual([resultado]);
+    }
+    component.reservasBusqueda='no-encontrado';
+    expect(component.reservasFiltradas).toEqual([]);
+    component.reservasBusqueda='';
+    expect(component.reservasFiltradas).toEqual(reservas);
+    expect(component.reservas).toBe(reservas);
+    expect(api.crearReservaAdmin).not.toHaveBeenCalled();
+  });
+
   it('Inicio muestra un solo estado de datos legacy, sin inventar tablas faltantes', () => {
     component.estadoOperativoDashboard={
       api:true,database:true,operativo:false,base_datos:'gym_system',
