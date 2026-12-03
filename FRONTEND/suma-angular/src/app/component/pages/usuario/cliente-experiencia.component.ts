@@ -811,20 +811,23 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
                   </div>
 
                   <h3>{{s.asunto}}</h3>
-                  <p>{{s.mensaje}}</p>
-
-                  <div class="support-flow">
-                    <span class="done">1 <small>Enviada</small></span>
-                    <i></i>
-                    <span [class.done]="s.estado!=='Pendiente' || !!s.respuesta">2 <small>Revisada</small></span>
-                    <i></i>
-                    <span [class.done]="!!s.respuesta">3 <small>Respondida</small></span>
+                  <details class="mg-support-sent-message">
+                    <summary>Ver mensaje que enviaste <span aria-hidden="true">⌄</span></summary>
+                    <p>{{s.mensaje}}</p>
+                  </details>
+                  <div class="mg-support-request-progress" role="status">
+                    <span [class.done]="true"><i aria-hidden="true">✓</i> Enviada</span>
+                    <span [class.done]="s.estado!=='Pendiente' || !!s.respuesta"><i aria-hidden="true">{{s.estado!=='Pendiente' || !!s.respuesta ? '✓' : '·'}}</i> Revisada</span>
+                    <span [class.done]="!!s.respuesta"><i aria-hidden="true">{{s.respuesta ? '✓' : '·'}}</i> Respondida</span>
                   </div>
 
                   <div class="client-support-answer" *ngIf="s.respuesta">
                     <span>RESPUESTA DEL GIMNASIO</span>
                     <p>{{s.respuesta}}</p>
                     <small>{{fecha(s.fecha_respuesta)}}</small>
+                    <button *ngIf="esSolicitudRutina(s)" class="mg-support-see-routine" type="button" (click)="navegar.emit('rutinas')">
+                      Revisar mis rutinas <span aria-hidden="true">→</span>
+                    </button>
                   </div>
                 </article>
 
