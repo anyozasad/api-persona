@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, ViewEncapsulation } from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewEncapsulation, ViewChild, ElementRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -1504,7 +1504,7 @@ import {
             <div class="mg-class-results-info" role="status" *ngIf="clases.length">
               <span><b>{{clasesFiltradasPortal.length}}</b> {{clasesFiltradasPortal.length===1 ? 'clase encontrada' : 'clases encontradas'}} de {{clases.length}} registradas</span>
               <button type="button" *ngIf="busquedaClasesPortal || soloClasesAfinObjetivo || horarioClasesPortal!=='todos' || diaClasesPortal!=='todos' || ordenClasesPortal!=='fecha'"
-                (click)="limpiarFiltrosClasesPortal(); filtrosClases.open=false">Quitar filtros <span aria-hidden="true">×</span></button>
+                (click)="mostrarTodasLasClasesPortal()">Quitar filtros <span aria-hidden="true">×</span></button>
             </div>
 
             <div class="classes-live-grid" *ngIf="clases.length && clasesFiltradasPortal.length">
@@ -1559,7 +1559,7 @@ import {
                 <h3>No hay clases con esos filtros</h3>
                 <p>Hay {{clases.length}} {{clases.length===1 ? 'clase registrada' : 'clases registradas'}}. Puedes cambiar los filtros o verlas todas.</p>
               </div>
-              <button type="button" (click)="limpiarFiltrosClasesPortal(); filtrosClases.open=false">
+              <button type="button" (click)="mostrarTodasLasClasesPortal()">
                 Mostrar las {{clases.length}} {{clases.length===1 ? 'clase' : 'clases'}} <span aria-hidden="true">→</span>
               </button>
             </section>
@@ -2592,6 +2592,7 @@ import {
   `]
 })
 export class UsuarioComponent implements OnInit, OnDestroy {
+  @ViewChild('filtrosClases') private filtrosClasesEl?:ElementRef<HTMLDetailsElement>;
   moduloActivo='inicio'; cargando=true; portalCargado=false; error=''; toast='';
   modulosConError:string[]=[];
   erroresDetallePortal: Record<string,{http:number}>={};
@@ -3730,6 +3731,10 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     this.horarioClasesPortal='todos';
     this.diaClasesPortal='todos';
     this.ordenClasesPortal='fecha';
+  }
+  mostrarTodasLasClasesPortal():void{
+    this.limpiarFiltrosClasesPortal();
+    if(this.filtrosClasesEl?.nativeElement) this.filtrosClasesEl.nativeElement.open=false;
   }
 
   get categoriasProductoInicio():string[]{
