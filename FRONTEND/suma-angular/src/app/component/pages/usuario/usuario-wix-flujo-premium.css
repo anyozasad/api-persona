@@ -3177,11 +3177,18 @@ app-usuario>.member-page{
   animation:none!important;
   transform:none;
 }
-/* Mostrar solamente la fotografía local aprobada. Al ocultar
-   las diapositivas se evita que la imagen cambie automáticamente. */
+/* Carrusel de fotografías locales en el Inicio del usuario.
+   Solo cambia el fondo; conserva los textos, botones y diseño. */
 .member-page .mallqui-apex-home .mallqui-apex-carousel {
-  display:none!important;
+  display:block!important;
 }
+.member-page .mallqui-apex-home .mallqui-apex-slide {
+  animation-duration:20s;
+}
+.member-page .mallqui-apex-home .mallqui-apex-slide.slide-1 { animation-delay:0s; }
+.member-page .mallqui-apex-home .mallqui-apex-slide.slide-2 { animation-delay:5s; }
+.member-page .mallqui-apex-home .mallqui-apex-slide.slide-3 { animation-delay:10s; }
+.member-page .mallqui-apex-home .mallqui-apex-slide.slide-4 { animation-delay:15s; }
 .member-page .mallqui-apex-home .mallqui-apex-static {
   animation:none!important;
   transition:none!important;
