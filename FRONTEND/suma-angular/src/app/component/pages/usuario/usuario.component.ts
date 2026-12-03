@@ -385,7 +385,7 @@ import {
               <div class="mg-cart-items" *ngIf="carritoProductos.length; else carritoVacio">
                 <article *ngFor="let item of carritoProductos">
                   <div class="mg-cart-item-image">
-                    <img [src]="item.foto || 'assets/mallqui/producto-sin-imagen.svg'" [alt]="item.nombre_producto">
+                    <img [src]="item.foto || 'assets/mallqui/producto-sin-imagen.svg'" [alt]="item.nombre_producto" (error)="imagenProductoError(item)">
                   </div>
                   <div class="mg-cart-item-info">
                     <b>{{item.nombre_producto}}</b>

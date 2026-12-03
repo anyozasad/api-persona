@@ -518,7 +518,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
               <article *ngFor="let p of productosDestacadosDashboard" class="mg-catalog-product">
                 <div class="mg-catalog-product-photo">
                   <img *ngIf="fotoProductoDisponibleDashboard(p.foto)" [src]="p.foto"
-                    [alt]="'Foto de ' + p.nombre_producto">
+                    [alt]="'Foto de ' + p.nombre_producto" (error)="p.foto=null">
                   <span *ngIf="!fotoProductoDisponibleDashboard(p.foto)" class="mg-catalog-no-photo">
                     <i>▧</i><small>Foto pendiente</small>
                   </span>

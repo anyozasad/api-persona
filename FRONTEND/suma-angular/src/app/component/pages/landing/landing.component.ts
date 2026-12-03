@@ -61,7 +61,8 @@ import { GymApiService } from '../../../core/services/gym-api.service';
             aria-hidden="true"
             decoding="async"
             loading="eager"
-            [attr.fetchpriority]="i === 0 ? 'high' : 'low'">
+            [attr.fetchpriority]="i === 0 ? 'high' : 'low'"
+            (error)="imagenAlternativa($event)">
           <div class="mq-hero-overlay"></div>
           <div class="mq-shell mq-hero-content">
             <p class="mq-overline">ENTRENA CON MALLQUI GYM</p>
@@ -150,7 +151,7 @@ import { GymApiService } from '../../../core/services/gym-api.service';
               [class.mq-gallery-wide]="i === 1 || i === 4"
               (click)="abrirGaleria(i)"
               [attr.aria-label]="'Abrir ' + foto.texto">
-              <img [src]="foto.img" [alt]="foto.alt" loading="lazy" decoding="async">
+              <img [src]="foto.img" [alt]="foto.alt" loading="lazy" decoding="async" (error)="imagenAlternativa($event)">
               <span>{{foto.texto}}</span>
             </button>
           </div>
@@ -256,7 +257,7 @@ import { GymApiService } from '../../../core/services/gym-api.service';
           <button type="button" class="mq-lightbox-arrow prev" aria-label="Imagen anterior" (click)="galeriaAnterior()">‹</button>
 
           <div class="mq-lightbox-photo">
-            <img [src]="fotosGaleria[galeriaActiva].img" [alt]="fotosGaleria[galeriaActiva].alt">
+            <img [src]="fotosGaleria[galeriaActiva].img" [alt]="fotosGaleria[galeriaActiva].alt" (error)="imagenAlternativa($event)">
           </div>
 
           <div class="mq-lightbox-copy">
@@ -580,6 +581,18 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
       left: 0,
       behavior
     });
+  }
+
+  imagenAlternativa(event: Event): void {
+    const imagen=event.target as HTMLImageElement;
+    if (!imagen) return;
+    const alternativa='/assets/mallqui/mallqui-cover.webp';
+    if (imagen.dataset['imagenAlternativaAplicada']==='si' || imagen.src.endsWith(alternativa)) {
+      imagen.style.visibility='hidden';
+      return;
+    }
+    imagen.dataset['imagenAlternativaAplicada']='si';
+    imagen.src=alternativa;
   }
 
   abrirGaleria(index: number): void {
