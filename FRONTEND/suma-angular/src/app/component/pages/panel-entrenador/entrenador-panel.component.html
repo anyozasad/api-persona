@@ -79,7 +79,7 @@
             <p>Desde aquí puedes gestionar los planes de tus socios, sus solicitudes y tus próximas clases con información del gimnasio.</p>
             <div class="trainer-hero-actions">
               <button type="button" class="trainer-hero-primary" (click)="abrirTrabajoDeRutinas()">
-                <svg class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span>{{borradoresDeRutina ? 'Continuar mis rutinas' : 'Preparar una rutina'}}</span><svg class="trainer-btn-icon trainer-btn-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+                <svg class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span>{{borradoresDeRutina ? 'Continuar rutinas de socios' : 'Preparar rutina para un socio'}}</span><svg class="trainer-btn-icon trainer-btn-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
               </button>
               <button *ngIf="proximasClases.length" type="button" class="trainer-hero-secondary" (click)="cambiar('reservas')">
                 <svg class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg> Controlar asistencia
