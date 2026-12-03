@@ -153,3 +153,30 @@
   min-width: 0 !important;
   flex: 1 1 230px !important;
 }
+
+/* Búsquedas por módulo: igual estilo que Membresías y Reservas, sin cambiar formularios. */
+.admin-shell.admin-home-redesign .mg-context-search{
+  margin:12px 0 14px!important;
+  width:100%;
+  box-sizing:border-box;
+}
+.admin-shell.admin-home-redesign .mg-context-search .mg-membership-search-input{
+  min-width:180px;max-width:100%;
+}
+.admin-shell.admin-home-redesign .mg-context-empty{
+  margin:0 0 12px;padding:13px 15px;border:1px solid #e1e9dc;
+  border-radius:9px;background:#f7faf5;color:#53674f;font-size:13px;
+  line-height:1.55;
+}
+.admin-shell.admin-home-redesign .mg-context-empty button{
+  margin-left:8px;min-height:34px;padding:6px 10px;border:1px solid #c4d9b6;
+  border-radius:8px;background:#fff;color:#2b5b2f;font-weight:750;cursor:pointer;
+}
+@media(max-width:650px){
+  .admin-shell.admin-home-redesign .mg-context-search .mg-membership-search-input{
+    flex-basis:100%;min-width:0;
+  }
+  .admin-shell.admin-home-redesign .mg-context-search .mg-membership-search-count{
+    white-space:normal;
+  }
+}
