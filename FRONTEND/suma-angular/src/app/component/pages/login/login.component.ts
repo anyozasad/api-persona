@@ -204,14 +204,14 @@ export class LoginComponent implements OnDestroy {
             return;
           }
 
-          const queryParams: Record<string, string> = {};
-          if (this.destinoSeleccionado) queryParams['modulo'] = this.destinoSeleccionado;
+          // Tras un inicio de sesión normal, ir a la pantalla principal.
+          // Respetar los accesos específicos a módulos y planes solicitados.
+          const queryParams: Record<string, string> = {
+            modulo: this.destinoSeleccionado || (this.planSeleccionado ? 'pagos' : 'inicio')
+          };
           if (this.planSeleccionado) queryParams['plan'] = this.planSeleccionado;
 
-          void this.router.navigate(
-            ['/usuario'],
-            Object.keys(queryParams).length ? { queryParams } : undefined
-          );
+          void this.router.navigate(['/usuario'], { queryParams });
           return;
         }
         if (res.usuario.rol === 'Entrenador') {
