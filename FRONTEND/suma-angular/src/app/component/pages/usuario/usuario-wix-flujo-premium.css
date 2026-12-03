@@ -3985,6 +3985,10 @@ app-cliente-experiencia .support-center-v2 .support-form-v2 label{
 /* PRODUCTOS · ARREGLO LOCAL DEL BOTÓN "VER DETALLES Y ELEGIR CANTIDAD"
    Solo alinea texto y flecha; no cambia su color, tamaño ni acción. */
 .member-page.wix-reference-interior .member-shop-page .mallqui-product-purchase-card > .mallqui-product-order-button{
+  /* El botón tenía width:100% + márgenes de 16px: se salía del borde derecho. */
+  width:calc(100% - 32px)!important;
+  max-width:calc(100% - 32px)!important;
+  box-sizing:border-box!important;
   display:flex!important;
   align-items:center!important;
   justify-content:center!important;
