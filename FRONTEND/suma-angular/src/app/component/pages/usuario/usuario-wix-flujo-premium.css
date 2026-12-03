@@ -3912,3 +3912,71 @@ app-cliente-experiencia .support-center-v2 .support-form-v2 label{
 .member-tools-disclosure app-cliente-herramientas .client-tools[data-capability-group="131-140"] .tools-foot{
   color:#bdd0d7!important;
 }
+
+
+/* INICIO · RESPUESTA LENTA DE LARAVEL
+   La fotografía y el título siguen visibles; solo se indica
+   discretamente la consulta, sin cubrir la pantalla principal. */
+.member-page .mallqui-apex-home .mg-home-data-loading{
+  display:inline-flex!important;
+  align-items:center!important;
+  gap:10px!important;
+  max-width:100%!important;
+  padding:11px 15px!important;
+  margin:14px 0 0!important;
+  border:1px solid #455963!important;
+  border-radius:6px!important;
+  background:rgba(12,28,34,.9)!important;
+  color:#e0ecf1!important;
+  font-size:13px!important;
+  font-weight:650!important;
+  line-height:1.5!important;
+}
+.member-page .mallqui-apex-home .mg-home-loading-dot{
+  display:inline-block!important;
+  width:9px!important;
+  height:9px!important;
+  flex:0 0 9px!important;
+  border-radius:50%!important;
+  background:#ff728d!important;
+  box-shadow:0 0 0 3px rgba(255,114,141,.14)!important;
+}
+.member-page .mallqui-apex-home .mg-home-data-error{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  gap:12px!important;
+  max-width:590px!important;
+  padding:17px!important;
+  margin-top:18px!important;
+  border:1px solid #a46676!important;
+  border-radius:6px!important;
+  background:rgba(40,28,36,.95)!important;
+}
+.member-page .mallqui-apex-home .mg-home-data-error p{
+  color:#fff!important;
+  font-size:13px!important;
+  line-height:1.6!important;
+  margin:0!important;
+}
+.member-page .mallqui-apex-home .mg-home-data-error button{
+  display:inline-flex!important;
+  align-items:center!important;
+  gap:10px!important;
+  min-height:42px!important;
+  padding:10px 16px!important;
+  border:1px solid #ff9ab0!important;
+  border-radius:5px!important;
+  color:#152128!important;
+  background:#ff6680!important;
+  font-size:13px!important;
+  font-weight:800!important;
+  cursor:pointer!important;
+}
+.member-page .mallqui-apex-home .mg-home-data-error button:hover{
+  background:#ff8da4!important;
+}
+.member-page .mallqui-apex-home .mg-home-data-error button:focus-visible{
+  outline:3px solid #fff!important;
+  outline-offset:3px!important;
+}
