@@ -3980,3 +3980,24 @@ app-cliente-experiencia .support-center-v2 .support-form-v2 label{
   outline:3px solid #fff!important;
   outline-offset:3px!important;
 }
+
+
+/* PRODUCTOS · ARREGLO LOCAL DEL BOTÓN "VER DETALLES Y ELEGIR CANTIDAD"
+   Solo alinea texto y flecha; no cambia su color, tamaño ni acción. */
+.member-page.wix-reference-interior .member-shop-page .mallqui-product-purchase-card > .mallqui-product-order-button{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:10px!important;
+  text-align:center!important;
+  cursor:pointer!important;
+}
+.member-page.wix-reference-interior .member-shop-page .mallqui-product-purchase-card > .mallqui-product-order-button > span{
+  display:inline-block!important;
+  flex:0 0 auto!important;
+  position:static!important;
+  margin:0!important;
+}
+.member-page.wix-reference-interior .member-shop-page .mallqui-product-purchase-card > .mallqui-product-order-button:disabled{
+  cursor:not-allowed!important;
+}
