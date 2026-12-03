@@ -5,9 +5,9 @@
  * deliberadamente sustituyen esa distribución, no sólo sus colores.
  */
 .member-page.wix-reference-interior{
-  --wix-page:#272232;--wix-card:#30293b;--wix-card-deep:#2c2537;
-  --wix-line:#645769;--wix-coral:#f16a65;--wix-label:#f4afb1;
-  --wix-muted:#d6cbd8;--wix-white:#fff8fc;
+  --wix-page:#0b1114;--wix-card:#23292c;--wix-card-deep:#2b3236;
+  --wix-line:#4b555b;--wix-coral:#ff657b;--wix-label:#ff90a2;
+  --wix-muted:#c2cbd0;--wix-white:#fcfdfd;
 }
 .member-page.wix-reference-interior .member-main{
   background:var(--wix-page)!important;min-height:calc(100vh - 95px);
