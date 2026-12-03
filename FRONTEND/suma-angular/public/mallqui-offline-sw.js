@@ -3,7 +3,7 @@
  * NO guarda /api, perfiles, pagos, credenciales ni respuestas privadas.
  * Para acceder sin red se debe abrir una vez la aplicación con servidor activo.
  */
-const VERSION = 'mallqui-estaticos-2026-12-03-v2';
+const VERSION = 'mallqui-estaticos-2026-12-03-v3';
 const BASE_FILES = ['/', '/index.html',  "/assets/exercises/deadbug_human.webp",
   "/assets/mallqui-logo.png",
   "/assets/mallqui-logo.svg",
@@ -73,6 +73,42 @@ const STATIC_FILE = /\.(?:js|mjs|css|png|jpe?g|webp|svg|ico|woff2?|webmanifest)$
 const IMAGE_FILE = /\.(?:png|jpe?g|webp|svg|gif)$/i;
 const PRIVATE_PATH = /^\/(?:api|uploads|storage|sanctum|auth)(?:\/|$)/i;
 const CACHE_NAME_PREFIX = 'mallqui-estaticos-';
+/* Imágenes públicas que ya utiliza Mallqui Gym.
+ * La copia se guarda en el navegador tras abrir el proyecto con Internet.
+ * Únicamente Unsplash: nunca se almacenan fotografías privadas de socios.
+ */
+const REMOTE_PHOTOS = [
+  "https://images.unsplash.com/photo-1534258936925-c58bed479fcb?auto=format&fit=crop&w=1000&q=88",
+  "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=1000&q=88",
+  "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=1000&q=88",
+  "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=1500&q=90",
+  "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1500&q=88",
+  "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=1800&q=92",
+  "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=2000&q=90",
+  "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1800&q=90",
+  "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=2200&q=92",
+  "https://images.unsplash.com/photo-1728486145245-d4cb0c9c3470?auto=format&fit=crop&w=2400&q=90"
+];
+const PHOTO_FALLBACK = '/assets/mallqui/mallqui-hero-interior-4k.webp';
+const isAllowedRemotePhoto = (url) =>
+  url.protocol === 'https:' &&
+  url.hostname === 'images.unsplash.com' &&
+  /^\/photo-[a-zA-Z0-9-]+$/.test(url.pathname);
+
+async function precacheRemotePhotos(cache) {
+  // Es seguro guardar respuestas opaque de imágenes (GET/no-cors).
+  // No se bloquea el sitio cuando Unsplash no responde.
+  for (let i=0; i<REMOTE_PHOTOS.length; i+=3) {
+    await Promise.all(REMOTE_PHOTOS.slice(i,i+3).map(async uri=>{
+      try {
+        const req = new Request(uri, {mode:'no-cors',credentials:'omit',cache:'reload'});
+        const response = await fetch(req);
+        if (response.ok || response.type === 'opaque') await cache.put(req, response.clone());
+      } catch { /* se muestra la foto local de respaldo cuando no existe caché */ }
+    }));
+  }
+}
+
 const cacheableUrl = (value) => {
   try {
     const u = new URL(value, self.location.origin);
@@ -105,6 +141,8 @@ self.addEventListener('install',event=>{
     const cache=await caches.open(VERSION);
     // La portada y los archivos visuales se guardan ANTES de activar la versión.
     await cacheBatch(cache, BASE_FILES);
+    // Mantener las mismas fotos de Mis clases y Login también sin red.
+    await precacheRemotePhotos(cache);
     const index=await cache.match('/index.html');
     if(index) {
       const html=await index.text();
@@ -134,6 +172,23 @@ self.addEventListener('fetch',event=>{
   const request=event.request;
   if(request.method!=='GET') return;
   const url=new URL(request.url);
+  if(isAllowedRemotePhoto(url) && request.destination === 'image') {
+    event.respondWith((async()=>{
+      const cache=await caches.open(VERSION);
+      const cached=await cache.match(request);
+      if(cached) return cached;
+      try {
+        const response=await fetch(request);
+        if(response.ok || response.type==='opaque')
+          await cache.put(request,response.clone()).catch(()=>{});
+        return response;
+      } catch {
+        // La pantalla conserva una fotografía real local, nunca un recuadro roto.
+        return (await cache.match(PHOTO_FALLBACK)) || Response.error();
+      }
+    })());
+    return;
+  }
   if(url.origin!==self.location.origin || PRIVATE_PATH.test(url.pathname)) return;
   if(request.mode==='navigate') {
     event.respondWith((async()=>{
