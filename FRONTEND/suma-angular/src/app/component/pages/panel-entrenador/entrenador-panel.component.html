@@ -356,7 +356,7 @@
         <div class="trainer-forms-grid">
           <section class="trainer-card trainer-routine-panel" id="trainer-create-routine">
             <div class="trainer-section-head"><div><span>PASO 1 · DEFINIR EL PLAN</span><h2>{{rutinaEditandoId ? 'Editar rutina' : 'Preparar borrador de rutina'}}</h2></div><span class="trainer-step-status">{{rutinaEditandoId ? 'Editando plan' : 'Nuevo borrador'}}</span></div>
-            <form (ngSubmit)="crearRutina()" #formRutina="ngForm" [attr.aria-busy]="guardandoRutina">
+            <form (ngSubmit)="crearRutina()" #formRutina="ngForm" autocomplete="off" [attr.aria-busy]="guardandoRutina">
               <label>Socio
                 <select [(ngModel)]="rutinaForm.id_cliente" name="rc" [disabled]="!!rutinaEditandoId || guardandoRutina" required>
                   <option [ngValue]="0">Seleccionar socio</option>
@@ -379,7 +379,7 @@
           </section>
           <section class="trainer-card trainer-exercise-panel" id="trainer-add-exercise">
             <div class="trainer-section-head"><div><span>PASO 2 · CONFIGURAR EJERCICIOS</span><h2>{{detalleEditandoId ? 'Editar ejercicio' : 'Agregar ejercicio'}}</h2></div><span class="trainer-step-status">{{detalleForm.id_rutina ? 'Rutina seleccionada' : 'Elige una rutina'}}</span></div>
-            <form (ngSubmit)="agregarEjercicio()">
+            <form (ngSubmit)="agregarEjercicio()" autocomplete="off">
               <p *ngIf="!rutinas.length && !erroresModulos.includes('rutinas')" class="trainer-form-hint trainer-step-hint">Primero guarda una rutina en el paso 1. Después podrás agregar ejercicios y activarla.</p>
               <p *ngIf="rutinaParaEjercicio as seleccionada" class="trainer-selected-routine" role="status"><span>TRABAJANDO EN</span><b>{{seleccionada.nombre_rutina}}</b><small>Socio: {{nombre(seleccionada.cliente)}}</small></p>
               <label>Rutina registrada

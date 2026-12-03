@@ -1085,7 +1085,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
                   <label>Correo
                     <input type="email" [(ngModel)]="clienteForm.correo" name="correo"
                       [required]="!clienteEditandoId && clienteForm.crear_acceso"
-                      placeholder="cliente@gmail.com">
+                      placeholder="Ingresa el correo" autocomplete="off">
                   </label>
                 </div>
 
@@ -1114,10 +1114,10 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
 
                 <div *ngIf="clienteForm.crear_acceso" class="client-editor-access-fields">
                   <label>Usuario
-                    <input [(ngModel)]="clienteForm.nombre_usuario" name="cliente_usuario" required placeholder="Ej. german7425">
+                    <input [(ngModel)]="clienteForm.nombre_usuario" name="cliente_usuario" required placeholder="Crear nombre de usuario" autocomplete="off">
                   </label>
                   <label>Contraseña temporal
-                    <input type="password" minlength="8" [(ngModel)]="clienteForm.contrasena" name="cliente_clave" required placeholder="Mínimo 8 caracteres">
+                    <input type="password" minlength="8" [(ngModel)]="clienteForm.contrasena" name="cliente_clave" autocomplete="new-password" required placeholder="Mínimo 8 caracteres">
                   </label>
                 </div>
               </section>
@@ -1272,7 +1272,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
               <span>🏋</span>
             </div>
 
-            <form (ngSubmit)="guardarEntrenador()">
+            <form (ngSubmit)="guardarEntrenador()" autocomplete="off">
               <div class="form-row">
                 <label>DNI<input [(ngModel)]="entrenadorForm.dni" name="edni" required></label>
                 <label>Especialidad<input [(ngModel)]="entrenadorForm.especialidad" name="eespecialidad" placeholder="Ej. Musculación y acondicionamiento"></label>
@@ -1282,7 +1282,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
                 <label>Apellidos<input [(ngModel)]="entrenadorForm.apellidos" name="eapellidos" required></label>
               </div>
               <div class="form-row">
-                <label>Correo<input type="email" [(ngModel)]="entrenadorForm.correo" name="ecorreo"></label>
+                <label>Correo<input type="email" [(ngModel)]="entrenadorForm.correo" name="ecorreo" autocomplete="off"></label>
                 <label>Teléfono<input [(ngModel)]="entrenadorForm.telefono" name="etelefono"></label>
               </div>
               <div class="form-row">
@@ -1296,8 +1296,8 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
                   Crear cuenta de acceso para el entrenador
                 </label>
                 <div class="form-row" *ngIf="entrenadorForm.crear_acceso">
-                  <label>Usuario<input [(ngModel)]="entrenadorForm.nombre_usuario" name="eusuario" placeholder="Correo o nombre de usuario"></label>
-                  <label>Contraseña<input type="password" minlength="8" [(ngModel)]="entrenadorForm.contrasena" name="eclave"></label>
+                  <label>Usuario<input [(ngModel)]="entrenadorForm.nombre_usuario" name="eusuario" autocomplete="off" placeholder="Nombre de usuario"></label>
+                  <label>Contraseña<input type="password" minlength="8" [(ngModel)]="entrenadorForm.contrasena" name="eclave" autocomplete="new-password"></label>
                 </div>
               </ng-container>
 
@@ -2246,12 +2246,12 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
         <section class="management-grid">
           <article class="admin-form-card">
             <div class="management-heading"><div><h2>{{usuarioEditandoId ? 'Editar usuario' : 'Nuevo usuario interno'}}</h2><p>{{usuarioEditandoId ? 'Modifica la cuenta y guarda los cambios.' : 'Crea cuentas para administración o entrenadores.'}}</p></div><span>♙</span></div>
-            <form (ngSubmit)="guardarUsuario()">
-              <div class="form-row"><label>Usuario<input [(ngModel)]="usuarioForm.nombre_usuario" name="usunombre" required></label><label>Rol<select [(ngModel)]="usuarioForm.rol" name="usurol"><option>Administrador</option><option>Entrenador</option><option>Cliente</option></select></label></div>
+            <form (ngSubmit)="guardarUsuario()" autocomplete="off">
+              <div class="form-row"><label>Usuario<input [(ngModel)]="usuarioForm.nombre_usuario" name="usunombre" autocomplete="off" required></label><label>Rol<select [(ngModel)]="usuarioForm.rol" name="usurol"><option>Administrador</option><option>Entrenador</option><option>Cliente</option></select></label></div>
               <div class="form-row"><label>Nombres<input [(ngModel)]="usuarioForm.nombres" name="usunombres" required></label><label>Apellidos<input [(ngModel)]="usuarioForm.apellidos" name="usuapellidos" required></label></div>
               <div class="form-row"><label>DNI<input [(ngModel)]="usuarioForm.dni" name="usudni" required></label><label>Teléfono<input [(ngModel)]="usuarioForm.telefono" name="usutelefono"></label></div>
               <label>Correo<input type="email" [(ngModel)]="usuarioForm.correo" name="usucorreo" required></label>
-              <label>{{usuarioEditandoId ? 'Nueva contraseña (opcional)' : 'Contraseña'}}<input type="password" minlength="8" [(ngModel)]="usuarioForm.contrasena" name="usuclave" [required]="!usuarioEditandoId"></label>
+              <label>{{usuarioEditandoId ? 'Nueva contraseña (opcional)' : 'Contraseña'}}<input type="password" minlength="8" [(ngModel)]="usuarioForm.contrasena" name="usuclave" autocomplete="new-password" [required]="!usuarioEditandoId"></label>
               <label>Estado<select [(ngModel)]="usuarioForm.estado" name="usuestado"><option>Activo</option><option>Inactivo</option></select></label>
               <div class="form-row">
                 <button class="admin-primary" type="submit">{{usuarioEditandoId ? 'Guardar cambios' : 'Crear usuario'}}</button>
