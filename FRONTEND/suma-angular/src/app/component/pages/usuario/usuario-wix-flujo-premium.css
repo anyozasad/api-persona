@@ -3851,3 +3851,64 @@ app-cliente-experiencia .support-center-v2 .support-form-v2 label{
     grid-template-columns:repeat(2,minmax(0,1fr))!important;
   }
 }
+
+
+/* PAGOS · ÚNICAMENTE CORRECCIÓN DE COLORES DEL PANEL DE FILTROS (03/12/2026).
+   El antiguo tono morado de usuario-wix-refinado.css se reemplaza por
+   carbón / azul oscuro, con acentos coral de Mallqui Gym.
+   No cambia tamaño, posición, texto, filtros ni exportación. */
+.member-page.wix-reference-interior.mg-black-interiors
+.member-tools-disclosure app-cliente-herramientas .client-tools[data-capability-group="131-140"]{
+  background:#15262e!important;
+  background-image:none!important;
+  border-color:#40535d!important;
+  color:#f5f9fa!important;
+  box-shadow:none!important;
+}
+.member-page.wix-reference-interior.mg-black-interiors
+.member-tools-disclosure app-cliente-herramientas .client-tools[data-capability-group="131-140"] .tools-head>b{
+  background:#313039!important;
+  border-color:#795562!important;
+  color:#ffccd8!important;
+}
+.member-page.wix-reference-interior.mg-black-interiors
+.member-tools-disclosure app-cliente-herramientas .client-tools[data-capability-group="131-140"] .tools-controls :is(input,select,button){
+  background:#0e1d25!important;
+  border-color:#50636f!important;
+  color:#f4f8fa!important;
+}
+.member-page.wix-reference-interior.mg-black-interiors
+.member-tools-disclosure app-cliente-herramientas .client-tools[data-capability-group="131-140"] .tools-controls :is(input,select,button):hover{
+  background:#20313a!important;
+  border-color:#ff829b!important;
+}
+.member-page.wix-reference-interior.mg-black-interiors
+.member-tools-disclosure app-cliente-herramientas .client-tools[data-capability-group="131-140"] .tools-controls :is(input,select,button):focus-visible{
+  border-color:#ff829b!important;
+  box-shadow:0 0 0 2px rgba(255,119,149,.17)!important;
+}
+.member-page.wix-reference-interior.mg-black-interiors
+.member-tools-disclosure app-cliente-herramientas .client-tools[data-capability-group="131-140"] .tools-kpis article{
+  background:#1c333d!important;
+  border-color:#47606a!important;
+}
+.member-page.wix-reference-interior.mg-black-interiors
+.member-tools-disclosure app-cliente-herramientas .client-tools[data-capability-group="131-140"] .tools-list article{
+  background:#192f39!important;
+  border-color:#46606c!important;
+}
+.member-page.wix-reference-interior.mg-black-interiors
+.member-tools-disclosure app-cliente-herramientas .client-tools[data-capability-group="131-140"] .tools-list article:hover{
+  background:#233b46!important;
+  border-color:#ff829b!important;
+}
+.member-page.wix-reference-interior.mg-black-interiors
+.member-tools-disclosure app-cliente-herramientas .client-tools[data-capability-group="131-140"] .tools-list em{
+  background:#40303a!important;
+  border-color:#945768!important;
+  color:#ffe0e6!important;
+}
+.member-page.wix-reference-interior.mg-black-interiors
+.member-tools-disclosure app-cliente-herramientas .client-tools[data-capability-group="131-140"] .tools-foot{
+  color:#bdd0d7!important;
+}
