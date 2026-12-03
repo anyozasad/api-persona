@@ -229,14 +229,14 @@ html.mallqui-public-scroll body::-webkit-scrollbar {
     width: 40px !important;
     height: 42px !important;
   }
-  .member-page.member-page .member-wellbeing-page {
+  .member-page.member-page.mg-black-interiors .member-wellbeing-page {
     box-sizing: border-box !important;
     width: 100% !important;
     min-width: 0 !important;
     padding: 14px 12px 104px !important;
     overflow-x: clip !important;
   }
-  .member-page.member-page .member-wellbeing-page > .mg-subpage-heading {
+  .member-page.member-page.mg-black-interiors .member-wellbeing-page > .mg-subpage-heading {
     box-sizing: border-box !important;
     width: 100% !important;
     min-height: 0 !important;
@@ -247,32 +247,32 @@ html.mallqui-public-scroll body::-webkit-scrollbar {
     gap: 18px !important;
     background-position: center !important;
   }
-  .member-page.member-page .member-wellbeing-page > .mg-subpage-heading > div {
+  .member-page.member-page.mg-black-interiors .member-wellbeing-page > .mg-subpage-heading > div {
     flex: 0 1 auto !important;
     min-width: 0 !important;
     width: 100% !important;
   }
-  .member-page.member-page .member-wellbeing-page > .mg-subpage-heading h1 {
+  .member-page.member-page.mg-black-interiors .member-wellbeing-page > .mg-subpage-heading h1 {
     font-size: clamp(27px, 7.5vw, 38px) !important;
     line-height: 1.12 !important;
     overflow-wrap: break-word !important;
   }
-  .member-page.member-page .member-wellbeing-page > .mg-subpage-heading p {
+  .member-page.member-page.mg-black-interiors .member-wellbeing-page > .mg-subpage-heading p {
     max-width: 100% !important;
     font-size: 14px !important;
   }
-  .member-page.member-page .member-wellbeing-page > .mg-subpage-heading > button {
+  .member-page.member-page.mg-black-interiors .member-wellbeing-page > .mg-subpage-heading > button {
     align-self: flex-start !important;
     min-height: 46px !important;
   }
-  .member-page.member-page .member-wellbeing-page
+  .member-page.member-page.mg-black-interiors .member-wellbeing-page
     :is(.mallqui-focus-section,.mallqui-wellbeing-section) {
     box-sizing: border-box !important;
     min-width: 0 !important;
     width: 100% !important;
     padding: 18px 14px !important;
   }
-  .member-page.member-page .member-wellbeing-page
+  .member-page.member-page.mg-black-interiors .member-wellbeing-page
     :is(.mallqui-focus-head,.mallqui-wellbeing-head) {
     display: flex !important;
     flex-direction: column !important;
@@ -280,33 +280,33 @@ html.mallqui-public-scroll body::-webkit-scrollbar {
     gap: 12px !important;
     margin-bottom: 20px !important;
   }
-  .member-page.member-page .member-wellbeing-page
+  .member-page.member-page.mg-black-interiors .member-wellbeing-page
     :is(.mallqui-focus-head,.mallqui-wellbeing-head) > div {
     flex: 0 1 auto !important;
     min-width: 0 !important;
     width: 100% !important;
   }
-  .member-page.member-page .member-wellbeing-page
+  .member-page.member-page.mg-black-interiors .member-wellbeing-page
     :is(.mallqui-focus-head,.mallqui-wellbeing-head) p {
     flex: 0 1 auto !important;
     width: 100% !important;
     max-width: 100% !important;
   }
-  .member-page.member-page .member-wellbeing-page
+  .member-page.member-page.mg-black-interiors .member-wellbeing-page
     :is(.mallqui-focus-grid,.mallqui-wellbeing-grid) {
     display: grid !important;
     grid-template-columns: minmax(0, 1fr) !important;
     gap: 15px !important;
     width: 100% !important;
   }
-  .member-page.member-page .member-wellbeing-page
+  .member-page.member-page.mg-black-interiors .member-wellbeing-page
     :is(.mallqui-focus-grid,.mallqui-wellbeing-grid) > article {
     box-sizing: border-box !important;
     min-width: 0 !important;
     width: 100% !important;
     padding: 15px !important;
   }
-  .member-page.member-page .member-wellbeing-page
+  .member-page.member-page.mg-black-interiors .member-wellbeing-page
     :is(.mallqui-focus-grid,.mallqui-wellbeing-grid)
     :is(.focus-icon.focus-photo,.wellbeing-icon.wellbeing-photo) {
     min-width: 0 !important;
@@ -315,7 +315,7 @@ html.mallqui-public-scroll body::-webkit-scrollbar {
     height: auto !important;
     aspect-ratio: 16 / 10 !important;
   }
-  .member-page.member-page .member-wellbeing-page
+  .member-page.member-page.mg-black-interiors .member-wellbeing-page
     :is(.mallqui-focus-grid,.mallqui-wellbeing-grid)
     :is(.focus-icon.focus-photo,.wellbeing-icon.wellbeing-photo) > img {
     display: block !important;
@@ -324,11 +324,11 @@ html.mallqui-public-scroll body::-webkit-scrollbar {
     height: 100% !important;
     object-fit: cover !important;
   }
-  .member-page.member-page .member-wellbeing-page .mallqui-wellbeing-grid > article > button {
+  .member-page.member-page.mg-black-interiors .member-wellbeing-page .mallqui-wellbeing-grid > article > button {
     min-height: 48px !important;
     white-space: normal !important;
   }
-  .member-page.member-page .member-wellbeing-page .mallqui-wellbeing-note {
+  .member-page.member-page.mg-black-interiors .member-wellbeing-page .mallqui-wellbeing-note {
     box-sizing: border-box !important;
     width: 100% !important;
     padding: 16px !important;
