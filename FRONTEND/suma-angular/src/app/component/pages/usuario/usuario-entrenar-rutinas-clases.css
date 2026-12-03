@@ -765,14 +765,14 @@
   box-shadow:0 14px 38px rgba(0,0,0,.22)!important;
 }
 .member-page.mg-black-interiors .mg-routines-page .mg-focus-routine-hero{
-  background:linear-gradient(102deg,rgba(13,19,23,.96) 0%,rgba(18,25,29,.92) 58%,rgba(18,25,29,.72) 100%),
+  background:linear-gradient(102deg,rgba(10,15,18,.86) 0%,rgba(13,19,23,.76) 56%,rgba(13,19,23,.38) 100%),
              url('/assets/mallqui/mallqui-trainer-real.webp') center 37%/cover no-repeat!important;
   border-color:#4b555b!important;
   color:#fcfdfd!important;
   box-shadow:0 14px 38px rgba(0,0,0,.22)!important;
 }
 .member-page.mg-black-interiors .classes-live-page .classes-live-head{
-  background:linear-gradient(104deg,rgba(11,17,20,.96) 0%,rgba(17,24,28,.9) 56%,rgba(17,24,28,.63) 100%),
+  background:linear-gradient(104deg,rgba(10,15,18,.88) 0%,rgba(13,20,24,.73) 55%,rgba(13,20,24,.33) 100%),
              url('/assets/mallqui/mallqui-hero-interior-4k.webp') center/cover no-repeat!important;
   border-color:#4b555b!important;
   color:#fcfdfd!important;
@@ -833,7 +833,7 @@
   color:#fcfdfd!important;
 }
 .member-page.mg-black-interiors.mg-six-help .support-center-v2>.wix-support-intro{
-  background:linear-gradient(102deg,rgba(11,17,20,.98),rgba(23,32,35,.93) 61%,rgba(23,32,35,.74)),
+  background:linear-gradient(102deg,rgba(11,17,20,.91),rgba(16,24,28,.77) 61%,rgba(16,24,28,.41)),
              url('/assets/mallqui/mallqui-referencia-gym-equipos-4k.webp') center/cover no-repeat!important;
   border-color:#4b555b!important;
   color:#fff!important;
@@ -887,7 +887,7 @@
   background-image:none!important;
 }
 .member-page.mg-black-interiors.mg-six-notices .client-extra-hero.notices-hero{
-  background:linear-gradient(102deg,rgba(11,17,20,.97),rgba(22,30,34,.91) 65%,rgba(22,30,34,.69)),
+  background:linear-gradient(102deg,rgba(11,17,20,.90),rgba(16,24,28,.76) 65%,rgba(16,24,28,.39)),
              url('/assets/mallqui/mallqui-hero-interior-4k.webp') center/cover no-repeat!important;
   border-color:#4b555b!important;
 }
@@ -1189,4 +1189,61 @@
   .profile-summary-card,.profile-edit-card
 ) :is(p,small){
   color:#c8d2d5!important;
+}
+
+
+
+/* MALLQUI GYM | REFINAMIENTO EDITORIAL SIN CAMBIAR GEOMETRIA | 2026-12-03 */
+/* Mismas fotografías, botones, tarjetas y columnas.
+   Textos legibles sobre la fotografía, focos claros y acabado uniforme. */
+.member-page.mg-black-interiors .mg-routines-page .mg-focus-routine-hero :is(h1,h2,.mg-focus-kicker,p),
+.member-page.mg-black-interiors .classes-live-page .classes-live-head :is(h1,h2,p),
+.member-page.mg-black-interiors.mg-six-help .wix-support-intro :is(h1,h2,p),
+.member-page.mg-black-interiors.mg-six-notices .notices-hero :is(h1,h2,p){
+  text-shadow:0 2px 10px rgba(0,0,0,.48)!important;
+}
+.member-page.mg-black-interiors .mg-routines-page .mg-focus-routine-status{
+  background:rgba(29,37,42,.94)!important;
+  border-color:#73828a!important;
+  backdrop-filter:blur(6px);
+}
+.member-page.mg-black-interiors .classes-live-page .classes-live-card,
+.member-page.mg-black-interiors .mg-routines-page .mg-routine-history,
+.member-page.mg-black-interiors .module-training-v34 .mg-focus-train-progress,
+.member-page.mg-black-interiors.mg-six-profile .profile-layout .profile-edit-card,
+.member-page.mg-black-interiors.mg-six-help .support-compose-card,
+.member-page.mg-black-interiors.mg-six-help .support-tracking-card{
+  border-color:#56646c!important;
+  box-shadow:0 8px 26px rgba(0,0,0,.19)!important;
+}
+.member-page.mg-black-interiors .classes-live-page .classes-live-card:focus-within,
+.member-page.mg-black-interiors .mg-routines-page .mg-routine-history:focus-within,
+.member-page.mg-black-interiors.mg-six-profile .profile-edit-card:focus-within,
+.member-page.mg-black-interiors.mg-six-help :is(.support-compose-card,.support-tracking-card):focus-within{
+  border-color:#ff8da0!important;
+}
+.member-page.mg-black-interiors .member-main .classes-live-actions .primary,
+.member-page.mg-black-interiors .member-main .mg-focus-primary,
+.member-page.mg-black-interiors .member-main .mg-support-send:not(:disabled),
+.member-page.mg-black-interiors .member-main .wix-products-cart{
+  background:#ff657b!important;
+  color:#15191c!important;
+  border-color:#ff899e!important;
+  box-shadow:0 6px 18px rgba(255,101,123,.18)!important;
+}
+.member-page.mg-black-interiors .member-main .classes-live-actions .primary:hover:not(:disabled),
+.member-page.mg-black-interiors .member-main .mg-focus-primary:hover:not(:disabled),
+.member-page.mg-black-interiors .member-main .mg-support-send:hover:not(:disabled),
+.member-page.mg-black-interiors .member-main .wix-products-cart:hover:not(:disabled){
+  background:#ff8193!important;
+  box-shadow:0 8px 24px rgba(255,101,123,.26)!important;
+}
+.member-page.mg-black-interiors .member-main :is(input,select,textarea):focus-visible{
+  outline:2px solid rgba(255,139,159,.78)!important;
+  outline-offset:2px!important;
+}
+@media(prefers-reduced-motion:reduce){
+ .member-page.mg-black-interiors .member-main :is(button,input,select,textarea){
+   transition:none!important;
+ }
 }
