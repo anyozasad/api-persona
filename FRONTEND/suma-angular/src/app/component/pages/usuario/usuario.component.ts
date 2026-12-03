@@ -2,7 +2,7 @@ import { Component, OnInit, OnDestroy, ViewEncapsulation } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Subscription } from 'rxjs';
+import { Subscription, finalize, timeout } from 'rxjs';
 import { AuthService } from '../../../auth.service';
 import { GymApiService } from '../../../core/services/gym-api.service';
 import { ClienteExperienciaComponent } from './cliente-experiencia.component';
@@ -116,7 +116,7 @@ import {
         </aside>
       </div>
 
-      <main class="member-main" *ngIf="!cargando; else cargandoTpl">
+      <main class="member-main" *ngIf="!cargando || moduloActivo==='inicio'; else cargandoTpl">
         <div *ngIf="error" class="member-toast member-toast-error" role="alert"><span aria-hidden="true">!</span><b>{{error}}</b></div>
         <div *ngIf="modulosConError.length" class="member-toast member-toast-error member-sync-banner" role="alert">
           <span class="member-sync-symbol" aria-hidden="true">!</span>
@@ -478,7 +478,16 @@ import {
               <h2>Tu espacio personal en Mallqui Gym.</h2>
               <p>Hola, <b>{{nombreCorto}}</b>. Aquí puedes entrenar, reservar clases, revisar tu membresía y pedir productos.</p>
 
-              <div class="mallqui-apex-actions">
+              <div *ngIf="cargando" class="mg-home-data-loading" role="status" aria-live="polite">
+                <span class="mg-home-loading-dot" aria-hidden="true"></span>
+                Consultando tu información personal…
+              </div>
+              <div *ngIf="!cargando && !portalCargado" class="mg-home-data-error" role="alert">
+                <p>No se pudieron consultar los datos de tu cuenta. La pantalla principal sigue disponible.</p>
+                <button type="button" (click)="cargar()">Reintentar carga de datos <span aria-hidden="true">↻</span></button>
+              </div>
+
+              <div class="mallqui-apex-actions" *ngIf="portalCargado">
                 <button type="button" class="apex-primary" (click)="irSiguientePaso()">
                   <span>{{siguientePasoBoton}}</span><em>→</em>
                 </button>
@@ -494,7 +503,7 @@ import {
               </div>
             </div>
 
-            <aside class="mallqui-apex-coach" *ngIf="rutinaActual?.entrenador">
+            <aside class="mallqui-apex-coach" *ngIf="portalCargado && rutinaActual?.entrenador">
               <div class="apex-coach-top">
                 <span>GUÍA EN SALA</span>
                 <b><i></i>{{rutinaActual?.entrenador ? 'Entrenador asignado' : 'Disponible'}}</b>
@@ -511,7 +520,7 @@ import {
               </button>
             </aside>
 
-            <div class="mallqui-apex-bottom">
+            <div class="mallqui-apex-bottom" *ngIf="portalCargado">
               <div>
                 <small>ASISTENCIAS</small>
                 <b>{{showcaseAsistencias}}</b>
@@ -540,7 +549,7 @@ import {
           <!-- La portada conserva el único botón del siguiente paso.
                El estado detallado se consulta en las tarjetas de Mi actividad. -->
 
-          <section class="mallqui-apex-dashboard">
+          <section class="mallqui-apex-dashboard" *ngIf="portalCargado">
             <div class="mallqui-apex-section-title">
               <div><span>MI CUENTA</span><h2>Mi actividad</h2></div>
               <div class="member-home-identity">
@@ -607,7 +616,7 @@ import {
             </div>
           </section>
 
-          <section class="mg-home-shortcuts" aria-label="Accesos rápidos de mi cuenta">
+          <section class="mg-home-shortcuts" *ngIf="portalCargado" aria-label="Accesos rápidos de mi cuenta">
             <div class="mg-home-shortcuts-title"><span>ACCESOS RÁPIDOS</span><h2>¿Qué deseas hacer?</h2><p>Elige una opción. Cada pantalla tiene una tarea clara.</p></div>
             <div class="mg-home-shortcuts-grid">
               <button type="button" (click)="abrirModulo('casa')"><span class="mg-shortcut-icon">🏋</span><b>Entrenar</b><small>Solicitar o comenzar mi rutina</small><em>→</em></button>
@@ -861,7 +870,7 @@ import {
 
         </section>
 
-        <details *ngIf="moduloActivo==='inicio'" class="mg-home-gym-details">
+        <details *ngIf="moduloActivo==='inicio' && portalCargado" class="mg-home-gym-details">
           <summary><strong>Horario, ubicación y contacto del gimnasio</strong><span class="mg-home-info-closed">Ver información <span aria-hidden="true">→</span></span><span class="mg-home-info-open">Ocultar información <span aria-hidden="true">⌃</span></span></summary>
         <section class="gym-real-info-panel member-enter-up">
           <div class="gym-real-info-head">
@@ -2582,7 +2591,7 @@ import {
   `]
 })
 export class UsuarioComponent implements OnInit, OnDestroy {
-  moduloActivo='inicio'; cargando=true; error=''; toast='';
+  moduloActivo='inicio'; cargando=true; portalCargado=false; error=''; toast='';
   modulosConError:string[]=[];
   erroresDetallePortal: Record<string,{http:number}>={};
   guardandoPreferenciaEntrenamiento=false;
@@ -2704,6 +2713,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   private planSolicitadoRuta='';
   private moduloRutaObservado=false;
   private navegacionPortal?:Subscription;
+  private portalCarga?:Subscription;
   private autoSyncPortal:any=null;
   private readonly autoSyncCadaMs=30000;
   private consultaPortalEnCurso=false;
@@ -2751,6 +2761,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     this.iniciarSincronizacionAutomatica();
   }
   ngOnDestroy():void{
+    this.portalCarga?.unsubscribe();
     this.navegacionPortal?.unsubscribe();
     this.detenerTimerCasa();
     if(this.autoSyncPortal)clearInterval(this.autoSyncPortal);
@@ -2825,10 +2836,51 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   }
 
   cargar():void{
-    this.cargando=true; this.error='';
-    this.api.cargarPortalCliente().subscribe({
-      next:r=>{this.modulosConError=Array.isArray(r?.erroresModulos) ? r.erroresModulos : [];this.erroresDetallePortal=r?.erroresDetalle||{};this.resumen=r.resumen;this.perfil=this.normalizarPerfil(r.perfil);this.aplicarPreferenciasPerfil();this.membresiaActual=r.membresia?.actual;this.membresiaProxima=r.membresia?.proxima||null;this.historialMembresias=safeArray(r.membresia?.historial);this.membresiasDisponibles=safeArray(r.membresiasDisponibles);this.gymInfo=r.gymInfo||{};this.pagos=sortNewest(uniqueById(safeArray(r.pagos),['id_pago']),'fecha_pago');this.rutinas=sortNewest(uniqueById(safeArray(r.rutinas),['id_rutina']),'fecha_inicio');this.asistencias=sortNewest(uniqueById(safeArray(r.asistencias),['id_asistencia']),'fecha_hora_entrada');this.reservas=sortNewest(uniqueById(safeArray(r.reservas),['id_reserva']),'fecha_clase');this.clases=activeClasses(uniqueById(safeArray(r.clases),['id_clase']));this.compras=sortNewest(uniqueById(safeArray(r.compras),['id_venta']),'fecha_venta');this.productosDisponibles=this.normalizarProductosPortal(r.productos);this.preseleccionarPlanActual();this.aplicarPlanSolicitadoRuta();this.cargando=false;this.cargarFotoPerfil();this.cargarEntrenamientoCasa();this.cargarContadorAvisos();},
-      error:e=>{this.modulosConError=[];this.error=this.errorApi(e);this.cargando=false;}
+    // El inicio se muestra desde el primer momento, aun si Laravel tarda.
+    // Los datos del socio se muestran solo cuando el servidor responde.
+    this.portalCarga?.unsubscribe();
+    this.cargando=true;
+    this.portalCargado=false;
+    this.error='';
+    this.portalCarga=this.api.cargarPortalCliente().pipe(
+      timeout(45000),
+      finalize(()=>{this.cargando=false;})
+    ).subscribe({
+      next:r=>{
+        if(!r || typeof r!=='object'){
+          this.error='El servidor no entregó información válida de tu cuenta. Intenta nuevamente.';
+          return;
+        }
+        this.modulosConError=Array.isArray(r.erroresModulos) ? r.erroresModulos : [];
+        this.erroresDetallePortal=r.erroresDetalle||{};
+        this.resumen=r.resumen;
+        this.perfil=this.normalizarPerfil(r.perfil);
+        this.aplicarPreferenciasPerfil();
+        this.membresiaActual=r.membresia?.actual;
+        this.membresiaProxima=r.membresia?.proxima||null;
+        this.historialMembresias=safeArray(r.membresia?.historial);
+        this.membresiasDisponibles=safeArray(r.membresiasDisponibles);
+        this.gymInfo=r.gymInfo||{};
+        this.pagos=sortNewest(uniqueById(safeArray(r.pagos),['id_pago']),'fecha_pago');
+        this.rutinas=sortNewest(uniqueById(safeArray(r.rutinas),['id_rutina']),'fecha_inicio');
+        this.asistencias=sortNewest(uniqueById(safeArray(r.asistencias),['id_asistencia']),'fecha_hora_entrada');
+        this.reservas=sortNewest(uniqueById(safeArray(r.reservas),['id_reserva']),'fecha_clase');
+        this.clases=activeClasses(uniqueById(safeArray(r.clases),['id_clase']));
+        this.compras=sortNewest(uniqueById(safeArray(r.compras),['id_venta']),'fecha_venta');
+        this.productosDisponibles=this.normalizarProductosPortal(r.productos);
+        this.preseleccionarPlanActual();
+        this.aplicarPlanSolicitadoRuta();
+        this.portalCargado=true;
+        this.cargarFotoPerfil();
+        this.cargarEntrenamientoCasa();
+        this.cargarContadorAvisos();
+      },
+      error:e=>{
+        this.modulosConError=[];
+        this.error=e?.name==='TimeoutError'
+          ? 'La conexión está tardando demasiado. Comprueba Laravel y MySQL y vuelve a intentar.'
+          : this.errorApi(e);
+      }
     });
   }
   aplicarPlanSolicitadoRuta():void{
