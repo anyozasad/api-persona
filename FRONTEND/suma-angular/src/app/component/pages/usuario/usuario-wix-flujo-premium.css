@@ -3439,3 +3439,277 @@ app-cliente-experiencia .support-center-v2 .support-form-v2 :is(input,textarea):
 app-cliente-experiencia .support-center-v2 .support-form-v2 label{
   color:#edf4f6!important;
 }
+
+
+/* ACCESO AL GIMNASIO · REPARACIÓN PUNTUAL (03/12/2026).
+   Corrige únicamente lista de clases favoritas y formulario de opinión.
+   Respeta la credencial, llamadas al servidor, foto y navegación. */
+.member-page.mg-black-interiors app-cliente-experiencia .club-access-v2
+:is(.club-favorites-v2,.club-feedback-card){
+  box-sizing:border-box!important;
+  min-width:0!important;
+  border:1px solid #40545d!important;
+  border-radius:6px!important;
+  background:#15242c!important;
+  color:#fff!important;
+}
+.member-page.mg-black-interiors app-cliente-experiencia .club-access-v2
+.club-favorites-v2 .client-favorite-list{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:10px!important;
+  margin-top:16px!important;
+}
+.member-page.mg-black-interiors app-cliente-experiencia .club-access-v2
+.club-favorites-v2 .client-favorite-list>article{
+  display:grid!important;
+  grid-template-columns:44px minmax(0,1fr) minmax(130px,auto)!important;
+  align-items:center!important;
+  gap:14px!important;
+  box-sizing:border-box!important;
+  min-width:0!important;
+  min-height:82px!important;
+  padding:14px 18px!important;
+  border:1px solid #445762!important;
+  border-radius:5px!important;
+  background:#1b2c34!important;
+  color:#fff!important;
+}
+.member-page.mg-black-interiors app-cliente-experiencia .club-access-v2
+.club-favorites-v2 .client-favorite-list>article>button{
+  display:grid!important;
+  place-items:center!important;
+  width:42px!important;
+  height:42px!important;
+  min-width:42px!important;
+  min-height:42px!important;
+  margin:0!important;
+  padding:0!important;
+  border:1px solid #6e6571!important;
+  border-radius:5px!important;
+  background:#30313c!important;
+  color:#c7cbd1!important;
+  font-size:20px!important;
+  cursor:pointer!important;
+}
+.member-page.mg-black-interiors app-cliente-experiencia .club-access-v2
+.club-favorites-v2 .client-favorite-list>article>button.active{
+  border-color:#ff819b!important;
+  background:#452e3c!important;
+  color:#ff849c!important;
+}
+.member-page.mg-black-interiors app-cliente-experiencia .club-access-v2
+.club-favorites-v2 .client-favorite-list>article>div{
+  min-width:0!important;
+  display:flex!important;
+  flex-direction:column!important;
+  gap:5px!important;
+  text-align:left!important;
+}
+.member-page.mg-black-interiors app-cliente-experiencia .club-access-v2
+.club-favorites-v2 .client-favorite-list>article>div>b{
+  display:block!important;
+  overflow-wrap:anywhere!important;
+  color:#fff!important;
+  font-size:15px!important;
+  line-height:1.35!important;
+}
+.member-page.mg-black-interiors app-cliente-experiencia .club-access-v2
+.club-favorites-v2 .client-favorite-list>article>div>small{
+  display:block!important;
+  color:#b8cbd2!important;
+  font-size:12px!important;
+  line-height:1.5!important;
+  white-space:normal!important;
+}
+.member-page.mg-black-interiors app-cliente-experiencia .club-access-v2
+.club-favorites-v2 .client-favorite-list>article>span{
+  justify-self:end!important;
+  max-width:230px!important;
+  color:#b8cbd2!important;
+  font-size:12px!important;
+  line-height:1.45!important;
+  text-align:right!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+}
+
+/* La opinión se llena verticalmente: categoría, calificación,
+   comentario y enviar. No deben heredar estilos en línea. */
+.member-page.mg-black-interiors app-cliente-experiencia .club-access-v2
+.club-feedback-v2{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:16px!important;
+  align-items:start!important;
+  min-width:0!important;
+}
+.member-page.mg-black-interiors app-cliente-experiencia .club-access-v2
+.club-feedback-v2>.club-feedback-card{
+  min-width:0!important;
+  padding:clamp(18px,2.3vw,27px)!important;
+}
+.member-page.mg-black-interiors app-cliente-experiencia .club-access-v2
+.club-feedback-card .client-feedback-form{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:17px!important;
+  margin-top:20px!important;
+  width:100%!important;
+  min-width:0!important;
+}
+.member-page.mg-black-interiors app-cliente-experiencia .club-access-v2
+.club-feedback-card .client-feedback-form>label{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:8px!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  color:#eff5f7!important;
+  font-size:13px!important;
+  font-weight:750!important;
+  line-height:1.45!important;
+}
+.member-page.mg-black-interiors app-cliente-experiencia .club-access-v2
+.club-feedback-card .client-feedback-form select,
+.member-page.mg-black-interiors app-cliente-experiencia .club-access-v2
+.club-feedback-card .client-feedback-form textarea{
+  display:block!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  margin:0!important;
+  padding:12px 14px!important;
+  border:1px solid #5b6c77!important;
+  border-radius:5px!important;
+  background:#0e1b22!important;
+  color:#fff!important;
+  font-family:inherit!important;
+  font-size:14px!important;
+  line-height:1.5!important;
+}
+.member-page.mg-black-interiors app-cliente-experiencia .club-access-v2
+.club-feedback-card .client-feedback-form select{
+  min-height:46px!important;
+  height:46px!important;
+}
+.member-page.mg-black-interiors app-cliente-experiencia .club-access-v2
+.club-feedback-card .client-feedback-form textarea{
+  min-height:116px!important;
+  height:auto!important;
+  resize:vertical!important;
+}
+.member-page.mg-black-interiors app-cliente-experiencia .club-access-v2
+.club-feedback-card .client-feedback-form textarea::placeholder{
+  color:#a9bdc6!important;
+  opacity:1!important;
+}
+.member-page.mg-black-interiors app-cliente-experiencia .club-access-v2
+.club-feedback-card .client-rating{
+  display:flex!important;
+  align-items:center!important;
+  flex-wrap:wrap!important;
+  gap:8px!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+}
+.member-page.mg-black-interiors app-cliente-experiencia .club-access-v2
+.club-feedback-card .client-rating>button{
+  display:grid!important;
+  place-items:center!important;
+  flex:0 0 44px!important;
+  width:44px!important;
+  min-width:44px!important;
+  height:44px!important;
+  min-height:44px!important;
+  padding:0!important;
+  margin:0!important;
+  border:1px solid #64737d!important;
+  border-radius:5px!important;
+  background:#25353f!important;
+  color:#acbac2!important;
+  font-size:23px!important;
+  line-height:1!important;
+  cursor:pointer!important;
+}
+.member-page.mg-black-interiors app-cliente-experiencia .club-access-v2
+.club-feedback-card .client-rating>button.active{
+  color:#ff9cac!important;
+  background:#44313e!important;
+  border-color:#ff829c!important;
+}
+.member-page.mg-black-interiors app-cliente-experiencia .club-access-v2
+.club-feedback-card .client-feedback-form>button[type="submit"]{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:auto!important;
+  align-self:flex-start!important;
+  min-width:168px!important;
+  min-height:46px!important;
+  padding:11px 21px!important;
+  margin:0!important;
+  border:1px solid #ff8aa0!important;
+  border-radius:5px!important;
+  background:#f65a76!important;
+  color:#152128!important;
+  font-size:13px!important;
+  font-weight:830!important;
+  cursor:pointer!important;
+}
+.member-page.mg-black-interiors app-cliente-experiencia .club-access-v2
+.club-feedback-card .client-feedback-form>button[type="submit"]:disabled{
+  opacity:.6!important;
+  cursor:wait!important;
+}
+.member-page.mg-black-interiors app-cliente-experiencia .club-access-v2
+.club-feedback-card :is(button,select,textarea):focus-visible,
+.member-page.mg-black-interiors app-cliente-experiencia .club-access-v2
+.club-favorites-v2 button:focus-visible{
+  outline:3px solid #ff9aad!important;
+  outline-offset:3px!important;
+}
+.member-page.mg-black-interiors app-cliente-experiencia .club-access-v2
+.club-feedback-card .client-opinion-list{
+  display:grid!important;
+  gap:12px!important;
+  min-width:0!important;
+}
+.member-page.mg-black-interiors app-cliente-experiencia .club-access-v2
+.club-feedback-card .club-empty-dark{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:160px!important;
+  text-align:center!important;
+  padding:22px!important;
+  border-radius:5px!important;
+  border:1px dashed #4b5a64!important;
+  background:#1b2a32!important;
+}
+@media(max-width:900px){
+  .member-page.mg-black-interiors app-cliente-experiencia .club-access-v2
+  .club-feedback-v2{
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+}
+@media(max-width:650px){
+  .member-page.mg-black-interiors app-cliente-experiencia .club-access-v2
+  .club-favorites-v2 .client-favorite-list>article{
+    grid-template-columns:42px minmax(0,1fr)!important;
+    gap:10px!important;
+  }
+  .member-page.mg-black-interiors app-cliente-experiencia .club-access-v2
+  .club-favorites-v2 .client-favorite-list>article>span{
+    grid-column:2!important;
+    justify-self:start!important;
+    text-align:left!important;
+  }
+}
