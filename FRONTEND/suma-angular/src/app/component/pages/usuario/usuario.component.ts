@@ -43,11 +43,11 @@ import {
           </nav>
 
           <div class="mallqui-apex-user">
-            <button type="button" class="mallqui-apex-bell" (click)="abrirModulo('avisos')" aria-label="Avisos">
+            <button type="button" class="mallqui-apex-bell" [class.active]="moduloActivo==='avisos'" [attr.aria-current]="moduloActivo==='avisos' ? 'page' : null" (click)="abrirModulo('avisos')" aria-label="Avisos">
               <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Z"/><path d="M10 21h4"/></svg>
               <b *ngIf="avisosNoLeidos>0">{{avisosNoLeidos>9 ? '9+' : avisosNoLeidos}}</b>
             </button>
-            <button type="button" class="mallqui-apex-profile" (click)="abrirModulo('perfil')" aria-label="Abrir mi perfil">
+            <button type="button" class="mallqui-apex-profile" [class.active]="moduloActivo==='perfil'" [attr.aria-current]="moduloActivo==='perfil' ? 'page' : null" (click)="abrirModulo('perfil')" aria-label="Abrir mi perfil">
               <span>{{nombreCorto.charAt(0).toUpperCase()}}</span>
               <div><b>{{nombreCorto}}</b><small>{{membresiaActual?.estado || (membresiaActual ? 'Membresía registrada' : 'Socio Mallqui')}}</small></div>
             </button>
