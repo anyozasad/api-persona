@@ -64,6 +64,33 @@ describe('AdminIntegradoComponent - pruebas funcionales del dashboard', () => {
     component = new AdminIntegradoComponent(auth, api, router);
   });
 
+
+  it('busca membresías reales por nombre, DNI, plan y estado sin cambiar los registros', () => {
+    const registros=[
+      {id_cliente_membresia:7, id_cliente:2,
+       cliente:{nombres:'César',apellidos:'Pérez',dni:'12345678'},
+       membresia:{nombre:'Promoción 3 meses'},estado:'Activo'},
+      {id_cliente_membresia:8,id_cliente:3,
+       cliente:{nombres:'Marcos',apellidos:'Zumaran',dni:'87654321'},
+       membresia:{nombre:'Mensualidad 1 mes'},estado:'Inactivo'}
+    ];
+    component.membresiasCliente=registros;
+    component.membresiasBusqueda='cesar';
+    expect(component.membresiasFiltradas).toEqual([registros[0]]);
+    component.membresiasBusqueda='87654321';
+    expect(component.membresiasFiltradas).toEqual([registros[1]]);
+    component.membresiasBusqueda='promocion';
+    expect(component.membresiasFiltradas).toEqual([registros[0]]);
+    component.membresiasBusqueda='inactivo';
+    expect(component.membresiasFiltradas).toEqual([registros[1]]);
+    component.membresiasBusqueda='no-existe';
+    expect(component.membresiasFiltradas).toEqual([]);
+    component.membresiasBusqueda='';
+    expect(component.membresiasFiltradas).toEqual(registros);
+    expect(component.membresiasCliente).toBe(registros);
+    expect(api.clienteMembresias).not.toHaveBeenCalled();
+  });
+
   it('Inicio muestra un solo estado de datos legacy, sin inventar tablas faltantes', () => {
     component.estadoOperativoDashboard={
       api:true,database:true,operativo:false,base_datos:'gym_system',

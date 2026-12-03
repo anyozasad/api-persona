@@ -1199,11 +1199,25 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
               <span class="big-number" *ngIf="!membresiasCargando && !membresiasError">{{membresiasCliente.length}}</span>
             </div>
             <p *ngIf="!membresiasCargando && membresiasError" role="alert">{{membresiasError}} <button type="button" class="admin-secondary" (click)="cargarMembresias()">Volver a consultar</button></p>
+            <div *ngIf="!membresiasCargando && !membresiasError" class="mg-membership-search" role="search" aria-label="Buscar membresías de socios">
+              <label for="mg-buscar-membresias" class="mg-membership-search-input">
+                <span aria-hidden="true">⌕</span>
+                <input id="mg-buscar-membresias" type="search" [(ngModel)]="membresiasBusqueda"
+                  placeholder="Buscar socio, DNI, plan o estado..."
+                  aria-label="Buscar una membresía por socio, DNI, plan o estado"
+                  autocomplete="off" spellcheck="false">
+              </label>
+              <button type="button" *ngIf="membresiasBusqueda" class="mg-membership-search-clear"
+                (click)="membresiasBusqueda=''" aria-label="Limpiar búsqueda de membresías">Limpiar</button>
+              <span class="mg-membership-search-count" role="status" aria-live="polite">
+                {{membresiasFiltradas.length}} de {{membresiasCliente.length}} membresías
+              </span>
+            </div>
             <div class="table-wrap" *ngIf="!membresiasCargando && !membresiasError">
               <table class="management-table">
                 <thead><tr><th>ID</th><th>Cliente</th><th>Membresía</th><th>Inicio</th><th>Fin</th><th>Estado</th></tr></thead>
                 <tbody>
-                  <tr *ngFor="let m of membresiasCliente">
+                  <tr *ngFor="let m of membresiasFiltradas">
                     <td>{{m.id_cliente_membresia}}</td>
                     <td><b>{{nombreCliente(m.cliente)}}</b></td>
                     <td>{{m.membresia?.nombre}}</td>
@@ -1212,6 +1226,12 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
                     <td>{{m.estado}}</td>
                   </tr>
                   <tr *ngIf="!membresiasCliente.length"><td colspan="6">No hay membresías asignadas todavía.</td></tr>
+                  <tr *ngIf="membresiasCliente.length && !membresiasFiltradas.length">
+                    <td colspan="6" class="mg-membership-search-empty">
+                      No se encontró ninguna membresía. Prueba con otro nombre, DNI o plan.
+                      <button type="button" (click)="membresiasBusqueda=''">Ver todas</button>
+                    </td>
+                  </tr>
                 </tbody>
               </table>
             </div>
@@ -3234,6 +3254,27 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   planesError = '';
   guardandoPlan = false;
   membresiasCliente: any[] = [];
+  membresiasBusqueda = '';
+
+  /** Búsqueda local sobre los registros reales ya cargados: no modifica contratos ni pagos. */
+  get membresiasFiltradas(): any[] {
+    const termino = this.textoBusqueda(this.membresiasBusqueda);
+    if (!termino) return this.membresiasCliente;
+    return this.membresiasCliente.filter((m: any) => {
+      const campos = [
+        m?.id_cliente_membresia,
+        m?.id_cliente,
+        this.nombreCliente(m?.cliente),
+        m?.cliente?.dni,
+        m?.cliente?.numero_documento,
+        m?.cliente?.correo,
+        m?.membresia?.nombre,
+        m?.estado
+      ];
+      return this.textoBusqueda(campos.filter((v: unknown) => v != null).join(' ')).includes(termino);
+    });
+  }
+
   membresiasCargando = false;
   membresiasError = '';
   pagos: any[] = [];
