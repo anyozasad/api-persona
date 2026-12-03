@@ -1538,13 +1538,15 @@ import {
             </div>
 
             <section class="mg-class-no-results" *ngIf="clases.length && !clasesFiltradasPortal.length" role="status">
-              <div class="mg-class-no-results-icon" aria-hidden="true">⌕</div>
-              <div>
-                <span>NO HAY COINCIDENCIAS</span>
-                <h3>Prueba con otra clase o día</h3>
-                <p>No hay horarios publicados que coincidan con tu búsqueda. No se han eliminado clases ni reservas.</p>
-                <button type="button" (click)="limpiarFiltrosClasesPortal()">Ver todas las clases <span aria-hidden="true">→</span></button>
+              <span class="mg-class-no-results-icon" aria-hidden="true">⌕</span>
+              <div class="mg-class-no-results-text">
+                <span>FILTROS SIN RESULTADOS</span>
+                <h3>No hay clases con esos filtros</h3>
+                <p>Hay {{clases.length}} {{clases.length===1 ? 'clase registrada' : 'clases registradas'}}. Puedes cambiar los filtros o verlas todas.</p>
               </div>
+              <button type="button" (click)="limpiarFiltrosClasesPortal()">
+                Mostrar las {{clases.length}} {{clases.length===1 ? 'clase' : 'clases'}} <span aria-hidden="true">→</span>
+              </button>
             </section>
 
             <section class="classes-live-empty" *ngIf="!clases.length">
@@ -1783,9 +1785,12 @@ import {
                 </p>
                 <p *ngIf="!membresiaActual">Selecciona una mensualidad o promoción para activar tu acceso.</p>
               </div>
-              <div class="membership-current-state">
+              <div class="membership-current-state" aria-label="Estado y precio de membresía">
                 <span [class.active]="!!membresiaActual"><i></i>{{membresiaActual ? (membresiaActual.estado || 'Activo') : 'Sin membresía'}}</span>
-                <b *ngIf="membresiaActual?.membresia?.precio">S/ {{membresiaActual.membresia.precio | number:'1.2-2'}}</b>
+                <div class="mg-membership-price" *ngIf="membresiaActual?.membresia?.precio != null">
+                  <small>PRECIO DEL PLAN</small>
+                  <b>S/ {{membresiaActual.membresia.precio | number:'1.2-2'}}</b>
+                </div>
               </div>
             </article>
 
@@ -1796,9 +1801,12 @@ import {
                 <h2>{{nombreMembresiaVisible(membresiaProxima)}}</h2>
                 <p>Programada del {{fechaCortaPortal(membresiaProxima.fecha_inicio)}} al {{fechaCortaPortal(membresiaProxima.fecha_fin)}}.</p>
               </div>
-              <div class="membership-current-state">
+              <div class="membership-current-state" aria-label="Próxima membresía y precio">
                 <span class="active"><i></i>Programada</span>
-                <b *ngIf="membresiaProxima?.membresia?.precio">S/ {{membresiaProxima.membresia.precio | number:'1.2-2'}}</b>
+                <div class="mg-membership-price" *ngIf="membresiaProxima?.membresia?.precio != null">
+                  <small>PRECIO DEL PLAN</small>
+                  <b>S/ {{membresiaProxima.membresia.precio | number:'1.2-2'}}</b>
+                </div>
               </div>
             </article>
           </section>
@@ -2872,6 +2880,11 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     // conservar accidentalmente el filtro Historial de una visita anterior.
     if(m==='reservas' && this.moduloActivo!=='reservas'){
       this.filtroReservasPortal='proximas';
+    }
+    // La búsqueda avanzada no debe ocultar el catálogo al regresar a Clases.
+    // Los filtros se conservan mientras el socio sigue en esta pantalla.
+    if(m==='clases' && this.moduloActivo!=='clases'){
+      this.limpiarFiltrosClasesPortal();
     }
     this.moduloActivo=m;
     try{localStorage.setItem('mallqui_modulo_cliente',m);}catch{}
