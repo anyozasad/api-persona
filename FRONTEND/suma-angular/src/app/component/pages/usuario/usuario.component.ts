@@ -3936,6 +3936,9 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     const src=String(foto??'').trim();
     if(!src)return null;
     if(/^data:image\/(jpeg|jpg|png|webp);base64,/i.test(src))return src;
+    // Las rutas públicas relativas procedentes del backend también son válidas.
+    if(/^(?:assets|storage|uploads)\/[a-zA-Z0-9_./%+-]+\.(?:png|jpe?g|webp|svg)(?:\?[^#]*)?$/i.test(src))
+      return '/'+src;
     if(/^https?:\/\//i.test(src) || src.startsWith('/'))return src;
     return null;
   }
