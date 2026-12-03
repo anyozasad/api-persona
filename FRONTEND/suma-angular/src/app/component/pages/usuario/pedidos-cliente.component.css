@@ -345,3 +345,287 @@
 @media(prefers-reduced-motion:reduce){
   .mg-orders button,.mg-orders-card{transition:none}
 }
+
+
+/* ==========================================================
+   MIS PEDIDOS · CORRECCIÓN DE LAYOUT, 2026-12
+   La introducción NO debe heredar la cuadrícula de métricas.
+   La fotografía, el estado y el historial son piezas separadas.
+   ========================================================== */
+:host{
+  background:#080f13!important;
+}
+.mg-orders{
+  width:100%!important;
+  max-width:1500px!important;
+  margin:0 auto!important;
+  padding:clamp(16px,2.5vw,34px)!important;
+  min-height:0!important;
+  background:#080f13!important;
+  color:#fff!important;
+}
+.mg-orders-hero{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  min-height:310px!important;
+  max-height:none!important;
+  padding:clamp(32px,4.2vw,58px)!important;
+  gap:0!important;
+  border:1px solid #4b5b64!important;
+  border-radius:6px!important;
+  background:#101c22!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+}
+.mg-orders-hero::before{
+  opacity:.86!important;
+  filter:saturate(.78) contrast(1.09)!important;
+  background-position:center 51%!important;
+}
+.mg-orders-hero::after{
+  background:linear-gradient(90deg,
+    rgba(6,14,18,.98) 0%,
+    rgba(6,14,18,.91) 35%,
+    rgba(6,14,18,.61) 67%,
+    rgba(6,14,18,.16) 100%)!important;
+}
+.mg-orders-intro{
+  position:relative!important;
+  z-index:1!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  justify-content:center!important;
+  grid-template-columns:none!important;
+  width:100%!important;
+  max-width:720px!important;
+  min-width:0!important;
+  gap:0!important;
+  padding:0!important;
+  margin:0!important;
+  border:0!important;
+  background:none!important;
+}
+.mg-orders-kicker{
+  display:block!important;
+  color:#ff90a5!important;
+  font-size:11px!important;
+  font-weight:850!important;
+  letter-spacing:1.6px!important;
+  line-height:1.4!important;
+}
+.mg-orders-intro h1{
+  display:block!important;
+  width:100%!important;
+  max-width:700px!important;
+  margin:15px 0 16px!important;
+  color:#fff!important;
+  font-size:clamp(38px,4.7vw,63px)!important;
+  line-height:1.05!important;
+  font-weight:900!important;
+  letter-spacing:-1.75px!important;
+  text-transform:none!important;
+  text-wrap:balance!important;
+}
+.mg-orders-intro h1 strong{
+  display:inline!important;
+  font-weight:900!important;
+  color:#ff617d!important;
+}
+.mg-orders-intro p{
+  display:block!important;
+  max-width:590px!important;
+  margin:0 0 23px!important;
+  font-size:14px!important;
+  font-weight:430!important;
+  color:#d8e5e8!important;
+  line-height:1.66!important;
+  text-shadow:none!important;
+}
+.mg-orders-refresh{
+  width:auto!important;
+  max-width:100%!important;
+  align-self:flex-start!important;
+  min-height:46px!important;
+  padding:12px 20px!important;
+  border:1px solid #ff879d!important;
+  border-radius:5px!important;
+  background:#ff5f7a!important;
+  color:#131e23!important;
+  font-size:13px!important;
+  font-weight:840!important;
+  box-shadow:none!important;
+}
+.mg-orders-refresh:hover:not(:disabled){
+  background:#ff8298!important;
+  box-shadow:none!important;
+}
+.mg-orders-summary{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:12px!important;
+  align-items:stretch!important;
+  padding:0!important;
+  margin:15px 0 0!important;
+  border:0!important;
+  background:none!important;
+}
+.mg-orders-summary>div{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  min-width:0!important;
+  min-height:101px!important;
+  gap:15px!important;
+  padding:21px 23px!important;
+  background:#15252c!important;
+  border:1px solid #43545e!important;
+  border-radius:5px!important;
+  box-shadow:none!important;
+}
+.mg-orders-summary small{
+  color:#ff9aad!important;
+  letter-spacing:1px!important;
+  font-size:11px!important;
+  line-height:1.45!important;
+  font-weight:820!important;
+}
+.mg-orders-summary b{
+  font-size:clamp(25px,2.6vw,34px)!important;
+  color:#fff!important;
+  font-weight:900!important;
+  line-height:1!important;
+}
+.mg-orders-workspace{
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:30px 0 15px!important;
+}
+.mg-orders-heading{
+  display:flex!important;
+  justify-content:space-between!important;
+  align-items:end!important;
+  flex-wrap:wrap!important;
+  gap:14px!important;
+  margin:0 0 20px!important;
+  padding:0 0 15px!important;
+  border-bottom:1px solid #405159!important;
+}
+.mg-orders-heading h2{
+  font-size:clamp(23px,2.3vw,31px)!important;
+  font-weight:880!important;
+  letter-spacing:-.6px!important;
+  margin:7px 0!important;
+}
+.mg-orders-heading p{
+  margin:0!important;
+  font-size:13px!important;
+  line-height:1.6!important;
+  color:#b7c9d0!important;
+}
+.mg-orders-secondary{
+  border-radius:5px!important;
+  min-height:44px!important;
+  border:1px solid #61747e!important;
+  background:#23353e!important;
+  font-weight:800!important;
+}
+.mg-orders-tabs{
+  border-bottom:1px solid #405159!important;
+  gap:7px!important;
+}
+.mg-orders-tabs button{
+  border-radius:5px!important;
+  background:#1a2a32!important;
+  border-color:#425963!important;
+  font-weight:800!important;
+}
+.mg-orders-tabs button.active{
+  background:#392c38!important;
+  border-color:#ff8197!important;
+  box-shadow:inset 0 -2px #ff617e!important;
+}
+.mg-orders-card{
+  padding:clamp(17px,2vw,24px)!important;
+  border:1px solid #40545f!important;
+  border-left:3px solid #f7637f!important;
+  border-radius:6px!important;
+  background:#16252d!important;
+  box-shadow:none!important;
+}
+.mg-orders-card-icon{
+  border-radius:6px!important;
+  flex-basis:45px!important;
+  height:45px!important;
+}
+.mg-orders-card-action{
+  min-height:45px!important;
+  border-radius:5px!important;
+}
+.mg-orders-empty,
+.mg-orders-message,
+.mg-orders-error{
+  border-radius:6px!important;
+}
+.mg-orders-empty{
+  padding:40px 22px!important;
+  background:#162831!important;
+}
+.mg-orders-empty button,.mg-orders-error button{
+  border-radius:5px!important;
+}
+@media(max-width:900px){
+  .mg-orders-hero{
+    min-height:285px!important;
+  }
+  .mg-orders-summary{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+}
+@media(max-width:640px){
+  .mg-orders{
+    padding:14px!important;
+  }
+  .mg-orders-hero{
+    min-height:0!important;
+    padding:28px 22px!important;
+  }
+  .mg-orders-intro h1{
+    font-size:clamp(33px,9vw,45px)!important;
+    letter-spacing:-1.2px!important;
+  }
+  .mg-orders-refresh{
+    width:100%!important;
+    justify-content:center!important;
+  }
+  .mg-orders-summary{
+    grid-template-columns:1fr!important;
+    gap:9px!important;
+  }
+  .mg-orders-summary>div{
+    min-height:75px!important;
+    padding:15px 18px!important;
+    flex-direction:row!important;
+  }
+  .mg-orders-heading{
+    align-items:stretch!important;
+  }
+  .mg-orders-secondary{
+    width:100%!important;
+  }
+  .mg-orders-tabs{
+    display:grid!important;
+    grid-template-columns:1fr!important;
+    gap:8px!important;
+  }
+  .mg-orders-card{
+    align-items:flex-start!important;
+    flex-wrap:wrap!important;
+  }
+  .mg-orders-card-action{
+    width:100%!important;
+    margin:0!important;
+  }
+}
