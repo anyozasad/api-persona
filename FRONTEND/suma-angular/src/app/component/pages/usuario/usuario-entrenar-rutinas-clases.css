@@ -755,15 +755,34 @@
 }
 
 /* Entrenar y mis rutinas: superficies y progreso de la misma identidad. */
-.member-page.mg-black-interiors .module-training-v34 .mg-focus-train,
-.member-page.mg-black-interiors .mg-routines-page .mg-focus-routine-hero,
-.member-page.mg-black-interiors .classes-live-page .classes-live-head,
-.member-page.mg-black-interiors .member-module:has(.profile-layout)>.member-module-hero{
-  background:#23292c!important;
-  background-image:none!important;
+/* Estilo editorial de entrenamiento, basado en la plantilla pública
+   de entrenador físico de Wix: fotografía real, contraste alto y CTA coral.
+   Únicamente apariencia; no se modifican grids, anchos, posiciones ni DOM. */
+.member-page.mg-black-interiors .module-training-v34 .mg-focus-train{
+  background:linear-gradient(108deg,#202629 0%,#151d20 72%,#23292c 100%)!important;
   border-color:#4b555b!important;
   color:#fcfdfd!important;
-  box-shadow:none!important;
+  box-shadow:0 14px 38px rgba(0,0,0,.22)!important;
+}
+.member-page.mg-black-interiors .mg-routines-page .mg-focus-routine-hero{
+  background:linear-gradient(102deg,rgba(13,19,23,.96) 0%,rgba(18,25,29,.92) 58%,rgba(18,25,29,.72) 100%),
+             url('/assets/mallqui/mallqui-trainer-real.webp') center 37%/cover no-repeat!important;
+  border-color:#4b555b!important;
+  color:#fcfdfd!important;
+  box-shadow:0 14px 38px rgba(0,0,0,.22)!important;
+}
+.member-page.mg-black-interiors .classes-live-page .classes-live-head{
+  background:linear-gradient(104deg,rgba(11,17,20,.96) 0%,rgba(17,24,28,.9) 56%,rgba(17,24,28,.63) 100%),
+             url('/assets/mallqui/mallqui-hero-interior-4k.webp') center/cover no-repeat!important;
+  border-color:#4b555b!important;
+  color:#fcfdfd!important;
+  box-shadow:0 14px 38px rgba(0,0,0,.22)!important;
+}
+.member-page.mg-black-interiors .member-module:has(.profile-layout)>.member-module-hero{
+  background:#23292c!important;
+  border-color:#4b555b!important;
+  color:#fcfdfd!important;
+  box-shadow:0 14px 38px rgba(0,0,0,.22)!important;
 }
 .member-page.mg-black-interiors .module-training-v34 .mg-focus-train-progress,
 .member-page.mg-black-interiors .module-training-v34 .mg-focus-stage,
@@ -814,8 +833,8 @@
   color:#fcfdfd!important;
 }
 .member-page.mg-black-interiors.mg-six-help .support-center-v2>.wix-support-intro{
-  background:#23292c!important;
-  background-image:none!important;
+  background:linear-gradient(102deg,rgba(11,17,20,.98),rgba(23,32,35,.93) 61%,rgba(23,32,35,.74)),
+             url('/assets/mallqui/mallqui-referencia-gym-equipos-4k.webp') center/cover no-repeat!important;
   border-color:#4b555b!important;
   color:#fff!important;
 }
@@ -868,8 +887,8 @@
   background-image:none!important;
 }
 .member-page.mg-black-interiors.mg-six-notices .client-extra-hero.notices-hero{
-  background:#23292c!important;
-  background-image:none!important;
+  background:linear-gradient(102deg,rgba(11,17,20,.97),rgba(22,30,34,.91) 65%,rgba(22,30,34,.69)),
+             url('/assets/mallqui/mallqui-hero-interior-4k.webp') center/cover no-repeat!important;
   border-color:#4b555b!important;
 }
 .member-page.mg-black-interiors.mg-six-notices .client-notice-list>article{
