@@ -468,9 +468,18 @@
       </ng-container>
 
       <section *ngIf="seccion==='clases'" class="trainer-card trainer-section trainer-classes-page">
-        <div class="trainer-section-head"><div><span>MI AGENDA</span><h2>Clases asignadas</h2><p>Consulta horarios, cupos y reservas antes de pasar asistencia.</p></div><strong class="trainer-count">{{clases.length}} clases</strong></div>
+        <div class="trainer-section-head"><div><span>MI AGENDA</span><h2>Clases asignadas</h2><p>Consulta horarios, cupos y reservas antes de pasar asistencia.</p></div><strong class="trainer-count">{{clasesFiltradas.length}} de {{clases.length}} clases</strong></div>
+        <div class="trainer-list-search" role="search" aria-label="Buscar entre mis clases">
+          <label class="trainer-search trainer-list-search-field">
+            <span>Buscar clase</span>
+            <input type="search" [(ngModel)]="busquedaClases"
+              placeholder="Nombre, día u horario" aria-label="Buscar clase por nombre, día u horario" autocomplete="off">
+          </label>
+          <button type="button" *ngIf="busquedaClases" class="trainer-search-clear"
+            (click)="busquedaClases=''" aria-label="Limpiar búsqueda de clases">Limpiar</button>
+        </div>
         <div class="trainer-class-grid">
-          <article *ngFor="let c of clases" class="trainer-class-card">
+          <article *ngFor="let c of clasesFiltradas" class="trainer-class-card">
             <header class="trainer-class-top">
               <span class="trainer-class-day">{{c.dia_semana}}</span>
               <span class="trainer-pill" [class.trainer-pill-muted]="c.estado!=='Activo'">{{c.estado || 'Sin estado'}}</span>
@@ -496,6 +505,11 @@
             </button>
           </article>
         </div>
+        <p *ngIf="clases.length && !clasesFiltradas.length && !erroresModulos.includes('clases')"
+           class="trainer-empty" role="status">
+          No hay clases con ese nombre, día u horario.
+          <button type="button" class="trainer-search-clear" (click)="busquedaClases=''">Ver todas las clases</button>
+        </p>
         <div *ngIf="!clases.length && !erroresModulos.includes('clases')" class="trainer-empty-state" role="status">
   <div class="trainer-empty-art" aria-hidden="true">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
@@ -539,6 +553,16 @@
           </select>
           </label>
         </div>
+        <div class="trainer-list-search trainer-attendance-search" role="search" aria-label="Buscar asistencias de socios">
+          <label class="trainer-search trainer-list-search-field">
+            <span>Buscar asistencia</span>
+            <input type="search" [(ngModel)]="busquedaAsistencias"
+              placeholder="Socio, DNI, clase, fecha o estado"
+              aria-label="Buscar asistencia por socio, DNI, clase, fecha o estado" autocomplete="off">
+          </label>
+          <button type="button" *ngIf="busquedaAsistencias" class="trainer-search-clear"
+            (click)="busquedaAsistencias=''" aria-label="Limpiar búsqueda de asistencia">Limpiar</button>
+        </div>
         <div class="trainer-table-wrap" *ngIf="reservasFiltradas.length">
           <table>
             <thead><tr><th>Socio</th><th>Clase</th><th>Fecha</th><th>Estado</th><th>Acciones</th></tr></thead>
@@ -568,11 +592,11 @@
     </svg>
   </div>
   <div>
-    <strong class="trainer-empty-title">{{filtroClaseId || filtroReservas!=='Todas' ? 'No hay reservas con estos filtros' : 'Todavía no hay asistencias pendientes'}}</strong>
-    <p class="trainer-empty-description">{{filtroClaseId || filtroReservas!=='Todas' ? 'Cambia la clase o el estado para consultar otros registros. Los datos no se han borrado.' : 'Las reservas de las clases asignadas aparecerán aquí cuando los socios reserven. Podrás confirmar su asistencia desde este mismo espacio.'}}</p>
+    <strong class="trainer-empty-title">{{filtroClaseId || filtroReservas!=='Todas' || busquedaAsistencias ? 'No hay reservas con estos filtros' : 'Todavía no hay asistencias pendientes'}}</strong>
+    <p class="trainer-empty-description">{{filtroClaseId || filtroReservas!=='Todas' || busquedaAsistencias ? 'Cambia la búsqueda, la clase o el estado para consultar otros registros. Los datos no se han borrado.' : 'Las reservas de las clases asignadas aparecerán aquí cuando los socios reserven. Podrás confirmar su asistencia desde este mismo espacio.'}}</p>
     <div class="trainer-empty-actions">
-      <button *ngIf="filtroClaseId || filtroReservas!=='Todas'" type="button" (click)="filtroClaseId=0; filtroReservas='Todas'">Quitar filtros <span aria-hidden="true">↗</span></button>
-      <button *ngIf="!filtroClaseId && filtroReservas==='Todas'" type="button" (click)="cargar()" [disabled]="cargando">{{cargando ? 'Consultando...' : 'Actualizar reservas'}} <span aria-hidden="true">↻</span></button>
+      <button *ngIf="filtroClaseId || filtroReservas!=='Todas' || busquedaAsistencias" type="button" (click)="filtroClaseId=0; filtroReservas='Todas'; busquedaAsistencias=''">Quitar filtros <span aria-hidden="true">↗</span></button>
+      <button *ngIf="!filtroClaseId && filtroReservas==='Todas' && !busquedaAsistencias" type="button" (click)="cargar()" [disabled]="cargando">{{cargando ? 'Consultando...' : 'Actualizar reservas'}} <span aria-hidden="true">↻</span></button>
       <button *ngIf="!clases.length" type="button" class="trainer-empty-secondary" (click)="cambiar('clases')">Revisar mis clases</button>
     </div>
   </div>

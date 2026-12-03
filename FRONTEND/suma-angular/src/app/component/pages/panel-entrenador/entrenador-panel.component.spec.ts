@@ -32,6 +32,52 @@ describe('Portal Entrenador - funcionalidad real y acceso seguro', () => {
     component.cargar();
   });
 
+
+  it('busca clases del entrenador por nombre, día y horario sin alterar la agenda', () => {
+    const clases=[
+      {id_clase:1,nombre:'Entrenamiento inicial',dia_semana:'Miércoles',hora_inicio:'18:00',hora_fin:'19:00',estado:'Activo'},
+      {id_clase:2,nombre:'Fuerza',dia_semana:'Viernes',hora_inicio:'19:00',hora_fin:'20:00',estado:'Activo'}
+    ];
+    component.clases=clases;
+    for(const buscar of ['entrenamiento','miercoles','18:00']){
+      component.busquedaClases=buscar;
+      expect(component.clasesFiltradas).toEqual([clases[0]]);
+    }
+    component.busquedaClases='sin coincidencias';
+    expect(component.clasesFiltradas).toEqual([]);
+    component.busquedaClases='';
+    expect(component.clasesFiltradas).toBe(clases);
+    expect(component.clases.length).toBe(2);
+  });
+
+  it('busca asistencias por socio, DNI, clase, fecha y estado respetando los filtros', () => {
+    const registros=[
+      {id_reserva:51,id_clase:1,cliente:{nombres:'César',apellidos:'Pérez',dni:'12345678'},
+        clase:{id_clase:1,nombre:'Funcional'},fecha_clase:'2026-12-03T05:00:00Z',estado:'Reservada'},
+      {id_reserva:52,id_clase:2,cliente:{nombres:'Marcos',apellidos:'Zumaran',dni:'87654321'},
+        clase:{id_clase:2,nombre:'Masa muscular'},fecha_clase:'2026-12-04',estado:'Asistio'}
+    ];
+    component.reservas=registros;
+    for(const buscar of ['cesar','12345678','funcional','03/12/2026','reservada']){
+      component.busquedaAsistencias=buscar;
+      expect(component.reservasFiltradas).toEqual([registros[0]]);
+    }
+    component.busquedaAsistencias='04/12/2026';
+    expect(component.reservasFiltradas).toEqual([registros[1]]);
+    component.filtroClaseId=2;
+    component.busquedaAsistencias='cesar';
+    expect(component.reservasFiltradas).toEqual([]);
+    component.busquedaAsistencias='';
+    expect(component.reservasFiltradas).toEqual([registros[1]]);
+    component.filtroReservas='Reservada';
+    expect(component.reservasFiltradas).toEqual([]);
+    component.filtroReservas='Todas';
+    component.filtroClaseId=0;
+    expect(component.reservasFiltradas).toEqual(registros);
+    expect(component.reservas).toBe(registros);
+    expect(api.cambiarEstadoReserva).not.toHaveBeenCalled();
+  });
+
   it('muestra solo los datos entregados por el servidor del entrenador', () => {
     expect(component.nombreEntrenador).toBe('María Entrenadora');
     expect(component.resumen.clientes).toBe(1);

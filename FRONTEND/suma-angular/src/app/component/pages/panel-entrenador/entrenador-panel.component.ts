@@ -47,6 +47,8 @@ export class EntrenadorPanelComponent implements OnInit {
   filtroRutinas = '';
   filtroEstadoRutinas: 'Todas' | 'Inactivo' | 'Activo' | 'Finalizado' = 'Todas';
   filtroReservas = 'Todas';
+  busquedaClases = '';
+  busquedaAsistencias = '';
   filtroClaseId = 0;
   rutinaEditandoId = 0;
   detalleEditandoId = 0;
@@ -178,6 +180,22 @@ export class EntrenadorPanelComponent implements OnInit {
       && (!buscar || `${r.nombre_rutina || ''} ${this.nombre(r.cliente)} ${r.objetivo || ''}`
         .toLocaleLowerCase('es').includes(buscar)));
   }
+  /** Filtra únicamente clases asignadas; sus datos y cupos no cambian. */
+  private textoBusquedaEntrenador(valor: unknown): string {
+    return String(valor ?? '').toLocaleLowerCase('es-PE')
+      .normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().replace(/\s+/g,' ');
+  }
+
+  get clasesFiltradas(): any[] {
+    const buscar = this.textoBusquedaEntrenador(this.busquedaClases);
+    if (!buscar) return this.clases;
+    return this.clases.filter((c: any) =>
+      this.textoBusquedaEntrenador([
+        c?.nombre, c?.dia_semana, c?.hora_inicio, c?.hora_fin, c?.estado
+      ].join(' ')).includes(buscar)
+    );
+  }
+
   get reservasDeClaseSeleccionada(): any[] {
     return this.reservas.filter(r =>
       !this.filtroClaseId || Number(r?.id_clase ?? r?.clase?.id_clase) === this.filtroClaseId);
@@ -192,10 +210,22 @@ export class EntrenadorPanelComponent implements OnInit {
     return this.reservasDeClaseSeleccionada.filter(r => r?.estado === 'NoAsistio').length;
   }
   get reservasFiltradas(): any[] {
-    return this.reservasDeClaseSeleccionada.filter(r =>
-      this.filtroReservas === 'Todas'
-      || (this.filtroReservas === 'Reservada' && ['Reservada','Confirmada'].includes(String(r.estado)))
-      || String(r.estado || '') === this.filtroReservas);
+    const buscar=this.textoBusquedaEntrenador(this.busquedaAsistencias);
+    return this.reservasDeClaseSeleccionada.filter((r: any) => {
+      const coincideEstado = this.filtroReservas === 'Todas'
+        || (this.filtroReservas === 'Reservada' && ['Reservada','Confirmada'].includes(String(r.estado)))
+        || String(r.estado || '') === this.filtroReservas;
+      if (!coincideEstado) return false;
+      if (!buscar) return true;
+      const fecha=String(r?.fecha_clase || '').slice(0,10);
+      const fechaMatch=/^(\d{4})-(\d{2})-(\d{2})$/.exec(fecha);
+      const fechaCorta=fechaMatch ? fechaMatch[3]+'/'+fechaMatch[2]+'/'+fechaMatch[1] : fecha;
+      const datos=[
+        this.nombre(r?.cliente), r?.cliente?.dni, r?.cliente?.numero_documento,
+        r?.clase?.nombre, fecha, fechaCorta, r?.estado, r?.id_reserva
+      ];
+      return this.textoBusquedaEntrenador(datos.join(' ')).includes(buscar);
+    });
   }
   porcentajeOcupacionClase(c: any): number {
     const cupo = Number(c?.cupo_maximo);
