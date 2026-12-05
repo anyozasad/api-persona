@@ -147,8 +147,8 @@ describe('Portal Entrenador - funcionalidad real y acceso seguro', () => {
     expect(component.borradoresDeRutina).toBe(1);
     expect(component.rutinasFinalizadas).toBe(1);
     expect(component.gradienteRutinas).toContain('conic-gradient(');
-    expect(component.gradienteRutinas).toContain('#35a46c');
-    expect(component.gradienteRutinas).toContain('#e6b359');
+    expect(component.gradienteRutinas).toContain('#c9cdd5');
+    expect(component.gradienteRutinas).toContain('#777f8d');
 
     component.filtrarRutinasDesdeResumen('Inactivo');
     expect(component.seccion).toBe('rutinas');
@@ -159,7 +159,7 @@ describe('Portal Entrenador - funcionalidad real y acceso seguro', () => {
 
   it('el gráfico nunca inventa porcentajes cuando no hay rutinas ni conexión', () => {
     component.rutinas = [];
-    expect(component.gradienteRutinas).toBe('#e8eee8');
+    expect(component.gradienteRutinas).toBe('#3a404a');
     component.erroresModulos = ['rutinas'];
     component.filtrarRutinasDesdeResumen('Activo');
     expect(component.seccion).toBe('resumen');
@@ -677,7 +677,30 @@ describe('Portal Entrenador - funcionalidad real y acceso seguro', () => {
     expect(component.error).toContain('ya no aparece asignada');
   });
 
-  it('abrir Rutinas desde el menú muestra campos vacíos y conserva los registros', () => {
+  it('abrir Rutinas desde el menú no descarta campos que el entrenador estaba escribiendo', () => {
+    component.rutinaForm={...component.rutinaForm,id_cliente:11,nombre_rutina:'Plan en preparación'};
+    component.detalleForm={...component.detalleForm,ejercicio:'Sentadilla'};
+    component.cambiar('rutinas');
+    expect(component.rutinaForm.nombre_rutina).toBe('Plan en preparación');
+    expect(component.detalleForm.ejercicio).toBe('Sentadilla');
+    expect(api.crearRutina).not.toHaveBeenCalled();
+  });
+
+  it('Nueva rutina pide confirmación antes de limpiar datos sin guardar', () => {
+    component.rutinaForm={...component.rutinaForm,id_cliente:11,nombre_rutina:'Rutina sin guardar'};
+    component.nuevaRutinaDesdeBoton();
+    expect(component.confirmacion?.tipo).toBe('nueva-rutina');
+    expect(component.rutinaForm.nombre_rutina).toBe('Rutina sin guardar');
+    component.cerrarConfirmacion();
+    expect(component.rutinaForm.nombre_rutina).toBe('Rutina sin guardar');
+    component.nuevaRutinaDesdeBoton();
+    component.confirmarOperacion();
+    expect(component.seccion).toBe('rutinas');
+    expect(component.rutinaForm.nombre_rutina).toBe('');
+    expect(api.crearRutina).not.toHaveBeenCalled();
+  });
+
+  it('iniciar una rutina desde cero limpia los campos, no los registros de MySQL', () => {
     const lista=component.rutinas;
     component.rutinaForm={...component.rutinaForm,id_cliente:11,nombre_rutina:'Previo',objetivo:'Fuerza',fecha_inicio:'2026-11-30'};
     component.detalleForm={...component.detalleForm,ejercicio:'Sentadilla',series:4};
