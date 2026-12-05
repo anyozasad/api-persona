@@ -396,8 +396,23 @@
         <div class="trainer-workflow" aria-label="Pasos para preparar un plan">
           <div [class.trainer-workflow-ready]="!!rutinaEditandoId || !!rutinas.length"><span class="trainer-step-number">1</span><span><b>Preparar rutina</b><small>Guarda el borrador</small></span></div>
           <div [class.trainer-workflow-ready]="!!detalleForm.id_rutina"><span class="trainer-step-number">2</span><span><b>Agregar ejercicios</b><small>Define series y descansos</small></span></div>
-          <div [class.trainer-workflow-ready]="rutinasActivas > 0"><span class="trainer-step-number">3</span><span><b>Publicar</b><small>Activa desde el historial</small></span></div>
+          <div [class.trainer-workflow-ready]="rutinasActivas > 0"><span class="trainer-step-number">3</span><span><b>Publicar</b><small>Activa desde la lista de rutinas</small></span></div>
         </div>
+        <section class="trainer-que-sigue" aria-label="Siguiente paso para completar una rutina">
+          <div class="trainer-siguiente-indicador" aria-hidden="true">✓</div>
+          <div class="trainer-siguiente-copy" *ngIf="!detalleForm.id_rutina">
+            <strong>{{rutinas.length ? 'Selecciona una rutina para continuar' : 'Primero crea una rutina para el socio'}}</strong>
+            <p>{{rutinas.length ? 'Puedes elegir un borrador en Agregar ejercicios o crear un plan nuevo.' : 'Selecciona al socio y guarda el borrador. Después aparecerá la opción para agregar ejercicios.'}}</p>
+          </div>
+          <div class="trainer-siguiente-copy" *ngIf="detalleForm.id_rutina">
+            <strong>{{rutinaParaEjercicio?.detalles?.length ? 'Comprueba los ejercicios de la rutina' : 'Ahora agrega los ejercicios'}}</strong>
+            <p>{{rutinaParaEjercicio?.detalles?.length ? 'Revisa las series y repeticiones. Si el plan sigue como borrador, puedes activarlo desde Rutinas registradas.' : 'Escribe el nombre, las series y las repeticiones. Guarda cada ejercicio antes de publicar el plan.'}}</p>
+          </div>
+          <a *ngIf="!detalleForm.id_rutina && !rutinas.length" href="#trainer-create-routine" class="trainer-siguiente-link">Ir al paso 1 →</a>
+          <a *ngIf="!detalleForm.id_rutina && rutinas.length" href="#trainer-add-exercise" class="trainer-siguiente-link">Elegir rutina →</a>
+          <a *ngIf="detalleForm.id_rutina && !rutinaParaEjercicio?.detalles?.length" href="#trainer-add-exercise" class="trainer-siguiente-link">Agregar ejercicios →</a>
+          <a *ngIf="detalleForm.id_rutina && !!rutinaParaEjercicio?.detalles?.length" href="#trainer-routines-list" class="trainer-siguiente-link">Ver rutinas →</a>
+        </section>
         <div class="trainer-forms-grid">
           <section class="trainer-card trainer-routine-panel" id="trainer-create-routine">
             <div class="trainer-section-head"><div><span>PASO 1 · DEFINIR EL PLAN</span><h2>{{rutinaEditandoId ? 'Editar rutina' : 'Preparar borrador de rutina'}}</h2></div><span class="trainer-step-status">{{rutinaEditandoId ? 'Editando plan' : 'Nuevo borrador'}}</span></div>
@@ -451,7 +466,7 @@
           </section>
         </div>
 
-        <section class="trainer-card trainer-section">
+        <section class="trainer-card trainer-section" id="trainer-routines-list">
           <div class="trainer-section-head"><div><span>SEGUIMIENTO</span><h2>Rutinas registradas</h2><p>Revisa los borradores, los planes publicados y el historial de cada socio.</p></div>
             <strong class="trainer-count">{{rutinasFiltradas.length}} de {{rutinas.length}} planes</strong>
           </div>
