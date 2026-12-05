@@ -1,0 +1,189 @@
+/* Mallqui Gym | navegación comprensible sin alterar la interfaz principal. */
+.admin-shell .mg-ux-steps {
+  margin: 10px 0 16px;
+  padding: 14px 17px;
+  border: 1px solid rgba(148,163,184,.32);
+  border-left: 4px solid #be2637;
+  border-radius: 13px;
+  background: rgba(148,163,184,.075);
+  color: inherit;
+}
+.admin-shell .mg-ux-steps-heading {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:12px;
+}
+.admin-shell .mg-ux-steps-heading h3 {
+  margin:0;
+  font-size:15px;
+  font-weight:750;
+  color:inherit;
+}
+.admin-shell .mg-ux-steps-heading p {
+  margin:4px 0 0;
+  font-size:12px;
+  opacity:.85;
+}
+.admin-shell .mg-ux-return {
+  flex-shrink:0;
+  border:1px solid rgba(148,163,184,.5);
+  background:transparent;
+  color:inherit;
+  border-radius:8px;
+  padding:8px 12px;
+  font-weight:700;
+  cursor:pointer;
+}
+.admin-shell .mg-ux-return:hover,
+.admin-shell .mg-ux-return:focus-visible { outline:2px solid #c52b3b; outline-offset:1px; }
+.admin-shell .mg-ux-steps-list {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:9px;
+  padding:0;
+  margin:0;
+  list-style:none;
+}
+.admin-shell .mg-ux-steps-list li {
+  min-width:0;
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  padding:11px 12px;
+  border:1px solid rgba(148,163,184,.22);
+  border-radius:10px;
+  background:rgba(148,163,184,.055);
+  font-size:12px;
+  line-height:1.45;
+  color:inherit;
+}
+.admin-shell .mg-ux-step-num {
+  flex:none;
+  display:grid;
+  place-items:center;
+  width:25px;
+  height:25px;
+  border-radius:50%;
+  background:#b92738;
+  color:white;
+  font-weight:800;
+  font-size:12px;
+}
+.admin-shell .mg-simple-wizard {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;
+  margin:0 0 20px;
+}
+.admin-shell .mg-simple-wizard button {
+  text-align:left;
+  display:flex;
+  gap:9px;
+  align-items:center;
+  border-radius:10px;
+  padding:10px;
+  background:rgba(148,163,184,.075);
+  color:inherit;
+  border:1px solid rgba(148,163,184,.3);
+  font-size:12px;
+  font-weight:750;
+  cursor:pointer;
+}
+.admin-shell .mg-simple-wizard button span {
+  display:grid;
+  place-items:center;
+  flex:none;
+  height:26px;
+  width:26px;
+  border-radius:50%;
+  background:rgba(148,163,184,.24);
+  color:inherit;
+  font-weight:800;
+}
+.admin-shell .mg-simple-wizard button.active {
+  border-color:#b92738;
+  background:rgba(185,39,56,.12);
+}
+.admin-shell .mg-simple-wizard button.active span,
+.admin-shell .mg-simple-wizard button.done span {
+  background:#b92738;
+  color:#fff;
+}
+.admin-shell .mg-simple-wizard button:disabled {
+  opacity:.55;
+  cursor:not-allowed;
+}
+.admin-shell .mg-wizard-screen {
+  padding:10px 0;
+  min-height:112px;
+}
+.admin-shell .mg-wizard-screen h3 {
+  margin:0 0 6px;
+  color:inherit;
+  font-size:16px;
+}
+.admin-shell .mg-wizard-screen .mg-wizard-tip {
+  font-size:12px;
+  line-height:1.5;
+  margin:0 0 12px;
+  opacity:.85;
+}
+.admin-shell .mg-wizard-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  align-items:center;
+  margin-top:12px;
+}
+.admin-shell .mg-wizard-actions > button {
+  min-height:40px;
+  padding:9px 14px;
+}
+.admin-shell .mg-wizard-summary {
+  padding:12px;
+  margin:9px 0;
+  border-radius:10px;
+  border:1px solid rgba(148,163,184,.36);
+  background:rgba(148,163,184,.08);
+}
+.admin-shell .mg-wizard-summary p { margin:5px 0; line-height:1.45; font-size:13px; }
+.admin-shell .mg-wizard-attention {
+  margin:12px 0;
+  padding:10px 12px;
+  border:1px solid rgba(191,64,64,.55);
+  border-radius:9px;
+  background:rgba(200,48,56,.10);
+  line-height:1.55;
+  font-size:12px;
+  color:inherit;
+}
+.admin-shell .mg-wizard-attention button { margin-top:8px; display:block; }
+.admin-shell .mg-reserva-progress {
+  display:flex;
+  gap:8px;
+  margin:8px 0 13px;
+  flex-wrap:wrap;
+}
+.admin-shell .mg-reserva-progress span {
+  border:1px solid rgba(148,163,184,.35);
+  padding:7px 10px;
+  border-radius:8px;
+  font-size:12px;
+  font-weight:700;
+  color:inherit;
+}
+.admin-shell .mg-reserva-progress span.done {
+  background:rgba(28,145,80,.13);
+  border-color:rgba(28,145,80,.45);
+}
+@media(max-width:850px){
+  .admin-shell .mg-ux-steps-list {grid-template-columns:1fr;}
+  .admin-shell .mg-simple-wizard {grid-template-columns:1fr;}
+  .admin-shell .mg-ux-steps {padding:12px;}
+}
+@media(prefers-reduced-motion:reduce) {
+  .admin-shell .mg-ux-steps *, .admin-shell .mg-simple-wizard * {transition:none!important;}
+}
