@@ -212,8 +212,19 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
           <button type="button" *ngFor="let tarea of area.opciones"
             [class.active]="seccion===tarea.id"
             [attr.aria-current]="seccion===tarea.id ? 'page' : null"
+            [attr.title]="tarea.nombre + ': ' + (guiasTareasAdmin[tarea.id] || area.ayuda)"
             (click)="cambiarSegcion(tarea.id)">{{tarea.nombre}}</button>
         </nav>
+        <details class="mg-button-guide" *ngIf="ayudasBotonesActuales.length">
+          <summary>¿Qué hace cada botón de esta pantalla?</summary>
+          <div class="mg-button-guide-list">
+            <div *ngFor="let ayuda of ayudasBotonesActuales">
+              <strong>{{ayuda.nombre}}</strong>
+              <span>{{ayuda.descripcion}}</span>
+            </div>
+          </div>
+          <p class="mg-button-guide-note">Buscar o consultar no cambia los datos. Las acciones de guardar, cobrar, desactivar o eliminar sí pueden modificarlos.</p>
+        </details>
       </section>
       <section class="mg-module-shell-head" *ngIf="seccion!=='dashboard' && !areaActualAdmin && !['aplicaciones','calendario-admin','tareas-admin','tablas-admin','componentes-ui'].includes(seccion)">
         <div class="mg-module-shell-copy">
@@ -1031,8 +1042,8 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
                     <td>
                       <div class="clients-v3-actions">
                         <button type="button" class="view" (click)="abrirFichaCliente(c.id_cliente)">Ver ficha</button>
-                        <button type="button" class="edit" (click)="editarCliente(c)">Editar</button>
-                        <button *ngIf="c.estado==='Activo'" type="button" class="danger" (click)="desactivarCliente(c.id_cliente)">Desactivar</button>
+                        <button type="button" class="edit" [attr.aria-label]="'Editar datos del socio '+nombreCliente(c)" title="Modificar datos del socio" (click)="editarCliente(c)">Editar</button>
+                        <button *ngIf="c.estado==='Activo'" type="button" class="danger" [attr.aria-label]="'Desactivar socio '+nombreCliente(c)" title="Desactivar al socio, conservando su historial" (click)="desactivarCliente(c.id_cliente)">Desactivar</button>
                       </div>
                     </td>
                   </tr>
@@ -1316,8 +1327,8 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
               <td>{{p.id_pago}}</td><td>{{clientePago(p)}}</td><td>{{planPago(p)}}</td><td>S/ {{p.monto | number:'1.2-2'}}</td><td>{{p.metodo_pago}}</td><td>{{p.numero_operacion || '-'}}</td><td>{{fecha(p.fecha_pago)}}</td><td>{{p.estado_pago}}</td>
               <td>
                 <ng-container *ngIf="p.estado_pago==='Pendiente'">
-                  <button type="button" (click)="confirmarPagoPendiente(p)">Confirmar abono</button>
-                  <button type="button" (click)="rechazarPagoPendiente(p)">Rechazar</button>
+                  <button type="button" [attr.aria-label]="'Confirmar el pago pendiente número '+p.id_pago" title="Confirmar este abono pendiente" (click)="confirmarPagoPendiente(p)">Confirmar abono</button>
+                  <button type="button" [attr.aria-label]="'Rechazar el pago pendiente número '+p.id_pago" title="Rechazar este pago pendiente" (click)="rechazarPagoPendiente(p)">Rechazar pago</button>
                 </ng-container>
                 <button *ngIf="p.estado_pago==='Completado'" type="button" class="table-action"
                   (click)="verComprobantePago(p)">Ver comprobante</button>
@@ -1468,7 +1479,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
                   <td class="mg-cell-time">{{horaCorta(c.hora_inicio)}} – {{horaCorta(c.hora_fin)}}</td>
                   <td>{{c.cupo_maximo}}</td>
                   <td><span class="mg-readable-status" [class.is-active]="c.estado==='Activo'">{{c.estado}}</span></td>
-                  <td><div class="mg-table-actions"><button type="button" class="table-action" (click)="editarClase(c)">Editar</button><button *ngIf="c.estado==='Activo'" type="button" class="table-danger" (click)="desactivarClase(c.id_clase)">Desactivar</button></div></td>
+                  <td><div class="mg-table-actions"><button type="button" class="table-action" [attr.aria-label]="'Editar clase '+c.nombre" title="Modificar horario, cupo o datos de esta clase" (click)="editarClase(c)">Editar</button><button *ngIf="c.estado==='Activo'" type="button" class="table-danger" [attr.aria-label]="'Desactivar clase '+c.nombre" title="Desactivar esta clase" (click)="desactivarClase(c.id_clase)">Desactivar</button></div></td>
                 </tr><tr *ngIf="!clases.length"><td colspan="7">Todavía no hay clases registradas.</td></tr></tbody>
               </table></div>
           </article>
@@ -1600,7 +1611,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
               <label>Proveedor<select [(ngModel)]="compraForm.id_proveedor" name="coprov"><option [ngValue]="0">Seleccionar</option><option *ngFor="let p of proveedores" [ngValue]="p.id_proveedor">{{p.razon_social}}</option></select></label>
               <div class="form-row"><label>Producto<select [(ngModel)]="compraForm.id_producto" name="coprod"><option [ngValue]="0">Seleccionar</option><option *ngFor="let p of productos" [ngValue]="p.id_producto">{{p.nombre_producto}}</option></select></label><label>Cantidad<input type="number" min="1" [(ngModel)]="compraForm.cantidad" name="cocantidad"></label></div>
               <div class="form-row"><label>Precio compra<input type="number" step="0.01" min="0.01" [(ngModel)]="compraForm.precio_compra" name="coprecio"></label><button class="admin-secondary" type="button" (click)="agregarItemCompra()">+ Agregar producto</button></div>
-              <div class="table-wrap" *ngIf="compraItems.length"><table class="management-table"><thead><tr><th>Producto</th><th>Cant.</th><th>Precio</th><th>Subtotal</th><th></th></tr></thead><tbody><tr *ngFor="let i of compraItems;let ix=index"><td>{{nombreProducto(i.id_producto)}}</td><td>{{i.cantidad}}</td><td>S/ {{i.precio_compra}}</td><td>S/ {{i.cantidad*i.precio_compra | number:'1.2-2'}}</td><td><button class="table-danger" type="button" (click)="quitarItemCompra(ix)">Quitar</button></td></tr></tbody></table></div>
+              <div class="table-wrap" *ngIf="compraItems.length"><table class="management-table"><thead><tr><th>Producto</th><th>Cant.</th><th>Precio</th><th>Subtotal</th><th></th></tr></thead><tbody><tr *ngFor="let i of compraItems;let ix=index"><td>{{nombreProducto(i.id_producto)}}</td><td>{{i.cantidad}}</td><td>S/ {{i.precio_compra}}</td><td>S/ {{i.cantidad*i.precio_compra | number:'1.2-2'}}</td><td><button class="table-danger" type="button" title="Quitar de esta compra, sin borrar el producto del inventario" (click)="quitarItemCompra(ix)">Quitar de compra</button></td></tr></tbody></table></div>
               <div class="form-row"><label>Comprobante<select [(ngModel)]="compraForm.tipo_comprobante" name="cotipo"><option>Factura</option><option>Boleta</option></select></label><label>Número<input [(ngModel)]="compraForm.numero_comprobante" name="conumero" required></label></div>
               <button class="admin-primary" type="submit">Registrar compra ({{compraItems.length}} productos)</button>
             </form>
@@ -1721,7 +1732,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
                       <td>{{i.cantidad}}</td>
                       <td>S/ {{precioProducto(i.id_producto) | number:'1.2-2'}}</td>
                       <td><b>S/ {{i.cantidad*precioProducto(i.id_producto) | number:'1.2-2'}}</b></td>
-                      <td><button class="table-danger" type="button" (click)="quitarItemVenta(ix)">Quitar</button></td>
+                      <td><button class="table-danger" type="button" title="Quitar del carrito, sin borrar el producto del inventario" (click)="quitarItemVenta(ix)">Quitar del carrito</button></td>
                     </tr>
                   </tbody>
                 </table>
@@ -2333,8 +2344,8 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
                     <td>{{r.fecha_inicio}} - {{r.fecha_fin || 'Sin fin'}}</td>
                     <td>{{r.estado}}</td>
                     <td>
-                      <button class="table-action" type="button" (click)="editarRutina(r)">Editar</button>
-                      <button *ngIf="r.estado==='Activo'" class="table-danger" type="button" (click)="desactivarRutina(r.id_rutina)">Desactivar</button>
+                      <button class="table-action" type="button" [attr.aria-label]="'Editar rutina '+r.nombre_rutina" title="Modificar la rutina seleccionada" (click)="editarRutina(r)">Editar</button>
+                      <button *ngIf="r.estado==='Activo'" class="table-danger" type="button" [attr.aria-label]="'Desactivar rutina '+r.nombre_rutina" title="Dejar esta rutina inactiva" (click)="desactivarRutina(r.id_rutina)">Desactivar</button>
                     </td>
                   </tr>
                   <tr *ngIf="!rutinas.length"><td colspan="7">No hay rutinas registradas.</td></tr>
@@ -2448,7 +2459,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
                     <td><span class="mg-reserva-estado-chip">{{r.estado}}</span></td>
                     <td>
                       <details class="mg-reserva-acciones">
-                        <summary [attr.aria-label]="'Ver acciones de la reserva '+r.id_reserva">Acciones</summary>
+                        <summary [attr.aria-label]="'Gestionar reserva número '+r.id_reserva" title="Editar la reserva, registrar asistencia o cancelarla">Gestionar</summary>
                         <div class="mg-reserva-acciones-lista">
                           <button class="table-action" type="button" [disabled]="!reservaAdmiteCambioEstado(r)"
                             (click)="editarReservaAdmin(r)">Editar reserva</button>
@@ -3835,6 +3846,128 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     configuracion: 'Consulta los ajustes generales del gimnasio antes de modificar cualquier configuración.',
     auditoria: 'Consulta el historial de acciones para saber qué operación se registró y cuándo.'
   };
+
+
+  /** Las ayudas describen los botones que realmente aparecen; no realizan operaciones. */
+  readonly explicacionBotonesAdmin: Record<string, Array<{nombre:string;descripcion:string}>> = {
+    clientes: [
+      {nombre:'Agregar Socio', descripcion:'Abre el formulario para registrar a una persona.'},
+      {nombre:'Ver ficha', descripcion:'Abre la información y el historial del socio.'},
+      {nombre:'Editar', descripcion:'Permite modificar los datos del socio seleccionado.'},
+      {nombre:'Desactivar', descripcion:'Cambia el estado del socio. No es lo mismo que eliminar su historial.'}
+    ],
+    membresias: [
+      {nombre:'Asignar membresía', descripcion:'Registra la membresía del socio y el pago indicado en el formulario.'},
+      {nombre:'Administrar tarifas', descripcion:'Abre Planes para consultar o cambiar precios y duraciones.'},
+      {nombre:'Limpiar', descripcion:'Quita el texto de búsqueda, sin borrar ninguna membresía.'}
+    ],
+    planes: [
+      {nombre:'Guardar tarifa', descripcion:'Registra un plan nuevo con precio, duración y estado.'},
+      {nombre:'Editar / Guardar cambios', descripcion:'Abre una tarifa existente para cambiar sus datos y guardarlos.'},
+      {nombre:'Desactivar', descripcion:'Deja de ofrecer esa tarifa sin borrarla de la lista.'}
+    ],
+    pagos: [
+      {nombre:'Confirmar abono', descripcion:'Marca como completado un pago pendiente tras su comprobación.'},
+      {nombre:'Rechazar', descripcion:'Rechaza el pago pendiente seleccionado; no es una búsqueda.'},
+      {nombre:'Ver comprobante', descripcion:'Consulta el documento correspondiente a un pago completado.'}
+    ],
+    renovaciones: [
+      {nombre:'Renovar membresía', descripcion:'Abre el flujo de renovación para ese socio.'},
+      {nombre:'Enviar aviso', descripcion:'Intenta enviar un aviso al socio con el canal configurado.'}
+    ],
+    reservas: [
+      {nombre:'Registrar reserva', descripcion:'Guarda la clase y la fecha elegidas para el socio.'},
+      {nombre:'Gestionar / Acciones', descripcion:'Abre las opciones de la reserva seleccionada.'},
+      {nombre:'Marcar asistencia / inasistencia', descripcion:'Actualiza el estado de la reserva según si el socio asistió.'},
+      {nombre:'Cancelar reserva', descripcion:'Cancela la reserva sin eliminar su historial.'}
+    ],
+    clases: [
+      {nombre:'Guardar clase', descripcion:'Registra el horario, entrenador y cupo de la clase.'},
+      {nombre:'Editar', descripcion:'Carga la clase seleccionada para modificarla.'},
+      {nombre:'Desactivar', descripcion:'Deja la clase inactiva sin borrar sus datos.'}
+    ],
+    rutinas: [
+      {nombre:'Sugerir ejercicios', descripcion:'Prepara propuestas según el perfil indicado; revisa los ejercicios antes de guardar.'},
+      {nombre:'Agregar ejercicio', descripcion:'Añade otra fila de ejercicio al formulario, aún sin guardar la rutina.'},
+      {nombre:'Asignar rutina al socio', descripcion:'Guarda la rutina y los ejercicios del socio.'},
+      {nombre:'Editar / Desactivar', descripcion:'Permite modificar una rutina existente o dejarla inactiva.'}
+    ],
+    asistencias: [
+      {nombre:'Registrar entrada', descripcion:'Anota el ingreso del socio seleccionado.'},
+      {nombre:'Registrar salida', descripcion:'Anota la salida del socio seleccionado.'},
+      {nombre:'Escanear / registrar acceso', descripcion:'Usa el código introducido para registrar el acceso.'}
+    ],
+    productos: [
+      {nombre:'Agregar / Guardar producto', descripcion:'Registra datos y fotografía de un producto.'},
+      {nombre:'Editar producto', descripcion:'Actualiza precio, nombre o existencias de un producto.'},
+      {nombre:'Buscar', descripcion:'Filtra los productos mostrados sin cambiar su información.'}
+    ],
+    inventario: [
+      {nombre:'Consultar stock', descripcion:'Muestra las existencias registradas de los productos.'},
+      {nombre:'Movimientos', descripcion:'Permite revisar el historial de entradas, salidas y ajustes de stock.'}
+    ],
+    compras: [
+      {nombre:'Agregar producto', descripcion:'Añade un artículo a la compra antes de registrarla.'},
+      {nombre:'Quitar', descripcion:'Retira un artículo de la compra en preparación, no del catálogo.'},
+      {nombre:'Registrar compra', descripcion:'Guarda la compra y sus productos en el sistema.'}
+    ],
+    proveedores: [
+      {nombre:'Guardar proveedor', descripcion:'Registra los datos del proveedor.'},
+      {nombre:'Editar / Guardar cambios', descripcion:'Actualiza la información del proveedor seleccionado.'},
+      {nombre:'Limpiar', descripcion:'Solo borra el texto usado para buscar proveedores.'}
+    ],
+    ventas: [
+      {nombre:'Agregar al carrito', descripcion:'Añade el producto y cantidad elegidos a la venta en preparación.'},
+      {nombre:'Quitar', descripcion:'Retira un producto del carrito; no lo elimina del inventario.'},
+      {nombre:'Cobrar / Registrar venta', descripcion:'Confirma la venta con la caja abierta y los datos requeridos.'}
+    ],
+    'historial-ventas': [
+      {nombre:'Limpiar / Ver todos', descripcion:'Quita filtros de la tabla de ventas; no borra operaciones.'}
+    ],
+    caja: [
+      {nombre:'Abrir caja', descripcion:'Inicia la jornada de caja con el monto que indiques.'},
+      {nombre:'Cerrar caja', descripcion:'Registra el cierre de la caja abierta.'}
+    ],
+    gastos: [
+      {nombre:'Registrar gasto', descripcion:'Guarda un gasto con descripción y monto.'},
+      {nombre:'Ver caja y movimientos', descripcion:'Abre la información de caja sin crear un gasto.'}
+    ],
+    categorias: [
+      {nombre:'Guardar categoría', descripcion:'Crea una categoría para organizar los productos.'},
+      {nombre:'Editar / Desactivar', descripcion:'Permite modificar una categoría o dejarla inactiva.'}
+    ],
+    usuarios: [
+      {nombre:'Crear usuario', descripcion:'Registra una cuenta y su rol de acceso.'},
+      {nombre:'Editar / Guardar cambios', descripcion:'Modifica la cuenta seleccionada.'}
+    ],
+    soporte: [
+      {nombre:'Responder', descripcion:'Permite atender una consulta enviada por un socio.'}
+    ],
+    comunicacion: [
+      {nombre:'Enviar aviso', descripcion:'Prepara y envía información a los destinatarios seleccionados.'}
+    ],
+    opiniones: [
+      {nombre:'Marcar revisada', descripcion:'Cambia la opinión a estado revisado.'},
+      {nombre:'Volver a pendiente', descripcion:'Devuelve la opinión al estado pendiente.'}
+    ],
+    'reportes-admin': [
+      {nombre:'Exportar CSV', descripcion:'Descarga los indicadores del reporte en un archivo para Excel.'}
+    ],
+    auditoria: [
+      {nombre:'Aplicar', descripcion:'Ejecuta los filtros sobre el historial de actividad.'},
+      {nombre:'Limpiar', descripcion:'Restablece los filtros, sin borrar registros.'},
+      {nombre:'Investigar', descripcion:'Abre los detalles de la acción registrada.'}
+    ],
+    configuracion: [
+      {nombre:'Guardar configuración', descripcion:'Guarda los ajustes generales modificados.'},
+      {nombre:'Crear respaldo', descripcion:'Solicita una copia de respaldo de los datos.'},
+      {nombre:'Comprobar tablas', descripcion:'Consulta el estado de la estructura de la base de datos.'}
+    ]
+  };
+
+  get ayudasBotonesActuales(): Array<{nombre:string;descripcion:string}> {
+    return this.explicacionBotonesAdmin[this.seccion] || [];
+  }
 
   get guiaTareaAdmin(): string {
     return this.guiasTareasAdmin[this.seccion] ||

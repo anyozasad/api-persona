@@ -66,6 +66,30 @@ describe('AdminIntegradoComponent - pruebas funcionales del dashboard', () => {
 
 
 
+
+  it('explica los botones de cada área sin tocar los datos ni agregar accesos duplicados', () => {
+    const areas=[
+      ['clientes','Agregar Socio'],
+      ['membresias','Asignar membresía'],
+      ['reservas','Registrar reserva'],
+      ['pagos','Confirmar abono'],
+      ['clases','Guardar clase'],
+      ['rutinas','Agregar ejercicio'],
+      ['ventas','Agregar al carrito'],
+      ['compras','Registrar compra'],
+      ['caja','Abrir caja'],
+      ['auditoria','Investigar']
+    ];
+    for (const [seccion, accion] of areas) {
+      component.seccion=seccion;
+      expect(component.ayudasBotonesActuales.some(item=>item.nombre===accion)).toBeTrue();
+      expect(component.ayudasBotonesActuales.every(item=>item.descripcion.length>12)).toBeTrue();
+    }
+    component.seccion='dashboard';
+    expect(component.ayudasBotonesActuales).toEqual([]);
+    expect(api.crearReservaAdmin).not.toHaveBeenCalled();
+  });
+
   it('el dashboard orienta por tareas reales y abre los tres pasos correctos', () => {
     expect(component.guiasTareasAdmin['clientes']).toContain('Agregar Socio');
     expect(component.guiasTareasAdmin['membresias']).toContain('Asignar membresía');

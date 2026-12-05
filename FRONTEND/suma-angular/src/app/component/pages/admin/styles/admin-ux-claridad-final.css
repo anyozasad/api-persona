@@ -243,3 +243,45 @@
   .admin-shell.admin-home-redesign .mg-first-steps{padding:15px 13px;}
   .admin-shell.admin-home-redesign .mg-first-steps-heading h3{font-size:18px;}
 }
+/* Ayuda de botones en cada módulo: cerrada por defecto para evitar saturación. */
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-button-guide{
+  margin:0!important;padding:0!important;border:1px solid #e1eadc!important;
+  border-radius:10px!important;background:#f9fbf7!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-button-guide>summary{
+  display:list-item;cursor:pointer;list-style-position:inside;
+  padding:11px 14px;color:#315039;font-size:13px;font-weight:780;
+  line-height:1.4;border-radius:10px;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-button-guide>summary:hover{
+  background:#edf6e9;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-button-guide>summary:focus-visible{
+  outline:2px solid #739d4b;outline-offset:2px;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-button-guide[open]>summary{
+  border-bottom:1px solid #e1eadc;border-radius:10px 10px 0 0;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-button-guide-list{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;padding:12px 14px;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-button-guide-list>div{
+  min-width:0;display:flex;flex-direction:column;gap:4px;
+  padding:12px;border:1px solid #e4ece0;border-radius:9px;background:#fff;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-button-guide-list strong{
+  font-size:13px;color:#25442e;line-height:1.45;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-button-guide-list span{
+  font-size:12px;line-height:1.55;color:#536457;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-button-guide-note{
+  margin:0!important;padding:0 14px 12px!important;color:#69796a!important;
+  font-size:12px!important;line-height:1.5!important;
+}
+@media(max-width:720px){
+  .admin-shell.admin-home-redesign .mg-current-workspace .mg-button-guide-list{
+    grid-template-columns:1fr;
+  }
+}
