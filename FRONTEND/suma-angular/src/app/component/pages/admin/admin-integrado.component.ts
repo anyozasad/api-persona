@@ -1078,7 +1078,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
                         <span>⌕</span>
                         <b>No encontramos clientes</b>
                         <p>Prueba otra búsqueda o registra un nuevo miembro.</p>
-                        <button type="button" (click)="nuevoCliente()">＋ Registrar cliente</button>
+                        <button type="button" (click)="nuevoCliente()">＋ Registrar socio</button>
                       </div>
                     </td>
                   </tr>
@@ -1102,7 +1102,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
             <header class="client-editor-head">
               <div>
                 <span>{{clienteEditandoId ? 'EDITAR MIEMBRO' : 'NUEVO MIEMBRO'}}</span>
-                <h2>{{clienteEditandoId ? 'Actualizar cliente' : 'Registrar cliente'}}</h2>
+                <h2>{{clienteEditandoId ? 'Editar datos del socio' : 'Registrar socio'}}</h2>
                 <p>{{clienteEditandoId ? 'Modifica la información y guarda los cambios.' : 'Completa los datos principales del nuevo miembro.'}}</p>
               </div>
               <button type="button" class="mg-back-to-members" (click)="cerrarFormularioCliente()" aria-label="Volver a la lista de socios">← Volver a socios</button>
@@ -1195,13 +1195,13 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
                 <small *ngIf="!clienteRegistroFalloServidor">Corrige el dato indicado y vuelve a registrar. El formulario mantiene la información escrita.</small>
               </div>
               <div class="client-editor-validation-note" *ngIf="clienteNgForm.invalid && validacionesPendientesCliente.length" role="status" aria-live="polite">
-                <strong>Para habilitar «{{clienteEditandoId ? 'Guardar cambios' : 'Registrar cliente'}}», revisa:</strong>
+                <strong>Para habilitar «{{clienteEditandoId ? 'Guardar cambios' : 'Registrar socio'}}», revisa:</strong>
                 <ul><li *ngFor="let pendiente of validacionesPendientesCliente">{{pendiente}}</li></ul>
               </div>
               <footer class="client-editor-footer">
                 <button type="button" class="cancel" (click)="cerrarFormularioCliente()">Cancelar</button>
                 <button type="submit" class="save" [disabled]="clienteNgForm.invalid || guardandoCliente">
-                  <span>{{guardandoCliente ? 'Guardando...' : (clienteEditandoId ? 'Guardar cambios' : 'Registrar cliente')}}</span>
+                  <span>{{guardandoCliente ? 'Guardando...' : (clienteEditandoId ? 'Guardar cambios' : 'Registrar socio')}}</span>
                   <b>{{guardandoCliente ? '•••' : '→'}}</b>
                 </button>
               </footer>
