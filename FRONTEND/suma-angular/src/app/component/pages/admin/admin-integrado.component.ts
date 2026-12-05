@@ -7513,7 +7513,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       if(this.auditoriaEstado==='error' && status<400) return false;
       if(this.auditoriaSoloImportantes && !['POST','PUT','PATCH','DELETE'].includes(m) && status<400) return false;
       if(texto){
-        const bolsa=[a.usuario,a.id_usuario,a.rol,a.ruta,a.ip,a.metodo,a.status].map(v=>String(v??'').toLowerCase()).join(' ');
+        const bolsa=[a.usuario,a.id_usuario,a.rol,a.ruta,a.ip,a.metodo,a.status, this.descripcionAuditoria(a), this.areaAuditoria(a.ruta)].map(v=>String(v??'').toLowerCase()).join(' ');
         if(!bolsa.includes(texto)) return false;
       }
       return true;
@@ -7560,13 +7560,14 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   }
   areaAuditoria(ruta:any):string {
     const r=String(ruta||'').toLowerCase();
-    if(/configuracion|estado-sistema|diagnostico|estado-operativo/.test(r))return 'Configuración';
-    if(/auditoria|log/.test(r))return 'Auditoría';
-    if(/soporte|solicitud/.test(r))return 'Atención al socio';
+    if(/configuracion|estado-sistema|diagnostico|estado-operativo/.test(r))return 'Ajustes';
+    if(/auditoria|log/.test(r))return 'Historial';
+    if(/soporte|solicitud/.test(r))return 'Consultas';
     if(/rutina|entrenamiento/.test(r))return 'Rutinas';
     if(/cliente|socio|usuario|registro/.test(r))return 'Socios';
     if(/reserva|clase|asistencia/.test(r))return 'Clases y reservas';
-    if(/producto|stock|inventario|categoria|proveedor|kardex/.test(r))return 'Productos';
+    if(/kardex|ajuste-stock/.test(r))return 'Movimientos';
+    if(/producto|stock|inventario|categoria|proveedor/.test(r))return 'Productos';
     if(/pago|membresia|plan/.test(r))return 'Membresía y pagos';
     if(/venta|boleta|caja|compra/.test(r))return 'Ventas y caja';
     return 'Otras operaciones';
@@ -7574,9 +7575,9 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   moduloParaAuditoria(ruta:any):string {
     const a=this.areaAuditoria(ruta);
     const destinos:Record<string,string>={
-      'Configuración':'configuracion','Auditoría':'auditoria','Atención al socio':'soporte',
+      'Ajustes':'configuracion','Historial':'auditoria','Consultas':'soporte',
       'Rutinas':'rutinas','Socios':'clientes','Clases y reservas':'reservas',
-      'Productos':'productos','Membresía y pagos':'pagos','Ventas y caja':'ventas'
+      'Productos':'productos','Movimientos':'kardex','Membresía y pagos':'pagos','Ventas y caja':'ventas'
     };
     return destinos[a]||'';
   }
