@@ -2675,14 +2675,14 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
         <section class="audit-page">
           <header class="audit-hero">
             <div>
-              <span class="audit-eyebrow">SEGURIDAD · TRAZABILIDAD</span>
+              <span class="audit-eyebrow">HISTORIAL DEL GIMNASIO</span>
               <h2>Historial de actividad</h2>
-              <p>Comprueba qué operaciones se solicitaron, quién las realizó, cuándo y qué respondió Laravel/MySQL. Una consulta no significa que se haya cambiado información.</p>
+              <p>Consulta quién utilizó el sistema, qué acción realizó y cuándo ocurrió. Este historial sirve para revisar actividades, no para cambiar registros.</p>
             </div>
-            <div class="audit-hero-actions"><button type="button" class="audit-refresh" (click)="cargarAuditoria()" [disabled]="auditoriaCargando">{{auditoriaCargando ? 'Consultando…' : '↻ Actualizar registros'}}</button><button type="button" class="audit-export" (click)="exportarAuditoria()" [disabled]="!auditoriasFiltradas.length">⇩ Exportar CSV</button></div>
+            <div class="audit-hero-actions"><button type="button" class="audit-refresh" (click)="cargarAuditoria()" [disabled]="auditoriaCargando">{{auditoriaCargando ? 'Consultando…' : '↻ Actualizar registros'}}</button><button type="button" class="audit-export" (click)="exportarAuditoria()" [disabled]="!auditoriasFiltradas.length">⇩ Exportar historial</button></div>
           </header>
 
-          <p class="audit-guide">Aquí puedes investigar solicitudes, modificaciones intentadas y errores. Usa «Cambios y errores» para evitar las consultas automáticas y selecciona un registro para revisar el origen y el resultado.</p>
+          <p class="audit-guide"><strong>¿Cómo usar esta pantalla?</strong> Busca una persona o acción, pulsa «Buscar» y después «Ver detalles». Si quieres ver solo modificaciones y fallos, selecciona «Mostrar cambios y errores».</p>
           <div *ngIf="auditoriaError" role="alert" class="audit-fetch-error">{{auditoriaError}} <button type="button" (click)="cargarAuditoria()">Volver a intentar</button></div>
           <p class="audit-data-source" role="status">Registros reales de la tabla <code>auditorias</code> · Se consultan hasta los 1000 más recientes del rango seleccionado · No se guardan aquí contraseñas ni valores anteriores.</p>
           <section class="audit-kpis">
@@ -2694,20 +2694,42 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
 
           <article class="audit-filter-card">
             <div class="audit-filter-head">
-              <div><h3>Buscar eventos</h3><p>Filtra por usuario, ruta, método, estado y rango de fechas.</p></div>
+              <div><h3>Buscar en el historial</h3><p>Escribe un nombre o una acción. Los filtros técnicos son opcionales.</p></div>
               <button type="button" class="audit-mode" [class.active]="auditoriaSoloImportantes" [attr.aria-pressed]="auditoriaSoloImportantes" (click)="auditoriaSoloImportantes=!auditoriaSoloImportantes;cargarAuditoria()">{{auditoriaSoloImportantes ? '✓ Cambios y errores' : 'Mostrar cambios y errores'}}</button>
             </div>
-            <div class="audit-filters">
-              <label class="audit-search-field"><span>⌕</span><input [(ngModel)]="auditoriaBusqueda" (ngModelChange)="auditoriaPagina=1" placeholder="Usuario, ruta, IP o estado"></label>
-              <label><span>MÉTODO</span><select [(ngModel)]="auditoriaMetodo" (ngModelChange)="auditoriaPagina=1"><option value="">Todos</option><option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option></select></label>
-              <label><span>RESULTADO</span><select [(ngModel)]="auditoriaEstado" (ngModelChange)="auditoriaPagina=1"><option value="">Todos</option><option value="ok">Correctos</option><option value="error">Con error</option></select></label>
+            <div class="audit-filters mg-historial-filtros-simples">
+              <label class="audit-search-field">
+                <span>BUSCAR PERSONA O ACCIÓN</span>
+                <input [(ngModel)]="auditoriaBusqueda" (ngModelChange)="auditoriaPagina=1"
+                  placeholder="Nombre, acción o resultado" aria-label="Buscar en el historial">
+              </label>
+              <label><span>RESULTADO</span>
+                <select [(ngModel)]="auditoriaEstado" (ngModelChange)="auditoriaPagina=1">
+                  <option value="">Todos</option>
+                  <option value="ok">Correctos</option>
+                  <option value="error">Con error</option>
+                </select>
+              </label>
               <label><span>DESDE</span><input type="date" [(ngModel)]="auditoriaFiltros.desde"></label>
               <label><span>HASTA</span><input type="date" [(ngModel)]="auditoriaFiltros.hasta"></label>
-              <label class="audit-route-field"><span>RUTA CONTIENE</span><input [(ngModel)]="auditoriaFiltros.ruta" placeholder="/api/clientes"></label>
               <div class="audit-filter-actions">
-                <button type="button" class="audit-clear" (click)="limpiarFiltrosAuditoria()">Limpiar</button>
-                <button type="button" class="audit-apply" (click)="aplicarFiltrosAuditoria()">Aplicar</button>
+                <button type="button" class="audit-clear" (click)="limpiarFiltrosAuditoria()">Quitar filtros</button>
+                <button type="button" class="audit-apply" (click)="aplicarFiltrosAuditoria()">Buscar</button>
               </div>
+              <details class="mg-historial-filtros-avanzados">
+                <summary>Filtros avanzados (opcional)</summary>
+                <div class="mg-historial-filtros-avanzados-campos">
+                  <label><span>TIPO TÉCNICO DE OPERACIÓN</span>
+                    <select [(ngModel)]="auditoriaMetodo" (ngModelChange)="auditoriaPagina=1">
+                      <option value="">Todos</option>
+                      <option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option>
+                    </select>
+                  </label>
+                  <label><span>RUTA DE LA API</span>
+                    <input [(ngModel)]="auditoriaFiltros.ruta" placeholder="Ejemplo: /api/clientes">
+                  </label>
+                </div>
+              </details>
             </div>
           </article>
 
@@ -2725,7 +2747,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
                     <td><div class="audit-user"><span>{{inicialAuditoria(a)}}</span><div><b>{{a.usuario || ('Usuario #'+(a.id_usuario||'-'))}}</b><small>{{a.rol || 'Sistema'}}</small></div></div></td>
                     <td><div class="audit-event-context"><b>{{descripcionAuditoria(a)}}</b><small>{{areaAuditoria(a.ruta)}} · <code>{{a.metodo || '—'}}</code></small></div></td>
                     <td><span class="audit-status" [class.error]="esErrorAuditoria(a.status)"><i></i>{{estadoAuditoria(a.status)}}</span></td>
-                    <td><button type="button" class="audit-detail-btn" (click)="auditoriaDetalle=a">Investigar</button></td>
+                    <td><button type="button" class="audit-detail-btn" (click)="auditoriaDetalle=a">Ver detalles</button></td>
                   </tr>
                 </tbody>
               </table>
