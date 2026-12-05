@@ -594,3 +594,22 @@
 @media(max-width:680px){
  .admin-shell.admin-home-redesign .mg-accion-principal {padding:13px;}
 }
+
+/* Evitar botones misteriosamente deshabilitados: explicar primero qué dato falta. */
+.admin-shell.admin-home-redesign .mg-boton-bloqueado-explicacion {
+  margin:12px 0 6px;
+  padding:11px 13px;
+  border:1px solid #d0d5dd;
+  border-left:3px solid #777f8a;
+  border-radius:9px;
+  background:#f0f1f4;
+  color:#37404b;
+  font-size:12.5px;
+  line-height:1.5;
+  font-weight:650;
+}
+.admin-shell.admin-home-redesign .mg-wizard-actions button:disabled{
+  opacity:.55!important;
+  cursor:not-allowed!important;
+  box-shadow:none!important;
+}
