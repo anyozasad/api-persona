@@ -22,10 +22,46 @@ interface ConfirmacionEntrenador {
   standalone: true,
   imports: [CommonModule, FormsModule],
   templateUrl: './entrenador-panel.component.html',
-  styleUrls: ['./entrenador-panel.component.css', './entrenador-experience-premium.css']
+  styleUrls: ['./entrenador-panel.component.css', './entrenador-experience-premium.css', './entrenador-ux-profesional.css']
 })
 export class EntrenadorPanelComponent implements OnInit {
   seccion: 'resumen' | 'clientes' | 'rutinas' | 'clases' | 'reservas' = 'resumen';
+  /**
+   * Ayuda breve por tarea: orienta sin cambiar los datos ni la navegación.
+   * La pantalla de rutinas conserva su asistente original de tres etapas.
+   */
+  readonly instruccionesEntrenador: Record<string, string[]> = {
+    clientes: [
+      'Busca al socio por nombre o DNI.',
+      'Abre su solicitud o elige Preparar rutina.',
+      'Comprueba que el plan quede asociado al socio.'
+    ],
+    rutinas: [
+      'Selecciona al socio y guarda la rutina como borrador.',
+      'Agrega los ejercicios, series y repeticiones.',
+      'Cuando esté completa, pulsa Activar para el socio.'
+    ],
+    clases: [
+      'Busca la clase o el horario que deseas revisar.',
+      'Consulta los cupos y las reservas registradas.',
+      'Usa Ver asistencia para controlar quién asistió.'
+    ],
+    reservas: [
+      'Busca al socio o filtra la lista por clase.',
+      'Comprueba la fecha y el estado de la reserva.',
+      'Marca Asistió o No asistió cuando corresponda.'
+    ]
+  };
+  get pasosEntrenadorActual(): string[] {
+    return this.instruccionesEntrenador[this.seccion] || [];
+  }
+  get tituloAyudaEntrenador(): string {
+    const nombres: Record<string,string> = {
+      clientes:'Socios',rutinas:'Rutinas',clases:'Mis clases',reservas:'Asistencia'
+    };
+    return nombres[this.seccion] || 'Mi panel';
+  }
+
   cargando = false;
   cargadoUnaVez = false;
   ultimaActualizacion = '';
