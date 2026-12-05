@@ -755,3 +755,68 @@
  background:#3c2429!important;border-color:#af5966!important;
  color:#f8d3d5!important;
 }
+
+/* Componentes secundarios: neutralizar cualquier acento verde heredado. */
+.trainer-page .trainer-analytics-head{
+ background:#292d34!important;
+ border-color:#454b54!important;
+}
+.trainer-page .trainer-analytics-live{
+ color:#c4cad3!important;
+}
+.trainer-page :is(.trainer-analytics-live>span,.trainer-sync-dot,.trainer-live-dot){
+ background:#bfc4ce!important;
+ box-shadow:0 0 0 4px #9da4ae26!important;
+}
+.trainer-page .trainer-chart-dot.active{background:#d1d5dd!important;}
+.trainer-page .trainer-chart-dot.draft{background:#848b96!important;}
+.trainer-page .trainer-chart-dot.finished{background:#565d69!important;}
+.trainer-page .trainer-status-meter{background:#313741!important;}
+.trainer-page .trainer-meter-active{background:#cbd0d9!important;}
+.trainer-page .trainer-meter-draft{background:#858d98!important;}
+.trainer-page .trainer-meter-finished{background:#505764!important;}
+.trainer-page .trainer-request-status{
+ background:#3b414a!important;color:#e5e8ec!important;
+ border:1px solid #6c737e!important;
+}
+.trainer-page .trainer-request-description,
+.trainer-page .trainer-request-muted{color:#bfc5ce!important;}
+.trainer-page .trainer-action-prepare{
+ color:#f5f6f8!important;
+ background:#454b55!important;border-color:#676f7b!important;
+}
+.trainer-page .trainer-action-prepare:hover:not(:disabled){
+ background:#303640!important;border-color:#a2a8b1!important;
+}
+.trainer-page .trainer-attendance-yes{
+ color:#fff!important;background:#515761!important;border-color:#777f8a!important;
+}
+.trainer-page .trainer-attendance-yes:hover:not(:disabled){
+ color:#fff!important;background:#363c46!important;border-color:#a1a8b3!important;
+}
+.trainer-page .trainer-attendance-no{
+ color:#eef0f3!important;background:#353940!important;
+ border-color:#666d78!important;
+}
+.trainer-page .trainer-attendance-no:hover:not(:disabled){
+ background:#444955!important;color:#fff!important;border-color:#959ca6!important;
+}
+.trainer-page .trainer-toast{
+ color:#e9edf3!important;
+ background:#303640!important;border-color:#727985!important;
+}
+.trainer-page .trainer-toast button{color:#e9edf3!important;}
+.trainer-page .trainer-plan-state.active,
+.trainer-page .trainer-pill:not(.trainer-pill-muted){
+ color:#eceef2!important;
+ background:#434a55!important;border-color:#6d7581!important;
+}
+.trainer-page .trainer-workflow-ready{
+ background:#393e47!important;border-color:#696f79!important;
+}
+.trainer-page .trainer-breadcrumb-tip strong{color:#edf0f4!important;}
+.trainer-page .trainer-day-clear{
+ background:#292d35!important;border-color:#464c56!important;
+}
+.trainer-page .trainer-day-clear :is(h2,h3,b,strong){color:#f2f4f6!important;}
+.trainer-page .trainer-day-clear :is(p,small,span){color:#c2c8d1!important;}
