@@ -16,7 +16,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
   selector: 'app-admin-integrado',
   standalone: true,
   imports: [CommonModule, FormsModule, ProductosComponent, AdminComunicacionComponent, AdminClienteFichaComponent, AdminGymSuiteComponent, AdminApplicationsComponent, AdminDashboardToolsComponent],
-  styleUrls: ['../mallqui-admin.css', '../ui-readable.css', './styles/admin-live.css', '../crossfit-final.css', './styles/admin-dashboard-polish.css', './styles/admin-dashboard-premium.css', './styles/admin-mantis-interactions.css', './styles/admin-dashboard-refined.css', './styles/admin-mantis-reference.css', './styles/admin-efsrt-validation.css', './styles/admin-mallqui-original-palette.css', './styles/admin-claridad.css', './styles/admin-efsrt-simplificado.css', './styles/admin-navegacion-clara.css', './styles/admin-usabilidad.css', './styles/admin-ux-claridad-final.css', './styles/admin-auditoria-practica.css', './styles/admin-pasos-faciles.css'],
+  styleUrls: ['../mallqui-admin.css', '../ui-readable.css', './styles/admin-live.css', '../crossfit-final.css', './styles/admin-dashboard-polish.css', './styles/admin-dashboard-premium.css', './styles/admin-mantis-interactions.css', './styles/admin-dashboard-refined.css', './styles/admin-mantis-reference.css', './styles/admin-efsrt-validation.css', './styles/admin-mallqui-original-palette.css', './styles/admin-claridad.css', './styles/admin-efsrt-simplificado.css', './styles/admin-navegacion-clara.css', './styles/admin-usabilidad.css', './styles/admin-ux-claridad-final.css', './styles/admin-auditoria-practica.css', './styles/admin-pasos-faciles.css', './styles/admin-experiencia-amigable.css'],
   encapsulation: ViewEncapsulation.None,
   template: `
   <div class="admin-shell admin-home-redesign" [class.admin-sidebar-collapsed]="sidebarCerrado" [class.mg-mantis-collapsed]="sidebarCerrado" [class.mg-mantis-dark]="modoDashboard==='oscuro'" [class.mg-mantis-compact]="densidadDashboard==='compacta'" [class.mg-mantis-blue]="acentoDashboard==='azul'" [class.mg-mantis-green]="acentoDashboard==='verde'" [class.mg-mantis-coral]="acentoDashboard==='coral'">
@@ -2164,7 +2164,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
 
           <article class="admin-list-card wide-card">
             <div class="management-heading">
-              <div><h2>Kardex de inventario</h2><p>{{kardex.length}} movimientos registrados. Cada movimiento conserva su origen y saldo.</p></div>
+              <div><h2>Movimientos de inventario</h2><p>{{kardex.length}} movimientos registrados. Cada movimiento conserva su origen y saldo.</p></div>
 
             </div>
             
@@ -2676,7 +2676,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
           <header class="audit-hero">
             <div>
               <span class="audit-eyebrow">SEGURIDAD · TRAZABILIDAD</span>
-              <h2>Auditoría del sistema</h2>
+              <h2>Historial de actividad</h2>
               <p>Comprueba qué operaciones se solicitaron, quién las realizó, cuándo y qué respondió Laravel/MySQL. Una consulta no significa que se haya cambiado información.</p>
             </div>
             <div class="audit-hero-actions"><button type="button" class="audit-refresh" (click)="cargarAuditoria()" [disabled]="auditoriaCargando">{{auditoriaCargando ? 'Consultando…' : '↻ Actualizar registros'}}</button><button type="button" class="audit-export" (click)="exportarAuditoria()" [disabled]="!auditoriasFiltradas.length">⇩ Exportar CSV</button></div>
@@ -2731,7 +2731,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
               </table>
             </div>
             <ng-template #auditEmpty>
-              <div class="audit-empty"><span>◎</span><b>{{auditoriaCargando ? 'Consultando actividad...' : (auditoriaError ? 'No se pudo consultar la auditoría' : 'No hay eventos con estos filtros')}}</b><p>{{auditoriaSoloImportantes ? 'Prueba «Mostrar todas las consultas» para ver también los registros GET.' : 'Cambia las fechas o limpia los filtros. No se crean datos de ejemplo.'}}</p><button type="button" *ngIf="!auditoriaCargando && !auditoriaError" (click)="auditoriaSoloImportantes=false;limpiarFiltrosAuditoria()">Ver todos los registros</button></div>
+              <div class="audit-empty"><span>◎</span><b>{{auditoriaCargando ? 'Consultando actividad...' : (auditoriaError ? 'No se pudo consultar el historial' : 'No hay eventos con estos filtros')}}</b><p>{{auditoriaSoloImportantes ? 'Prueba «Mostrar todas las consultas» para ver también los registros GET.' : 'Cambia las fechas o limpia los filtros. No se crean datos de ejemplo.'}}</p><button type="button" *ngIf="!auditoriaCargando && !auditoriaError" (click)="auditoriaSoloImportantes=false;limpiarFiltrosAuditoria()">Ver todos los registros</button></div>
             </ng-template>
             <div class="audit-pagination" *ngIf="auditoriasFiltradas.length>auditoriaPorPagina">
               <button type="button" [disabled]="auditoriaPagina<=1" (click)="auditoriaPaginaAnterior()">← Anterior</button>
@@ -3781,7 +3781,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     planes:['Planes y Precios','Precios, duración y beneficios de membresía'],
     gastos:['Gastos','Registro de egresos de la caja activa'],
     inventario:['Inventario','Productos, stock y control del inventario'],
-    kardex:['Kardex y stock','Ajustes manuales y trazabilidad de movimientos de inventario'],
+    kardex:['Movimientos de inventario','Entradas, salidas y ajustes realizados al stock'],
     'historial-ventas':['Historial de Ventas','Consulta de todas las ventas registradas'],
     'reporte-asistencias':['Reporte de Asistencias','Resumen y detalle de asistencias registradas'],
     entrenador:['Entrenadores','Administración del entrenador principal'], clases:['Clases','Programación, horarios y cupos'],
@@ -3791,10 +3791,10 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     compras:['Compras','Ingreso de productos e inventario'], ventas:['Ventas','Ventas de productos y stock'],
     caja:['Caja','Apertura, movimientos y cierre'],
     reportes:['Reportes','Indicadores de rendimiento del gimnasio'], 'reportes-admin':['Reportes Administrativos','Indicadores generales de operación, ventas, socios y asistencia'], usuarios:['Usuarios','Cuentas internas y permisos'],
-    comunicacion:['Notificaciones','Avisos que reciben los clientes en su portal'], soporte:['Soporte','Consultas y solicitudes enviadas desde el portal del cliente'],
-    opiniones:['Opiniones','Comentarios y calificaciones enviadas desde el portal del cliente'],
-    auditoria:['Auditoría','Historial de acciones, usuarios, rutas y resultados del sistema'],
-    configuracion:['Configuración','Ajustes generales y mantenimiento del sistema'],
+    comunicacion:['Notificaciones','Avisos que reciben los clientes en su portal'], soporte:['Consultas','Mensajes y solicitudes de los socios'],
+    opiniones:['Comentarios','Opiniones y calificaciones de los socios'],
+    auditoria:['Historial de actividad','Consulta quién realizó cada operación y cuándo ocurrió'],
+    configuracion:['Ajustes','Configuración y mantenimiento del gimnasio'],
     nutricion:['Nutrición','Planes de alimentación y seguimiento nutricional de los socios'],
     equipos:['Equipos','Máquinas, mantenimiento y estado operativo'],
     eventos:['Eventos del Gimnasio','Actividades, campañas y eventos internos'],
@@ -3851,7 +3851,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
         {id:'membresias',nombre:'Membresías'},
         {id:'planes',nombre:'Planes'},
         {id:'pagos',nombre:'Pagos'},
-        {id:'renovaciones',nombre:'Vencimientos'}
+        {id:'renovaciones',nombre:'Por vencer'}
       ]},
     {id:'entrenamiento',nombre:'Clases y reservas',icono:'◫',principal:'reservas',
       ayuda:'Programa clases, controla asistencias y asigna rutinas.',
@@ -3882,21 +3882,24 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       opciones:[
         {id:'soporte',nombre:'Consultas'},
         {id:'comunicacion',nombre:'Avisos'},
-        {id:'opiniones',nombre:'Opiniones'}
+        {id:'opiniones',nombre:'Comentarios'}
       ]},
     {id:'administracion',nombre:'Administración',icono:'⚙',principal:'reportes-admin',
       ayuda:'Consulta los reportes y gestiona usuarios y configuración.',
       opciones:[
         {id:'reportes-admin',nombre:'Reportes'},
         {id:'usuarios',nombre:'Usuarios'},
-        {id:'configuracion',nombre:'Configuración'},
-        {id:'auditoria',nombre:'Auditoría'}
+        {id:'configuracion',nombre:'Ajustes'},
+        {id:'auditoria',nombre:'Historial'}
       ]}
   ];
 
   /** Orientación breve y específica para cada tarea, sin agregar menús ni modificar registros. */
   /** Guía de tres pasos, siempre visible y específica según la función. */
   readonly pasosAdminFaciles: Record<string, string[]> = {
+    auditoria:['Consulta las operaciones registradas por el sistema.','Filtra por fecha, usuario o acción para encontrar un evento.','Pulsa Ver detalles para revisar qué ocurrió, sin modificar los datos.'],
+    kardex:['Busca el producto o el movimiento que necesitas.','Revisa entradas, salidas y cantidades registradas.','Consulta el detalle para comprender por qué cambió el inventario.'],
+    opiniones:['Abre el comentario que necesitas atender.','Lee la opinión y comprueba su estado.','Registra su revisión con la opción disponible.'],
     clientes:['Busca al socio por nombre o DNI.','Si no existe, pulsa Agregar socio y escribe sus datos.','Guarda y verifica el registro antes de asignar la membresía.'],
     membresias:['Selecciona al socio.','Elige uno de los planes reales.','Revisa los datos y confirma la membresía y el pago.'],
     planes:['Consulta los planes publicados.','Elige la tarifa que deseas administrar.','Guarda los cambios y revisa los resultados.'],
@@ -3966,7 +3969,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     'reportes-admin': 'Consulta los resultados y reportes basados en los registros del gimnasio.',
     usuarios: 'Administra los usuarios y los permisos de acceso a las funciones del sistema.',
     configuracion: 'Consulta los ajustes generales del gimnasio antes de modificar cualquier configuración.',
-    auditoria: 'Consulta el historial de acciones para saber qué operación se registró y cuándo.'
+    auditoria: 'Revisa el historial del sistema. Puedes buscar quién realizó una acción y en qué fecha.'
   };
 
 
@@ -3979,7 +3982,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       {nombre:'Desactivar', descripcion:'Cambia el estado del socio. No es lo mismo que eliminar su historial.'}
     ],
     membresias: [
-      {nombre:'Asignar membresía', descripcion:'Registra la membresía del socio y el pago indicado en el formulario.'},
+      {nombre:'Confirmar membresía y pago', descripcion:'Completa los tres pasos y registra la membresía después de revisar el importe.'},
       {nombre:'Administrar tarifas', descripcion:'Abre Planes para consultar o cambiar precios y duraciones.'},
       {nombre:'Limpiar', descripcion:'Quita el texto de búsqueda, sin borrar ninguna membresía.'}
     ],
@@ -4128,7 +4131,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       {id:'membresias',nombre:'Membresías'},
       {id:'planes',nombre:'Planes y tarifas'},
       {id:'pagos',nombre:'Pagos'},
-      {id:'renovaciones',nombre:'Vencimientos'},
+      {id:'renovaciones',nombre:'Por vencer'},
       {id:'documentos-socio',nombre:'Carnets y constancias'},
       {id:'progreso-fisico',nombre:'Progreso físico'}
     ]},
@@ -4162,7 +4165,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     {id:'communication',titulo:'Atención al socio',icono:'✉',items:[
       {id:'soporte',nombre:'Consultas y soporte'},
       {id:'comunicacion',nombre:'Notificaciones'},
-      {id:'opiniones',nombre:'Opiniones'},
+      {id:'opiniones',nombre:'Comentarios'},
       {id:'eventos',nombre:'Eventos'},
       {id:'galeria',nombre:'Galería'},
       {id:'noticias',nombre:'Novedades'}
@@ -4171,8 +4174,8 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       {id:'reportes-admin',nombre:'Reportes generales'},
       {id:'reporte-asistencias',nombre:'Reporte de asistencia'},
       {id:'usuarios',nombre:'Usuarios y permisos'},
-      {id:'auditoria',nombre:'Auditoría'},
-      {id:'configuracion',nombre:'Configuración'},
+      {id:'auditoria',nombre:'Historial'},
+      {id:'configuracion',nombre:'Ajustes'},
       {id:'mantenimiento-sistema',nombre:'Respaldo y mantenimiento'},
       {id:'verificacion-efsrt',nombre:'Verificación del sistema'}
     ]},
@@ -4812,7 +4815,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
           {id:'productos',nombre:'Productos'},
           {id:'categorias',nombre:'Categorías'},
           {id:'proveedores',nombre:'Proveedores'},
-          {id:'kardex',nombre:'Kardex'},
+          {id:'kardex',nombre:'Movimientos'},
           {id:'equipos',nombre:'Equipos'}
         ];
       case 'contenido':
@@ -4829,8 +4832,8 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
         ];
       case 'atencion':
         return [
-          {id:'soporte',nombre:'Soporte'},
-          {id:'opiniones',nombre:'Opiniones'},
+          {id:'soporte',nombre:'Consultas'},
+          {id:'opiniones',nombre:'Comentarios'},
           {id:'comunicacion',nombre:'Notificaciones'}
         ];
       case 'reportes':
@@ -4841,8 +4844,8 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       case 'sistema':
         return [
           {id:'usuarios',nombre:'Usuarios'},
-          {id:'auditoria',nombre:'Auditoría'},
-          {id:'configuracion',nombre:'Configuración'},
+          {id:'auditoria',nombre:'Historial'},
+          {id:'configuracion',nombre:'Ajustes'},
           {id:'mantenimiento-sistema',nombre:'Mantenimiento'}
         ];
       default:
@@ -7617,7 +7620,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
 
   exportarAuditoria(){
     const datos=this.auditoriasFiltradas;
-    if(!datos.length){this.error='No hay registros de auditoría para exportar.';return;}
+    if(!datos.length){this.error='No hay movimientos registrados para exportar.';return;}
     const filas=[['Fecha','Usuario','Rol','Accion','Metodo','Ruta','IP','Estado'],...datos.map(a=>[a.fecha,a.usuario??a.id_usuario??'',a.rol??'',this.accionAuditoria(a.metodo),a.metodo,a.ruta,a.ip??'',a.status??''])];
     const csv=filas.map(f=>f.map((v:any)=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');
     const url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));
