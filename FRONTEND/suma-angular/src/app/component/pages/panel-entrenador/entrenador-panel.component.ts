@@ -5,7 +5,7 @@ import { Router } from '@angular/router';
 import { AuthService } from '../../../auth.service';
 import { GymApiService } from '../../../core/services/gym-api.service';
 
-type TipoConfirmacionEntrenador = 'activar' | 'finalizar' | 'eliminar-ejercicio' | 'asistencia' | 'salir';
+type TipoConfirmacionEntrenador = 'activar' | 'finalizar' | 'eliminar-ejercicio' | 'asistencia' | 'salir' | 'nueva-rutina';
 interface ConfirmacionEntrenador {
   tipo: TipoConfirmacionEntrenador;
   id: number;
@@ -394,11 +394,31 @@ export class EntrenadorPanelComponent implements OnInit {
   }
 
   abrirRutinasEnBlanco(): void {
-    // Un formulario nuevo no hereda información de una solicitud ni de otra edición.
+    // Acción explícita: empezar de cero sin borrar registros que ya están guardados.
     if (this.guardandoRutina || this.guardandoEjercicio) return;
     this.cancelarEdicionRutina();
     this.cancelarEdicionEjercicio();
     this.cambiar('rutinas');
+  }
+
+  /** Entrar a Rutinas nunca debe limpiar un formulario accidentalmente.
+   * Solo el botón «Nueva rutina» puede iniciar un formulario vacío.
+   */
+  nuevaRutinaDesdeBoton(): void {
+    if (this.guardandoRutina || this.guardandoEjercicio || this.confirmacion) return;
+    const conCambios = this.rutinaEditandoId > 0 || this.detalleEditandoId > 0
+      || !!Number(this.rutinaForm.id_cliente)
+      || !!String(this.rutinaForm.nombre_rutina || '').trim()
+      || !!String(this.rutinaForm.objetivo || '').trim()
+      || !!String(this.rutinaForm.descripcion || '').trim()
+      || !!String(this.detalleForm.ejercicio || '').trim();
+    if (!conCambios) { this.abrirRutinasEnBlanco(); return; }
+    this.confirmacion = {
+      tipo:'nueva-rutina', id:0,
+      titulo:'¿Empezar otra rutina?',
+      detalle:'Se limpiarán solo los campos que estás editando. Las rutinas y ejercicios ya guardados seguirán en el sistema.',
+      boton:'Sí, empezar nueva rutina'
+    };
   }
 
   cambiar(seccion: 'resumen' | 'clientes' | 'rutinas' | 'clases' | 'reservas'): void {
@@ -576,6 +596,7 @@ export class EntrenadorPanelComponent implements OnInit {
       case 'eliminar-ejercicio': this.ejecutarEliminarEjercicio(solicitud.id); break;
       case 'asistencia': if (solicitud.estado) this.ejecutarAsistencia(solicitud.id, solicitud.estado); break;
       case 'salir': this.ejecutarCerrarSesion(); break;
+      case 'nueva-rutina': this.abrirRutinasEnBlanco(); break;
     }
   }
 
