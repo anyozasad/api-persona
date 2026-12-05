@@ -521,3 +521,76 @@
 .admin-shell.admin-home-redesign :is(button,input,select,textarea):focus-visible{
  outline:3px solid #747b87!important;outline-offset:2px!important;
 }
+
+/* Botón principal explicado sin llenar la pantalla de opciones. */
+.admin-shell.admin-home-redesign .mg-accion-principal {
+  display:flex;align-items:flex-start;gap:13px;
+  margin:14px 0 13px;
+  padding:15px 17px;
+  border:1px solid #cdd2d9;
+  border-left:4px solid #69717d;
+  border-radius:12px;
+  background:#f2f4f7;
+  color:#2b323c;
+  max-width:100%;
+}
+.admin-shell.admin-home-redesign .mg-accion-principal-num {
+  display:grid;place-items:center;flex:none;
+  width:33px;height:33px;
+  border-radius:10px;
+  background:#464c56;color:#fff;
+  font-weight:800;font-size:14px;
+}
+.admin-shell.admin-home-redesign .mg-accion-principal>div {min-width:0;flex:1;}
+.admin-shell.admin-home-redesign .mg-accion-principal small {
+  display:block;margin-bottom:5px;
+  color:#69717c;
+  font-size:10px;font-weight:850;letter-spacing:.7px;
+}
+.admin-shell.admin-home-redesign .mg-accion-principal strong {
+  display:block;color:#242a32;
+  font-size:15px;font-weight:850;
+  line-height:1.35;
+}
+.admin-shell.admin-home-redesign .mg-accion-principal p {
+  margin:5px 0 0;color:#505964;
+  font-size:12.5px;line-height:1.55;
+}
+.admin-shell.admin-home-redesign .mg-button-guide {
+  border:1px solid #d7dbe1!important;
+  border-radius:10px!important;
+  background:#f9fafb!important;
+  overflow:hidden;
+}
+.admin-shell.admin-home-redesign .mg-button-guide summary {
+  padding:11px 13px!important;
+  min-height:43px;
+  color:#3d4651!important;
+  font-size:12.5px!important;
+  font-weight:780!important;
+  cursor:pointer;
+}
+.admin-shell.admin-home-redesign .mg-button-guide summary:hover {
+  background:#eceff3!important;
+}
+.admin-shell.admin-home-redesign .mg-button-guide-list{
+  display:grid;gap:8px!important;
+  padding:12px 14px 13px!important;
+}
+.admin-shell.admin-home-redesign .mg-button-guide-list>div{
+  background:#f2f4f6!important;
+  border:1px solid #e0e3e8!important;
+  border-radius:10px!important;
+  padding:11px 13px!important;
+}
+.admin-shell.admin-home-redesign .mg-button-guide-list strong{color:#252b33!important;}
+.admin-shell.admin-home-redesign .mg-button-guide-list span{color:#59636e!important;}
+.admin-shell.admin-home-redesign .mg-focus-task-tabs button {
+  white-space:normal!important;
+  text-align:center!important;
+  min-height:44px!important;
+  line-height:1.35!important;
+}
+@media(max-width:680px){
+ .admin-shell.admin-home-redesign .mg-accion-principal {padding:13px;}
+}
