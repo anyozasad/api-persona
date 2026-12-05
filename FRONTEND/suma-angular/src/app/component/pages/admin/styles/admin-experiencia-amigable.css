@@ -1,9 +1,9 @@
 /* Mallqui Gym · Dashboard de administración
-   Lenguaje visual plomo/rojo. Solo mejora presentación y orientación;
+   Lenguaje visual plomo/verde. Solo mejora presentación y orientación;
    no modifica navegación, datos ni permisos. */
 .admin-shell.admin-home-redesign {
-  --mg-friendly-red:#bd273a;
-  --mg-friendly-red-dark:#9c1b2b;
+  --mg-friendly-green:#31b36e;
+  --mg-friendly-green-dark:#239458;
   --mg-friendly-ink:#22272d;
   --mg-friendly-muted:#58626e;
   --mg-friendly-line:#e2e5e9;
@@ -22,7 +22,7 @@
   color:#fff!important;
 }
 .admin-shell.admin-home-redesign .mg-brand b {
-  color:#ff6674!important;
+  color:#7aed78!important;
 }
 .admin-shell.admin-home-redesign .mg-focus-sidebar .mg-focus-nav-button {
   min-height:48px!important;
@@ -41,7 +41,7 @@
 }
 .admin-shell.admin-home-redesign .mg-focus-sidebar .mg-focus-nav-button.active {
   color:white!important;
-  background:linear-gradient(100deg,#b9263a,#851f30)!important;
+  background:linear-gradient(100deg,#30af6b,#267e4f)!important;
   border-color:rgba(255,255,255,.12)!important;
   box-shadow:0 7px 22px rgba(146,18,38,.20)!important;
 }
@@ -69,7 +69,7 @@
 .admin-shell.admin-home-redesign .mg-efsrt-hero {
   position:relative;
   overflow:hidden;
-  background:linear-gradient(113deg,#282b31 3%,#414148 70%,#66303b 100%)!important;
+  background:linear-gradient(113deg,#282b31 3%,#414148 70%,#346249 100%)!important;
   color:#fff!important;
   border:1px solid rgba(255,255,255,.1)!important;
   border-radius:18px!important;
@@ -153,12 +153,12 @@
 .admin-shell.admin-home-redesign .mg-first-step:hover,
 .admin-shell.admin-home-redesign .mg-first-step:focus-visible {
   transform:translateY(-2px);
-  border-color:#d9848f!important;
+  border-color:#8ad39a!important;
   box-shadow:0 10px 25px rgba(140,25,44,.10)!important;
 }
 .admin-shell.admin-home-redesign .mg-first-step-num {
-  color:#b32436!important;
-  background:#ffe9ed!important;
+  color:#2daa67!important;
+  background:#ecfcec!important;
   border-radius:10px!important;
 }
 .admin-shell.admin-home-redesign .mg-first-step-info strong {color:#252b33!important;}
@@ -174,11 +174,11 @@
   font-weight:760!important;
 }
 .admin-shell.admin-home-redesign .mg-focus-task-tabs button.active {
-  background:#b9273a!important;
-  border-color:#b9273a!important;
+  background:#30b06c!important;
+  border-color:#30b06c!important;
   color:#fff!important;
 }
-.admin-shell.admin-home-redesign .mg-ux-steps {margin-top:10px!important;padding:18px 20px!important;border-left:4px solid #ba293b!important;}
+.admin-shell.admin-home-redesign .mg-ux-steps {margin-top:10px!important;padding:18px 20px!important;border-left:4px solid #32b16d!important;}
 .admin-shell.admin-home-redesign .mg-ux-steps-heading h3 {font-size:16px!important;}
 .admin-shell.admin-home-redesign .mg-ux-steps-heading p {color:#64707a!important;font-size:12px!important;}
 .admin-shell.admin-home-redesign .mg-ux-steps-list {gap:12px!important;}
@@ -210,8 +210,8 @@
   font-size:13px!important;
 }
 .admin-shell.admin-home-redesign .mg-simple-wizard button.active {
-  background:#fff1f3!important;
-  border-color:#b9273a!important;
+  background:#f3fdf3!important;
+  border-color:#30b06c!important;
 }
 .admin-shell.admin-home-redesign .mg-wizard-screen h3 {font-size:18px!important;color:#252b33!important;}
 .admin-shell.admin-home-redesign .mg-wizard-screen .mg-wizard-tip {color:#5b6872!important;font-size:13px!important;}
@@ -223,19 +223,19 @@
 .admin-shell.admin-home-redesign .admin-primary,
 .admin-shell.admin-home-redesign .clients-v3-new,
 .admin-shell.admin-home-redesign .mg-reservas-ui .admin-primary {
-  background:linear-gradient(105deg,#bd293c,#a51f32)!important;
+  background:linear-gradient(105deg,#33b36f,#289c5e)!important;
   color:#fff!important;
-  border:1px solid #ac2235!important;
+  border:1px solid #2ba363!important;
   border-radius:10px!important;
   box-shadow:0 5px 13px rgba(174,26,51,.13)!important;
   font-weight:790!important;
 }
 .admin-shell.admin-home-redesign .admin-primary:hover:not(:disabled),
 .admin-shell.admin-home-redesign .clients-v3-new:hover:not(:disabled) {
-  background:#93192a!important;transform:translateY(-1px);
+  background:#218b52!important;transform:translateY(-1px);
 }
 .admin-shell.admin-home-redesign :is(input,select,textarea) {
-  accent-color:#b9273a;
+  accent-color:#30b06c;
 }
 .admin-shell.admin-home-redesign :is(.admin-form-card,.admin-list-card) input,
 .admin-shell.admin-home-redesign :is(.admin-form-card,.admin-list-card) select,
@@ -258,7 +258,7 @@
   border-bottom-color:#e9ecef!important;
   font-size:13px!important;
 }
-.admin-shell.admin-home-redesign .management-table tbody tr:hover {background:#faf2f3!important;}
+.admin-shell.admin-home-redesign .management-table tbody tr:hover {background:#f3f9f3!important;}
 .admin-shell.admin-home-redesign .audit-hero {
   background:linear-gradient(112deg,#252932,#3b353b)!important;
   border-color:#45464e!important;
@@ -271,10 +271,10 @@
 }
 .admin-shell.admin-home-redesign .audit-apply,
 .admin-shell.admin-home-redesign .audit-export {
-  color:#fff!important;background:#b9273a!important;border-color:#b9273a!important;
+  color:#fff!important;background:#30b06c!important;border-color:#30b06c!important;
 }
 .admin-shell.admin-home-redesign .audit-mode.active {
-  color:#fff!important;background:#872437!important;border-color:#872437!important;
+  color:#fff!important;background:#2a8153!important;border-color:#2a8153!important;
 }
 .admin-shell.admin-home-redesign .audit-guide {background:#f8f9fb!important;border-color:#e0e4e9!important;color:#45515e!important;}
 @media(max-width:1050px){
@@ -293,3 +293,59 @@
  .admin-shell.admin-home-redesign .mg-first-step,
  .admin-shell.admin-home-redesign .mg-focus-nav-button{transition:none!important;transform:none!important;}
 }
+
+/* Verde sobrio para la identidad del gimnasio; texto de alto contraste. */
+.admin-shell.admin-home-redesign {
+  --mg-friendly-green:#276f4b;
+  --mg-friendly-green-dark:#1c5339;
+}
+.admin-shell.admin-home-redesign .mg-efsrt-hero{
+ background:linear-gradient(116deg,#202d29 0%,#2f493a 63%,#2a6143 100%)!important;
+}
+.admin-shell.admin-home-redesign .mg-focus-sidebar .mg-focus-nav-button.active{
+ background:linear-gradient(103deg,#286848,#204e39)!important;
+ border-color:#54865f!important;
+ box-shadow:inset 3px 0 #b6e675,0 7px 21px rgba(10,48,28,.24)!important;
+}
+.admin-shell.admin-home-redesign .mg-brand b{color:#bde982!important;}
+.admin-shell.admin-home-redesign .mg-first-step-num{
+ color:#216c44!important;background:#e9f5dc!important;
+}
+.admin-shell.admin-home-redesign .mg-ux-steps{
+ border-left:4px solid #317b50!important;
+}
+.admin-shell.admin-home-redesign .mg-ux-step-num,
+.admin-shell.admin-home-redesign .mg-simple-wizard button.active span,
+.admin-shell.admin-home-redesign .mg-simple-wizard button.done span{
+ background:#276e4c!important;color:white!important;
+}
+.admin-shell.admin-home-redesign .mg-focus-task-tabs button.active,
+.admin-shell.admin-home-redesign .admin-primary,
+.admin-shell.admin-home-redesign .clients-v3-new,
+.admin-shell.admin-home-redesign .mg-reservas-ui .admin-primary{
+ background:linear-gradient(112deg,#27734f,#1f6044)!important;
+ border-color:#2b7954!important;color:white!important;
+}
+.admin-shell.admin-home-redesign .admin-primary:hover:not(:disabled),
+.admin-shell.admin-home-redesign .clients-v3-new:hover:not(:disabled){
+ background:#194d36!important;color:white!important;
+}
+.admin-shell.admin-home-redesign .mg-ux-steps-list li{
+ background:#f4f8f3!important;border-color:#e0eadf!important;
+}
+.admin-shell.admin-home-redesign .mg-simple-wizard button.active{
+ background:#eff7ed!important;border-color:#397d56!important;
+}
+.admin-shell.admin-home-redesign .mg-wizard-summary{background:#f3f8f3!important;}
+.admin-shell.admin-home-redesign .mg-efsrt-kpis article strong{color:#203b2a!important;}
+.admin-shell.admin-home-redesign .audit-hero{
+ background:linear-gradient(112deg,#21352c,#31503a)!important;
+}
+.admin-shell.admin-home-redesign .audit-apply,
+.admin-shell.admin-home-redesign .audit-export{
+ background:#276e4c!important;color:#fff!important;border-color:#276e4c!important;
+}
+.admin-shell.admin-home-redesign .audit-mode.active{
+ background:#1c5b3d!important;color:#fff!important;border-color:#1c5b3d!important;
+}
+.admin-shell.admin-home-redesign .audit-status.error{color:#922f2f!important;}
