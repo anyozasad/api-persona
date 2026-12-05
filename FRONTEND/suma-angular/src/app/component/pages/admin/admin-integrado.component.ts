@@ -81,7 +81,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
           <b>›</b>
         </button>
         <p *ngIf="!alertasRapidasDashboard.length" class="mg-mantis-no-alerts">Sin pendientes registrados por el sistema.</p>
-        <button type="button" class="mg-mantis-dropdown-footer" (click)="irAAccesoRapido('comunicacion')">Ver todas las notificaciones ›</button>
+        <p class="mg-mantis-dropdown-footer mg-mantis-dropdown-guide">Selecciona un pendiente para abrir directamente su función.</p>
       </div>
 
       <div *ngIf="perfilAbiertoMantis" class="mg-mantis-dropdown mg-mantis-profile-dropdown" role="region" aria-label="Perfil del administrador">
@@ -90,7 +90,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
           <button type="button" (click)="cerrarMenusMantis()" aria-label="Cerrar perfil">×</button>
         </div>
         <p class="mg-mantis-dropdown-subtitle">{{auth.usuario?.nombre_usuario || 'Administrador'}} · Administrador</p>
-        <button type="button" (click)="irAAccesoRapido('configuracion')">⚙ Ajustes y contraseña</button>
+        <button type="button" (click)="irAAccesoRapido('configuracion')">⚙ Ajustes del gimnasio</button>
         <button type="button" (click)="irAAccesoRapido('auditoria')">▤ Historial de actividad</button>
         <button type="button" (click)="cerrarMenusMantis(); cerrarSesion()">↪ Cerrar sesión</button>
       </div>
@@ -3917,7 +3917,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       ayuda:'Registra ventas, consulta movimientos y controla la caja.',
       opciones:[
         {id:'ventas',nombre:'Vender'},
-        {id:'historial-ventas',nombre:'Historial'},
+        {id:'historial-ventas',nombre:'Historial de ventas'},
         {id:'caja',nombre:'Caja'},
         {id:'gastos',nombre:'Gastos'}
       ]},
@@ -3934,7 +3934,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
         {id:'reportes-admin',nombre:'Reportes'},
         {id:'usuarios',nombre:'Usuarios'},
         {id:'configuracion',nombre:'Ajustes'},
-        {id:'auditoria',nombre:'Historial'}
+        {id:'auditoria',nombre:'Historial del sistema'}
       ]}
   ];
 
@@ -4218,7 +4218,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       {id:'reportes-admin',nombre:'Reportes generales'},
       {id:'reporte-asistencias',nombre:'Reporte de asistencia'},
       {id:'usuarios',nombre:'Usuarios y permisos'},
-      {id:'auditoria',nombre:'Historial'},
+      {id:'auditoria',nombre:'Historial del sistema'},
       {id:'configuracion',nombre:'Ajustes'},
       {id:'mantenimiento-sistema',nombre:'Respaldo y mantenimiento'},
       {id:'verificacion-efsrt',nombre:'Verificación del sistema'}
@@ -4849,7 +4849,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
         return [
           {id:'caja',nombre:'Caja'},
           {id:'ventas',nombre:'Ventas'},
-          {id:'historial-ventas',nombre:'Historial'},
+          {id:'historial-ventas',nombre:'Historial de ventas'},
           {id:'gastos',nombre:'Gastos'},
           {id:'compras',nombre:'Compras'}
         ];
@@ -4888,7 +4888,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       case 'sistema':
         return [
           {id:'usuarios',nombre:'Usuarios'},
-          {id:'auditoria',nombre:'Historial'},
+          {id:'auditoria',nombre:'Historial del sistema'},
           {id:'configuracion',nombre:'Ajustes'},
           {id:'mantenimiento-sistema',nombre:'Mantenimiento'}
         ];
