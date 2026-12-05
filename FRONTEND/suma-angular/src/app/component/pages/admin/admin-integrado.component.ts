@@ -3969,7 +3969,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
 
   readonly guiasTareasAdmin: Record<string, string> = {
     clientes: 'Busca al socio por nombre o DNI. Si no existe, pulsa «Agregar Socio» y completa sus datos.',
-    membresias: 'Selecciona un socio y una tarifa, luego pulsa «Asignar membresía». Las membresías guardadas aparecen a la derecha.',
+    membresias: 'Sigue tres pasos: selecciona al socio, elige el plan y pulsa «Confirmar membresía y pago» después de revisar los datos.',
     planes: 'Consulta los planes disponibles y administra sus precios y duración. Después podrás asignarlos en Membresías.',
     pagos: 'Consulta el historial de pagos. Para asignar o renovar la membresía de un socio, entra a Membresías.',
     renovaciones: 'Consulta los socios con membresías próximas a vencer y utiliza su ficha para gestionar la renovación.',
@@ -3991,7 +3991,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     'reportes-admin': 'Consulta los resultados y reportes basados en los registros del gimnasio.',
     usuarios: 'Administra los usuarios y los permisos de acceso a las funciones del sistema.',
     configuracion: 'Consulta los ajustes generales del gimnasio antes de modificar cualquier configuración.',
-    auditoria: 'Revisa el historial del sistema. Puedes buscar quién realizó una acción y en qué fecha.'
+    auditoria: 'Revisa el historial del sistema: escribe una persona o acción, pulsa «Buscar» y utiliza «Ver detalles».',
   };
 
 
@@ -4101,9 +4101,9 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       {nombre:'Exportar CSV', descripcion:'Descarga los indicadores del reporte en un archivo para Excel.'}
     ],
     auditoria: [
-      {nombre:'Aplicar', descripcion:'Ejecuta los filtros sobre el historial de actividad.'},
-      {nombre:'Limpiar', descripcion:'Restablece los filtros, sin borrar registros.'},
-      {nombre:'Investigar', descripcion:'Abre los detalles de la acción registrada.'}
+      {nombre:'Buscar', descripcion:'Busca movimientos y acciones realizadas en el historial.'},
+      {nombre:'Quitar filtros', descripcion:'Vuelve a mostrar todos los movimientos, sin borrar ningún dato.'},
+      {nombre:'Ver detalles', descripcion:'Abre la información de una acción registrada, sin modificarla.'}
     ],
     configuracion: [
       {nombre:'Guardar configuración', descripcion:'Guarda los ajustes generales modificados.'},
