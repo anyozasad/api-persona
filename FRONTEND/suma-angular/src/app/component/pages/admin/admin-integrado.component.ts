@@ -16,7 +16,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
   selector: 'app-admin-integrado',
   standalone: true,
   imports: [CommonModule, FormsModule, ProductosComponent, AdminComunicacionComponent, AdminClienteFichaComponent, AdminGymSuiteComponent, AdminApplicationsComponent, AdminDashboardToolsComponent],
-  styleUrls: ['../mallqui-admin.css', '../ui-readable.css', './styles/admin-live.css', '../crossfit-final.css', './styles/admin-dashboard-polish.css', './styles/admin-dashboard-premium.css', './styles/admin-mantis-interactions.css', './styles/admin-dashboard-refined.css', './styles/admin-mantis-reference.css', './styles/admin-efsrt-validation.css', './styles/admin-mallqui-original-palette.css', './styles/admin-claridad.css', './styles/admin-efsrt-simplificado.css', './styles/admin-navegacion-clara.css', './styles/admin-usabilidad.css', './styles/admin-ux-claridad-final.css', './styles/admin-auditoria-practica.css'],
+  styleUrls: ['../mallqui-admin.css', '../ui-readable.css', './styles/admin-live.css', '../crossfit-final.css', './styles/admin-dashboard-polish.css', './styles/admin-dashboard-premium.css', './styles/admin-mantis-interactions.css', './styles/admin-dashboard-refined.css', './styles/admin-mantis-reference.css', './styles/admin-efsrt-validation.css', './styles/admin-mallqui-original-palette.css', './styles/admin-claridad.css', './styles/admin-efsrt-simplificado.css', './styles/admin-navegacion-clara.css', './styles/admin-usabilidad.css', './styles/admin-ux-claridad-final.css', './styles/admin-auditoria-practica.css', './styles/admin-pasos-faciles.css'],
   encapsulation: ViewEncapsulation.None,
   template: `
   <div class="admin-shell admin-home-redesign" [class.admin-sidebar-collapsed]="sidebarCerrado" [class.mg-mantis-collapsed]="sidebarCerrado" [class.mg-mantis-dark]="modoDashboard==='oscuro'" [class.mg-mantis-compact]="densidadDashboard==='compacta'" [class.mg-mantis-blue]="acentoDashboard==='azul'" [class.mg-mantis-green]="acentoDashboard==='verde'" [class.mg-mantis-coral]="acentoDashboard==='coral'">
@@ -225,6 +225,21 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
           </div>
           <p class="mg-button-guide-note">Buscar o consultar no cambia los datos. Las acciones de guardar, cobrar, desactivar o eliminar sí pueden modificarlos.</p>
         </details>
+      </section>
+      <section *ngIf="areaActualAdmin && pasosFacilesActuales.length" class="mg-ux-steps"
+        [attr.aria-label]="'Guía sencilla de '+tituloActual">
+        <header class="mg-ux-steps-heading">
+          <div>
+            <h3>¿Cómo utilizo {{tituloActual}}?</h3>
+            <p>Sigue estos tres pasos. Verifica el resultado antes de continuar.</p>
+          </div>
+          <button type="button" class="mg-ux-return" (click)="cambiarSegcion('dashboard')">← Volver a Inicio</button>
+        </header>
+        <ol class="mg-ux-steps-list">
+          <li *ngFor="let paso of pasosFacilesActuales; let i=index">
+            <span class="mg-ux-step-num">{{i+1}}</span><span>{{paso}}</span>
+          </li>
+        </ol>
       </section>
       <section class="mg-module-shell-head" *ngIf="seccion!=='dashboard' && !areaActualAdmin && !['aplicaciones','calendario-admin','tareas-admin','tablas-admin','componentes-ui'].includes(seccion)">
         <div class="mg-module-shell-copy">
@@ -1204,34 +1219,85 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
               </div>
               <span>✦</span>
             </div>
-            <form (ngSubmit)="contratarMembresia()">
-              <label>Cliente
-                <select [(ngModel)]="membresiaForm.id_cliente" name="mcliente" required>
-                  <option [ngValue]="0">Seleccionar</option>
-                  <option *ngFor="let c of clientes" [ngValue]="c.id_cliente">{{nombreCliente(c)}}</option>
-                </select>
-              </label>
-              <label>Tarifa
-                <select [(ngModel)]="membresiaForm.id_membresia" name="mplan" required>
-                  <option [ngValue]="0">Seleccionar</option>
-                  <option *ngFor="let m of planesOfertaPrincipal" [ngValue]="m.id_membresia">{{m.nombre}} · {{m.duracion_meses}} mes(es) · S/ {{m.precio}}</option>
-                </select>
-              </label>
-              <div class="form-row">
-                <label>Método
-                  <select [(ngModel)]="membresiaForm.metodo_pago" name="mmetodo">
-                    <option>Efectivo</option><option>Yape</option><option>Plin</option><option>Transferencia</option><option>Tarjeta</option>
+            <form (ngSubmit)="contratarMembresia()" novalidate>
+              <nav class="mg-simple-wizard" aria-label="Pasos de matrícula">
+                <button type="button" [class.active]="pasoMembresia===1" [class.done]="pasoMembresia>1"
+                  (click)="pasoMembresia=1"><span>1</span> Buscar socio</button>
+                <button type="button" [class.active]="pasoMembresia===2" [class.done]="pasoMembresia>2"
+                  [disabled]="!membresiaForm.id_cliente" (click)="pasoMembresia=2"><span>2</span> Elegir plan</button>
+                <button type="button" [class.active]="pasoMembresia===3"
+                  [disabled]="!membresiaForm.id_cliente || !membresiaForm.id_membresia"
+                  (click)="pasoMembresia=3"><span>3</span> Confirmar y guardar</button>
+              </nav>
+              <section class="mg-wizard-screen" *ngIf="pasoMembresia===1">
+                <h3>Paso 1. Selecciona un socio</h3>
+                <p class="mg-wizard-tip">Si no aparece en la lista, regístralo primero.</p>
+                <label>Socio
+                  <select [(ngModel)]="membresiaForm.id_cliente" name="mcliente" required>
+                    <option [ngValue]="0">Selecciona un socio</option>
+                    <option *ngFor="let c of clientes" [ngValue]="c.id_cliente">{{nombreCliente(c)}}</option>
                   </select>
                 </label>
-                <label>N° operación
-                  <input [(ngModel)]="membresiaForm.numero_operacion" name="moperacion" [required]="membresiaForm.metodo_pago!=='Efectivo'" [placeholder]="membresiaForm.metodo_pago==='Efectivo' ? 'No requerido' : 'Requerido'">
+                <div class="mg-wizard-actions">
+                  <button type="button" class="admin-primary" [disabled]="!membresiaForm.id_cliente"
+                    (click)="pasoMembresia=2">Siguiente: elegir plan →</button>
+                  <button type="button" class="admin-secondary" (click)="abrirNuevoSocioDesdeDashboard()">+ Registrar socio nuevo</button>
+                </div>
+              </section>
+              <section class="mg-wizard-screen" *ngIf="pasoMembresia===2">
+                <h3>Paso 2. Elige el plan</h3>
+                <p class="mg-wizard-tip">Selecciona la tarifa publicada. Aún no se registrará ningún pago.</p>
+                <label>Plan del gimnasio
+                  <select [(ngModel)]="membresiaForm.id_membresia" name="mplan" required>
+                    <option [ngValue]="0">Seleccionar plan</option>
+                    <option *ngFor="let m of planesOfertaPrincipal" [ngValue]="m.id_membresia">
+                      {{m.nombre}} · {{m.duracion_meses}} mes(es) · S/ {{m.precio}}
+                    </option>
+                  </select>
                 </label>
-              </div>
-              <p *ngIf="planesCargando" role="status">Consultando tarifas en MySQL...</p>
-              <p *ngIf="!planesCargando && planesError" role="alert">{{planesError}}</p>
-              <p *ngIf="!planesCargando && !planesError && !planesOfertaPrincipal.length" role="status">No hay tarifas de la portada habilitadas para asignar. Ve a Administrar tarifas y revisa Mensualidad 1 mes, Promoción 2 meses y Promoción 3 meses.</p>
-              <button class="admin-primary" type="submit" [disabled]="planesCargando || !!planesError || !planesOfertaPrincipal.length">Asignar membresía</button>
-              <button class="admin-secondary" type="button" (click)="cambiarSegcion('planes')">Administrar tarifas</button>
+                <p *ngIf="planesCargando" role="status">Consultando tarifas en MySQL...</p>
+                <p *ngIf="!planesCargando && planesError" role="alert">{{planesError}}</p>
+                <p *ngIf="!planesCargando && !planesError && !planesOfertaPrincipal.length" role="status">Todavía no hay tarifas disponibles. Revisa los planes.</p>
+                <div class="mg-wizard-actions">
+                  <button type="button" class="admin-secondary" (click)="pasoMembresia=1">← Anterior</button>
+                  <button type="button" class="admin-primary"
+                    [disabled]="planesCargando || !!planesError || !membresiaForm.id_membresia || !planesOfertaPrincipal.length"
+                    (click)="pasoMembresia=3">Siguiente: confirmar →</button>
+                  <button type="button" class="admin-secondary" (click)="cambiarSegcion('planes')">Revisar planes</button>
+                </div>
+              </section>
+              <section class="mg-wizard-screen" *ngIf="pasoMembresia===3">
+                <h3>Paso 3. Revisa y confirma</h3>
+                <p class="mg-wizard-tip">Comprueba el socio y el importe antes de realizar el cobro.</p>
+                <div class="mg-wizard-summary" aria-live="polite">
+                  <p><b>Socio:</b> {{nombreSocioEnMembresia}}</p>
+                  <p><b>Plan:</b> {{planEnMembresia?.nombre || 'Sin plan seleccionado'}}</p>
+                  <p><b>Total a registrar:</b> S/ {{(planEnMembresia?.precio || 0) | number:'1.2-2'}}</p>
+                </div>
+                <div class="form-row">
+                  <label>Método de pago
+                    <select [(ngModel)]="membresiaForm.metodo_pago" name="mmetodo">
+                      <option>Efectivo</option><option>Yape</option><option>Plin</option><option>Transferencia</option><option>Tarjeta</option>
+                    </select>
+                  </label>
+                  <label>Número de operación
+                    <input [(ngModel)]="membresiaForm.numero_operacion" name="moperacion"
+                      [required]="membresiaForm.metodo_pago!=='Efectivo'"
+                      [placeholder]="membresiaForm.metodo_pago==='Efectivo' ? 'No es necesario' : 'Número del comprobante'">
+                  </label>
+                </div>
+                <div class="mg-wizard-attention" *ngIf="membresiaForm.metodo_pago==='Efectivo' && !caja?.caja_abierta">
+                  <strong>Antes del cobro en efectivo debes abrir Caja.</strong>
+                  <button type="button" class="admin-secondary" (click)="cambiarSegcion('caja')">Ir a Caja →</button>
+                </div>
+                <div class="mg-wizard-actions">
+                  <button type="button" class="admin-secondary" [disabled]="membresiaGuardando" (click)="pasoMembresia=2">← Anterior</button>
+                  <button type="submit" class="admin-primary"
+                    [disabled]="membresiaGuardando || planesCargando || !!planesError || !membresiaForm.id_cliente || !planEnMembresia || (membresiaForm.metodo_pago!=='Efectivo' && !membresiaForm.numero_operacion?.trim()) || (membresiaForm.metodo_pago==='Efectivo' && !caja?.caja_abierta)">
+                    {{membresiaGuardando ? 'Guardando...' : 'Confirmar membresía y pago'}}
+                  </button>
+                </div>
+              </section>
             </form>
           </article>
 
@@ -3820,6 +3886,53 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   ];
 
   /** Orientación breve y específica para cada tarea, sin agregar menús ni modificar registros. */
+  /** Guía de tres pasos, siempre visible y específica según la función. */
+  readonly pasosAdminFaciles: Record<string, string[]> = {
+    clientes:['Busca al socio por nombre o DNI.','Si no existe, pulsa Agregar socio y escribe sus datos.','Guarda y verifica el registro antes de asignar la membresía.'],
+    membresias:['Selecciona al socio.','Elige uno de los planes reales.','Revisa los datos y confirma la membresía y el pago.'],
+    planes:['Consulta los planes publicados.','Elige la tarifa que deseas administrar.','Guarda los cambios y revisa los resultados.'],
+    pagos:['Busca el pago y revisa su estado.','Verifica el socio y el importe.','Confirma el pago pendiente desde la acción disponible, si corresponde.'],
+    renovaciones:['Consulta las membresías por vencer.','Identifica al socio que necesita renovar.','Abre Membresías y gestiona la renovación.'],
+    reservas:['Selecciona un socio activo.','Elige una clase y una fecha válida.','Registra y comprueba la reserva en la lista.'],
+    clases:['Selecciona o crea la clase.','Define su entrenador, día, horario y cupos.','Guarda y verifica la disponibilidad.'],
+    asistencias:['Busca el socio o su código.','Registra la entrada o salida correspondiente.','Comprueba el movimiento en el historial.'],
+    rutinas:['Selecciona al socio y al entrenador.','Añade los ejercicios con sus indicaciones.','Guarda la rutina y revisa la asignación.'],
+    productos:['Busca el producto antes de crear otro.','Completa o edita precio, foto y stock.','Guarda y comprueba sus datos.'],
+    inventario:['Busca el producto.','Consulta las existencias y movimientos.','Revisa el stock antes de reponer.'],
+    proveedores:['Busca al proveedor.','Registra o modifica sus datos de contacto.','Guarda y comprueba el resultado.'],
+    compras:['Selecciona proveedor y productos.','Agrega cada cantidad a la compra.','Revisa el total y registra la compra.'],
+    ventas:['Selecciona el socio y los productos.','Agrega los artículos al carrito y comprueba las cantidades.','Confirma la venta y revisa su registro.'],
+    caja:['Comprueba si la caja está abierta.','Registra los movimientos de tu turno.','Verifica los importes antes de cerrar Caja.'],
+    gastos:['Indica el motivo.','Escribe el monto y revisa los datos.','Registra el gasto y comprueba el movimiento.'],
+    'reportes-admin':['Selecciona el reporte que necesitas.','Revisa el período y los resultados.','Exporta únicamente si necesitas el archivo.'],
+    usuarios:['Busca el usuario existente.','Crea o edita su cuenta y rol.','Guarda y verifica los permisos.'],
+    configuracion:['Encuentra el ajuste que vas a cambiar.','Modifica solo los campos necesarios.','Guarda y verifica que el cambio se mantenga.'],
+    soporte:['Abre la consulta recibida.','Lee el mensaje del socio.','Responde o registra la atención según el módulo.'],
+    comunicacion:['Selecciona destinatarios.','Revisa el mensaje antes de enviarlo.','Comprueba el resultado del envío.'],
+    'historial-ventas':['Busca la venta por fecha o cliente.','Revisa productos e importe.','Consulta el comprobante o los detalles.']
+  };
+
+  get pasosFacilesActuales(): string[] {
+    return this.pasosAdminFaciles[this.seccion] || [
+      this.guiaTareaAdmin,
+      'Consulta o selecciona el registro que necesitas.',
+      'Verifica el resultado antes de salir.'
+    ];
+  }
+
+  pasoMembresia = 1;
+  membresiaGuardando = false;
+
+  get nombreSocioEnMembresia(): string {
+    const socio=this.clientes.find((c:any)=>Number(c.id_cliente)===Number(this.membresiaForm.id_cliente));
+    return socio ? this.nombreCliente(socio) : 'Sin socio seleccionado';
+  }
+
+  get planEnMembresia(): any | null {
+    return this.planesOfertaPrincipal.find((m:any)=>
+      Number(m.id_membresia)===Number(this.membresiaForm.id_membresia)) || null;
+  }
+
   readonly guiasTareasAdmin: Record<string, string> = {
     clientes: 'Busca al socio por nombre o DNI. Si no existe, pulsa «Agregar Socio» y completa sus datos.',
     membresias: 'Selecciona un socio y una tarifa, luego pulsa «Asignar membresía». Las membresías guardadas aparecen a la derecha.',
@@ -6553,7 +6666,15 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   desactivarCliente(id:number){ if(!confirm('¿Desactivar este cliente?')) return; this.api.desactivarCliente(id).subscribe({next:()=>{this.ok('Cliente desactivado');this.cancelarEdicionCliente();this.cargarClientes();this.cargarDashboard();},error:e=>this.mostrarError(e)}); }
 
   contratarMembresia(){
-    if(!this.membresiaForm.id_cliente || !this.membresiaForm.id_membresia){this.error='Selecciona cliente y membresía.';return;}
+    if(this.membresiaGuardando)return;
+    if(!this.membresiaForm.id_cliente || !this.membresiaForm.id_membresia){
+      this.error='Primero selecciona un socio y uno de los planes.';
+      return;
+    }
+    if(this.membresiaForm.metodo_pago!=='Efectivo' && !String(this.membresiaForm.numero_operacion||'').trim()){
+      this.error='Ingresa el número de operación antes de confirmar el pago.';
+      return;
+    }
     if(!this.planesOfertaPrincipal.some((p:any) =>
         Number(p.id_membresia) === Number(this.membresiaForm.id_membresia))) {
       this.error='La tarifa seleccionada no pertenece a los tres planes publicados. Selecciona una tarifa de la portada.';
@@ -6565,7 +6686,24 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     }
     const datos={...this.membresiaForm};
     if(datos.metodo_pago==='Efectivo') datos.numero_operacion=null;
-    this.api.contratarMembresia(datos).subscribe({next:()=>{this.ok('Membresía contratada y pago registrado');this.cargarMembresias();this.cargarPagos();this.cargarDashboard();this.cargarCaja();},error:e=>this.mostrarError(e)});
+    this.membresiaGuardando=true;
+    this.error='';
+    this.api.contratarMembresia(datos).subscribe({
+      next:()=>{
+        this.membresiaGuardando=false;
+        this.ok('Membresía y pago registrados correctamente. Ya puedes revisar la lista.');
+        this.membresiaForm={id_cliente:0,id_membresia:0,metodo_pago:'Efectivo',numero_operacion:''};
+        this.pasoMembresia=1;
+        this.cargarMembresias();
+        this.cargarPagos();
+        this.cargarDashboard();
+        this.cargarCaja();
+      },
+      error:e=>{
+        this.membresiaGuardando=false;
+        this.mostrarError(e);
+      }
+    });
   }
 
   /** Evita precios gratuitos accidentales y nombres con meses contradictorios. */
