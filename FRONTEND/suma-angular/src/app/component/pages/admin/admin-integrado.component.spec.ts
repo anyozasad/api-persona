@@ -70,7 +70,7 @@ describe('AdminIntegradoComponent - pruebas funcionales del dashboard', () => {
   it('explica los botones de cada área sin tocar los datos ni agregar accesos duplicados', () => {
     const areas=[
       ['clientes','Agregar Socio'],
-      ['membresias','Asignar membresía'],
+      ['membresias','Confirmar membresía y pago'],
       ['reservas','Registrar reserva'],
       ['pagos','Confirmar abono'],
       ['clases','Guardar clase'],
@@ -78,7 +78,7 @@ describe('AdminIntegradoComponent - pruebas funcionales del dashboard', () => {
       ['ventas','Agregar al carrito'],
       ['compras','Registrar compra'],
       ['caja','Abrir caja'],
-      ['auditoria','Investigar']
+      ['auditoria','Ver detalles']
     ];
     for (const [seccion, accion] of areas) {
       component.seccion=seccion;
@@ -92,7 +92,7 @@ describe('AdminIntegradoComponent - pruebas funcionales del dashboard', () => {
 
   it('el dashboard orienta por tareas reales y abre los tres pasos correctos', () => {
     expect(component.guiasTareasAdmin['clientes']).toContain('Agregar Socio');
-    expect(component.guiasTareasAdmin['membresias']).toContain('Asignar membresía');
+    expect(component.guiasTareasAdmin['membresias']).toContain('Confirmar membresía y pago');
     expect(component.guiasTareasAdmin['reservas']).toContain('socio');
     expect(component.guiasTareasAdmin['ventas']).toContain('venta');
     for (const [seccion, area] of [
@@ -1979,7 +1979,7 @@ describe('AdminIntegradoComponent - pruebas funcionales del dashboard', () => {
     component.auditoriaEstado='';
     component.auditoriaSoloImportantes=true;
     expect(component.auditoriasFiltradas.length).toBe(2);
-    expect(component.descripcionAuditoria(component.auditorias[0])).toBe('Consultó Configuración');
+    expect(component.descripcionAuditoria(component.auditorias[0])).toBe('Consultó Ajustes');
     expect(component.explicacionAuditoria(component.auditorias[0])).toContain('NO indica');
     expect(component.descripcionAuditoria(component.auditorias[1])).toContain('Socios');
     expect(component.descripcionAuditoria(component.auditorias[2])).toContain('Falló la consulta');
