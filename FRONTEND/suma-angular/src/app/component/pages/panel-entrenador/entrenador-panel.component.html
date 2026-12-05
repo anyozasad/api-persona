@@ -5,7 +5,7 @@
       <span><b>ENTRENADOR</b><small>Mi espacio de trabajo</small></span>
     </button>
 
-    <span class="trainer-nav-label">ÁREA DE TRABAJO</span>
+    <span class="trainer-nav-label">FUNCIONES PRINCIPALES</span>
     <nav class="trainer-menu" aria-label="Mis herramientas">
       <button type="button" [class.active]="seccion==='resumen'" [attr.aria-current]="seccion==='resumen' ? 'page' : null" (click)="cambiar('resumen')">
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg> Inicio
@@ -47,6 +47,26 @@
         </button>
       </div>
     </header>
+
+    <section *ngIf="cargadoUnaVez && !hayErrorCritico && seccion!=='resumen'"
+      class="trainer-friendly-guide" aria-label="Guía para usar esta sección">
+      <div class="trainer-friendly-guide-head">
+        <div>
+          <span class="trainer-friendly-eyebrow">TE GUIAMOS PASO A PASO</span>
+          <h2>¿Qué hago en {{tituloAyudaEntrenador}}?</h2>
+          <p>Sigue estos pasos para completar tu tarea sin confundirte.</p>
+        </div>
+        <button type="button" class="trainer-guide-back" (click)="cambiar('resumen')">
+          ← Volver al inicio
+        </button>
+      </div>
+      <ol class="trainer-friendly-steps">
+        <li *ngFor="let paso of pasosEntrenadorActual; let i=index">
+          <span class="trainer-friendly-number">{{i+1}}</span>
+          <span>{{paso}}</span>
+        </li>
+      </ol>
+    </section>
 
     <div *ngIf="error" class="trainer-alert" role="alert">
       <span aria-hidden="true">!</span>
@@ -93,6 +113,31 @@
             <button type="button" (click)="solicitudesRutinaPendientes ? cambiar('clientes') : (borradoresDeRutina ? abrirTrabajoDeRutinas() : cambiar('clientes'))">
               {{solicitudesRutinaPendientes ? 'Atender solicitudes' : (borradoresDeRutina ? 'Revisar borradores' : 'Ver mis socios')}}
               <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="trainer-friendly-shortcuts" aria-label="Acciones principales">
+          <div class="trainer-friendly-shortcuts-intro">
+            <span>ACCESOS CLAROS</span>
+            <h2>¿Qué necesitas hacer hoy?</h2>
+            <p>Elige una tarea. Irás directamente a la pantalla donde se realiza.</p>
+          </div>
+          <div class="trainer-friendly-shortcuts-grid">
+            <button type="button" (click)="cambiar('clientes')">
+              <span class="trainer-shortcut-icon" aria-hidden="true">01</span>
+              <span><strong>Ver mis socios</strong><small>Buscar socios y atender solicitudes</small></span>
+              <b aria-hidden="true">→</b>
+            </button>
+            <button type="button" (click)="abrirTrabajoDeRutinas()" [disabled]="gestionRutinasBloqueada">
+              <span class="trainer-shortcut-icon" aria-hidden="true">02</span>
+              <span><strong>Preparar una rutina</strong><small>Crear ejercicios o continuar borradores</small></span>
+              <b aria-hidden="true">→</b>
+            </button>
+            <button type="button" (click)="cambiar('reservas')">
+              <span class="trainer-shortcut-icon" aria-hidden="true">03</span>
+              <span><strong>Controlar asistencia</strong><small>Revisar reservas y marcar asistencia</small></span>
+              <b aria-hidden="true">→</b>
             </button>
           </div>
         </section>
