@@ -2439,6 +2439,11 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
               </button>
             </div>
             <form (ngSubmit)="guardarReservaAdmin()">
+              <div class="mg-reserva-progress" role="status" aria-label="Pasos de la reserva">
+                <span [class.done]="!!reservaForm.id_cliente">{{reservaForm.id_cliente ? '✓' : '1'}} Socio</span>
+                <span [class.done]="!!reservaForm.id_clase">{{reservaForm.id_clase ? '✓' : '2'}} Clase</span>
+                <span [class.done]="reservaListaParaGuardar">{{reservaListaParaGuardar ? '✓' : '3'}} Fecha válida</span>
+              </div>
               <label><span class="mg-reserva-label"><b>1</b> Selecciona un socio</span>
                 <select name="resSocio" [(ngModel)]="reservaForm.id_cliente" (ngModelChange)="reservaError=''" required>
                   <option [ngValue]="0">Selecciona un socio</option>
@@ -2474,6 +2479,10 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
                 <p>{{reservaError}}</p>
                 <button type="button" class="admin-secondary" *ngIf="reservaError.toLowerCase().includes('membresía') || reservaError.toLowerCase().includes('membresia')"
                   (click)="cambiarSegcion('membresias')">Revisar membresía del socio</button>
+              </div>
+              <div *ngIf="reservaListaParaGuardar" class="mg-wizard-summary" role="status">
+                <strong>Ya puedes registrar.</strong>
+                <p>Los tres datos están completos. Al guardar, el sistema comprobará la membresía y el cupo.</p>
               </div>
               <div class="form-row">
                 <button class="admin-primary" type="submit" [disabled]="!reservaListaParaGuardar">
