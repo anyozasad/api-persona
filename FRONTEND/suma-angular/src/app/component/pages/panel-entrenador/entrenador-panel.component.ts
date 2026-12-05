@@ -146,15 +146,15 @@ export class EntrenadorPanelComponent implements OnInit {
   /** Gráfico real de distribución; los porcentajes proceden de rutinas cargadas por la API. */
   get gradienteRutinas(): string {
     const total = this.rutinas.length;
-    if (!total) return '#e8eee8';
+    if (!total) return '#3a404a';
     const act = 100 * this.rutinasActivas / total;
     const draft = act + 100 * this.borradoresDeRutina / total;
     const done = draft + 100 * this.rutinasFinalizadas / total;
     return 'conic-gradient('
-      + '#35a46c 0% ' + act + '%, '
-      + '#e6b359 ' + act + '% ' + draft + '%, '
-      + '#98aea8 ' + draft + '% ' + done + '%, '
-      + '#e8eee8 ' + done + '% 100%)';
+      + '#c9cdd5 0% ' + act + '%, '
+      + '#777f8d ' + act + '% ' + draft + '%, '
+      + '#505661 ' + draft + '% ' + done + '%, '
+      + '#3a404a ' + done + '% 100%)';
   }
 
   /** Cada segmento de la gráfica abre las rutinas REALES de ese estado. */
