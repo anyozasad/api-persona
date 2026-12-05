@@ -205,7 +205,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
       <section class="mg-focus-taskbar" *ngIf="areaActualAdmin as area" [attr.aria-label]="'Acciones de '+area.nombre">
         <div class="mg-focus-taskbar-intro">
           <span>Estás en <strong>{{area.nombre}}</strong></span>
-          <p>{{area.ayuda}}</p>
+          <p class="mg-tarea-ayuda"><strong>Qué hacer:</strong> {{guiaTareaAdmin}}</p>
           <span class="mg-area-status" *ngIf="['configuracion','caja','gastos','inventario','productos','kardex'].includes(seccion)">{{estadoModuloActual}}</span>
         </div>
         <nav class="mg-focus-task-tabs" [attr.aria-label]="'Elegir tarea en '+area.nombre">
@@ -237,7 +237,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
             <div>
               <span class="mg-efsrt-eyebrow">MALLQUI GYM · ADMINISTRACIÓN</span>
               <h2>Panel principal</h2>
-              <p>Elige un área a la izquierda. Dentro de cada área encontrarás las tareas relacionadas en la parte superior de la pantalla.</p>
+              <p>Administra los socios, sus membresías y reservas desde las áreas del menú. Empieza con la guía de abajo si es tu primera vez.</p>
             </div>
             <div class="mg-efsrt-hero-aside" *ngIf="sistemaSincronizado">
               <span class="mg-efsrt-connection">● Sistema conectado</span>
@@ -289,6 +289,37 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
             </div>
           </section>
 
+
+          <section class="mg-first-steps" aria-label="Guía rápida para empezar a administrar Mallqui Gym">
+            <div class="mg-first-steps-heading">
+              <div>
+                <span>GUÍA PARA EMPEZAR</span>
+                <h3>¿Qué necesito hacer primero?</h3>
+                <p>Sigue estos pasos para atender a un socio. Si ya está registrado, puedes ir directamente al siguiente paso.</p>
+              </div>
+            </div>
+            <div class="mg-first-steps-grid">
+              <button type="button" class="mg-first-step" (click)="cambiarSegcion('clientes')"
+                aria-label="Paso 1: abrir Socios para registrar o buscar un socio">
+                <span class="mg-first-step-num">01</span>
+                <span class="mg-first-step-info"><strong>Registrar socio</strong><small>Buscarlo o agregar sus datos.</small></span>
+                <span class="mg-first-step-go" aria-hidden="true">→</span>
+              </button>
+              <button type="button" class="mg-first-step" (click)="cambiarSegcion('membresias')"
+                aria-label="Paso 2: abrir Membresías para asignar un plan al socio">
+                <span class="mg-first-step-num">02</span>
+                <span class="mg-first-step-info"><strong>Asignar membresía</strong><small>Elegir el socio y su plan.</small></span>
+                <span class="mg-first-step-go" aria-hidden="true">→</span>
+              </button>
+              <button type="button" class="mg-first-step" (click)="cambiarSegcion('reservas')"
+                aria-label="Paso 3: abrir Reservas para programar una clase">
+                <span class="mg-first-step-num">03</span>
+                <span class="mg-first-step-info"><strong>Reservar clase</strong><small>Elegir socio, clase y fecha.</small></span>
+                <span class="mg-first-step-go" aria-hidden="true">→</span>
+              </button>
+            </div>
+            <p class="mg-first-steps-note">Para vender productos, usa <strong>Ventas y caja</strong>. Para ver horarios o asistencias, entra a <strong>Clases y reservas</strong>.</p>
+          </section>
 
           <section class="mg-efsrt-kpis" aria-label="Indicadores obtenidos de MySQL">
             <article>
@@ -3776,6 +3807,40 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
         {id:'auditoria',nombre:'Auditoría'}
       ]}
   ];
+
+  /** Orientación breve y específica para cada tarea, sin agregar menús ni modificar registros. */
+  readonly guiasTareasAdmin: Record<string, string> = {
+    clientes: 'Busca al socio por nombre o DNI. Si no existe, pulsa «Agregar Socio» y completa sus datos.',
+    membresias: 'Selecciona un socio y una tarifa, luego pulsa «Asignar membresía». Las membresías guardadas aparecen a la derecha.',
+    planes: 'Consulta los planes disponibles y administra sus precios y duración. Después podrás asignarlos en Membresías.',
+    pagos: 'Consulta el historial de pagos. Para asignar o renovar la membresía de un socio, entra a Membresías.',
+    renovaciones: 'Consulta los socios con membresías próximas a vencer y utiliza su ficha para gestionar la renovación.',
+    reservas: 'Para registrar una reserva, selecciona primero el socio, después la clase y finalmente una fecha válida.',
+    clases: 'Programa las clases con sus horarios y entrenador; después estarán disponibles para las reservas.',
+    asistencias: 'Consulta el registro de entrada y salida de los socios y revisa las asistencias del gimnasio.',
+    rutinas: 'Prepara las rutinas y sus ejercicios para que el entrenador pueda dar seguimiento a cada socio.',
+    productos: 'Registra o busca productos y comprueba su precio y stock antes de realizar una venta.',
+    inventario: 'Revisa las existencias y detecta productos que necesitan reposición.',
+    compras: 'Registra compras a proveedores para llevar el control de las entradas de productos.',
+    proveedores: 'Registra y consulta los proveedores del gimnasio.',
+    ventas: 'Selecciona los productos y completa la venta; consulta las operaciones anteriores en Historial.',
+    'historial-ventas': 'Busca las ventas por cliente, fecha o comprobante sin alterar su registro.',
+    caja: 'Consulta el estado de caja y sus movimientos antes de iniciar o cerrar una jornada.',
+    gastos: 'Registra los gastos del gimnasio y revisa los movimientos asociados a caja.',
+    soporte: 'Consulta las solicitudes enviadas por los socios y responde desde este módulo.',
+    comunicacion: 'Redacta y consulta los avisos dirigidos a los socios.',
+    opiniones: 'Revisa los comentarios y opiniones recibidos por el gimnasio.',
+    'reportes-admin': 'Consulta los resultados y reportes basados en los registros del gimnasio.',
+    usuarios: 'Administra los usuarios y los permisos de acceso a las funciones del sistema.',
+    configuracion: 'Consulta los ajustes generales del gimnasio antes de modificar cualquier configuración.',
+    auditoria: 'Consulta el historial de acciones para saber qué operación se registró y cuándo.'
+  };
+
+  get guiaTareaAdmin(): string {
+    return this.guiasTareasAdmin[this.seccion] ||
+      this.areaActualAdmin?.ayuda ||
+      'Consulta la información de este módulo y utiliza sus opciones para realizar la tarea.';
+  }
 
   get areaActualAdmin(): (typeof this.areasPanelAdmin)[number] | undefined {
     if(this.seccion==='dashboard')return undefined;

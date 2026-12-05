@@ -65,6 +65,26 @@ describe('AdminIntegradoComponent - pruebas funcionales del dashboard', () => {
   });
 
 
+
+  it('el dashboard orienta por tareas reales y abre los tres pasos correctos', () => {
+    expect(component.guiasTareasAdmin['clientes']).toContain('Agregar Socio');
+    expect(component.guiasTareasAdmin['membresias']).toContain('Asignar membresía');
+    expect(component.guiasTareasAdmin['reservas']).toContain('socio');
+    expect(component.guiasTareasAdmin['ventas']).toContain('venta');
+    for (const [seccion, area] of [
+      ['clientes', 'socios'],
+      ['membresias', 'socios'],
+      ['reservas', 'entrenamiento']
+    ]) {
+      component.seccion=seccion;
+      expect(component.areaActualAdmin?.id).toBe(area);
+      expect(component.guiaTareaAdmin).toBe(component.guiasTareasAdmin[seccion]);
+    }
+    component.seccion='dashboard';
+    expect(component.areaActualAdmin).toBeUndefined();
+    expect(component.guiaTareaAdmin.length).toBeGreaterThan(0);
+  });
+
   it('busca membresías reales por nombre, DNI, plan y estado sin cambiar los registros', () => {
     const registros=[
       {id_cliente_membresia:7, id_cliente:2,
