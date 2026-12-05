@@ -215,13 +215,13 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
             [attr.title]="tarea.nombre + ': ' + (guiasTareasAdmin[tarea.id] || area.ayuda)"
             (click)="cambiarSegcion(tarea.id)">{{tarea.nombre}}</button>
         </nav>
-        <aside class="mg-accion-principal" *ngIf="ayudasBotonesActuales.length"
+        <aside class="mg-accion-principal" *ngIf="ayudasBotonesActuales[0] as botonPrincipal"
           aria-label="Explicación del botón principal">
           <span class="mg-accion-principal-num">1</span>
           <div>
             <small>BOTÓN QUE DEBES CONOCER EN ESTA PANTALLA</small>
-            <strong>{{ayudasBotonesActuales[0].nombre}}</strong>
-            <p>{{ayudasBotonesActuales[0].descripcion}}</p>
+            <strong>{{botonPrincipal.nombre}}</strong>
+            <p>{{botonPrincipal.descripcion}}</p>
           </div>
         </aside>
         <details class="mg-button-guide" *ngIf="ayudasBotonesActuales.length">
