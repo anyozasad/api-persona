@@ -1,10 +1,10 @@
 /* MALLQUI GYM · Entrenador · experiencia oscura premium
    Última hoja de estilos del componente. Mantiene todas las operaciones actuales.
-   Verde = acción principal; dorado = pendiente; verde = confirmación real. */
+   Gris plomo = acción principal; rojo se reserva para los errores. */
 .trainer-page{
-  --studio-forest:#30b36d;
+  --studio-forest:#56585c;
   --studio-deep:#16181d;
-  --studio-mint:#72ec8d;
+  --studio-mint:#c2c4c8;
   --studio-soft:#24272d;
   --studio-border:#343940;
   --studio-text:#eef0f4;
@@ -31,7 +31,7 @@
   border:1px solid rgba(255,255,255,.22)!important;
   box-shadow:0 12px 22px #0005!important;
 }
-.trainer-page .brand b{color:#82ee80!important;font-size:15px!important;}
+.trainer-page .brand b{color:#c2c4c8!important;font-size:15px!important;}
 .trainer-page .brand small{color:#c7cbd2!important;}
 .trainer-page .trainer-nav-label{color:#a2a7b1!important;font-size:10.5px!important;}
 .trainer-page .trainer-menu button{
@@ -48,16 +48,16 @@
   border-color:#3e4049!important;
 }
 .trainer-page .trainer-menu button.active{
-  background:linear-gradient(110deg,#32b26e,#297c50)!important;
+  background:linear-gradient(110deg,#56585c,#313337)!important;
   color:#fff!important;
-  border-color:#4dc786!important;
-  box-shadow:inset 4px 0 #baf6b9,0 8px 23px rgba(138,17,38,.25)!important;
+  border-color:#929498!important;
+  box-shadow:inset 4px 0 #e6e8ec,0 8px 23px rgba(138,17,38,.25)!important;
 }
 .trainer-page .trainer-menu button.active svg{color:#fff!important;}
 .trainer-page .trainer-nav-count{
   color:#fff!important;
-  background:#2fa164!important;
-  border:1px solid #61c276!important;
+  background:#56585c!important;
+  border:1px solid #929498!important;
 }
 .trainer-page .trainer-sidebar-identity{border-color:#3b3f48!important;}
 .trainer-page .trainer-sidebar-identity :is(b,small){color:#e0e3e8!important;}
@@ -68,7 +68,7 @@
 }
 .trainer-page .trainer-sidebar-bottom .logout:hover:not(:disabled){
   background:#38313a!important;
-  border-color:#5ac68c!important;
+  border-color:#929498!important;
 }
 .trainer-page .trainer-content{
   background:transparent!important;
@@ -81,7 +81,7 @@
   margin-bottom:25px!important;
 }
 .trainer-page .trainer-eyebrow{
-  color:#81ee7f!important;
+  color:#c2c4c8!important;
   font-size:11px!important;
   font-weight:800!important;
 }
@@ -108,18 +108,18 @@
 .trainer-page .trainer-secondary:hover:not(:disabled),
 .trainer-page .trainer-link-button:hover:not(:disabled){
   color:#fff!important;
-  border-color:#5bc08a!important;
+  border-color:#929498!important;
   background:#3a313b!important;
 }
 .trainer-page :is(button,input,select,textarea):focus-visible{
-  outline:3px solid #83e882!important;
+  outline:3px solid #c2c4c8!important;
   outline-offset:3px!important;
 }
 .trainer-page .trainer-welcome{
   background:
     radial-gradient(550px 340px at 93% -20%,rgba(213,47,72,.23),transparent 68%),
-    linear-gradient(113deg,#242830,#2f2730 58%,#27543c 100%)!important;
-  border:1px solid #3e6a53!important;
+    linear-gradient(113deg,#242830,#2f2730 58%,#313337 100%)!important;
+  border:1px solid #313337!important;
   box-shadow:0 23px 55px rgba(0,0,0,.23)!important;
   border-radius:24px!important;
 }
@@ -129,26 +129,26 @@
 }
 .trainer-page .trainer-welcome-copy>p{color:#e3e0e5!important;}
 .trainer-page .trainer-hero-kicker,
-.trainer-page .trainer-welcome>div>span{color:#aff4ae!important;}
+.trainer-page .trainer-welcome>div>span{color:#c2c4c8!important;}
 .trainer-page .trainer-hero-date{color:#e1e1e5!important;}
 .trainer-page .trainer-welcome-today{
   background:rgba(18,19,24,.52)!important;
   border:1px solid rgba(245,132,149,.34)!important;
   border-radius:18px!important;
 }
-.trainer-page .trainer-today-label{color:#acf3aa!important;}
+.trainer-page .trainer-today-label{color:#c2c4c8!important;}
 .trainer-page .trainer-welcome-today p{color:#dadce2!important;}
 .trainer-page .trainer-welcome-today button{
-  border-color:#579473!important;
-  background:#2a4738!important;
+  border-color:#56585c!important;
+  background:#313337!important;
   color:#fff!important;
 }
 .trainer-page .trainer-hero-primary,
 .trainer-page .trainer-primary,
 .trainer-page .trainer-forms-grid .trainer-form-submit{
   color:white!important;
-  background:linear-gradient(105deg,#38bb75,#28a060)!important;
-  border:1px solid #58c58b!important;
+  background:linear-gradient(105deg,#56585c,#56585c)!important;
+  border:1px solid #929498!important;
   font-weight:840!important;
   box-shadow:0 9px 22px rgba(153,23,44,.22)!important;
   border-radius:12px!important;
@@ -156,12 +156,12 @@
 .trainer-page .trainer-hero-primary:hover:not(:disabled),
 .trainer-page .trainer-primary:hover:not(:disabled),
 .trainer-page .trainer-forms-grid .trainer-form-submit:hover:not(:disabled){
-  color:#fff!important;background:#278b56!important;
-  border-color:#70d886!important;
+  color:#fff!important;background:#313337!important;
+  border-color:#929498!important;
 }
 .trainer-page .trainer-hero-secondary{
   color:#f3f4f6!important;background:#332d35!important;
-  border-color:#4e8467!important;
+  border-color:#56585c!important;
 }
 .trainer-page .trainer-friendly-shortcuts{
   margin:0 0 23px;
@@ -174,7 +174,7 @@
 .trainer-page .trainer-friendly-shortcuts-intro{margin-bottom:15px;}
 .trainer-page .trainer-friendly-shortcuts-intro>span,
 .trainer-page .trainer-friendly-eyebrow{
-  color:#85ee83!important;
+  color:#c2c4c8!important;
   font-size:10px;
   font-weight:900;
   letter-spacing:1.4px;
@@ -199,7 +199,7 @@
   transition:transform .18s,background .18s,border-color .18s;
 }
 .trainer-page .trainer-friendly-shortcuts-grid button:hover:not(:disabled){
-  border-color:#6dc580;background:#342930;transform:translateY(-2px);
+  border-color:#929498;background:#342930;transform:translateY(-2px);
 }
 .trainer-page .trainer-friendly-shortcuts-grid button>span:nth-child(2){
   min-width:0;flex:1;display:grid;gap:5px;
@@ -210,16 +210,16 @@
 .trainer-page .trainer-friendly-shortcuts-grid small{
   color:#b7bec9;font-size:11.5px;line-height:1.4;
 }
-.trainer-page .trainer-friendly-shortcuts-grid button>b{color:#a7f3a6;font-size:19px;}
+.trainer-page .trainer-friendly-shortcuts-grid button>b{color:#c2c4c8;font-size:19px;}
 .trainer-page .trainer-shortcut-icon{
   display:grid;place-items:center;
   height:41px;width:41px;flex:none;
-  border-radius:11px;color:#adf4ac;
-  border:1px solid #498364;background:#2b4939;
+  border-radius:11px;color:#c2c4c8;
+  border:1px solid #56585c;background:#313337;
   font-size:13px;font-weight:850;
 }
 .trainer-page .trainer-friendly-guide{
-  border:1px solid #3d444c;border-left:4px solid #45c681;
+  border:1px solid #3d444c;border-left:4px solid #929498;
   border-radius:17px;background:#1f2329;
   padding:19px 21px;margin:-1px 0 23px;
   box-shadow:0 12px 27px rgba(0,0,0,.12);
@@ -241,7 +241,7 @@
   background:#292d35;border:1px solid #4e545e;
   border-radius:10px;color:#f3f4f6;font-size:12.5px;font-weight:750;
 }
-.trainer-page .trainer-guide-back:hover{background:#2a4838;border-color:#64bc8d;}
+.trainer-page .trainer-guide-back:hover{background:#313337;border-color:#929498;}
 .trainer-page .trainer-friendly-steps{
   padding:0;margin:0;list-style:none;
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;
@@ -256,7 +256,7 @@
 .trainer-page .trainer-friendly-number{
   display:grid;place-items:center;flex:none;
   width:27px;height:27px;border-radius:9px;
-  color:#fff;background:#34b06e;font-weight:900;font-size:12px;
+  color:#fff;background:#56585c;font-weight:900;font-size:12px;
 }
 .trainer-page .trainer-kpis article,
 .trainer-page :is(.trainer-card,.trainer-compact-state>div,.trainer-classes-page .trainer-class-card),
@@ -269,10 +269,10 @@
 }
 .trainer-page .trainer-kpis article:hover,
 .trainer-page .trainer-routine:hover{
-  border-color:#51a377!important;
+  border-color:#56585c!important;
 }
 .trainer-page .trainer-kpis article::after{
-  background:linear-gradient(90deg,#33af6d,#85ee83,transparent)!important;
+  background:linear-gradient(90deg,#56585c,#c2c4c8,transparent)!important;
 }
 .trainer-page .trainer-kpis article strong,
 .trainer-page .trainer-kpis article :is(b,span){
@@ -282,9 +282,9 @@
   color:#bac2cc!important;
 }
 .trainer-page .trainer-kpi-symbol{
-  background:#2a4738!important;border-color:#44735a!important;
+  background:#313337!important;border-color:#313337!important;
 }
-.trainer-page .trainer-kpi-symbol svg{color:#9def9b!important;}
+.trainer-page .trainer-kpi-symbol svg{color:#c2c4c8!important;}
 .trainer-page .trainer-workspace-head h2,
 .trainer-page .trainer-section-head h2,
 .trainer-page .trainer-heading-outside h2{
@@ -296,7 +296,7 @@
 .trainer-page .trainer-classes-page>.trainer-section-head>div>span,
 .trainer-page .trainer-attendance-page>.trainer-section-head>div>span,
 .trainer-page .trainer-members-page>.trainer-section-head>div>span{
-  color:#8cea8a!important;
+  color:#c2c4c8!important;
 }
 .trainer-page .trainer-workspace-head>p,
 .trainer-page .trainer-section-head p{
@@ -330,13 +330,13 @@
 .trainer-page .trainer-class-icon,
 .trainer-page .trainer-quiet-icon,
 .trainer-page .trainer-empty-art{
-  background:#2b4939!important;border-color:#45755b!important;color:#abf3aa!important;
+  background:#313337!important;border-color:#313337!important;color:#c2c4c8!important;
 }
 .trainer-page .trainer-plan-action{
   color:#fff!important;
-  background:#2e4d3c!important;border-color:#528b6d!important;
+  background:#313337!important;border-color:#56585c!important;
 }
-.trainer-page .trainer-plan-action:hover{background:#38674e!important;}
+.trainer-page .trainer-plan-action:hover{background:#313337!important;}
 .trainer-page .trainer-breakdown-foot,
 .trainer-page .trainer-day-clear,
 .trainer-page .trainer-breadcrumb-tip{
@@ -346,7 +346,7 @@
   color:#e7e9ed!important;background:#272b31!important;border-color:#454b53!important;
 }
 .trainer-page .trainer-chart-filter:hover:not(:disabled){
-  background:#39303a!important;border-color:#5cb686!important;
+  background:#39303a!important;border-color:#929498!important;
 }
 .trainer-page .trainer-chart-label,
 .trainer-page .trainer-chart-center strong{
@@ -355,11 +355,11 @@
 .trainer-page .trainer-chart-label small,
 .trainer-page .trainer-chart-center :is(small,span){color:#b7bfc9!important;}
 .trainer-page .trainer-chart-tooltip{
-  background:#171a21!important;border-color:#519d74!important;
+  background:#171a21!important;border-color:#56585c!important;
   color:#f7f7f9!important;
 }
-.trainer-page .trainer-chart-tooltip:after{background:#171a21!important;border-color:#519d74!important;}
-.trainer-page .trainer-chart-tooltip b{color:#baf6b9!important;}
+.trainer-page .trainer-chart-tooltip:after{background:#171a21!important;border-color:#56585c!important;}
+.trainer-page .trainer-chart-tooltip b{color:#e6e8ec!important;}
 .trainer-page .trainer-workflow{
   background:#22272f!important;border-color:#3b434c!important;
   border-radius:18px!important;
@@ -370,24 +370,24 @@
 .trainer-page .trainer-workflow b{color:#f6f7f9!important;}
 .trainer-page .trainer-workflow small{color:#b4bbc6!important;}
 .trainer-page .trainer-step-number{
-  color:#baf5b9!important;background:#2d4c3b!important;
+  color:#e6e8ec!important;background:#313337!important;
 }
 .trainer-page .trainer-workflow-ready .trainer-step-number{
-  background:#36b270!important;color:#fff!important;
+  background:#56585c!important;color:#fff!important;
 }
 .trainer-page .trainer-forms-grid>.trainer-card>.trainer-section-head,
 .trainer-page .trainer-forms-grid>.trainer-card:nth-child(2)>.trainer-section-head{
-  background:linear-gradient(118deg,#353039,#284536)!important;
-  border-bottom:1px solid #487b60!important;
+  background:linear-gradient(118deg,#353039,#1d1f23)!important;
+  border-bottom:1px solid #56585c!important;
 }
 .trainer-page .trainer-forms-grid>.trainer-card>.trainer-section-head>div>span{
-  color:#bdf6bc!important;
+  color:#e6e8ec!important;
 }
 .trainer-page .trainer-forms-grid>.trainer-card>.trainer-section-head>div>span:before{
-  background:#5ddb79!important;box-shadow:0 0 0 5px #be2d412c!important;
+  background:#929498!important;box-shadow:0 0 0 5px #be2d412c!important;
 }
 .trainer-page .trainer-step-status{
-  color:#d5f9d4!important;border-color:#528b6d!important;
+  color:#e6e8ec!important;border-color:#56585c!important;
   background:#6a364724!important;
 }
 .trainer-page .trainer-forms-grid>.trainer-card form>label,
@@ -405,7 +405,7 @@
 }
 .trainer-page .trainer-forms-grid>.trainer-card form :is(input,select,textarea):focus{
   color:#fff!important;background:#323741!important;
-  border-color:#8feb8d!important;
+  border-color:#c2c4c8!important;
   box-shadow:0 0 0 4px rgba(197,48,70,.19)!important;
 }
 .trainer-page .trainer-forms-grid>.trainer-card form :is(input,select,textarea):disabled{
@@ -427,7 +427,7 @@
   color:#dbe0e7!important;background:#2d3239!important;border-color:#434c54!important;
 }
 .trainer-page .trainer-directory-tabs button.active{
-  color:#fff!important;background:#34ac6c!important;border-color:#52c085!important;
+  color:#fff!important;background:#56585c!important;border-color:#929498!important;
 }
 .trainer-page .trainer-routine,
 .trainer-page .trainer-routine-summary article,
@@ -462,31 +462,31 @@
 }
 .trainer-page .trainer-member-cell strong{color:#f2f4f5!important;}
 .trainer-page .trainer-pill{
-  color:#e6f0e6!important;background:#2e4e3d!important;border-color:#4d8266!important;
+  color:#e6e8ec!important;background:#313337!important;border-color:#56585c!important;
 }
 .trainer-page .trainer-pill-muted{color:#d7d8de!important;background:#343842!important;border-color:#5b606b!important;}
 .trainer-page .trainer-attendance-page .trainer-attendance-filters {background:#282c33!important;}
 .trainer-page .trainer-classes-page .trainer-class-card:before{
-  background:linear-gradient(90deg,#35ab6c,#70dc87,#c5f6c4)!important;
+  background:linear-gradient(90deg,#56585c,#929498,#e6e8ec)!important;
 }
 .trainer-page .trainer-class-day{
-  background:#2b4a39!important;color:#baf6b9!important;border-color:#4a7f63!important;
+  background:#313337!important;color:#e6e8ec!important;border-color:#56585c!important;
 }
 .trainer-page .trainer-classes-page .trainer-class-progress {background:#353941!important;}
 .trainer-page .trainer-classes-page .trainer-class-progress>span{
-  background:linear-gradient(90deg,#329e64,#82e880)!important;
+  background:linear-gradient(90deg,#56585c,#c2c4c8)!important;
 }
 .trainer-page .trainer-classes-page .trainer-class-attendance{
-  background:#2d4d3c!important;border-color:#538d6e!important;color:#fff!important;
+  background:#313337!important;border-color:#56585c!important;color:#fff!important;
 }
 .trainer-page .trainer-empty,
 .trainer-page .trainer-empty-state{
   color:#d4dbe3!important;border:1px dashed #55515d!important;
   background:radial-gradient(330px 190px at 90% 0%,rgba(168,42,63,.10),transparent),#272b33!important;
 }
-.trainer-page .trainer-empty-art svg{color:#aaf3a9!important;}
+.trainer-page .trainer-empty-art svg{color:#c2c4c8!important;}
 .trainer-page .trainer-empty-actions button {
-  background:#32ad6b!important;border-color:#52b681!important;color:#fff!important;
+  background:#56585c!important;border-color:#56585c!important;color:#fff!important;
 }
 .trainer-page .trainer-empty-actions .trainer-empty-secondary{
   background:#333740!important;border-color:#60646c!important;color:#e7e9ed!important;
@@ -500,7 +500,7 @@
   background:#343942!important;border-color:#5b616a!important;color:#f1f3f5!important;
 }
 .trainer-page .trainer-confirm-submit{
-  color:#fff!important;background:#35b370!important;border-color:#66cf7d!important;
+  color:#fff!important;background:#56585c!important;border-color:#929498!important;
 }
 @media(max-width:1170px){
   .trainer-page .trainer-friendly-shortcuts-grid{grid-template-columns:1fr!important;}
@@ -530,72 +530,72 @@
 
 /* Identidad verde profesional: valores neutros para fondos y tipografía. */
 .trainer-page{
-  --studio-forest:#2f7a53;
-  --studio-deep:#131c18;
-  --studio-mint:#b6e77f;
+  --studio-forest:#313337;
+  --studio-deep:#1d1f23;
+  --studio-mint:#c2c4c8;
 }
-.trainer-page .brand b{color:#c7f19a!important;}
+.trainer-page .brand b{color:#c2c4c8!important;}
 .trainer-page .trainer-eyebrow,.trainer-page .trainer-friendly-eyebrow,
 .trainer-page .trainer-friendly-shortcuts-intro>span{
-  color:#b9e98c!important;
+  color:#c2c4c8!important;
 }
 .trainer-page .trainer-welcome{
- background:radial-gradient(530px 330px at 95% -20%,rgba(145,203,108,.17),transparent 70%),
- linear-gradient(112deg,#1d2d27 0%,#284d39 58%,#35684c 100%)!important;
- border-color:#4c7d5b!important;
+ background:radial-gradient(530px 330px at 95% -20%,rgba(184,185,187,.17),transparent 70%),
+ linear-gradient(112deg,#1d1f23 0%,#313337 58%,#313337 100%)!important;
+ border-color:#56585c!important;
 }
 .trainer-page .trainer-welcome-today{
- background:rgba(16,31,24,.59)!important;border-color:#6d9876!important;
+ background:rgba(16,31,24,.59)!important;border-color:#56585c!important;
 }
 .trainer-page .trainer-today-label,
-.trainer-page .trainer-hero-kicker{color:#cbf3a6!important;}
+.trainer-page .trainer-hero-kicker{color:#c2c4c8!important;}
 .trainer-page .trainer-menu button.active{
- background:linear-gradient(100deg,#286f49,#23563c)!important;
- border-color:#62986d!important;
- box-shadow:inset 4px 0 #beee89,0 8px 20px rgba(13,54,32,.23)!important;
+ background:linear-gradient(100deg,#313337,#313337)!important;
+ border-color:#56585c!important;
+ box-shadow:inset 4px 0 #c2c4c8,0 8px 20px rgba(44,45,47,.23)!important;
 }
 .trainer-page .trainer-primary,
 .trainer-page .trainer-hero-primary,
 .trainer-page .trainer-forms-grid .trainer-form-submit{
- background:linear-gradient(109deg,#337e51,#245b42)!important;
- border-color:#4b9463!important;color:white!important;
+ background:linear-gradient(109deg,#313337,#313337)!important;
+ border-color:#56585c!important;color:white!important;
 }
 .trainer-page .trainer-primary:hover:not(:disabled),
 .trainer-page .trainer-hero-primary:hover:not(:disabled),
 .trainer-page .trainer-forms-grid .trainer-form-submit:hover:not(:disabled){
- background:#1e5539!important;border-color:#8abd78!important;color:white!important;
+ background:#313337!important;border-color:#929498!important;color:white!important;
 }
-.trainer-page .trainer-friendly-guide{border-left-color:#6ca875!important;}
+.trainer-page .trainer-friendly-guide{border-left-color:#929498!important;}
 .trainer-page .trainer-friendly-number{
- background:#2c7550!important;color:white!important;
+ background:#313337!important;color:white!important;
 }
 .trainer-page .trainer-shortcut-icon{
- color:#c6f1a1!important;background:#284737!important;border-color:#4e7b58!important;
+ color:#c2c4c8!important;background:#1d1f23!important;border-color:#56585c!important;
 }
 .trainer-page .trainer-friendly-shortcuts-grid button:hover:not(:disabled){
- background:#2b3c33!important;border-color:#72a57b!important;
+ background:#1d1f23!important;border-color:#929498!important;
 }
-.trainer-page .trainer-friendly-shortcuts-grid button>b{color:#c9f0a4!important;}
+.trainer-page .trainer-friendly-shortcuts-grid button>b{color:#c2c4c8!important;}
 .trainer-page .trainer-workflow-ready .trainer-step-number,
 .trainer-page .trainer-directory-tabs button.active{
- background:#337b53!important;color:#fff!important;border-color:#4a9b67!important;
+ background:#313337!important;color:#fff!important;border-color:#56585c!important;
 }
 .trainer-page .trainer-forms-grid>.trainer-card>.trainer-section-head,
 .trainer-page .trainer-forms-grid>.trainer-card:nth-child(2)>.trainer-section-head{
- background:linear-gradient(110deg,#20382e,#2d6344)!important;
- border-bottom-color:#467f5c!important;
+ background:linear-gradient(110deg,#1d1f23,#313337)!important;
+ border-bottom-color:#56585c!important;
 }
-.trainer-page .trainer-chart-tooltip{border-color:#628d69!important;}
+.trainer-page .trainer-chart-tooltip{border-color:#56585c!important;}
 .trainer-page .trainer-chart-filter:hover:not(:disabled){
- background:#2c4135!important;border-color:#6fa878!important;
+ background:#1d1f23!important;border-color:#929498!important;
 }
 .trainer-page .trainer-class-progress>span{
- background:linear-gradient(90deg,#37724d,#84bf71)!important;
+ background:linear-gradient(90deg,#313337,#929498)!important;
 }
 .trainer-page .trainer-classes-page .trainer-class-card:before{
- background:linear-gradient(90deg,#347b54,#95cd75,#cdeba5)!important;
+ background:linear-gradient(90deg,#313337,#929498,#c2c4c8)!important;
 }
-.trainer-page .trainer-step-status{border-color:#698d6b!important;color:#dcf7c1!important;}
+.trainer-page .trainer-step-status{border-color:#56585c!important;color:#e6e8ec!important;}
 /* El error sigue siendo rojo: no convertirlo en color de éxito. */
 .trainer-page .trainer-alert,.trainer-page .trainer-critical{
  color:#f8d3d5!important;
@@ -610,35 +610,35 @@
 .trainer-page .trainer-que-sigue{
   display:flex;align-items:center;gap:14px;flex-wrap:wrap;
   margin:0 0 19px;padding:15px 19px;
-  color:#eff6f0;background:linear-gradient(112deg,#20372c,#263e32);
-  border:1px solid #426c4d;border-left:4px solid #abd875;
+  color:#e6e8ec;background:linear-gradient(112deg,#1d1f23,#1d1f23);
+  border:1px solid #313337;border-left:4px solid #929498;
   border-radius:15px;
   box-shadow:0 10px 24px rgba(0,0,0,.12);
 }
 .trainer-page .trainer-siguiente-indicador{
   display:grid;place-items:center;flex:none;
-  width:40px;height:40px;border:1px solid #609767;
-  border-radius:12px;background:#2c6043;color:#d8f6c1;
+  width:40px;height:40px;border:1px solid #56585c;
+  border-radius:12px;background:#313337;color:#e6e8ec;
   font-size:19px;font-weight:850;
 }
 .trainer-page .trainer-siguiente-copy{min-width:0;flex:1 1 320px;}
 .trainer-page .trainer-siguiente-copy strong{
-  display:block;color:#f7fbf5;
+  display:block;color:#e6e8ec;
   font-size:14px;font-weight:840;line-height:1.35;
 }
 .trainer-page .trainer-siguiente-copy p{
-  margin:5px 0 0;color:#c7d8cb;font-size:12.5px;line-height:1.55;
+  margin:5px 0 0;color:#c2c4c8;font-size:12.5px;line-height:1.55;
 }
 .trainer-page .trainer-siguiente-link{
   display:inline-flex;align-items:center;justify-content:center;
   min-height:43px;padding:10px 15px;flex:none;
-  color:#173d26;background:#c2ea99;
-  border:1px solid #d0f0b4;border-radius:10px;
+  color:#1d1f23;background:#c2c4c8;
+  border:1px solid #e6e8ec;border-radius:10px;
   text-decoration:none;font-size:13px;font-weight:850;
   transition:background .17s,transform .17s;
 }
 .trainer-page .trainer-siguiente-link:hover{
-  background:#d5f5b4;transform:translateY(-1px);
+  background:#e6e8ec;transform:translateY(-1px);
 }
 .trainer-page .trainer-siguiente-link:focus-visible{
   outline:3px solid #fff!important;outline-offset:3px!important;
@@ -649,4 +649,109 @@
 }
 @media(prefers-reduced-motion:reduce){
  .trainer-page .trainer-siguiente-link{transition:none;transform:none;}
+}
+
+/* Identidad definitiva Mallqui Gym: NEGRO + GRIS PLOMO (sin verde). */
+.trainer-page{
+ --studio-forest:#333842;
+ --studio-deep:#101216;
+ --studio-mint:#d9dce3;
+ --studio-soft:#282c33;
+ --studio-border:#40454e;
+ background:linear-gradient(180deg,#16191e 0%,#0d0f12 100%)!important;
+}
+.trainer-page .brand b,
+.trainer-page .trainer-eyebrow,
+.trainer-page .trainer-friendly-eyebrow,
+.trainer-page .trainer-friendly-shortcuts-intro>span{
+ color:#dce0e6!important;
+}
+.trainer-page .trainer-menu button.active{
+ background:linear-gradient(110deg,#535963,#333842)!important;
+ border-color:#7c838e!important;
+ box-shadow:inset 4px 0 #edf0f4,0 9px 24px #080a0f66!important;
+}
+.trainer-page .trainer-welcome{
+ background:linear-gradient(117deg,#242830,#353a43 66%,#484d57)!important;
+ border-color:#575d67!important;
+}
+.trainer-page .trainer-welcome-today{
+ background:#1c2026c9!important;
+ border-color:#565c66!important;
+}
+.trainer-page .trainer-today-label,
+.trainer-page .trainer-hero-kicker{color:#e5e8ef!important;}
+.trainer-page .trainer-primary,
+.trainer-page .trainer-hero-primary,
+.trainer-page .trainer-forms-grid .trainer-form-submit{
+ color:#fff!important;
+ background:linear-gradient(110deg,#565c67,#363b45)!important;
+ border-color:#6e7581!important;
+}
+.trainer-page .trainer-primary:hover:not(:disabled),
+.trainer-page .trainer-hero-primary:hover:not(:disabled),
+.trainer-page .trainer-forms-grid .trainer-form-submit:hover:not(:disabled){
+ background:#292e38!important;
+ border-color:#a4aab4!important;
+}
+.trainer-page .trainer-friendly-guide{border-left-color:#9da3ae!important;}
+.trainer-page .trainer-friendly-number{
+ background:#5c626d!important;color:#fff!important;
+}
+.trainer-page .trainer-shortcut-icon{
+ background:#383d47!important;color:#eceef2!important;
+ border-color:#606670!important;
+}
+.trainer-page .trainer-friendly-shortcuts-grid button:hover:not(:disabled){
+ background:#343943!important;border-color:#868d98!important;
+}
+.trainer-page .trainer-friendly-shortcuts-grid button>b{color:#e5e8ec!important;}
+.trainer-page .trainer-workflow-ready .trainer-step-number,
+.trainer-page .trainer-directory-tabs button.active{
+ background:#5b616b!important;
+ color:#fff!important;
+ border-color:#848b95!important;
+}
+.trainer-page .trainer-forms-grid>.trainer-card>.trainer-section-head,
+.trainer-page .trainer-forms-grid>.trainer-card:nth-child(2)>.trainer-section-head{
+ background:linear-gradient(112deg,#272c33,#454b55)!important;
+ border-bottom-color:#636b76!important;
+}
+.trainer-page .trainer-chart-tooltip{border-color:#777f8c!important;}
+.trainer-page .trainer-chart-filter:hover:not(:disabled){
+ background:#373d46!important;border-color:#757d88!important;
+}
+.trainer-page .trainer-class-progress>span{
+ background:linear-gradient(90deg,#757c86,#c2c7d0)!important;
+}
+.trainer-page .trainer-classes-page .trainer-class-card:before{
+ background:linear-gradient(90deg,#555c68,#9fa6b1,#dee1e7)!important;
+}
+.trainer-page .trainer-step-status{
+ border-color:#7c8490!important;color:#e8ebf0!important;
+}
+.trainer-page .trainer-que-sigue{
+ background:linear-gradient(112deg,#252a31,#323741)!important;
+ border-color:#515761!important;
+ border-left:4px solid #9da4ae!important;
+ color:#f3f4f6!important;
+}
+.trainer-page .trainer-siguiente-indicador{
+ background:#454b54!important;border-color:#79818c!important;color:#fff!important;
+}
+.trainer-page .trainer-siguiente-copy p{color:#c0c6d0!important;}
+.trainer-page .trainer-siguiente-link{
+ background:#dce0e7!important;color:#252a32!important;
+ border-color:#f0f1f4!important;
+}
+.trainer-page .trainer-siguiente-link:hover{
+ background:#f1f2f5!important;
+}
+.trainer-page :is(button,input,select,textarea):focus-visible{
+ outline:3px solid #b5bbc6!important;outline-offset:2px!important;
+}
+/* Sólo los mensajes de error conservan el rojo de advertencia. */
+.trainer-page .trainer-alert,.trainer-page .trainer-critical{
+ background:#3c2429!important;border-color:#af5966!important;
+ color:#f8d3d5!important;
 }
