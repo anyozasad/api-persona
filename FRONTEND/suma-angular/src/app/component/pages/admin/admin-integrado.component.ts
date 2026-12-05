@@ -90,7 +90,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
           <button type="button" (click)="cerrarMenusMantis()" aria-label="Cerrar perfil">×</button>
         </div>
         <p class="mg-mantis-dropdown-subtitle">{{auth.usuario?.nombre_usuario || 'Administrador'}} · Administrador</p>
-        <button type="button" (click)="irAAccesoRapido('configuracion')">⚙ Configuración y contraseña</button>
+        <button type="button" (click)="irAAccesoRapido('configuracion')">⚙ Ajustes y contraseña</button>
         <button type="button" (click)="irAAccesoRapido('auditoria')">▤ Historial de actividad</button>
         <button type="button" (click)="cerrarMenusMantis(); cerrarSesion()">↪ Cerrar sesión</button>
       </div>
@@ -204,7 +204,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
       </div>
       <section class="mg-focus-taskbar" *ngIf="areaActualAdmin as area" [attr.aria-label]="'Acciones de '+area.nombre">
         <div class="mg-focus-taskbar-intro">
-          <span>Estás en <strong>{{area.nombre}}</strong></span>
+          <span>Área actual: <strong>{{area.nombre}}</strong></span>
           <p class="mg-tarea-ayuda"><strong>Qué hacer:</strong> {{guiaTareaAdmin}}</p>
           <span class="mg-area-status" *ngIf="['configuracion','caja','gastos','inventario','productos','kardex'].includes(seccion)">{{estadoModuloActual}}</span>
         </div>
@@ -215,8 +215,17 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
             [attr.title]="tarea.nombre + ': ' + (guiasTareasAdmin[tarea.id] || area.ayuda)"
             (click)="cambiarSegcion(tarea.id)">{{tarea.nombre}}</button>
         </nav>
+        <aside class="mg-accion-principal" *ngIf="ayudasBotonesActuales.length"
+          aria-label="Explicación del botón principal">
+          <span class="mg-accion-principal-num">1</span>
+          <div>
+            <small>BOTÓN QUE DEBES CONOCER EN ESTA PANTALLA</small>
+            <strong>{{ayudasBotonesActuales[0].nombre}}</strong>
+            <p>{{ayudasBotonesActuales[0].descripcion}}</p>
+          </div>
+        </aside>
         <details class="mg-button-guide" *ngIf="ayudasBotonesActuales.length">
-          <summary>¿Qué hace cada botón de esta pantalla?</summary>
+          <summary>Ver explicación de los demás botones</summary>
           <div class="mg-button-guide-list">
             <div *ngFor="let ayuda of ayudasBotonesActuales">
               <strong>{{ayuda.nombre}}</strong>
@@ -334,7 +343,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
               <button type="button" class="mg-first-step" (click)="cambiarSegcion('membresias')"
                 aria-label="Paso 2: abrir Membresías para asignar un plan al socio">
                 <span class="mg-first-step-num">02</span>
-                <span class="mg-first-step-info"><strong>Asignar membresía</strong><small>Elegir el socio y su plan.</small></span>
+                <span class="mg-first-step-info"><strong>Membresía y pago</strong><small>Seleccionar el plan, revisar y confirmar.</small></span>
                 <span class="mg-first-step-go" aria-hidden="true">→</span>
               </button>
               <button type="button" class="mg-first-step" (click)="cambiarSegcion('reservas')"
@@ -1263,7 +1272,8 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
                   <button type="button" class="admin-primary"
                     [disabled]="planesCargando || !!planesError || !membresiaForm.id_membresia || !planesOfertaPrincipal.length"
                     (click)="pasoMembresia=3">Siguiente: confirmar →</button>
-                  <button type="button" class="admin-secondary" (click)="cambiarSegcion('planes')">Revisar planes</button>
+                  <button *ngIf="!planesOfertaPrincipal.length || !!planesError" type="button" class="admin-secondary"
+                    (click)="cambiarSegcion('planes')">Configurar planes disponibles</button>
                 </div>
               </section>
               <section class="mg-wizard-screen" *ngIf="pasoMembresia===3">
