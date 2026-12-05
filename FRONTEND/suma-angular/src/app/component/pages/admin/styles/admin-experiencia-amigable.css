@@ -349,3 +349,91 @@
  background:#1c5b3d!important;color:#fff!important;border-color:#1c5b3d!important;
 }
 .admin-shell.admin-home-redesign .audit-status.error{color:#922f2f!important;}
+
+/* Historial: búsqueda simple visible, términos técnicos ocultos salvo que se necesiten. */
+.admin-shell.admin-home-redesign .mg-historial-filtros-simples {
+  display:grid!important;
+  grid-template-columns:minmax(210px,2fr) repeat(3,minmax(135px,1fr))!important;
+  gap:12px!important;
+  align-items:end!important;
+}
+.admin-shell.admin-home-redesign .mg-historial-filtros-simples .audit-search-field {
+  grid-column:1 / 2!important;
+}
+.admin-shell.admin-home-redesign .mg-historial-filtros-simples .audit-filter-actions{
+  grid-column:1 / -1!important;
+  justify-content:flex-start!important;
+  flex-wrap:wrap;
+}
+.admin-shell.admin-home-redesign .mg-historial-filtros-avanzados {
+  grid-column:1/-1;
+  border:1px solid #dce6de;
+  border-radius:11px;
+  background:#f8fbf8;
+  overflow:hidden;
+}
+.admin-shell.admin-home-redesign .mg-historial-filtros-avanzados summary {
+  cursor:pointer;
+  padding:13px 15px;
+  min-height:44px;
+  font-size:13px;
+  font-weight:750;
+  color:#2c6346;
+}
+.admin-shell.admin-home-redesign .mg-historial-filtros-avanzados summary:hover{
+  background:#edf6ed;
+}
+.admin-shell.admin-home-redesign .mg-historial-filtros-avanzados-campos{
+  display:grid;
+  grid-template-columns:minmax(150px,.75fr) minmax(230px,1.5fr);
+  gap:12px;
+  padding:0 15px 15px;
+}
+.admin-shell.admin-home-redesign .mg-historial-filtros-avanzados-campos label{
+  min-width:0;
+  display:grid;
+  gap:7px;
+  color:#405b4b;
+  font-size:12px;
+}
+.admin-shell.admin-home-redesign .mg-historial-filtros-avanzados-campos input,
+.admin-shell.admin-home-redesign .mg-historial-filtros-avanzados-campos select{
+  min-height:43px;
+  min-width:0;
+  border:1px solid #becfc3;
+  border-radius:9px;
+  background:white;
+  padding:9px 12px;
+  color:#253b2b;
+}
+.admin-shell.admin-home-redesign .audit-detail-btn{
+  min-height:40px!important;
+  border-radius:10px!important;
+  font-weight:760!important;
+  background:#e8f4e7!important;
+  color:#205e42!important;
+  border:1px solid #b8d6b9!important;
+}
+.admin-shell.admin-home-redesign .audit-detail-btn:hover{
+  background:#d9eddb!important;
+  border-color:#7da883!important;
+}
+@media(max-width:1080px){
+  .admin-shell.admin-home-redesign .mg-historial-filtros-simples {
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+  .admin-shell.admin-home-redesign .mg-historial-filtros-simples .audit-search-field{
+    grid-column:1/-1!important;
+  }
+}
+@media(max-width:650px){
+  .admin-shell.admin-home-redesign .mg-historial-filtros-simples {
+    grid-template-columns:1fr!important;
+  }
+  .admin-shell.admin-home-redesign .mg-historial-filtros-simples .audit-search-field{
+    grid-column:1!important;
+  }
+  .admin-shell.admin-home-redesign .mg-historial-filtros-avanzados-campos{
+    grid-template-columns:1fr!important;
+  }
+}
