@@ -1247,6 +1247,9 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
                     <option *ngFor="let c of clientes" [ngValue]="c.id_cliente">{{nombreCliente(c)}}</option>
                   </select>
                 </label>
+                <p *ngIf="!membresiaForm.id_cliente" class="mg-boton-bloqueado-explicacion" role="status">
+                  Selecciona un socio para activar «Siguiente».
+                </p>
                 <div class="mg-wizard-actions">
                   <button type="button" class="admin-primary" [disabled]="!membresiaForm.id_cliente"
                     (click)="pasoMembresia=2">Siguiente: elegir plan →</button>
@@ -1267,6 +1270,10 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
                 <p *ngIf="planesCargando" role="status">Consultando tarifas en MySQL...</p>
                 <p *ngIf="!planesCargando && planesError" role="alert">{{planesError}}</p>
                 <p *ngIf="!planesCargando && !planesError && !planesOfertaPrincipal.length" role="status">Todavía no hay tarifas disponibles. Revisa los planes.</p>
+                <p *ngIf="!planesCargando && !planesError && !membresiaForm.id_membresia && planesOfertaPrincipal.length"
+                  class="mg-boton-bloqueado-explicacion" role="status">
+                  Elige un plan para activar «Siguiente: confirmar».
+                </p>
                 <div class="mg-wizard-actions">
                   <button type="button" class="admin-secondary" (click)="pasoMembresia=1">← Anterior</button>
                   <button type="button" class="admin-primary"
@@ -1297,9 +1304,14 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
                   </label>
                 </div>
                 <div class="mg-wizard-attention" *ngIf="membresiaForm.metodo_pago==='Efectivo' && !caja?.caja_abierta">
-                  <strong>Antes del cobro en efectivo debes abrir Caja.</strong>
+                  <strong>Para activar «Confirmar membresía y pago» primero abre Caja.</strong>
+                  <p>No se realizará ningún cobro hasta que pulses el botón de confirmación.</p>
                   <button type="button" class="admin-secondary" (click)="cambiarSegcion('caja')">Ir a Caja →</button>
                 </div>
+                <p *ngIf="membresiaForm.metodo_pago!=='Efectivo' && !membresiaForm.numero_operacion?.trim()"
+                  class="mg-boton-bloqueado-explicacion" role="status">
+                  Escribe el número de operación de {{membresiaForm.metodo_pago}} para activar la confirmación.
+                </p>
                 <div class="mg-wizard-actions">
                   <button type="button" class="admin-secondary" [disabled]="membresiaGuardando" (click)="pasoMembresia=2">← Anterior</button>
                   <button type="submit" class="admin-primary"
