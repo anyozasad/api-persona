@@ -605,3 +605,48 @@
 .trainer-page .trainer-alert button,.trainer-page .trainer-critical button{
  background:#e8d5d7!important;color:#6b1e2a!important;
 }
+
+/* Rutinas: guía contextual accionable, evita que el entrenador se pierda después de guardar. */
+.trainer-page .trainer-que-sigue{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  margin:0 0 19px;padding:15px 19px;
+  color:#eff6f0;background:linear-gradient(112deg,#20372c,#263e32);
+  border:1px solid #426c4d;border-left:4px solid #abd875;
+  border-radius:15px;
+  box-shadow:0 10px 24px rgba(0,0,0,.12);
+}
+.trainer-page .trainer-siguiente-indicador{
+  display:grid;place-items:center;flex:none;
+  width:40px;height:40px;border:1px solid #609767;
+  border-radius:12px;background:#2c6043;color:#d8f6c1;
+  font-size:19px;font-weight:850;
+}
+.trainer-page .trainer-siguiente-copy{min-width:0;flex:1 1 320px;}
+.trainer-page .trainer-siguiente-copy strong{
+  display:block;color:#f7fbf5;
+  font-size:14px;font-weight:840;line-height:1.35;
+}
+.trainer-page .trainer-siguiente-copy p{
+  margin:5px 0 0;color:#c7d8cb;font-size:12.5px;line-height:1.55;
+}
+.trainer-page .trainer-siguiente-link{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:43px;padding:10px 15px;flex:none;
+  color:#173d26;background:#c2ea99;
+  border:1px solid #d0f0b4;border-radius:10px;
+  text-decoration:none;font-size:13px;font-weight:850;
+  transition:background .17s,transform .17s;
+}
+.trainer-page .trainer-siguiente-link:hover{
+  background:#d5f5b4;transform:translateY(-1px);
+}
+.trainer-page .trainer-siguiente-link:focus-visible{
+  outline:3px solid #fff!important;outline-offset:3px!important;
+}
+@media(max-width:650px){
+ .trainer-page .trainer-que-sigue{align-items:flex-start;padding:13px;}
+ .trainer-page .trainer-siguiente-link{width:100%;flex-basis:100%;}
+}
+@media(prefers-reduced-motion:reduce){
+ .trainer-page .trainer-siguiente-link{transition:none;transform:none;}
+}
