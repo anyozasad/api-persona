@@ -5,7 +5,7 @@ import { Router } from '@angular/router';
 import { AuthService } from '../../../auth.service';
 import { GymApiService } from '../../../core/services/gym-api.service';
 
-type TipoConfirmacionEntrenador = 'activar' | 'finalizar' | 'eliminar-ejercicio' | 'asistencia' | 'salir' | 'nueva-rutina' | 'preparar-socio';
+type TipoConfirmacionEntrenador = 'activar' | 'finalizar' | 'eliminar-ejercicio' | 'asistencia' | 'salir' | 'nueva-rutina' | 'preparar-socio' | 'seleccionar-rutina';
 interface ConfirmacionEntrenador {
   tipo: TipoConfirmacionEntrenador;
   id: number;
@@ -442,6 +442,35 @@ export class EntrenadorPanelComponent implements OnInit {
       this.error = 'Esta rutina ya no se puede editar. Actualiza el historial y elige un borrador.';
       return;
     }
+    const mismaRutina=Number(this.detalleForm.id_rutina||0)===id;
+    if(mismaRutina && this.seccion==='rutinas'){
+      this.enfocarPasoEjercicio();
+      return;
+    }
+    const hayEdicion=this.rutinaEditandoId>0 || this.detalleEditandoId>0
+      || !!String(this.rutinaForm.nombre_rutina||'').trim()
+      || !!String(this.rutinaForm.descripcion||'').trim()
+      || !!String(this.detalleForm.ejercicio||'').trim();
+    if(hayEdicion){
+      this.confirmacion={
+        tipo:'seleccionar-rutina',id,
+        titulo:'¿Abrir otra rutina?',
+        detalle:'Hay cambios sin guardar en el formulario. Si continúas, esos campos se reemplazarán por la rutina seleccionada. Las rutinas guardadas no se borrarán.',
+        boton:'Sí, abrir rutina'
+      };
+      return;
+    }
+    this.ejecutarSeleccionarRutinaParaEjercicios(id);
+  }
+
+  private ejecutarSeleccionarRutinaParaEjercicios(id:number):void {
+    const propia=this.rutinas.find(r=>Number(r.id_rutina)===id &&
+      Number(r.id_entrenador)===Number(this.resumen?.entrenador?.id_entrenador) &&
+      r.estado!=='Finalizado');
+    if(!propia){
+      this.error='Esta rutina ya no está disponible. Actualiza el listado y vuelve a elegir.';
+      return;
+    }
     this.cancelarEdicionEjercicio(id);
     this.filtroEstadoRutinas='Todas';
     this.cambiar('rutinas');
@@ -618,6 +647,7 @@ export class EntrenadorPanelComponent implements OnInit {
       case 'salir': this.ejecutarCerrarSesion(); break;
       case 'nueva-rutina': this.abrirRutinasEnBlanco(); break;
       case 'preparar-socio': this.ejecutarPrepararRutinaSocio(solicitud.id); break;
+      case 'seleccionar-rutina': this.ejecutarSeleccionarRutinaParaEjercicios(solicitud.id); break;
     }
   }
 
