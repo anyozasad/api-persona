@@ -5,7 +5,7 @@ import { Router } from '@angular/router';
 import { AuthService } from '../../../auth.service';
 import { GymApiService } from '../../../core/services/gym-api.service';
 
-type TipoConfirmacionEntrenador = 'activar' | 'finalizar' | 'eliminar-ejercicio' | 'asistencia' | 'salir' | 'nueva-rutina';
+type TipoConfirmacionEntrenador = 'activar' | 'finalizar' | 'eliminar-ejercicio' | 'asistencia' | 'salir' | 'nueva-rutina' | 'preparar-socio';
 interface ConfirmacionEntrenador {
   tipo: TipoConfirmacionEntrenador;
   id: number;
@@ -477,19 +477,39 @@ export class EntrenadorPanelComponent implements OnInit {
   }
 
   prepararRutinaSocio(socio: any): void {
-    if (!this.validarGestionRutinas()) return;
+    if (!this.validarGestionRutinas() || this.confirmacion || this.guardandoRutina || this.guardandoEjercicio) return;
     const id=Number(socio?.id_cliente||0);
     if (!this.clientes.some(c=>Number(c.id_cliente)===id)) {
       this.error='Selecciona un socio activo de la lista.';
       return;
     }
-    // «Preparar» siempre inicia una nueva rutina: nunca cambia a otro socio
-    // una rutina que se estuviera editando.
+    const camposPendientes=this.rutinaEditandoId>0 || this.detalleEditandoId>0
+      || !!Number(this.rutinaForm.id_cliente)
+      || !!String(this.rutinaForm.nombre_rutina||'').trim()
+      || !!String(this.rutinaForm.objetivo||'').trim()
+      || !!String(this.rutinaForm.descripcion||'').trim()
+      || !!String(this.detalleForm.ejercicio||'').trim();
+    if(camposPendientes){
+      this.confirmacion={
+        tipo:'preparar-socio',id,
+        titulo:'¿Preparar una rutina para otro socio?',
+        detalle:'Hay datos de una rutina sin guardar en el formulario. Si continúas, se limpiarán esos campos; las rutinas guardadas permanecerán intactas.',
+        boton:'Sí, preparar rutina'
+      };
+      return;
+    }
+    this.ejecutarPrepararRutinaSocio(id);
+  }
+
+  private ejecutarPrepararRutinaSocio(id:number):void {
+    if(!this.clientes.some(c=>Number(c.id_cliente)===id)){
+      this.error='El socio ya no aparece en la lista. Actualiza los datos antes de preparar su rutina.';
+      return;
+    }
+    // Mantener un único formulario: no crear rutinas automáticamente.
     this.cancelarEdicionRutina();
     this.cancelarEdicionEjercicio();
     this.rutinaForm.id_cliente=id;
-    // No copiar nombre, objetivo ni indicaciones de la solicitud.
-    // Solo conservar el socio elegido al pulsar «Atender».
     this.cambiar('rutinas');
     this.enfocarPasoRutina();
   }
@@ -597,6 +617,7 @@ export class EntrenadorPanelComponent implements OnInit {
       case 'asistencia': if (solicitud.estado) this.ejecutarAsistencia(solicitud.id, solicitud.estado); break;
       case 'salir': this.ejecutarCerrarSesion(); break;
       case 'nueva-rutina': this.abrirRutinasEnBlanco(); break;
+      case 'preparar-socio': this.ejecutarPrepararRutinaSocio(solicitud.id); break;
     }
   }
 
