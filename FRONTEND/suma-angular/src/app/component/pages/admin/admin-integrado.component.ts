@@ -957,11 +957,11 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
           <article class="clients-v3-card">
             <div class="clients-v3-toolbar">
               <div class="clients-v3-search">
-                <span>⌕</span>
+                <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></span>
                 <input
                   [(ngModel)]="clientesBusqueda"
                   (ngModelChange)="clientesPagina=1"
-                  placeholder="Buscar por DNI, nombre, correo o teléfono">
+                  placeholder="Buscar socio por DNI, nombre o correo" aria-label="Buscar socios por nombre, DNI o correo">
               </div>
 
               <select
@@ -1023,7 +1023,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
                     <td colspan="5">
                       <div class="clients-v3-empty">
                         <span>⌕</span>
-                        <b>No encontramos clientes</b>
+                        <b>No encontramos socios</b>
                         <p>Prueba otra búsqueda o registra un nuevo miembro.</p>
                         <button type="button" (click)="nuevoCliente()">＋ Registrar socio</button>
                       </div>
@@ -1034,7 +1034,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
             </div>
 
             <footer class="clients-v3-footer">
-              <span>Mostrando {{clientesPaginados.length}} de {{clientesFiltrados.length}} clientes</span>
+              <span>Mostrando {{clientesPaginados.length}} de {{clientesFiltrados.length}} socios</span>
               <div *ngIf="clientesPaginasTotal>1">
                 <button type="button" [disabled]="clientesPagina<=1" (click)="clientesPagina=clientesPagina-1">←</button>
                 <b>{{clientesPagina}} / {{clientesPaginasTotal}}</b>
