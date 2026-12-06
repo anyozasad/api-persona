@@ -199,6 +199,18 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
         </button>
       </div>
       <section class="mg-focus-taskbar mg-compact-modules" *ngIf="areaActualAdmin as area" [attr.aria-label]="'Módulos de '+area.nombre">
+        <div class="mg-area-banner">
+          <div class="mg-area-banner-copy">
+            <span class="mg-area-banner-overline">MALLQUI GYM <span aria-hidden="true">/</span> {{area.nombre}}</span>
+            <h2>{{tituloActual}}</h2>
+            <p>{{subtituloActual}}</p>
+          </div>
+          <span class="mg-area-banner-symbol" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+              <path [attr.d]="iconoSeccionAdmin[area.id]"/>
+            </svg>
+          </span>
+        </div>
         <nav class="mg-focus-task-tabs" [attr.aria-label]="'Elegir tarea en '+area.nombre">
           <button type="button" *ngFor="let tarea of area.opciones"
             [class.active]="seccion===tarea.id"
@@ -229,7 +241,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
             <div>
               <span class="mg-efsrt-eyebrow">MALLQUI GYM · ADMINISTRACIÓN</span>
               <h2>Panel principal</h2>
-              <p>Administra los socios, sus membresías y reservas desde las áreas del menú. Empieza con la guía de abajo si es tu primera vez.</p>
+              <p>Administra los socios, sus membresías y reservas desde las áreas del menú. Accede a las funciones del gimnasio y consulta los resultados en tiempo real.</p>
             </div>
             <div class="mg-efsrt-hero-aside" *ngIf="sistemaSincronizado">
               <span class="mg-efsrt-connection">● Sistema conectado</span>
@@ -285,18 +297,19 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
           <section class="mg-first-steps mg-home-shortcuts" aria-label="Accesos rápidos">
             <div class="mg-first-steps-heading">
               <h3>Accesos rápidos</h3>
+              <span class="mg-home-shortcuts-kicker">ÁREAS DE TRABAJO</span>
             </div>
             <div class="mg-first-steps-grid">
               <button type="button" class="mg-first-step" (click)="cambiarSegcion('clientes')" aria-label="Abrir Socios">
-                <span class="mg-first-step-info"><strong>Socios</strong><small>Consultar y registrar</small></span>
+                <span class="mg-first-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-1.5A6.5 6.5 0 0 1 9 12a6.5 6.5 0 0 1 6.5 6.5V20M18 9a3 3 0 0 1 0 6M18 15.5a4 4 0 0 1 3.5 4V20"/></svg></span><span class="mg-first-step-info"><strong>Socios</strong><small>Consultar y registrar</small></span>
                 <span class="mg-first-step-go" aria-hidden="true">→</span>
               </button>
               <button type="button" class="mg-first-step" (click)="cambiarSegcion('membresias')" aria-label="Abrir Membresías">
-                <span class="mg-first-step-info"><strong>Membresías</strong><small>Planes y pagos</small></span>
+                <span class="mg-first-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M7 15h4M15 15h2"/></svg></span><span class="mg-first-step-info"><strong>Membresías</strong><small>Planes y pagos</small></span>
                 <span class="mg-first-step-go" aria-hidden="true">→</span>
               </button>
               <button type="button" class="mg-first-step" (click)="cambiarSegcion('reservas')" aria-label="Abrir Reservas">
-                <span class="mg-first-step-info"><strong>Reservas</strong><small>Clases y horarios</small></span>
+                <span class="mg-first-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 15l2.5 2.5L16 12"/></svg></span><span class="mg-first-step-info"><strong>Reservas</strong><small>Clases y horarios</small></span>
                 <span class="mg-first-step-go" aria-hidden="true">→</span>
               </button>
             </div>
