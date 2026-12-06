@@ -2,10 +2,10 @@
   <aside class="trainer-sidebar" aria-label="Navegación del entrenador">
     <button type="button" class="brand" aria-label="Ir al inicio de mi panel de entrenador" title="Inicio del entrenador" (click)="cambiar('resumen')">
       <img src="assets/mallqui-logo.svg" alt="Mallqui Gym">
-      <span><b>ENTRENADOR</b><small>Mi espacio de trabajo</small></span>
+      <span><b>Mallqui Gym</b><small>Panel del entrenador</small></span>
     </button>
 
-    <span class="trainer-nav-label">FUNCIONES PRINCIPALES</span>
+    <span class="trainer-nav-label">NAVEGACIÓN PRINCIPAL</span>
     <nav class="trainer-menu" aria-label="Mis herramientas">
       <button type="button" [class.active]="seccion==='resumen'" [attr.aria-current]="seccion==='resumen' ? 'page' : null" (click)="cambiar('resumen')">
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg> Inicio
@@ -25,7 +25,7 @@
     </nav>
 
     <div class="trainer-sidebar-bottom">
-      <div class="trainer-sidebar-identity"><span class="trainer-identity-avatar" aria-hidden="true">MG</span><span><b>Cuenta de entrenador</b><small>Acceso a tus socios y clases</small></span></div>
+      <div class="trainer-sidebar-identity"><span class="trainer-identity-avatar" aria-hidden="true">MG</span><span><b>{{nombreEntrenador}}</b><small>Cuenta de entrenador</small></span></div>
       <button type="button" class="logout" [disabled]="cerrandoSesion || cargando || guardandoRutina || guardandoEjercicio || !!actualizandoReservaId" (click)="cerrarSesion()">
         <span aria-hidden="true">↪</span> {{cerrandoSesion ? 'Cerrando sesión...' : 'Cerrar sesión'}}
       </button>
@@ -37,7 +37,7 @@
       <div>
         <span class="trainer-eyebrow">MALLQUI GYM <span aria-hidden="true">/</span> ENTRENADOR</span>
         <h1>{{seccion==='resumen' ? 'Mi panel' : seccion==='clientes' ? 'Socios disponibles' : seccion==='rutinas' ? 'Rutinas' : seccion==='clases' ? 'Mis clases' : 'Control de asistencia'}}</h1>
-        <p>Tu espacio profesional de trabajo <span aria-hidden="true">·</span> {{nombreEntrenador}}</p>
+        <p>{{nombreEntrenador}} <span aria-hidden="true">·</span> Gestión de socios, rutinas y clases</p>
       </div>
       <div class="trainer-toolbar">
         <span *ngIf="ultimaActualizacion && !erroresModulos.length" class="trainer-last-sync" role="status"><span class="trainer-sync-dot" aria-hidden="true"></span> Datos actualizados {{ultimaActualizacion}}</span>
