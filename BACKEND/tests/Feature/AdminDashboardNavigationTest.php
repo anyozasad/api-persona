@@ -101,16 +101,18 @@ class AdminDashboardNavigationTest extends TestCase
         );
     }
 
-    public function test_el_dashboard_conserva_la_paleta_anterior(): void
+    public function test_el_dashboard_usa_identidad_negra_y_plomo_en_ambas_areas(): void
     {
-        $paleta = (string) file_get_contents(base_path('../FRONTEND/suma-angular/src/app/component/pages/admin/styles/admin-mallqui-original-palette.css'));
         $panel = (string) file_get_contents(base_path('../FRONTEND/suma-angular/src/app/component/pages/admin/admin-integrado.component.ts'));
+        $adminCss = (string) file_get_contents(base_path('../FRONTEND/suma-angular/src/app/component/pages/admin/styles/admin-carbon-premium.css'));
+        $trainer = (string) file_get_contents(base_path('../FRONTEND/suma-angular/src/app/component/pages/panel-entrenador/entrenador-panel.component.ts'));
+        $trainerCss = (string) file_get_contents(base_path('../FRONTEND/suma-angular/src/app/component/pages/panel-entrenador/entrenador-carbon-premium.css'));
 
-        $this->assertStringContainsString('--mg-mantis-accent:#a6d842;', $paleta);
-        $this->assertStringContainsString("acentoDashboard: 'coral'|'azul'|'verde' = 'verde';", $panel);
-        $this->assertStringContainsString("this.guardarAparienciaMantis('color','verde');", $panel);
-        $this->assertStringNotContainsString("'./styles/admin-paleta-portada.css'", $panel);
-        $this->assertStringContainsString("mallqui_paleta_verde_restaurada_20261123", $panel);
+        $this->assertStringContainsString("acentoDashboard: 'plomo' = 'plomo';", $panel);
+        $this->assertStringContainsString("'./styles/admin-carbon-premium.css'", $panel);
+        $this->assertStringContainsString("background:#161b23!important;", $adminCss);
+        $this->assertStringContainsString("'./entrenador-carbon-premium.css'", $trainer);
+        $this->assertStringContainsString("background:#242b34!important;", $trainerCss);
     }
 
 }
