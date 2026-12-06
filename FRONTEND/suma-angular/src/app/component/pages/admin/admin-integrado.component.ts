@@ -1574,9 +1574,10 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
                   <option *ngFor="let c of clientes" [ngValue]="c.id_cliente">{{nombreCliente(c)}}</option>
                 </select>
               </label>
+              <p *ngIf="!asistenciaCliente" class="mg-boton-bloqueado-explicacion" role="status">Selecciona primero un socio para registrar su entrada o salida.</p>
               <div class="form-row">
-                <button class="admin-primary" type="button" (click)="registrarEntrada()">Registrar entrada</button>
-                <button class="admin-secondary" type="button" (click)="registrarSalida()">Registrar salida</button>
+                <button class="admin-primary" type="button" (click)="registrarEntrada()" [disabled]="!asistenciaCliente || asistenciaGuardando">{{asistenciaGuardando ? 'Guardando...' : 'Registrar entrada'}}</button>
+                <button class="admin-secondary" type="button" (click)="registrarSalida()" [disabled]="!asistenciaCliente || asistenciaGuardando">Registrar salida</button>
               </div>
             </form>
           </article>
@@ -1664,7 +1665,10 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
               <div class="form-row"><label>Precio compra<input type="number" step="0.01" min="0.01" [(ngModel)]="compraForm.precio_compra" name="coprecio"></label><button class="admin-secondary" type="button" (click)="agregarItemCompra()">+ Agregar producto</button></div>
               <div class="table-wrap" *ngIf="compraItems.length"><table class="management-table"><thead><tr><th>Producto</th><th>Cant.</th><th>Precio</th><th>Subtotal</th><th></th></tr></thead><tbody><tr *ngFor="let i of compraItems;let ix=index"><td>{{nombreProducto(i.id_producto)}}</td><td>{{i.cantidad}}</td><td>S/ {{i.precio_compra}}</td><td>S/ {{i.cantidad*i.precio_compra | number:'1.2-2'}}</td><td><button class="table-danger" type="button" title="Quitar de esta compra, sin borrar el producto del inventario" (click)="quitarItemCompra(ix)">Quitar de compra</button></td></tr></tbody></table></div>
               <div class="form-row"><label>Comprobante<select [(ngModel)]="compraForm.tipo_comprobante" name="cotipo"><option>Factura</option><option>Boleta</option></select></label><label>Número<input [(ngModel)]="compraForm.numero_comprobante" name="conumero" required></label></div>
-              <button class="admin-primary" type="submit">Registrar compra ({{compraItems.length}} productos)</button>
+              <p *ngIf="!compraItems.length || !compraForm.id_proveedor || !compraForm.numero_comprobante?.trim()" class="mg-boton-bloqueado-explicacion" role="status">
+                 {{!compraForm.id_proveedor ? 'Selecciona primero un proveedor.' : !compraItems.length ? 'Agrega un producto antes de registrar la compra.' : 'Escribe el número del comprobante para finalizar.'}}
+               </p>
+               <button class="admin-primary" type="submit" [disabled]="compraGuardando || !compraForm.id_proveedor || !compraItems.length || !compraForm.numero_comprobante?.trim()">{{compraGuardando ? 'Guardando compra...' : 'Registrar compra (' + compraItems.length + ' productos)'}}</button>
             </form>
           </article>
           <article class="admin-list-card wide-card"><div class="management-heading"><div><h2>Compras</h2><p>{{compras.length}} registros.</p></div></div>
@@ -7045,8 +7049,24 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       }
     });
   }
-  registrarEntrada(){ if(!this.asistenciaCliente){this.error='Selecciona un cliente.';return;} this.api.registrarEntrada(this.asistenciaCliente).subscribe({next:r=>{this.ok(r.mensaje||'Entrada registrada');this.cargarAsistencias();this.cargarDashboard();},error:e=>this.mostrarError(e)}); }
-  registrarSalida(){ if(!this.asistenciaCliente){this.error='Selecciona un cliente.';return;} this.api.registrarSalida(this.asistenciaCliente).subscribe({next:r=>{this.ok(r.mensaje||'Salida registrada');this.cargarAsistencias();this.cargarDashboard();},error:e=>this.mostrarError(e)}); }
+  registrarEntrada(){
+    if(this.asistenciaGuardando)return;
+    if(!this.asistenciaCliente){this.error='Selecciona un socio para registrar su entrada.';return;}
+    this.asistenciaGuardando=true;
+    this.api.registrarEntrada(this.asistenciaCliente).subscribe({
+      next:r=>{this.asistenciaGuardando=false;this.ok(r?.mensaje||'Entrada registrada');this.cargarAsistencias();this.cargarDashboard();},
+      error:e=>{this.asistenciaGuardando=false;this.mostrarError(e);}
+    });
+  }
+  registrarSalida(){
+    if(this.asistenciaGuardando)return;
+    if(!this.asistenciaCliente){this.error='Selecciona un socio para registrar su salida.';return;}
+    this.asistenciaGuardando=true;
+    this.api.registrarSalida(this.asistenciaCliente).subscribe({
+      next:r=>{this.asistenciaGuardando=false;this.ok(r?.mensaje||'Salida registrada');this.cargarAsistencias();this.cargarDashboard();},
+      error:e=>{this.asistenciaGuardando=false;this.mostrarError(e);}
+    });
+  }
 
   guardarProveedor(){
     const datos={...this.proveedorForm};
@@ -7085,13 +7105,29 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   agregarItemCompra(){ if(!this.compraForm.id_producto || Number(this.compraForm.cantidad)<1 || Number(this.compraForm.precio_compra)<=0){this.error='Selecciona producto, cantidad y precio de compra.';return;} if(this.compraItems.some(i=>i.id_producto===this.compraForm.id_producto)){this.error='Ese producto ya está en la compra.';return;} this.compraItems.push({id_producto:this.compraForm.id_producto,cantidad:Number(this.compraForm.cantidad),precio_compra:Number(this.compraForm.precio_compra)});this.compraForm.id_producto=0;this.compraForm.cantidad=1;this.compraForm.precio_compra=0; }
   quitarItemCompra(i:number){this.compraItems.splice(i,1);}
   registrarCompra(){
-    if(!this.compraForm.id_proveedor || !this.compraItems.length){this.error='Selecciona proveedor y agrega al menos un producto.';return;}
-    const datos={id_proveedor:this.compraForm.id_proveedor,tipo_comprobante:this.compraForm.tipo_comprobante,numero_comprobante:this.compraForm.numero_comprobante,items:this.compraItems};
-    this.api.registrarCompra(datos).subscribe({next:r=>{this.ok(r.mensaje||'Compra registrada');this.compraForm={id_proveedor:0,id_producto:0,cantidad:1,precio_compra:0,tipo_comprobante:'Factura',numero_comprobante:''};this.compraItems=[];this.cargarCompras();this.cargarProductos();this.cargarKardex();this.cargarDashboard();},error:e=>this.mostrarError(e)});
+    if(this.compraGuardando)return;
+    if(!this.compraForm.id_proveedor || !this.compraItems.length){this.error='Selecciona el proveedor y agrega productos antes de guardar.';return;}
+    const numero=String(this.compraForm.numero_comprobante||'').trim();
+    if(!numero){this.error='Escribe el número de comprobante para guardar la compra.';return;}
+    const datos={id_proveedor:this.compraForm.id_proveedor,tipo_comprobante:this.compraForm.tipo_comprobante,numero_comprobante:numero,items:this.compraItems};
+    this.compraGuardando=true;
+    this.error='';
+    this.api.registrarCompra(datos).subscribe({
+      next:r=>{
+        this.compraGuardando=false;
+        this.ok(r?.mensaje||'Compra registrada');
+        this.compraForm={id_proveedor:0,id_producto:0,cantidad:1,precio_compra:0,tipo_comprobante:'Factura',numero_comprobante:''};
+        this.compraItems=[];
+        this.cargarCompras();this.cargarProductos();this.cargarKardex();this.cargarDashboard();
+      },
+      error:e=>{this.compraGuardando=false;this.mostrarError(e);}
+    });
   }
   anularCompra(id:number){ if(!confirm('¿Anular esta compra?')) return; this.api.anularCompra(id).subscribe({next:r=>{this.ok(r.mensaje||'Compra anulada');this.cargarCompras();this.cargarProductos();this.cargarKardex();this.cargarDashboard();},error:e=>this.mostrarError(e)}); }
 
   ventaGuardando = false;
+  compraGuardando = false;
+  asistenciaGuardando = false;
   moduloPendienteTrasCaja: 'membresias' | 'ventas' | null = null;
   irACajaParaContinuar(modulo: 'membresias' | 'ventas'):void {
     this.moduloPendienteTrasCaja=modulo;
