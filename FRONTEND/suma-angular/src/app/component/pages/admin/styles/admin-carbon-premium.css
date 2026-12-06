@@ -759,3 +759,209 @@
     padding:19px!important;
   }
 }
+
+/* TABLER REAL CASCADE FIX
+   La plantilla Mantis anterior impone blanco con .admin-home-redesign:not(.mg-mantis-dark)
+   y verde con .mg-current-sidebar .mg-focus-sidebar>.mg-focus-nav-button.
+   Estas reglas tienen IGUAL O MAYOR especificidad que esos estilos antiguos. */
+.admin-shell.admin-home-redesign:not(.mg-mantis-dark)>.mg-current-sidebar,
+.admin-shell.admin-home-redesign.mg-mantis-dark>.mg-current-sidebar {
+  background:#161b23!important;
+  background-image:linear-gradient(180deg,#191e26 0%,#10141b 100%)!important;
+  border-right:1px solid #3b4654!important;
+  box-shadow:8px 0 35px rgba(4,8,14,.20)!important;
+  color:#e9eef5!important;
+}
+.admin-shell.admin-home-redesign:not(.mg-mantis-dark)>.mg-current-topbar,
+.admin-shell.admin-home-redesign.mg-mantis-dark>.mg-current-topbar {
+  background:#222933!important;
+  background-image:none!important;
+  border-bottom:1px solid #3e4755!important;
+  box-shadow:0 6px 18px rgba(10,15,22,.13)!important;
+  color:#f1f4f8!important;
+}
+.admin-shell.admin-home-redesign:not(.mg-mantis-dark) .mg-current-topbar .mg-top-greeting h1,
+.admin-shell.admin-home-redesign.mg-mantis-dark .mg-current-topbar .mg-top-greeting h1 {
+  color:#f5f7fa!important;
+  font-size:clamp(23px,2vw,30px)!important;
+  font-weight:860!important;
+}
+.admin-shell.admin-home-redesign:not(.mg-mantis-dark) .mg-current-topbar .mg-top-greeting span,
+.admin-shell.admin-home-redesign.mg-mantis-dark .mg-current-topbar .mg-top-greeting span {
+  color:#bec8d4!important;
+  font-size:12px!important;
+}
+.admin-shell.admin-home-redesign .mg-current-sidebar .mg-brand{
+  background:transparent!important;
+  border-bottom:1px solid #3a4553!important;
+  box-shadow:none!important;
+}
+.admin-shell.admin-home-redesign .mg-current-sidebar .mg-brand strong,
+.admin-shell.admin-home-redesign .mg-current-sidebar .mg-brand b {
+  color:#f5f7fb!important;
+  font-size:18px!important;
+  font-weight:850!important;
+  letter-spacing:-.5px!important;
+}
+.admin-shell.admin-home-redesign .mg-current-sidebar .mg-brand-logo {
+  background:#fff!important;
+  border-radius:12px!important;
+  filter:grayscale(1) contrast(1.05)!important;
+}
+.admin-shell.admin-home-redesign .mg-current-sidebar .mg-focus-sidebar>.mg-focus-nav-button,
+.admin-shell.admin-home-redesign .mg-current-sidebar nav.mg-focus-sidebar.mg-clear-navigation>button.mg-focus-nav-button {
+  background:transparent!important;
+  color:#c4ceda!important;
+  border:1px solid transparent!important;
+  box-shadow:none!important;
+  min-height:55px!important;
+  border-radius:11px!important;
+  margin:0 4px 3px!important;
+  padding:12px 14px!important;
+  gap:12px!important;
+}
+.admin-shell.admin-home-redesign .mg-current-sidebar .mg-focus-sidebar>.mg-focus-nav-button:hover:not(.active),
+.admin-shell.admin-home-redesign .mg-current-sidebar nav.mg-focus-sidebar.mg-clear-navigation>button.mg-focus-nav-button:hover:not(.active) {
+  background:#2a3340!important;
+  border-color:#414d5c!important;
+  color:#fff!important;
+  transform:none!important;
+}
+.admin-shell.admin-home-redesign .mg-current-sidebar .mg-focus-sidebar>.mg-focus-nav-button.active,
+.admin-shell.admin-home-redesign .mg-current-sidebar .mg-focus-sidebar>.mg-focus-nav-button[aria-current="page"],
+.admin-shell.admin-home-redesign .mg-current-sidebar nav.mg-focus-sidebar.mg-clear-navigation>button.mg-focus-nav-button.active,
+.admin-shell.admin-home-redesign .mg-current-sidebar nav.mg-focus-sidebar.mg-clear-navigation>button.mg-focus-nav-button[aria-current="page"]{
+  background:linear-gradient(105deg,#414b58,#343d49)!important;
+  border:1px solid #738193!important;
+  box-shadow:inset 3px 0 #f0f3f7,0 5px 16px rgba(0,0,0,.16)!important;
+  color:#f8fafc!important;
+}
+.admin-shell.admin-home-redesign .mg-current-sidebar nav.mg-focus-sidebar.mg-clear-navigation>button.mg-focus-nav-button>span:last-child,
+.admin-shell.admin-home-redesign .mg-current-sidebar nav.mg-focus-sidebar.mg-clear-navigation>button.mg-focus-nav-button>.mg-focus-nav-icon,
+.admin-shell.admin-home-redesign .mg-current-sidebar .mg-focus-sidebar>.mg-focus-nav-button>span:last-child {
+  color:#cbd5e1!important;
+  font-size:14px!important;
+  font-weight:700!important;
+  opacity:1!important;
+  text-shadow:none!important;
+}
+.admin-shell.admin-home-redesign .mg-current-sidebar nav.mg-focus-sidebar.mg-clear-navigation>button.mg-focus-nav-button.active>span:last-child,
+.admin-shell.admin-home-redesign .mg-current-sidebar nav.mg-focus-sidebar.mg-clear-navigation>button.mg-focus-nav-button[aria-current="page"]>span:last-child,
+.admin-shell.admin-home-redesign .mg-current-sidebar .mg-focus-sidebar>.mg-focus-nav-button.active :is(span,svg) {
+  color:#fff!important;
+}
+.admin-shell.admin-home-redesign .mg-current-sidebar .mg-focus-sidebar>.mg-focus-nav-button:focus-visible{
+  outline:3px solid #c9d3e0!important;
+  outline-offset:2px!important;
+}
+.admin-shell.admin-home-redesign .mg-current-sidebar .mg-sidebar-account{
+  background:#262d37!important;
+  border-color:#495564!important;
+}
+.admin-shell.admin-home-redesign .mg-current-sidebar .mg-sidebar-account :is(strong,small){
+  color:#eef2f6!important;
+}
+.admin-shell.admin-home-redesign .mg-current-sidebar .mg-sidebar-account-avatar{
+  color:#19222e!important;
+  background:#e0e6ec!important;
+}
+.admin-shell.admin-home-redesign .mg-current-topbar .mg-mantis-search-wrap>.admin-wix-search{
+  background:#343e4a!important;
+  border-color:#586575!important;
+  color:#eff2f6!important;
+  box-shadow:none!important;
+}
+.admin-shell.admin-home-redesign .mg-current-topbar .mg-mantis-search-wrap>.admin-wix-search :is(input,span,kbd){
+  background:transparent!important;color:#f0f3f6!important;
+}
+.admin-shell.admin-home-redesign .mg-current-topbar .mg-mantis-search-wrap>.admin-wix-search input::placeholder{
+  color:#aebac8!important;
+}
+.admin-shell.admin-home-redesign .mg-current-topbar .mg-mantis-top-actions button{
+  background:#37414d!important;
+  color:#f4f6f9!important;
+  border:1px solid #596574!important;
+}
+.admin-shell.admin-home-redesign .mg-current-topbar .mg-mantis-top-actions button:hover{
+  background:#4c5968!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-hero {
+  background:linear-gradient(111deg,#222b37,#354252)!important;
+  background-color:#2d3847!important;
+  border:1px solid #637186!important;
+  border-radius:18px!important;
+  color:#f6f8fa!important;
+  box-shadow:0 12px 29px rgba(15,24,37,.16)!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-hero-copy>span,
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-hero-copy h2,
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-hero-copy p{
+  color:#f5f7fa!important;
+  opacity:1!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-hero-copy h2{
+  font-size:clamp(25px,2.2vw,35px)!important;
+  font-weight:880!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-hero .clients-v3-new{
+  background:#e7ecf2!important;
+  color:#17202b!important;
+  border:1px solid #fff!important;
+  border-radius:10px!important;
+  font-weight:840!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-hero .clients-v3-new:hover{
+  background:#fff!important;
+  color:#121920!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-stats .clients-v3-stat-icon,
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-stats .clients-v3-stat-icon.success,
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-stats .clients-v3-stat-icon.muted{
+  color:#f2f5f9!important;
+  background:#465363!important;
+  border:1px solid #657386!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-stats article :is(small,b,p){
+  color:#26313f!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-card .clients-v3-search,
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-card .clients-v3-filter{
+  background:#f8fafc!important;
+  border:1px solid #cbd4df!important;
+  color:#273240!important;
+  border-radius:11px!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-table thead th{
+  color:#dfe6ee!important;
+  background:#2e3744!important;
+  border-bottom:1px solid #586574!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-table tbody tr:hover{
+  background:#edf2f6!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-focus-taskbar.mg-compact-modules {
+  background:#20262e!important;
+  border:1px solid #434e5e!important;
+  padding:0!important;
+  border-radius:18px!important;
+  overflow:hidden!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-focus-taskbar.mg-compact-modules .mg-focus-task-tabs{
+  background:#20262e!important;
+  padding:10px 16px!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-focus-taskbar.mg-compact-modules .mg-focus-task-tabs button{
+  color:#d2dbe5!important;
+  background:transparent!important;
+  border:1px solid transparent!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-focus-taskbar.mg-compact-modules .mg-focus-task-tabs button.active{
+  color:#18212c!important;
+  background:#f1f4f7!important;
+  border-color:#fff!important;
+}
+@media (max-width:920px){
+ .admin-shell.admin-home-redesign .mg-current-sidebar nav.mg-focus-sidebar.mg-clear-navigation>button.mg-focus-nav-button{
+   margin:0 1px 3px!important;
+ }
+}
