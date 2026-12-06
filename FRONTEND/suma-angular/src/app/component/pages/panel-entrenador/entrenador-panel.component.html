@@ -182,7 +182,7 @@
             <div *ngIf="!rutinasSeguimiento.length && !erroresModulos.includes('rutinas')" class="trainer-plans-empty">
               <span aria-hidden="true">▤</span>
               <div><b>Aún no tienes planes registrados</b><p>Empieza creando una rutina para uno de tus socios.</p></div>
-              <button type="button" (click)="abrirRutinasEnBlanco()"><svg class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg> Preparar rutina <svg class="trainer-btn-icon trainer-btn-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+              <button type="button" (click)="nuevaRutinaDesdeBoton()"><svg class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg> Preparar rutina <svg class="trainer-btn-icon trainer-btn-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
             </div>
             <p class="trainer-empty" *ngIf="erroresModulos.includes('rutinas')">No se pudieron consultar las rutinas. Actualiza los datos.</p>
           </section>
