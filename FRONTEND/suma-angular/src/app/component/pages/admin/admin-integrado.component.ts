@@ -19,7 +19,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
   styleUrls: ['../mallqui-admin.css', '../ui-readable.css', './styles/admin-live.css', '../crossfit-final.css', './styles/admin-dashboard-polish.css', './styles/admin-dashboard-premium.css', './styles/admin-mantis-interactions.css', './styles/admin-dashboard-refined.css', './styles/admin-mantis-reference.css', './styles/admin-efsrt-validation.css', './styles/admin-mallqui-original-palette.css', './styles/admin-claridad.css', './styles/admin-efsrt-simplificado.css', './styles/admin-navegacion-clara.css', './styles/admin-usabilidad.css', './styles/admin-ux-claridad-final.css', './styles/admin-auditoria-practica.css', './styles/admin-pasos-faciles.css', './styles/admin-experiencia-amigable.css'],
   encapsulation: ViewEncapsulation.None,
   template: `
-  <div class="admin-shell admin-home-redesign" [class.admin-sidebar-collapsed]="sidebarCerrado" [class.mg-mantis-collapsed]="sidebarCerrado" [class.mg-mantis-dark]="modoDashboard==='oscuro'" [class.mg-mantis-compact]="densidadDashboard==='compacta'" [class.mg-mantis-blue]="acentoDashboard==='azul'" [class.mg-mantis-green]="acentoDashboard==='verde'" [class.mg-mantis-coral]="acentoDashboard==='coral'">
+  <div class="admin-shell admin-home-redesign" [class.admin-sidebar-collapsed]="sidebarCerrado" [class.mg-mantis-collapsed]="sidebarCerrado" [class.mg-mantis-dark]="modoDashboard==='oscuro'" [class.mg-mantis-compact]="densidadDashboard==='compacta'">
     <header class="mg-current-topbar">
       <div class="mg-mantis-identity">
         <button type="button" class="mg-mantis-icon-button mg-mantis-nav-toggle" (click)="toggleSidebar()"
@@ -127,12 +127,8 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
           </div>
         </section>
         <section>
-          <h3>Color principal</h3>
-          <div class="mg-mantis-setting-row">
-            <button type="button" [class.active]="acentoDashboard==='coral'" (click)="guardarAparienciaMantis('color','coral')">● Coral</button>
-            <button type="button" [class.active]="acentoDashboard==='azul'" (click)="guardarAparienciaMantis('color','azul')">● Azul</button>
-            <button type="button" [class.active]="acentoDashboard==='verde'" (click)="guardarAparienciaMantis('color','verde')">● Verde</button>
-          </div>
+          <h3>Identidad visual</h3>
+          <p class="mg-mantis-palette-note">Negro, gris plomo y blanco · Mallqui Gym</p>
         </section>
         <section>
           <h3>Espaciado</h3>
@@ -4409,29 +4405,9 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       const color=localStorage.getItem('mallqui_mantis_color');
       const densidad=localStorage.getItem('mallqui_mantis_densidad');
       if(tema==='claro'||tema==='oscuro') this.modoDashboard=tema;
-      // Mantis es referencia de módulos, NO autorización para sustituir los colores
-      // que se eligieron para Mallqui Gym (blanco, negro y verde lima).
-      // La versión anterior forzaba el azul en la primera apertura.
-      // Revertir esa imposición solo una vez; respetar elecciones posteriores.
-      const reparado=localStorage.getItem('mallqui_palette_restored_20261109')==='1';
-      const azulImpuesto=localStorage.getItem('mallqui_mantis_reference_v1')==='1' && color==='azul';
-      if(!reparado && azulImpuesto){
-        this.acentoDashboard='verde';
-        localStorage.setItem('mallqui_mantis_color','verde');
-      }else if(color==='coral'||color==='azul'||color==='verde'){
-        this.acentoDashboard=color;
-      }
-      if(!reparado)localStorage.setItem('mallqui_palette_restored_20261109','1');
-      // Recuperar la paleta anterior si la última actualización aplicó coral.
-      // Solo una vez: los cambios posteriores de Apariencia se respetan.
-      if(localStorage.getItem('mallqui_paleta_verde_restaurada_20261123')!=='1'){
-        if(localStorage.getItem('mallqui_dashboard_paleta_portada_20261123')==='1'
-            && color==='coral'){
-          this.acentoDashboard='verde';
-          localStorage.setItem('mallqui_mantis_color','verde');
-        }
-        localStorage.setItem('mallqui_paleta_verde_restaurada_20261123','1');
-      }
+      // Mantener la identidad carbono incluso si el navegador guardó una paleta antigua.
+      this.acentoDashboard='plomo';
+      if(color!=='plomo')localStorage.setItem('mallqui_mantis_color','plomo');
       if(densidad==='normal'||densidad==='compacta') this.densidadDashboard=densidad;
     }catch{
       this.sidebarCerrado = false;
@@ -4983,7 +4959,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   tipoIngresoDashboard: 'total'|'membresias'|'ventas' = 'total';
   modoDashboard: 'claro'|'oscuro' = 'claro';
   densidadDashboard: 'normal'|'compacta' = 'normal';
-  acentoDashboard: 'coral'|'azul'|'verde' = 'verde';
+  acentoDashboard: 'plomo' = 'plomo';
   personalizadorAbierto = false;
   avisosAbiertos = false;
   perfilAbiertoMantis = false;
@@ -5105,7 +5081,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
 
   guardarAparienciaMantis(tipo:'tema'|'color'|'densidad',valor:string):void{
     if(tipo==='tema' && (valor==='claro'||valor==='oscuro')) this.modoDashboard=valor;
-    if(tipo==='color' && (valor==='coral'||valor==='azul'||valor==='verde')) this.acentoDashboard=valor;
+    if(tipo==='color' && valor==='plomo') this.acentoDashboard='plomo';
     if(tipo==='densidad' && (valor==='normal'||valor==='compacta')) this.densidadDashboard=valor;
     try{
       localStorage.setItem('mallqui_mantis_tema',this.modoDashboard);
@@ -5123,7 +5099,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
 
   restablecerAparienciaMantis():void{
     this.guardarAparienciaMantis('tema','claro');
-    this.guardarAparienciaMantis('color','verde');
+    this.guardarAparienciaMantis('color','plomo');
     this.guardarAparienciaMantis('densidad','normal');
     this.sidebarCerrado=false;
     try{localStorage.setItem('mallqui_admin_sidebar_closed','0');}catch{}
