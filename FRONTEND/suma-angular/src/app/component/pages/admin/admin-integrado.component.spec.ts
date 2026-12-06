@@ -23,7 +23,8 @@ describe('AdminIntegradoComponent - pruebas funcionales del dashboard', () => {
       'registrarAccesoCodigo', 'cambiarEstadoReserva', 'confirmarPagoPendiente',
       'crearReservaAdmin', 'actualizarReservaAdmin', 'eliminarReservaAdmin', 'comprobantePago', 'verificacionEfsrt', 'completarFotosIniciales',
       'crearMembresia', 'actualizarMembresia', 'eliminarMembresia',
-      'crearCliente', 'actualizarCliente', 'enviarWhatsappGym', 'enviarWhatsappTodosGym', 'guardarWhatsappKeyGym'
+      'crearCliente', 'actualizarCliente', 'enviarWhatsappGym', 'enviarWhatsappTodosGym', 'guardarWhatsappKeyGym',
+      'estadoMembresiaCliente', 'contratarMembresia', 'renovarMembresia'
     ]);
 
     api.estadoOperativo.and.returnValue(of({
@@ -42,6 +43,9 @@ describe('AdminIntegradoComponent - pruebas funcionales del dashboard', () => {
       'clientes', 'membresiasDisponibles', 'clienteMembresias', 'pagos',
       'productos', 'reservas', 'rutinas', 'asistencias', 'entrenadores', 'clases'
     ].forEach(metodo => api[metodo].and.returnValue(of([])));
+    api.estadoMembresiaCliente.and.returnValue(of({tiene_membresia_vigente:false,membresia_actual:null}));
+    api.contratarMembresia.and.returnValue(of({}));
+    api.renovarMembresia.and.returnValue(of({}));
     api.cajaActual.and.returnValue(of({ caja_abierta: false, caja: null }));
     api.historialCaja.and.returnValue(of([]));
     api.configuracion.and.returnValue(of({
@@ -310,6 +314,62 @@ describe('AdminIntegradoComponent - pruebas funcionales del dashboard', () => {
     component.contratarMembresia();
     expect(component.error).toContain('tres planes publicados');
     expect(component.planesOfertaPrincipal.length).toBe(1);
+  });
+
+  it('renueva la membresía vigente del mismo socio sin crear un segundo contrato', () => {
+    const plan={id_membresia:3,nombre:'Promoción 2 meses',duracion_meses:2,precio:120,estado:'Activo'};
+    component.membresiasDisponibles=[plan];
+    component.membresiaForm={id_cliente:12,id_membresia:0,metodo_pago:'Yape',numero_operacion:'OPER-001'};
+    api.estadoMembresiaCliente.and.returnValue(of({
+      tiene_membresia_vigente:true,
+      membresia_actual:{id_cliente_membresia:88,id_cliente:12,id_membresia:3,
+        estado:'Activo',fecha_fin:'2027-02-05',membresia:plan}
+    }));
+    spyOn(component,'cargarMembresias').and.stub();
+    spyOn(component,'cargarPagos').and.stub();
+    spyOn(component,'cargarDashboard').and.stub();
+    spyOn(component,'cargarCaja').and.stub();
+    spyOn(component,'ok').and.stub();
+
+    component.consultarEstadoMembresiaSocio();
+    expect(component.membresiaVigente.id_cliente_membresia).toBe(88);
+    expect(component.membresiaForm.id_membresia).toBe(3);
+    component.contratarMembresia();
+    expect(api.renovarMembresia).toHaveBeenCalledWith({
+      id_cliente_membresia:88,metodo_pago:'Yape',numero_operacion:'OPER-001'
+    });
+    expect(api.contratarMembresia).not.toHaveBeenCalled();
+  });
+
+  it('contrata solo cuando el socio no tiene una membresía vigente', () => {
+    const plan={id_membresia:2,nombre:'Mensualidad 1 mes',duracion_meses:1,precio:80,estado:'Activo'};
+    component.membresiasDisponibles=[plan];
+    component.membresiaForm={id_cliente:13,id_membresia:0,metodo_pago:'Plin',numero_operacion:'OPER-002'};
+    spyOn(component,'cargarMembresias').and.stub();
+    spyOn(component,'cargarPagos').and.stub();
+    spyOn(component,'cargarDashboard').and.stub();
+    spyOn(component,'cargarCaja').and.stub();
+    spyOn(component,'ok').and.stub();
+
+    component.consultarEstadoMembresiaSocio();
+    component.membresiaForm.id_membresia=2;
+    component.contratarMembresia();
+    expect(api.contratarMembresia).toHaveBeenCalledWith({
+      id_cliente:13,id_membresia:2,metodo_pago:'Plin',numero_operacion:'OPER-002'
+    });
+    expect(api.renovarMembresia).not.toHaveBeenCalled();
+  });
+
+  it('no registra cobros si no puede comprobar la vigencia del socio', () => {
+    const plan={id_membresia:2,nombre:'Mensualidad 1 mes',duracion_meses:1,precio:80,estado:'Activo'};
+    component.membresiasDisponibles=[plan];
+    component.membresiaForm={id_cliente:13,id_membresia:2,metodo_pago:'Plin',numero_operacion:'OPER-003'};
+    api.estadoMembresiaCliente.and.returnValue(throwError(()=>new Error('No disponible')));
+    component.consultarEstadoMembresiaSocio();
+    expect(component.membresiaEstadoError).toContain('No se pudo comprobar');
+    component.contratarMembresia();
+    expect(api.contratarMembresia).not.toHaveBeenCalled();
+    expect(api.renovarMembresia).not.toHaveBeenCalled();
   });
 
   it('Planes no guarda si el nombre dice 2 meses pero la duración dice 1', () => {
