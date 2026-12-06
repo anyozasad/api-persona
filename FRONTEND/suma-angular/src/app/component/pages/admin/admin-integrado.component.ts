@@ -202,12 +202,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
           {{reparandoMysql ? 'Respaldando y reparando...' : 'Respaldar y reparar base de datos'}}
         </button>
       </div>
-      <section class="mg-focus-taskbar" *ngIf="areaActualAdmin as area" [attr.aria-label]="'Acciones de '+area.nombre">
-        <div class="mg-focus-taskbar-intro">
-          <span>Área actual: <strong>{{area.nombre}}</strong></span>
-          <p class="mg-tarea-ayuda"><strong>Qué hacer:</strong> {{guiaTareaAdmin}}</p>
-          <span class="mg-area-status" *ngIf="['configuracion','caja','gastos','inventario','productos','kardex'].includes(seccion)">{{estadoModuloActual}}</span>
-        </div>
+      <section class="mg-focus-taskbar mg-compact-modules" *ngIf="areaActualAdmin as area" [attr.aria-label]="'Módulos de '+area.nombre">
         <nav class="mg-focus-task-tabs" [attr.aria-label]="'Elegir tarea en '+area.nombre">
           <button type="button" *ngFor="let tarea of area.opciones"
             [class.active]="seccion===tarea.id"
@@ -215,40 +210,6 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
             [attr.title]="tarea.nombre + ': ' + (guiasTareasAdmin[tarea.id] || area.ayuda)"
             (click)="cambiarSegcion(tarea.id)">{{tarea.nombre}}</button>
         </nav>
-        <aside class="mg-accion-principal" *ngIf="ayudasBotonesActuales[0] as botonPrincipal"
-          aria-label="Explicación del botón principal">
-          <span class="mg-accion-principal-num">1</span>
-          <div>
-            <small>BOTÓN QUE DEBES CONOCER EN ESTA PANTALLA</small>
-            <strong>{{botonPrincipal.nombre}}</strong>
-            <p>{{botonPrincipal.descripcion}}</p>
-          </div>
-        </aside>
-        <details class="mg-button-guide" *ngIf="ayudasBotonesActuales.length">
-          <summary>Ver explicación de los demás botones</summary>
-          <div class="mg-button-guide-list">
-            <div *ngFor="let ayuda of ayudasBotonesActuales">
-              <strong>{{ayuda.nombre}}</strong>
-              <span>{{ayuda.descripcion}}</span>
-            </div>
-          </div>
-          <p class="mg-button-guide-note">Buscar o consultar no cambia los datos. Las acciones de guardar, cobrar, desactivar o eliminar sí pueden modificarlos.</p>
-        </details>
-      </section>
-      <section *ngIf="areaActualAdmin && pasosFacilesActuales.length" class="mg-ux-steps"
-        [attr.aria-label]="'Guía sencilla de '+tituloActual">
-        <header class="mg-ux-steps-heading">
-          <div>
-            <h3>¿Cómo utilizo {{tituloActual}}?</h3>
-            <p>Sigue estos tres pasos. Verifica el resultado antes de continuar.</p>
-          </div>
-          <button type="button" class="mg-ux-return" (click)="cambiarSegcion('dashboard')">← Volver a Inicio</button>
-        </header>
-        <ol class="mg-ux-steps-list">
-          <li *ngFor="let paso of pasosFacilesActuales; let i=index">
-            <span class="mg-ux-step-num">{{i+1}}</span><span>{{paso}}</span>
-          </li>
-        </ol>
       </section>
       <section class="mg-module-shell-head" *ngIf="seccion!=='dashboard' && !areaActualAdmin && !['aplicaciones','calendario-admin','tareas-admin','tablas-admin','componentes-ui'].includes(seccion)">
         <div class="mg-module-shell-copy">
@@ -325,35 +286,24 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
           </section>
 
 
-          <section class="mg-first-steps" aria-label="Guía rápida para empezar a administrar Mallqui Gym">
+          <section class="mg-first-steps mg-home-shortcuts" aria-label="Accesos rápidos">
             <div class="mg-first-steps-heading">
-              <div>
-                <span>GUÍA PARA EMPEZAR</span>
-                <h3>¿Qué necesito hacer primero?</h3>
-                <p>Sigue estos pasos para atender a un socio. Si ya está registrado, puedes ir directamente al siguiente paso.</p>
-              </div>
+              <h3>Accesos rápidos</h3>
             </div>
             <div class="mg-first-steps-grid">
-              <button type="button" class="mg-first-step" (click)="cambiarSegcion('clientes')"
-                aria-label="Paso 1: abrir Socios para registrar o buscar un socio">
-                <span class="mg-first-step-num">01</span>
-                <span class="mg-first-step-info"><strong>Registrar socio</strong><small>Buscarlo o agregar sus datos.</small></span>
+              <button type="button" class="mg-first-step" (click)="cambiarSegcion('clientes')" aria-label="Abrir Socios">
+                <span class="mg-first-step-info"><strong>Socios</strong><small>Consultar y registrar</small></span>
                 <span class="mg-first-step-go" aria-hidden="true">→</span>
               </button>
-              <button type="button" class="mg-first-step" (click)="cambiarSegcion('membresias')"
-                aria-label="Paso 2: abrir Membresías para asignar un plan al socio">
-                <span class="mg-first-step-num">02</span>
-                <span class="mg-first-step-info"><strong>Membresía y pago</strong><small>Seleccionar el plan, revisar y confirmar.</small></span>
+              <button type="button" class="mg-first-step" (click)="cambiarSegcion('membresias')" aria-label="Abrir Membresías">
+                <span class="mg-first-step-info"><strong>Membresías</strong><small>Planes y pagos</small></span>
                 <span class="mg-first-step-go" aria-hidden="true">→</span>
               </button>
-              <button type="button" class="mg-first-step" (click)="cambiarSegcion('reservas')"
-                aria-label="Paso 3: abrir Reservas para programar una clase">
-                <span class="mg-first-step-num">03</span>
-                <span class="mg-first-step-info"><strong>Reservar clase</strong><small>Elegir socio, clase y fecha.</small></span>
+              <button type="button" class="mg-first-step" (click)="cambiarSegcion('reservas')" aria-label="Abrir Reservas">
+                <span class="mg-first-step-info"><strong>Reservas</strong><small>Clases y horarios</small></span>
                 <span class="mg-first-step-go" aria-hidden="true">→</span>
               </button>
             </div>
-            <p class="mg-first-steps-note">Para vender productos, usa <strong>Ventas y caja</strong>. Para ver horarios o asistencias, entra a <strong>Clases y reservas</strong>.</p>
           </section>
 
           <section class="mg-efsrt-kpis" aria-label="Indicadores obtenidos de MySQL">
