@@ -199,18 +199,6 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
         </button>
       </div>
       <section class="mg-focus-taskbar mg-compact-modules" *ngIf="areaActualAdmin as area" [attr.aria-label]="'Módulos de '+area.nombre">
-        <div class="mg-area-banner">
-          <div class="mg-area-banner-copy">
-            <span class="mg-area-banner-overline">MALLQUI GYM <span aria-hidden="true">/</span> {{area.nombre}}</span>
-            <h2>{{tituloActual}}</h2>
-            <p>{{subtituloActual}}</p>
-          </div>
-          <span class="mg-area-banner-symbol" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
-              <path [attr.d]="iconoSeccionAdmin[area.id]"/>
-            </svg>
-          </span>
-        </div>
         <nav class="mg-focus-task-tabs" [attr.aria-label]="'Elegir tarea en '+area.nombre">
           <button type="button" *ngFor="let tarea of area.opciones"
             [class.active]="seccion===tarea.id"
@@ -942,12 +930,12 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
           <header class="clients-v3-hero">
             <div class="clients-v3-hero-copy">
               <span>GESTIÓN DE SOCIOS</span>
-              <h2>Socios</h2>
-              <p>Administra los datos, accesos y estado de tus miembros desde un solo lugar.</p>
+              <h2>Directorio de socios</h2>
+              <p>Consulta, registra y administra las personas inscritas en Mallqui Gym.</p>
             </div>
             <button type="button" class="clients-v3-new" (click)="nuevoCliente()">
-              <span>＋</span>
-              Agregar Socio
+              <span aria-hidden="true">＋</span>
+              Registrar socio
             </button>
           </header>
 
