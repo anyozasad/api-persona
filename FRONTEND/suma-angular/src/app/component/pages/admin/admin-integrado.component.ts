@@ -1180,16 +1180,16 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
                 <button type="button" [class.active]="pasoMembresia===1" [class.done]="pasoMembresia>1"
                   (click)="pasoMembresia=1"><span>1</span> Buscar socio</button>
                 <button type="button" [class.active]="pasoMembresia===2" [class.done]="pasoMembresia>2"
-                  [disabled]="!membresiaForm.id_cliente" (click)="pasoMembresia=2"><span>2</span> Elegir plan</button>
+                  [disabled]="!membresiaForm.id_cliente || membresiaEstadoCargando || !!membresiaEstadoError" (click)="pasoMembresia=2"><span>2</span> Elegir plan</button>
                 <button type="button" [class.active]="pasoMembresia===3"
-                  [disabled]="!membresiaForm.id_cliente || !membresiaForm.id_membresia"
+                  [disabled]="!membresiaForm.id_cliente || !planEnMembresia || membresiaEstadoCargando || !!membresiaEstadoError"
                   (click)="pasoMembresia=3"><span>3</span> Confirmar y guardar</button>
               </nav>
               <section class="mg-wizard-screen" *ngIf="pasoMembresia===1">
                 <h3>Paso 1. Selecciona un socio</h3>
                 <p class="mg-wizard-tip">Si no aparece en la lista, regístralo primero.</p>
                 <label>Socio
-                  <select [(ngModel)]="membresiaForm.id_cliente" name="mcliente" required>
+                  <select [(ngModel)]="membresiaForm.id_cliente" (ngModelChange)="consultarEstadoMembresiaSocio()" name="mcliente" required>
                     <option [ngValue]="0">Selecciona un socio</option>
                     <option *ngFor="let c of clientes" [ngValue]="c.id_cliente">{{nombreCliente(c)}}</option>
                   </select>
@@ -1197,16 +1197,30 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
                 <p *ngIf="!membresiaForm.id_cliente" class="mg-boton-bloqueado-explicacion" role="status">
                   Selecciona un socio para activar «Siguiente».
                 </p>
+                <p *ngIf="membresiaEstadoCargando" role="status" class="mg-wizard-tip">Comprobando membresía vigente...</p>
+                <div class="mg-wizard-attention" *ngIf="membresiaVigente" role="status">
+                  <strong>Este socio ya tiene una membresía vigente.</strong>
+                  <p>Plan: {{membresiaVigente.membresia?.nombre}}. Vence: {{membresiaVigente.fecha_fin | date:'dd/MM/yyyy':'UTC'}}.</p>
+                  <p>Al continuar renovarás su plan actual, sin crear otra membresía.</p>
+                </div>
+                <div class="mg-wizard-attention" *ngIf="membresiaEstadoError" role="alert">
+                  <strong>{{membresiaEstadoError}}</strong>
+                  <button type="button" class="admin-secondary" (click)="consultarEstadoMembresiaSocio()">Reintentar consulta</button>
+                </div>
                 <div class="mg-wizard-actions">
-                  <button type="button" class="admin-primary" [disabled]="!membresiaForm.id_cliente"
+                  <button type="button" class="admin-primary" [disabled]="!membresiaForm.id_cliente || membresiaEstadoCargando || !!membresiaEstadoError"
                     (click)="pasoMembresia=2">Siguiente: elegir plan →</button>
                   <button type="button" class="admin-secondary" (click)="abrirNuevoSocioDesdeDashboard()">+ Registrar socio nuevo</button>
                 </div>
               </section>
               <section class="mg-wizard-screen" *ngIf="pasoMembresia===2">
-                <h3>Paso 2. Elige el plan</h3>
-                <p class="mg-wizard-tip">Selecciona la tarifa publicada. Aún no se registrará ningún pago.</p>
-                <label>Plan del gimnasio
+                <h3>{{membresiaVigente ? 'Paso 2. Revisa el plan vigente' : 'Paso 2. Elige el plan'}}</h3>
+                <p class="mg-wizard-tip">{{membresiaVigente ? 'La renovación extiende la vigencia del plan actual. No se cobra nada hasta confirmar.' : 'Selecciona la tarifa publicada. Aún no se registrará ningún pago.'}}</p>
+                <div class="mg-wizard-summary" *ngIf="membresiaVigente" role="status">
+                  <p><b>Plan a renovar:</b> {{membresiaVigente.membresia?.nombre}}</p>
+                  <p><b>Fecha de vencimiento actual:</b> {{membresiaVigente.fecha_fin | date:'dd/MM/yyyy':'UTC'}}</p>
+                </div>
+                <label *ngIf="!membresiaVigente">Plan del gimnasio
                   <select [(ngModel)]="membresiaForm.id_membresia" name="mplan" required>
                     <option [ngValue]="0">Seleccionar plan</option>
                     <option *ngFor="let m of planesOfertaPrincipal" [ngValue]="m.id_membresia">
@@ -1224,7 +1238,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
                 <div class="mg-wizard-actions">
                   <button type="button" class="admin-secondary" (click)="pasoMembresia=1">← Anterior</button>
                   <button type="button" class="admin-primary"
-                    [disabled]="planesCargando || !!planesError || !membresiaForm.id_membresia || !planesOfertaPrincipal.length"
+                    [disabled]="membresiaEstadoCargando || !!membresiaEstadoError || !planEnMembresia || (!membresiaVigente && (planesCargando || !!planesError || !planesOfertaPrincipal.length))"
                     (click)="pasoMembresia=3">Siguiente: confirmar →</button>
                   <button *ngIf="!planesOfertaPrincipal.length || !!planesError" type="button" class="admin-secondary"
                     (click)="cambiarSegcion('planes')">Configurar planes disponibles</button>
@@ -1235,6 +1249,8 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
                 <p class="mg-wizard-tip">Comprueba el socio y el importe antes de realizar el cobro.</p>
                 <div class="mg-wizard-summary" aria-live="polite">
                   <p><b>Socio:</b> {{nombreSocioEnMembresia}}</p>
+                  <p><b>Operación:</b> {{membresiaVigente ? "Renovación" : "Membresía nueva"}}</p>
+                  <p *ngIf="membresiaVigente"><b>Vigente hasta:</b> {{membresiaVigente.fecha_fin | date:"dd/MM/yyyy":"UTC"}}</p>
                   <p><b>Plan:</b> {{planEnMembresia?.nombre || 'Sin plan seleccionado'}}</p>
                   <p><b>Total a registrar:</b> S/ {{(planEnMembresia?.precio || 0) | number:'1.2-2'}}</p>
                 </div>
@@ -1262,8 +1278,8 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
                 <div class="mg-wizard-actions">
                   <button type="button" class="admin-secondary" [disabled]="membresiaGuardando" (click)="pasoMembresia=2">← Anterior</button>
                   <button type="submit" class="admin-primary"
-                    [disabled]="membresiaGuardando || planesCargando || !!planesError || !membresiaForm.id_cliente || !planEnMembresia || (membresiaForm.metodo_pago!=='Efectivo' && !membresiaForm.numero_operacion?.trim()) || (membresiaForm.metodo_pago==='Efectivo' && !caja?.caja_abierta)">
-                    {{membresiaGuardando ? 'Guardando...' : 'Confirmar membresía y pago'}}
+                    [disabled]="membresiaGuardando || membresiaEstadoCargando || !!membresiaEstadoError || (!membresiaVigente && (planesCargando || !!planesError)) || !membresiaForm.id_cliente || !planEnMembresia || (membresiaForm.metodo_pago!=='Efectivo' && !membresiaForm.numero_operacion?.trim()) || (membresiaForm.metodo_pago==='Efectivo' && !caja?.caja_abierta)">
+                    {{membresiaGuardando ? 'Guardando...' : (membresiaVigente ? 'Confirmar renovación y pago' : 'Confirmar membresía y pago')}}
                   </button>
                 </div>
               </section>
@@ -3932,6 +3948,39 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
 
   pasoMembresia = 1;
   membresiaGuardando = false;
+  membresiaVigente: any = null;
+  membresiaEstadoCargando = false;
+  membresiaEstadoError = '';
+
+  /** Consulta el contrato vigente antes de registrar el pago. */
+  consultarEstadoMembresiaSocio(): void {
+    const id = Number(this.membresiaForm.id_cliente || 0);
+    this.membresiaVigente = null;
+    this.membresiaEstadoError = '';
+    this.membresiaForm.id_membresia = 0;
+    if (!id) { this.membresiaEstadoCargando = false; return; }
+    this.membresiaEstadoCargando = true;
+    this.api.estadoMembresiaCliente(id).subscribe({
+      next:(estado:any)=>{
+        if(Number(this.membresiaForm.id_cliente) !== id) return;
+        this.membresiaEstadoCargando = false;
+        const vigente=estado?.tiene_membresia_vigente ? estado.membresia_actual : null;
+        if(estado?.tiene_membresia_vigente && !Number(vigente?.id_cliente_membresia||0)){
+          this.membresiaEstadoError='No fue posible identificar el contrato vigente. Reintenta antes de cobrar.';
+          return;
+        }
+        if(vigente){
+          this.membresiaVigente=vigente;
+          this.membresiaForm.id_membresia=Number(vigente.id_membresia || vigente.membresia?.id_membresia || 0);
+        }
+      },
+      error:()=>{
+        if(Number(this.membresiaForm.id_cliente) !== id) return;
+        this.membresiaEstadoCargando=false;
+        this.membresiaEstadoError='No se pudo comprobar la membresía del socio. Reintenta; no se ha registrado ningún cobro.';
+      }
+    });
+  }
 
   get nombreSocioEnMembresia(): string {
     const socio=this.clientes.find((c:any)=>Number(c.id_cliente)===Number(this.membresiaForm.id_cliente));
@@ -3939,13 +3988,14 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   }
 
   get planEnMembresia(): any | null {
+    if(this.membresiaVigente) return this.membresiaVigente.membresia || null;
     return this.planesOfertaPrincipal.find((m:any)=>
       Number(m.id_membresia)===Number(this.membresiaForm.id_membresia)) || null;
   }
 
   readonly guiasTareasAdmin: Record<string, string> = {
     clientes: 'Busca al socio por nombre o DNI. Si no existe, pulsa «Agregar Socio» y completa sus datos.',
-    membresias: 'Sigue tres pasos: selecciona al socio, elige el plan y pulsa «Confirmar membresía y pago» después de revisar los datos.',
+    membresias: 'Selecciona al socio; si ya tiene una membresía activa, renovarás su plan actual. Si no, elige un plan nuevo. Revisa el importe antes de confirmar.',
     planes: 'Consulta los planes disponibles y administra sus precios y duración. Después podrás asignarlos en Membresías.',
     pagos: 'Consulta el historial de pagos. Para asignar o renovar la membresía de un socio, entra a Membresías.',
     renovaciones: 'Consulta los socios con membresías próximas a vencer y utiliza su ficha para gestionar la renovación.',
@@ -4400,6 +4450,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       {mallquiAltaSocio?:{idCliente:number;nombreUsuario:string};mallquiAbrirNuevoSocio?:boolean}|undefined;
     if (this.seccion === 'membresias' && Number(traslado?.mallquiAltaSocio?.idCliente)>0) {
       this.membresiaForm={...this.membresiaForm,id_cliente:Number(traslado?.mallquiAltaSocio?.idCliente)};
+      this.consultarEstadoMembresiaSocio();
       this.ultimoAccesoCliente=String(traslado?.mallquiAltaSocio?.nombreUsuario||'');
     }
     if (this.seccion === 'clientes' && traslado?.mallquiAbrirNuevoSocio) this.nuevoCliente();
@@ -5581,7 +5632,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
 
   renovarDesdeSeguimiento(cliente:any): void {
     this.cambiarSegcion('membresias');
-    setTimeout(()=>{ this.membresiaForm.id_cliente=Number(cliente?.id_cliente||0); },0);
+    setTimeout(()=>{ this.membresiaForm.id_cliente=Number(cliente?.id_cliente||0); this.consultarEstadoMembresiaSocio(); },0);
   }
 
   get rutinasProgresoIncompletas(): boolean {
@@ -5703,7 +5754,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     if(!Number(v?.id)){this.error='No se encontró el socio que se quiere renovar.';return;}
     this.cambiarSegcion('membresias');
     const socio=this.clientes.find((c:any)=>Number(c?.id_cliente)===Number(v?.id));
-    setTimeout(()=>{this.membresiaForm.id_cliente=Number(socio?.id_cliente||v?.id||0);},0);
+    setTimeout(()=>{this.membresiaForm.id_cliente=Number(socio?.id_cliente||v?.id||0);this.consultarEstadoMembresiaSocio();},0);
   }
 
   generarCarnetSocio(): void {
@@ -6610,6 +6661,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
           this.cambiarSegcion('membresias');
           setTimeout(()=>{
             this.membresiaForm={...this.membresiaForm,id_cliente:nuevoId};
+             this.consultarEstadoMembresiaSocio();
             this.ok(crearAccesoSolicitado
               ? 'Socio y cuenta de acceso guardados. Puedes probar el portal desde una ventana privada.'
               : 'Socio registrado correctamente. Ahora asigna su plan o membresía.');
@@ -6657,6 +6709,10 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
 
   contratarMembresia(){
     if(this.membresiaGuardando)return;
+    if(this.membresiaEstadoCargando || this.membresiaEstadoError){
+      this.error='Comprueba el estado del socio antes de confirmar.';
+      return;
+    }
     if(!this.membresiaForm.id_cliente || !this.membresiaForm.id_membresia){
       this.error='Primero selecciona un socio y uno de los planes.';
       return;
@@ -6665,7 +6721,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       this.error='Ingresa el número de operación antes de confirmar el pago.';
       return;
     }
-    if(!this.planesOfertaPrincipal.some((p:any) =>
+    if(!this.membresiaVigente && !this.planesOfertaPrincipal.some((p:any) =>
         Number(p.id_membresia) === Number(this.membresiaForm.id_membresia))) {
       this.error='La tarifa seleccionada no pertenece a los tres planes publicados. Selecciona una tarifa de la portada.';
       return;
@@ -6676,13 +6732,26 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     }
     const datos={...this.membresiaForm};
     if(datos.metodo_pago==='Efectivo') datos.numero_operacion=null;
+    const renovando=!!this.membresiaVigente;
+    const idContrato=Number(this.membresiaVigente?.id_cliente_membresia||0);
+    if(renovando && (!idContrato || String(this.membresiaVigente?.membresia?.estado||'').toLowerCase()!=='activo')){
+      this.error='No se puede renovar este plan. Comprueba la membresía activa del socio.';
+      return;
+    }
+    const solicitud=renovando ? this.api.renovarMembresia({
+      id_cliente_membresia:idContrato,metodo_pago:datos.metodo_pago,
+      numero_operacion:datos.numero_operacion
+    }) : this.api.contratarMembresia(datos);
     this.membresiaGuardando=true;
     this.error='';
-    this.api.contratarMembresia(datos).subscribe({
-      next:()=>{
+    solicitud.subscribe({
+      next:(respuesta:any)=>{
         this.membresiaGuardando=false;
-        this.ok('Membresía y pago registrados correctamente. Ya puedes revisar la lista.');
+        const fin=String(respuesta?.membresia_cliente?.fecha_fin||'').slice(0,10);
+        this.ok(renovando ? ('Renovación y pago guardados. '+(fin ? 'Nueva fecha de vencimiento: '+fin : 'Revisa la nueva fecha en la lista.')) : 'Membresía y pago registrados correctamente. Ya puedes revisar la lista.');
         this.membresiaForm={id_cliente:0,id_membresia:0,metodo_pago:'Efectivo',numero_operacion:''};
+        this.membresiaVigente=null;
+        this.membresiaEstadoError='';
         this.pasoMembresia=1;
         this.cargarMembresias();
         this.cargarPagos();
@@ -6691,6 +6760,12 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       },
       error:e=>{
         this.membresiaGuardando=false;
+        if(!renovando && /membresía vigente|proceso de renovación/i.test(JSON.stringify(e?.error||{}))){
+          this.pasoMembresia=1;
+          this.consultarEstadoMembresiaSocio();
+          this.error='El socio tiene una membresía vigente. Revisa el plan y confirma su renovación; no se registró un segundo cobro.';
+          return;
+        }
         this.mostrarError(e);
       }
     });
