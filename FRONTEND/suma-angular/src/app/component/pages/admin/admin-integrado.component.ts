@@ -307,29 +307,29 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
             <article>
               <span>Socios activos</span>
               <strong>{{fuenteKpiDisponible('socios') ? (dashboard?.clientes?.activos ?? clientesActivos ?? 0) : '—'}}</strong>
-              <small>{{dashboardCargando ? 'Consultando MySQL...' : (fuenteKpiDisponible('socios') ? 'Miembros registrados' : 'Datos de socios no disponibles')}}</small>
+              <small>{{dashboardCargando ? 'Cargando información...' : (fuenteKpiDisponible('socios') ? 'Miembros registrados' : 'Datos de socios no disponibles')}}</small>
             </article>
             <article>
               <span>Reservas de hoy</span>
               <strong>{{fuenteKpiDisponible('reservas') ? (dashboard?.reservas?.hoy ?? reservasHoyDashboard().length) : '—'}}</strong>
-              <small>{{dashboardCargando ? 'Consultando MySQL...' : (fuenteKpiDisponible('reservas') ? 'Sesiones programadas' : 'Falta habilitar las reservas en MySQL')}}</small>
+              <small>{{dashboardCargando ? 'Cargando información...' : (fuenteKpiDisponible('reservas') ? 'Sesiones programadas' : 'Falta habilitar las reservas en MySQL')}}</small>
             </article>
             <article>
               <span>Asistencias de hoy</span>
               <strong>{{fuenteKpiDisponible('asistencias') ? (dashboard?.asistencias?.hoy ?? 0) : '—'}}</strong>
-              <small>{{dashboardCargando ? 'Consultando MySQL...' : (fuenteKpiDisponible('asistencias') ? 'Ingresos al gimnasio' : 'Falta habilitar la asistencia en MySQL')}}</small>
+              <small>{{dashboardCargando ? 'Cargando información...' : (fuenteKpiDisponible('asistencias') ? 'Ingresos al gimnasio' : 'Falta habilitar la asistencia en MySQL')}}</small>
             </article>
             <article>
               <span>Ingresos del mes</span>
               <strong>{{fuenteKpiDisponible('ingresos') ? 'S/ ' + ((dashboard?.ingresos?.total_mes ?? 0) | number:'1.2-2') : '—'}}</strong>
-              <small>{{dashboardCargando ? 'Consultando MySQL...' : (fuenteKpiDisponible('ingresos') ? 'Pagos y ventas' : 'Faltan tablas de pagos y ventas')}}</small>
+              <small>{{dashboardCargando ? 'Cargando información...' : (fuenteKpiDisponible('ingresos') ? 'Pagos y ventas' : 'Faltan tablas de pagos y ventas')}}</small>
             </article>
           </section>
 
           <section class="mg-efsrt-optional mg-efsrt-charts-first">
             <section class="mg-premium-analytics" aria-label="Gráficos de actividad e ingresos">
               <div class="mg-premium-analytics-head">
-                <div><span>ANALÍTICA REAL</span><h2>Tendencias del gimnasio</h2><p>Datos reales de MySQL. Pasa el cursor sobre la línea, las barras o las categorías para consultar cada valor.</p></div>
+                <div><span>ANALÍTICA REAL</span><h2>Tendencias del gimnasio</h2><p>Consulta la evolución de ingresos, asistencias y actividad del gimnasio.</p></div>
               </div>
               <div class="mg-premium-analytics-grid">
                 <article class="mg-premium-card mg-revenue-card">
@@ -374,12 +374,12 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
                       [style.top.%]="posicionTooltipIngresoY()">
                       <span>{{dato.mes}}</span>
                       <strong>S/ {{dato.total | number:'1.2-2'}}</strong>
-                      <small>Ingresos registrados en MySQL</small>
+                      <small>Ingresos registrados</small>
                     </div>
                     </div>
                     <div class="mg-revenue-labels"><span *ngFor="let mes of ingresosMensualesDashboard()">{{mes.mes}}</span></div>
                   </div>
-                  <ng-template #sinDatosIngresos><div class="mg-no-chart-data" role="status">{{dashboardCargando ? 'Consultando ingresos mensuales de MySQL...' : (dashboardError || (fuenteKpiDisponible('ingresos') ? 'Aún no hay ingresos mensuales para graficar.' : 'Los ingresos no están disponibles. Revisa la conexión y las tablas de MySQL.'))}}</div></ng-template>
+                  <ng-template #sinDatosIngresos><div class="mg-no-chart-data" role="status">{{dashboardCargando ? 'Cargando ingresos del mes...' : (dashboardError || (fuenteKpiDisponible('ingresos') ? 'Aún no hay ingresos mensuales para graficar.' : 'Los ingresos no están disponibles. Revisa la conexión y las tablas de MySQL.'))}}</div></ng-template>
                   <footer><span><i></i>Ingresos calculados por el sistema</span><b>{{dashboard?.periodo?.mes || 'Mes actual'}}</b></footer>
                 </article>
 
@@ -467,7 +467,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
           <section class="mg-efsrt-pulse" *ngIf="(dashboard?.membresias?.por_vencer_7_dias ?? 0)>0 || (dashboard?.inventario?.productos_stock_bajo ?? 0)>0 || (dashboard?.membresias?.pagos_pendientes ?? 0)>0" aria-label="Pendientes de la operación del gimnasio">
             <div class="mg-efsrt-pulse-intro">
               <strong>Estado de la operación</strong>
-              <small>{{sistemaSincronizado ? 'Pendientes calculados desde MySQL' : 'Datos parciales: verifica la conexión y las tablas pendientes'}}</small>
+              <small>{{sistemaSincronizado ? 'Pendientes actualizados' : 'Datos parciales: verifica la conexión y las tablas pendientes'}}</small>
             </div>
             <div class="mg-efsrt-pulse-items" aria-label="Alertas calculadas por MySQL">
               <div class="mg-pulse-item" *ngIf="(dashboard?.membresias?.por_vencer_7_dias ?? 0)>0">
@@ -517,7 +517,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
               <div>
                 <span>INVENTARIO</span>
                 <h2>Productos del gimnasio</h2>
-                <p>Fotos, precios y existencias guardados en MySQL.</p>
+                <p>Productos con fotografías, precios y existencias actualizadas.</p>
               </div>
             </header>
             <div class="mg-catalog-summary" *ngIf="productos.length">
@@ -542,7 +542,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
               </article>
             </div>
             <ng-template #sinProductosEfsrt>
-              <p class="mg-efsrt-empty" role="status">{{productosCargando ? 'Consultando productos y fotografías de MySQL...' : (productosError || 'Todavía no hay productos registrados. Puedes agregarlos desde Productos.')}}</p>
+              <p class="mg-efsrt-empty" role="status">{{productosCargando ? 'Cargando productos...' : (productosError || 'Todavía no hay productos registrados. Puedes agregarlos desde Productos.')}}</p>
             </ng-template>
           </section>
 
@@ -564,7 +564,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
           </section>
 
           <ng-container *ngIf="progresoClienteId">
-            <p *ngIf="progresoCargando" class="mg-action-feedback" role="status">Consultando las mediciones del socio en MySQL...</p>
+            <p *ngIf="progresoCargando" class="mg-action-feedback" role="status">Cargando mediciones del socio...</p>
             <p *ngIf="progresoError" class="mg-action-feedback error" role="alert">{{progresoError}}</p>
             <div *ngIf="progresoDatos?.advertencias?.length" class="mg-action-feedback error" role="alert">
               <strong>Progreso Físico: tablas pendientes en MySQL</strong>
@@ -1214,7 +1214,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
                     </option>
                   </select>
                 </label>
-                <p *ngIf="planesCargando" role="status">Consultando tarifas en MySQL...</p>
+                <p *ngIf="planesCargando" role="status">Cargando planes disponibles...</p>
                 <p *ngIf="!planesCargando && planesError" role="alert">{{planesError}}</p>
                 <p *ngIf="!planesCargando && !planesError && !planesOfertaPrincipal.length" role="status">Todavía no hay tarifas disponibles. Revisa los planes.</p>
                 <p *ngIf="!planesCargando && !planesError && !membresiaForm.id_membresia && planesOfertaPrincipal.length"
@@ -1272,7 +1272,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
 
           <article class="admin-list-card wide-card">
             <div class="management-heading">
-              <div><h2>Membresías de socios</h2><p *ngIf="membresiasCargando">Consultando membresías en MySQL...</p><p *ngIf="!membresiasCargando && !membresiasError">Vigencia real registrada en MySQL.</p></div>
+              <div><h2>Membresías de socios</h2><p *ngIf="membresiasCargando">Cargando membresías...</p><p *ngIf="!membresiasCargando && !membresiasError">Planes y fechas registradas de cada socio.</p></div>
               <span class="big-number" *ngIf="!membresiasCargando && !membresiasError">{{membresiasCliente.length}}</span>
             </div>
             <p *ngIf="!membresiasCargando && membresiasError" role="alert">{{membresiasError}} <button type="button" class="admin-secondary" (click)="cargarMembresias()">Volver a consultar</button></p>
@@ -2584,7 +2584,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
         </section>
         <article class="report-panel">
           <div class="management-heading">
-            <div><h2>Datos reales para reportes</h2><p>Información calculada por Laravel desde MySQL.</p></div>
+            <div><h2>Datos reales para reportes</h2><p>Resumen de ingresos y actividades del gimnasio.</p></div>
             <div class="report-actions">
               <button class="admin-primary" type="button" (click)="exportarReporteCsv()">Exportar CSV</button>
             </div>
@@ -2954,7 +2954,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
           </article>
 
           <div class="config-save-bar">
-            <div><b>Configuración del negocio</b><small>Los cambios se confirman desde Laravel y se guardan en MySQL.</small></div>
+            <div><b>Configuración del negocio</b><small>Los cambios se guardan cuando confirmas.</small></div>
             <button type="button" (click)="guardarConfiguracion()" [disabled]="configGuardando || !configDisponible">{{configGuardando ? 'Guardando...' : 'Guardar configuración en MySQL'}}</button>
           </div>
           </ng-container>
