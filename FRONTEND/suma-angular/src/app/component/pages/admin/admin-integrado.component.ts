@@ -1269,7 +1269,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
                 <div class="mg-wizard-attention" *ngIf="membresiaForm.metodo_pago==='Efectivo' && !caja?.caja_abierta">
                   <strong>Para activar «Confirmar membresía y pago» primero abre Caja.</strong>
                   <p>No se realizará ningún cobro hasta que pulses el botón de confirmación.</p>
-                  <button type="button" class="admin-secondary" (click)="cambiarSegcion('caja')">Ir a Caja →</button>
+                  <button type="button" class="admin-secondary" (click)="irACajaParaContinuar('membresias')">Ir a Caja →</button>
                 </div>
                 <p *ngIf="membresiaForm.metodo_pago!=='Efectivo' && !membresiaForm.numero_operacion?.trim()"
                   class="mg-boton-bloqueado-explicacion" role="status">
@@ -1314,8 +1314,8 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
                     <td>{{m.id_cliente_membresia}}</td>
                     <td><b>{{nombreCliente(m.cliente)}}</b></td>
                     <td>{{m.membresia?.nombre}}</td>
-                    <td>{{m.fecha_inicio}}</td>
-                    <td>{{m.fecha_fin}}</td>
+                    <td>{{fechaCortaLegible(m.fecha_inicio)}}</td>
+                    <td>{{fechaCortaLegible(m.fecha_fin)}}</td>
                     <td>{{m.estado}}</td>
                   </tr>
                   <tr *ngIf="!membresiasCliente.length"><td colspan="6">No hay membresías asignadas todavía.</td></tr>
@@ -1847,7 +1847,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
                 <div class="sales-checkout-actions">
                   <p class="sales-checkout-note" *ngIf="!caja?.caja_abierta">
                     La caja está cerrada. <button type="button" class="sales-inline-link"
-                      (click)="cambiarSegcion('caja')">Abrir caja</button> antes de cobrar.
+                      (click)="irACajaParaContinuar('ventas')">Abrir caja</button> antes de cobrar. Puedes regresar sin perder el carrito.
                   </p>
                   <p class="sales-checkout-note" *ngIf="caja?.caja_abierta && !ventaItems.length">
                     Agrega al menos un producto al carrito para continuar.
@@ -1868,6 +1868,11 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
       </ng-container>
 
       <ng-container *ngIf="seccion==='caja'">
+        <div class="mg-wizard-attention" *ngIf="moduloPendienteTrasCaja" role="status">
+          <strong>Estabas registrando {{moduloPendienteTrasCaja==='ventas' ? 'una venta' : 'una membresía'}}.</strong>
+          <p>{{caja?.caja_abierta ? 'La caja está abierta. Puedes regresar al cobro con los datos que habías seleccionado.' : 'Abre la caja para continuar. No se han eliminado los datos de tu formulario.'}}</p>
+          <button type="button" class="admin-primary" *ngIf="caja?.caja_abierta" (click)="volverAlCobroPendiente()">Volver a {{moduloPendienteTrasCaja==='ventas' ? 'la venta' : 'la membresía'}} →</button>
+        </div>
         <section class="management-grid">
           <article class="admin-form-card" *ngIf="!caja?.caja_abierta"><div class="management-heading"><div><h2>Abrir caja</h2><p>Necesaria para cobrar en efectivo.</p></div><span>$</span></div><form (ngSubmit)="abrirCaja()"><label>Monto inicial<input type="number" min="0" step="0.01" [(ngModel)]="cajaAbrirForm.monto_inicial" name="camonto"></label><label>Observación<input [(ngModel)]="cajaAbrirForm.observacion" name="caobs"></label><button class="admin-primary" type="submit">Abrir caja</button></form></article>
           <article class="admin-form-card" *ngIf="caja?.caja_abierta"><div class="management-heading"><div><h2>Caja abierta</h2><p>Monto esperado: S/ {{caja?.resumen?.monto_esperado ?? 0 | number:'1.2-2'}}</p></div><span>$</span></div><form (ngSubmit)="movimientoCaja()"><div class="form-row"><label>Tipo<select [(ngModel)]="movCajaForm.tipo" name="mctipo"><option>Ingreso</option><option>Egreso</option></select></label><label>Monto<input type="number" min="0.01" step="0.01" [(ngModel)]="movCajaForm.monto" name="mcmonto"></label></div><label>Descripción<input [(ngModel)]="movCajaForm.descripcion" name="mcdesc" required></label><button class="admin-primary" type="submit">Registrar movimiento</button></form><hr><form (ngSubmit)="cerrarCaja()"><label>Monto real contado<input type="number" min="0" step="0.01" [(ngModel)]="cajaCerrarForm.monto_real" name="ccmonto"></label><button class="admin-secondary" type="submit">Cerrar caja</button></form></article>
@@ -2455,7 +2460,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
                 <strong>No se pudo guardar la reserva</strong>
                 <p>{{reservaError}}</p>
                 <button type="button" class="admin-secondary" *ngIf="reservaError.toLowerCase().includes('membresía') || reservaError.toLowerCase().includes('membresia')"
-                  (click)="cambiarSegcion('membresias')">Revisar membresía del socio</button>
+                  (click)="revisarMembresiaDesdeReserva()">Revisar membresía del socio seleccionado</button>
               </div>
               <div class="form-row">
                 <button class="admin-primary mg-reserva-submit" type="submit" [disabled]="!reservaListaParaGuardar"
@@ -4428,6 +4433,12 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   movCajaForm: any = {tipo:'Ingreso',monto:0,descripcion:'',origen:'Manual'};
   gastoForm: any = {descripcion:'',monto:0};
   cajaCerrarForm: any = {monto_real:0,observacion:''};
+
+  fechaCortaLegible(valor:unknown):string {
+    const iso=String(valor||'').slice(0,10);
+    const partes=/^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+    return partes ? partes[3]+'/'+partes[2]+'/'+partes[1] : (iso||'—');
+  }
 
   /** Fecha de calendario local (no UTC): evita mostrar mañana al registrar algo de noche en Perú. */
   fechaLocalHoy(fecha: Date = new Date()): string {
@@ -7081,6 +7092,26 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   anularCompra(id:number){ if(!confirm('¿Anular esta compra?')) return; this.api.anularCompra(id).subscribe({next:r=>{this.ok(r.mensaje||'Compra anulada');this.cargarCompras();this.cargarProductos();this.cargarKardex();this.cargarDashboard();},error:e=>this.mostrarError(e)}); }
 
   ventaGuardando = false;
+  moduloPendienteTrasCaja: 'membresias' | 'ventas' | null = null;
+  irACajaParaContinuar(modulo: 'membresias' | 'ventas'):void {
+    this.moduloPendienteTrasCaja=modulo;
+    this.cambiarSegcion('caja');
+  }
+  volverAlCobroPendiente():void {
+    const pendiente=this.moduloPendienteTrasCaja;
+    if(!pendiente)return;
+    this.moduloPendienteTrasCaja=null;
+    this.cambiarSegcion(pendiente);
+  }
+  revisarMembresiaDesdeReserva():void {
+    const socio=Number(this.reservaForm?.id_cliente||0);
+    this.cambiarSegcion('membresias');
+    if(!socio)return;
+    setTimeout(()=>{
+      this.membresiaForm.id_cliente=socio;
+      this.consultarEstadoMembresiaSocio();
+    },0);
+  }
   agregarItemVenta(){ if(!this.ventaForm.id_producto || Number(this.ventaForm.cantidad)<1){this.error='Selecciona producto y cantidad.';return;} const p=this.productos.find(x=>x.id_producto===this.ventaForm.id_producto); if(!p || Number(p.stock)<Number(this.ventaForm.cantidad)){this.error='Stock insuficiente para agregar ese producto.';return;} if(this.ventaItems.some(i=>i.id_producto===this.ventaForm.id_producto)){this.error='Ese producto ya está en el carrito.';return;} this.error='';this.ventaItems.push({id_producto:this.ventaForm.id_producto,cantidad:Number(this.ventaForm.cantidad)});this.ventaForm.id_producto=0;this.ventaForm.cantidad=1; }
   quitarItemVenta(i:number){this.ventaItems.splice(i,1);}
   get totalVentaPreview():number{return this.ventaItems.reduce((s,i)=>s+(Number(i.cantidad)*this.precioProducto(i.id_producto)),0);}
