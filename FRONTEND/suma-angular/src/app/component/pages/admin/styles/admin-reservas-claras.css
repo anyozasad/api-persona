@@ -385,7 +385,7 @@
    grid-template-columns:minmax(300px,.8fr) minmax(570px,1.3fr)!important;
  }
 }
-@media(max-width:1090px){
+@media(max-width:1270px){
  .admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui {
    grid-template-columns:minmax(0,1fr)!important;
  }
