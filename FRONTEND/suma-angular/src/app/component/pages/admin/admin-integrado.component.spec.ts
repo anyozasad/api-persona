@@ -24,7 +24,8 @@ describe('AdminIntegradoComponent - pruebas funcionales del dashboard', () => {
       'crearReservaAdmin', 'actualizarReservaAdmin', 'eliminarReservaAdmin', 'comprobantePago', 'verificacionEfsrt', 'completarFotosIniciales',
       'crearMembresia', 'actualizarMembresia', 'eliminarMembresia',
       'crearCliente', 'actualizarCliente', 'enviarWhatsappGym', 'enviarWhatsappTodosGym', 'guardarWhatsappKeyGym',
-      'estadoMembresiaCliente', 'contratarMembresia', 'renovarMembresia'
+      'estadoMembresiaCliente', 'contratarMembresia', 'renovarMembresia',
+      'registrarEntrada', 'registrarSalida', 'registrarCompra'
     ]);
 
     api.estadoOperativo.and.returnValue(of({
@@ -46,6 +47,9 @@ describe('AdminIntegradoComponent - pruebas funcionales del dashboard', () => {
     api.estadoMembresiaCliente.and.returnValue(of({tiene_membresia_vigente:false,membresia_actual:null}));
     api.contratarMembresia.and.returnValue(of({}));
     api.renovarMembresia.and.returnValue(of({}));
+    api.registrarEntrada.and.returnValue(of({mensaje:'Entrada registrada'}));
+    api.registrarSalida.and.returnValue(of({mensaje:'Salida registrada'}));
+    api.registrarCompra.and.returnValue(of({mensaje:'Compra registrada'}));
     api.cajaActual.and.returnValue(of({ caja_abierta: false, caja: null }));
     api.historialCaja.and.returnValue(of([]));
     api.configuracion.and.returnValue(of({
@@ -288,6 +292,52 @@ describe('AdminIntegradoComponent - pruebas funcionales del dashboard', () => {
     component.configEstado = {api:true,mysql:true,operativo:false,faltantes:['integridad:ventas']};
     expect(component.soloDatosLegacyConfiguracion).toBeTrue();
     expect(component.estadoConfiguracionTexto).toContain('datos antiguos por revisar');
+  });
+
+  it('regresa desde Caja a la venta sin perder el carrito', () => {
+    spyOn(component,'cambiarSegcion').and.stub();
+    component.ventaItems=[{id_producto:4,cantidad:2}];
+    component.ventaForm.id_cliente=11;
+    component.irACajaParaContinuar('ventas');
+    expect(component.moduloPendienteTrasCaja).toBe('ventas');
+    expect(component.cambiarSegcion).toHaveBeenCalledWith('caja');
+    component.volverAlCobroPendiente();
+    expect(component.cambiarSegcion).toHaveBeenCalledWith('ventas');
+    expect(component.ventaItems).toEqual([{id_producto:4,cantidad:2}]);
+    expect(component.ventaForm.id_cliente).toBe(11);
+    expect(component.moduloPendienteTrasCaja).toBeNull();
+  });
+
+  it('no duplica una compra con dos clics antes de responder el servidor', () => {
+    const pendiente=new Subject<any>();
+    api.registrarCompra.and.returnValue(pendiente.asObservable());
+    component.compraForm={id_proveedor:3,id_producto:0,cantidad:1,precio_compra:0,
+      tipo_comprobante:'Factura',numero_comprobante:'F-110'};
+    component.compraItems=[{id_producto:8,cantidad:2,precio_compra:20}];
+    component.registrarCompra();
+    component.registrarCompra();
+    expect(api.registrarCompra).toHaveBeenCalledTimes(1);
+    expect(component.compraGuardando).toBeTrue();
+    pendiente.error(new Error('Error de prueba'));
+    expect(component.compraGuardando).toBeFalse();
+    expect(component.compraItems.length).toBe(1);
+  });
+
+  it('bloquea dos clics de asistencia hasta terminar el primero', () => {
+    const pendiente=new Subject<any>();
+    api.registrarEntrada.and.returnValue(pendiente.asObservable());
+    component.asistenciaCliente=11;
+    component.registrarEntrada();
+    component.registrarEntrada();
+    component.registrarSalida();
+    expect(api.registrarEntrada).toHaveBeenCalledTimes(1);
+    expect(api.registrarSalida).not.toHaveBeenCalled();
+    expect(component.asistenciaGuardando).toBeTrue();
+  });
+
+  it('muestra fechas cortas de membresía sin códigos ISO en la tabla', () => {
+    expect(component.fechaCortaLegible('2026-12-05T05:00:00.000000Z')).toBe('05/12/2026');
+    expect(component.fechaCortaLegible('2027-02-02')).toBe('02/02/2027');
   });
 
   it('Membresías muestra solo los tres planes publicados en la pantalla principal', () => {
