@@ -154,7 +154,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
         <button type="button" class="mg-focus-nav-button" [class.active]="seccion==='dashboard'"
           [attr.aria-current]="seccion==='dashboard' ? 'page' : null"
           (click)="cambiarSegcion('dashboard')">
-          <span class="mg-focus-nav-icon" aria-hidden="true">⌂</span>
+          <span class="mg-focus-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5M5.5 9.5V21h13V9.5M9 21v-7h6v7"/></svg></span>
           <span>Inicio</span>
         </button>
         <button type="button" class="mg-focus-nav-button" *ngFor="let area of areasPanelAdmin"
@@ -162,7 +162,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
           [attr.aria-current]="areaActualAdmin?.id===area.id ? 'page' : null"
           [attr.title]="area.ayuda"
           (click)="abrirAreaPrincipalAdmin(area.id)">
-          <span class="mg-focus-nav-icon" aria-hidden="true">{{area.icono}}</span>
+          <span class="mg-focus-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path [attr.d]="iconoSeccionAdmin[area.id]"/></svg></span>
           <span>{{area.nombre}}</span>
         </button>
       </nav>
@@ -3830,6 +3830,15 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   // Reportes y Configuración están agrupados en Administración.
   readonly accesosDirectosAdmin=[...this.accesosPrincipalesAdmin];
   /** Navegación por tareas: un área abre su pantalla real sin menús secundarios. */
+  /** Íconos lineales uniformes para el menú administrativo (sin caracteres de fuente inconsistentes). */
+  readonly iconoSeccionAdmin: Record<string,string> = {
+    socios:'M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8a4 4 0 0 0 0 8M17 11a3 3 0 1 0 0-6M19 15a4 4 0 0 1 3 4v1',
+    entrenamiento:'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4M8 15h3M14 15h3M8 18h3',
+    inventario:'M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10',
+    ventas:'M3 5h2l2 11h12l2-8H6M9 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2M18 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2',
+    atencion:'M3 5h18v14H3zM3 7l9 7 9-7',
+    administracion:'M4 5h16v14H4zM4 10h16M8 15h8M8 18h5'
+  };
   readonly areasPanelAdmin: Array<{
     id:string; nombre:string; icono:string; principal:string; ayuda:string;
     opciones:Array<{id:string;nombre:string}>
