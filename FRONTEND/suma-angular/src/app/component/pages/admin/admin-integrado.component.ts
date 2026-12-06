@@ -2396,8 +2396,8 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
           <article class="admin-form-card">
             <div class="management-heading">
               <div>
-                <h2>{{reservaEditandoId ? 'Editar reserva' : 'Nueva reserva'}}</h2>
-                <p>Completa estos 3 pasos para programar una clase.</p>
+                <h2>{{reservaEditandoId ? 'Editar reserva' : 'Registrar reserva'}}</h2>
+                <p>Selecciona al socio, la clase y la fecha.</p>
               </div>
             </div>
             <div class="mg-reserva-prerequisito" *ngIf="!clientes.length || !clases.length" role="status">
@@ -2408,12 +2408,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
               </button>
             </div>
             <form (ngSubmit)="guardarReservaAdmin()">
-              <div class="mg-reserva-progress" role="status" aria-label="Pasos de la reserva">
-                <span [class.done]="!!reservaForm.id_cliente">{{reservaForm.id_cliente ? '✓' : '1'}} Socio</span>
-                <span [class.done]="!!reservaForm.id_clase">{{reservaForm.id_clase ? '✓' : '2'}} Clase</span>
-                <span [class.done]="reservaListaParaGuardar">{{reservaListaParaGuardar ? '✓' : '3'}} Fecha válida</span>
-              </div>
-              <label><span class="mg-reserva-label"><b>1</b> Selecciona un socio</span>
+              <label><span class="mg-reserva-label">Socio</span>
                 <select name="resSocio" [(ngModel)]="reservaForm.id_cliente" (ngModelChange)="reservaError=''" required>
                   <option [ngValue]="0">Selecciona un socio</option>
                   <option *ngFor="let c of clientes" [ngValue]="c.id_cliente" [disabled]="c.estado!=='Activo'">
@@ -2421,7 +2416,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
                   </option>
                 </select>
               </label>
-              <label><span class="mg-reserva-label"><b>2</b> Selecciona una clase</span>
+              <label><span class="mg-reserva-label">Clase y horario</span>
                 <select name="resClase" [(ngModel)]="reservaForm.id_clase" (ngModelChange)="ajustarFechaAlElegirClase()" required>
                   <option [ngValue]="0">Selecciona una clase</option>
                   <option *ngFor="let c of clases" [ngValue]="c.id_clase" [disabled]="c.estado!=='Activo'">
@@ -2429,33 +2424,27 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
                   </option>
                 </select>
               </label>
-              <label><span class="mg-reserva-label"><b>3</b> Elige la fecha</span>
+              <label><span class="mg-reserva-label">Fecha de la clase</span>
                 <input type="date" name="resFecha" [(ngModel)]="reservaForm.fecha_clase" (ngModelChange)="reservaError=''"
                   [min]="fechaMinimaReserva" [attr.aria-describedby]="'mg-ayuda-reserva'" required>
               </label>
-              <p class="mg-reserva-ayuda" id="mg-ayuda-reserva">La fecha debe coincidir con el día de la clase. También se verificarán la membresía vigente y los cupos.</p>
+              <p class="mg-reserva-ayuda" id="mg-ayuda-reserva" *ngIf="reservaForm.id_clase">Día de clase: <strong>{{diaClaseSeleccionada}}</strong>. La membresía y los cupos se comprobarán al guardar.</p>
               <div class="mg-reserva-fecha-invalida" role="alert" *ngIf="!fechaCoincideConClase && reservaForm.id_clase && reservaForm.fecha_clase">
                 <strong>La fecha no corresponde a esta clase.</strong>
                 <p>Esta clase se dicta los {{diaClaseSeleccionada}}. El día que elegiste no coincide con su horario.</p>
                 <button class="admin-secondary" type="button" *ngIf="fechaSugeridaReserva"
                   (click)="usarFechaSugeridaReserva()">Usar {{fechaSugeridaReserva | date:'dd/MM/yyyy'}}</button>
               </div>
-              <p class="mg-reserva-estado" role="status" *ngIf="!reservaListaParaGuardar && !reservaGuardando && fechaCoincideConClase">
-                {{!clientes.length ? 'Primero registra un socio.' : !clases.length ? 'Primero registra una clase.' : 'Completa los tres pasos con una fecha válida para activar el botón.'}}
-              </p>
               <div class="mg-reserva-error" role="alert" *ngIf="reservaError">
                 <strong>No se pudo guardar la reserva</strong>
                 <p>{{reservaError}}</p>
                 <button type="button" class="admin-secondary" *ngIf="reservaError.toLowerCase().includes('membresía') || reservaError.toLowerCase().includes('membresia')"
                   (click)="cambiarSegcion('membresias')">Revisar membresía del socio</button>
               </div>
-              <div *ngIf="reservaListaParaGuardar" class="mg-wizard-summary" role="status">
-                <strong>Ya puedes registrar.</strong>
-                <p>Los tres datos están completos. Al guardar, el sistema comprobará la membresía y el cupo.</p>
-              </div>
               <div class="form-row">
-                <button class="admin-primary" type="submit" [disabled]="!reservaListaParaGuardar">
-                  {{reservaGuardando ? 'Guardando...' : (reservaEditandoId ? 'Guardar cambios' : 'Registrar reserva')}}
+                <button class="admin-primary mg-reserva-submit" type="submit" [disabled]="!reservaListaParaGuardar"
+                  [title]="reservaListaParaGuardar ? 'Guardar reserva en el sistema' : 'Completa socio, clase y fecha válida'">
+                  {{reservaGuardando ? 'Guardando...' : (reservaEditandoId ? 'Guardar cambios de la reserva' : 'Registrar reserva')}}
                 </button>
                 <button *ngIf="reservaEditandoId" class="admin-secondary" type="button"
                   (click)="cancelarEdicionReservaAdmin()">Cancelar edición</button>
@@ -2463,7 +2452,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
             </form>
           </article>
           <article class="admin-list-card wide-card">
-            <div class="management-heading"><div><h2>Reservas registradas</h2><p>Consulta las reservas y administra su asistencia.</p></div><span class="mg-reserva-total" aria-label="Cantidad de reservas">{{reservasCargando || reservasError ? '—' : reservas.length}} {{reservasCargando ? 'cargando' : reservasError ? 'sin datos' : reservas.length===1 ? 'reserva' : 'reservas'}}</span></div>
+            <div class="management-heading"><div><h2>Reservas registradas</h2><p>Consulta las reservas, edita una fecha o registra asistencias.</p></div><span class="mg-reserva-total" aria-label="Cantidad de reservas">{{reservasCargando || reservasError ? '—' : reservas.length}} {{reservasCargando ? 'cargando' : reservasError ? 'sin datos' : reservas.length===1 ? 'reserva' : 'reservas'}}</span></div>
             <div class="mg-reservas-empty-state" *ngIf="reservasCargando" role="status" aria-live="polite">
               <strong>Cargando reservas...</strong><p>Consultando las reservas guardadas en MySQL.</p>
             </div>
@@ -2502,20 +2491,29 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
                     <td>{{r.fecha_clase | date:'dd/MM/yyyy'}}</td>
                     <td><span class="mg-reserva-estado-chip">{{r.estado}}</span></td>
                     <td>
-                      <details class="mg-reserva-acciones">
-                        <summary [attr.aria-label]="'Gestionar reserva número '+r.id_reserva" title="Editar la reserva, registrar asistencia o cancelarla">Gestionar</summary>
-                        <div class="mg-reserva-acciones-lista">
-                          <button class="table-action" type="button" [disabled]="!reservaAdmiteCambioEstado(r)"
-                            (click)="editarReservaAdmin(r)">Editar reserva</button>
-                          <button class="table-action" type="button" [disabled]="!reservaAdmiteCambioEstado(r)"
-                            (click)="cambiarEstadoReserva(r.id_reserva,'Asistio')">Marcar asistencia</button>
-                          <button class="admin-secondary" type="button" [disabled]="!reservaAdmiteCambioEstado(r)"
-                            (click)="cambiarEstadoReserva(r.id_reserva,'NoAsistio')">Marcar inasistencia</button>
-                          <button class="table-danger" type="button" [disabled]="!reservaAdmiteCambioEstado(r)"
-                            title="Cancelar sin borrar el historial"
-                            (click)="cancelarReservaAdmin(r)">Cancelar reserva</button>
-                        </div>
-                      </details>
+                      <div class="mg-reserva-row-actions" *ngIf="reservaAdmiteCambioEstado(r); else reservaFinalizadaAcciones">
+                        <button class="mg-reserva-edit-btn" type="button" (click)="editarReservaAdmin(r)"
+                          [attr.aria-label]="'Editar reserva de '+nombreCliente(r.cliente)">Editar</button>
+                        <details class="mg-reserva-acciones mg-asistencia-menu">
+                          <summary [attr.aria-label]="'Registrar asistencia de '+nombreCliente(r.cliente)"
+                            title="Elegir si el socio asistió o no asistió">Asistencia</summary>
+                          <div class="mg-reserva-acciones-lista">
+                            <button type="button" class="mg-reserva-asistio"
+                              (click)="confirmarAsistenciaReserva(r,'Asistio')">Confirmar que asistió</button>
+                            <button type="button" class="mg-reserva-no-asistio"
+                              (click)="confirmarAsistenciaReserva(r,'NoAsistio')">Confirmar que no asistió</button>
+                          </div>
+                        </details>
+                        <details class="mg-reserva-acciones mg-reserva-more">
+                          <summary [attr.aria-label]="'Más opciones de la reserva de '+nombreCliente(r.cliente)" title="Otras acciones de la reserva">Más</summary>
+                          <div class="mg-reserva-acciones-lista">
+                            <button type="button" class="mg-reserva-cancel-btn"
+                              title="Cancelar la reserva conservando el historial"
+                              (click)="cancelarReservaAdmin(r)">Cancelar reserva</button>
+                          </div>
+                        </details>
+                      </div>
+                      <ng-template #reservaFinalizadaAcciones><span class="mg-reserva-completada">Sin acciones pendientes</span></ng-template>
                     </td>
                   </tr>
                   <tr *ngIf="reservas.length && !reservasFiltradas.length">
@@ -7410,6 +7408,17 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   /** Los estados finalizados no deben editarse desde los botones del dashboard. */
   reservaAdmiteCambioEstado(reserva:any):boolean{
     return ['Reservada','Confirmada'].includes(String(reserva?.estado||''));
+  }
+
+  /** Confirmación contextual: una asistencia no se guarda por tocar un botón accidentalmente. */
+  confirmarAsistenciaReserva(reserva:any,estado:'Asistio'|'NoAsistio'):void{
+    if(!this.reservaAdmiteCambioEstado(reserva))return;
+    const nombre=this.nombreCliente(reserva?.cliente);
+    const mensaje=estado==='Asistio'
+      ? '¿Confirmar que '+nombre+' ASISTIÓ a esta clase? Esta acción quedará registrada.'
+      : '¿Confirmar que '+nombre+' NO ASISTIÓ a esta clase? Esta acción quedará registrada.';
+    if(!window.confirm(mensaje))return;
+    this.cambiarEstadoReserva(Number(reserva.id_reserva),estado);
   }
 
   cambiarEstadoReserva(id:number,estado:string){
