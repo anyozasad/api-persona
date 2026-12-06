@@ -33,6 +33,36 @@ describe('Portal Entrenador - funcionalidad real y acceso seguro', () => {
   });
 
 
+  it('pide confirmación antes de reemplazar una rutina que estaba escribiendo', () => {
+    component.clientes.push({id_cliente:15,nombres:'Ana',apellidos:'Socio',estado:'Activo'});
+    component.rutinaForm={...component.rutinaForm,id_cliente:11,nombre_rutina:'Rutina sin guardar'};
+    component.prepararRutinaSocio({id_cliente:15});
+    expect(component.confirmacion?.tipo).toBe('preparar-socio');
+    expect(component.rutinaForm.nombre_rutina).toBe('Rutina sin guardar');
+    expect(component.rutinaForm.id_cliente).toBe(11);
+    component.cerrarConfirmacion();
+    expect(component.rutinaForm.nombre_rutina).toBe('Rutina sin guardar');
+    component.prepararRutinaSocio({id_cliente:15});
+    component.confirmarOperacion();
+    expect(component.confirmacion).toBeNull();
+    expect(component.rutinaForm.id_cliente).toBe(15);
+    expect(component.rutinaForm.nombre_rutina).toBe('');
+    expect(component.seccion).toBe('rutinas');
+  });
+
+  it('al abrir un borrador no borra un ejercicio sin confirmar', () => {
+    component.rutinas.push({id_rutina:44,id_cliente:11,id_entrenador:7,
+      estado:'Inactivo',nombre_rutina:'Borrador',detalles:[]});
+    component.detalleForm={...component.detalleForm,id_rutina:21,ejercicio:'Sentadilla por guardar'};
+    component.seleccionarRutinaParaEjercicios(component.rutinas[1]);
+    expect(component.confirmacion?.tipo).toBe('seleccionar-rutina');
+    expect(component.detalleForm.ejercicio).toBe('Sentadilla por guardar');
+    component.confirmarOperacion();
+    expect(component.confirmacion).toBeNull();
+    expect(component.detalleForm.id_rutina).toBe(44);
+    expect(component.detalleForm.ejercicio).toBe('');
+  });
+
   it('busca clases del entrenador por nombre, día y horario sin alterar la agenda', () => {
     const clases=[
       {id_clase:1,nombre:'Entrenamiento inicial',dia_semana:'Miércoles',hora_inicio:'18:00',hora_fin:'19:00',estado:'Activo'},
