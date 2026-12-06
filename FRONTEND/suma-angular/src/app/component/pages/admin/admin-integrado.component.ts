@@ -1228,10 +1228,10 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
                     </option>
                   </select>
                 </label>
-                <p *ngIf="planesCargando" role="status">Cargando planes disponibles...</p>
-                <p *ngIf="!planesCargando && planesError" role="alert">{{planesError}}</p>
-                <p *ngIf="!planesCargando && !planesError && !planesOfertaPrincipal.length" role="status">Todavía no hay tarifas disponibles. Revisa los planes.</p>
-                <p *ngIf="!planesCargando && !planesError && !membresiaForm.id_membresia && planesOfertaPrincipal.length"
+                <p *ngIf="planesCargando && !membresiaVigente" role="status">Cargando planes disponibles...</p>
+                <p *ngIf="!planesCargando && planesError && !membresiaVigente" role="alert">{{planesError}}</p>
+                <p *ngIf="!planesCargando && !planesError && !planesOfertaPrincipal.length && !membresiaVigente" role="status">Todavía no hay tarifas disponibles. Revisa los planes.</p>
+                <p *ngIf="!planesCargando && !planesError && !membresiaVigente && !membresiaForm.id_membresia && planesOfertaPrincipal.length"
                   class="mg-boton-bloqueado-explicacion" role="status">
                   Elige un plan para activar «Siguiente: confirmar».
                 </p>
@@ -1240,7 +1240,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
                   <button type="button" class="admin-primary"
                     [disabled]="membresiaEstadoCargando || !!membresiaEstadoError || !planEnMembresia || (!membresiaVigente && (planesCargando || !!planesError || !planesOfertaPrincipal.length))"
                     (click)="pasoMembresia=3">Siguiente: confirmar →</button>
-                  <button *ngIf="!planesOfertaPrincipal.length || !!planesError" type="button" class="admin-secondary"
+                  <button *ngIf="!membresiaVigente && (!planesOfertaPrincipal.length || !!planesError)" type="button" class="admin-secondary"
                     (click)="cambiarSegcion('planes')">Configurar planes disponibles</button>
                 </div>
               </section>
@@ -3957,6 +3957,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     const id = Number(this.membresiaForm.id_cliente || 0);
     this.membresiaVigente = null;
     this.membresiaEstadoError = '';
+    this.pasoMembresia = 1;
     this.membresiaForm.id_membresia = 0;
     if (!id) { this.membresiaEstadoCargando = false; return; }
     this.membresiaEstadoCargando = true;
