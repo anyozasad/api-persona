@@ -120,7 +120,7 @@
           </div>
         </section>
 
-        <div class="trainer-kpis" aria-label="Indicadores obtenidos de MySQL">
+        <div class="trainer-kpis" aria-label="Indicadores del entrenador">
           <article>
             <div class="trainer-kpi-head"><span>Socios con rutina</span>
               <span class="trainer-kpi-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2H3M17 9a3 3 0 0 1 0 6M17 17c2.2.2 4 1.7 4 3"/></svg></span>
@@ -393,7 +393,7 @@
                 <label>Fecha de inicio<input type="date" [(ngModel)]="rutinaForm.fecha_inicio" name="ri" [disabled]="guardandoRutina" required></label>
                 <label>Fecha de fin<input type="date" [(ngModel)]="rutinaForm.fecha_fin" name="rf" [disabled]="guardandoRutina"></label>
               </div>
-              <p class="trainer-form-hint" role="note">{{rutinaEditandoId ? 'Los cambios se guardan en MySQL. Para activar o finalizar, utiliza las acciones de la rutina.' : 'La rutina se guarda como borrador. Solo se activará después de agregar ejercicios y pulsar «Publicar para el socio».'}}</p>
+              <p class="trainer-form-hint" role="note">{{rutinaEditandoId ? 'Guarda los cambios aquí. Para publicar o finalizar la rutina, usa las opciones de su tarjeta.' : 'Guarda la rutina como borrador. Después añade los ejercicios y publícala cuando esté lista.'}}</p>
               <button class="trainer-primary trainer-form-submit" type="submit" [disabled]="gestionRutinasBloqueada || !rutinaForm.id_cliente || !rutinaForm.nombre_rutina.trim() || !rutinaForm.fecha_inicio">
                 <svg class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h12l4 4v14H3V3h2zM7 3v6h10V3M7 21v-9h10v9"/></svg><span>{{guardandoRutina ? 'Guardando rutina...' : rutinaEditandoId ? 'Guardar cambios de la rutina' : 'Guardar borrador de rutina'}}</span><svg class="trainer-btn-icon trainer-btn-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
               </button>
