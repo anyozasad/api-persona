@@ -3996,7 +3996,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
 
   readonly guiasTareasAdmin: Record<string, string> = {
     clientes: 'Busca al socio por nombre o DNI. Si no existe, pulsa «Agregar Socio» y completa sus datos.',
-    membresias: 'Selecciona al socio; si ya tiene una membresía activa, renovarás su plan actual. Si no, elige un plan nuevo. Revisa el importe antes de confirmar.',
+    membresias: 'Selecciona al socio. Si tiene un plan activo, pulsa «Confirmar renovación y pago»; de lo contrario, elige un plan y pulsa «Confirmar membresía y pago». Comprueba el importe antes.',
     planes: 'Consulta los planes disponibles y administra sus precios y duración. Después podrás asignarlos en Membresías.',
     pagos: 'Consulta el historial de pagos. Para asignar o renovar la membresía de un socio, entra a Membresías.',
     renovaciones: 'Consulta los socios con membresías próximas a vencer y utiliza su ficha para gestionar la renovación.',
