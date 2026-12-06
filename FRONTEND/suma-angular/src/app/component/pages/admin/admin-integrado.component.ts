@@ -941,15 +941,15 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
 
           <section class="clients-v3-stats">
             <article>
-              <span class="clients-v3-stat-icon">♙</span>
+              <span class="clients-v3-stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.5"/><path d="M3 20v-1.5a6 6 0 0 1 12 0V20M18 11a3 3 0 0 1 0 6M18 17a4 4 0 0 1 3 3"/></svg></span>
               <div><small>TOTAL DE SOCIOS</small><b>{{clientes.length}}</b><p>registros en el sistema</p></div>
             </article>
             <article>
-              <span class="clients-v3-stat-icon success">✓</span>
+              <span class="clients-v3-stat-icon success" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 5 5L20 7"/></svg></span>
               <div><small>SOCIOS ACTIVOS</small><b>{{clientesActivos}}</b><p>pueden usar el servicio</p></div>
             </article>
             <article>
-              <span class="clients-v3-stat-icon muted">–</span>
+              <span class="clients-v3-stat-icon muted" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg></span>
               <div><small>SOCIOS INACTIVOS</small><b>{{clientesInactivos}}</b><p>historial conservado</p></div>
             </article>
           </section>
@@ -980,7 +980,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
               <table class="clients-v3-table">
                 <thead>
                   <tr>
-                    <th>CLIENTE</th>
+                    <th>SOCIO</th>
                     <th>DNI</th>
                     <th>CONTACTO</th>
                     <th>ESTADO</th>
@@ -994,7 +994,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
                         <span>{{inicialesCliente(c)}}</span>
                         <div>
                           <b>{{nombreCliente(c)}}</b>
-                          <small>Cliente #{{c.id_cliente}}</small>
+                          <small>Socio #{{c.id_cliente}}</small>
                         </div>
                       </div>
                     </td>
