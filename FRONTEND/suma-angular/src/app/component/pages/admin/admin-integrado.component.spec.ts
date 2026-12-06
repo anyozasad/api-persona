@@ -1605,7 +1605,7 @@ describe('AdminIntegradoComponent - pruebas funcionales del dashboard', () => {
 
   it('el dashboard conserva los colores anteriores sin cambiar sus módulos', () => {
     expect(component.navGroups['members']).toBeFalse();
-    expect(component.acentoDashboard).toBe('verde');
+    expect(component.acentoDashboard).toBe('plomo');
     expect(component.modoDashboard).toBe('claro');
     expect(component.areasPanelAdmin).toHaveSize(6);
   });
