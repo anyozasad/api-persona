@@ -1470,6 +1470,29 @@ describe('AdminIntegradoComponent - pruebas funcionales del dashboard', () => {
     expect(component.error).toContain('no puede ser anterior');
   });
 
+  it('pide confirmación antes de guardar la asistencia de una reserva', () => {
+    const reserva = { id_reserva:42, estado:'Reservada', cliente:{nombres:'Socio',apellidos:'Demo'} };
+    component.reservas=[reserva];
+    const confirmar=spyOn(window,'confirm').and.returnValues(false,true);
+    const guardar=spyOn(component,'cambiarEstadoReserva');
+
+    component.confirmarAsistenciaReserva(reserva,'Asistio');
+    expect(guardar).not.toHaveBeenCalled();
+
+    component.confirmarAsistenciaReserva(reserva,'NoAsistio');
+    expect(confirmar).toHaveBeenCalledTimes(2);
+    expect(guardar).toHaveBeenCalledOnceWith(42,'NoAsistio');
+  });
+
+  it('no ofrece cambiar asistencia cuando la reserva está cancelada o finalizada', () => {
+    const reserva={id_reserva:43,estado:'Cancelada',cliente:{nombres:'Socio',apellidos:'Prueba'}};
+    const confirmar=spyOn(window,'confirm');
+    const guardar=spyOn(component,'cambiarEstadoReserva');
+    component.confirmarAsistenciaReserva(reserva,'Asistio');
+    expect(confirmar).not.toHaveBeenCalled();
+    expect(guardar).not.toHaveBeenCalled();
+  });
+
   it('actualiza el estado de una reserva mediante la API y recarga sus datos', () => {
     api.cambiarEstadoReserva.and.returnValue(of({ mensaje: 'Reserva actualizada' }));
     spyOn(component, 'ok');
