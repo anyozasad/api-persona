@@ -965,3 +965,376 @@
    margin:0 1px 3px!important;
  }
 }
+
+/* TABLER SOCIOS & FORMULARIOS — jerarquía compacta y datos legibles */
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-shell{
+  display:grid!important;
+  gap:16px!important;
+  min-width:0!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-hero{
+  min-height:120px!important;
+  padding:24px 29px!important;
+  gap:22px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-hero-copy{
+  min-width:0!important;
+  flex:1 1 auto!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-hero-copy>span{
+  font-size:10px!important;
+  font-weight:880!important;
+  letter-spacing:1.4px!important;
+  color:#c6d2de!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-hero-copy>h2{
+  font-size:clamp(25px,2.4vw,34px)!important;
+  line-height:1.1!important;
+  margin:7px 0 7px!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-hero-copy>p{
+  font-size:13px!important;
+  line-height:1.5!important;
+  margin:0!important;
+  color:#cad4e0!important;
+  max-width:570px!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-hero .clients-v3-new{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  gap:9px!important;
+  min-height:46px!important;
+  padding:12px 20px!important;
+  color:#19222e!important;
+  font-size:13px!important;
+  border-radius:11px!important;
+  box-shadow:0 5px 15px #03080f3b!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-hero .clients-v3-new span{
+  color:#18232f!important;
+  font-size:21px!important;
+  font-weight:700!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-stats{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:14px!important;
+  margin:0!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-stats article{
+  display:flex!important;
+  align-items:center!important;
+  gap:16px!important;
+  min-height:112px!important;
+  padding:19px 20px!important;
+  border:1px solid #dbe1e8!important;
+  background:#fff!important;
+  border-radius:15px!important;
+  box-shadow:0 7px 22px #1118270d!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-stats .clients-v3-stat-icon{
+  display:grid!important;
+  place-items:center!important;
+  flex:none!important;
+  width:52px!important;height:52px!important;
+  border-radius:14px!important;
+  background:#3e4a59!important;
+  color:#eef2f7!important;
+  border:1px solid #647384!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-stat-icon svg{
+  width:25px!important;height:25px!important;
+  color:inherit!important;
+  stroke:currentColor!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-stats article>div{
+  min-width:0!important;display:grid!important;gap:3px!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-stats article :is(b,strong){
+  display:block!important;
+  color:#1e2936!important;
+  font-size:clamp(25px,2vw,33px)!important;
+  font-weight:910!important;
+  line-height:1.06!important;
+  letter-spacing:-.8px!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-stats article small{
+  color:#657285!important;
+  font-size:10px!important;
+  font-weight:870!important;
+  letter-spacing:.7px!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-stats article p{
+  margin:3px 0 0!important;
+  color:#717e8f!important;
+  font-size:12px!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-card{
+  padding:0!important;
+  overflow:hidden!important;
+  border-radius:16px!important;
+  border:1px solid #dce2e9!important;
+  box-shadow:0 10px 26px #0b16200d!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-card .clients-v3-toolbar{
+  display:flex!important;
+  align-items:center!important;
+  gap:14px!important;
+  padding:17px 20px!important;
+  background:#f8fafc!important;
+  border-bottom:1px solid #e2e8ee!important;
+  margin:0!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-card .clients-v3-search{
+  display:flex!important;
+  align-items:center!important;
+  gap:12px!important;
+  background:#fff!important;
+  border:1px solid #cbd4df!important;
+  border-radius:11px!important;
+  flex:1!important;
+  min-width:175px!important;
+  min-height:47px!important;
+  padding:0 14px!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-card .clients-v3-search>span{
+  display:grid!important;place-items:center!important;
+  flex:none!important;color:#768596!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-card .clients-v3-search svg{
+  width:21px!important;height:21px!important;
+  stroke:currentColor!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-card .clients-v3-search input{
+  min-width:0!important;flex:1!important;
+  height:45px!important;
+  border:0!important;
+  outline:0!important;
+  background:transparent!important;
+  color:#263341!important;
+  font-size:13px!important;
+  padding:0!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-card .clients-v3-search:focus-within{
+  border-color:#78889b!important;
+  box-shadow:0 0 0 3px #b6c5d538!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-card .clients-v3-filter{
+  min-height:47px!important;
+  min-width:178px!important;
+  border-radius:11px!important;
+  background:#fff!important;
+  border:1px solid #cbd4df!important;
+  color:#293747!important;
+  padding:10px 13px!important;
+  font-size:13px!important;
+  font-weight:700!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-table-wrap{
+  overflow-x:auto!important;
+  background:#fff!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-table{
+  width:100%!important;
+  border-collapse:separate!important;
+  border-spacing:0!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-table thead th{
+  padding:15px 17px!important;
+  text-align:left!important;
+  font-weight:850!important;
+  font-size:10.8px!important;
+  letter-spacing:.7px!important;
+  background:#333e4c!important;
+  color:#f4f6f9!important;
+  border-bottom:1px solid #505e6d!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-table tbody td{
+  padding:14px 17px!important;
+  font-size:13px!important;
+  color:#26313f!important;
+  border-bottom:1px solid #e8edf2!important;
+  vertical-align:middle!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-table tbody tr{
+  background:#fff!important;
+  transition:background .16s!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-table tbody tr:nth-child(even){
+  background:#f9fbfc!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-table tbody tr:hover{
+  background:#edf2f7!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-person{
+  display:flex!important;gap:12px!important;
+  align-items:center!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-person>span{
+  display:grid!important;place-items:center!important;
+  width:39px!important;height:39px!important;
+  flex:none!important;border-radius:11px!important;
+  background:#303a47!important;
+  color:#f9fafb!important;
+  border:1px solid #4e5d6f!important;
+  font-size:12px!important;
+  font-weight:890!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-person b,
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-contact b{
+  color:#1f2b38!important;
+  font-size:13px!important;
+  font-weight:820!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-person small,
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-contact small{
+  display:block!important;
+  margin-top:4px!important;
+  color:#738092!important;
+  font-size:11.5px!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-status{
+  display:inline-flex!important;
+  gap:7px!important;
+  align-items:center!important;
+  background:#eaf0f5!important;
+  border:1px solid #c9d5e1!important;
+  color:#34475b!important;
+  padding:6px 11px!important;
+  border-radius:999px!important;
+  font-weight:820!important;
+  font-size:11px!important;
+  white-space:nowrap!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-status.inactive{
+  background:#f2f3f5!important;
+  border-color:#d9dce2!important;
+  color:#5c6775!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-status i{
+  width:6px!important;height:6px!important;
+  border-radius:50%!important;
+  background:#53677b!important;
+  flex:none!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-status.inactive i{
+  background:#8d98a5!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-actions{
+  display:flex!important;
+  align-items:center!important;
+  flex-wrap:wrap!important;
+  gap:8px!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-actions button{
+  min-height:36px!important;
+  padding:8px 12px!important;
+  border-radius:9px!important;
+  font-size:11.8px!important;
+  font-weight:820!important;
+  background:#fff!important;
+  color:#38485a!important;
+  border:1px solid #cbd3dd!important;
+  box-shadow:none!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-actions button.view{
+  color:#fff!important;
+  background:#343e4b!important;
+  border-color:#343e4b!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-actions button.view:hover{
+  background:#202a35!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-actions button.edit:hover{
+  border-color:#748497!important;
+  background:#eff3f7!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-actions button.danger{
+  color:#a3414b!important;
+  border-color:#ebcfd2!important;
+  background:#fff7f7!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-actions button.danger:hover{
+  color:#7f2732!important;background:#fbe9ea!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-footer{
+  padding:14px 20px!important;
+  border-top:1px solid #e3e8ef!important;
+  background:#fafbfc!important;
+  color:#69788b!important;
+  font-size:12px!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .client-editor-panel{
+  border:1px solid #dce2e9!important;
+  border-radius:18px!important;
+  background:#fff!important;
+  box-shadow:0 13px 33px #0c17200c!important;
+  overflow:hidden!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .client-editor-head{
+  background:linear-gradient(111deg,#242e3b,#374554)!important;
+  padding:23px 28px!important;
+  border-bottom:1px solid #5b6c80!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .client-editor-head :is(h2,p,span){
+  color:#f4f7fa!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .client-editor-head h2{
+  font-size:26px!important;
+  font-weight:880!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .client-editor-form{
+  padding:24px 28px!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .client-editor-section{
+  border:1px solid #e2e7ed!important;
+  border-radius:13px!important;
+  padding:18px!important;
+  background:#fcfdfe!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .client-editor-form :is(input,select,textarea){
+  border:1px solid #c9d3df!important;
+  color:#24303e!important;
+  background:#fff!important;
+  border-radius:10px!important;
+  min-height:43px!important;
+  padding:10px 12px!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .client-editor-form :is(input,select,textarea):focus{
+  border-color:#748598!important;
+  box-shadow:0 0 0 3px #9aadc13d!important;
+}
+@media(max-width:950px){
+  .admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-stats{
+    gap:9px!important;
+  }
+  .admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-stats article{
+    padding:13px!important;
+  }
+}
+@media(max-width:710px){
+  .admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-hero{
+    flex-wrap:wrap!important;
+    padding:18px!important;
+  }
+  .admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-hero .clients-v3-new{
+    width:100%!important;
+  }
+  .admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-stats{
+    grid-template-columns:1fr!important;
+  }
+  .admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-card .clients-v3-toolbar{
+    flex-wrap:wrap!important;
+    padding:12px!important;
+  }
+  .admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-card .clients-v3-search,
+  .admin-shell.admin-home-redesign .mg-current-workspace .clients-v3-card .clients-v3-filter{
+    flex:1 1 100%!important;
+    width:100%!important;
+  }
+  .admin-shell.admin-home-redesign .mg-current-workspace .client-editor-form{
+    padding:14px!important;
+  }
+}
