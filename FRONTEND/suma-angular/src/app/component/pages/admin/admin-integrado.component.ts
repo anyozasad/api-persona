@@ -595,7 +595,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
                 <div class="mg-routine-summary" *ngIf="progresoDatos?.rutina; else sinRutinaProgreso">
                   <b>Rutina asignada</b>
                   <p>{{progresoDatos?.rutina?.observaciones || 'Plan de entrenamiento activo.'}}</p>
-                  <button type="button" class="admin-secondary" (click)="cambiarSegcion('rutinas')">Gestionar rutina</button>
+                  <button type="button" class="admin-secondary" (click)="cambiarSegcion('rutinas')">Ver rutinas</button>
                 </div>
                 <ng-template #sinRutinaProgreso><p class="mg-empty-copy">{{rutinasProgresoIncompletas ? 'No se puede comprobar la rutina porque faltan columnas o tablas de MySQL.' : 'El socio todavía no tiene una rutina asignada.'}}</p></ng-template>
               </article>
@@ -2469,7 +2469,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
             <div *ngIf="!reservasCargando && !reservasError && reservas.length"
                  class="mg-membership-search" role="search" aria-label="Buscar reservas registradas">
               <label class="mg-membership-search-input" for="mg-buscar-reservas">
-                <span aria-hidden="true">⌕</span>
+                <span class="mg-reservas-search-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></span>
                 <input id="mg-buscar-reservas" type="search" [(ngModel)]="reservasBusqueda"
                   placeholder="Buscar socio, DNI, clase, fecha o estado..."
                   aria-label="Buscar una reserva por socio, DNI, clase, fecha o estado"
@@ -2489,7 +2489,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
                     <td><strong>{{nombreCliente(r.cliente)}}</strong><small>Reserva #{{r.id_reserva}}</small></td>
                     <td><strong>{{r.clase?.nombre || 'Clase no disponible'}}</strong><small>{{nombreEntrenador(r.clase?.entrenador)}}</small></td>
                     <td>{{r.fecha_clase | date:'dd/MM/yyyy'}}</td>
-                    <td><span class="mg-reserva-estado-chip">{{r.estado}}</span></td>
+                    <td><span class="mg-reserva-estado-chip" [class.mg-reserva-chip-finalizada]="r.estado==='Asistio' || r.estado==='NoAsistio' || r.estado==='Cancelada'">{{r.estado==='Asistio' ? 'Asistió' : r.estado==='NoAsistio' ? 'No asistió' : r.estado}}</span></td>
                     <td>
                       <div class="mg-reserva-row-actions" *ngIf="reservaAdmiteCambioEstado(r); else reservaFinalizadaAcciones">
                         <button class="mg-reserva-edit-btn" type="button" (click)="editarReservaAdmin(r)"
@@ -2621,7 +2621,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
                 </app-admin-dashboard-tools>
               </section>
         <article class="report-panel">
-          <div class="management-heading"><div><h2>Próximos vencimientos</h2><p>Socios que requieren seguimiento para renovar su membresía.</p></div><button type="button" class="admin-secondary" (click)="cambiarSegcion('membresias')">Gestionar membresías</button></div>
+          <div class="management-heading"><div><h2>Próximos vencimientos</h2><p>Socios que requieren seguimiento para renovar su membresía.</p></div><button type="button" class="admin-secondary" (click)="cambiarSegcion('membresias')">Ver membresías</button></div>
           <div class="table-wrap">
             <table class="management-table">
               <thead><tr><th>Socio</th><th>Plan</th><th>Fecha fin</th><th>Días restantes</th></tr></thead>
@@ -2932,7 +2932,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
                 <button type="button" (click)="crearRespaldoConfiguracion()" [disabled]="configAccion==='respaldo'">▣ {{configAccion==='respaldo' ? 'Generando...' : 'Crear respaldo'}}</button>
                 <button type="button" (click)="verificarSistemaConfiguracion()" [disabled]="configAccion==='estado'">✓ Verificar sistema</button>
                 <button type="button" (click)="limpiarCacheConfiguracion()" [disabled]="configAccion==='cache'">↻ Limpiar caché</button>
-                <button type="button" (click)="cambiarSegcion('mantenimiento-sistema')">Gestionar respaldos</button>
+                <button type="button" (click)="cambiarSegcion('mantenimiento-sistema')">Ver respaldos</button>
               </div>
             </article>
           </div>
