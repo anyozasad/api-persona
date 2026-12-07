@@ -70,7 +70,7 @@
   max-width:100%!important;
   margin-top:5px!important;
   font-size:12px!important;
-  color:#536052!important;
+  color:#58595b!important;
   overflow-wrap:anywhere!important;
 }
 .admin-shell.admin-home-redesign .mg-current-workspace .mg-focus-task-tabs>button{
@@ -108,12 +108,12 @@
   font-size:19px!important;
   font-weight:750!important;
   line-height:1.35!important;
-  color:#18261b!important;
+  color:#212122!important;
 }
 .admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui .management-heading p{
   font-size:13px!important;
   line-height:1.5!important;
-  color:#536054!important;
+  color:#585a5b!important;
   margin:0!important;
 }
 .admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui form{
@@ -128,7 +128,7 @@
   margin:0!important;
   font-size:14px!important;
   font-weight:700!important;
-  color:#24362a!important;
+  color:#2f3031!important;
 }
 .admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui form>label select,
 .admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui form>label input{
@@ -140,21 +140,21 @@
   padding:10px 12px!important;
   font-size:15px!important;
   font-weight:550!important;
-  color:#1d3022!important;
+  color:#292a2b!important;
   background:#fff!important;
-  border:1px solid #cfdbcd!important;
+  border:1px solid #ced1d5!important;
   border-radius:9px!important;
 }
 .admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui form>label select:focus-visible,
 .admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui form>label input:focus-visible{
-  outline:2px solid #8fb53c!important;
+  outline:2px solid #9d9fa3!important;
   outline-offset:2px!important;
 }
 .admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui .mg-reserva-ayuda{
   font-size:13px!important;
   line-height:1.5!important;
   margin:2px 0 0!important;
-  color:#536054!important;
+  color:#585a5b!important;
 }
 .admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui .form-row{
   display:flex!important;
@@ -180,8 +180,8 @@
   font-weight:750!important;
   white-space:nowrap!important;
   border-radius:10px!important;
-  background:#edf7d5!important;
-  color:#29411d!important;
+  background:#e8ebf0!important;
+  color:#373839!important;
 }
 .admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui .table-wrap{
   max-width:100%!important;
@@ -208,7 +208,7 @@
   text-align:center!important;
   padding:23px 16px!important;
   font-size:14px!important;
-  color:#5c695d!important;
+  color:#616264!important;
   white-space:normal!important;
 }
 .admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui .mg-reserva-acciones{
@@ -222,14 +222,14 @@
   align-items:center!important;
   gap:10px!important;
   cursor:pointer!important;
-  border:1px solid #c9d9c4!important;
+  border:1px solid #cbced2!important;
   border-radius:8px!important;
   padding:10px 12px!important;
   min-height:42px!important;
   box-sizing:border-box!important;
-  color:#294124!important;
+  color:#373839!important;
   font-weight:700!important;
-  background:#f4faed!important;
+  background:#edf0f5!important;
 }
 .admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui .mg-reserva-acciones>summary:after{
   content:'⌄'!important;
@@ -271,17 +271,17 @@
 .admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui .mg-reserva-label{
   display:flex!important;align-items:center!important;gap:10px!important;
   min-height:26px!important;font-size:14px!important;font-weight:750!important;
-  line-height:1.45!important;color:#263727!important;
+  line-height:1.45!important;color:#303132!important;
 }
 .admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui .mg-reserva-label>b{
   display:grid!important;place-items:center!important;width:25px!important;height:25px!important;
   flex:0 0 25px!important;border-radius:50%!important;font-size:13px!important;
-  color:#284820!important;background:#e8f3d3!important;
+  color:#3c3c3e!important;background:#e4e7ec!important;
 }
 .admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui .mg-reserva-estado{
   margin:0!important;padding:10px 12px!important;
-  border:1px solid #e3ecd9!important;border-radius:9px!important;
-  background:#f8fbf4!important;color:#4b5e46!important;
+  border:1px solid #dee2e6!important;border-radius:9px!important;
+  background:#eff2f7!important;color:#545557!important;
   font-size:13px!important;line-height:1.5!important;
 }
 .admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui .mg-reservas-empty-state{
@@ -289,20 +289,20 @@
   justify-content:center!important;gap:9px!important;
   min-height:205px!important;padding:24px!important;
   box-sizing:border-box!important;text-align:center!important;
-  border:1px dashed #cbdcbd!important;border-radius:12px!important;
+  border:1px dashed #cdd0d4!important;border-radius:12px!important;
   background:#fbfcf8!important;
 }
 .admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui .mg-reservas-empty-icon{
   display:grid!important;place-items:center!important;width:42px!important;height:42px!important;
   font-size:20px!important;border-radius:12px!important;
-  color:#46702d!important;background:#e9f4d8!important;
+  color:#5e5f61!important;background:#e5e8ed!important;
 }
 .admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui .mg-reservas-empty-state strong{
-  font-size:17px!important;line-height:1.3!important;color:#223421!important;
+  font-size:17px!important;line-height:1.3!important;color:#2d2d2e!important;
 }
 .admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui .mg-reservas-empty-state p{
   max-width:440px!important;margin:0!important;
-  font-size:14px!important;line-height:1.6!important;color:#586758!important;
+  font-size:14px!important;line-height:1.6!important;color:#5e6062!important;
 }
 .admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui .mg-reservas-lista{
   width:100%!important;min-width:0!important;overflow-x:auto!important;
@@ -326,11 +326,11 @@
   display:block!important;line-height:1.45!important;
 }
 .admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui .mg-reservas-lista td small{
-  margin-top:3px!important;font-size:12px!important;color:#6a7668!important;
+  margin-top:3px!important;font-size:12px!important;color:#6d6f71!important;
 }
 .admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui .mg-reserva-estado-chip{
   display:inline-block!important;max-width:100%!important;padding:5px 8px!important;
-  border-radius:7px!important;background:#eef4e7!important;color:#344d2c!important;
+  border-radius:7px!important;background:#e7eaef!important;color:#424345!important;
   font-size:12px!important;line-height:1.35!important;font-weight:700!important;
   overflow-wrap:anywhere!important;
 }
@@ -390,9 +390,9 @@
   font-size:13px!important;
   font-weight:750!important;
   border-radius:8px!important;
-  border:1px solid #a8c77f!important;
-  background:#e9f5d7!important;
-  color:#25421b!important;
+  border:1px solid #b3b5b9!important;
+  background:#e5e9ee!important;
+  color:#363738!important;
   cursor:pointer!important;
 }
 
@@ -413,7 +413,7 @@
   border-radius:12px!important;
   font-size:14px!important;
   line-height:1.55!important;
-  box-shadow:0 14px 42px rgba(20,40,20,.22)!important;
+  box-shadow:0 14px 42px rgba(33,33,34,.22)!important;
 }
 .admin-shell.admin-home-redesign .mg-current-workspace>.mg-action-feedback .mg-feedback-close{
   position:absolute!important;
@@ -480,7 +480,7 @@
   font-size:14px!important;
   font-weight:700!important;
   line-height:1.45!important;
-  color:#243728!important;
+  color:#303031!important;
 }
 .admin-shell.admin-home-redesign .mg-current-workspace .mg-plan-form input:not([type="checkbox"]),
 .admin-shell.admin-home-redesign .mg-current-workspace .mg-plan-form select,
@@ -490,9 +490,9 @@
   box-sizing:border-box!important;
   padding:10px 12px!important;
   border-radius:9px!important;
-  border:1px solid #cbd9c7!important;
+  border:1px solid #cbced3!important;
   background:#fff!important;
-  color:#243728!important;
+  color:#303031!important;
   font-size:15px!important;
 }
 .admin-shell.admin-home-redesign .mg-current-workspace .mg-plan-form .mg-plan-core-fields {
@@ -502,7 +502,7 @@
   margin:0!important;
 }
 .admin-shell.admin-home-redesign .mg-current-workspace .mg-plan-form .mg-plan-optional {
-  border:1px solid #d8e4d3!important;
+  border:1px solid #d6d9de!important;
   padding:0!important;
   border-radius:10px!important;
   background:#fbfcf9!important;
@@ -512,7 +512,7 @@
   padding:12px 14px!important;
   min-height:45px!important;
   box-sizing:border-box!important;
-  color:#34532b!important;
+  color:#464749!important;
   font-size:14px!important;
   font-weight:750!important;
   line-height:1.45!important;
@@ -551,8 +551,8 @@
 }
 .admin-shell.admin-home-redesign .mg-current-workspace .mg-plan-form .mg-plan-free-confirm{
   padding:11px 12px!important;
-  border:1px solid #d6dfbc!important;
-  background:#f8faee!important;
+  border:1px solid #d1d4d8!important;
+  background:#eef1f6!important;
   border-radius:10px!important;
 }
 .admin-shell.admin-home-redesign .mg-current-workspace .mg-plan-form .mg-plan-warning,
@@ -590,7 +590,7 @@
 }
 .admin-shell.admin-home-redesign .mg-current-workspace .mg-plan-form .mg-plan-help{
   margin:0!important;
-  color:#607160!important;
+  color:#67696b!important;
   font-size:12px!important;
   line-height:1.4!important;
 }
@@ -600,7 +600,7 @@
   vertical-align:middle!important;
 }
 .admin-shell.admin-home-redesign .mg-current-workspace .mg-plan-page .management-table td small{
-  color:#68796a!important;
+  color:#6f7173!important;
   line-height:1.5!important;
 }
 @media(max-width:1150px){
@@ -625,8 +625,8 @@
   padding:10px 13px!important;
   margin:0 0 13px!important;
   min-height:0!important;
-  border:1px solid #dbe5d7!important;
-  border-left:3px solid #829b69!important;
+  border:1px solid #d8dbe0!important;
+  border-left:3px solid #8c8e91!important;
   border-radius:10px!important;
   background:#fff!important;
   box-shadow:none!important;
@@ -644,8 +644,8 @@
   place-items:center!important;
   height:22px!important;
   border-radius:50%!important;
-  color:#3e542f!important;
-  background:#edf3e7!important;
+  color:#494a4c!important;
+  background:#e6e9ee!important;
   font-size:12px!important;
   font-weight:800!important;
 }
@@ -655,7 +655,7 @@
 }
 .admin-shell.admin-home-redesign .mg-diagnostic-compact .mg-diagnostic-copy strong{
   display:block!important;
-  color:#2d3b2b!important;
+  color:#343536!important;
   font-size:13px!important;
   line-height:1.3!important;
 }
@@ -663,17 +663,17 @@
   margin:2px 0!important;
   font-size:12px!important;
   line-height:1.45!important;
-  color:#506150!important;
+  color:#58595b!important;
 }
 .admin-shell.admin-home-redesign .mg-diagnostic-compact button.mg-diagnostic-fix{
   flex:0 0 auto!important;
   min-width:152px!important;
   min-height:37px!important;
   padding:8px 13px!important;
-  border:1px solid #98ca48!important;
+  border:1px solid #aeb0b4!important;
   border-radius:8px!important;
-  background:#b8e857!important;
-  color:#243c17!important;
+  background:#cacdd1!important;
+  color:#323334!important;
   font-size:12px!important;
   font-weight:750!important;
   white-space:nowrap!important;
@@ -688,7 +688,7 @@
 .admin-shell.admin-home-redesign .mg-diagnostic-compact .mg-diagnostic-details summary{
   display:inline-block!important;
   font-size:12px!important;
-  color:#466c33!important;
+  color:#5b5d5f!important;
   font-weight:700!important;
   cursor:pointer!important;
   text-decoration:underline!important;
@@ -706,17 +706,17 @@
 .admin-shell.admin-home-redesign .mg-diagnostic-compact .mg-diagnostic-feedback{
   margin:6px 0 0!important;
   padding:3px 0 0!important;
-  border-top:1px solid #e6ebdf!important;
+  border-top:1px solid #dfe2e7!important;
   color:#664b35!important;
   font-size:12px!important;
   line-height:1.5!important;
 }
 .admin-shell.admin-home-redesign.mg-mantis-dark .mg-diagnostic-compact{
-  background:#243129!important;border-color:#516848!important;
+  background:#2c2c2d!important;border-color:#5c5e60!important;
 }
 .admin-shell.admin-home-redesign.mg-mantis-dark .mg-diagnostic-compact .mg-diagnostic-copy strong,
 .admin-shell.admin-home-redesign.mg-mantis-dark .mg-diagnostic-compact .mg-diagnostic-copy > p{
-  color:#edf6e8!important;
+  color:#e8ecf1!important;
 }
 @media(max-width:680px){
   .admin-shell.admin-home-redesign .mg-efsrt-dashboard > .mg-diagnostic-compact{
@@ -758,10 +758,10 @@
   width:100%;
   box-sizing:border-box;
   background:#ffffff;
-  color:#233527;
-  border:1px solid #dde8d9;
+  color:#2e2f30;
+  border:1px solid #dadde2;
   border-radius:14px;
-  box-shadow:0 3px 16px rgba(28,55,28,.045);
+  box-shadow:0 3px 16px rgba(45,46,47,.045);
   overflow:hidden;
   margin:0 0 4px!important;
 }
@@ -782,7 +782,7 @@
   min-height:73px;
 }
 .admin-shell.admin-home-redesign .config-maintenance-summary:focus-visible{
-  outline:3px solid #abd85e;
+  outline:3px solid #bdbfc4;
   outline-offset:-3px;
 }
 .admin-shell.admin-home-redesign .config-maintenance-icon{
@@ -791,9 +791,9 @@
   display:grid;
   place-items:center;
   flex:none;
-  background:#edf4ea;
+  background:#e7eaef;
   border-radius:11px;
-  color:#446630;
+  color:#57585a;
   font-size:13px;
   font-weight:900;
 }
@@ -803,13 +803,13 @@
   gap:5px;
 }
 .admin-shell.admin-home-redesign .config-maintenance-title strong{
-  color:#1f3325;
+  color:#2c2c2d;
   font-size:16px;
   line-height:1.25;
   font-weight:800;
 }
 .admin-shell.admin-home-redesign .config-maintenance-title small{
-  color:#607461;
+  color:#696b6d;
   font-size:13px;
   line-height:1.45;
 }
@@ -817,25 +817,25 @@
   display:inline-flex;
   align-items:center;
   max-width:310px;
-  border:1px solid #dce3dc;
+  border:1px solid #d7dadf;
   border-radius:20px;
   padding:8px 12px;
   font-size:12px;
   line-height:1.4;
   font-weight:750;
-  color:#435546;
+  color:#4c4e4f;
   background:#f5f7f4;
   white-space:normal;
 }
 .admin-shell.admin-home-redesign .config-maintenance-state.is-ok{
-  border-color:#c9e6c4;
-  color:#236534;
-  background:#edf8ec;
+  border-color:#d3d7db;
+  color:#505153;
+  background:#eaedf2;
 }
 .admin-shell.admin-home-redesign .config-maintenance-state.is-warning{
-  border-color:#ecdaa0;
+  border-color:#d0d3d7;
   color:#846018;
-  background:#fff9e8;
+  background:#eef1f7;
 }
 .admin-shell.admin-home-redesign .config-maintenance-state.is-error{
   border-color:#eec8bf;
@@ -846,7 +846,7 @@
   display:inline-flex;
   align-items:center;
   gap:7px;
-  color:#37682d;
+  color:#555758;
   font-size:13px;
   font-weight:800;
   white-space:nowrap;
@@ -868,11 +868,11 @@
   align-content:start;
   gap:13px;
   padding:17px 19px 19px;
-  border-top:1px solid #e0e9df;
+  border-top:1px solid #dcdfe4;
   background:#fbfdfb;
 }
 .admin-shell.admin-home-redesign .config-maintenance-explainer{
-  color:#465c4a!important;
+  color:#525355!important;
   font-size:14px!important;
   line-height:1.6!important;
   margin:0!important;
@@ -882,17 +882,17 @@
   flex-wrap:wrap;
   gap:9px 20px;
   font-size:13px;
-  color:#435b46;
+  color:#515254;
 }
 .admin-shell.admin-home-redesign .config-maintenance-report strong{
-  color:#182f23;
+  color:#272829;
 }
 .admin-shell.admin-home-redesign .config-maintenance-items{
   display:grid;
   gap:5px;
   padding:12px 14px;
   color:#6e572f;
-  border:1px solid #ebdeb7;
+  border:1px solid #d4d7dc;
   background:#fff8e9;
   border-radius:10px;
   font-size:13px;
@@ -924,9 +924,9 @@
   overflow-wrap:anywhere;
 }
 .admin-shell.admin-home-redesign .config-maintenance-result{
-  color:#255b31!important;
-  background:#eef8ed!important;
-  border:1px solid #cbe4c6!important;
+  color:#494a4c!important;
+  background:#eaedf3!important;
+  border:1px solid #d3d6da!important;
 }
 .admin-shell.admin-home-redesign .config-maintenance-error{
   color:#8f3027!important;
@@ -1036,13 +1036,13 @@
   display:flex!important;flex-direction:column!important;
   min-width:0!important;min-height:355px!important;
   padding:21px!important;border-radius:17px!important;
-  border:1px solid #dce7dc!important;background:#fff!important;
-  box-shadow:0 10px 28px rgba(36,62,40,.06)!important;
+  border:1px solid #dadde2!important;background:#fff!important;
+  box-shadow:0 10px 28px rgba(52,53,54,.06)!important;
   transition:transform .23s ease,box-shadow .23s ease,border-color .23s ease!important;
 }
 .admin-shell.admin-home-redesign .mg-efsrt-dashboard .mg-premium-card:hover{
-  transform:translateY(-3px);border-color:#aed46f!important;
-  box-shadow:0 17px 38px rgba(39,68,42,.12)!important;
+  transform:translateY(-3px);border-color:#bcbfc3!important;
+  box-shadow:0 17px 38px rgba(57,58,59,.12)!important;
 }
 .admin-shell.admin-home-redesign .mg-efsrt-dashboard .mg-revenue-card{
   grid-row:auto!important;
@@ -1078,32 +1078,32 @@
 }
 .admin-shell.admin-home-redesign .mg-revenue-dot.mg-chart-dot-selected,
 .admin-shell.admin-home-redesign .mg-revenue-dot:focus-visible{
-  fill:#628e2a!important;stroke:#e9f9d2!important;
+  fill:#787a7c!important;stroke:#e8ebf0!important;
   stroke-width:5!important
 }
 .admin-shell.admin-home-redesign .mg-revenue-crosshair{
-  stroke:#83b245!important;stroke-width:2!important;
+  stroke:#999b9f!important;stroke-width:2!important;
   stroke-dasharray:5 6;opacity:.75;pointer-events:none
 }
 .admin-shell.admin-home-redesign .mg-chart-hover{
   position:absolute!important;z-index:20!important;
   display:flex!important;flex-direction:column!important;gap:4px!important;
   padding:11px 13px!important;pointer-events:none!important;
-  color:#f8fff4!important;background:#203625!important;
-  border:1px solid #4d7744!important;border-radius:11px!important;
-  box-shadow:0 12px 25px rgba(10,24,15,.22)!important;
+  color:#f1f5fa!important;background:#2e2f30!important;
+  border:1px solid #666769!important;border-radius:11px!important;
+  box-shadow:0 12px 25px rgba(19,20,20,.22)!important;
   text-align:left!important;white-space:nowrap!important;
   animation:mg-tooltip-in .16s ease-out both!important;
 }
 .admin-shell.admin-home-redesign .mg-chart-hover span{
-  color:#c8edb4!important;font-size:11px!important;font-weight:700!important
+  color:#d7dadf!important;font-size:11px!important;font-weight:700!important
 }
 .admin-shell.admin-home-redesign .mg-chart-hover strong{
   color:#fff!important;font-size:17px!important;font-weight:850!important;
   font-variant-numeric:tabular-nums!important
 }
 .admin-shell.admin-home-redesign .mg-chart-hover small{
-  color:#c4d2c0!important;font-size:10px!important;font-weight:600!important
+  color:#c4c7cc!important;font-size:10px!important;font-weight:600!important
 }
 .admin-shell.admin-home-redesign .mg-revenue-tooltip{
   min-width:160px;transform:translate(-50%,-114%)!important
@@ -1127,13 +1127,13 @@
 }
 .admin-shell.admin-home-redesign .mg-real-day.mg-chart-bar-selected,
 .admin-shell.admin-home-redesign .mg-real-day:focus-visible{
-  background:#eff7e9!important;outline:2px solid #8fbd55!important
+  background:#e9edf2!important;outline:2px solid #a4a6aa!important
 }
 .admin-shell.admin-home-redesign .mg-real-track{
   max-width:34px!important;background:#edf2ee!important;
 }
 .admin-shell.admin-home-redesign .mg-real-track i{
-  background:linear-gradient(180deg,#b8e76e 0%,#74aa3d 100%)!important;
+  background:linear-gradient(180deg,#cbced2 0%,#909295 100%)!important;
   transform-origin:center bottom;animation:mg-bar-grow .85s ease-out both
 }
 .admin-shell.admin-home-redesign .mg-bar-tooltip{
@@ -1143,9 +1143,9 @@
 }
 .admin-shell.admin-home-redesign .mg-bar-tooltip strong{font-size:13px!important}
 .admin-shell.admin-home-redesign .mg-chart-no-activity{
-  color:#657866!important;font-size:12px!important;line-height:1.55!important;
+  color:#6e6f72!important;font-size:12px!important;line-height:1.55!important;
   text-align:center!important;padding:11px 9px!important;margin-top:7px!important;
-  background:#f3f8ef!important;border-radius:8px!important;
+  background:#ebeff4!important;border-radius:8px!important;
 }
 .admin-shell.admin-home-redesign .mg-operations-ring svg{
   animation:mg-donut-arrive 1s cubic-bezier(.2,.8,.24,1) both
@@ -1172,7 +1172,7 @@
 .admin-shell.admin-home-redesign .mg-operation-legend-row:hover,
 .admin-shell.admin-home-redesign .mg-operation-legend-row:focus-visible,
 .admin-shell.admin-home-redesign .mg-operation-legend-row.mg-operation-selected{
-  background:#eff7e9!important;outline:1px solid #9fcd70!important
+  background:#e9edf2!important;outline:1px solid #b4b7bb!important
 }
 .admin-shell.admin-home-redesign .mg-operations-breakdown b{
   font-variant-numeric:tabular-nums!important
