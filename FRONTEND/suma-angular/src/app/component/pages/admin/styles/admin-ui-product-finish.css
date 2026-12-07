@@ -826,3 +826,15 @@
 .admin-shell.admin-home-redesign.admin-home-redesign.admin-home-redesign.admin-home-redesign.admin-home-redesign :is(table, thead, tbody, tfoot, tr, th, td)::after {
   border-radius: 0 !important;
 }
+
+/* SOCIOS | RESTAURAR ETIQUETAS DE ESTADO REDONDEADAS | 2026-12-07
+   Las etiquetas Activo/Inactivo son estados informativos, no botones:
+   recuperan su forma de píldora sin cambiar las tablas ni los controles. */
+.admin-shell.admin-home-redesign.admin-home-redesign.admin-home-redesign.admin-home-redesign.admin-home-redesign
+.mg-current-workspace .clients-v3-table .clients-v3-status {
+  border-radius: 999px !important;
+}
+.admin-shell.admin-home-redesign.admin-home-redesign.admin-home-redesign.admin-home-redesign.admin-home-redesign
+.mg-current-workspace .clients-v3-table .clients-v3-status i {
+  border-radius: 50% !important;
+}
