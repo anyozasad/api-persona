@@ -56,11 +56,11 @@ import { AuthService } from '../../../auth.service';
             <div>
               <p>BIENVENIDO</p>
               <h2>Inicia sesión</h2>
-              <span>Continúa con tu entrenamiento.</span>
+              <span>Accede como socio, entrenador o administrador.</span>
             </div>
           </div>
 
-          <form (ngSubmit)="ingresar()" #loginForm="ngForm" autocomplete="off">
+          <form (ngSubmit)="ingresar()" #loginForm="ngForm" autocomplete="off" novalidate>
             <label>
               Correo o usuario
               <div class="mq-login-input">
@@ -71,6 +71,7 @@ import { AuthService } from '../../../auth.service';
                   [(ngModel)]="email"
                   [readOnly]="!campoCorreoActivo"
                   (focus)="campoCorreoActivo = true"
+                  (input)="error = ''"
                   placeholder="Ingresa tu correo o usuario"
                   autocomplete="off"
                   required>
@@ -87,10 +88,13 @@ import { AuthService } from '../../../auth.service';
                   [(ngModel)]="password"
                   [readOnly]="!campoClaveActivo"
                   (focus)="campoClaveActivo = true"
+                  (input)="error = ''"
                   placeholder="Ingresa tu contraseña"
                   autocomplete="new-password"
                   required>
-                <button type="button" class="mq-show-password" (click)="mostrarPassword = !mostrarPassword">
+                <button type="button" class="mq-show-password" (click)="mostrarPassword = !mostrarPassword"
+                  [attr.aria-label]="mostrarPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+                  [attr.aria-pressed]="mostrarPassword">
                   {{ mostrarPassword ? 'Ocultar' : 'Ver' }}
                 </button>
               </div>
@@ -99,7 +103,7 @@ import { AuthService } from '../../../auth.service';
             <div class="mq-login-options">
               <label class="mq-remember">
                 <input type="checkbox" name="recordar" [(ngModel)]="recordar">
-                <span>Recordarme</span>
+                <span>Mantener sesión iniciada</span>
               </label>
 
               <button type="button" class="mq-forgot" (click)="recuperarPassword()">
@@ -107,10 +111,11 @@ import { AuthService } from '../../../auth.service';
               </button>
             </div>
 
-            <p *ngIf="error" class="mq-login-error">{{ error }}</p>
-            <p *ngIf="mensaje" class="mq-login-success">{{ mensaje }}</p>
+            <p *ngIf="error" class="mq-login-error" role="alert">{{ error }}</p>
+            <p *ngIf="mensaje" class="mq-login-success" role="status">{{ mensaje }}</p>
 
-            <button class="mq-login-submit" type="submit" [disabled]="loginForm.invalid || cargando || segundosBloqueo > 0">
+            <button class="mq-login-submit" type="submit" [disabled]="cargando || segundosBloqueo > 0"
+              [attr.aria-busy]="cargando">
               <span>{{ cargando ? 'Verificando...' : segundosBloqueo > 0 ? 'Reintentar en ' + segundosBloqueo + ' s' : 'Iniciar sesión' }}</span>
               <b>→</b>
             </button>
@@ -124,12 +129,9 @@ import { AuthService } from '../../../auth.service';
             <a routerLink="/registro" [queryParams]="registroQueryParams">Crear cuenta →</a>
           </div>
 
-          <a routerLink="/" class="mq-login-back">← Volver al inicio</a>
-        </section>
+                  </section>
 
-        <div class="mq-login-dots" aria-hidden="true">
-          <i></i><i class="active"></i><i></i>
-        </div>
+        
       </main>
     </div>
   `
