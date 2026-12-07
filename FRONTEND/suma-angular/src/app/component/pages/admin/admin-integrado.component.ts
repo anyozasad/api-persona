@@ -2523,13 +2523,13 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
                           [attr.aria-label]="'Editar reserva de '+nombreCliente(r.cliente)">Editar</button>
                         <button type="button" class="mg-reserva-acciones mg-asistencia-menu mg-reserva-menu-trigger"
                           [attr.aria-label]="'Registrar asistencia de '+nombreCliente(r.cliente)"
-                          aria-haspopup="menu"
+                          aria-haspopup="dialog"
                           [attr.aria-expanded]="menuReservaActual?.id_reserva===r.id_reserva && menuReservaTipo==='asistencia'"
                           title="Elegir si el socio asistió o no asistió"
                           (click)="alternarMenuReserva(r,'asistencia',$event)">Asistencia <span aria-hidden="true">⌄</span></button>
                         <button type="button" class="mg-reserva-acciones mg-reserva-more mg-reserva-menu-trigger"
                           [attr.aria-label]="'Más opciones de la reserva de '+nombreCliente(r.cliente)"
-                          aria-haspopup="menu"
+                          aria-haspopup="dialog"
                           [attr.aria-expanded]="menuReservaActual?.id_reserva===r.id_reserva && menuReservaTipo==='mas'"
                           title="Otras acciones de la reserva"
                           (click)="alternarMenuReserva(r,'mas',$event)">Más <span aria-hidden="true">⌄</span></button>
@@ -3065,18 +3065,40 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
             </aside>
           </div>
 
-      <!-- Opciones flotantes de reservas: no deforman filas ni cortan el listado. -->
-      <div *ngIf="menuReservaActual as reservaMenu" class="mg-reserva-floating-menu" role="menu"
-        [attr.aria-label]="menuReservaTipo==='asistencia' ? 'Registrar asistencia' : 'Otras acciones'"
-        [style.left.px]="menuReservaLeft" [style.top.px]="menuReservaTop">
-        <ng-container *ngIf="menuReservaTipo==='asistencia'; else menuMasReserva">
-          <button type="button" role="menuitem" (click)="cerrarMenuReserva(); confirmarAsistenciaReserva(reservaMenu,'Asistio')">Confirmar que asistió</button>
-          <button type="button" role="menuitem" (click)="cerrarMenuReserva(); confirmarAsistenciaReserva(reservaMenu,'NoAsistio')">Confirmar que no asistió</button>
-        </ng-container>
-        <ng-template #menuMasReserva>
-          <button type="button" role="menuitem" class="mg-reserva-cancel-btn"
-            (click)="cerrarMenuReserva(); cancelarReservaAdmin(reservaMenu)">Cancelar reserva</button>
-        </ng-template>
+      <!-- Las acciones se eligen en un diálogo propio: nunca se superponen a las filas de reservas. -->
+      <div *ngIf="menuReservaActual as reservaMenu" class="mg-reserva-action-overlay"
+        (click)="cerrarMenuReserva()">
+        <section class="mg-reserva-action-dialog" role="dialog" aria-modal="true"
+          aria-labelledby="mg-reserva-action-title" aria-describedby="mg-reserva-action-context"
+          (click)="$event.stopPropagation()">
+          <header class="mg-reserva-action-head">
+            <div>
+              <small>RESERVA #{{reservaMenu.id_reserva}}</small>
+              <h2 id="mg-reserva-action-title">{{menuReservaTipo==='asistencia' ? 'Registrar asistencia' : 'Opciones de reserva'}}</h2>
+            </div>
+            <button type="button" class="mg-reserva-action-close" aria-label="Cerrar opciones"
+              (click)="cerrarMenuReserva()">×</button>
+          </header>
+          <p id="mg-reserva-action-context" class="mg-reserva-action-context">
+            <strong>{{nombreCliente(reservaMenu.cliente)}}</strong>
+            <span>{{reservaMenu.clase?.nombre || 'Clase'}} · {{reservaMenu.fecha_clase | date:'dd/MM/yyyy'}}</span>
+          </p>
+          <div class="mg-reserva-action-options" *ngIf="menuReservaTipo==='asistencia'; else menuMasReserva">
+            <button type="button" class="mg-reserva-action-attended" autofocus
+              (click)="cerrarMenuReserva(); confirmarAsistenciaReserva(reservaMenu,'Asistio')">Confirmar que asistió</button>
+            <button type="button" class="mg-reserva-action-absent"
+              (click)="cerrarMenuReserva(); confirmarAsistenciaReserva(reservaMenu,'NoAsistio')">Confirmar que no asistió</button>
+          </div>
+          <ng-template #menuMasReserva>
+            <div class="mg-reserva-action-options">
+              <button type="button" class="mg-reserva-cancel-btn"
+                (click)="cerrarMenuReserva(); cancelarReservaAdmin(reservaMenu)">Cancelar reserva</button>
+            </div>
+          </ng-template>
+          <footer class="mg-reserva-action-footer">
+            <button type="button" (click)="cerrarMenuReserva()">Volver a reservas</button>
+          </footer>
+        </section>
       </div>
 
       <app-admin-cliente-ficha
@@ -3719,22 +3741,12 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   reservasBusqueda = '';
   menuReservaActual: any | null = null;
   menuReservaTipo: 'asistencia' | 'mas' | null = null;
-  menuReservaTop = 0;
-  menuReservaLeft = 0;
-
   alternarMenuReserva(reserva: any, tipo: 'asistencia' | 'mas', evento: MouseEvent): void {
     evento.stopPropagation();
     if (this.menuReservaActual?.id_reserva===reserva.id_reserva && this.menuReservaTipo===tipo) {
       this.cerrarMenuReserva();
       return;
     }
-    const rect=(evento.currentTarget as HTMLElement).getBoundingClientRect();
-    const ancho=218;
-    const alto=tipo==='asistencia' ? 104 : 56;
-    this.menuReservaLeft=Math.max(12,Math.min(rect.right-ancho, window.innerWidth-ancho-12));
-    this.menuReservaTop=rect.bottom+alto+12<=window.innerHeight
-      ? rect.bottom+6
-      : Math.max(12,rect.top-alto-6);
     this.menuReservaActual=reserva;
     this.menuReservaTipo=tipo;
   }
@@ -3748,13 +3760,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   cerrarMenuReservaFuera(evento: MouseEvent): void {
     const destino=evento.target;
     if (destino instanceof Element
-      && destino.closest('.mg-reserva-menu-trigger, .mg-reserva-floating-menu')) return;
-    this.cerrarMenuReserva();
-  }
-
-  @HostListener('window:scroll')
-  @HostListener('window:resize')
-  cerrarMenuReservaAlMoverPantalla(): void {
+      && destino.closest('.mg-reserva-menu-trigger, .mg-reserva-action-dialog')) return;
     this.cerrarMenuReserva();
   }
 
