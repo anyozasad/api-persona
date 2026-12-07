@@ -177,13 +177,6 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
         </button>
       </nav>
 
-      <div class="mg-sidebar-bottom mg-sidebar-account" aria-label="Sesión de administrador">
-        <span class="mg-sidebar-account-avatar">{{(auth.usuario?.nombre_usuario || 'A').charAt(0).toUpperCase()}}</span>
-        <span class="mg-sidebar-account-copy">
-          <strong>{{auth.usuario?.nombre_usuario || 'Administrador'}}</strong>
-          <small>{{auth.usuario?.rol || 'Administrador'}}</small>
-        </span>
-      </div>
     </aside>
 
     <main class="mg-current-content">
