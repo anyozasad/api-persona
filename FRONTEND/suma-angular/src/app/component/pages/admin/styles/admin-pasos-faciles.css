@@ -176,8 +176,8 @@
   color:inherit;
 }
 .admin-shell .mg-reserva-progress span.done {
-  background:rgba(28,145,80,.13);
-  border-color:rgba(28,145,80,.45);
+  background:rgba(110,112,114,.13);
+  border-color:rgba(110,112,114,.45);
 }
 @media(max-width:850px){
   .admin-shell .mg-ux-steps-list {grid-template-columns:1fr;}
