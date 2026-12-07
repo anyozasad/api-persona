@@ -552,3 +552,87 @@
     transition:none!important;
   }
 }
+
+
+/* MALLQUI · BOTONES RECTANGULARES Y ACCESO SALIR EN ADMIN · 2026-12 */
+/* Las acciones son rectangulares; no se modifican avatares, estados ni gráficos. */
+.admin-shell.admin-home-redesign button:not(.mg-mantis-dismiss){
+  border-radius:6px!important;
+}
+.admin-shell.admin-home-redesign .mg-mantis-top-actions{
+  display:flex!important;
+  align-items:center!important;
+  gap:8px!important;
+}
+.admin-shell.admin-home-redesign .mg-mantis-top-actions :is(
+  .mg-mantis-icon-button,.mg-mantis-profile-button
+){
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex:0 0 41px!important;
+  width:41px!important;
+  height:41px!important;
+  min-height:41px!important;
+  padding:0!important;
+  border-radius:6px!important;
+  border:1px solid #627082!important;
+  background:#313d4a!important;
+  color:#eff3f7!important;
+  box-shadow:none!important;
+  filter:none!important;
+  transform:none!important;
+  cursor:pointer!important;
+}
+.admin-shell.admin-home-redesign .mg-mantis-top-actions :is(
+  .mg-mantis-icon-button,.mg-mantis-profile-button
+):hover:not(:disabled){
+  background:#425061!important;
+  border-color:#8797a9!important;
+  box-shadow:none!important;
+  filter:none!important;
+  transform:none!important;
+}
+.admin-shell.admin-home-redesign .mg-mantis-top-actions :is(
+  .mg-mantis-icon-button,.mg-mantis-profile-button
+):focus-visible{
+  outline:2px solid #c2cfda!important;
+  outline-offset:2px!important;
+}
+.admin-shell.admin-home-redesign .mg-mantis-top-actions :is(
+  .mg-mantis-profile-button,.mg-mantis-exit-button
+) svg{
+  display:block!important;
+  flex:none!important;
+  width:19px!important;
+  height:19px!important;
+  color:inherit!important;
+}
+.admin-shell.admin-home-redesign .mg-mantis-exit-button{
+  background:#394757!important;
+  border-color:#8290a0!important;
+}
+.admin-shell.admin-home-redesign .mg-mantis-exit-button:disabled{
+  opacity:.6!important;
+  cursor:not-allowed!important;
+}
+.admin-shell.admin-home-redesign :is(
+  .mg-mantis-dropdown,.mg-mantis-search-results,.mg-mantis-drawer,
+  .mg-mantis-dropdown-heading button,.mg-mantis-dropdown button,
+  .mallqui-logout-dialog,.mallqui-logout-buttons button
+){
+  border-radius:7px!important;
+}
+@media (max-width:650px){
+  .admin-shell.admin-home-redesign .mg-mantis-top-actions{
+    gap:5px!important;
+  }
+  .admin-shell.admin-home-redesign .mg-mantis-top-actions :is(
+    .mg-mantis-icon-button,.mg-mantis-profile-button
+  ){
+    width:37px!important;
+    height:37px!important;
+    min-height:37px!important;
+    flex-basis:37px!important;
+  }
+}
