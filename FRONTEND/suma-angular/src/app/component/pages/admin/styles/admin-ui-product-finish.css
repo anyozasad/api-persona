@@ -1036,3 +1036,135 @@
 .admin-shell.admin-home-redesign .mg-reserva-floating-menu > button.mg-reserva-cancel-btn:hover {
   background: #fae3e6 !important;
 }
+
+/* RESERVAS | DIALOGO DE ACCIONES SIN SUPERPOSICION | 2026-12-07
+   Opciones de asistencia y cancelación separadas de las filas de la tabla.
+   Los tres botones siguen en línea, con diálogos discretos y legibles. */
+.admin-shell.admin-home-redesign .mg-reserva-action-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 7500 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 20px !important;
+  background: rgba(15, 22, 31, .58) !important;
+}
+.admin-shell.admin-home-redesign .mg-reserva-action-dialog {
+  width: min(100%, 430px) !important;
+  max-height: min(90vh, 650px) !important;
+  overflow-y: auto !important;
+  padding: 24px !important;
+  background: #fff !important;
+  color: #26313e !important;
+  border: 1px solid #cfd7e0 !important;
+  border-radius: 6px !important;
+  box-shadow: 0 18px 50px rgba(0,0,0,.22) !important;
+}
+.admin-shell.admin-home-redesign .mg-reserva-action-head {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: flex-start !important;
+  gap: 14px !important;
+  border-bottom: 1px solid #e2e7ed !important;
+  padding-bottom: 14px !important;
+}
+.admin-shell.admin-home-redesign .mg-reserva-action-head small {
+  color: #6b7887 !important;
+  font-size: 11px !important;
+  letter-spacing: .6px !important;
+  font-weight: 800 !important;
+}
+.admin-shell.admin-home-redesign .mg-reserva-action-head h2 {
+  margin: 5px 0 0 !important;
+  font-size: 20px !important;
+  line-height: 1.3 !important;
+  font-weight: 850 !important;
+  color: #222e3c !important;
+}
+.admin-shell.admin-home-redesign .mg-reserva-action-head .mg-reserva-action-close {
+  width: 34px !important;
+  min-width: 34px !important;
+  height: 34px !important;
+  min-height: 34px !important;
+  padding: 0 !important;
+  color: #5b6877 !important;
+  background: #f1f3f6 !important;
+  border: 1px solid #d5dce4 !important;
+  border-radius: 4px !important;
+  font-size: 23px !important;
+  line-height: 1 !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+}
+.admin-shell.admin-home-redesign .mg-reserva-action-context {
+  display: grid !important;
+  gap: 5px !important;
+  margin: 15px 0 18px !important;
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+  color: #5f6e7c !important;
+}
+.admin-shell.admin-home-redesign .mg-reserva-action-context strong {
+  color: #26313e !important;
+  font-size: 14px !important;
+}
+.admin-shell.admin-home-redesign .mg-reserva-action-options {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 9px !important;
+}
+.admin-shell.admin-home-redesign .mg-reserva-action-options > button {
+  display: block !important;
+  width: 100% !important;
+  min-height: 46px !important;
+  margin: 0 !important;
+  padding: 12px 14px !important;
+  border-radius: 4px !important;
+  border: 1px solid #ced6df !important;
+  background: #f4f6f9 !important;
+  color: #303e4e !important;
+  font-size: 13px !important;
+  font-weight: 760 !important;
+  line-height: 1.35 !important;
+  text-align: left !important;
+  box-shadow: none !important;
+  transform: none !important;
+  cursor: pointer !important;
+}
+.admin-shell.admin-home-redesign .mg-reserva-action-options > button:hover {
+  background: #e9eef4 !important;
+  border-color: #9caab9 !important;
+}
+.admin-shell.admin-home-redesign .mg-reserva-action-options > button.mg-reserva-cancel-btn {
+  background: #fff3f4 !important;
+  border-color: #eccbd0 !important;
+  color: #8f3343 !important;
+}
+.admin-shell.admin-home-redesign .mg-reserva-action-options > button.mg-reserva-cancel-btn:hover {
+  background: #fae5e9 !important;
+}
+.admin-shell.admin-home-redesign .mg-reserva-action-footer {
+  display: flex !important;
+  justify-content: flex-end !important;
+  padding-top: 18px !important;
+}
+.admin-shell.admin-home-redesign .mg-reserva-action-footer button {
+  min-height: 38px !important;
+  padding: 8px 13px !important;
+  background: transparent !important;
+  color: #536477 !important;
+  border: 1px solid #d5dce4 !important;
+  border-radius: 4px !important;
+  font-size: 12px !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+}
+.admin-shell.admin-home-redesign .mg-reserva-action-dialog button:focus-visible {
+  outline: 2px solid #71869c !important;
+  outline-offset: 2px !important;
+}
+@media (max-width: 520px) {
+  .admin-shell.admin-home-redesign .mg-reserva-action-overlay { padding: 12px !important; }
+  .admin-shell.admin-home-redesign .mg-reserva-action-dialog { padding: 18px !important; }
+}
