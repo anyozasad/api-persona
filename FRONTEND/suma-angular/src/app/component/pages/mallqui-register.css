@@ -524,3 +524,87 @@
 @media (prefers-reduced-motion:reduce){
   #register-reference,.register-back,.register-submit{animation:none;transition:none;}
 }
+
+
+/* MALLQUI GYM · REGISTRO TRANSPARENTE Y RECTANGULAR · 2026-12-07 */
+/* Mismo lenguaje visual del login, foto visible detrás del panel derecho. */
+.register-page .register-panel{
+  background:linear-gradient(155deg,rgba(21,26,34,.68),rgba(20,26,35,.59) 58%,rgba(16,21,30,.67)) !important;
+  backdrop-filter:blur(1.5px) saturate(107%) !important;
+  -webkit-backdrop-filter:blur(1.5px) saturate(107%) !important;
+  border-left:1px solid rgba(214,226,239,.10) !important;
+  box-shadow:-5px 0 22px rgba(6,10,16,.14) !important;
+}
+.register-page .register-panel::before{
+  width:16px !important;
+  background:linear-gradient(90deg,rgba(5,8,13,.12),transparent) !important;
+}
+.register-page #register-reference{
+  border-radius:0 !important;
+  background:transparent !important;
+  border:0 !important;
+  box-shadow:none !important;
+}
+.register-page .register-icon{
+  border-radius:7px !important;
+  background:rgba(13,17,25,.16) !important;
+  border-color:rgba(235,238,244,.10) !important;
+  box-shadow:none !important;
+}
+.register-page .register-input-wrap{
+  border-radius:5px !important;
+  border:1px solid rgba(193,206,223,.30) !important;
+  background:rgba(12,18,26,.55) !important;
+  box-shadow:none !important;
+}
+.register-page .register-input-wrap:hover{
+  border-color:rgba(204,214,227,.49) !important;
+}
+.register-page .register-input-wrap:focus-within{
+  border-color:rgba(215,184,172,.64) !important;
+  background:rgba(17,23,32,.68) !important;
+  box-shadow:0 0 0 1px rgba(220,194,185,.09) !important;
+}
+/* No dibujar un segundo rectángulo alrededor del input al enfocar. */
+.register-page .register-input-wrap input,
+.register-page .register-input-wrap input:focus,
+.register-page .register-input-wrap input:focus-visible{
+  outline:0 !important;
+  outline-offset:0 !important;
+  border:0 !important;
+  box-shadow:none !important;
+  background:transparent !important;
+}
+.register-page .register-submit{
+  border-radius:5px !important;
+  border:1px solid rgba(224,185,171,.38) !important;
+  background:rgba(207,154,141,.91) !important;
+  box-shadow:none !important;
+}
+.register-page .register-submit:hover:not(:disabled){
+  background:rgba(218,169,155,.95) !important;
+  box-shadow:none !important;
+  transform:none !important;
+}
+.register-page .register-submit>span{
+  border-radius:3px !important;
+  background:transparent !important;
+}
+.register-page .show-register-password{
+  box-shadow:none !important;
+}
+.register-page .register-error,
+.register-page .register-success{
+  border-radius:6px !important;
+}
+/* Dispositivos pequeños: más contraste, sin perder la fotografía. */
+@media (max-width:1050px){
+  .register-page .register-panel{
+    background:linear-gradient(145deg,rgba(26,31,40,.77),rgba(19,24,33,.81)) !important;
+    backdrop-filter:blur(2px) saturate(105%) !important;
+    -webkit-backdrop-filter:blur(2px) saturate(105%) !important;
+    border:0 !important;
+    box-shadow:none !important;
+  }
+  .register-page .register-panel::before{display:none !important;}
+}
