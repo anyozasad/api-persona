@@ -42,29 +42,47 @@ import { AuthService } from '../../../auth.service';
           <b>Volver al menú principal</b>
         </a>
 
-        <div class="mq-login-hero-copy">
-          <p>ACCESO MALLQUI GYM</p>
-          <h1>MALLQUI <strong>GYM</strong></h1>
-          <span>ENTRENA CON PROPÓSITO. SUPERA TUS LÍMITES.</span>
-        </div>
+        <aside class="mq-login-hero-copy" aria-label="Bienvenida a Mallqui Gym">
+          <div class="mq-login-story-eyebrow">
+            <span class="mq-login-story-line" aria-hidden="true"></span>
+            <span>MALLQUI GYM</span>
+            <span class="mq-login-story-eyebrow-dot" aria-hidden="true"></span>
+            <span>ENTRENA CON PROPÓSITO</span>
+          </div>
+          <h1>SUPERA TUS<br>LÍMITES.<br><strong>EMPIEZA AQUÍ.</strong></h1>
+          <p class="mq-login-story-lead">Un solo lugar para organizar tus sesiones, consultar tus rutinas y continuar avanzando en cada entrenamiento.</p>
+          <div class="mq-login-story-features" aria-label="Servicios del sistema">
+            <span><b aria-hidden="true">↗</b> Reservas</span>
+            <span><b aria-hidden="true">✓</b> Rutinas</span>
+            <span><b aria-hidden="true">◎</b> Seguimiento</span>
+          </div>
+          <span class="mq-login-story-caption">TU ENTRENAMIENTO. TU ESPACIO.</span>
+        </aside>
 
         <section id="mq-login-reference" class="mq-login-box" aria-label="Inicio de sesión">
           <div class="mq-login-box-head">
             <span class="mq-login-logo">
               <img src="/assets/mallqui-logo.svg" alt="Mallqui Gym">
             </span>
-            <div>
-              <p>BIENVENIDO</p>
-              <h2>Inicia sesión</h2>
-              <span>Accede como socio, entrenador o administrador.</span>
+            <div class="mq-login-head-text">
+              <p>ACCESO A TU CUENTA</p>
+              <h2>Bienvenido<span class="mq-login-head-accent">.</span></h2>
+              <span>Ingresa tus datos para continuar.</span>
             </div>
+          </div>
+
+          <div class="mq-login-access-band">
+            <span class="mq-login-access-pulse" aria-hidden="true"></span>
+            <span>UN SOLO ACCESO</span>
+            <span class="mq-login-access-separator" aria-hidden="true"></span>
+            <span>Socios · Entrenadores · Administración</span>
           </div>
 
           <form (ngSubmit)="ingresar()" #loginForm="ngForm" autocomplete="off" novalidate>
             <label>
               Correo o usuario
               <div class="mq-login-input">
-                <span aria-hidden="true">✉</span>
+                <svg class="mq-login-field-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
                 <input
                   type="text"
                   name="identificadorAcceso"
@@ -81,7 +99,7 @@ import { AuthService } from '../../../auth.service';
             <label>
               Contraseña
               <div class="mq-login-input">
-                <span aria-hidden="true">●</span>
+                <svg class="mq-login-field-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg>
                 <input
                   [type]="mostrarPassword ? 'text' : 'password'"
                   name="claveAcceso"
@@ -116,18 +134,19 @@ import { AuthService } from '../../../auth.service';
 
             <button class="mq-login-submit" type="submit" [disabled]="cargando || segundosBloqueo > 0"
               [attr.aria-busy]="cargando">
-              <span>{{ cargando ? 'Verificando...' : segundosBloqueo > 0 ? 'Reintentar en ' + segundosBloqueo + ' s' : 'Iniciar sesión' }}</span>
-              <b>→</b>
+              <span>{{ cargando ? 'Verificando tus datos...' : segundosBloqueo > 0 ? 'Reintentar en ' + segundosBloqueo + ' s' : 'Entrar a mi cuenta' }}</span>
+              <span class="mq-login-submit-arrow" aria-hidden="true">↗</span>
             </button>
           </form>
 
           <div class="mq-login-register">
             <div>
-              <strong>¿Aún no tienes cuenta?</strong>
-              <span>Crea tu cuenta y empieza a entrenar.</span>
+              <strong>¿Primera vez en Mallqui Gym?</strong>
+              <span>Regístrate para gestionar tus entrenamientos.</span>
             </div>
-            <a routerLink="/registro" [queryParams]="registroQueryParams">Crear cuenta →</a>
+            <a routerLink="/registro" [queryParams]="registroQueryParams">Crear cuenta <span aria-hidden="true">↗</span></a>
           </div>
+          <p class="mq-login-card-bottom">MALLQUI GYM <span aria-hidden="true">·</span> TU ESPACIO DE ENTRENAMIENTO</p>
 
                   </section>
 
