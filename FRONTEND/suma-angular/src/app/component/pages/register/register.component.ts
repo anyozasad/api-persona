@@ -12,69 +12,65 @@ import { AuthService } from '../../../auth.service';
   encapsulation: ViewEncapsulation.None,
   template: `
     <div class="register-page">
+      <a routerLink="/login" [queryParams]="parametrosRegreso" class="register-back" aria-label="Volver a iniciar sesión">
+        <span class="register-back-arrow" aria-hidden="true">←</span>
+        <span>Volver a iniciar sesión</span>
+      </a>
 
       <section class="register-visual">
         <div class="register-overlay"></div>
-        <a routerLink="/" class="register-brand" aria-label="Volver al inicio">
-          <img src="/assets/mallqui-logo.svg" alt="Mallqui Gym">
-        </a>
         <div class="register-message">
-          <span class="register-kicker">ÚNETE A MALLQUI GYM</span>
-          <h1>EMPIEZA HOY.<br><strong>CAMBIA TU RUTINA.</strong></h1>
-          <p>Crea tu cuenta para reservar clases, revisar tus rutinas, controlar tus pagos y seguir tu progreso.</p>
-          <div class="register-benefits">
-            <span>✓ Perfil personalizado</span>
-            <span>✓ Clases y reservas</span>
-            <span>✓ Progreso y asistencia</span>
-          </div>
+          <span class="register-kicker">MALLQUI GYM <span aria-hidden="true">·</span> ENTRENA CON PROPÓSITO</span>
+          <h1>SUPERA TUS<br>LÍMITES.<br><strong>EMPIEZA AQUÍ.</strong></h1>
+          <p>Crea tu cuenta para organizar tus sesiones, consultar tus rutinas y avanzar en cada entrenamiento.</p>
+          <span class="register-message-signature">TU ENTRENAMIENTO. TU ESPACIO.</span>
         </div>
       </section>
 
       <section class="register-panel">
-        <a routerLink="/login" [queryParams]="parametrosRegreso" class="register-back">← Volver a iniciar sesión</a>
         <div id="register-reference" class="register-card">
           <div class="register-heading">
             <span class="register-icon">
               <img src="/assets/mallqui-logo.svg" alt="Mallqui Gym">
             </span>
             <div>
-              <p class="register-welcome">BIENVENIDO</p>
-              <h2>Crea tu cuenta</h2>
-              <span class="register-subtitle">Empieza tu experiencia en Mallqui Gym</span>
+              <p class="register-welcome">REGISTRO DE SOCIO</p>
+              <h2>Crea tu cuenta<span class="register-heading-dot">.</span></h2>
+              <span class="register-subtitle">Completa tus datos para empezar a entrenar.</span>
             </div>
           </div>
 
-          <form (ngSubmit)="registrar()" #registerForm="ngForm">
+          <form (ngSubmit)="registrar()" #registerForm="ngForm" autocomplete="off" novalidate>
             <div class="register-row">
               <label>
                 Nombres
-                <div class="register-input-wrap"><span>♙</span><input name="nombre" [(ngModel)]="nombre" placeholder="Tu nombre" required></div>
+                <div class="register-input-wrap"><span aria-hidden="true">●</span><input name="nuevoNombreGym" [(ngModel)]="nombre" (input)="error=''" placeholder="Escribe tus nombres" autocomplete="off" required></div>
               </label>
               <label>
                 Apellidos
-                <div class="register-input-wrap"><span>♙</span><input name="apellido" [(ngModel)]="apellido" placeholder="Tu apellido" required></div>
+                <div class="register-input-wrap"><span aria-hidden="true">●</span><input name="nuevoApellidoGym" [(ngModel)]="apellido" (input)="error=''" placeholder="Escribe tus apellidos" autocomplete="off" required></div>
               </label>
             </div>
 
             <div class="register-row">
               <label>
                 DNI
-                <div class="register-input-wrap"><span>▣</span><input name="dni" [(ngModel)]="dni" placeholder="Tu DNI" maxlength="15" required></div>
+                <div class="register-input-wrap"><span aria-hidden="true">▣</span><input name="nuevoDniGym" [(ngModel)]="dni" (input)="error=''" placeholder="Número de documento" inputmode="numeric" autocomplete="off" maxlength="15" required></div>
               </label>
               <label>
                 Correo electrónico
-                <div class="register-input-wrap"><span>✉</span><input type="email" name="email" [(ngModel)]="email" placeholder="tucorreo@ejemplo.com" required></div>
+                <div class="register-input-wrap"><span aria-hidden="true">✉</span><input type="email" name="nuevoCorreoGym" [(ngModel)]="email" (input)="error=''" [readOnly]="!campoCorreoActivo" (focus)="campoCorreoActivo=true" placeholder="tucorreo@ejemplo.com" autocomplete="off" required></div>
               </label>
             </div>
 
             <div class="register-row">
               <label>
                 Contraseña
-                <div class="register-input-wrap"><span>⌑</span><input [type]="mostrarPassword ? 'text' : 'password'" name="password" [(ngModel)]="password" placeholder="Mínimo 8 caracteres" required minlength="8"></div>
+                <div class="register-input-wrap"><span aria-hidden="true">⌑</span><input [type]="mostrarPassword ? 'text' : 'password'" name="nuevaClaveGym" [(ngModel)]="password" (input)="error=''" [readOnly]="!campoPasswordActivo" (focus)="campoPasswordActivo=true" autocomplete="new-password" placeholder="Mínimo 8 caracteres" required minlength="8"></div>
               </label>
               <label>
                 Confirmar contraseña
-                <div class="register-input-wrap"><span>⌑</span><input [type]="mostrarPassword ? 'text' : 'password'" name="confirmarPassword" [(ngModel)]="confirmarPassword" placeholder="Repite tu contraseña" required minlength="8"></div>
+                <div class="register-input-wrap"><span aria-hidden="true">⌑</span><input [type]="mostrarPassword ? 'text' : 'password'" name="confirmarNuevaClaveGym" [(ngModel)]="confirmarPassword" (input)="error=''" autocomplete="new-password" placeholder="Repite tu contraseña" required minlength="8"></div>
               </label>
             </div>
 
@@ -83,14 +79,14 @@ import { AuthService } from '../../../auth.service';
               <button type="button" class="show-register-password" (click)="mostrarPassword = !mostrarPassword">{{ mostrarPassword ? 'Ocultar contraseñas' : 'Mostrar contraseñas' }}</button>
             </div>
 
-            <div *ngIf="error" class="register-error register-error-help">
+            <div *ngIf="error" class="register-error register-error-help" role="alert">
               <b>No pudimos crear la cuenta</b>
               <span>{{ error }}</span>
               <a *ngIf="error.toLowerCase().includes('registrado')" routerLink="/login" [queryParams]="parametrosRegreso">Ir a iniciar sesión →</a>
             </div>
-            <p *ngIf="mensaje" class="register-success">{{ mensaje }}</p>
+            <p *ngIf="mensaje" class="register-success" role="status">{{ mensaje }}</p>
 
-            <button class="register-submit" type="submit" [disabled]="registerForm.invalid || cargando">{{ cargando ? 'Creando cuenta...' : 'Crear mi cuenta →' }}</button>
+            <button class="register-submit" type="submit" [disabled]="cargando" [attr.aria-busy]="cargando">{{ cargando ? 'Creando cuenta...' : 'Crear mi cuenta' }} <span aria-hidden="true">↗</span></button>
           </form>
 
           <p class="register-login-link">¿Ya tienes cuenta? <a routerLink="/login" [queryParams]="parametrosRegreso">Inicia sesión</a></p>
@@ -104,6 +100,8 @@ export class RegisterComponent {
   apellido = '';
   dni = '';
   email = '';
+  campoCorreoActivo = false;
+  campoPasswordActivo = false;
   password = '';
   confirmarPassword = '';
   terminos = false;
