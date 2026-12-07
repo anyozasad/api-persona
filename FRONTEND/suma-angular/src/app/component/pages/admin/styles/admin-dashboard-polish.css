@@ -266,7 +266,7 @@
   padding:17px 20px!important;
   background:#fff!important;
   border:1px solid var(--mg-polish-line)!important;
-  border-left:4px solid #8bbd78!important;
+  border-left:4px solid #a6a8ac!important;
   border-radius:14px!important;
   box-shadow:var(--mg-polish-shadow)!important;
 }
@@ -275,11 +275,11 @@
   background:#fffaf3!important;
 }
 .admin-shell.admin-home-redesign .mg-expiry-icon{
-  background:#edf6ea!important;color:#447b3b!important;
+  background:#e8ecf1!important;color:#66676a!important;
 }
 .admin-shell.admin-home-redesign .mg-expiry-copy small{
   font-size:10px!important;
-  color:#698167!important;
+  color:#757679!important;
 }
 .admin-shell.admin-home-redesign .mg-expiry-copy h3{
   font-size:16px!important;
