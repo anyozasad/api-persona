@@ -136,13 +136,13 @@
 }
 .admin-shell.admin-home-redesign .mg-pro-trend{
   display:inline-flex!important;align-items:center!important;gap:7px!important;
-  color:#a7e0b5!important;font-size:11px!important;
+  color:#c7cacf!important;font-size:11px!important;
   line-height:1.35!important;font-weight:600!important;
 }
 .admin-shell.admin-home-redesign .mg-pro-trend i{
   display:grid;place-items:center;
   width:25px;height:25px;border-radius:8px;
-  background:rgba(70,198,126,.16);font-size:15px;font-style:normal;
+  background:rgba(158,160,164,.16);font-size:15px;font-style:normal;
 }
 .admin-shell.admin-home-redesign .mg-pro-trend.negative{color:#ffb5a6!important}
 .admin-shell.admin-home-redesign .mg-pro-trend.negative i{background:rgba(255,107,107,.15)}
