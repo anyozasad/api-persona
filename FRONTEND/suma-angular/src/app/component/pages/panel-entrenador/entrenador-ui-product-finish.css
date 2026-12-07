@@ -818,3 +818,14 @@
     input[type="radio"]) {
   border-radius: 50% !important;
 }
+
+/* ENTRENADOR | CORRECCIÓN DE UNIONES EN TABLAS - 2026-12-07
+   Las celdas nunca deben tener esquinas redondeadas: eliminan
+   las muescas blancas entre encabezados y las filas de datos. */
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page :is(table, thead, tbody, tfoot, tr, th, td) {
+  border-radius: 0 !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page :is(table, thead, tbody, tfoot, tr, th, td)::before,
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page :is(table, thead, tbody, tfoot, tr, th, td)::after {
+  border-radius: 0 !important;
+}
