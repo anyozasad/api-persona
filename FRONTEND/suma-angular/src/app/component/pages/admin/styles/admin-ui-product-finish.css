@@ -846,3 +846,12 @@
 .mg-current-workspace .clients-v3-table .clients-v3-status i {
   border-radius: 50% !important;
 }
+
+/* BARRA SUPERIOR | CUATRO ACCIONES CIRCULARES | 2026-12-07
+   Únicamente Actualizar, Notificaciones, Perfil y Salir recuperan
+   su borde circular. No modifica las otras acciones del sistema. */
+.admin-shell.admin-home-redesign.admin-home-redesign.admin-home-redesign.admin-home-redesign.admin-home-redesign
+.mg-current-topbar .mg-mantis-top-actions
+> :is(button.mg-mantis-icon-button, button.mg-mantis-profile-button) {
+  border-radius: 50% !important;
+}
