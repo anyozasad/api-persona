@@ -740,3 +740,50 @@
     flex-basis:40px!important;
   }
 }
+
+
+/* MALLQUI · MENU LATERAL DISCRETO SIN RESALTADOS · ENTRENADOR · 2026-12 */
+/* Mismo criterio de navegación que el dashboard, conservando el tema oscuro. */
+.trainer-page .trainer-sidebar .trainer-menu button,
+.trainer-page .trainer-sidebar .trainer-menu button:not(.active){
+  border:1px solid transparent!important;
+  border-radius:6px!important;
+  background:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+  transform:none!important;
+  filter:none!important;
+  outline:0!important;
+  transition:background-color .15s ease,color .15s ease!important;
+}
+.trainer-page .trainer-sidebar .trainer-menu button:hover:not(.active){
+  background:#202c39!important;
+  background-image:none!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+  transform:none!important;
+}
+.trainer-page .trainer-sidebar .trainer-menu button:is(.active,[aria-current="page"]),
+.trainer-page .trainer-sidebar .trainer-menu button:is(.active,[aria-current="page"]):hover{
+  background:#293644!important;
+  background-image:none!important;
+  border:1px solid transparent!important;
+  border-radius:6px!important;
+  box-shadow:none!important;
+  color:#ecf1f7!important;
+  font-weight:750!important;
+  outline:0!important;
+  transform:none!important;
+}
+.trainer-page .trainer-sidebar .trainer-menu button::before,
+.trainer-page .trainer-sidebar .trainer-menu button::after{
+  box-shadow:none!important;
+}
+.trainer-page .trainer-sidebar .trainer-menu button svg{
+  filter:none!important;
+  transform:none!important;
+}
+.trainer-page .trainer-sidebar .trainer-menu button:focus-visible{
+  outline:2px solid #8699af!important;
+  outline-offset:2px!important;
+}
