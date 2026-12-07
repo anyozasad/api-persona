@@ -1203,3 +1203,87 @@
   width: max-content !important;
   max-width: 100% !important;
 }
+
+/* RESERVAS | CONFIRMACION INTERNA SIN ALERTA DEL NAVEGADOR | 2026-12-07
+   Un único diálogo: escoger opción, revisar y confirmar.
+   Sin alertas nativas superpuestas ni fondos verdes. */
+.admin-shell.admin-home-redesign .mg-reserva-action-review {
+  margin: 3px 0 18px !important;
+  padding: 15px 16px !important;
+  background: #f3f5f8 !important;
+  border: 1px solid #d7dee7 !important;
+  border-left: 3px solid #556579 !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+}
+.admin-shell.admin-home-redesign .mg-reserva-action-review > strong {
+  display: block !important;
+  margin: 0 0 8px !important;
+  color: #263443 !important;
+  font-size: 15px !important;
+  font-weight: 820 !important;
+  line-height: 1.35 !important;
+}
+.admin-shell.admin-home-redesign .mg-reserva-action-review > p {
+  margin: 0 !important;
+  color: #5c6978 !important;
+  font-size: 12.5px !important;
+  line-height: 1.55 !important;
+}
+.admin-shell.admin-home-redesign .mg-reserva-action-review.mg-reserva-action-danger {
+  background: #fbf4f5 !important;
+  border-color: #e5cfd3 !important;
+  border-left-color: #9b4b58 !important;
+}
+.admin-shell.admin-home-redesign .mg-reserva-action-confirm-buttons {
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr) auto !important;
+  align-items: stretch !important;
+  gap: 9px !important;
+}
+.admin-shell.admin-home-redesign .mg-reserva-action-confirm-buttons > button {
+  min-height: 42px !important;
+  margin: 0 !important;
+  padding: 10px 14px !important;
+  border-radius: 4px !important;
+  border: 1px solid #c9d2dc !important;
+  font-size: 12.5px !important;
+  font-weight: 780 !important;
+  line-height: 1.35 !important;
+  white-space: normal !important;
+  text-align: center !important;
+  box-shadow: none !important;
+  transform: none !important;
+  cursor: pointer !important;
+}
+.admin-shell.admin-home-redesign .mg-reserva-action-confirm-buttons > .mg-reserva-action-confirm {
+  background: #344253 !important;
+  color: #fff !important;
+  border-color: #344253 !important;
+}
+.admin-shell.admin-home-redesign .mg-reserva-action-confirm-buttons > .mg-reserva-action-confirm:hover:not(:disabled) {
+  background: #283646 !important;
+  border-color: #283646 !important;
+}
+.admin-shell.admin-home-redesign .mg-reserva-action-confirm-buttons > .mg-reserva-action-confirm.mg-reserva-action-confirm-danger {
+  background: #893c49 !important;
+  color: #fff !important;
+  border-color: #893c49 !important;
+}
+.admin-shell.admin-home-redesign .mg-reserva-action-confirm-buttons > .mg-reserva-action-confirm.mg-reserva-action-confirm-danger:hover:not(:disabled) {
+  background: #71303a !important;
+}
+.admin-shell.admin-home-redesign .mg-reserva-action-confirm-buttons > .mg-reserva-action-back {
+  background: #fff !important;
+  color: #465469 !important;
+}
+.admin-shell.admin-home-redesign .mg-reserva-action-confirm-buttons > button:disabled,
+.admin-shell.admin-home-redesign .mg-reserva-action-footer button:disabled {
+  opacity: .6 !important;
+  cursor: wait !important;
+}
+@media (max-width: 430px) {
+  .admin-shell.admin-home-redesign .mg-reserva-action-confirm-buttons {
+    grid-template-columns: 1fr !important;
+  }
+}
