@@ -1287,3 +1287,38 @@
     grid-template-columns: 1fr !important;
   }
 }
+
+/* RESERVAS | SEPARACION LEGIBLE EN TITULOS DE COLUMNAS | 2026-12-07
+   Solo el encabezado oscuro de la tabla de Reservas.
+   Da aire a las palabras sin mover los botones ni crear cortes blancos. */
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui
+.mg-reservas-lista .management-table {
+  table-layout: fixed !important;
+  min-width: 735px !important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui
+.mg-reservas-lista .management-table thead th {
+  padding: 13px 12px !important;
+  font-size: 9.7px !important;
+  font-weight: 820 !important;
+  line-height: 1.35 !important;
+  letter-spacing: .13px !important;
+  white-space: nowrap !important;
+  text-align: left !important;
+  border-radius: 0 !important;
+  box-shadow: inset -1px 0 0 rgba(255,255,255,.10) !important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui
+.mg-reservas-lista .management-table thead th:last-child {
+  box-shadow: none !important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui
+.mg-reservas-lista .management-table th:nth-child(1) { width: 16% !important; }
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui
+.mg-reservas-lista .management-table th:nth-child(2) { width: 21% !important; }
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui
+.mg-reservas-lista .management-table th:nth-child(3) { width: 12% !important; }
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui
+.mg-reservas-lista .management-table th:nth-child(4) { width: 14% !important; }
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui
+.mg-reservas-lista .management-table th:nth-child(5) { width: 37% !important; }
