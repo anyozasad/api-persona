@@ -52,8 +52,8 @@
 .admin-home-redesign .efsrt-table td{padding:13px 14px;border-bottom:1px solid #edf0f5;color:#334962;vertical-align:middle}
 .admin-home-redesign .efsrt-table tr:last-child td{border-bottom:0}
 .admin-home-redesign .efsrt-status{
-  display:inline-block;padding:5px 9px;border-radius:5px;background:#e9f7f1;
-  color:#087b57;font-size:11px;font-weight:720;white-space:nowrap;
+  display:inline-block;padding:5px 9px;border-radius:5px;background:#e9ecf1;
+  color:#5c5d5f;font-size:11px;font-weight:720;white-space:nowrap;
 }
 .admin-home-redesign .efsrt-status.missing{background:#fff2e9;color:#a64d15}
 .admin-home-redesign .efsrt-table button{
@@ -123,8 +123,8 @@
 /* Actividades exactas del registro EFSRT: detalle discreto y colapsado. */
 .admin-home-redesign .efsrt-week-activities{
   margin:12px 0!important;padding:9px 11px!important;
-  background:#f7faf3!important;border:1px solid #e5eadf!important;
-  border-radius:9px!important;color:#344a32!important;
+  background:#eef1f6!important;border:1px solid #dee1e6!important;
+  border-radius:9px!important;color:#414143!important;
 }
 .admin-home-redesign .efsrt-week-activities summary{
   cursor:pointer!important;font-size:12px!important;font-weight:750!important;
@@ -138,11 +138,11 @@
   font-size:11px!important;line-height:1.45!important;
 }
 .admin-home-redesign .efsrt-week-activities li span{
-  display:block!important;color:#283b2a!important;
+  display:block!important;color:#333435!important;
 }
 .admin-home-redesign .efsrt-week-activities li small{
   display:block!important;margin-top:3px!important;
-  color:#667865!important;font-size:10px!important;
+  color:#6e6f72!important;font-size:10px!important;
 }
 
 
@@ -153,7 +153,7 @@
   gap:7px;
   margin:0 0 14px;
   max-width:620px;
-  color:#243b2c;
+  color:#333334;
   font-size:12px;
   font-weight:700;
 }
@@ -163,13 +163,13 @@
   padding:10px 13px;
   font:inherit;
   background:#fff;
-  color:#263425;
-  border:1px solid #c7d1c4;
+  color:#2e2e2f;
+  border:1px solid #c5c8cc;
   border-radius:9px;
   cursor:pointer;
 }
 .admin-home-redesign .efsrt-week-selector select:focus-visible {
-  outline:3px solid #b6e95c;
+  outline:3px solid #cacdd2;
   outline-offset:2px;
 }
 .admin-home-redesign .efsrt-weekly .efsrt-weekly-grid {
@@ -178,21 +178,21 @@
 .admin-home-redesign .efsrt-weekly .efsrt-week-card {
   width:100%;
   max-width:none;
-  border-color:#dce6d7;
+  border-color:#d9dce1;
   padding:18px;
 }
 .admin-home-redesign .efsrt-weekly .efsrt-week-card button {
-  color:#294d21;
-  border-color:#c7dea9;
-  background:#f2f9e7;
+  color:#3f4042;
+  border-color:#cccfd3;
+  background:#ebeff4;
 }
 .admin-home-redesign.mg-mantis-dark .efsrt-week-selector {
-  color:#f1f7ed;
+  color:#eaedf3;
 }
 .admin-home-redesign.mg-mantis-dark .efsrt-week-selector select {
   color:#f2f6f0;
-  background:#203029;
-  border-color:#4c5d4e;
+  background:#2a2b2c;
+  border-color:#545657;
 }
 
 
@@ -204,7 +204,7 @@
   border:0;
   border-radius:0;
   background:transparent;
-  color:#295123;
+  color:#424344;
   white-space:normal;
   text-align:left;
   font-size:12px;
@@ -213,14 +213,14 @@
   cursor:pointer;
 }
 .admin-home-redesign .efsrt-table button.efsrt-module-link:hover {
-  color:#517a24;
+  color:#66686a;
   text-decoration:underline;
   border:0;
 }
 .admin-home-redesign .efsrt-table button.efsrt-module-link:focus-visible {
-  outline:3px solid #b6e95c;
+  outline:3px solid #cacdd2;
   outline-offset:2px;
 }
 .admin-home-redesign.mg-mantis-dark .efsrt-table button.efsrt-module-link {
-  color:#d0f39d;
+  color:#dbdee3;
 }
