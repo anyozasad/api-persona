@@ -393,3 +393,47 @@
    transition:none!important;transform:none!important;
  }
 }
+
+
+/* MALLQUI: MODAL DE SALIDA EN PLOMO, SOLO ADMINISTRADOR */
+/* La confirmación compartida del usuario conserva su estilo habitual. */
+.admin-shell.admin-home-redesign .mallqui-logout-overlay{
+  background:rgba(12,16,22,.78)!important;
+  backdrop-filter:blur(6px)!important;
+}
+.admin-shell.admin-home-redesign .mallqui-logout-dialog{
+  background:#29323e!important;
+  color:#f7f9fc!important;
+  border:1px solid #718092!important;
+  box-shadow:0 30px 90px rgba(0,0,0,.52)!important;
+}
+.admin-shell.admin-home-redesign .mallqui-logout-icon{
+  background:#495766!important;
+  color:#f4f7fa!important;
+  border:1px solid #8292a3!important;
+}
+.admin-shell.admin-home-redesign .mallqui-logout-dialog h2{
+  color:#f8fafc!important;
+}
+.admin-shell.admin-home-redesign .mallqui-logout-dialog p{
+  color:#cbd5df!important;
+}
+.admin-shell.admin-home-redesign .mallqui-logout-cancel{
+  background:#353f4b!important;
+  color:#eef2f6!important;
+  border:1px solid #738294!important;
+}
+.admin-shell.admin-home-redesign .mallqui-logout-accept{
+  background:#687889!important;
+  color:#fff!important;
+  border:1px solid #8899aa!important;
+}
+.admin-shell.admin-home-redesign .mallqui-logout-buttons button:hover:not(:disabled){
+  background:#788a9d!important;
+  color:#fff!important;
+  box-shadow:0 10px 24px rgba(0,0,0,.25)!important;
+}
+.admin-shell.admin-home-redesign .mallqui-logout-buttons button:focus-visible{
+  outline:3px solid #bdc9d5!important;
+  outline-offset:3px!important;
+}
