@@ -1650,3 +1650,282 @@ tbody tr.stock-row-alert{background:#fffdf6!important}
   }
   .productos-page .acciones-form button{width:100%!important}
 }
+
+
+/* MALLQUI · PRODUCTOS PLomo SIN VERDE · 2026-12-07 */
+/* Únicamente el componente de Productos: sin tonos lima ni verdes.
+   Los avisos de stock bajo y los errores conservan sus etiquetas y significado. */
+:host{
+  --prod-bg:#f4f6f8!important;
+  --prod-surface:#fff!important;
+  --prod-ink:#252f3b!important;
+  --prod-muted:#647181!important;
+  --prod-line:#dce2e9!important;
+  --prod-lime:#63768b!important;
+  --prod-soft:#f6f8fa!important;
+}
+.productos-page{
+  color:#263343!important;
+}
+.productos-page .inventario-intro,
+.productos-page .producto-card,
+.productos-page .resumen-card{
+  border-color:#dce2e9!important;
+  background:#fff!important;
+  box-shadow:0 3px 12px rgba(29,42,56,.045)!important;
+  border-radius:9px!important;
+}
+.productos-page .inventario-kicker,
+.productos-page .card-kicker{
+  color:#637183!important;
+}
+.productos-page .inventario-intro h2,
+.productos-page .card-heading h3,
+.productos-page .list-heading h3,
+.productos-page .inventario-verificacion-titulo strong,
+.productos-page .form-section-title b{
+  color:#263442!important;
+}
+.productos-page .inventario-intro p,
+.productos-page .card-heading p,
+.productos-page .list-heading p,
+.productos-page .inventario-verificacion-titulo span,
+.productos-page .resumen-card p,
+.productos-page .resumen-card small,
+.productos-page .field-help,
+.productos-page .image-actions>small,
+.productos-page .tabla-footer,
+.productos-page .producto-identidad small{
+  color:#687687!important;
+}
+.productos-page .productos-nuevo-boton,
+.productos-page .boton-principal,
+.productos-page .image-upload-button,
+.productos-page .foto-catalogo-subir{
+  background:#354455!important;
+  background-image:none!important;
+  color:#f7fafc!important;
+  border:1px solid #354455!important;
+  border-radius:7px!important;
+  box-shadow:none!important;
+}
+.productos-page .productos-nuevo-boton:hover,
+.productos-page .boton-principal:hover,
+.productos-page .image-upload-button:hover,
+.productos-page .foto-catalogo-subir:hover{
+  background:#48596b!important;
+  border-color:#48596b!important;
+  color:#fff!important;
+  box-shadow:none!important;
+  transform:none!important;
+}
+.productos-page .inventario-status{
+  background:#f5f7f9!important;
+  border-color:#dbe2e9!important;
+  color:#344251!important;
+  border-radius:8px!important;
+  box-shadow:none!important;
+}
+.productos-page .inventario-status .status-dot{
+  background:#8996a5!important;
+  box-shadow:0 0 0 4px rgba(137,150,165,.13)!important;
+}
+.productos-page .inventario-status b,
+.productos-page .resumen-card strong,
+.productos-page .resumen-card .precio-tabla,
+.productos-page .precio-tabla,
+.productos-page .stock-cell b{
+  color:#263442!important;
+}
+.productos-page .inventario-status small{
+  color:#667384!important;
+}
+.productos-page .resumen-card:hover{
+  border-color:#cdd7e1!important;
+  box-shadow:0 4px 13px rgba(29,42,56,.06)!important;
+  transform:none!important;
+}
+.productos-page .resumen-icon,
+.productos-page .resumen-blue,
+.productos-page .resumen-green,
+.productos-page .resumen-orange,
+.productos-page .resumen-red,
+.productos-page .card-heading-icon,
+.productos-page .producto-avatar{
+  color:#405264!important;
+  background:#e9eef3!important;
+  background-image:none!important;
+  border-radius:7px!important;
+  box-shadow:none!important;
+}
+.productos-page .resumen-card.resumen-alerta{
+  background:#fff9f0!important;
+  border-color:#e3d2b8!important;
+}
+.productos-page .inventario-verificacion{
+  background:#f4f6f8!important;
+  border:1px solid #dbe2e9!important;
+  border-radius:9px!important;
+}
+.productos-page .inventario-verificacion-contadores span,
+.productos-page .inventario-verificacion-contadores .con-foto,
+.productos-page .inventario-verificacion-contadores span:not(.pendiente){
+  background:#e9eef3!important;
+  border-color:#d3dce6!important;
+  color:#3d5062!important;
+  border-radius:6px!important;
+}
+.productos-page .inventario-verificacion-contadores .pendiente{
+  background:#fff7e8!important;
+  border-color:#e8d8b5!important;
+  color:#875b22!important;
+}
+.productos-page .inventario-verificacion p{
+  color:#606d7b!important;
+}
+.productos-page .inventario-verificacion-titulo button,
+.productos-page .producto-form-cerrar,
+.productos-page .boton-secundario,
+.productos-page .foto-catalogo-cabecera button,
+.productos-page .foto-catalogo-pie>button{
+  background:#fff!important;
+  border:1px solid #cfd8e1!important;
+  color:#364a5c!important;
+  box-shadow:none!important;
+  border-radius:7px!important;
+}
+.productos-page .inventario-verificacion-titulo button:hover,
+.productos-page .producto-form-cerrar:hover,
+.productos-page .boton-secundario:hover{
+  background:#eff2f6!important;
+  border-color:#b6c3d0!important;
+  box-shadow:none!important;
+  transform:none!important;
+}
+.productos-page .card-heading,
+.productos-page .list-heading,
+.productos-page .form-section-title{
+  border-color:#e3e8ee!important;
+  background:#fff!important;
+}
+.productos-page .form-section-title>span{
+  color:#f1f5f9!important;
+  background:#344457!important;
+  border-radius:6px!important;
+}
+.productos-page .form-section-title small,
+.productos-page .field-label,
+.productos-page .money-field>span{
+  color:#526272!important;
+}
+.productos-page .producto-form input,
+.productos-page .producto-form select,
+.productos-page .buscador-productos{
+  background:#fff!important;
+  color:#283748!important;
+  border-color:#d5dde6!important;
+  border-radius:7px!important;
+}
+.productos-page .producto-form input::placeholder,
+.productos-page .buscador-productos input::placeholder{
+  color:#8b96a3!important;
+}
+.productos-page .producto-form input:focus,
+.productos-page .producto-form input:focus-visible,
+.productos-page .producto-form select:focus,
+.productos-page .producto-form select:focus-visible{
+  outline:2px solid #8c9cae!important;
+  outline-offset:1px!important;
+  border-color:#8c9cae!important;
+  box-shadow:0 0 0 2px rgba(140,156,174,.12)!important;
+}
+.productos-page button:focus-visible,
+.productos-page .foto-catalogo-imagenes button:focus-visible{
+  outline:2px solid #8c9cae!important;
+  outline-offset:2px!important;
+}
+.productos-page .image-uploader,
+.productos-page .image-preview{
+  background:#f8f9fb!important;
+  border-color:#d4dce5!important;
+  color:#576779!important;
+  border-radius:8px!important;
+}
+.productos-page .image-upload-button span{
+  color:#f5f8fb!important;
+}
+.productos-page .imagen-lista-para-guardar{
+  color:#4c6073!important;
+}
+.productos-page .mensaje-ok{
+  background:#edf1f5!important;
+  border-color:#ccd7e1!important;
+  color:#344a5d!important;
+}
+.productos-page .tabla-productos th{
+  background:#f4f6f8!important;
+  color:#546475!important;
+  border-bottom-color:#dde3ea!important;
+}
+.productos-page .tabla-productos td{
+  color:#425265!important;
+  border-bottom-color:#e9edf2!important;
+}
+.productos-page .tabla-productos tbody tr:hover{
+  background:#f7f9fb!important;
+}
+.productos-page .codigo-chip,
+.productos-page .stock-cell span:not(.stock-alert),
+.productos-page .estado-chip:not(.inactivo),
+.productos-page .producto-avatar{
+  background:#e9eef3!important;
+  color:#3d5062!important;
+  border-radius:6px!important;
+}
+.productos-page .estado-chip::before{
+  background:#8494a5!important;
+}
+.productos-page .estado-chip.inactivo{
+  background:#f2f3f5!important;
+  color:#606d7c!important;
+}
+.productos-page .estado-chip.inactivo::before{
+  background:#9daab7!important;
+}
+.productos-page .acciones-tabla button{
+  background:#fff!important;
+  color:#344a5e!important;
+  border-color:#d2dce6!important;
+  box-shadow:none!important;
+  border-radius:7px!important;
+}
+.productos-page .acciones-tabla .editar-btn{
+  background:#f5f7f9!important;
+}
+.productos-page .acciones-tabla .peligro{
+  color:#a94a4a!important;
+  border-color:#e6caca!important;
+  background:#fff8f8!important;
+}
+.productos-page .foto-catalogo-dialog{
+  background:#fff!important;
+  color:#263442!important;
+  border-color:#d6dee7!important;
+  border-radius:10px!important;
+}
+.productos-page .foto-catalogo-cabecera :is(strong,small),
+.productos-page .foto-catalogo-ayuda,
+.productos-page .foto-catalogo-pie>span,
+.productos-page .foto-catalogo-imagenes span{
+  color:#4c5c6d!important;
+}
+.productos-page .foto-catalogo-imagenes button,
+.productos-page .foto-catalogo-imagenes img{
+  border-color:#d8e0e9!important;
+  background:#f7f9fb!important;
+  color:#45586a!important;
+}
+.productos-page .foto-catalogo-imagenes button:hover{
+  border-color:#92a3b6!important;
+  box-shadow:0 0 0 2px rgba(146,163,182,.13)!important;
+}
