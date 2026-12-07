@@ -689,3 +689,95 @@
   outline:2px solid #8291a4!important;
   outline-offset:2px!important;
 }
+
+
+/* MALLQUI 2026 · SOCIOS FORMULARIO A ANCHO COMPLETO Y ESQUINAS RECTAS */
+/* Evita los márgenes laterales grandes heredados del límite de 1080px.
+   Respeta únicamente el padding general de la zona de trabajo. */
+.admin-shell.admin-home-redesign .mg-current-workspace .client-editor-workspace{
+  box-sizing:border-box!important;
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  margin:0 0 24px!important;
+  padding:0!important;
+  background:transparent!important;
+  overflow:visible!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .client-editor-workspace .client-editor-panel{
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  margin:0!important;
+  border:1px solid #d9dfe6!important;
+  border-radius:7px!important;
+  background:#fff!important;
+  box-shadow:0 4px 15px rgba(21,32,44,.045)!important;
+  overflow:hidden!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .client-editor-workspace .client-editor-head{
+  border-radius:6px 6px 0 0!important;
+  padding:20px 24px!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .client-editor-workspace .client-editor-form{
+  padding:20px 24px 24px!important;
+  background:#fbfcfd!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .client-editor-workspace .client-editor-section{
+  border:1px solid #e0e5eb!important;
+  border-radius:6px!important;
+  padding:20px!important;
+  box-shadow:none!important;
+  background:#fff!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .client-editor-workspace .client-editor-section-title>span{
+  border-radius:5px!important;
+  box-shadow:none!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .client-editor-workspace .client-editor-form :is(input:not([type="checkbox"]):not([type="radio"]),select,textarea){
+  border-radius:5px!important;
+  border-color:#d2d9e2!important;
+  box-shadow:none!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .client-editor-workspace .client-editor-form :is(input:not([type="checkbox"]):not([type="radio"]),select,textarea):focus{
+  outline:2px solid #8c9aaa!important;
+  outline-offset:0!important;
+  box-shadow:none!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .client-editor-workspace :is(.mg-back-to-members,button.cancel,button.save){
+  border-radius:5px!important;
+  box-shadow:none!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .client-editor-workspace :is(.mg-back-to-members,button.cancel,button.save):hover{
+  box-shadow:none!important;
+  transform:none!important;
+}
+/* Las cinco pestañas también dejan de parecer cápsulas redondas. */
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-focus-modules,
+.admin-shell.admin-home-redesign .mg-current-workspace nav.mg-focus-task-tabs{
+  border-radius:7px!important;
+  box-shadow:none!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace nav.mg-focus-task-tabs>button{
+  border-radius:5px!important;
+  box-shadow:none!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace nav.mg-focus-task-tabs>button:hover,
+.admin-shell.admin-home-redesign .mg-current-workspace nav.mg-focus-task-tabs>button.active{
+  box-shadow:none!important;
+  transform:none!important;
+}
+/* En pantallas reducidas se conserva el ancho útil sin desbordar ni cortar campos. */
+@media(max-width:780px){
+  .admin-shell.admin-home-redesign .mg-current-workspace .client-editor-workspace .client-editor-head{
+    padding:17px 16px!important;
+  }
+  .admin-shell.admin-home-redesign .mg-current-workspace .client-editor-workspace .client-editor-form{
+    padding:16px!important;
+  }
+  .admin-shell.admin-home-redesign .mg-current-workspace .client-editor-workspace .client-editor-section{
+    padding:14px!important;
+  }
+}
