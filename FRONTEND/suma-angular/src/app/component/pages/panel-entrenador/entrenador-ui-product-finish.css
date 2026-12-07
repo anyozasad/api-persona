@@ -519,3 +519,46 @@
 @media(prefers-reduced-motion:reduce){
   .trainer-page :is(button,a,summary){transition:none!important;transform:none!important;}
 }
+
+
+/* MALLQUI: CONFIRMACIONES DEL ENTRENADOR EN TONOS PLOMO */
+.trainer-page .trainer-confirm-overlay{
+  background:rgba(12,16,22,.82)!important;
+}
+.trainer-page .trainer-confirm-dialog{
+  background:#29323e!important;
+  border:1px solid #718092!important;
+  color:#f7f9fc!important;
+}
+.trainer-page .trainer-confirm-icon:not(.destructive){
+  background:#495766!important;
+  color:#f6f8fa!important;
+  border:1px solid #8190a1!important;
+}
+.trainer-page .trainer-confirm-copy>span{
+  color:#cad5df!important;
+}
+.trainer-page .trainer-confirm-copy h2{
+  color:#f8fafc!important;
+}
+.trainer-page .trainer-confirm-copy p{
+  color:#cad5df!important;
+}
+.trainer-page .trainer-confirm-cancel{
+  background:#353f4b!important;
+  color:#eef2f6!important;
+  border:1px solid #738294!important;
+}
+.trainer-page .trainer-confirm-submit:not(.destructive){
+  background:#687889!important;
+  color:#fff!important;
+  border:1px solid #8899aa!important;
+}
+.trainer-page .trainer-confirm-submit:not(.destructive):hover{
+  background:#788a9d!important;
+  border-color:#9aaabb!important;
+}
+.trainer-page .trainer-confirm-dialog button:focus-visible{
+  outline:3px solid #bdc9d5!important;
+  outline-offset:3px!important;
+}
