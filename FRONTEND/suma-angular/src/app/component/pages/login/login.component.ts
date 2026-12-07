@@ -51,11 +51,6 @@ import { AuthService } from '../../../auth.service';
           </div>
           <h1>SUPERA TUS<br>LÍMITES.<br><strong>EMPIEZA AQUÍ.</strong></h1>
           <p class="mq-login-story-lead">Un solo lugar para organizar tus sesiones, consultar tus rutinas y continuar avanzando en cada entrenamiento.</p>
-          <div class="mq-login-story-features" aria-label="Servicios del sistema">
-            <span><b aria-hidden="true">↗</b> Reservas</span>
-            <span><b aria-hidden="true">✓</b> Rutinas</span>
-            <span><b aria-hidden="true">◎</b> Seguimiento</span>
-          </div>
           <span class="mq-login-story-caption">TU ENTRENAMIENTO. TU ESPACIO.</span>
         </aside>
 
