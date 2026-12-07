@@ -412,6 +412,17 @@
   outline:2px solid #ff9b83;
   outline-offset:3px;
 }
+/* Si aparece un error o un bloqueo temporal, la tarjeta permite leerlo completo
+   sin mover la posición normal del login ni modificar la foto de fondo. */
+@media (min-width:901px){
+  #mq-login-reference{
+    overflow-x:hidden !important;
+    overflow-y:auto !important;
+    scrollbar-width:thin;
+    scrollbar-color:rgba(255,255,255,.20) transparent;
+  }
+}
+
 /* En pantallas pequeñas, los mensajes no deben quedar recortados. */
 @media (max-width:900px){
   .mq-login-screen{overflow-y:auto !important}
