@@ -795,7 +795,7 @@
 /* MALLQUI GYM · RETOQUE FINAL DE EQUILIBRIO VISUAL DEL LOGIN */
 /* En escritorio, equilibrar el contenido del panel con el espacio superior
    e inferior, sin añadir elementos ni cambiar el acceso. */
-@media (min-width:1001px) and (min-height:800px){
+@media (min-width:1001px) and (min-height:761px){
   .mq-login-screen #mq-login-reference{
     justify-content:flex-start !important;
   }
@@ -835,7 +835,7 @@
 }
 /* En pantallas de poca altura el contenido conserva scroll normal
    en lugar de ser cortado por el centrado. */
-@media (min-width:1001px) and (max-height:799px){
+@media (min-width:1001px) and (max-height:760px){
   .mq-login-screen #mq-login-reference .mq-login-box-head{
     margin-top:0 !important;
   }
