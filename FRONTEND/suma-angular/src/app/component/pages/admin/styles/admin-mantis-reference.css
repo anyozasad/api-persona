@@ -21,8 +21,8 @@
   --mg-mantis-accent-soft:#fff0eb;
 }
 .admin-shell.admin-home-redesign.mg-mantis-green{
-  --mg-mantis-accent:#159a78;
-  --mg-mantis-accent-soft:#e8f8f2;
+  --mg-mantis-accent:#76777a;
+  --mg-mantis-accent-soft:#e9edf2;
 }
 .admin-shell.admin-home-redesign.mg-mantis-blue{
   --mg-mantis-accent:#1677ff;
@@ -423,7 +423,7 @@
   transition:height .2s ease!important;
 }
 .admin-shell.admin-home-redesign .mg-mantis-kpi-bars.is-green i{
-  background:linear-gradient(180deg,#63d5b4,#1da483)!important;
+  background:linear-gradient(180deg,#b2b5b9,#7f8184)!important;
 }
 .admin-shell.admin-home-redesign .mg-mantis-kpi-bars.is-orange i{
   background:linear-gradient(180deg,#ffc77a,#f0a22e)!important;
