@@ -847,3 +847,96 @@
   border-radius: 50% !important;
   aspect-ratio: 1 / 1 !important;
 }
+
+/* ENTRENADOR | ESTADO ACTIVO REDONDO Y BUSCADOR LEGIBLE | 2026-12-07
+   Solo etiqueta de estado del directorio y su campo Buscar socio.
+   Preserva colores plomo y la lógica de filtrado. */
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-members-table td[data-label="Estado"] > .trainer-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: auto !important;
+  min-height: 29px !important;
+  padding: 6px 12px !important;
+  border-radius: 999px !important;
+  white-space: nowrap !important;
+  box-shadow: none !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-directory-toolbar .trainer-directory-search {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  align-content: start !important;
+  align-items: stretch !important;
+  gap: 7px !important;
+  min-width: 230px !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-directory-toolbar .trainer-directory-search > span:first-child {
+  position: static !important;
+  display: block !important;
+  font-size: 11px !important;
+  line-height: 1.35 !important;
+  color: #aebdcb !important;
+  font-weight: 750 !important;
+  white-space: nowrap !important;
+  margin: 0 !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-directory-toolbar .trainer-directory-search .trainer-search-box {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 45px !important;
+  overflow: visible !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-directory-toolbar .trainer-directory-search .trainer-search-box > svg {
+  position: absolute !important;
+  left: 14px !important;
+  top: 50% !important;
+  width: 18px !important;
+  height: 18px !important;
+  transform: translateY(-50%) !important;
+  z-index: 2 !important;
+  flex: none !important;
+  color: #9eacba !important;
+  pointer-events: none !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-directory-toolbar .trainer-directory-search .trainer-search-box > input[type="search"] {
+  display: block !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  height: 45px !important;
+  min-height: 45px !important;
+  padding: 9px 14px 9px 46px !important;
+  margin: 0 !important;
+  text-indent: 0 !important;
+  text-align: left !important;
+  font-size: 13px !important;
+  line-height: 24px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  color: #eef2f7 !important;
+  background: #303c49 !important;
+  border: 1px solid #65768a !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-directory-toolbar .trainer-directory-search .trainer-search-box > input[type="search"]::placeholder {
+  color: #b8c6d5 !important;
+  opacity: 1 !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+}
+@media (max-width: 480px) {
+  .trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+  .trainer-directory-toolbar .trainer-directory-search {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+}
