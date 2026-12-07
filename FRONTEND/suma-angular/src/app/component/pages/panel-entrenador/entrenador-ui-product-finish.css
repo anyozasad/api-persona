@@ -940,3 +940,31 @@
     width: 100% !important;
   }
 }
+
+/* ENTRENADOR | CONTADOR SOCIOS LEGIBLE EN MENU LATERAL | 2026-12-07
+   El contador muestra el número de solicitudes pendientes, en un círculo
+   de alto contraste sobre el fondo oscuro del menú lateral. */
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-sidebar .trainer-menu button .trainer-nav-count {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 auto !important;
+  min-width: 25px !important;
+  width: auto !important;
+  height: 25px !important;
+  padding: 0 7px !important;
+  margin-left: auto !important;
+  border-radius: 999px !important;
+  background: #e5ebf2 !important;
+  color: #172231 !important;
+  border: 1px solid #adbbcc !important;
+  font-size: 12px !important;
+  font-weight: 850 !important;
+  line-height: 1 !important;
+  font-variant-numeric: tabular-nums !important;
+  text-shadow: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  box-shadow: none !important;
+}
