@@ -790,7 +790,11 @@
 
 /* MALLQUI GYM | PANEL ENTRENADOR DE ESQUINAS DISCRETAS | 2026-12-07
    Solo apariencia; formularios, acciones y navegación siguen intactos. */
-.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page * {
+/* No alteramos las esquinas originales del encabezado, del menú,
+   de las secciones o de los gráficos; solo controles interactivos. */
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+:is(button, input:not([type="checkbox"]):not([type="radio"]), select, textarea,
+    [role="button"], [role="tab"]) {
   border-radius: 4px !important;
 }
 .trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
