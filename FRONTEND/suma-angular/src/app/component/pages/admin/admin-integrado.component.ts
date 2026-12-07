@@ -3083,20 +3083,42 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
             <strong>{{nombreCliente(reservaMenu.cliente)}}</strong>
             <span>{{reservaMenu.clase?.nombre || 'Clase'}} · {{reservaMenu.fecha_clase | date:'dd/MM/yyyy'}}</span>
           </p>
-          <div class="mg-reserva-action-options" *ngIf="menuReservaTipo==='asistencia'; else menuMasReserva">
-            <button type="button" class="mg-reserva-action-attended" autofocus
-              (click)="cerrarMenuReserva(); confirmarAsistenciaReserva(reservaMenu,'Asistio')">Confirmar que asistió</button>
-            <button type="button" class="mg-reserva-action-absent"
-              (click)="cerrarMenuReserva(); confirmarAsistenciaReserva(reservaMenu,'NoAsistio')">Confirmar que no asistió</button>
-          </div>
-          <ng-template #menuMasReserva>
-            <div class="mg-reserva-action-options">
-              <button type="button" class="mg-reserva-cancel-btn"
-                (click)="cerrarMenuReserva(); cancelarReservaAdmin(reservaMenu)">Cancelar reserva</button>
+          <ng-container *ngIf="!menuReservaDecision; else revisarAccionReserva">
+            <div class="mg-reserva-action-options" *ngIf="menuReservaTipo==='asistencia'; else menuMasReserva">
+              <button type="button" class="mg-reserva-action-attended" autofocus
+                (click)="prepararAccionReserva('Asistio')">Marcar como asistió</button>
+              <button type="button" class="mg-reserva-action-absent"
+                (click)="prepararAccionReserva('NoAsistio')">Marcar como no asistió</button>
+            </div>
+            <ng-template #menuMasReserva>
+              <div class="mg-reserva-action-options">
+                <button type="button" class="mg-reserva-cancel-btn"
+                  (click)="prepararAccionReserva('Cancelar')">Cancelar esta reserva</button>
+              </div>
+            </ng-template>
+          </ng-container>
+          <ng-template #revisarAccionReserva>
+            <div class="mg-reserva-action-review" [class.mg-reserva-action-danger]="menuReservaDecision==='Cancelar'">
+              <strong>{{menuReservaDecision==='Cancelar'
+                ? '¿Cancelar esta reserva?'
+                : menuReservaDecision==='Asistio' ? '¿Confirmar que asistió?' : '¿Confirmar que no asistió?'}}</strong>
+              <p>{{menuReservaDecision==='Cancelar'
+                ? 'La reserva quedará cancelada y se conservará en el historial.'
+                : 'Esta asistencia quedará registrada para el socio y la clase seleccionados.'}}</p>
+            </div>
+            <div class="mg-reserva-action-confirm-buttons">
+              <button type="button" class="mg-reserva-action-confirm"
+                [class.mg-reserva-action-confirm-danger]="menuReservaDecision==='Cancelar'"
+                [disabled]="menuReservaEnviando" (click)="ejecutarAccionReserva(reservaMenu)">
+                {{menuReservaEnviando ? 'Guardando...' : menuReservaDecision==='Cancelar'
+                ? 'Sí, cancelar reserva' : 'Sí, confirmar asistencia'}}
+              </button>
+              <button type="button" class="mg-reserva-action-back"
+                [disabled]="menuReservaEnviando" (click)="menuReservaDecision=null">Volver</button>
             </div>
           </ng-template>
           <footer class="mg-reserva-action-footer">
-            <button type="button" (click)="cerrarMenuReserva()">Volver a reservas</button>
+            <button type="button" [disabled]="menuReservaEnviando" (click)="cerrarMenuReserva()">Cerrar</button>
           </footer>
         </section>
       </div>
@@ -3741,19 +3763,43 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   reservasBusqueda = '';
   menuReservaActual: any | null = null;
   menuReservaTipo: 'asistencia' | 'mas' | null = null;
+  menuReservaDecision: 'Asistio' | 'NoAsistio' | 'Cancelar' | null = null;
+  menuReservaEnviando = false;
+
   alternarMenuReserva(reserva: any, tipo: 'asistencia' | 'mas', evento: MouseEvent): void {
     evento.stopPropagation();
+    if (this.menuReservaEnviando) return;
     if (this.menuReservaActual?.id_reserva===reserva.id_reserva && this.menuReservaTipo===tipo) {
       this.cerrarMenuReserva();
       return;
     }
     this.menuReservaActual=reserva;
     this.menuReservaTipo=tipo;
+    this.menuReservaDecision=null;
+  }
+
+  prepararAccionReserva(decision: 'Asistio' | 'NoAsistio' | 'Cancelar'): void {
+    if (this.menuReservaEnviando || !this.menuReservaActual || !this.reservaAdmiteCambioEstado(this.menuReservaActual)) return;
+    this.menuReservaDecision=decision;
+  }
+
+  ejecutarAccionReserva(reserva: any): void {
+    if (!this.menuReservaDecision || this.menuReservaEnviando ||
+        Number(this.menuReservaActual?.id_reserva)!==Number(reserva?.id_reserva)) return;
+    if (!this.reservaAdmiteCambioEstado(reserva)) {
+      this.error='Esta reserva ya está finalizada o cancelada. Actualiza el listado.';
+      this.cerrarMenuReserva();
+      return;
+    }
+    if (this.menuReservaDecision==='Cancelar') this.cancelarReservaAdmin(reserva);
+    else this.confirmarAsistenciaReserva(reserva,this.menuReservaDecision);
   }
 
   cerrarMenuReserva(): void {
+    if (this.menuReservaEnviando) return;
     this.menuReservaActual=null;
     this.menuReservaTipo=null;
+    this.menuReservaDecision=null;
   }
 
   @HostListener('document:click', ['$event'])
@@ -7595,16 +7641,22 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   }
 
   cancelarReservaAdmin(reserva:any):void{
-    if(!this.reservaAdmiteCambioEstado(reserva))return;
-    if(!confirm('¿Cancelar la reserva? Se conservará su historial.'))return;
+    if(!this.reservaAdmiteCambioEstado(reserva) || this.menuReservaEnviando)return;
+    // La confirmación se realizó dentro de la ventana de Mallqui Gym.
+    this.menuReservaEnviando=true;
     this.api.eliminarReservaAdmin(Number(reserva.id_reserva)).subscribe({
       next:(r:any)=>{
+        this.menuReservaEnviando=false;
+        this.cerrarMenuReserva();
         this.ok(r?.mensaje||'Reserva cancelada');
         if(this.reservaEditandoId===Number(reserva.id_reserva))this.cancelarEdicionReservaAdmin();
         this.cargarReservas();
         this.cargarDashboard();
       },
-      error:e=>this.mostrarError(e)
+      error:e=>{
+        this.menuReservaEnviando=false;
+        this.mostrarError(e);
+      }
     });
   }
 
@@ -7613,26 +7665,32 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     return ['Reservada','Confirmada'].includes(String(reserva?.estado||''));
   }
 
-  /** Confirmación contextual: una asistencia no se guarda por tocar un botón accidentalmente. */
+  /** La confirmación de asistencia ocurre en la ventana propia, nunca en el navegador. */
   confirmarAsistenciaReserva(reserva:any,estado:'Asistio'|'NoAsistio'):void{
-    if(!this.reservaAdmiteCambioEstado(reserva))return;
-    const nombre=this.nombreCliente(reserva?.cliente);
-    const mensaje=estado==='Asistio'
-      ? '¿Confirmar que '+nombre+' ASISTIÓ a esta clase? Esta acción quedará registrada.'
-      : '¿Confirmar que '+nombre+' NO ASISTIÓ a esta clase? Esta acción quedará registrada.';
-    if(!window.confirm(mensaje))return;
+    if(!this.reservaAdmiteCambioEstado(reserva) || this.menuReservaEnviando)return;
+    this.menuReservaEnviando=true;
     this.cambiarEstadoReserva(Number(reserva.id_reserva),estado);
   }
 
   cambiarEstadoReserva(id:number,estado:string){
     const reserva=this.reservas.find((r:any)=>Number(r.id_reserva)===Number(id));
     if(reserva && !this.reservaAdmiteCambioEstado(reserva)){
+      this.menuReservaEnviando=false;
       this.error='La reserva está finalizada o cancelada. Actualiza el listado antes de intentar otra acción.';
       return;
     }
     this.api.cambiarEstadoReserva(id,estado).subscribe({
-      next:r=>{this.ok(r.mensaje||'Reserva actualizada');this.cargarReservas();this.cargarDashboard();},
-      error:e=>this.mostrarError(e)
+      next:r=>{
+        this.menuReservaEnviando=false;
+        this.cerrarMenuReserva();
+        this.ok(r.mensaje||'Reserva actualizada');
+        this.cargarReservas();
+        this.cargarDashboard();
+      },
+      error:e=>{
+        this.menuReservaEnviando=false;
+        this.mostrarError(e);
+      }
     });
   }
 
