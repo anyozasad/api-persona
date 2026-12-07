@@ -855,3 +855,61 @@
 > :is(button.mg-mantis-icon-button, button.mg-mantis-profile-button) {
   border-radius: 50% !important;
 }
+
+/* RESERVAS | TRES ACCIONES ALINEADAS Y DISCRETAS | 2026-12-07
+   Solo Editar, Asistencia y Más de cada fila.
+   Se muestran juntos, sin cápsulas, sin brillos y sin cambiar handlers. */
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui
+.mg-reservas-lista .management-table {
+  min-width: 700px !important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui
+.mg-reservas-lista th:nth-child(1) { width: 17% !important; }
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui
+.mg-reservas-lista th:nth-child(2) { width: 25% !important; }
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui
+.mg-reservas-lista th:nth-child(3) { width: 12% !important; }
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui
+.mg-reservas-lista th:nth-child(4) { width: 15% !important; }
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui
+.mg-reservas-lista th:nth-child(5) { width: 31% !important; }
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui
+.mg-reserva-row-actions {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  flex-wrap: nowrap !important;
+  gap: 4px !important;
+  min-width: max-content !important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui
+.mg-reserva-row-actions > .mg-reserva-edit-btn,
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui
+.mg-reserva-row-actions > .mg-reserva-acciones > summary {
+  min-height: 36px !important;
+  padding: 6px 7px !important;
+  margin: 0 !important;
+  font-size: 10.5px !important;
+  line-height: 1.3 !important;
+  font-weight: 750 !important;
+  white-space: nowrap !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui
+.mg-reserva-row-actions > .mg-reserva-acciones {
+  display: block !important;
+  flex: 0 0 auto !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui
+.mg-reserva-row-actions > .mg-reserva-acciones > summary::after {
+  margin-left: 5px !important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui
+.mg-reserva-row-actions > .mg-reserva-acciones .mg-reserva-acciones-lista button {
+  border-radius: 4px !important;
+  box-shadow: none !important;
+}
