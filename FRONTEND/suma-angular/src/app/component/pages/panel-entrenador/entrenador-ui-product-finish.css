@@ -833,3 +833,17 @@
 .trainer-page.trainer-page.trainer-page.trainer-page.trainer-page :is(table, thead, tbody, tfoot, tr, th, td)::after {
   border-radius: 0 !important;
 }
+
+/* ENTRENADOR | REFRESCAR REDONDEADO Y SALIR CIRCULAR | 2026-12-07
+   Exclusivo de los dos controles marcados en la barra superior.
+   Actualizar datos: forma de cápsula. Salir: círculo perfecto.
+   Mantener tamaño, accesibilidad y controladores originales. */
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-topbar .trainer-toolbar > button.trainer-refresh {
+  border-radius: 999px !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-topbar .trainer-toolbar > button.trainer-top-exit {
+  border-radius: 50% !important;
+  aspect-ratio: 1 / 1 !important;
+}
