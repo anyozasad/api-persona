@@ -1176,7 +1176,6 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
                 <h2>Asignar o renovar membresía</h2>
                 <p>Selecciona un socio y una tarifa activa. Este flujo registra la membresía y su pago.</p>
               </div>
-              <span>✦</span>
             </div>
             <form (ngSubmit)="contratarMembresia()" novalidate>
               <nav class="mg-simple-wizard" aria-label="Pasos de matrícula">
