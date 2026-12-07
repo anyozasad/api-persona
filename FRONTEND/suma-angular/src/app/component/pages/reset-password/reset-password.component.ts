@@ -12,6 +12,7 @@ import { AuthService } from '../../../auth.service';
   encapsulation: ViewEncapsulation.None,
   template: `
     <div class="login-page recovery-page">
+      <a routerLink="/login" class="login-back">← Volver a iniciar sesión</a>
       <section class="login-visual recovery-visual">
         <div class="login-overlay"></div>
         <div class="login-message">
@@ -28,7 +29,6 @@ import { AuthService } from '../../../auth.service';
       </section>
 
       <section class="login-panel recovery-panel">
-        <a routerLink="/login" class="login-back">← Volver a iniciar sesión</a>
 
         <div id="reset-reference" class="login-card recovery-card">
           <div class="login-heading">
