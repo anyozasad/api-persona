@@ -68,15 +68,8 @@ import { AuthService } from '../../../auth.service';
             <div class="mq-login-head-text">
               <p>ACCESO A TU CUENTA</p>
               <h2>Bienvenido<span class="mq-login-head-accent">.</span></h2>
-              <span>Ingresa tus datos para continuar.</span>
+              <span>Accede como socio, entrenador o administrador.</span>
             </div>
-          </div>
-
-          <div class="mq-login-access-band">
-            <span class="mq-login-access-pulse" aria-hidden="true"></span>
-            <span>UN SOLO ACCESO</span>
-            <span class="mq-login-access-separator" aria-hidden="true"></span>
-            <span>Socios · Entrenadores · Administración</span>
           </div>
 
           <form (ngSubmit)="ingresar()" #loginForm="ngForm" autocomplete="off" novalidate>
