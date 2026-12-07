@@ -1929,3 +1929,29 @@ tbody tr.stock-row-alert{background:#fffdf6!important}
   border-color:#92a3b6!important;
   box-shadow:0 0 0 2px rgba(146,163,182,.13)!important;
 }
+
+
+/* Últimos detalles de la paleta antigua: iconos de formularios y estado vacío. */
+.productos-page .boton-principal span{
+  background:rgba(255,255,255,.13)!important;
+  color:#fff!important;
+}
+.productos-page .empty-productos>span{
+  background:#e9eef3!important;
+  color:#42576b!important;
+  border-radius:7px!important;
+}
+.productos-page .mensaje-ok span{
+  background:#dfe7ef!important;
+  color:#40556a!important;
+}
+.productos-page .producto-form input:disabled{
+  background:#f1f4f7!important;
+  color:#657487!important;
+}
+.productos-page .foto-catalogo-imagenes img{
+  background:#f5f7fa!important;
+}
+.productos-page .inventario-verificacion-contadores .con-foto{
+  border:1px solid #d3dce6!important;
+}
