@@ -33,9 +33,9 @@
   align-items:center;
   gap:8px;
   padding:8px 10px;
-  border:1px solid #dcebe3;
+  border:1px solid #dde0e5;
   background:#f5fbf8;
-  color:#31875f;
+  color:#6d6e71;
   font-size:7px;
   font-weight:900;
   white-space:nowrap;
@@ -44,8 +44,8 @@
   width:7px;
   height:7px;
   border-radius:50%;
-  background:#42c984;
-  box-shadow:0 0 0 5px rgba(66,201,132,.10);
+  background:#a0a2a6;
+  box-shadow:0 0 0 5px rgba(160,162,166,.10);
 }
 .admin-shell .admin-portal-live-list{
   display:grid;
@@ -82,7 +82,7 @@
   color:#e63655;
 }
 .admin-shell .admin-live-icon[data-kind="soporte"]{
-  border-color:#f2e3b4;
+  border-color:#d9dce1;
   background:#fffaf0;
   color:#a37716;
 }
@@ -92,9 +92,9 @@
   color:#3271c9;
 }
 .admin-shell .admin-live-icon[data-kind="pago"]{
-  border-color:#d9eee3;
-  background:#f4fbf7;
-  color:#278058;
+  border-color:#dee2e6;
+  background:#eef1f7;
+  color:#656769;
 }
 .admin-shell .admin-portal-live-list small{
   display:block;
