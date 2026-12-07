@@ -636,3 +636,56 @@
     flex-basis:37px!important;
   }
 }
+
+
+/* MALLQUI · MENU LATERAL DISCRETO SIN RESALTADOS · ADMIN · 2026-12 */
+/* Menú principal: selección perceptible, sin borde blanco, franja ni sombras. */
+.admin-shell.admin-home-redesign .mg-current-sidebar nav.mg-focus-sidebar.mg-clear-navigation>button.mg-focus-nav-button,
+.admin-shell.admin-home-redesign .mg-current-sidebar .mg-focus-sidebar>.mg-focus-nav-button{
+  background:transparent!important;
+  background-image:none!important;
+  border:1px solid transparent!important;
+  border-radius:6px!important;
+  box-shadow:none!important;
+  outline:0!important;
+  filter:none!important;
+  transform:none!important;
+  transition:background-color .15s ease,color .15s ease!important;
+}
+.admin-shell.admin-home-redesign .mg-current-sidebar nav.mg-focus-sidebar.mg-clear-navigation>button.mg-focus-nav-button:hover:not(.active),
+.admin-shell.admin-home-redesign .mg-current-sidebar .mg-focus-sidebar>.mg-focus-nav-button:hover:not(.active){
+  background:#212a34!important;
+  background-image:none!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+  transform:none!important;
+}
+.admin-shell.admin-home-redesign .mg-current-sidebar nav.mg-focus-sidebar.mg-clear-navigation>button.mg-focus-nav-button:is(.active,[aria-current="page"]),
+.admin-shell.admin-home-redesign .mg-current-sidebar .mg-focus-sidebar>.mg-focus-nav-button:is(.active,[aria-current="page"]),
+.admin-shell.admin-home-redesign .mg-current-sidebar nav.mg-focus-sidebar.mg-clear-navigation>button.mg-focus-nav-button:is(.active,[aria-current="page"]):hover{
+  background:#28323e!important;
+  background-image:none!important;
+  border:1px solid transparent!important;
+  border-radius:6px!important;
+  box-shadow:none!important;
+  color:#eaf0f6!important;
+  font-weight:740!important;
+  outline:0!important;
+  transform:none!important;
+}
+/* Quitar marcas visuales añadidas por plantillas anteriores. */
+.admin-shell.admin-home-redesign .mg-current-sidebar .mg-focus-sidebar>.mg-focus-nav-button::before,
+.admin-shell.admin-home-redesign .mg-current-sidebar .mg-focus-sidebar>.mg-focus-nav-button::after{
+  box-shadow:none!important;
+  background:transparent!important;
+}
+.admin-shell.admin-home-redesign .mg-current-sidebar .mg-focus-sidebar>.mg-focus-nav-button svg,
+.admin-shell.admin-home-redesign .mg-current-sidebar .mg-focus-sidebar>.mg-focus-nav-button:hover svg{
+  transform:none!important;
+  filter:none!important;
+}
+/* Mantener una señal accesible sólo al navegar con teclado. */
+.admin-shell.admin-home-redesign .mg-current-sidebar .mg-focus-sidebar>.mg-focus-nav-button:focus-visible{
+  outline:2px solid #8291a4!important;
+  outline-offset:2px!important;
+}
