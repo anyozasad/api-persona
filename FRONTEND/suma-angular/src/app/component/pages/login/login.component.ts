@@ -60,7 +60,6 @@ import { AuthService } from '../../../auth.service';
         </aside>
 
         <section id="mq-login-reference" class="mq-login-box" aria-label="Inicio de sesión">
-          <div class="mq-login-panel-inner">
           <div class="mq-login-box-head">
             <span class="mq-login-logo">
               <img src="/assets/mallqui-logo.svg" alt="Mallqui Gym">
@@ -148,7 +147,6 @@ import { AuthService } from '../../../auth.service';
             <a routerLink="/registro" [queryParams]="registroQueryParams">Crear cuenta <span aria-hidden="true">↗</span></a>
           </div>
           <p class="mq-login-card-bottom">MALLQUI GYM <span aria-hidden="true">·</span> TU ESPACIO DE ENTRENAMIENTO</p>
-          </div>
         </section>
 
         
