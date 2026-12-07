@@ -64,8 +64,18 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
         </button>
         <button type="button" class="mg-mantis-profile-button"
           (click)="alternarPerfilMantis()" [attr.aria-expanded]="perfilAbiertoMantis"
-          aria-label="Opciones de la cuenta" title="Opciones de la cuenta">
-          {{(auth.usuario?.nombre_usuario || 'A').charAt(0).toUpperCase()}}
+          aria-label="Opciones de mi cuenta" title="Opciones de mi cuenta">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="8" r="3.3"/><path d="M5 20v-1.5a7 7 0 0 1 14 0V20"/>
+          </svg>
+        </button>
+        <button type="button" class="mg-mantis-icon-button mg-mantis-exit-button"
+          (click)="cerrarSesion()" [disabled]="saliendo || confirmandoSalida"
+          aria-label="Cerrar sesión" title="Cerrar sesión">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"/>
+            <path d="M14 16l4-4-4-4M8 12h10"/>
+          </svg>
         </button>
       </div>
 
