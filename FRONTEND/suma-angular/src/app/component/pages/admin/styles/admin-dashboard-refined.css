@@ -91,11 +91,11 @@
   border-color:rgba(255,255,255,.15)!important;
 }
 .admin-shell.admin-home-redesign .mg-pro-eyebrow{
-  letter-spacing:1.25px!important;color:#b6f0df!important;
+  letter-spacing:1.25px!important;color:#d8dbe0!important;
 }
 .admin-shell.admin-home-redesign .mg-pro-eyebrow i{
-  background:#45d7a7!important;
-  box-shadow:0 0 0 4px rgba(69,215,167,.14)!important;
+  background:#acafb3!important;
+  box-shadow:0 0 0 4px rgba(172,175,179,.14)!important;
 }
 .admin-shell.admin-home-redesign .mg-pro-hero h2{
   font-size:clamp(27px,2.5vw,40px)!important;
