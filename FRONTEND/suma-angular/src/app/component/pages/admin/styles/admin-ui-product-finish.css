@@ -922,6 +922,16 @@
   min-width: 735px !important;
 }
 .admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui
+.mg-reservas-lista th:nth-child(1) { width: 17% !important; }
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui
+.mg-reservas-lista th:nth-child(2) { width: 22% !important; }
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui
+.mg-reservas-lista th:nth-child(3) { width: 13% !important; }
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui
+.mg-reservas-lista th:nth-child(4) { width: 14% !important; }
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui
+.mg-reservas-lista th:nth-child(5) { width: 34% !important; }
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui
 .mg-reserva-row-actions {
   display: flex !important;
   flex-wrap: nowrap !important;
