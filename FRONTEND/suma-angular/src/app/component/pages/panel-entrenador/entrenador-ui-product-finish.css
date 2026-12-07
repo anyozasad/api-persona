@@ -562,3 +562,110 @@
   outline:3px solid #bdc9d5!important;
   outline-offset:3px!important;
 }
+
+
+/* MALLQUI 2026 · PANELES CUADRADOS SOBRIOS · ENTRENADOR */
+/* Misma geometría del administrador, conservando el tema oscuro del entrenador. */
+.trainer-page .trainer-welcome{
+  border-radius:9px!important;
+  border:1px solid #4d5c6d!important;
+  box-shadow:0 9px 26px rgba(0,0,0,.22)!important;
+  overflow:hidden!important;
+}
+.trainer-page .trainer-welcome-today{
+  border-radius:9px!important;
+  box-shadow:none!important;
+}
+.trainer-page .trainer-friendly-shortcuts{
+  border-radius:10px!important;
+  border:1px solid #3b4857!important;
+  background:#1b242e!important;
+  box-shadow:0 4px 15px rgba(0,0,0,.16)!important;
+}
+.trainer-page .trainer-friendly-shortcuts-grid button{
+  border-radius:9px!important;
+  border:1px solid #475668!important;
+  background:#293543!important;
+  box-shadow:none!important;
+  transition:background .18s,border-color .18s!important;
+}
+.trainer-page .trainer-friendly-shortcuts-grid button:hover:not(:disabled){
+  background:#344354!important;
+  border-color:#67798d!important;
+  box-shadow:none!important;
+  transform:none!important;
+}
+.trainer-page .trainer-friendly-shortcuts-grid .trainer-shortcut-icon{
+  border-radius:9px!important;
+  box-shadow:none!important;
+}
+.trainer-page .trainer-kpis article{
+  border-radius:10px!important;
+  border:1px solid #47566a!important;
+  background:#283441!important;
+  box-shadow:0 5px 15px rgba(0,0,0,.15)!important;
+}
+.trainer-page .trainer-kpis article:hover{
+  border-color:#617286!important;
+  box-shadow:0 7px 19px rgba(0,0,0,.19)!important;
+  transform:none!important;
+}
+.trainer-page :is(
+  .trainer-card,.trainer-classes-page .trainer-class-card,
+  .trainer-routine,.trainer-empty-state,.trainer-plans-empty,
+  .trainer-form-card,.trainer-class-detail,.trainer-table-wrap,
+  .trainer-panel,.trainer-summary-card,.trainer-request-card
+){
+  border-radius:10px!important;
+  border-color:#47576a!important;
+  box-shadow:0 5px 16px rgba(0,0,0,.16)!important;
+}
+/* Acciones y datos sin bordes llamativos; no tocar gráficos circulares. */
+.trainer-page :is(
+  .trainer-hero-primary,.trainer-hero-secondary,.trainer-refresh,
+  .trainer-welcome-today>button,.trainer-card button,.trainer-form button,
+  .trainer-sidebar .trainer-menu button,.trainer-sidebar .logout,
+  .trainer-form input,.trainer-form select,.trainer-form textarea,
+  .trainer-content input,.trainer-content select,.trainer-content textarea,
+  .trainer-pill,.trainer-request-status,.trainer-plan-state
+){
+  border-radius:8px!important;
+}
+.trainer-page :is(input,select,textarea):focus{
+  outline:0!important;
+  border-color:#8091a5!important;
+  box-shadow:0 0 0 2px rgba(156,176,196,.14)!important;
+}
+.trainer-page .trainer-sidebar .trainer-menu button:hover{
+  box-shadow:none!important;
+  transform:none!important;
+}
+.trainer-page .trainer-sidebar .trainer-menu button.active,
+.trainer-page .trainer-sidebar .trainer-menu button[aria-current="page"]{
+  border-color:#718195!important;
+  box-shadow:none!important;
+}
+.trainer-page .trainer-confirm-dialog{
+  border-radius:10px!important;
+  border-color:#617286!important;
+  box-shadow:0 16px 46px rgba(0,0,0,.34)!important;
+}
+.trainer-page .trainer-confirm-icon,
+.trainer-page .trainer-confirm-dialog button{
+  border-radius:8px!important;
+  box-shadow:none!important;
+}
+.trainer-page .trainer-chart-tooltip{
+  border-radius:9px!important;
+  box-shadow:0 8px 22px rgba(0,0,0,.22)!important;
+}
+@media(max-width:700px){
+  .trainer-page :is(.trainer-welcome,.trainer-friendly-shortcuts,.trainer-kpis article,.trainer-card){
+    border-radius:9px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .trainer-page .trainer-friendly-shortcuts-grid button{
+    transition:none!important;
+  }
+}
