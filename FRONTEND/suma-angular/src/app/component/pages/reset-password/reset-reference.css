@@ -1,427 +1,681 @@
-/* =========================================================
-   RESTABLECER CONTRASEÑA · MISMO ESTILO DEL LOGIN/REGISTRO
-   Fondo completo + tarjeta oscura semitransparente profesional.
-   ========================================================= */
+/*
+ * MALLQUI GYM / RECUPERAR CONTRASEÑA
+ * Diseño consistente con /login y /registro, mismo flujo de 3 pasos.
+ * Solo afecta a .recovery-page. No altera la lógica ni la API.
+ */
 
-.recovery-page{
-  min-height:100svh!important;
-  width:100%!important;
-  position:relative!important;
-  display:grid!important;
-  place-items:center!important;
-  overflow:hidden!important;
+/* Fondo fotográfico compartido, contenido distribuido en dos columnas. */
+.login-page.recovery-page{
+  --reset-stroke:rgba(193,206,223,.30);
+  --reset-text:#f5f7fa;
+  --reset-subtle:#bdc7d5;
+  --reset-accent:#dca294;
+  box-sizing:border-box !important;
+  isolation:isolate !important;
+  position:relative !important;
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) minmax(545px,43vw) !important;
+  gap:0 !important;
+  place-items:stretch !important;
+  width:100% !important;
+  min-height:100svh !important;
+  height:auto !important;
+  padding:0 !important;
+  margin:0 !important;
+  overflow-x:hidden !important;
+  overflow-y:auto !important;
+  background:#141b24 !important;
+  color:var(--reset-text) !important;
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif !important;
+}
+.login-page.recovery-page::before{
+  content:"" !important;
+  position:absolute !important;
+  inset:0 !important;
+  z-index:0 !important;
+  pointer-events:none !important;
   background:
-    linear-gradient(90deg,
-      rgba(10,9,12,.55) 0%,
-      rgba(12,10,14,.30) 48%,
-      rgba(12,9,12,.30) 100%),
-    linear-gradient(180deg,
-      rgba(10,8,12,.04) 0%,
-      rgba(10,8,12,.34) 100%),
-    url('https://images.unsplash.com/photo-1728486145245-d4cb0c9c3470?auto=format&fit=crop&w=2400&q=90')
-      center center/cover no-repeat!important;
-  color:#fff!important;
+    linear-gradient(92deg,rgba(7,10,15,.85),rgba(9,13,18,.57) 44%,rgba(9,12,17,.37) 64%,rgba(10,14,20,.53)),
+    linear-gradient(0deg,rgba(4,6,10,.45),transparent 34%,transparent 70%,rgba(5,8,13,.28)),
+    url('https://images.unsplash.com/photo-1728486145245-d4cb0c9c3470?auto=format&fit=crop&w=2400&q=90') center/cover no-repeat !important;
+}
+.login-page.recovery-page::after{
+  display:none !important;
+  content:none !important;
 }
 
-.recovery-page::before{
-  content:''!important;
-  position:absolute!important;
-  inset:0!important;
-  pointer-events:none!important;
-  background:
-    radial-gradient(circle at 74% 48%,rgba(255,116,55,.16),transparent 30%),
-    radial-gradient(circle at 29% 78%,rgba(255,136,72,.07),transparent 28%)!important;
+/* Enlace de retorno único, sin pastilla o marco resaltado. */
+.recovery-page>.login-back{
+  position:absolute !important;
+  z-index:8 !important;
+  top:26px !important;
+  left:clamp(28px,5vw,88px) !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  gap:9px !important;
+  width:max-content !important;
+  min-height:42px !important;
+  padding:7px 9px !important;
+  border:0 !important;
+  border-radius:4px !important;
+  color:#ecf0f5 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  backdrop-filter:none !important;
+  font-size:12px !important;
+  font-weight:750 !important;
+  text-decoration:none !important;
+  transition:background .18s ease !important;
+}
+.recovery-page>.login-back:hover{
+  background:rgba(255,255,255,.055) !important;
+  transform:none !important;
+  box-shadow:none !important;
+}
+.recovery-page>.login-back:focus-visible,
+.recovery-page :is(a,button,input):focus-visible{
+  outline:2px solid #e4b2a2 !important;
+  outline-offset:3px !important;
 }
 
-.recovery-page .recovery-visual{
-  display:none!important;
+/* Lado izquierdo: fotografía y mensaje, no la tarjeta del formulario. */
+.recovery-page .login-visual.recovery-visual{
+  position:relative !important;
+  z-index:2 !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:flex-start !important;
+  justify-content:center !important;
+  box-sizing:border-box !important;
+  width:100% !important;
+  min-width:0 !important;
+  min-height:100svh !important;
+  padding:105px clamp(28px,5.7vw,112px) 55px !important;
+  background:transparent !important;
+  overflow:visible !important;
+}
+.recovery-page .recovery-visual .login-overlay{
+  display:none !important;
+}
+.recovery-page .recovery-visual .login-message{
+  position:relative !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:flex-start !important;
+  justify-content:center !important;
+  box-sizing:border-box !important;
+  max-width:650px !important;
+  width:100% !important;
+  margin:0 !important;
+  padding:0 !important;
+  text-align:left !important;
+  transform:none !important;
+  opacity:1 !important;
+  background:transparent !important;
+  border:0 !important;
+}
+.recovery-page .recovery-visual .login-kicker{
+  display:inline-flex !important;
+  align-items:center !important;
+  color:#e2aa9d !important;
+  font-size:11px !important;
+  font-weight:850 !important;
+  letter-spacing:2.1px !important;
+  text-transform:uppercase !important;
+}
+.recovery-page .recovery-visual .login-kicker::before{
+  content:"";
+  display:inline-block;
+  width:36px;
+  height:2px;
+  margin-right:12px;
+  background:#d99583;
+}
+.recovery-page .recovery-visual .login-message h1{
+  margin:26px 0 27px !important;
+  color:#fff !important;
+  font-size:clamp(48px,5vw,82px) !important;
+  font-weight:900 !important;
+  line-height:.99 !important;
+  letter-spacing:-.055em !important;
+  text-shadow:0 5px 28px rgba(0,0,0,.25) !important;
+}
+.recovery-page .recovery-visual .login-message h1 strong{
+  color:#ed927d !important;
+  font-weight:900 !important;
+}
+.recovery-page .recovery-visual .login-message p{
+  max-width:500px !important;
+  margin:0 !important;
+  color:#d1d7e1 !important;
+  font-size:15px !important;
+  line-height:1.82 !important;
+  font-weight:470 !important;
+}
+.recovery-page .recovery-visual .recovery-steps-visual{
+  display:none !important;
 }
 
-.recovery-page .recovery-panel{
-  position:relative!important;
-  z-index:2!important;
-  width:100%!important;
-  min-height:100svh!important;
-  height:auto!important;
-  box-sizing:border-box!important;
-  padding:24px!important;
-  display:grid!important;
-  place-items:center!important;
-  overflow:hidden!important;
-  background:transparent!important;
+/* Panel derecho: translúcido, de alto completo, sin tarjeta interior. */
+.recovery-page .login-panel.recovery-panel{
+  z-index:3 !important;
+  position:relative !important;
+  display:flex !important;
+  flex-direction:column !important;
+  justify-content:center !important;
+  align-items:stretch !important;
+  box-sizing:border-box !important;
+  width:100% !important;
+  min-width:0 !important;
+  min-height:100svh !important;
+  height:auto !important;
+  padding:38px clamp(28px,4vw,72px) !important;
+  margin:0 !important;
+  border:0 !important;
+  border-left:1px solid rgba(214,226,239,.10) !important;
+  border-radius:0 !important;
+  background:linear-gradient(155deg,rgba(21,26,34,.68),rgba(20,26,35,.59) 58%,rgba(16,21,30,.67)) !important;
+  box-shadow:-5px 0 22px rgba(6,10,16,.14) !important;
+  backdrop-filter:blur(1.5px) saturate(107%) !important;
+  -webkit-backdrop-filter:blur(1.5px) saturate(107%) !important;
+  overflow:visible !important;
+}
+.recovery-page .recovery-panel::before,
+.recovery-page .recovery-panel::after{
+  display:none !important;
+  content:none !important;
+}
+.recovery-page #reset-reference{
+  position:relative !important;
+  box-sizing:border-box !important;
+  width:100% !important;
+  max-width:555px !important;
+  min-width:0 !important;
+  max-height:none !important;
+  height:auto !important;
+  min-height:0 !important;
+  padding:0 !important;
+  margin:auto !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important;
+  outline:0 !important;
+  overflow:visible !important;
+}
+.recovery-page #reset-reference::before,
+.recovery-page #reset-reference::after{
+  content:none !important;
+  display:none !important;
 }
 
-.recovery-page .login-back{
-  position:absolute!important;
-  z-index:5!important;
-  top:30px!important;
-  left:34px!important;
-  min-height:48px!important;
-  padding:0 18px!important;
-  display:inline-flex!important;
-  align-items:center!important;
-  border:1px solid rgba(255,255,255,.14)!important;
-  border-radius:999px!important;
-  background:rgba(20,18,23,.64)!important;
-  color:#fff!important;
-  text-decoration:none!important;
-  font-size:11px!important;
-  font-weight:800!important;
-  backdrop-filter:blur(14px)!important;
-  -webkit-backdrop-filter:blur(14px)!important;
-  box-shadow:0 12px 30px rgba(0,0,0,.20)!important;
-  transition:.2s ease!important;
+/* Encabezado idéntico en jerarquía a Registro y Login. */
+.recovery-page #reset-reference .login-heading{
+  display:flex !important;
+  flex-direction:row !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  gap:17px !important;
+  width:100% !important;
+  margin:0 0 25px !important;
+  padding:0 !important;
+  text-align:left !important;
+}
+.recovery-page #reset-reference .login-company-logo{
+  display:grid !important;
+  place-items:center !important;
+  flex:0 0 65px !important;
+  width:65px !important;
+  height:65px !important;
+  margin:0 !important;
+  padding:4px !important;
+  border:1px solid rgba(235,238,244,.10) !important;
+  border-radius:7px !important;
+  background:rgba(13,17,25,.16) !important;
+  box-shadow:none !important;
+}
+.recovery-page #reset-reference .login-company-logo img{
+  display:block !important;
+  width:55px !important;
+  height:55px !important;
+  object-fit:contain !important;
+}
+.recovery-page #reset-reference .login-heading>div{
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:flex-start !important;
+  min-width:0 !important;
+}
+.recovery-page #reset-reference .login-heading h2{
+  margin:0 !important;
+  font-size:clamp(27px,2.25vw,35px) !important;
+  line-height:1.1 !important;
+  letter-spacing:-1px !important;
+  font-weight:850 !important;
+  color:#f8f9fc !important;
+}
+.recovery-page #reset-reference .login-heading p{
+  margin:8px 0 0 !important;
+  color:#c2cbd8 !important;
+  font-size:12px !important;
+  line-height:1.5 !important;
 }
 
-.recovery-page .login-back:hover{
-  transform:translateY(-2px)!important;
-  border-color:rgba(255,96,71,.52)!important;
-  background:rgba(27,24,30,.78)!important;
-  color:#ff745b!important;
+/* Secuencia visible y legible de los tres pasos de recuperación. */
+.recovery-page #reset-reference .recovery-progress{
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr) 24px minmax(0,1fr) !important;
+  gap:9px !important;
+  align-items:center !important;
+  width:100% !important;
+  max-width:none !important;
+  margin:0 0 28px !important;
+  padding:14px 0 19px !important;
+  border-bottom:1px solid rgba(219,229,242,.16) !important;
+}
+.recovery-page #reset-reference .recovery-progress>span{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  gap:8px !important;
+  min-width:0 !important;
+  padding:0 !important;
+}
+.recovery-page #reset-reference .recovery-progress>span b{
+  display:grid !important;
+  place-items:center !important;
+  flex:0 0 27px !important;
+  width:27px !important;
+  height:27px !important;
+  border:1px solid rgba(199,211,225,.26) !important;
+  border-radius:6px !important;
+  background:rgba(19,26,36,.45) !important;
+  box-shadow:none !important;
+  color:#adb8c7 !important;
+  font-size:11px !important;
+  font-weight:790 !important;
+}
+.recovery-page #reset-reference .recovery-progress>span.active b{
+  background:rgba(206,154,139,.94) !important;
+  color:#222630 !important;
+  border-color:rgba(239,193,178,.40) !important;
+  box-shadow:none !important;
+}
+.recovery-page #reset-reference .recovery-progress>span small{
+  color:#adb8c7 !important;
+  font-size:10px !important;
+  line-height:1.35 !important;
+  font-weight:620 !important;
+  white-space:normal !important;
+  text-align:left !important;
+}
+.recovery-page #reset-reference .recovery-progress>span.active small{
+  color:#ecd5ce !important;
+}
+.recovery-page #reset-reference .recovery-progress>i{
+  display:block !important;
+  height:1px !important;
+  margin:0 !important;
+  background:rgba(219,229,242,.21) !important;
+}
+.recovery-page #reset-reference .recovery-progress>i.active{
+  background:#d6a596 !important;
 }
 
-#reset-reference{
-  box-sizing:border-box!important;
-  width:min(620px,calc(100vw - 56px))!important;
-  max-height:calc(100svh - 42px)!important;
-  min-height:0!important;
-  margin:0!important;
-  padding:24px 32px 26px!important;
-  overflow:auto!important;
-  border:none!important;
-  outline:none!important;
-  border-radius:18px!important;
-  background:
-    linear-gradient(180deg,
-      rgba(35,32,39,.94) 0%,
-      rgba(27,25,31,.96) 100%)!important;
-  backdrop-filter:blur(10px) saturate(108%)!important;
-  -webkit-backdrop-filter:blur(10px) saturate(108%)!important;
-  box-shadow:0 24px 60px rgba(0,0,0,.38)!important;
-  color:#fff!important;
-  scrollbar-width:none!important;
+/* DNI, código, contraseña: un solo borde discreto al enfocar. */
+.recovery-page #reset-reference .recovery-form{
+  display:flex !important;
+  flex-direction:column !important;
+  gap:17px !important;
+  width:100% !important;
+  margin:0 !important;
+}
+.recovery-page #reset-reference .recovery-form>label{
+  display:block !important;
+  color:#e6ebf3 !important;
+  font-size:12px !important;
+  line-height:1.5 !important;
+  font-weight:760 !important;
+}
+.recovery-page #reset-reference .input-wrap{
+  display:flex !important;
+  align-items:center !important;
+  gap:12px !important;
+  box-sizing:border-box !important;
+  width:100% !important;
+  height:54px !important;
+  min-height:54px !important;
+  margin-top:9px !important;
+  padding:0 15px !important;
+  border:1px solid var(--reset-stroke) !important;
+  border-radius:5px !important;
+  background:rgba(12,18,26,.55) !important;
+  box-shadow:none !important;
+  transform:none !important;
+}
+.recovery-page #reset-reference .input-wrap:hover{
+  border-color:rgba(204,214,227,.49) !important;
+}
+.recovery-page #reset-reference .input-wrap:focus-within{
+  border-color:rgba(215,184,172,.64) !important;
+  background:rgba(17,23,32,.68) !important;
+  box-shadow:0 0 0 1px rgba(220,194,185,.09) !important;
+  transform:none !important;
+}
+.recovery-page #reset-reference .input-wrap>span{
+  color:#a5b0bf !important;
+  font-size:13px !important;
+  flex:0 0 17px !important;
+  text-align:center !important;
+}
+.recovery-page #reset-reference .input-wrap input,
+.recovery-page #reset-reference .input-wrap input:focus,
+.recovery-page #reset-reference .input-wrap input:focus-visible{
+  flex:1 1 auto !important;
+  width:100% !important;
+  min-width:0 !important;
+  height:100% !important;
+  border:0 !important;
+  outline:0 !important;
+  outline-offset:0 !important;
+  box-shadow:none !important;
+  background:transparent !important;
+  color:#f5f7fa !important;
+  caret-color:#dca294 !important;
+  font-size:13px !important;
+  font-weight:520 !important;
+}
+.recovery-page #reset-reference .input-wrap input::placeholder{
+  color:#91a0b2 !important;
+}
+.recovery-page #reset-reference .show-password{
+  min-height:32px !important;
+  padding:0 9px !important;
+  background:transparent !important;
+  border:0 !important;
+  border-radius:4px !important;
+  color:#ecc0b4 !important;
+  font-size:11px !important;
+  font-weight:740 !important;
+}
+.recovery-page #reset-reference .show-password:hover{
+  background:rgba(255,255,255,.055) !important;
+}
+.recovery-page #reset-reference .recovery-help{
+  display:grid !important;
+  grid-template-columns:28px minmax(0,1fr) !important;
+  align-items:start !important;
+  gap:10px !important;
+  padding:12px 13px !important;
+  margin:0 !important;
+  border:1px solid rgba(199,211,225,.15) !important;
+  border-radius:6px !important;
+  background:rgba(15,21,29,.24) !important;
+}
+.recovery-page #reset-reference .recovery-help>span{
+  display:grid !important;
+  place-items:center !important;
+  width:26px !important;
+  height:26px !important;
+  border-radius:5px !important;
+  background:rgba(210,163,148,.16) !important;
+  color:#e3ad9d !important;
+  font-size:12px !important;
+  font-weight:850 !important;
+}
+.recovery-page #reset-reference .recovery-help p{
+  margin:0 !important;
+  color:#b9c4d1 !important;
+  font-size:11px !important;
+  line-height:1.57 !important;
+}
+.recovery-page #reset-reference .recovery-help b{
+  display:block !important;
+  margin-bottom:3px !important;
+  color:#e7edf5 !important;
+  font-size:11px !important;
+  font-weight:780 !important;
+}
+.recovery-page #reset-reference .login-submit{
+  position:relative !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  width:100% !important;
+  height:54px !important;
+  min-height:54px !important;
+  padding:0 40px 0 20px !important;
+  margin:0 !important;
+  border:1px solid rgba(224,185,171,.38) !important;
+  border-radius:5px !important;
+  background:rgba(207,154,141,.91) !important;
+  color:#232834 !important;
+  box-shadow:none !important;
+  font-size:13px !important;
+  font-weight:850 !important;
+  cursor:pointer !important;
+  transition:background .17s ease !important;
+}
+.recovery-page #reset-reference .login-submit:hover:not(:disabled){
+  background:rgba(218,169,155,.95) !important;
+  box-shadow:none !important;
+  transform:none !important;
+}
+.recovery-page #reset-reference .login-submit>b{
+  position:absolute !important;
+  top:0 !important;
+  right:13px !important;
+  display:grid !important;
+  place-items:center !important;
+  height:100% !important;
+  color:#323742 !important;
+  font-size:18px !important;
+}
+.recovery-page #reset-reference .login-submit:disabled{
+  opacity:.68 !important;
+  background:#737e8b !important;
+  color:#fff !important;
+  box-shadow:none !important;
+  cursor:not-allowed !important;
+}
+.recovery-page #reset-reference .login-error,
+.recovery-page #reset-reference .login-success{
+  width:100% !important;
+  box-sizing:border-box !important;
+  margin:0 !important;
+  padding:11px 12px !important;
+  border-radius:6px !important;
+  font-size:12px !important;
+  line-height:1.55 !important;
 }
 
-#reset-reference::-webkit-scrollbar{
-  width:0!important;
-  height:0!important;
+/* Estados posteriores conservados: cuenta encontrada y código de verificación. */
+.recovery-page #reset-reference .recovery-account-found{
+  display:flex !important;
+  align-items:flex-start !important;
+  gap:12px !important;
+  padding:13px 14px !important;
+  border:1px solid rgba(193,206,223,.26) !important;
+  border-radius:6px !important;
+  background:rgba(121,138,161,.13) !important;
+  color:#e6ecf5 !important;
+}
+.recovery-page #reset-reference .recovery-account-found>span{
+  display:grid !important;
+  place-items:center !important;
+  flex:0 0 28px !important;
+  width:28px !important;
+  height:28px !important;
+  border-radius:5px !important;
+  background:#66798c !important;
+  color:#fff !important;
+}
+.recovery-page #reset-reference .recovery-account-found small{
+  display:block !important;
+  color:#c0cbd8 !important;
+  font-size:10px !important;
+  letter-spacing:.8px !important;
+}
+.recovery-page #reset-reference .recovery-account-found b{
+  display:block !important;
+  color:#fff !important;
+  font-size:13px !important;
+}
+.recovery-page #reset-reference .recovery-account-found p{
+  margin:4px 0 0 !important;
+  color:#b8c5d3 !important;
+  font-size:11px !important;
+}
+.recovery-page #reset-reference .recovery-dev-code{
+  padding:12px !important;
+  background:rgba(195,149,88,.10) !important;
+  border:1px solid rgba(215,177,128,.30) !important;
+  border-radius:6px !important;
+}
+.recovery-page #reset-reference .recovery-dev-code>span,
+.recovery-page #reset-reference .recovery-dev-code b{
+  color:#efce9a !important;
+}
+.recovery-page #reset-reference .recovery-dev-code p{
+  color:#d6c0a5 !important;
+  font-size:11px !important;
+}
+.recovery-page #reset-reference .recovery-actions{
+  display:grid !important;
+  grid-template-columns:130px minmax(0,1fr) !important;
+  align-items:stretch !important;
+  gap:10px !important;
+}
+.recovery-page #reset-reference .recovery-back-button{
+  min-height:54px !important;
+  padding:0 12px !important;
+  border:1px solid rgba(193,206,223,.25) !important;
+  border-radius:5px !important;
+  color:#d2dbe6 !important;
+  background:rgba(21,29,40,.45) !important;
+  box-shadow:none !important;
+  font-size:11px !important;
+  font-weight:740 !important;
+}
+.recovery-page #reset-reference .recovery-back-button:hover{
+  border-color:rgba(218,192,181,.4) !important;
+  background:rgba(36,45,57,.68) !important;
+  transform:none !important;
+}
+.recovery-page #reset-reference .recovery-success-state{
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  gap:11px !important;
+  text-align:center !important;
+}
+.recovery-page #reset-reference .recovery-success-icon{
+  display:grid !important;
+  place-items:center !important;
+  width:45px !important;
+  height:45px !important;
+  border-radius:7px !important;
+  color:#fff !important;
+  background:#647588 !important;
+  box-shadow:none !important;
+}
+.recovery-page #reset-reference .recovery-success-state h3{
+  margin:0 !important;
+  color:#fff !important;
+  font-size:22px !important;
+}
+.recovery-page #reset-reference .recovery-success-state p{
+  margin:0 0 8px !important;
+  color:#c1cbd8 !important;
+  font-size:12px !important;
+  line-height:1.65 !important;
 }
 
-#reset-reference::before{
-  display:none!important;
-  content:none!important;
-}
-
-#reset-reference .login-heading{
-  display:flex!important;
-  flex-direction:column!important;
-  align-items:center!important;
-  justify-content:center!important;
-  text-align:center!important;
-  gap:0!important;
-  margin:0 0 20px!important;
-}
-
-#reset-reference .login-company-logo{
-  width:84px!important;
-  height:84px!important;
-  flex:0 0 84px!important;
-  padding:0!important;
-  margin:0 0 8px!important;
-  border:0!important;
-  border-radius:0!important;
-  background:transparent!important;
-  box-shadow:none!important;
-}
-
-#reset-reference .login-company-logo img{
-  width:84px!important;
-  height:84px!important;
-  object-fit:contain!important;
-  filter:none!important;
-}
-
-#reset-reference .login-heading>div{
-  display:flex!important;
-  flex-direction:column!important;
-  align-items:center!important;
-}
-
-#reset-reference .login-heading h2{
-  margin:0!important;
-  color:#fff!important;
-  font-size:32px!important;
-  line-height:1.05!important;
-  font-weight:800!important;
-  letter-spacing:-.5px!important;
-}
-
-#reset-reference .login-heading p{
-  margin:7px 0 0!important;
-  color:#aaa3ab!important;
-  font-size:10px!important;
-  line-height:1.45!important;
-}
-
-#reset-reference .recovery-progress{
-  width:100%!important;
-  max-width:500px!important;
-  margin:0 auto 22px!important;
-  grid-template-columns:auto 1fr auto 1fr auto!important;
-  gap:9px!important;
-  align-items:start!important;
-}
-
-#reset-reference .recovery-progress>span{
-  min-width:66px!important;
-  gap:5px!important;
-}
-
-#reset-reference .recovery-progress>span b{
-  width:30px!important;
-  height:30px!important;
-  border:1px solid rgba(255,255,255,.12)!important;
-  background:rgba(255,255,255,.09)!important;
-  color:#aaa3ab!important;
-  font-size:9px!important;
-}
-
-#reset-reference .recovery-progress>span.active b{
-  border-color:#ff6047!important;
-  background:linear-gradient(135deg,#ff6047,#ff745b)!important;
-  color:#17151b!important;
-  box-shadow:0 8px 18px rgba(255,96,71,.20)!important;
-}
-
-#reset-reference .recovery-progress>span small{
-  color:#777079!important;
-  font-size:7px!important;
-}
-
-#reset-reference .recovery-progress>span.active small{
-  color:#ff8b77!important;
-}
-
-#reset-reference .recovery-progress>i{
-  height:2px!important;
-  margin-top:15px!important;
-  background:rgba(255,255,255,.12)!important;
-}
-
-#reset-reference .recovery-progress>i.active{
-  background:linear-gradient(90deg,#ff6047,#ff8d79)!important;
-}
-
-#reset-reference .recovery-form{
-  display:grid!important;
-  gap:14px!important;
-}
-
-#reset-reference .recovery-form>label{
-  color:#f5f0f3!important;
-  font-size:10px!important;
-  font-weight:800!important;
-}
-
-#reset-reference .input-wrap{
-  height:52px!important;
-  margin-top:7px!important;
-  padding:0 14px!important;
-  gap:10px!important;
-  border:1px solid rgba(255,255,255,.13)!important;
-  border-radius:11px!important;
-  background:rgba(14,13,17,.50)!important;
-  box-shadow:none!important;
-}
-
-#reset-reference .input-wrap:hover{
-  border-color:rgba(255,255,255,.22)!important;
-  background:rgba(20,18,23,.64)!important;
-}
-
-#reset-reference .input-wrap:focus-within{
-  transform:none!important;
-  border-color:#ff6047!important;
-  background:rgba(20,18,23,.80)!important;
-  box-shadow:0 0 0 3px rgba(255,96,71,.10)!important;
-}
-
-#reset-reference .input-wrap>span{
-  color:#817a82!important;
-  font-size:11px!important;
-}
-
-#reset-reference .input-wrap input{
-  color:#fff!important;
-  font-size:11px!important;
-  font-weight:600!important;
-}
-
-#reset-reference .input-wrap input::placeholder{
-  color:#6e6870!important;
-}
-
-#reset-reference .show-password{
-  color:#ff6a51!important;
-  font-size:9px!important;
-}
-
-#reset-reference .recovery-help{
-  grid-template-columns:32px 1fr!important;
-  gap:9px!important;
-  padding:11px 12px!important;
-  border:1px solid rgba(255,255,255,.11)!important;
-  border-radius:10px!important;
-  background:rgba(255,255,255,.055)!important;
-  color:#aaa3ab!important;
-}
-
-#reset-reference .recovery-help>span{
-  width:30px!important;
-  height:30px!important;
-  border-radius:9px!important;
-  background:rgba(255,96,71,.14)!important;
-  color:#ff765f!important;
-  font-size:11px!important;
-  font-weight:900!important;
-}
-
-#reset-reference .recovery-help p{
-  margin:1px 0 0!important;
-  color:#aaa3ab!important;
-  font-size:8px!important;
-  line-height:1.5!important;
-}
-
-#reset-reference .recovery-help b{
-  color:#f3edf1!important;
-  font-size:8px!important;
-}
-
-#reset-reference .login-submit{
-  height:54px!important;
-  margin:0!important;
-  border:0!important;
-  border-radius:11px!important;
-  background:linear-gradient(135deg,#ff6047 0%,#ff745b 100%)!important;
-  color:#17151b!important;
-  font-size:11px!important;
-  font-weight:900!important;
-  box-shadow:0 15px 34px rgba(255,96,71,.22)!important;
-}
-
-#reset-reference .login-submit:disabled{
-  opacity:.72!important;
-}
-
-#reset-reference .recovery-account-found{
-  padding:12px!important;
-  border:1px solid rgba(45,187,111,.24)!important;
-  border-radius:11px!important;
-  background:rgba(45,187,111,.08)!important;
-}
-
-#reset-reference .recovery-account-found>span{
-  background:#2dbb6f!important;
-}
-
-#reset-reference .recovery-account-found small{
-  color:#8ad5aa!important;
-}
-
-#reset-reference .recovery-account-found b{
-  color:#dff8e9!important;
-}
-
-#reset-reference .recovery-account-found p{
-  color:#9db4a7!important;
-}
-
-#reset-reference .recovery-dev-code{
-  padding:11px 12px!important;
-  border:1px solid rgba(255,190,83,.22)!important;
-  border-radius:10px!important;
-  background:rgba(255,190,83,.08)!important;
-}
-
-#reset-reference .recovery-dev-code>span,
-#reset-reference .recovery-dev-code b{
-  color:#ffc66f!important;
-}
-
-#reset-reference .recovery-dev-code p{
-  color:#bba986!important;
-}
-
-#reset-reference .recovery-actions{
-  grid-template-columns:145px 1fr!important;
-  gap:9px!important;
-}
-
-#reset-reference .recovery-back-button{
-  height:52px!important;
-  border:1px solid rgba(255,255,255,.13)!important;
-  border-radius:11px!important;
-  background:rgba(255,255,255,.055)!important;
-  color:#b7b0b8!important;
-  font-size:8px!important;
-  font-weight:900!important;
-}
-
-#reset-reference .recovery-back-button:hover{
-  border-color:rgba(255,96,71,.45)!important;
-  color:#ff745b!important;
-  background:rgba(255,96,71,.07)!important;
-}
-
-#reset-reference .recovery-success-state h3{
-  color:#fff!important;
-}
-
-#reset-reference .recovery-success-state p{
-  color:#aaa3ab!important;
-}
-
-#reset-reference .login-error,
-#reset-reference .login-success{
-  font-size:9px!important;
-}
-
-@media(max-width:900px){
-  .recovery-page .recovery-panel{
-    padding:74px 16px 20px!important;
-    align-items:start!important;
+/* Tamaños: la recuperación se sigue usando en tabletas y en celular. */
+@media (max-width:1250px){
+  .login-page.recovery-page{
+    grid-template-columns:minmax(0,1fr) minmax(530px,47vw) !important;
   }
-
-  .recovery-page .login-back{
-    top:14px!important;
-    left:14px!important;
-    min-height:40px!important;
-    padding:0 14px!important;
-    font-size:10px!important;
+  .recovery-page .login-visual.recovery-visual{
+    padding-inline:35px !important;
   }
-
-  #reset-reference{
-    width:min(620px,100%)!important;
-    max-height:none!important;
-    padding:22px 20px 22px!important;
+  .recovery-page .recovery-visual .login-message h1{
+    font-size:clamp(41px,4.6vw,61px) !important;
+  }
+  .recovery-page .login-panel.recovery-panel{
+    padding-inline:clamp(24px,3vw,45px) !important;
   }
 }
-
-@media(max-width:560px){
-  #reset-reference .recovery-progress>span small{
-    display:none!important;
+@media (max-width:1050px){
+  .login-page.recovery-page{
+    display:flex !important;
+    flex-direction:column !important;
+    min-height:100svh !important;
   }
-
-  #reset-reference .recovery-actions{
-    grid-template-columns:1fr!important;
+  .recovery-page .login-visual.recovery-visual{
+    display:none !important;
   }
-
-  #reset-reference .recovery-back-button{
-    order:2!important;
+  .recovery-page .login-panel.recovery-panel{
+    min-height:100svh !important;
+    height:auto !important;
+    padding:92px 26px 35px !important;
+    background:linear-gradient(145deg,rgba(26,31,40,.77),rgba(19,24,33,.81)) !important;
+    backdrop-filter:blur(2px) saturate(105%) !important;
+    box-shadow:none !important;
+    border:0 !important;
   }
-
-  #reset-reference .login-heading h2{
-    font-size:28px!important;
+  .recovery-page #reset-reference{
+    max-width:620px !important;
+  }
+}
+@media (max-width:620px){
+  .recovery-page>.login-back{
+    top:16px !important;
+    left:15px !important;
+    font-size:11px !important;
+  }
+  .recovery-page .login-panel.recovery-panel{
+    padding:81px 16px 28px !important;
+  }
+  .recovery-page #reset-reference .login-heading{
+    gap:12px !important;
+    margin-bottom:20px !important;
+  }
+  .recovery-page #reset-reference .login-company-logo{
+    width:55px !important;
+    height:55px !important;
+    flex-basis:55px !important;
+  }
+  .recovery-page #reset-reference .login-company-logo img{
+    width:47px !important;
+    height:47px !important;
+  }
+  .recovery-page #reset-reference .login-heading h2{
+    font-size:27px !important;
+  }
+  .recovery-page #reset-reference .recovery-progress{
+    grid-template-columns:minmax(0,1fr) 13px minmax(0,1fr) 13px minmax(0,1fr) !important;
+    gap:5px !important;
+  }
+  .recovery-page #reset-reference .recovery-progress>span{
+    flex-direction:column !important;
+    align-items:flex-start !important;
+    gap:5px !important;
+  }
+  .recovery-page #reset-reference .recovery-progress>span small{
+    font-size:9px !important;
+  }
+  .recovery-page #reset-reference .recovery-actions{
+    grid-template-columns:minmax(0,1fr) !important;
+  }
+  .recovery-page #reset-reference .recovery-actions .recovery-back-button{
+    order:2 !important;
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  .recovery-page :is(button,a,input){
+    transition:none !important;
   }
 }
