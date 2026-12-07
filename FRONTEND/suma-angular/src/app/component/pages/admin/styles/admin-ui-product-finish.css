@@ -914,3 +914,115 @@
   border-radius: 4px !important;
   box-shadow: none !important;
 }
+
+/* RESERVAS | MENUS FLOTANTES SIN DEFORMAR LAS FILAS | 2026-12-07
+   Tres acciones en línea y sus menús fuera de la tabla desplazable. */
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui
+.mg-reservas-lista .management-table {
+  min-width: 735px !important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui
+.mg-reserva-row-actions {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 5px !important;
+  min-width: 0 !important;
+  white-space: nowrap !important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui
+.mg-reserva-row-actions > :is(button.mg-reserva-edit-btn,button.mg-reserva-acciones) {
+  flex: 0 0 auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  min-height: 36px !important;
+  margin: 0 !important;
+  padding: 7px 8px !important;
+  border-radius: 4px !important;
+  font-size: 10.5px !important;
+  line-height: 1.2 !important;
+  font-weight: 760 !important;
+  box-shadow: none !important;
+  transition: background-color .15s ease, border-color .15s ease !important;
+  transform: none !important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui
+.mg-reserva-row-actions > button.mg-reserva-acciones {
+  width: auto !important;
+  max-width: none !important;
+  cursor: pointer !important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui
+.mg-reserva-row-actions > button.mg-asistencia-menu {
+  background: #374554 !important;
+  border: 1px solid #374554 !important;
+  color: #fff !important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui
+.mg-reserva-row-actions > button.mg-asistencia-menu:hover,
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui
+.mg-reserva-row-actions > button.mg-asistencia-menu[aria-expanded="true"] {
+  background: #273341 !important;
+  border-color: #273341 !important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui
+.mg-reserva-row-actions > button.mg-reserva-more {
+  background: #fff !important;
+  border: 1px solid #d0d8e0 !important;
+  color: #354456 !important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui
+.mg-reserva-row-actions > button.mg-reserva-more:hover,
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui
+.mg-reserva-row-actions > button.mg-reserva-more[aria-expanded="true"] {
+  background: #eff3f7 !important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui
+.mg-reserva-row-actions > button.mg-reserva-acciones span {
+  font-size: 12px !important;
+  line-height: 1 !important;
+}
+.admin-shell.admin-home-redesign .mg-reserva-floating-menu {
+  position: fixed !important;
+  z-index: 5500 !important;
+  display: grid !important;
+  gap: 4px !important;
+  width: 218px !important;
+  max-width: calc(100vw - 24px) !important;
+  padding: 6px !important;
+  border: 1px solid #d5dce5 !important;
+  border-radius: 5px !important;
+  background: #fff !important;
+  box-shadow: 0 6px 18px rgba(21,30,42,.15) !important;
+}
+.admin-shell.admin-home-redesign .mg-reserva-floating-menu > button {
+  display: block !important;
+  min-height: 38px !important;
+  width: 100% !important;
+  padding: 9px 11px !important;
+  border: 1px solid transparent !important;
+  border-radius: 3px !important;
+  background: #f5f7fa !important;
+  color: #283647 !important;
+  font-size: 12px !important;
+  font-weight: 720 !important;
+  text-align: left !important;
+  cursor: pointer !important;
+  box-shadow: none !important;
+}
+.admin-shell.admin-home-redesign .mg-reserva-floating-menu > button:hover,
+.admin-shell.admin-home-redesign .mg-reserva-floating-menu > button:focus-visible {
+  background: #e9eef4 !important;
+  outline: 2px solid #8799ad !important;
+  outline-offset: -2px !important;
+}
+.admin-shell.admin-home-redesign .mg-reserva-floating-menu > button.mg-reserva-cancel-btn {
+  color: #8a3743 !important;
+  background: #fff1f2 !important;
+}
+.admin-shell.admin-home-redesign .mg-reserva-floating-menu > button.mg-reserva-cancel-btn:hover {
+  background: #fae3e6 !important;
+}
