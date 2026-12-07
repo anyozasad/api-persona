@@ -785,8 +785,16 @@
 /* MALLQUI GYM | PANEL ADMINISTRATIVO DE ESQUINAS DISCRETAS | 2026-12-07
    Solo modifica la forma visual. No altera navegación, datos ni acciones.
    Especificidad alta para respetar el orden de los estilos anteriores. */
-.admin-shell.admin-home-redesign.admin-home-redesign.admin-home-redesign.admin-home-redesign.admin-home-redesign * {
+/* Los contenedores estructurales (barra superior, menú lateral y sus
+   uniones) conservan su forma original. Solo se cuadran controles reales. */
+.admin-shell.admin-home-redesign.admin-home-redesign.admin-home-redesign.admin-home-redesign.admin-home-redesign
+:is(button, input:not([type="checkbox"]):not([type="radio"]), select, textarea,
+    [role="button"], [role="tab"], .mg-mantis-icon-button) {
   border-radius: 4px !important;
+}
+.admin-shell.admin-home-redesign > .mg-current-topbar,
+.admin-shell.admin-home-redesign > .mg-current-sidebar {
+  border-radius: 0 !important;
 }
 .admin-shell.admin-home-redesign.admin-home-redesign.admin-home-redesign.admin-home-redesign.admin-home-redesign
 :is(button, input, select, textarea, [role="button"], [role="tab"], .mg-mantis-icon-button) {
