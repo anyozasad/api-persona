@@ -13,7 +13,7 @@
   background:transparent!important;
   box-shadow:none!important;
   border:0!important;
-  color:#233128!important;
+  color:#2b2c2d!important;
 }
 .admin-shell.admin-home-redesign .mg-efsrt-dashboard *,
 .admin-shell.admin-home-redesign .mg-efsrt-dashboard *::before,
@@ -25,7 +25,7 @@
 .admin-shell.admin-home-redesign .mg-efsrt-dashboard button:focus-visible,
 .admin-shell.admin-home-redesign .mg-clear-navigation button:focus-visible,
 .admin-shell.admin-home-redesign .mg-efsrt-mobile-menu button:focus-visible {
-  outline:3px solid #95b93f!important;
+  outline:3px solid #a1a3a7!important;
   outline-offset:2px!important;
 }
 .admin-shell.admin-home-redesign .mg-efsrt-hero {
@@ -38,13 +38,13 @@
   padding:21px 27px!important;
   border:0!important;
   border-radius:18px!important;
-  background:linear-gradient(112deg,#17221b 0%,#293c23 100%)!important;
+  background:linear-gradient(112deg,#1e1e1f 0%,#343436 100%)!important;
   color:#fff!important;
-  box-shadow:0 12px 26px rgba(10,35,18,.08)!important;
+  box-shadow:0 12px 26px rgba(27,28,28,.08)!important;
 }
 .admin-shell.admin-home-redesign .mg-efsrt-eyebrow {
   display:block!important;
-  color:#c9f45a!important;
+  color:#d6d9de!important;
   font-size:10px!important;
   font-weight:800!important;
   letter-spacing:1.4px!important;
@@ -59,7 +59,7 @@
 }
 .admin-shell.admin-home-redesign .mg-efsrt-hero p {
   margin:0!important;
-  color:#d9e1d5!important;
+  color:#d4d8dc!important;
   font-size:13px!important;
   font-weight:400!important;
   line-height:1.55!important;
@@ -74,10 +74,10 @@
   display:inline-flex!important;
   align-items:center!important;
   padding:6px 10px!important;
-  border:1px solid rgba(201,244,90,.3)!important;
+  border:1px solid rgba(214,217,222,.3)!important;
   border-radius:8px!important;
-  background:rgba(201,244,90,.1)!important;
-  color:#d0ff80!important;
+  background:rgba(214,217,222,.1)!important;
+  color:#e1e5e9!important;
   font-size:12px!important;
   font-weight:700!important;
 }
@@ -90,10 +90,10 @@
   min-height:41px!important;
   min-width:120px!important;
   padding:9px 14px!important;
-  border:1px solid #c9f45a!important;
+  border:1px solid #d6d9de!important;
   border-radius:10px!important;
-  background:#c9f45a!important;
-  color:#192612!important;
+  background:#d6d9de!important;
+  color:#202121!important;
   font-size:13px!important;
   font-weight:800!important;
 }
@@ -110,24 +110,24 @@
   gap:9px!important;
   min-height:100px!important;
   padding:15px 18px!important;
-  border:1px solid #e1e9dc!important;
+  border:1px solid #dcdfe4!important;
   border-radius:14px!important;
   background:#fff!important;
-  box-shadow:0 4px 20px rgba(18,43,19,.04)!important;
+  box-shadow:0 4px 20px rgba(34,35,36,.04)!important;
 }
 .admin-shell.admin-home-redesign .mg-efsrt-kpis article span {
-  color:#5d7062!important;
+  color:#66686a!important;
   font-size:12px!important;
   font-weight:750!important;
 }
 .admin-shell.admin-home-redesign .mg-efsrt-kpis article strong {
-  color:#1c3020!important;
+  color:#29292a!important;
   font-size:clamp(23px,2vw,31px)!important;
   font-weight:850!important;
   line-height:1.15!important;
 }
 .admin-shell.admin-home-redesign .mg-efsrt-kpis article small {
-  color:#7b8b7b!important;
+  color:#808285!important;
   font-size:11px!important;
 }
 /* Operación real visible en el primer pantallazo, sin cifras de muestra. */
@@ -138,19 +138,19 @@
   gap:13px!important;
   margin:0 0 18px!important;
   padding:12px 15px!important;
-  border:1px solid #e1e9dc!important;
+  border:1px solid #dcdfe4!important;
   border-radius:13px!important;
   background:#fff!important;
 }
 .admin-shell.admin-home-redesign .mg-efsrt-pulse-intro strong{
   display:block!important;
-  color:#253b26!important;
+  color:#323334!important;
   font-size:13px!important;
   line-height:1.35!important;
 }
 .admin-shell.admin-home-redesign .mg-efsrt-pulse-intro small{
   display:block!important;
-  color:#718273!important;
+  color:#78797c!important;
   font-size:11px!important;
   line-height:1.4!important;
   margin-top:4px!important;
@@ -168,15 +168,15 @@
   width:100%!important;
   min-height:62px!important;
   padding:9px 11px!important;
-  border:1px solid #e4eadf!important;
+  border:1px solid #dde1e6!important;
   border-radius:9px!important;
   background:#f9fbf7!important;
   text-align:left!important;
-  color:#243a27!important;
+  color:#323233!important;
 }
 .admin-shell.admin-home-redesign .mg-efsrt-pulse-items button:hover{
-  background:#f0f8df!important;
-  border-color:#a6ce61!important;
+  background:#e9edf2!important;
+  border-color:#b5b8bc!important;
 }
 .admin-shell.admin-home-redesign .mg-efsrt-pulse-items button.has-pending{
   background:#fff9ed!important;
@@ -186,7 +186,7 @@
   font-size:24px!important;
   line-height:1!important;
   font-weight:800!important;
-  color:#355626!important;
+  color:#48494b!important;
   min-width:23px!important;
 }
 .admin-shell.admin-home-redesign .mg-efsrt-pulse-items button.has-pending>strong{color:#935f25!important}
@@ -201,13 +201,13 @@
   display:block!important;
   margin-top:2px!important;
   font-size:10.5px!important;
-  color:#728171!important;
+  color:#77797b!important;
   font-weight:400!important;
 }
 .admin-shell.admin-home-redesign .mg-efsrt-pulse-action{
   margin-left:auto!important;
   font-size:20px!important;
-  color:#8ca57e!important;
+  color:#96989b!important;
 }
 @media(max-width:1170px){
   .admin-shell.admin-home-redesign .mg-efsrt-pulse{grid-template-columns:1fr!important}
@@ -223,12 +223,12 @@
   font-size:18px!important;
   font-weight:800!important;
   line-height:1.25!important;
-  color:#233529!important;
+  color:#2e2f30!important;
 }
 .admin-shell.admin-home-redesign .mg-efsrt-heading p {
   margin:5px 0 0!important;
   font-size:12px!important;
-  color:#718171!important;
+  color:#77797b!important;
   line-height:1.5!important;
 }
 .admin-shell.admin-home-redesign .mg-efsrt-work {
@@ -252,17 +252,17 @@
   row-gap:3px!important;
   min-height:72px!important;
   width:100%!important;
-  border:1px solid #e1e9de!important;
+  border:1px solid #dcdfe4!important;
   border-radius:14px!important;
   padding:10px!important;
   background:#fff!important;
   text-align:left!important;
   box-shadow:none!important;
-  color:#1e3826!important;
+  color:#2f3031!important;
 }
 .admin-shell.admin-home-redesign .mg-efsrt-actions button:hover {
-  border-color:#a6cf60!important;
-  background:#f8fde9!important;
+  border-color:#b6b8bc!important;
+  background:#eff3f8!important;
   transform:none!important;
 }
 .admin-shell.admin-home-redesign .mg-efsrt-actions button>span {
@@ -273,8 +273,8 @@
   width:34px!important;
   height:34px!important;
   border-radius:9px!important;
-  background:#ebf7cf!important;
-  color:#395b26!important;
+  background:#e7eaef!important;
+  color:#4c4d4f!important;
   font-size:18px!important;
   font-weight:800!important;
 }
@@ -282,14 +282,14 @@
   grid-column:2!important;
   grid-row:1!important;
   font-size:12px!important;
-  color:#213728!important;
+  color:#2f3031!important;
   font-weight:800!important;
   line-height:1.3!important;
 }
 .admin-shell.admin-home-redesign .mg-efsrt-actions button small {
   grid-column:2!important;
   grid-row:2!important;
-  color:#738375!important;
+  color:#797b7d!important;
   font-size:11px!important;
 }
 .admin-shell.admin-home-redesign .mg-efsrt-grid {
@@ -300,7 +300,7 @@
 }
 .admin-shell.admin-home-redesign .mg-efsrt-panel {
   padding:23px 24px!important;
-  border:1px solid #e1e9de!important;
+  border:1px solid #dcdfe4!important;
   border-radius:15px!important;
   background:#fff!important;
   min-height:205px!important;
@@ -308,7 +308,7 @@
 .admin-shell.admin-home-redesign .mg-efsrt-renewal-count {
   display:block!important;
   margin-top:14px!important;
-  color:#253d25!important;
+  color:#343436!important;
   font-size:30px!important;
   line-height:1!important;
   font-weight:800!important;
@@ -323,7 +323,7 @@
 .admin-shell.admin-home-redesign .mg-efsrt-panel p {
   font-size:12px!important;
   line-height:1.5!important;
-  color:#647565!important;
+  color:#6b6d6f!important;
   margin:10px 0!important;
 }
 .admin-shell.admin-home-redesign .mg-efsrt-renewal-rows p {
@@ -333,16 +333,16 @@
   margin:0!important;
   border-bottom:1px solid #eeeae0!important;
 }
-.admin-shell.admin-home-redesign .mg-efsrt-renewal-rows b {color:#263c28!important}
-.admin-shell.admin-home-redesign .mg-efsrt-renewal-rows span {font-size:11px!important;color:#687b68!important}
+.admin-shell.admin-home-redesign .mg-efsrt-renewal-rows b {color:#333435!important}
+.admin-shell.admin-home-redesign .mg-efsrt-renewal-rows span {font-size:11px!important;color:#707274!important}
 .admin-shell.admin-home-redesign .mg-efsrt-renewals button {
   margin-top:13px!important;
   min-height:36px!important;
   padding:9px 13px!important;
-  border:1px solid #d3e3bb!important;
+  border:1px solid #d3d6db!important;
   border-radius:9px!important;
-  background:#eff8df!important;
-  color:#365923!important;
+  background:#e9edf2!important;
+  color:#4a4b4d!important;
   font-size:12px!important;
   font-weight:750!important;
 }
@@ -351,20 +351,20 @@
   align-items:center!important;
   gap:12px!important;
   padding:11px 0!important;
-  border-bottom:1px solid #eef2eb!important;
+  border-bottom:1px solid #e6e9ee!important;
   margin:0!important;
 }
 .admin-shell.admin-home-redesign .mg-efsrt-bookings>div:not(.mg-efsrt-heading)>p strong {
   width:60px!important;
   flex:none!important;
   font-size:13px!important;
-  color:#385729!important;
+  color:#4a4b4c!important;
 }
 .admin-shell.admin-home-redesign .mg-efsrt-bookings>div:not(.mg-efsrt-heading)>p span {
-  color:#445446!important;
+  color:#4c4d4f!important;
   font-size:12px!important;
 }
-.admin-shell.admin-home-redesign .mg-efsrt-empty {color:#657765!important;font-size:13px!important;line-height:1.55!important}
+.admin-shell.admin-home-redesign .mg-efsrt-empty {color:#6d6e71!important;font-size:13px!important;line-height:1.55!important}
 .admin-shell.admin-home-redesign .mg-efsrt-product-preview {
   margin:0 0 22px!important;
   min-width:0!important;
@@ -380,9 +380,9 @@
   gap:15px!important;
   padding:19px 22px!important;
   margin:0 0 21px!important;
-  border:1px solid #dce8d5!important;
+  border:1px solid #dadde2!important;
   border-radius:13px!important;
-  background:#f5faee!important;
+  background:#edf0f6!important;
 }
 .admin-shell.admin-home-redesign .mg-efsrt-data-status.problem {
   background:#fff9eb!important;
@@ -391,31 +391,31 @@
 .admin-shell.admin-home-redesign .mg-efsrt-data-status strong {
   display:block!important;
   font-size:13px!important;
-  color:#2f4c29!important;
+  color:#404143!important;
 }
 .admin-shell.admin-home-redesign .mg-efsrt-data-status p {
   margin:6px 0!important;
-  color:#557454!important;
+  color:#66686a!important;
   font-size:12px!important;
   line-height:1.5!important;
 }
 .admin-shell.admin-home-redesign .mg-efsrt-data-status small {
-  color:#617365!important;
+  color:#696b6d!important;
   font-size:11px!important;
 }
 .admin-shell.admin-home-redesign .mg-efsrt-data-status button {
   padding:10px 14px!important;
   min-height:39px!important;
-  border:1px solid #bed8a8!important;
+  border:1px solid #c6c9cd!important;
   background:#fff!important;
-  color:#365c2a!important;
+  color:#4d4e50!important;
   border-radius:9px!important;
   font-size:12px!important;
   font-weight:750!important;
 }
 .admin-shell.admin-home-redesign .mg-efsrt-optional {
   margin:0 0 30px!important;
-  border:1px solid #e5ebe2!important;
+  border:1px solid #dfe2e7!important;
   background:#fff!important;
   border-radius:14px!important;
   overflow:hidden!important;
@@ -432,11 +432,11 @@
   background:#fff!important;
   font-size:13px!important;
   font-weight:800!important;
-  color:#314734!important;
+  color:#3e3f40!important;
   text-align:left!important;
 }
 .admin-shell.admin-home-redesign .mg-efsrt-optional-toggle:hover {
-  background:#f8fcf3!important;
+  background:#eff3f8!important;
 }
 .admin-shell.admin-home-redesign .mg-efsrt-optional>ng-container,
 .admin-shell.admin-home-redesign .mg-efsrt-optional .mg-premium-analytics {
@@ -503,7 +503,7 @@
   padding:20px 22px!important;
   box-sizing:border-box!important;
   background:#fff!important;
-  border:1px solid #e1e7df!important;
+  border:1px solid #dbdee3!important;
   border-radius:11px!important;
   box-shadow:none!important;
 }
@@ -512,18 +512,18 @@
 }
 .admin-shell.admin-home-redesign .operation-locked-icon{
   width:34px!important;height:34px!important;margin-bottom:9px!important;
-  border-radius:9px!important;background:#edf8d5!important;color:#426127!important;
+  border-radius:9px!important;background:#e8ecf1!important;color:#525455!important;
   font-size:16px!important;
 }
 .admin-shell.admin-home-redesign .operation-locked-main h2{
-  margin:6px 0!important;font-size:19px!important;color:#27362a!important;
+  margin:6px 0!important;font-size:19px!important;color:#303031!important;
 }
 .admin-shell.admin-home-redesign .operation-locked-main p{
   margin:0 0 12px!important;font-size:12px!important;
-  line-height:1.5!important;color:#647265!important;
+  line-height:1.5!important;color:#696b6d!important;
 }
 .admin-shell.admin-home-redesign .operation-locked-side h3{
-  color:#243729!important;font-size:17px!important;
+  color:#303031!important;font-size:17px!important;
 }
 .admin-shell.admin-home-redesign .operation-locked-side>p{
   margin:3px 0 10px!important;font-size:11px!important;line-height:1.4!important;
@@ -542,29 +542,29 @@
 }
 .admin-shell.admin-home-redesign .expense-fetch-note{
   min-height:125px!important;display:block!important;
-  border:1px solid #dfe6d9!important;
+  border:1px solid #d9dde1!important;
 }
 .admin-shell.admin-home-redesign .expense-history-card{
   margin-top:12px!important;padding:17px!important;
-  border:1px solid #e1e7df!important;border-radius:12px!important;background:#fff!important;
+  border:1px solid #dbdee3!important;border-radius:12px!important;background:#fff!important;
 }
 .admin-shell.admin-home-redesign .expense-history-card .management-heading{
   display:flex!important;align-items:center!important;justify-content:space-between!important;
   gap:12px!important;margin-bottom:10px!important;
 }
 .admin-shell.admin-home-redesign .expense-history-card .management-heading p{
-  font-size:11px!important;color:#788675!important;
+  font-size:11px!important;color:#7c7e80!important;
 }
 /* MySQL no se etiqueta activo sin consultar su endpoint. */
 .admin-shell.admin-home-redesign .config-fetch-status{
   display:flex!important;align-items:flex-start!important;
   flex-direction:column!important;gap:9px!important;
-  padding:15px 18px!important;border:1px solid #dce6d5!important;
-  border-radius:10px!important;background:#f8fbf3!important;
-  font-size:12px!important;color:#4e6645!important;
+  padding:15px 18px!important;border:1px solid #d8dce0!important;
+  border-radius:10px!important;background:#eff2f7!important;
+  font-size:12px!important;color:#5a5c5e!important;
 }
 .admin-shell.admin-home-redesign .config-fetch-status.warning{
-  border-color:#e8d8ae!important;background:#fffbf0!important;color:#70552d!important;
+  border-color:#cfd2d6!important;background:#f0f3f9!important;color:#70552d!important;
 }
 .admin-shell.admin-home-redesign .config-fetch-status button{
   min-height:34px!important;
@@ -572,34 +572,34 @@
 .admin-shell.admin-home-redesign .config-source-info{
   display:flex!important;flex-wrap:wrap!important;justify-content:space-between!important;
   gap:10px!important;margin:0!important;font-size:12px!important;
-  color:#586d50!important;line-height:1.5!important;
+  color:#626365!important;line-height:1.5!important;
 }
 .admin-shell.admin-home-redesign .config-source-info span{
-  font-weight:650!important;color:#395735!important;
+  font-weight:650!important;color:#4b4c4d!important;
 }
 .admin-shell.admin-home-redesign .config-schedule-help{
-  font-size:12px!important;line-height:1.5!important;color:#647565!important;
+  font-size:12px!important;line-height:1.5!important;color:#6b6d6f!important;
   margin:11px 0!important;
 }
 .admin-shell.admin-home-redesign .config-health{
-  color:#253927!important;
-  border:1px solid #e9dca9!important;
+  color:#313233!important;
+  border:1px solid #d1d4d9!important;
   background:#fffaf0!important;
 }
 .admin-shell.admin-home-redesign .config-health.ok{
-  border-color:#d1e5b5!important;background:#f4faeb!important;
+  border-color:#d3d6db!important;background:#ecf0f5!important;
 }
 .admin-shell.admin-home-redesign .config-health b{
-  color:#29432d!important;font-size:12px!important;
+  color:#393a3b!important;font-size:12px!important;
 }
 .admin-shell.admin-home-redesign .config-health small{
-  color:#647666!important;font-size:10px!important;
+  color:#6c6e70!important;font-size:10px!important;
 }
 .admin-shell.admin-home-redesign .config-health>span{
   flex:none!important;
 }
 .admin-shell.admin-home-redesign .config-card-head h3{
-  font-size:15px!important;color:#253729!important;
+  font-size:15px!important;color:#303132!important;
 }
 .admin-shell.admin-home-redesign .config-card-head p{
   font-size:11px!important;line-height:1.45!important;
@@ -627,7 +627,7 @@
 
 /* Mallqui: categorías opcionales compactas; no mostrar 26 enlaces de golpe. */
 .admin-shell.admin-home-redesign .mg-optional-guide{
-  margin:4px 5px 8px!important;color:#96a897!important;
+  margin:4px 5px 8px!important;color:#9c9ea1!important;
   font-size:10.5px!important;line-height:1.5!important;
 }
 .admin-shell.admin-home-redesign .mg-optional-category{
@@ -639,29 +639,29 @@
   justify-content:space-between!important;gap:8px!important;
   padding:9px 12px!important;
   border:0!important;border-radius:8px!important;
-  background:transparent!important;color:#b9c8ba!important;
+  background:transparent!important;color:#bbbec2!important;
   text-align:left!important;font-size:11.5px!important;
   font-weight:650!important;
 }
 .admin-shell.admin-home-redesign .mg-optional-category-head:hover,
 .admin-shell.admin-home-redesign .mg-optional-category-head.active{
-  background:#283728!important;color:#c9f45a!important;
+  background:#303132!important;color:#d6d9de!important;
 }
 .admin-shell.admin-home-redesign .mg-optional-category-items{
   margin:2px 0 8px 8px!important;padding:3px 0 3px 8px!important;
-  border-left:1px solid #465549!important;
+  border-left:1px solid #4d4e50!important;
 }
 .admin-shell.admin-home-redesign .mg-optional-category-items button{
   min-height:36px!important;width:100%!important;
   display:flex!important;align-items:center!important;gap:8px!important;
   padding:8px 10px!important;text-align:left!important;
-  font-size:11.5px!important;color:#b6c3b8!important;
+  font-size:11.5px!important;color:#b7babe!important;
   border:0!important;border-radius:7px!important;
   background:transparent!important;
 }
 .admin-shell.admin-home-redesign .mg-optional-category-items button.active,
 .admin-shell.admin-home-redesign .mg-optional-category-items button:hover{
-  background:#33452b!important;color:#c9f45a!important;
+  background:#3c3d3f!important;color:#d6d9de!important;
 }
 .admin-shell.admin-home-redesign .config-recovery-actions{
   display:flex!important;gap:9px!important;flex-wrap:wrap!important;
@@ -683,7 +683,7 @@
 /* Mostrar gráficos cerca de los KPI y sin alterar la paleta blanca/verde lima. */
 .admin-shell.admin-home-redesign .mg-efsrt-dashboard > .mg-efsrt-optional{
   margin:0 0 16px!important;overflow:visible!important;
-  border:1px solid #e0e9d8!important;border-radius:14px!important;
+  border:1px solid #dcdfe4!important;border-radius:14px!important;
   background:#fff!important;
 }
 .admin-shell.admin-home-redesign .mg-efsrt-dashboard .mg-premium-analytics{
@@ -694,21 +694,21 @@
   gap:12px!important;align-items:stretch!important;
 }
 .admin-shell.admin-home-redesign .mg-efsrt-dashboard .mg-premium-card{
-  min-width:0!important;border:1px solid #e4ecdc!important;
+  min-width:0!important;border:1px solid #dfe2e7!important;
   border-radius:12px!important;background:#fff!important;
 }
 .admin-shell.admin-home-redesign .mg-efsrt-dashboard .mg-revenue-line{
-  stroke:#86b63b!important;
+  stroke:#9c9ea1!important;
 }
 .admin-shell.admin-home-redesign .mg-efsrt-dashboard .mg-revenue-dot{
-  fill:#9ccb48!important;stroke:#fff!important;
+  fill:#afb2b6!important;stroke:#fff!important;
 }
 .admin-shell.admin-home-redesign .mg-efsrt-dashboard .mg-efsrt-optional-toggle{
   border-radius:13px 13px 0 0!important;
   padding:12px 17px!important;
 }
 .admin-shell.admin-home-redesign .mg-efsrt-dashboard .mg-no-chart-data{
-  padding:16px!important;color:#6c806a!important;
+  padding:16px!important;color:#757679!important;
   text-align:center!important;
 }
 @media(max-width:940px){
@@ -724,23 +724,23 @@
   width:100%!important;min-height:40px!important;
   margin:2px 0!important;padding:9px 12px!important;
   text-align:left!important;border:0!important;border-radius:9px!important;
-  background:transparent!important;color:#c7d2c9!important;
+  background:transparent!important;color:#c6c9cd!important;
   font-size:12.5px!important;font-weight:650!important;
   cursor:pointer!important;transition:background .15s ease,color .15s ease!important;
 }
 .admin-shell.admin-home-redesign .mg-clear-navigation .mg-direct-admin:hover,
 .admin-shell.admin-home-redesign .mg-clear-navigation .mg-direct-admin.active{
-  background:#2e4329!important;color:#c7f35b!important;
+  background:#3a3b3c!important;color:#d5d8dc!important;
 }
 .admin-shell.admin-home-redesign .mg-clear-navigation .mg-direct-admin .admin-main-nav-icon{
   flex:0 0 18px!important;text-align:center!important;font-size:16px!important;
 }
 .admin-shell.admin-home-redesign .mg-clear-navigation .mg-action-registrar{
   margin:2px 0 8px!important;
-  color:#c7f35b!important;
+  color:#d5d8dc!important;
 }
 .admin-shell.admin-home-redesign .mg-clear-navigation .mg-action-registrar:hover{
-  background:#2c4028!important;
+  background:#373839!important;
 }
 .admin-shell.admin-home-redesign .mg-clear-navigation .mg-nav-caption{
   display:block!important;margin:14px 0 7px!important;
