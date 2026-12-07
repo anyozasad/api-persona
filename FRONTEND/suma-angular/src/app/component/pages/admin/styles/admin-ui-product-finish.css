@@ -437,3 +437,118 @@
   outline:3px solid #bdc9d5!important;
   outline-offset:3px!important;
 }
+
+
+/* MALLQUI 2026 · PANELES CUADRADOS SOBRIOS · ADMIN */
+/* Solo dashboard: esquinas controladas, blancos limpios, sin bordes fosforescentes. */
+.admin-shell.admin-home-redesign .mg-efsrt-hero{
+  border-radius:9px!important;
+  border:1px solid rgba(99,113,131,.28)!important;
+  box-shadow:0 8px 25px rgba(17,25,36,.13)!important;
+  overflow:hidden!important;
+}
+.admin-shell.admin-home-redesign .mg-first-steps.mg-home-shortcuts{
+  border-radius:10px!important;
+  border:1px solid #e0e4e9!important;
+  box-shadow:0 3px 15px rgba(23,32,44,.045)!important;
+}
+.admin-shell.admin-home-redesign .mg-home-shortcuts .mg-first-step{
+  border-radius:9px!important;
+  border:1px solid #d7dde5!important;
+  background:#f7f8fa!important;
+  box-shadow:none!important;
+  transition:background .18s,border-color .18s!important;
+}
+.admin-shell.admin-home-redesign .mg-home-shortcuts .mg-first-step:hover:not(:disabled){
+  border-color:#aab5c2!important;
+  background:#eef1f5!important;
+  box-shadow:none!important;
+  transform:none!important;
+}
+.admin-shell.admin-home-redesign .mg-home-shortcuts .mg-first-step-icon{
+  border-radius:9px!important;
+  background:#303a46!important;
+  box-shadow:none!important;
+}
+.admin-shell.admin-home-redesign .mg-efsrt-kpis article{
+  border-radius:10px!important;
+  border:1px solid #dfe4e9!important;
+  background:#fff!important;
+  box-shadow:0 4px 14px rgba(26,37,49,.05)!important;
+}
+.admin-shell.admin-home-redesign .mg-efsrt-kpis article:hover{
+  border-color:#cbd3db!important;
+  box-shadow:0 7px 19px rgba(26,37,49,.07)!important;
+  transform:none!important;
+}
+/* Otros módulos del administrador siguen la misma geometría. */
+.admin-shell.admin-home-redesign .mg-current-workspace :is(
+  .mg-premium-card,.admin-form-card,.admin-list-card,.mg-efsrt-panel,
+  .mg-business-card,.report-panel,.config-card,.mg-maintenance-card,
+  .audit-table-card,.sales-panel,.mg-progress-panel,.mg-catalog-preview,
+  .mg-follow-table-card,.clients-v3-card,.mg-data-table-wrap
+){
+  border-radius:10px!important;
+  border-color:#dbe1e8!important;
+  box-shadow:0 4px 15px rgba(26,38,52,.05)!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace :is(
+  .mg-premium-card,.mg-efsrt-panel,.mg-business-card,.report-panel
+):hover{
+  border-color:#c9d3de!important;
+  box-shadow:0 6px 20px rgba(26,38,52,.07)!important;
+  transform:none!important;
+}
+/* Botones, filtros, indicadores y navegación: semicuadrados, sin halos. */
+.admin-shell.admin-home-redesign .mg-current-workspace :is(
+  button:not(.mg-first-step),input,select,textarea,.mg-context-search,
+  .mg-membership-search,.mg-business-search,.mg-readable-status,
+  .mg-reserva-estado-chip,.mg-module-state,.mg-reserva-total
+){
+  border-radius:8px!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace :is(
+  input,select,textarea
+):focus{
+  outline:0!important;
+  border-color:#8e9dab!important;
+  box-shadow:0 0 0 2px rgba(110,127,147,.13)!important;
+}
+.admin-shell.admin-home-redesign .mg-current-sidebar .mg-focus-nav-button{
+  border-radius:9px!important;
+  box-shadow:none!important;
+}
+.admin-shell.admin-home-redesign .mg-current-sidebar .mg-focus-nav-button:hover{
+  box-shadow:none!important;
+  transform:none!important;
+}
+.admin-shell.admin-home-redesign .mg-current-sidebar .mg-focus-nav-button.active,
+.admin-shell.admin-home-redesign .mg-current-sidebar .mg-focus-nav-button[aria-current="page"]{
+  border-color:#6b798a!important;
+  box-shadow:none!important;
+}
+.admin-shell.admin-home-redesign .mallqui-logout-dialog{
+  border-radius:10px!important;
+  border-color:#667383!important;
+  box-shadow:0 14px 40px rgba(0,0,0,.30)!important;
+}
+.admin-shell.admin-home-redesign .mallqui-logout-icon{
+  border-radius:9px!important;
+}
+.admin-shell.admin-home-redesign .mallqui-logout-buttons button{
+  border-radius:8px!important;
+  box-shadow:none!important;
+}
+@media(max-width:700px){
+  .admin-shell.admin-home-redesign :is(.mg-efsrt-hero,.mg-first-steps.mg-home-shortcuts){
+    border-radius:9px!important;
+  }
+  .admin-shell.admin-home-redesign .mg-efsrt-kpis article{
+    border-radius:9px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .admin-shell.admin-home-redesign .mg-home-shortcuts .mg-first-step{
+    transition:none!important;
+  }
+}
