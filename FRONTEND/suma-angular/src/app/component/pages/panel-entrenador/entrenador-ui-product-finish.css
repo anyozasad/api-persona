@@ -787,3 +787,34 @@
   outline:2px solid #8699af!important;
   outline-offset:2px!important;
 }
+
+/* MALLQUI GYM | PANEL ENTRENADOR DE ESQUINAS DISCRETAS | 2026-12-07
+   Solo apariencia; formularios, acciones y navegación siguen intactos. */
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page * {
+  border-radius: 4px !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+:is(button, input, select, textarea, [role="button"], [role="tab"]) {
+  border-radius: 3px !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+:is(.trainer-card, .trainer-class-card, .trainer-confirm-dialog,
+    .trainer-empty-state, .trainer-routine-summary article,
+    .trainer-classes-page article, .trainer-members-page article,
+    .trainer-attendance-page article, .kpis article, .card) {
+  border-radius: 6px !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+:is(.trainer-menu button, .trainer-sidebar button, .trainer-directory-tabs button,
+    .trainer-routine-tabs button, .trainer-confirm-actions button) {
+  box-shadow: none !important;
+}
+/* Indicadores circulares reales, gráficos de anillo y avatares. */
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+:is(.trainer-chart-ring, .trainer-chart-center,
+    .trainer-sync-dot, .trainer-live-dot,
+    .trainer-identity-avatar, .trainer-analytics-live > span,
+    [class*="status-dot"], [class*="live-dot"], [class*="-avatar"],
+    input[type="radio"]) {
+  border-radius: 50% !important;
+}
