@@ -26,9 +26,6 @@
 
     <div class="trainer-sidebar-bottom">
       <div class="trainer-sidebar-identity"><span class="trainer-identity-avatar" aria-hidden="true">MG</span><span><b>{{nombreEntrenador}}</b><small>Cuenta de entrenador</small></span></div>
-      <button type="button" class="logout" [disabled]="cerrandoSesion || cargando || guardandoRutina || guardandoEjercicio || !!actualizandoReservaId" (click)="cerrarSesion()">
-        <span aria-hidden="true">↪</span> {{cerrandoSesion ? 'Cerrando sesión...' : 'Cerrar sesión'}}
-      </button>
     </div>
   </aside>
 
