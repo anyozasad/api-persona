@@ -566,10 +566,19 @@ describe('Portal Entrenador - funcionalidad real y acceso seguro', () => {
     expect(component.error).toContain('comenzado');
   });
 
-  it('preparar rutina desde socios no cambia a otro cliente una rutina que se editaba', () => {
+  it('pide confirmar antes de cambiar de socio si se editaba otra rutina', () => {
     component.editarRutina(component.rutinas[0]);
     expect(component.rutinaEditandoId).toBe(21);
+    const socioAnterior=component.rutinaForm.id_cliente;
+
     component.prepararRutinaSocio({id_cliente:11});
+    // Hasta que se confirma, mantiene intactos los cambios del formulario anterior.
+    expect(component.confirmacion?.tipo).toBe('preparar-socio');
+    expect(component.rutinaEditandoId).toBe(21);
+    expect(component.rutinaForm.id_cliente).toBe(socioAnterior);
+
+    component.confirmarOperacion();
+    expect(component.confirmacion).toBeNull();
     expect(component.rutinaEditandoId).toBe(0);
     expect(component.rutinaForm.id_cliente).toBe(11);
     expect(component.rutinaForm.estado).toBe('Inactivo');
