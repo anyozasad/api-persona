@@ -1164,3 +1164,91 @@
     display:none !important;
   }
 }
+
+
+/* MALLQUI GYM /LOGIN · ENTRADA CINEMATOGRAFICA ACCESIBLE · 2026-12-08 */
+/*
+ * Secuencia ligera de entrada. Solo afecta a /login; conserva el fondo,
+ * el formulario y las funciones originales. Se animan elementos interiores
+ * porque el panel lateral ocupa todo el alto en escritorio.
+ */
+@keyframes mqLoginWelcomeReveal {
+  0%   { opacity:0; transform:translate3d(-27px,14px,0); filter:blur(5px); }
+  55%  { filter:blur(0); }
+  100% { opacity:1; transform:translate3d(0,0,0); filter:blur(0); }
+}
+@keyframes mqLoginDetailReveal {
+  0%   { opacity:0; transform:translate3d(0,18px,0); }
+  100% { opacity:1; transform:translate3d(0,0,0); }
+}
+@keyframes mqLoginFormReveal {
+  0%   { opacity:0; transform:translate3d(18px,12px,0); }
+  100% { opacity:1; transform:translate3d(0,0,0); }
+}
+@keyframes mqLoginLineReveal {
+  from { opacity:0; transform:scaleX(.12); }
+  to   { opacity:1; transform:scaleX(1); }
+}
+
+/* Texto principal, de izquierda a derecha, sin alterar tamaños ni posiciones. */
+.mq-login-screen .mq-login-story-eyebrow {
+  animation:mqLoginDetailReveal .65s cubic-bezier(.18,.75,.26,1) .08s both;
+}
+.mq-login-screen .mq-login-story-line {
+  transform-origin:left center;
+  animation:mqLoginLineReveal .8s cubic-bezier(.18,.75,.26,1) .29s both;
+}
+.mq-login-screen .mq-login-hero-copy h1 {
+  animation:mqLoginWelcomeReveal .98s cubic-bezier(.18,.82,.22,1) .23s both;
+}
+.mq-login-screen .mq-login-hero-copy .mq-login-story-lead {
+  animation:mqLoginDetailReveal .75s cubic-bezier(.18,.75,.26,1) .50s both;
+}
+.mq-login-screen .mq-login-hero-copy .mq-login-story-caption {
+  animation:mqLoginDetailReveal .7s cubic-bezier(.18,.75,.26,1) .67s both;
+}
+
+/* Secuencia del acceso: logotipo, datos, acciones y registro. */
+.mq-login-screen #mq-login-reference .mq-login-content > .mq-login-box-head {
+  animation:mqLoginFormReveal .75s cubic-bezier(.18,.75,.26,1) .30s both;
+}
+.mq-login-screen #mq-login-reference .mq-login-content > form > label:nth-of-type(1) {
+  animation:mqLoginFormReveal .7s cubic-bezier(.18,.75,.26,1) .45s both;
+}
+.mq-login-screen #mq-login-reference .mq-login-content > form > label:nth-of-type(2) {
+  animation:mqLoginFormReveal .7s cubic-bezier(.18,.75,.26,1) .57s both;
+}
+.mq-login-screen #mq-login-reference .mq-login-content > form > .mq-login-options {
+  animation:mqLoginFormReveal .65s cubic-bezier(.18,.75,.26,1) .68s both;
+}
+.mq-login-screen #mq-login-reference .mq-login-content > form > .mq-login-submit {
+  animation:mqLoginDetailReveal .74s cubic-bezier(.18,.75,.26,1) .78s both;
+}
+.mq-login-screen #mq-login-reference .mq-login-content > .mq-login-register {
+  animation:mqLoginDetailReveal .72s cubic-bezier(.18,.75,.26,1) .92s both;
+}
+
+/* Los mensajes de validación aparecen con suavidad si se muestran después. */
+.mq-login-screen #mq-login-reference .mq-login-content :is(.mq-login-error,.mq-login-success) {
+  animation:mqLoginDetailReveal .24s ease-out both;
+}
+
+/* Evita mareos y respeta ajustes de accesibilidad del dispositivo. */
+@media (prefers-reduced-motion:reduce) {
+  .mq-login-screen .mq-login-story-eyebrow,
+  .mq-login-screen .mq-login-story-line,
+  .mq-login-screen .mq-login-hero-copy h1,
+  .mq-login-screen .mq-login-hero-copy .mq-login-story-lead,
+  .mq-login-screen .mq-login-hero-copy .mq-login-story-caption,
+  .mq-login-screen #mq-login-reference .mq-login-content > .mq-login-box-head,
+  .mq-login-screen #mq-login-reference .mq-login-content > form > label,
+  .mq-login-screen #mq-login-reference .mq-login-content > form > .mq-login-options,
+  .mq-login-screen #mq-login-reference .mq-login-content > form > .mq-login-submit,
+  .mq-login-screen #mq-login-reference .mq-login-content > .mq-login-register,
+  .mq-login-screen #mq-login-reference .mq-login-content :is(.mq-login-error,.mq-login-success) {
+    animation:none !important;
+    filter:none !important;
+    opacity:1 !important;
+    transform:none !important;
+  }
+}
