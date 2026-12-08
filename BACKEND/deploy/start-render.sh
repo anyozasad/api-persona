@@ -13,7 +13,7 @@ if [ "${GYM_AUTO_MIGRATE:-false}" = "true" ]; then
             echo "[Mallqui Gym] Pending Laravel migrations completed."
             # On a brand-new empty gym database, install the initial
             # memberships and categories once. Do not seed an existing system.
-            if php artisan tinker --execute="exit((\\Illuminate\\Support\\Facades\\DB::table('membresias')->count() === 0 && \\Illuminate\\Support\\Facades\\DB::table('categorias')->count() === 0) ? 0 : 1);" >/dev/null 2>&1; then
+            if php artisan tinker --execute='exit((app("db")->table("membresias")->count() === 0 && app("db")->table("categorias")->count() === 0) ? 0 : 1);' >/dev/null 2>&1; then
                 echo "[Mallqui Gym] Empty catalog detected. Seeding initial data."
                 php artisan db:seed --force --no-interaction || echo "[Mallqui Gym] Database seeding failed; inspect logs." >&2
             fi
