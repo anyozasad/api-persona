@@ -679,3 +679,76 @@
     transition:none !important;
   }
 }
+
+
+/* MALLQUI GYM / RECUPERACION · ANIMACION DE ENTRADA PROFESIONAL · 2026-12-08 */
+/* El panel se mantiene fijo y funcional; solo los elementos interiores entran suavemente. */
+@keyframes mgRecoveryHeroEnter {
+  0% { opacity:0; transform:translate3d(-27px,13px,0); filter:blur(4px); }
+  60% { filter:blur(0); }
+  100% { opacity:1; transform:translate3d(0,0,0); filter:blur(0); }
+}
+@keyframes mgRecoveryFormEnter {
+  from { opacity:0; transform:translate3d(17px,13px,0); }
+  to { opacity:1; transform:translate3d(0,0,0); }
+}
+@keyframes mgRecoverySoftEnter {
+  from { opacity:0; transform:translate3d(0,15px,0); }
+  to { opacity:1; transform:translate3d(0,0,0); }
+}
+
+/* Mensaje de recuperación, consistente con /login. */
+.recovery-page .recovery-visual .login-kicker {
+  animation:mgRecoverySoftEnter .65s cubic-bezier(.18,.78,.22,1) .08s both;
+}
+.recovery-page .recovery-visual .login-message h1 {
+  animation:mgRecoveryHeroEnter .94s cubic-bezier(.18,.82,.22,1) .21s both;
+}
+.recovery-page .recovery-visual .login-message > p {
+  animation:mgRecoverySoftEnter .75s cubic-bezier(.18,.78,.22,1) .49s both;
+}
+.recovery-page .recovery-visual .recovery-steps-visual {
+  animation:mgRecoverySoftEnter .7s cubic-bezier(.18,.78,.22,1) .67s both;
+}
+
+/* La cabecera, los pasos y el formulario aparecen en secuencia. */
+.recovery-page #reset-reference > .login-heading {
+  animation:mgRecoveryFormEnter .75s cubic-bezier(.18,.78,.22,1) .30s both;
+}
+.recovery-page #reset-reference > .recovery-progress {
+  animation:mgRecoverySoftEnter .66s cubic-bezier(.18,.78,.22,1) .42s both;
+}
+/* También se aplica al cambiar de paso, ya que cada formulario se monta de nuevo. */
+.recovery-page #reset-reference form.recovery-form > .recovery-account-found {
+  animation:mgRecoveryFormEnter .58s cubic-bezier(.18,.78,.22,1) .10s both;
+}
+.recovery-page #reset-reference form.recovery-form > label:nth-of-type(1) {
+  animation:mgRecoveryFormEnter .69s cubic-bezier(.18,.78,.22,1) .53s both;
+}
+.recovery-page #reset-reference form.recovery-form > label:nth-of-type(2) {
+  animation:mgRecoveryFormEnter .69s cubic-bezier(.18,.78,.22,1) .62s both;
+}
+.recovery-page #reset-reference form.recovery-form > label:nth-of-type(3) {
+  animation:mgRecoveryFormEnter .69s cubic-bezier(.18,.78,.22,1) .71s both;
+}
+.recovery-page #reset-reference form.recovery-form > .recovery-help {
+  animation:mgRecoverySoftEnter .65s cubic-bezier(.18,.78,.22,1) .67s both;
+}
+.recovery-page #reset-reference form.recovery-form > :is(.login-submit,.recovery-actions) {
+  animation:mgRecoverySoftEnter .73s cubic-bezier(.18,.78,.22,1) .80s both;
+}
+.recovery-page #reset-reference :is(.recovery-success-state,.recovery-dev-code,.login-error,.login-success) {
+  animation:mgRecoverySoftEnter .32s ease-out both;
+}
+/* Respetar preferencias del sistema y no esconder campos a quien desactiva el movimiento. */
+@media (prefers-reduced-motion:reduce) {
+  .recovery-page .recovery-visual :is(.login-kicker,h1,p,.recovery-steps-visual),
+  .recovery-page #reset-reference > :is(.login-heading,.recovery-progress),
+  .recovery-page #reset-reference form.recovery-form > :is(label,.recovery-help,.recovery-account-found,.login-submit,.recovery-actions),
+  .recovery-page #reset-reference :is(.recovery-success-state,.recovery-dev-code,.login-error,.login-success) {
+    animation:none !important;
+    opacity:1 !important;
+    transform:none !important;
+    filter:none !important;
+  }
+}
