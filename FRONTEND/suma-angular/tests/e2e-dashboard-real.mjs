@@ -60,8 +60,14 @@ try {
 
   await paso('Angular abre login',async()=>{
     await page.goto(base+'/login',{waitUntil:'domcontentloaded'});
-    await page.locator('input[name="identificadorAcceso"]').fill(usuario);
-    await page.locator('input[name="claveAcceso"]').fill(clave);
+    // El login habilita cada campo al recibir foco para evitar autocompletado visual.
+    // Reproducir primero el clic del usuario: Playwright no puede rellenar un campo readonly.
+    const campoUsuario=page.locator('input[name="identificadorAcceso"]');
+    const campoClave=page.locator('input[name="claveAcceso"]');
+    await campoUsuario.click();
+    await campoUsuario.fill(usuario);
+    await campoClave.click();
+    await campoClave.fill(clave);
     await page.locator('.mq-login-submit').click();
     await page.waitForURL('**/admin',{timeout:30000});
     await page.locator('.mg-current-topbar h1').waitFor({timeout:30000});
