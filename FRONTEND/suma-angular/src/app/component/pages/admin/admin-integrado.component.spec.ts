@@ -1580,17 +1580,24 @@ describe('AdminIntegradoComponent - pruebas funcionales del dashboard', () => {
     expect(component.error).toContain('no puede ser anterior');
   });
 
-  it('pide confirmación antes de guardar la asistencia de una reserva', () => {
+  it('pide confirmación en su ventana propia antes de registrar una asistencia', () => {
     const reserva = { id_reserva:42, estado:'Reservada', cliente:{nombres:'Socio',apellidos:'Demo'} };
     component.reservas=[reserva];
-    const confirmar=spyOn(window,'confirm').and.returnValues(false,true);
     const guardar=spyOn(component,'cambiarEstadoReserva');
 
-    component.confirmarAsistenciaReserva(reserva,'Asistio');
+    // Elegir un estado solo muestra el paso de confirmación; todavía no escribe en MySQL.
+    component.menuReservaActual=reserva;
+    component.menuReservaTipo='asistencia';
+    component.prepararAccionReserva('Asistio');
+    expect(component.menuReservaDecision).toBe('Asistio');
     expect(guardar).not.toHaveBeenCalled();
 
-    component.confirmarAsistenciaReserva(reserva,'NoAsistio');
-    expect(confirmar).toHaveBeenCalledTimes(2);
+    // Volver y elegir otra opción tampoco registra nada hasta confirmar.
+    component.menuReservaDecision=null;
+    component.prepararAccionReserva('NoAsistio');
+    expect(guardar).not.toHaveBeenCalled();
+
+    component.ejecutarAccionReserva(reserva);
     expect(guardar).toHaveBeenCalledOnceWith(42,'NoAsistio');
   });
 
