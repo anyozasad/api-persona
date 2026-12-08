@@ -24,10 +24,12 @@ RUN COMPOSER_ALLOW_SUPERUSER=1 composer dump-autoload --no-dev --optimize \
     && ln -sfn ../storage/app/public public/storage
 
 COPY deploy/apache-render.conf /etc/apache2/sites-available/000-default.conf
+COPY deploy/start-render.sh /usr/local/bin/start-mallqui-gym
+RUN chmod 755 /usr/local/bin/start-mallqui-gym
 
 ENV APP_ENV=production \
     APP_DEBUG=false \
     PORT=10000
 
 EXPOSE 10000
-CMD ["apache2-foreground"]
+CMD ["/usr/local/bin/start-mallqui-gym"]
