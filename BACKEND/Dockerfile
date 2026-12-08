@@ -2,7 +2,7 @@ FROM php:8.3-apache
 
 # Laravel 12 con MySQL: extensiones de PHP necesarias para el sistema Mallqui Gym.
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends git unzip libzip-dev libpng-dev libjpeg62-turbo-dev libfreetype6-dev libicu-dev libonig-dev libxml2-dev \
+    && apt-get install -y --no-install-recommends git unzip ca-certificates libzip-dev libpng-dev libjpeg62-turbo-dev libfreetype6-dev libicu-dev libonig-dev libxml2-dev \
     && docker-php-ext-configure gd --with-freetype --with-jpeg \
     && docker-php-ext-install -j$(nproc) pdo_mysql mbstring bcmath exif gd intl zip opcache \
     && a2enmod rewrite headers \
