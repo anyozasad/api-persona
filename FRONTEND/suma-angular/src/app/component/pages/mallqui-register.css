@@ -608,3 +608,75 @@
   }
   .register-page .register-panel::before{display:none !important;}
 }
+
+
+/* MALLQUI GYM / REGISTRO · ANIMACION DE ENTRADA PROFESIONAL · 2026-12-08 */
+/* Entrada escalonada: mantiene intactos el formulario, la fotografía y el flujo de registro. */
+@keyframes mgRegisterHeroEnter {
+  0% { opacity:0; transform:translate3d(-26px,13px,0); filter:blur(4px); }
+  65% { filter:blur(0); }
+  100% { opacity:1; transform:translate3d(0,0,0); filter:blur(0); }
+}
+@keyframes mgRegisterFormEnter {
+  from { opacity:0; transform:translate3d(18px,14px,0); }
+  to { opacity:1; transform:translate3d(0,0,0); }
+}
+@keyframes mgRegisterSoftEnter {
+  from { opacity:0; transform:translate3d(0,14px,0); }
+  to { opacity:1; transform:translate3d(0,0,0); }
+}
+
+/* Mensaje editorial a la izquierda. */
+.register-page .register-message .register-kicker {
+  animation:mgRegisterSoftEnter .65s cubic-bezier(.18,.78,.22,1) .07s both;
+}
+.register-page .register-message h1 {
+  animation:mgRegisterHeroEnter .94s cubic-bezier(.18,.82,.22,1) .22s both;
+}
+.register-page .register-message > p {
+  animation:mgRegisterSoftEnter .75s cubic-bezier(.18,.78,.22,1) .49s both;
+}
+.register-page .register-message-signature {
+  animation:mgRegisterSoftEnter .7s cubic-bezier(.18,.78,.22,1) .65s both;
+}
+
+/* Formulario: encabezado, campos en tres filas, opciones, acción y acceso. */
+.register-page #register-reference .register-heading {
+  animation:mgRegisterFormEnter .72s cubic-bezier(.18,.78,.22,1) .27s both;
+}
+.register-page #register-reference form > .register-row:nth-of-type(1) {
+  animation:mgRegisterFormEnter .68s cubic-bezier(.18,.78,.22,1) .41s both;
+}
+.register-page #register-reference form > .register-row:nth-of-type(2) {
+  animation:mgRegisterFormEnter .68s cubic-bezier(.18,.78,.22,1) .53s both;
+}
+.register-page #register-reference form > .register-row:nth-of-type(3) {
+  animation:mgRegisterFormEnter .68s cubic-bezier(.18,.78,.22,1) .65s both;
+}
+.register-page #register-reference .register-options {
+  animation:mgRegisterSoftEnter .63s cubic-bezier(.18,.78,.22,1) .74s both;
+}
+.register-page #register-reference .register-submit {
+  animation:mgRegisterSoftEnter .72s cubic-bezier(.18,.78,.22,1) .83s both;
+}
+.register-page #register-reference .register-login-link {
+  animation:mgRegisterSoftEnter .68s cubic-bezier(.18,.78,.22,1) .94s both;
+}
+/* Errores que aparecen después de enviar el formulario. */
+.register-page #register-reference :is(.register-error,.register-success) {
+  animation:mgRegisterSoftEnter .25s ease-out both;
+}
+@media (prefers-reduced-motion:reduce) {
+  .register-page .register-message :is(.register-kicker,h1,p,.register-message-signature),
+  .register-page #register-reference .register-heading,
+  .register-page #register-reference form > .register-row,
+  .register-page #register-reference .register-options,
+  .register-page #register-reference .register-submit,
+  .register-page #register-reference .register-login-link,
+  .register-page #register-reference :is(.register-error,.register-success) {
+    animation:none !important;
+    opacity:1 !important;
+    transform:none !important;
+    filter:none !important;
+  }
+}
