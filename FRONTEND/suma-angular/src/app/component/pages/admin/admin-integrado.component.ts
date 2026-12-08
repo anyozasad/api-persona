@@ -1917,10 +1917,10 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
               <thead><tr><th>ID</th><th>Cliente</th><th>Comprobante</th><th>Fecha</th><th>Método</th><th>Total</th><th>Estado</th></tr></thead>
               <tbody>
                 <tr *ngFor="let v of ventasBuscadas">
-                  <td>{{v.id_venta}}</td>
+                  <td>{{v.id_venta || v.id || '—'}}</td>
                   <td>{{nombreClienteVenta(v.cliente)}}</td>
-                  <td>{{v.tipo_comprobante}} {{v.numero_comprobante}}</td>
-                  <td>{{fecha(v.fecha_venta)}}</td>
+                  <td>{{v.numero_comprobante ? ((v.tipo_comprobante || 'Comprobante') + ' ' + v.numero_comprobante) : 'No registrado'}}</td>
+                  <td>{{fecha(v.fecha_venta || v.fecha)}}</td>
                   <td>{{v.metodo_pago}}</td>
                   <td><b>S/ {{v.total | number:'1.2-2'}}</b></td>
                   <td>{{v.estado || 'Registrado'}}</td>
@@ -3710,9 +3710,9 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   }
   get ventasBuscadas(): any[] {
     return this.buscarEnTabla(this.ventas, 'historialVentas', v => [
-      v?.id_venta, this.nombreClienteVenta(v?.cliente), v?.tipo_comprobante,
+      v?.id_venta || v?.id, this.nombreClienteVenta(v?.cliente), v?.tipo_comprobante,
       v?.numero_comprobante, v?.metodo_pago, v?.estado,
-      ...this.fechasDeBusqueda(v?.fecha_venta)
+      ...this.fechasDeBusqueda(v?.fecha_venta || v?.fecha)
     ]);
   }
   get kardexBuscado(): any[] {
