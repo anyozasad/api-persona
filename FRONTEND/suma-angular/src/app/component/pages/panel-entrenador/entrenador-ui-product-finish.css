@@ -1749,3 +1749,58 @@
   .trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
   .trainer-kpis > article { min-height: 0 !important; }
 }
+
+/* ENTRENADOR | LINEAS DISCRETAS SOCIOS Y BUSQUEDA | 2026-12-07
+   Líneas plomo discretas alrededor de tres indicadores y barra de búsqueda.
+   Únicamente Entrenador > Socios; sin rayas rojas ni cambios funcionales. */
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-members-page .trainer-members-overview > article {
+  position: relative !important;
+  overflow: hidden !important;
+  background: #f7f9fc !important;
+  border: 1px solid #bfcbd8 !important;
+  border-radius: 6px !important;
+  box-shadow: 0 2px 6px rgba(32,49,68,.035) !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-members-page .trainer-members-overview > article::after {
+  content: "" !important;
+  position: absolute !important;
+  display: block !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  height: 3px !important;
+  background: #8c9cae !important;
+  opacity: 1 !important;
+  box-shadow: none !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-members-page .trainer-directory-toolbar {
+  position: relative !important;
+  background: #f7f9fc !important;
+  border: 1px solid #bfcbd8 !important;
+  border-radius: 6px !important;
+  box-shadow: 0 2px 6px rgba(32,49,68,.025) !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-members-page .trainer-directory-toolbar::after {
+  content: "" !important;
+  position: absolute !important;
+  display: block !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  height: 2px !important;
+  background: #a3b1c0 !important;
+  opacity: 1 !important;
+  pointer-events: none !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-members-page .trainer-directory-tabs {
+  border: 1px solid #c0ccd9 !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-members-page .trainer-directory-search .trainer-search-box > input[type="search"] {
+  border: 1px solid #b8c6d4 !important;
+}
