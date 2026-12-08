@@ -1804,3 +1804,99 @@
 .trainer-members-page .trainer-directory-search .trainer-search-box > input[type="search"] {
   border: 1px solid #b8c6d4 !important;
 }
+
+/* ENTRENADOR | DIVISORES UNIFORMES EN TODOS LOS MODULOS | 2026-12-07
+   Líneas plomo discretas y consistentes: Inicio, Socios, Rutinas, Mis clases,
+   Asistencia. Solo estilos del componente Entrenador.
+   No se agregan líneas a los botones, etiquetas de estado ni al menú lateral. */
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page {
+  --trainer-panel-line: #9aabba;
+  --trainer-panel-border: #becbd7;
+}
+/* Secciones y tarjetas con línea visible en la base, sin crear pseudo-elementos
+   que podrían tapar contenido o alterar los controles de los formularios. */
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+:is(
+  .trainer-friendly-shortcuts,
+  .trainer-kpis > article,
+  .trainer-operations-grid > .trainer-card,
+  .trainer-compact-state > div,
+  .trainer-agenda-panel,
+  .trainer-priorities-panel,
+  .trainer-members-overview > article,
+  .trainer-directory-toolbar,
+  .trainer-forms-grid > .trainer-card,
+  .trainer-routine-summary > article,
+  .trainer-routine,
+  .trainer-classes-page .trainer-class-card,
+  .trainer-attendance-stats > article,
+  .trainer-attendance-filters,
+  .trainer-list-search,
+  .trainer-routine-toolbar,
+  .trainer-table-wrap,
+  .trainer-empty-state
+) {
+  border: 1px solid var(--trainer-panel-border) !important;
+  border-bottom: 3px solid var(--trainer-panel-line) !important;
+  border-radius: 7px !important;
+  box-shadow: 0 2px 7px rgba(34,51,68,.04) !important;
+}
+/* Paneles principales: conservar un borde fino exterior y separar claramente el contenido. */
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+:is(.trainer-members-page,.trainer-classes-page,.trainer-attendance-page) {
+  border: 1px solid #cbd6e0 !important;
+  border-radius: 8px !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+:is(
+  .trainer-members-page,
+  .trainer-classes-page,
+  .trainer-attendance-page,
+  .trainer-forms-grid > .trainer-card,
+  .trainer-operations-grid > .trainer-card
+) > .trainer-section-head {
+  border-bottom: 1px solid #a9b9c8 !important;
+}
+/* Buscadores y filtros con contornos suaves; no cambiar lógica ni posición del icono. */
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+:is(
+  .trainer-directory-tabs,
+  .trainer-directory-search .trainer-search-box,
+  .trainer-routine-tabs,
+  .trainer-list-search .trainer-search-box
+) {
+  border: 1px solid #bbc9d6 !important;
+  border-radius: 6px !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+:is(
+  .trainer-directory-search input[type="search"],
+  .trainer-list-search input[type="search"],
+  .trainer-attendance-filters input,
+  .trainer-attendance-filters select
+) {
+  border: 1px solid #b7c5d3 !important;
+}
+/* La línea entre filas ayuda a seguir cada registro sin cargar las celdas. */
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-table-wrap tbody td {
+  border-bottom: 1px solid #d6e0e8 !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-table-wrap thead th {
+  border-bottom: 2px solid #97a9ba !important;
+}
+/* Las cuatro tarjetas del Inicio recuperan un divisor discreto:
+   sustituye la raya decorativa oscura anterior por un borde del tema claro. */
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-kpis > article {
+  border-bottom: 3px solid var(--trainer-panel-line) !important;
+}
+/* Los resúmenes de Socios y Asistencia conservan una raya sutil uniforme. */
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-members-overview > article,
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-attendance-stats > article {
+  border-bottom: 3px solid var(--trainer-panel-line) !important;
+}
+/* Mantener limpio el diseño del encabezado con fotografía y el menú lateral. */
