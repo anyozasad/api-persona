@@ -1,0 +1,26 @@
+#!/bin/sh
+set -eu
+
+# Provision the schema only when the database credentials are complete.
+# Laravel tracks applied migrations in its migrations table; repeated boots
+# do not recreate migrated tables or delete records.
+if [ "${GYM_AUTO_MIGRATE:-false}" = "true" ]; then
+    if [ -z "${DB_HOST:-}" ] || [ -z "${DB_USERNAME:-}" ] || [ -z "${DB_PASSWORD:-}" ]; then
+        echo "[Mallqui Gym] Pending database credentials. Skipping migrations." >&2
+    else
+        echo "[Mallqui Gym] Starting non-destructive pending Laravel migrations."
+        if php artisan migrate --force --no-interaction; then
+            echo "[Mallqui Gym] Pending Laravel migrations completed."
+            # On a brand-new empty gym database, install the initial
+            # memberships and categories once. Do not seed an existing system.
+            if php artisan tinker --execute="exit((\\Illuminate\\Support\\Facades\\DB::table('membresias')->count() === 0 && \\Illuminate\\Support\\Facades\\DB::table('categorias')->count() === 0) ? 0 : 1);" >/dev/null 2>&1; then
+                echo "[Mallqui Gym] Empty catalog detected. Seeding initial data."
+                php artisan db:seed --force --no-interaction || echo "[Mallqui Gym] Database seeding failed; inspect logs." >&2
+            fi
+        else
+            echo "[Mallqui Gym] Database migrations failed. See the Render log. The web service will still start for diagnostics." >&2
+        fi
+    fi
+fi
+
+exec apache2-foreground
