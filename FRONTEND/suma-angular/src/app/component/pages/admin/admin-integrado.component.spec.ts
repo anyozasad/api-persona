@@ -1711,6 +1711,20 @@ describe('AdminIntegradoComponent - pruebas funcionales del dashboard', () => {
     expect(component.error).toContain('Abre Caja');
   });
 
+  it('historial de ventas permite encontrar registros antiguos por fecha y conserva datos reales', () => {
+    component.ventas=[
+      { id:11, fecha:'2026-12-07 18:00:00', tipo_comprobante:'Boleta',
+        numero_comprobante:null, metodo_pago:'Efectivo', total:49, estado:'Registrado' },
+      { id_venta:12, fecha_venta:'2026-12-08 18:00:00', tipo_comprobante:'Boleta',
+        numero_comprobante:'B001-00000012', metodo_pago:'Efectivo', total:58, estado:'Registrado' }
+    ];
+    component.busquedasTablas['historialVentas']='07/12/2026';
+    expect(component.ventasBuscadas).toEqual([component.ventas[0]]);
+    component.busquedasTablas['historialVentas']='B001-00000012';
+    expect(component.ventasBuscadas).toEqual([component.ventas[1]]);
+    expect(component.ventas[0].numero_comprobante).toBeNull();
+  });
+
   it('Ventas impide cobrar dos veces mientras MySQL registra la operación', () => {
     const pendiente = new Subject<any>();
     api.registrarVenta = jasmine.createSpy('registrarVenta').and.returnValue(pendiente.asObservable());
