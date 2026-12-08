@@ -1900,3 +1900,26 @@
   border-bottom: 3px solid var(--trainer-panel-line) !important;
 }
 /* Mantener limpio el diseño del encabezado con fotografía y el menú lateral. */
+
+/* ENTRENADOR | CONTRASTE AVISO ESTADO RUTINAS | 2026-12-07
+   Caja informativa en modo claro: texto y fondo de contraste coherente.
+   No altera las cifras ni la interacción de los filtros del gráfico. */
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-plans-breakdown .trainer-breakdown-foot {
+  background: #edf2f7 !important;
+  background-image: none !important;
+  color: #34495f !important;
+  -webkit-text-fill-color: #34495f !important;
+  border: 1px solid #cbd8e5 !important;
+  border-left: 3px solid #8498ab !important;
+  border-radius: 5px !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-plans-breakdown .trainer-breakdown-foot > span {
+  color: #52677f !important;
+  -webkit-text-fill-color: #52677f !important;
+  opacity: 1 !important;
+}
