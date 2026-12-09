@@ -22,7 +22,7 @@ interface ConfirmacionEntrenador {
   standalone: true,
   imports: [CommonModule, FormsModule],
   templateUrl: './entrenador-panel.component.html',
-  styleUrls: ['./entrenador-panel.component.css', './entrenador-experience-premium.css', './entrenador-ux-profesional.css', './entrenador-carbon-premium.css', './entrenador-ui-product-finish.css']
+  styleUrls: ['./entrenador-panel.component.css', './entrenador-experience-premium.css', './entrenador-ux-profesional.css', './entrenador-carbon-premium.css', './entrenador-ui-product-finish.css', './entrenador-mobile-topbar.css']
 })
 export class EntrenadorPanelComponent implements OnInit {
   seccion: 'resumen' | 'clientes' | 'rutinas' | 'clases' | 'reservas' = 'resumen';
