@@ -11,6 +11,7 @@ if [ "${GYM_AUTO_MIGRATE:-false}" = "true" ]; then
         echo "[Mallqui Gym] Starting non-destructive pending Laravel migrations."
         if php artisan migrate --force --no-interaction; then
             echo "[Mallqui Gym] Pending Laravel migrations completed."
+            php artisan admin:bootstrap-env --no-interaction || echo "[Mallqui Gym] Administrator bootstrap incomplete; check private settings." >&2
             # On a brand-new empty gym database, install the initial
             # memberships and categories once. Do not seed an existing system.
             if php artisan tinker --execute='exit((app("db")->table("membresias")->count() === 0 && app("db")->table("categorias")->count() === 0) ? 0 : 1);' >/dev/null 2>&1; then
