@@ -47,6 +47,7 @@ return Application::configure(basePath: dirname(__DIR__))
             $driverCode = (int) ($e->errorInfo[1] ?? 0);
             $esEsquema = in_array($sqlState, ['42S02', '42S22'], true)
                 || in_array($driverCode, [1146, 1054], true);
+            $esConexion = in_array($driverCode, [1044, 1045, 1049, 2002, 2003], true);
 
             // El frontend no debe mostrar "MySQL no pudo completar" para
             // cualquier causa. Informar un motivo seguro sin exponer SQL,
@@ -84,19 +85,21 @@ return Application::configure(basePath: dirname(__DIR__))
                 in_array($driverCode, [1205, 1213], true) =>
                     'MySQL estaba ocupado. Comprueba los registros antes de volver a intentar.',
                 in_array($driverCode, [1044, 1045, 1049, 2002, 2003], true) =>
-                    'Laravel no tiene conexión o permisos sobre la base MySQL configurada. Comprueba MySQL en XAMPP y BACKEND/.env.',
+                    'No se puede acceder a los datos en este momento. Contacta al administrador del gimnasio.',
                 default => 'MySQL rechazó esta operación. Revisa la configuración del módulo y el registro de Laravel.',
             };
 
             report($e);
 
             return response()->json([
-                'codigo' => $esRutina && ($esEsquema || in_array($driverCode, [1364, 1048], true))
-                    ? 'RUTINAS_ESQUEMA_LEGADO'
-                    : ($esEsquema ? 'ESQUEMA_MODULO_INCOMPLETO' : 'DB_OPERACION_FALLIDA'),
+                'codigo' => $esConexion
+                    ? 'DB_NO_DISPONIBLE'
+                    : ($esRutina && ($esEsquema || in_array($driverCode, [1364, 1048], true))
+                        ? 'RUTINAS_ESQUEMA_LEGADO'
+                        : ($esEsquema ? 'ESQUEMA_MODULO_INCOMPLETO' : 'DB_OPERACION_FALLIDA')),
                 'mensaje' => $mensaje,
                 'mysql_codigo' => $driverCode > 0 ? $driverCode : null,
                 'campo' => $campoIncompatible,
-            ], ($esEsquema || ($esRutina && in_array($driverCode, [1364, 1048], true))) ? 503 : 500);
+            ], ($esConexion || $esEsquema || ($esRutina && in_array($driverCode, [1364, 1048], true))) ? 503 : 500);
         });
     })->create();
