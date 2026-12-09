@@ -14,10 +14,21 @@ use Illuminate\Support\Facades\Route;
 $serveAngular = function () {
     $index = public_path('index.html');
 
+    // Vercel publishes the Angular frontend separately from the Render API.
+    // On Render, do not return HTTP 503 when the frontend assets are absent:
+    // direct visitors to the actual Vercel application, retaining deep links.
+    if (app()->environment('production') && !is_file($index)) {
+        $frontendUrl = rtrim((string) env('FRONTEND_URL', ''), '/');
+        if ($frontendUrl !== '' && filter_var($frontendUrl, FILTER_VALIDATE_URL)
+            && parse_url($frontendUrl, PHP_URL_SCHEME) === 'https') {
+            return redirect()->away($frontendUrl . request()->getRequestUri(), 302);
+        }
+    }
+
     abort_unless(
         file_exists($index),
         503,
-        'Frontend no compilado. Ejecuta: php artisan frontend:build'
+        'La interfaz web no está disponible en este servidor.'
     );
 
     $html = file_get_contents($index);
