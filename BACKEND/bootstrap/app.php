@@ -5,6 +5,7 @@ use App\Http\Middleware\JwtMiddleware;
 use App\Http\Middleware\RolMiddleware;
 use App\Http\Middleware\SyncGymSystemMirror;
 use App\Console\Commands\VerificarSprintsMallqui;
+use App\Console\Commands\ProvisionarAdminEntorno;
 use App\Console\Commands\ImportarFotosProductos;
 use App\Console\Commands\ReconciliarEsquemaRealMallqui;
 use App\Console\Commands\RepararMallquiLocal;
@@ -26,6 +27,7 @@ return Application::configure(basePath: dirname(__DIR__))
         ImportarFotosProductos::class,
         ReconciliarEsquemaRealMallqui::class,
         RepararMallquiLocal::class,
+        ProvisionarAdminEntorno::class,
     ])
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->appendToGroup('api', SyncGymSystemMirror::class);
