@@ -43,7 +43,7 @@ class AuthController extends Controller
             if ($faltantes !== []) {
                 return response()->json([
                     'codigo' => 'BD_REGISTRO_INCOMPLETA',
-                    'mensaje' => 'El registro de clientes aún no puede utilizar MySQL: hay tablas o columnas pendientes. Ejecuta el iniciador del proyecto con -Migrar después de crear el respaldo SQL.',
+                    'mensaje' => 'El registro de usuarios está temporalmente en mantenimiento. Comunícate con recepción si el problema continúa.',
                     'faltantes' => $faltantes,
                 ], 503);
             }
@@ -51,7 +51,7 @@ class AuthController extends Controller
             Log::error('Registro público sin conexión con MySQL.', ['error' => $e->getMessage()]);
             return response()->json([
                 'codigo' => 'BD_REGISTRO_NO_DISPONIBLE',
-                'mensaje' => 'No hay conexión con MySQL. Enciende MySQL en XAMPP y verifica DB_DATABASE en BACKEND/.env.',
+                'mensaje' => 'No se puede completar el registro en este momento. Intenta nuevamente o comunícate con recepción.',
             ], 503);
         }
 
