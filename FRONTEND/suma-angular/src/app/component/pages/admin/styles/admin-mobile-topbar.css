@@ -129,3 +129,35 @@
   .admin-shell.admin-home-redesign > .mg-current-topbar{padding-inline:6px!important;column-gap:4px!important;}
   .admin-shell.admin-home-redesign .mg-top-greeting h1{font-size:13px!important;}
 }
+
+/* El panel inicial conserva su imagen y libera espacio para los indicadores. */
+.admin-shell.admin-home-redesign .mg-efsrt-dashboard > .mg-efsrt-hero{
+  box-sizing:border-box!important;
+  min-height:112px!important;
+  height:auto!important;
+  padding:14px 22px!important;
+  gap:10px!important;
+}
+.admin-shell.admin-home-redesign .mg-efsrt-dashboard > .mg-efsrt-hero > div:first-child{
+  flex:1 1 300px!important;
+  min-width:0!important;
+}
+.admin-shell.admin-home-redesign .mg-efsrt-dashboard > .mg-efsrt-hero h2{
+  margin:4px 0 5px!important;
+  font-size:clamp(23px,2.2vw,30px)!important;
+  line-height:1.12!important;
+}
+.admin-shell.admin-home-redesign .mg-efsrt-dashboard > .mg-efsrt-hero p{
+  font-size:13px!important;
+  line-height:1.4!important;
+  margin:0!important;
+}
+@media(max-width:700px){
+  .admin-shell.admin-home-redesign .mg-efsrt-dashboard > .mg-efsrt-hero{
+    padding:14px 12px!important;
+    min-height:0!important;
+  }
+  .admin-shell.admin-home-redesign .mg-efsrt-dashboard > .mg-efsrt-hero > div:first-child{
+    flex:1 1 100%!important;
+  }
+}

@@ -1397,12 +1397,13 @@ describe('AdminIntegradoComponent - pruebas funcionales del dashboard', () => {
     component.actualizandoDatos=true;
     expect(component.estadoConexionDashboard).toBe('Comprobando conexión');
     component.actualizandoDatos=false;
-    expect(component.estadoConexionDashboard).toBe('Laravel no responde');
-    expect(component.mensajeSincronizacion).toContain('php artisan serve');
+    expect(component.estadoConexionDashboard).toBe('Estado del servicio pendiente');
+    expect(component.mensajeSincronizacion).toContain('No se recibió el estado del servicio a tiempo');
+    expect(component.mensajeSincronizacion).not.toContain('127.0.0.1');
 
     component.estadoOperativoDashboard={api:true,database:false,operativo:false,faltantes:[]};
     expect(component.estadoConexionDashboard).toBe('MySQL sin conexión');
-    expect(component.mensajeSincronizacion).toContain('XAMPP');
+    expect(component.mensajeSincronizacion).toContain('no pudo acceder a la base de datos');
 
     component.estadoOperativoDashboard={api:true,database:true,operativo:false,
       base_datos:'gym_system',faltantes:['reservas','productos.foto']};
