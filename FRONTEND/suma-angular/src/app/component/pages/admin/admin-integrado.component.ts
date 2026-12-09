@@ -5523,7 +5523,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   /** Estado verdadero de la instalación; no confunde fallos de módulos con MySQL desconectado. */
   get estadoConexionDashboard(): string {
     if (this.actualizandoDatos && !this.estadoOperativoDashboard) return 'Comprobando conexión';
-    if (!this.estadoOperativoDashboard?.api) return 'Laravel no responde';
+    if (!this.estadoOperativoDashboard?.api) return 'Estado del servicio pendiente';
     if (!this.estadoOperativoDashboard?.database) return 'MySQL sin conexión';
     if (!this.estadoOperativoDashboard?.operativo) return this.soloDatosLegacyPendientes ? 'Datos por sincronizar' : 'Esquema MySQL incompleto';
     if (this.dashboardError || !this.dashboard) return 'Indicadores no disponibles';
@@ -5535,8 +5535,8 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     const estado=this.estadoOperativoDashboard;
     const faltantes=Array.isArray(estado?.faltantes) ? estado.faltantes : [];
     if (this.actualizandoDatos && !estado) return 'Consultando Laravel y MySQL. No se muestran cifras hasta recibir respuesta.';
-    if (!estado?.api) return 'No hay respuesta válida de Laravel. Comprueba que php artisan serve esté iniciado en 127.0.0.1:8000 y vuelve a cargar la página.';
-    if (!estado?.database) return 'Laravel responde, pero MySQL no. Enciende MySQL en XAMPP y revisa BACKEND/.env y el puerto 3306; conserva tus registros.';
+    if (!estado?.api) return 'No se recibió el estado del servicio a tiempo. Pulsa Actualizar para volver a consultar.';
+    if (!estado?.database) return 'El servicio responde, pero no pudo acceder a la base de datos. Pulsa Actualizar para volver a consultar.';
     if (!estado?.operativo) {
       if(this.soloDatosLegacyPendientes){
         return 'MySQL funciona; hay identificadores o fechas antiguos de caja y ventas pendientes de sincronizar. Puedes corregirlos con respaldo previo.';
@@ -5569,7 +5569,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     // una vez que se completan todas las consultas.
     const seguro=(nombre:string, observable:any, fallback:any)=>
       observable.pipe(
-        timeout(12000),
+        timeout(90000),
         tap((valor:any)=>{
           if(nombre==='dashboard'){
             this.dashboard=valor || null;
@@ -6461,7 +6461,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
 
   cargarDashboard(alFinalizar?: () => void):void {
     if(!this.dashboard)this.dashboardCargando=true;
-    this.api.dashboard().pipe(timeout(12000)).subscribe({
+    this.api.dashboard().pipe(timeout(90000)).subscribe({
       next:r=>{
         this.dashboard=r;
         this.dashboardCargando=false;
@@ -6528,7 +6528,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   cargarPagos(){
     this.pagosCargando=true;
     this.pagosError='';
-    this.api.pagos().pipe(timeout(12000)).subscribe({
+    this.api.pagos().pipe(timeout(60000)).subscribe({
       next:r=>{
         this.pagosCargando=false;
         if(!Array.isArray(r)){
@@ -6596,7 +6596,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   cargarReservas(){
     this.reservasCargando=true;
     this.reservasError='';
-    this.api.reservas().pipe(timeout(12000)).subscribe({
+    this.api.reservas().pipe(timeout(60000)).subscribe({
       next:r=>{
         this.reservas=Array.isArray(r)?r:[];
         this.reservasCargando=false;
