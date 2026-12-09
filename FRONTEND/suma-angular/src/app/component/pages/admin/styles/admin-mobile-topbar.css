@@ -1,0 +1,116 @@
+/* Mallqui Gym: cabecera de ADMIN en pantallas táctiles.
+   No modifica botones, eventos o módulos. */
+@media (max-width:700px){
+  .admin-shell.admin-home-redesign{
+    --mg-topbar:113px!important;
+    max-width:100%!important;
+    overflow-x:clip!important;
+  }
+  .admin-shell.admin-home-redesign > .mg-current-topbar{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) auto!important;
+    grid-template-rows:44px 38px!important;
+    align-items:center!important;
+    align-content:center!important;
+    column-gap:8px!important;
+    row-gap:6px!important;
+    width:100%!important;
+    height:113px!important;
+    min-height:113px!important;
+    max-height:113px!important;
+    padding:8px 10px!important;
+    overflow:visible!important;
+  }
+  .admin-shell.admin-home-redesign .mg-mantis-identity{
+    grid-column:1!important;
+    grid-row:1!important;
+    min-width:0!important;
+    display:flex!important;
+    align-items:center!important;
+    gap:8px!important;
+    margin:0!important;
+  }
+  .admin-shell.admin-home-redesign .mg-top-greeting{
+    min-width:0!important;
+    max-width:100%!important;
+  }
+  .admin-shell.admin-home-redesign .mg-top-greeting h1{
+    font-size:clamp(14px,4vw,18px)!important;
+    white-space:nowrap!important;
+    overflow:hidden!important;
+    text-overflow:ellipsis!important;
+    margin:0!important;
+  }
+  .admin-shell.admin-home-redesign .mg-top-greeting span{
+    display:block!important;
+    font-size:10px!important;
+    white-space:nowrap!important;
+    overflow:hidden!important;
+    text-overflow:ellipsis!important;
+  }
+  .admin-shell.admin-home-redesign .mg-mantis-top-actions{
+    grid-column:2!important;
+    grid-row:1!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:flex-end!important;
+    flex-wrap:nowrap!important;
+    gap:3px!important;
+    min-width:0!important;
+    margin:0!important;
+  }
+  .admin-shell.admin-home-redesign .mg-mantis-identity .mg-mantis-nav-toggle,
+  .admin-shell.admin-home-redesign .mg-mantis-top-actions > :is(button.mg-mantis-icon-button,button.mg-mantis-profile-button){
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    flex:0 0 34px!important;
+    width:34px!important;
+    height:34px!important;
+    min-height:34px!important;
+    max-height:34px!important;
+    padding:0!important;
+    margin:0!important;
+    border-radius:4px!important;
+    box-shadow:none!important;
+  }
+  .admin-shell.admin-home-redesign .mg-mantis-search-wrap{
+    grid-column:1/-1!important;
+    grid-row:2!important;
+    width:100%!important;
+    min-width:0!important;
+    margin:0!important;
+  }
+  .admin-shell.admin-home-redesign .mg-mantis-search-wrap>.admin-wix-search{
+    display:flex!important;
+    width:100%!important;
+    height:38px!important;
+    min-height:38px!important;
+    margin:0!important;
+    padding:0 12px!important;
+    border-radius:4px!important;
+  }
+  .admin-shell.admin-home-redesign .mg-mantis-search-wrap input{
+    width:100%!important;
+    min-width:0!important;
+    font-size:12px!important;
+    border-radius:0!important;
+  }
+  .admin-shell.admin-home-redesign .mg-mantis-search-wrap kbd{
+    display:none!important;
+  }
+  .admin-shell.admin-home-redesign .mg-current-content,
+  .admin-shell.admin-home-redesign .mg-current-workspace{
+    min-width:0!important;
+    max-width:100%!important;
+  }
+  .admin-shell.admin-home-redesign :is(.mg-mantis-dropdown,.mg-mantis-search-results){
+    max-width:calc(100vw - 24px)!important;
+  }
+}
+@media (max-width:375px){
+  .admin-shell.admin-home-redesign .mg-mantis-top-actions{gap:2px!important}
+  .admin-shell.admin-home-redesign .mg-mantis-top-actions > :is(button.mg-mantis-icon-button,button.mg-mantis-profile-button){
+    flex-basis:31px!important;width:31px!important;height:31px!important;min-height:31px!important;
+  }
+}
