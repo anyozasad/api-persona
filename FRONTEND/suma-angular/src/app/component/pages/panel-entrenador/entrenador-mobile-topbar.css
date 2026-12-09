@@ -96,7 +96,7 @@
   }
   .trainer-page .trainer-sidebar .trainer-menu button{
     flex:0 0 auto!important;
-    min-height:42px!important;
+    min-height:44px!important;
     border-radius:4px!important;
     white-space:nowrap!important;
     margin:0!important;
@@ -104,6 +104,17 @@
   }
 }
 @media(max-width:360px){
-  .trainer-page .trainer-topbar .trainer-toolbar{grid-template-columns:minmax(0,1fr) 40px!important;}
-  .trainer-page .trainer-topbar .trainer-top-exit{width:40px!important;height:42px!important;min-height:42px!important}
+  .trainer-page .trainer-topbar .trainer-toolbar{grid-template-columns:minmax(0,1fr) 44px!important;}
+  .trainer-page .trainer-topbar .trainer-top-exit{width:44px!important;height:44px!important;min-height:44px!important}
+}
+
+/* Controles cómodos y contenedores ajustados al ancho del teléfono. */
+@media(max-width:700px){
+  .trainer-page .trainer-content,
+  .trainer-page .trainer-topbar,
+  .trainer-page .trainer-topbar .trainer-toolbar{box-sizing:border-box!important;}
+  .trainer-page .trainer-topbar .trainer-toolbar .trainer-refresh{font-size:14px!important;gap:8px!important;}
+  .trainer-page .trainer-topbar .trainer-toolbar .trainer-top-exit svg{width:22px!important;height:22px!important;flex-shrink:0!important;}
+  .trainer-page .trainer-sidebar .trainer-menu button{min-height:44px!important;}
+  .trainer-page .trainer-table-wrap{min-width:0!important;max-width:100%!important;overflow-x:auto!important;}
 }
