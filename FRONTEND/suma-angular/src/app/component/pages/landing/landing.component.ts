@@ -8,7 +8,7 @@ import { GymApiService } from '../../../core/services/gym-api.service';
   selector: 'app-landing',
   standalone: true,
   imports: [CommonModule, RouterLink, FormsModule],
-  styleUrls: ['../mallqui-landing.css'],
+  styleUrls: ['../mallqui-landing.css', '../mallqui-landing-mobile.css'],
   template: `
     <div class="mq-public-home">
       <svg class="mq-photo-filters" aria-hidden="true" focusable="false">
@@ -29,7 +29,15 @@ import { GymApiService } from '../../../core/services/gym-api.service';
       </svg>
       <header class="mq-topbar">
         <div class="mq-shell mq-nav">
-          <nav class="mq-menu" aria-label="Navegación principal">
+          <a class="mq-mobile-brand" href="#inicio" (click)="irA('inicio', $event); menuMovilAbierto = false" aria-label="Mallqui Gym, ir al inicio">MALLQUI <b>GYM</b></a>
+          <button type="button" class="mq-mobile-toggle"
+            (click)="menuMovilAbierto = !menuMovilAbierto"
+            [attr.aria-expanded]="menuMovilAbierto"
+            aria-controls="mq-mobile-navigation"
+            [attr.aria-label]="menuMovilAbierto ? 'Cerrar menú' : 'Abrir menú'">
+            <span></span><span></span><span></span>
+          </button>
+          <nav id="mq-mobile-navigation" class="mq-menu" [class.mq-menu-open]="menuMovilAbierto" (click)="menuMovilAbierto = false" aria-label="Navegación principal">
             <a href="#inicio" (click)="irA('inicio', $event)">INICIO</a>
             <a href="#entrenamiento" (click)="irA('entrenamiento', $event)">ENTRENAMIENTO</a>
             <a href="#entrenador" (click)="irA('entrenador', $event)">SOBRE MÍ</a>
@@ -314,6 +322,7 @@ import { GymApiService } from '../../../core/services/gym-api.service';
   `
 })
 export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
+  menuMovilAbierto = false;
   gymInfo: any = {};
   toast = '';
   heroIndex = 0;
