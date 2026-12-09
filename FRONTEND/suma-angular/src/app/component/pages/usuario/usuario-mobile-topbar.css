@@ -1,0 +1,101 @@
+/* Mallqui Gym: interfaz del socio, cabecera táctil compacta.
+   Conserva los botones inferiores y todas las acciones de cuenta. */
+@media(max-width:700px){
+  .member-page .member-topbar.mallqui-apex-header{
+    position:sticky!important;
+    top:0!important;
+    width:100%!important;
+    height:64px!important;
+    min-height:64px!important;
+    max-height:64px!important;
+    padding:0!important;
+    background:#14171c!important;
+    z-index:100!important;
+  }
+  .member-page .mallqui-apex-nav{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) auto!important;
+    align-items:center!important;
+    gap:8px!important;
+    width:100%!important;
+    height:64px!important;
+    min-height:64px!important;
+    max-height:64px!important;
+    padding:0 12px!important;
+    margin:0!important;
+  }
+  .member-page .mallqui-apex-brand{
+    min-width:0!important;
+    max-width:100%!important;
+    padding:0!important;
+    gap:7px!important;
+    overflow:hidden!important;
+  }
+  .member-page .mallqui-apex-brand img{
+    width:34px!important;
+    height:34px!important;
+    flex:0 0 34px!important;
+  }
+  .member-page .mallqui-apex-brand span{
+    display:flex!important;
+    min-width:0!important;
+    flex-direction:column!important;
+  }
+  .member-page .mallqui-apex-brand b{
+    font-size:clamp(13px,4vw,17px)!important;
+    white-space:nowrap!important;
+    letter-spacing:0!important;
+  }
+  .member-page .mallqui-apex-brand small{
+    display:none!important;
+  }
+  .member-page .mallqui-apex-menu{
+    display:none!important;
+  }
+  .member-page .mallqui-apex-user{
+    display:flex!important;
+    grid-column:2!important;
+    grid-row:1!important;
+    align-items:center!important;
+    gap:5px!important;
+    margin-left:auto!important;
+    min-width:0!important;
+    flex-wrap:nowrap!important;
+  }
+  .member-page .mallqui-apex-bell,
+  .member-page .mallqui-apex-profile,
+  .member-page .mallqui-apex-logout{
+    display:grid!important;
+    place-items:center!important;
+    width:36px!important;
+    height:36px!important;
+    min-width:36px!important;
+    min-height:36px!important;
+    max-width:36px!important;
+    padding:0!important;
+    margin:0!important;
+    border-radius:4px!important;
+    box-shadow:none!important;
+  }
+  .member-page .mallqui-apex-profile>div{display:none!important}
+  .member-page .mallqui-apex-profile>span{
+    display:grid!important;
+    place-items:center!important;
+    width:27px!important;
+    height:27px!important;
+    min-width:27px!important;
+    border-radius:4px!important;
+    font-size:13px!important;
+  }
+  .member-page .mallqui-apex-bell svg,
+  .member-page .mallqui-apex-logout svg{
+    width:19px!important;
+    height:19px!important;
+  }
+}
+@media(max-width:360px){
+  .member-page .mallqui-apex-nav{padding:0 8px!important;gap:4px!important}
+  .member-page .mallqui-apex-user{gap:3px!important}
+  .member-page .mallqui-apex-brand img{width:29px!important;height:29px!important;flex-basis:29px!important}
+  .member-page .mallqui-apex-brand b{font-size:12px!important}
+}
