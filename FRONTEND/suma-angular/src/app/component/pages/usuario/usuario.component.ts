@@ -34,7 +34,6 @@ import {
 
           <nav class="mallqui-apex-menu" aria-label="Navegación principal">
             <button type="button" [class.active]="moduloActivo==='inicio'" (click)="abrirModulo('inicio')">Inicio</button>
-            <button type="button" [class.active]="moduloActivo==='casa'" (click)="abrirModulo('casa')">Entrenar</button>
             <button type="button" [class.active]="moduloActivo==='rutinas'" (click)="abrirModulo('rutinas')">Mis rutinas</button>
             <button type="button" [class.active]="moduloActivo==='clases' || moduloActivo==='reservas' || moduloActivo==='calendario'" (click)="abrirModulo('clases')">Clases</button>
             <button type="button" [class.active]="moduloActivo==='pagos'" (click)="abrirModulo('pagos')">Membresía</button>
@@ -101,7 +100,6 @@ import {
               <button type="button" [class.active]="moduloActivo==='bienestar'" [attr.aria-current]="moduloActivo==='bienestar' ? 'page' : null" (click)="abrirModulo('bienestar')"><i>♡</i><span>Bienestar</span></button>
               <button type="button" [class.active]="moduloActivo==='calendario'" [attr.aria-current]="moduloActivo==='calendario' ? 'page' : null" (click)="abrirModulo('calendario')"><i>◫</i><span>Calendario</span></button>
               <button type="button" [class.active]="moduloActivo==='asistencias'" [attr.aria-current]="moduloActivo==='asistencias' ? 'page' : null" (click)="abrirModulo('asistencias')"><i>✓</i><span>Asistencias</span></button>
-              <button type="button" [class.active]="moduloActivo==='club'" [attr.aria-current]="moduloActivo==='club' ? 'page' : null" (click)="abrirModulo('club')"><i>★</i><span>Credencial</span></button>
               <button type="button" [class.active]="moduloActivo==='soporte'" [attr.aria-current]="moduloActivo==='soporte' ? 'page' : null" (click)="abrirModulo('soporte')"><i>?</i><span>Ayuda</span></button>
             </div>
           </details>
@@ -1077,7 +1075,7 @@ import {
           <details class="mg-train-more" *ngIf="membresiaActual && !sesionCasaActiva && !sesionCasaTerminada">
             <summary>Servicios adicionales de mi cuenta <span aria-hidden="true">⌄</span></summary>
             <nav class="mg-training-quicklinks" aria-label="Herramientas de acceso al gimnasio">
-            <button type="button" (click)="abrirModulo('club')">Credencial de acceso <span aria-hidden="true">→</span></button>
+            <button type="button" (click)="abrirModulo('rutinas')">Indicaciones del entrenador <span aria-hidden="true">→</span></button>
             <button type="button" (click)="abrirModulo('asistencias')">Mis asistencias <span aria-hidden="true">→</span></button>
             <button type="button" *ngIf="ultimoPagoCompletado"
                     (click)="comprobante(ultimoPagoCompletado)">Último comprobante <span aria-hidden="true">→</span></button>
@@ -1372,7 +1370,7 @@ import {
               <h2>{{tituloEstadoPlanCliente}}</h2>
               <p>{{detalleEstadoPlanCliente}}</p>
               <div class="mg-focus-routine-actions">
-                <button *ngIf="estadoPlanCliente==='listo'" type="button" class="mg-focus-primary" (click)="abrirModulo('casa')">Comenzar entrenamiento <span aria-hidden="true">→</span></button>
+                <button *ngIf="estadoPlanCliente==='listo'" type="button" class="mg-focus-primary" (click)="abrirModulo('clases')">Ver clases con mi entrenador <span aria-hidden="true">→</span></button>
                 <button *ngIf="estadoPlanCliente==='pendiente' || estadoPlanCliente==='publicado'" type="button" class="mg-focus-primary" (click)="abrirModulo('soporte')">Ver respuesta del gimnasio <span aria-hidden="true">→</span></button>
                 <button *ngIf="estadoPlanCliente==='nuevo' || estadoPlanCliente==='historial'" type="button"
                   class="mg-focus-primary" [disabled]="procesandoSolicitudRutina" (click)="prepararNuevaRutinaCliente()">
@@ -1413,7 +1411,7 @@ import {
                   </div>
                 </div>
                 <p *ngIf="!r.detalles?.length" class="mg-routine-missing">Este plan todavía no tiene ejercicios. Consulta con el entrenador antes de iniciar.</p>
-                <button *ngIf="tieneRutinaAsignadaGym && r.id_rutina===rutinaActual?.id_rutina" type="button" class="mg-routine-card-start" (click)="abrirModulo('casa')">Entrenar con este plan <span aria-hidden="true">→</span></button>
+                <p *ngIf="tieneRutinaAsignadaGym && r.id_rutina===rutinaActual?.id_rutina" class="mg-routine-missing">El entrenador te indicará cómo realizar este plan cuando asistas al gimnasio.</p>
               </article>
             </div>
 
@@ -1698,7 +1696,7 @@ import {
 
         <section *ngIf="moduloActivo==='asistencias'" class="member-module mg-attendance-page member-enter-up">
           <div class="member-module-hero hero-photo hero-photo-asistencias">
-            <div><span>CONTROL DE ACCESO · MALLQUI GYM</span><h1>Mis asistencias</h1><p>Tu credencial de ingreso, estado de acceso e historial de visitas en un solo lugar.</p></div>
+            <div><span>SEGUIMIENTO · MALLQUI GYM</span><h1>Mis asistencias</h1><p>Consulta las visitas registradas por el personal del gimnasio y las indicaciones de tu entrenador.</p></div>
             <button type="button" class="module-refresh-btn" (click)="sincronizarDatosCliente()" [disabled]="actualizandoModulo">
               {{actualizandoModulo ? 'Actualizando...' : '↻ Actualizar'}}
             </button>
@@ -1707,44 +1705,24 @@ import {
 
           <section class="attendance-access-panel">
             <div class="attendance-access-copy">
-              <span>CONTROL DE ACCESO · MALLQUI GYM</span>
-              <h2>{{asistenciaAbierta ? 'Actualmente estás dentro del gimnasio' : 'Registra tu ingreso en recepción'}}</h2>
-              <p *ngIf="!asistenciaAbierta">
-                Muestra tu credencial digital en recepción. Al escanear tu código, el sistema registra automáticamente tu entrada.
-              </p>
-              <p *ngIf="asistenciaAbierta">
-                Tu ingreso está abierto desde {{fecha(asistenciaAbierta.fecha_hora_entrada)}}. Cuando salgas, vuelve a mostrar la misma credencial para registrar la salida.
-              </p>
-
+              <span>ATENCIÓN EN EL GIMNASIO · MALLQUI GYM</span>
+              <h2>Tu entrenador te dará las indicaciones al llegar</h2>
+              <p>Cuando asistas al gimnasio, el entrenador te orientará sobre tus clases, ejercicios y rutina asignada. La asistencia la registra el personal; no tienes que mostrar un código de barras ni iniciar una sesión por tu cuenta.</p>
               <div class="attendance-access-actions">
-                <button type="button" class="attendance-access-primary" (click)="abrirModulo('club')">
-                  <span>▥</span>
-                  <div>
-                    <b>{{asistenciaAbierta ? 'Mostrar credencial para salir' : 'Mostrar credencial para ingresar'}}</b>
-                    <small>El código se valida en recepción</small>
-                  </div>
+                <button type="button" class="attendance-access-primary" (click)="abrirModulo('rutinas')">
+                  <span>✓</span>
+                  <div><b>Ver las indicaciones de mi entrenador</b><small>Consultar ejercicios y rutinas asignadas</small></div>
                   <em>→</em>
                 </button>
-
-                <button type="button" class="attendance-access-secondary"
-                        (click)="sincronizarDatosCliente()"
-                        [disabled]="actualizandoModulo">
-                  {{actualizandoModulo ? 'Actualizando...' : '↻ Ya escanearon mi código'}}
-                </button>
-
-                <button *ngIf="asistenciaAbierta"
-                        type="button"
-                        class="attendance-access-secondary"
-                        (click)="abrirModulo('casa')">
-                  Entrenar ahora
+                <button type="button" class="attendance-access-secondary" (click)="sincronizarDatosCliente()" [disabled]="actualizandoModulo">
+                  {{actualizandoModulo ? 'Actualizando...' : '↻ Actualizar mis asistencias'}}
                 </button>
               </div>
             </div>
-
-            <div class="attendance-access-status" [class.inside]="!!asistenciaAbierta" [class.blocked]="!membresiaActual">
-              <small>ESTADO DE ACCESO</small>
-              <strong>{{!membresiaActual ? 'SIN MEMBRESÍA' : (asistenciaAbierta ? 'DENTRO' : 'LISTO PARA INGRESAR')}}</strong>
-              <span>{{!membresiaActual ? 'Activa una membresía para registrar ingreso.' : (asistenciaAbierta ? 'Entrada registrada correctamente.' : 'Credencial habilitada para recepción.')}}</span>
+            <div class="attendance-access-status" [class.inside]="!!asistenciaAbierta">
+              <small>INFORMACIÓN DE TU CUENTA</small>
+              <strong>{{rutinasActivasCliente.length ? 'RUTINA ASIGNADA' : 'PENDIENTE DE INDICACIONES'}}</strong>
+              <span>{{rutinasActivasCliente.length ? 'Tu plan está disponible para consulta. Sigue las indicaciones presenciales del entrenador.' : 'Consulta con tu entrenador cuando llegues al gimnasio.'}}</span>
               <div>
                 <b>{{nombreMembresiaVisible(membresiaActual)}}</b>
                 <small *ngIf="membresiaActual">{{diasRestantesMembresia}} días restantes</small>
@@ -1752,20 +1730,20 @@ import {
             </div>
           </section>
 
-          <details class="attendance-how-it-works">
+                    <details class="attendance-how-it-works">
             <summary class="attendance-how-title">
-              <span>CÓMO FUNCIONA</span>
-              <h2>Cómo registrar mi entrada y salida <span aria-hidden="true">⌄</span></h2>
+              <span>ASÍ FUNCIONA</span>
+              <h2>Atención y entrenamiento en el gimnasio <span aria-hidden="true">⌄</span></h2>
             </summary>
             <div class="attendance-how-grid">
-              <article><span>1</span><div><b>Abre tu credencial</b><p>Desde esta pantalla puedes mostrar tu código de socio.</p></div></article>
-              <article><span>2</span><div><b>Escanea en recepción</b><p>El personal valida tu membresía y registra la entrada.</p></div></article>
-              <article><span>3</span><div><b>Entrena en el gimnasio</b><p>Tu estado cambia a “Dentro” mientras permanezca abierto el ingreso.</p></div></article>
-              <article><span>4</span><div><b>Registra la salida</b><p>Al volver a escanear la credencial, el sistema cierra la visita.</p></div></article>
+              <article><span>1</span><div><b>Llega al gimnasio</b><p>Comunica tu nombre al personal que te atiende.</p></div></article>
+              <article><span>2</span><div><b>Habla con tu entrenador</b><p>Él te indica la clase y los ejercicios que te corresponden.</p></div></article>
+              <article><span>3</span><div><b>Entrena con indicaciones</b><p>Sigue la rutina y las correcciones del entrenador.</p></div></article>
+              <article><span>4</span><div><b>Consulta tu asistencia</b><p>El personal registra tu visita y tú puedes verla aquí.</p></div></article>
             </div>
           </details>
 
-          <section class="client-rf-summary" *ngIf="asistencias.length" aria-label="Resumen de visitas registradas">
+                    <section class="client-rf-summary" *ngIf="asistencias.length" aria-label="Resumen de visitas registradas">
             <article><small>ESTE MES</small><b>{{asistenciasMesActual}}</b><span>Visitas registradas</span></article>
             <article><small>TOTAL</small><b>{{asistencias.length}}</b><span>Historial completo</span></article>
             <article><small>ESTADO ACTUAL</small><b>{{asistenciaAbierta ? 'Dentro' : 'Fuera'}}</b><span>{{asistenciaAbierta ? 'Ingreso abierto' : 'Sin ingreso abierto'}}</span></article>
@@ -1786,9 +1764,9 @@ import {
 
             <article class="member-empty-card member-empty-guided" *ngIf="!asistencias.length">
               <span>✓</span><h3>Tu historial empieza desde cero</h3>
-              <p>Tu primera visita aparecerá aquí después de que el personal escanee tu credencial en recepción.</p>
+              <p>Tu primera visita aparecerá aquí cuando el personal del gimnasio registre tu asistencia.</p>
               <div class="empty-actions">
-                <button type="button" class="empty-primary" (click)="abrirModulo('club')">Mostrar mi credencial</button>
+                <button type="button" class="empty-primary" (click)="abrirModulo('rutinas')">Ver mi rutina</button>
                 <button type="button" class="empty-secondary" (click)="sincronizarDatosCliente()">Actualizar historial</button>
               </div>
             </article>
@@ -2048,7 +2026,7 @@ import {
                   <small class="receipt-tax-note">{{ultimaBoleta.nota_tributaria}}</small>
                   <div class="receipt-actions">
                     <button type="button" class="member-form-submit" (click)="imprimirBoleta(ultimaBoleta)">Imprimir / guardar PDF</button>
-                    <button type="button" class="member-form-submit receipt-access-button" (click)="abrirModulo('club')">Ver credencial de acceso</button>
+                    <button type="button" class="member-form-submit receipt-access-button" (click)="abrirModulo('rutinas')">Ver indicaciones del entrenador</button>
                   </div>
                 </div>
               </form>
@@ -2246,7 +2224,7 @@ import {
           </details>
         </section>
         <app-cliente-experiencia
-          *ngIf="moduloActivo==='progreso' || moduloActivo==='calendario' || moduloActivo==='club' || moduloActivo==='avisos' || moduloActivo==='soporte'"
+          *ngIf="moduloActivo==='progreso' || moduloActivo==='calendario' || moduloActivo==='avisos' || moduloActivo==='soporte'"
           [modulo]="moduloActivo"
           [gymInfo]="gymInfo"
           (notificacionesCambio)="avisosNoLeidos=$event"
@@ -2286,10 +2264,10 @@ import {
 
       <nav class="member-mobile-bottom-nav" aria-label="Navegación móvil">
         <button type="button" [class.active]="moduloActivo==='inicio'" (click)="abrirModulo('inicio')"><i>⌂</i><span>Inicio</span></button>
-        <button type="button" [class.active]="moduloActivo==='casa' || moduloActivo==='rutinas'" (click)="abrirModulo('casa')"><i>⚡</i><span>Entrenar</span></button>
+        <button type="button" [class.active]="moduloActivo==='rutinas'" (click)="abrirModulo('rutinas')"><i>⚡</i><span>Mi rutina</span></button>
         <button type="button" [class.active]="moduloActivo==='clases' || moduloActivo==='reservas' || moduloActivo==='calendario'" (click)="abrirModulo('clases')"><i>▣</i><span>Clases</span></button>
         <button type="button" [class.active]="moduloActivo==='pagos'" (click)="abrirModulo('pagos')"><i>▤</i><span>Membresía</span></button>
-        <button type="button" [class.active]="mobileMenuAbierto || ['perfil','progreso','avisos','asistencias','club','soporte','pedidos','productos'].includes(moduloActivo)" [attr.aria-expanded]="mobileMenuAbierto" aria-label="Abrir opciones de mi cuenta" (click)="mobileMenuAbierto=!mobileMenuAbierto"><i>♙</i><span>Cuenta</span></button>
+        <button type="button" [class.active]="mobileMenuAbierto || ['perfil','progreso','avisos','asistencias','soporte','pedidos','productos'].includes(moduloActivo)" [attr.aria-expanded]="mobileMenuAbierto" aria-label="Abrir opciones de mi cuenta" (click)="mobileMenuAbierto=!mobileMenuAbierto"><i>♙</i><span>Cuenta</span></button>
       </nav>
 
       <ng-template #cargandoTpl>
@@ -2775,7 +2753,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     // abrir directamente otra sección; nunca restaurar la anterior.
     try{
       this.moduloActivo=moduloRuta
-        ? safeModule(moduloRuta)
+        ? (['casa','club'].includes(moduloRuta) ? 'rutinas' : safeModule(moduloRuta))
         : (this.planSolicitadoRuta ? 'pagos' : 'inicio');
     }catch{this.moduloActivo='inicio';}
     this.cargarEstadoSistema();
@@ -2789,7 +2767,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
       const valor=parametros.get('modulo');
       if(valor===null && !this.moduloRutaObservado) return;
       this.moduloRutaObservado=true;
-      const destino=safeModule(valor||'inicio');
+      const destino=['casa','club'].includes(String(valor||'')) ? 'rutinas' : safeModule(valor||'inicio');
       if(destino!==this.moduloActivo) this.abrirModulo(destino,true);
     });
 
@@ -2972,7 +2950,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
 
   abrirModulo(m:string,desdeUrl=false){
     this.mobileMenuAbierto=false;
-    m=safeModule(m);
+    m=['casa','club'].includes(m) ? 'rutinas' : safeModule(m);
     // Al abrir Mis reservas desde una clase, mostrar la reserva actual y no
     // conservar accidentalmente el filtro Historial de una visita anterior.
     if(m==='reservas' && this.moduloActivo!=='reservas'){
@@ -3422,7 +3400,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   }
   get tituloModuloActual():string{
     const titulos:Record<string,string>={
-      casa:'Entrenamiento en el gimnasio',rutinas:'Mis rutinas',clases:'Clases del gimnasio',productos:'Productos del gimnasio',bienestar:'Consejos para entrenar',
+      casa:'Mis rutinas',rutinas:'Mis rutinas',clases:'Clases del gimnasio',productos:'Productos del gimnasio',bienestar:'Consejos para entrenar',
       reservas:'Mis reservas',asistencias:'Mis asistencias',progreso:'Mi progreso',
       calendario:'Mi calendario',club:'Acceso al gimnasio',avisos:'Avisos',pagos:'Membresía y pagos',
       soporte:'Ayuda y soporte',perfil:'Mi perfil',pedidos:'Mis pedidos'
@@ -3438,7 +3416,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
       asistencias:'Consulta tus ingresos registrados en el gimnasio.',
       progreso:'Mira tu actividad, constancia e historial reciente.',
       calendario:'Ten tus próximas actividades y fechas importantes en un solo lugar.',
-      club:'Muestra tu credencial con código de barras para ingresar al gimnasio y consulta tus beneficios.',
+      club:'Consulta las rutinas publicadas por tu entrenador.',
       avisos:'Mensajes importantes del gimnasio y recordatorios.',
       pagos:'Revisa tu membresía, compras realizadas y boletas generadas.',
       soporte:'Escríbenos cuando necesites ayuda y revisa nuestras respuestas.',
@@ -3509,7 +3487,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     return [
       `Acceso al gimnasio durante ${meses} mes${meses===1?'':'es'}`,
       'Guía e instrucciones a cargo del personal del gym',
-      'Credencial digital y control de asistencias'
+      'Orientación del entrenador y consulta de asistencias'
     ];
   }
 
