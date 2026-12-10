@@ -185,7 +185,7 @@ export class EntrenadorPanelComponent implements OnInit {
       this.filtroEstadoRutinas='Todas';
       this.seleccionarRutinaParaEjercicios(borrador);
     } else {
-      this.cambiar('rutinas');
+      this.abrirRutinasEnBlanco();
     }
   }
   verRutinaDesdeInicio(r: any): void {
@@ -630,6 +630,7 @@ export class EntrenadorPanelComponent implements OnInit {
       estado: String(r?.estado || 'Activo')
     };
     this.cambiar('rutinas');
+    this.enfocarPasoRutina();
   }
 
   cancelarEdicionRutina(): void {
