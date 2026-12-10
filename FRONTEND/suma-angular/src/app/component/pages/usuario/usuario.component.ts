@@ -114,6 +114,18 @@ import {
       </div>
 
       <main class="member-main">
+        <nav *ngIf="moduloActivo!=='inicio'" class="member-task-path" aria-label="Tu ubicación en Mi cuenta">
+          <span class="member-task-breadcrumb">
+            Inicio <i aria-hidden="true">›</i>
+            <ng-container *ngIf="moduloActivo==='reservas' || moduloActivo==='calendario'">Clases <i aria-hidden="true">›</i></ng-container>
+            <ng-container *ngIf="moduloActivo==='pedidos'">Productos <i aria-hidden="true">›</i></ng-container>
+            <strong>{{tituloModuloActual}}</strong>
+          </span>
+          <button type="button" class="member-task-return"
+            (click)="abrirModulo(moduloActivo==='reservas' || moduloActivo==='calendario' ? 'clases' : moduloActivo==='pedidos' ? 'productos' : 'inicio')">
+            {{moduloActivo==='reservas' || moduloActivo==='calendario' ? '← Volver a Clases' : moduloActivo==='pedidos' ? '← Volver a Productos' : '← Volver a Inicio'}}
+          </button>
+        </nav>
         <!-- El menú sigue operativo mientras llega cada respuesta de Laravel.
              Nunca reemplazar una sección completa por una pantalla vacía. -->
         <section *ngIf="!modulosConsultados.has(moduloActivo) && (cargando || actualizandoModulo) && !['inicio','pagos','bienestar','soporte','avisos','progreso','calendario'].includes(moduloActivo)"
@@ -464,7 +476,6 @@ import {
             <h2>{{tituloModuloActual}}</h2>
             <p>{{moduloActivo==='soporte' ? 'Elige un tema, envía tu consulta y consulta la respuesta desde tu cuenta.' : subtituloModuloActual}}</p>
           </div>
-          <button type="button" class="member-back-home" (click)="abrirModulo('inicio')"><span aria-hidden="true">←</span> Inicio</button>
         </section>
 
         <app-pedidos-cliente *ngIf="moduloActivo==='pedidos'"
