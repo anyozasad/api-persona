@@ -4469,6 +4469,10 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     // Mantener la ubicación después de F5 sin usar rutas ocultas ni guardar datos privados.
     const moduloEnUrl=this.route?.snapshot?.queryParamMap?.get('modulo');
     this.seccion = this.normalizarSegcion(this.route?.snapshot?.data?.['seccion'] || moduloEnUrl || this.seccionInicial || 'dashboard');
+    // Enlaces antiguos a Planes van a Membresías, sin conservar una pantalla duplicada.
+    if (moduloEnUrl === 'planes' && this.route?.snapshot?.routeConfig?.path === 'admin') {
+      void this.router.navigate([], {relativeTo:this.route, queryParams:{modulo:'membresias'}, queryParamsHandling:'merge', replaceUrl:true});
+    }
     // Recuperar el socio recién registrado después de cambiar desde /clientes
     // a /admin?modulo=membresias, donde Angular crea otra instancia.
     // getCurrentNavigation() puede ser null en ngOnInit cuando Angular ya
