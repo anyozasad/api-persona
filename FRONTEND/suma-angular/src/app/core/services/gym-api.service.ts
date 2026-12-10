@@ -50,10 +50,14 @@ export class GymApiService {
   }
   reservasCliente(): Observable<any[]> { return this.http.get<any[]>('/api/mi-cuenta/reservas'); }
 
-  cargarPortalCliente(): Observable<any> {
-    // Una sola llamada reduce colas y expiraciones al usar php artisan serve
-    // en Windows. Durante la actualización acepta el backend anterior.
-    return this.http.get<any>('/api/mi-cuenta/portal').pipe(
+  cargarPortalCliente(vista?: string): Observable<any> {
+    // La vista activa consulta sus propios datos; productos y fotos no
+    // bloquean la pantalla de membresías, clases ni rutinas.
+    // Sin vista se conserva el contrato completo para clientes anteriores.
+    const url = vista
+      ? '/api/mi-cuenta/portal?vista=' + encodeURIComponent(vista)
+      : '/api/mi-cuenta/portal';
+    return this.http.get<any>(url).pipe(
       timeout(30000),
       catchError((error: any) => {
         // Un 404 del controlador puede indicar que la cuenta no tiene
