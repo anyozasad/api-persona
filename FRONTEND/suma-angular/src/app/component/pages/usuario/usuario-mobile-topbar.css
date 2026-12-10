@@ -110,3 +110,20 @@
   .member-page .member-mobile-bottom-nav button{min-width:0!important;min-height:52px!important;border-radius:4px!important;}
   .member-page .member-mobile-bottom-nav button span{white-space:normal!important;overflow-wrap:normal!important;font-size:11px!important;line-height:1.15!important;text-align:center!important;}
 }
+
+
+/* ORIENTACIÓN BREVE DEL SOCIO: el entrenador dirige los ejercicios */
+.member-page .member-one-task-guide{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;
+  margin:10px 18px 12px;padding:12px 15px;background:#19242b;
+  border:1px solid #37434b;border-left:3px solid #ee526a;border-radius:3px;
+  color:#f0f3f5;line-height:1.5
+}
+.member-page .member-one-task-guide b{
+  font-size:12px;font-weight:850;letter-spacing:.07em;color:#ff8091
+}
+.member-page .member-one-task-guide span{font-size:13px;color:#e1e7eb;flex:1 1 260px}
+@media(max-width:620px){
+  .member-page .member-one-task-guide{margin:8px 12px;padding:11px}
+  .member-page .member-one-task-guide span{font-size:12px}
+}
