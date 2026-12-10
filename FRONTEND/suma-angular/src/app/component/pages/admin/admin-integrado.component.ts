@@ -1969,7 +1969,86 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
         </ng-container>
       </ng-container>
       <ng-container *ngIf="seccion==='inventario'">
-        <div class="embedded-productos"><app-productos></app-productos></div>
+        <section class="admin-list-card" aria-label="Control de existencias de productos">
+          <div class="management-heading">
+            <div>
+              <span class="mg-stock-label">CONTROL DE EXISTENCIAS</span>
+              <h2>Stock disponible</h2>
+              <p>Revisa cuántas unidades hay en el gimnasio. Los cambios se registran en Movimientos de stock; los datos del producto se editan en Productos.</p>
+            </div>
+            <div class="mg-stock-actions">
+              <button type="button" class="admin-secondary" (click)="cargarStockPanel()" [disabled]="stockConsultando">
+                {{stockConsultando ? 'Consultando…' : '↻ Actualizar existencias'}}
+              </button>
+              <button type="button" class="admin-secondary" (click)="cambiarSegcion('compras')">Registrar compra</button>
+              <button type="button" class="admin-primary" (click)="cambiarSegcion('kardex')">Registrar ajuste de stock</button>
+            </div>
+          </div>
+
+          <div *ngIf="stockConsultando" class="mg-stock-loading" role="status" aria-live="polite">
+            Consultando las existencias registradas en MySQL…
+          </div>
+          <div *ngIf="!stockConsultando && stockError" class="mg-stock-error" role="alert">
+            <b>No se pudo consultar el stock.</b>
+            <p>{{stockError}} No se han borrado productos ni existencias.</p>
+            <button type="button" class="admin-secondary" (click)="cargarStockPanel()">Volver a consultar</button>
+          </div>
+
+          <ng-container *ngIf="!stockConsultando && !stockError">
+            <div class="mg-stock-summary">
+              <article><small>PRODUCTOS REGISTRADOS</small><strong>{{productos.length}}</strong><span>Artículos en el catálogo</span></article>
+              <article><small>UNIDADES DISPONIBLES</small><strong>{{stockUnidadesTotales}}</strong><span>Cantidad física registrada</span></article>
+              <article><small>STOCK BAJO</small><strong>{{stockProductosBajos}}</strong><span>Al mínimo configurado o por debajo</span></article>
+              <article><small>AGOTADOS</small><strong>{{stockProductosAgotados}}</strong><span>Sin unidades disponibles</span></article>
+            </div>
+
+            <div class="mg-stock-toolbar">
+              <label class="mg-stock-search">Buscar por producto o código
+                <input type="search" [(ngModel)]="stockBusqueda" placeholder="Ej. guantes o ACC-001" autocomplete="off"
+                       aria-label="Buscar productos por nombre o código">
+              </label>
+              <label class="mg-stock-select">Mostrar
+                <select [(ngModel)]="stockFiltro" aria-label="Filtrar por nivel de stock">
+                  <option value="todos">Todos los productos</option>
+                  <option value="bajo">Stock bajo</option>
+                  <option value="agotado">Agotados</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="table-wrap">
+              <table class="management-table">
+                <thead>
+                  <tr><th>Producto</th><th>Código</th><th>Existencias</th><th>Mínimo</th><th>Estado de stock</th></tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let p of stockProductosFiltrados">
+                    <td><b>{{p.nombre_producto}}</b></td>
+                    <td>{{p.codigo_producto || 'Sin código'}}</td>
+                    <td><b>{{p.stock ?? 0}}</b> {{p.unidad_medida || 'unid.'}}</td>
+                    <td>{{p.stock_minimo ?? 0}}</td>
+                    <td>
+                      <span [class.mg-stock-warning]="stockEstadoProducto(p)!=='Disponible'">
+                        {{stockEstadoProducto(p)}}
+                      </span>
+                    </td>
+                  </tr>
+                  <tr *ngIf="!productos.length"><td colspan="5">
+                    No hay productos registrados en la base de datos consultada. Primero regístralos en Productos.
+                  </td></tr>
+                  <tr *ngIf="productos.length && !stockProductosFiltrados.length"><td colspan="5">
+                    No hay productos con los filtros seleccionados.
+                  </td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="mg-stock-footnote">Se muestran {{stockProductosFiltrados.length}} de {{productos.length}} productos. Las compras y ventas modifican existencias según sus operaciones guardadas. Los ajustes manuales quedan en Movimientos de stock.</p>
+            <div class="mg-stock-actions mg-stock-foot-actions">
+              <button type="button" class="admin-secondary" (click)="cambiarSegcion('kardex')">Ver historial de movimientos</button>
+              <button type="button" class="admin-secondary" (click)="cambiarSegcion('productos')">Editar productos del catálogo</button>
+            </div>
+          </ng-container>
+        </section>
       </ng-container>
 
       <ng-container *ngIf="seccion==='kardex'">
@@ -3537,6 +3616,38 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   auditoriaPorPagina = 12;
   auditoriaDetalle: any = null;
   productos: any[] = [];
+  // El inventario es una consulta separada del catálogo (sin datos de demostración).
+  stockBusqueda = '';
+  stockFiltro: 'todos' | 'bajo' | 'agotado' = 'todos';
+  stockConsultando = false;
+  stockError = '';
+  get stockUnidadesTotales(): number {
+    return this.productos.reduce((s:number,p:any)=>s+Math.max(0,Number(p?.stock)||0),0);
+  }
+  stockEstadoProducto(p:any): 'Agotado' | 'Stock bajo' | 'Disponible' {
+    const cantidad=Number(p?.stock)||0;
+    const minimo=Number(p?.stock_minimo)||0;
+    if(cantidad<=0) return 'Agotado';
+    if(minimo>0 && cantidad<=minimo) return 'Stock bajo';
+    return 'Disponible';
+  }
+  get stockProductosAgotados(): number {
+    return this.productos.filter((p:any)=>this.stockEstadoProducto(p)==='Agotado').length;
+  }
+  get stockProductosBajos(): number {
+    return this.productos.filter((p:any)=>this.stockEstadoProducto(p)==='Stock bajo').length;
+  }
+  get stockProductosFiltrados(): any[] {
+    const q=this.stockBusqueda.trim().toLocaleLowerCase();
+    return this.productos.filter((p:any)=>{
+      const texto=String(p?.nombre_producto||'')+' '+String(p?.codigo_producto||'');
+      const estado=this.stockEstadoProducto(p);
+      return (!q || texto.toLocaleLowerCase().includes(q))
+        && (this.stockFiltro==='todos' ||
+          (this.stockFiltro==='bajo' && estado==='Stock bajo') ||
+          (this.stockFiltro==='agotado' && estado==='Agotado'));
+    });
+  }
   proveedores: any[] = [];
   compras: any[] = [];
   ventas: any[] = [];
@@ -3580,14 +3691,14 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     membresias:['Membresías','Asignación, renovación y vigencia de socios'], pagos:['Pagos','Pagos de membresías y compras de socios'],
     planes:['Planes y Precios','Precios, duración y beneficios de membresía'],
     gastos:['Gastos','Registro de egresos de la caja activa'],
-    inventario:['Inventario','Productos, stock y control del inventario'],
+    inventario:['Stock','Existencias disponibles, mínimos y ajustes registrados'],
     kardex:['Movimientos de inventario','Entradas, salidas y ajustes realizados al stock'],
     'historial-ventas':['Historial de Ventas','Consulta de todas las ventas registradas'],
     'reporte-asistencias':['Reporte de Asistencias','Resumen y detalle de asistencias registradas'],
     entrenador:['Entrenadores','Administración del entrenador principal'], clases:['Clases','Programación, horarios y cupos'],
     asistencias:['Asistencias','Control de entradas y salidas'], rutinas:['Rutinas de Entrenamiento','Asignación, ejercicios y seguimiento de rutinas de los socios'], seguimiento:['Seguimiento de Socios','Membresía, asistencia y rutinas por socio'], 'progreso-fisico':['Progreso Físico','Medidas y evolución del socio'], renovaciones:['Renovaciones y Avisos','Vencimientos y comunicación con socios'], 'documentos-socio':['Documentos del Socio','Carnet y comprobantes'], 'mantenimiento-sistema':['Mantenimiento del Sistema','Backups y tareas técnicas'],
     reservas:['Reservas','Reservas creadas desde el portal y control de asistencia'], categorias:['Categorías','Clasificación de productos'],
-    productos:['Productos','Registro, precios y control de stock'], proveedores:['Proveedores','Proveedores de productos'],
+    productos:['Productos','Catálogo: nombre, categoría, fotografía y precios'], proveedores:['Proveedores','Proveedores de productos'],
     compras:['Compras','Ingreso de productos e inventario'], ventas:['Ventas','Ventas de productos y stock'],
     caja:['Caja','Apertura, movimientos y cierre'],
     reportes:['Reportes','Indicadores de rendimiento del gimnasio'], 'reportes-admin':['Reportes Administrativos','Indicadores generales de operación, ventas, socios y asistencia'], usuarios:['Usuarios','Cuentas internas y permisos'],
@@ -3868,8 +3979,9 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       {nombre:'Buscar', descripcion:'Filtra los productos mostrados sin cambiar su información.'}
     ],
     inventario: [
-      {nombre:'Consultar stock', descripcion:'Muestra las existencias registradas de los productos.'},
-      {nombre:'Movimientos', descripcion:'Permite revisar el historial de entradas, salidas y ajustes de stock.'}
+      {nombre:'Actualizar existencias', descripcion:'Consulta las cantidades reales guardadas en MySQL, sin modificarlas.'},
+      {nombre:'Registrar ajuste de stock', descripcion:'Abre Movimientos para registrar una entrada o salida con motivo. No edita el catálogo.'},
+      {nombre:'Ver historial de movimientos', descripcion:'Permite revisar las entradas, salidas y ajustes registrados.'}
     ],
     compras: [
       {nombre:'Agregar producto', descripcion:'Añade un artículo a la compra antes de registrarla.'},
@@ -5906,9 +6018,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
         this.cargarCaja();
         break;
       case 'inventario':
-        this.cargarProductos();
-        this.cargarCategorias();
-        this.cargarKardex();
+        this.cargarStockPanel();
         break;
       case 'kardex':
         this.cargarProductos();
@@ -6309,7 +6419,26 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       error:()=>{this.auditoriaCargando=false;this.auditoriaError='No se pudo recuperar el historial de Laravel/MySQL. Se conservan los registros de la última consulta correcta.';}
     });
   }
-  cargarProductos(){ this.api.productos().subscribe({next:r=>this.productos=r,error:e=>this.mostrarError(e)}); }
+  cargarProductos(){ this.api.productos().subscribe({next:r=>this.productos=Array.isArray(r)?r:[],error:e=>this.mostrarError(e)}); }
+  cargarStockPanel():void {
+    if(this.stockConsultando)return;
+    this.stockConsultando=true;
+    this.stockError='';
+    this.api.productos().subscribe({
+      next:(r:any)=>{
+        this.stockConsultando=false;
+        if(!Array.isArray(r)){
+          this.stockError='El servidor devolvió un formato de productos no válido.';
+          return;
+        }
+        this.productos=r;
+      },
+      error:()=>{
+        this.stockConsultando=false;
+        this.stockError='No fue posible recuperar los productos desde Laravel/MySQL.';
+      }
+    });
+  }
   cargarProveedores(){ this.api.proveedores().subscribe({next:r=>this.proveedores=r,error:e=>this.mostrarError(e)}); }
   cargarCompras(){ this.api.compras().subscribe({next:r=>this.compras=r,error:e=>this.mostrarError(e)}); }
   cargarVentas(){ this.api.ventas().subscribe({next:r=>this.ventas=r,error:e=>this.mostrarError(e)}); }
