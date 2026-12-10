@@ -201,14 +201,30 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
           {{reparandoMysql ? 'Respaldando y reparando...' : 'Respaldar y reparar base de datos'}}
         </button>
       </div>
-      <section class="mg-focus-taskbar mg-compact-modules" *ngIf="areaActualAdmin as area" [attr.aria-label]="'Módulos de '+area.nombre">
+      <section class="mg-focus-taskbar mg-compact-modules mg-role-nav" *ngIf="areaActualAdmin as area" [attr.aria-label]="'Módulos de '+area.nombre">
         <nav class="mg-focus-task-tabs" [attr.aria-label]="'Elegir tarea en '+area.nombre">
-          <button type="button" *ngFor="let tarea of area.opciones"
+          <button type="button" *ngFor="let tarea of area.opciones.slice(0,3)"
             [class.active]="seccion===tarea.id"
             [attr.aria-current]="seccion===tarea.id ? 'page' : null"
             [attr.title]="tarea.nombre + ': ' + (guiasTareasAdmin[tarea.id] || area.ayuda)"
             (click)="cambiarSegcion(tarea.id)">{{tarea.nombre}}</button>
+          <details *ngIf="area.opciones.length>3" class="mg-role-extra-tabs"
+              [open]="area.opciones.slice(3).some(tarea=>tarea.id===seccion)">
+            <summary>Otras funciones</summary>
+            <div class="mg-role-extra-list">
+              <button type="button" *ngFor="let tarea of area.opciones.slice(3)"
+                [class.active]="seccion===tarea.id" [attr.aria-current]="seccion===tarea.id ? 'page' : null"
+                (click)="cambiarSegcion(tarea.id)">{{tarea.nombre}}</button>
+            </div>
+          </details>
         </nav>
+      </section>
+      <section class="mg-role-task-guide" *ngIf="seccion!=='dashboard'" aria-label="Para qué sirve esta pantalla">
+        <div><b>ESTÁS EN: {{tituloActual}}</b><p>{{guiaTareaAdmin}}</p></div>
+        <details *ngIf="pasosAdminFaciles[seccion]?.length" class="mg-role-howto">
+          <summary>¿Cómo lo hago?</summary>
+          <ol><li *ngFor="let paso of pasosAdminFaciles[seccion]">{{paso}}</li></ol>
+        </details>
       </section>
       <section class="mg-module-shell-head" *ngIf="seccion!=='dashboard' && !areaActualAdmin && !['aplicaciones','calendario-admin','tareas-admin','tablas-admin','componentes-ui'].includes(seccion)">
         <div class="mg-module-shell-copy">
@@ -3825,8 +3841,8 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     clases:['Selecciona o crea la clase.','Define su entrenador, día, horario y cupos.','Guarda y verifica la disponibilidad.'],
     asistencias:['Busca el socio o su código.','Registra la entrada o salida correspondiente.','Comprueba el movimiento en el historial.'],
     rutinas:['Selecciona al socio y al entrenador.','Añade los ejercicios con sus indicaciones.','Guarda la rutina y revisa la asignación.'],
-    productos:['Busca el producto antes de crear otro.','Completa o edita precio, foto y stock.','Guarda y comprueba sus datos.'],
-    inventario:['Busca el producto.','Consulta las existencias y movimientos.','Revisa el stock antes de reponer.'],
+    productos:['Busca el producto antes de registrar otro.','Completa nombre, categoría, fotografía y precio.','Guarda y comprueba el catálogo; ajusta cantidades desde Stock.'],
+    inventario:['Busca el producto y comprueba su cantidad disponible.','Si ingresan artículos por compra, utiliza Compras.','Si hay una corrección, abre Registrar ajuste de stock e indica el motivo.'],
     proveedores:['Busca al proveedor.','Registra o modifica sus datos de contacto.','Guarda y comprueba el resultado.'],
     compras:['Selecciona proveedor y productos.','Agrega cada cantidad a la compra.','Revisa el total y registra la compra.'],
     ventas:['Selecciona el socio y los productos.','Agrega los artículos al carrito y comprueba las cantidades.','Confirma la venta y revisa su registro.'],
@@ -3906,8 +3922,8 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     clases: 'Programa las clases con sus horarios y entrenador; después estarán disponibles para las reservas.',
     asistencias: 'Consulta el registro de entrada y salida de los socios y revisa las asistencias del gimnasio.',
     rutinas: 'Prepara las rutinas y sus ejercicios para que el entrenador pueda dar seguimiento a cada socio.',
-    productos: 'Registra o busca productos y comprueba su precio y stock antes de realizar una venta.',
-    inventario: 'Revisa las existencias y detecta productos que necesitan reposición.',
+    productos: 'Registra productos, categorías, precios y fotografías. Para existencias, entra a Stock.',
+    inventario: 'Consulta existencias. Compras agrega unidades; Movimientos registra ajustes justificados.',
     compras: 'Registra compras a proveedores para llevar el control de las entradas de productos.',
     proveedores: 'Registra y consulta los proveedores del gimnasio.',
     ventas: 'Selecciona los productos y completa la venta; consulta las operaciones anteriores en Historial.',
@@ -3975,7 +3991,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     ],
     productos: [
       {nombre:'Agregar / Guardar producto', descripcion:'Registra datos y fotografía de un producto.'},
-      {nombre:'Editar producto', descripcion:'Actualiza precio, nombre o existencias de un producto.'},
+      {nombre:'Editar producto', descripcion:'Actualiza nombre, categoría, precio o fotografía; las cantidades se gestionan en Stock.'},
       {nombre:'Buscar', descripcion:'Filtra los productos mostrados sin cambiar su información.'}
     ],
     inventario: [
