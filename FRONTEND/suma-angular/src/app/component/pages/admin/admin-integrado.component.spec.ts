@@ -801,12 +801,12 @@ describe('AdminIntegradoComponent - pruebas funcionales del dashboard', () => {
       'Ventas y caja','Atención al socio','Administración','Organización interna'
     ]);
     const todos = component.menuPrincipal.flatMap(grupo => grupo.items.map(item => item.id));
-    expect(todos.length).toBe(46);
+    expect(todos.length).toBe(43);
     expect(new Set(todos).size).toBe(todos.length);
 
     for (const id of [
-      'clientes','membresias','planes','pagos','renovaciones',
-      'reservas','asistencias','clases','rutinas','seguimiento',
+      'clientes','membresias','pagos','renovaciones',
+      'reservas','clases','seguimiento',
       'productos','categorias','proveedores','compras','inventario','kardex',
       'ventas','historial-ventas','caja','gastos','soporte','comunicacion',
       'reportes-admin','reporte-asistencias','usuarios','auditoria','configuracion',
@@ -815,29 +815,34 @@ describe('AdminIntegradoComponent - pruebas funcionales del dashboard', () => {
       expect(todos).toContain(id);
       expect((component as any).normalizarSegcion(id)).toBe(id);
     }
+    for(const retirado of ['planes','asistencias','rutinas']){
+      expect(todos).not.toContain(retirado);
+    }
+    expect((component as any).normalizarSegcion('planes')).toBe('membresias');
+    expect((component as any).normalizarSegcion('asistencias')).toBe('reservas');
+    expect((component as any).normalizarSegcion('rutinas')).toBe('reservas');
     expect((component as any).normalizarSegcion('catalogo')).toBe('dashboard');
     expect(component.menuPrincipal.some(grupo => grupo.id === 'apps')).toBeFalse();
     expect(component.accesosPrincipalesAdmin.map(item=>item.id)).toEqual([
-      'clientes','reservas','asistencias','productos','ventas','pagos'
+      'clientes','reservas','productos','ventas','pagos'
     ]);
     expect(component.accesosAdministracionAdmin.map(item=>item.id)).toEqual([
       'reportes-admin','configuracion'
     ]);
     expect(component.accesosDirectosAdmin.map(item=>item.id)).toEqual([
-      'clientes','reservas','asistencias','productos','ventas','pagos'
+      'clientes','reservas','productos','ventas','pagos'
     ]);
     expect(component.mostrarGestionAvanzada).toBeFalse();
   });
 
 
-  it('muestra pocas opciones por área y conserva las 46 funciones reales', () => {
+  it('muestra pocas opciones por área y conserva las 43 funciones administrativas vigentes', () => {
     const grupos=component.menuPrincipal;
     expect(grupos).toHaveSize(7);
     for(const grupo of grupos){
-      expect(component.opcionesVisiblesGrupo(grupo).length).toBe(2);
-      expect(component.opcionesVisiblesGrupo(grupo).length).toBeGreaterThanOrEqual(2);
-      const extras=component.cantidadOpcionesSecundarias(grupo);
       const secundarios=grupo.items.filter(item=>!component.accesosDirectosAdmin.some(principal=>principal.id===item.id));
+      expect(component.opcionesVisiblesGrupo(grupo).length).toBe(Math.min(2,secundarios.length));
+      const extras=component.cantidadOpcionesSecundarias(grupo);
       expect(extras).toBe(secundarios.length-component.opcionesVisiblesGrupo(grupo).length);
       component.alternarOpcionesMenu(grupo.id);
       expect(component.opcionesVisiblesGrupo(grupo).map(x=>x.id).sort())
@@ -845,7 +850,7 @@ describe('AdminIntegradoComponent - pruebas funcionales del dashboard', () => {
       component.alternarOpcionesMenu(grupo.id);
     }
     const todos=grupos.flatMap(grupo=>grupo.items.map(item=>item.id));
-    expect(new Set(todos).size).toBe(46);
+    expect(new Set(todos).size).toBe(43);
   });
 
   it('recupera un módulo al recargar /admin y registra la navegación en la URL',()=>{
@@ -1057,7 +1062,7 @@ describe('AdminIntegradoComponent - pruebas funcionales del dashboard', () => {
   });
 
   it('usa enlaces operativos y administrativos directos sin duplicarlos en el selector', () => {
-    expect(component.accesosDirectosAdmin).toHaveSize(6);
+    expect(component.accesosDirectosAdmin).toHaveSize(5);
     for(const directo of component.accesosDirectosAdmin){
       const grupo=component.menuPrincipal.find(g=>g.items.some(i=>i.id===directo.id))!;
       expect(grupo).toBeTruthy();
@@ -1065,12 +1070,12 @@ describe('AdminIntegradoComponent - pruebas funcionales del dashboard', () => {
       (component as any).activarGrupoDeSeccion(directo.id);
       expect(component.mostrarGestionAvanzada).toBeFalse();
     }
-    expect(component.menuPrincipal.flatMap(g=>component.opcionesSelectorGrupo(g))).toHaveSize(40);
+    expect(component.menuPrincipal.flatMap(g=>component.opcionesSelectorGrupo(g))).toHaveSize(38);
     for(const id of ['reportes-admin','configuracion']){
       const grupo=component.menuPrincipal.find(g=>g.items.some(item=>item.id===id))!;
       expect(component.opcionesSelectorGrupo(grupo).some(item=>item.id===id)).toBeTrue();
     }
-    for(const id of ['asistencias','ventas']){
+    for(const id of ['ventas']){
       const grupo=component.menuPrincipal.find(g=>g.items.some(item=>item.id===id))!;
       expect(component.opcionesSelectorGrupo(grupo).some(item=>item.id===id)).toBeFalse();
     }
@@ -1152,10 +1157,10 @@ describe('AdminIntegradoComponent - pruebas funcionales del dashboard', () => {
     const template=(AdminIntegradoComponent as any).ɵcmp.template;
     expect(template).toBeTruthy();
     // La verificación del diseño exhaustivo se ejecuta también en Chromium.
-    expect(component.accesosPrincipalesAdmin).toHaveSize(6);
+    expect(component.accesosPrincipalesAdmin).toHaveSize(5);
     expect(component.accesosAdministracionAdmin).toHaveSize(2);
-    expect(component.menuPrincipal.flatMap(g=>g.items)).toHaveSize(46);
-    expect(component.menuPrincipal.flatMap(g=>g.items).some(i=>i.id==='asistencias')).toBeTrue();
+    expect(component.menuPrincipal.flatMap(g=>g.items)).toHaveSize(43);
+    expect(component.menuPrincipal.flatMap(g=>g.items).some(i=>['asistencias','rutinas','planes'].includes(i.id))).toBeFalse();
     expect(component.menuPrincipal.flatMap(g=>g.items).some(i=>i.id==='reportes-admin')).toBeTrue();
   });
 
@@ -1863,7 +1868,7 @@ describe('AdminIntegradoComponent - pruebas funcionales del dashboard', () => {
     ]);
     expect(new Set(component.areasPanelAdmin.map(area => area.id)).size).toBe(6);
     for(const area of component.areasPanelAdmin){
-      expect(area.opciones.length).toBeGreaterThanOrEqual(3);
+      expect(area.opciones.length).toBeGreaterThanOrEqual(2);
       expect(area.opciones.length).toBeLessThanOrEqual(5);
       expect(area.opciones.some(opcion => opcion.id === area.principal)).toBeTrue();
       expect(area.ayuda.length).toBeGreaterThan(15);
@@ -1947,7 +1952,7 @@ describe('AdminIntegradoComponent - pruebas funcionales del dashboard', () => {
     component.seccion='reservas';
     expect(component.areaActualAdmin?.nombre).toBe('Clases y reservas');
     expect(component.areaActualAdmin?.opciones.map(x=>x.nombre)).toEqual([
-      'Reservas','Asistencia','Clases','Rutinas'
+      'Reservas','Clases'
     ]);
   });
 
