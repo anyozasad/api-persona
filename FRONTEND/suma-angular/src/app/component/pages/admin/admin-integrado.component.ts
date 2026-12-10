@@ -220,7 +220,14 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
         </nav>
       </section>
       <section class="mg-role-task-guide" *ngIf="seccion!=='dashboard'" aria-label="Para qué sirve esta pantalla">
-        <div><b>ESTÁS EN: {{tituloActual}}</b><p>{{guiaTareaAdmin}}</p></div>
+        <div>
+          <small class="mg-task-location">Inicio › {{areaActualAdmin?.nombre || 'Más herramientas'}} › {{tituloActual}}</small>
+          <b>ESTÁS EN: {{tituloActual}}</b><p>{{guiaTareaAdmin}}</p>
+        </div>
+        <button *ngIf="areaActualAdmin" type="button" class="mg-task-return"
+          (click)="cambiarSegcion(['usuarios','auditoria','mantenimiento-sistema','verificacion-efsrt'].includes(seccion) ? 'configuracion' : 'dashboard')">
+          {{['usuarios','auditoria','mantenimiento-sistema','verificacion-efsrt'].includes(seccion) ? '← Volver a Ajustes' : '← Volver a Inicio'}}
+        </button>
         <details *ngIf="pasosAdminFaciles[seccion]?.length" class="mg-role-howto">
           <summary>¿Cómo lo hago?</summary>
           <ol><li *ngFor="let paso of pasosAdminFaciles[seccion]">{{paso}}</li></ol>
@@ -2730,7 +2737,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
                 <button type="button" (click)="crearRespaldoConfiguracion()" [disabled]="configAccion==='respaldo'">▣ {{configAccion==='respaldo' ? 'Generando...' : 'Crear respaldo'}}</button>
                 <button type="button" (click)="verificarSistemaConfiguracion()" [disabled]="configAccion==='estado'">✓ Verificar sistema</button>
                 <button type="button" (click)="limpiarCacheConfiguracion()" [disabled]="configAccion==='cache'">↻ Limpiar caché</button>
-                <button type="button" (click)="cambiarSegcion('mantenimiento-sistema')">Ver respaldos</button>
+                <button type="button" (click)="cambiarSegcion('mantenimiento-sistema')">Gestionar respaldos</button>
               </div>
             </article>
           </div>
@@ -3840,7 +3847,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     reservas:['Selecciona un socio activo.','Elige una clase y una fecha válida.','Registra y comprueba la reserva en la lista.'],
     clases:['Selecciona o crea la clase.','Define su entrenador, día, horario y cupos.','Guarda y verifica la disponibilidad.'],
     asistencias:['Busca el socio o su código.','Registra la entrada o salida correspondiente.','Comprueba el movimiento en el historial.'],
-    rutinas:['Selecciona al socio y al entrenador.','Añade los ejercicios con sus indicaciones.','Guarda la rutina y revisa la asignación.'],
+    rutinas:['Busca la rutina del socio que necesitas revisar.','Comprueba qué ejercicios están publicados.','El entrenador prepara y publica las rutinas desde su propia pantalla.'],
     productos:['Busca el producto antes de registrar otro.','Completa nombre, categoría, fotografía y precio.','Guarda y comprueba el catálogo; ajusta cantidades desde Stock.'],
     inventario:['Busca el producto y comprueba su cantidad disponible.','Si ingresan artículos por compra, utiliza Compras.','Si hay una corrección, abre Registrar ajuste de stock e indica el motivo.'],
     proveedores:['Busca al proveedor.','Registra o modifica sus datos de contacto.','Guarda y comprueba el resultado.'],
@@ -3921,7 +3928,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     reservas: 'Para registrar una reserva, selecciona primero el socio, después la clase y finalmente una fecha válida.',
     clases: 'Programa las clases con sus horarios y entrenador; después estarán disponibles para las reservas.',
     asistencias: 'Consulta el registro de entrada y salida de los socios y revisa las asistencias del gimnasio.',
-    rutinas: 'Prepara las rutinas y sus ejercicios para que el entrenador pueda dar seguimiento a cada socio.',
+    rutinas: 'Revisa rutinas y asignaciones; el entrenador prepara los ejercicios y publica los cambios desde su propia pantalla.',
     productos: 'Registra productos, categorías, precios y fotografías. Para existencias, entra a Stock.',
     inventario: 'Consulta existencias. Compras agrega unidades; Movimientos registra ajustes justificados.',
     compras: 'Registra compras a proveedores para llevar el control de las entradas de productos.',
