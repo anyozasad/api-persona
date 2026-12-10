@@ -181,14 +181,14 @@
 
 /* Orientación visible del entrenador: dónde estoy y cómo regreso. */
 .trainer-page .trainer-one-task-guide .trainer-task-location{
-  display:block;margin-bottom:6px;color:#aebbc7;
+  display:block;margin-bottom:6px;color:#465c6c;
   font-size:12px;font-weight:600;line-height:1.35;
 }
 .trainer-page .trainer-one-task-guide .trainer-task-location strong{
-  font-weight:750;color:#f4f6f7;
+  font-weight:750;color:#253849;
 }
 .trainer-page .trainer-one-task-guide .trainer-task-location span{
-  padding:0 6px;color:#f07387;
+  padding:0 6px;color:#a82c46;
 }
 .trainer-page .trainer-one-task-guide .trainer-task-return{
   flex:0 0 auto;min-height:44px;padding:10px 14px;
