@@ -20,7 +20,7 @@
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 15h3"/></svg> Mis clases
       </button>
       <button type="button" [class.active]="seccion==='reservas'" [attr.aria-current]="seccion==='reservas' ? 'page' : null" (click)="cambiar('reservas')">
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 12 3 3 5-5M8 7h6"/></svg> Asistencia
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 12 3 3 5-5M8 7h6"/></svg> Control de clases
       </button>
     </nav>
 
@@ -34,7 +34,7 @@
       <div>
         <span class="trainer-eyebrow">MALLQUI GYM <span aria-hidden="true">/</span> ENTRENADOR</span>
         <h1>{{seccion==='resumen' ? 'Mi panel' : seccion==='clientes' ? 'Socios disponibles' : seccion==='rutinas' ? 'Rutinas' : seccion==='clases' ? 'Mis clases' : 'Control de asistencia'}}</h1>
-        <p>{{nombreEntrenador}} <span aria-hidden="true">·</span> Gestión de socios, rutinas y clases</p>
+        <p>{{nombreEntrenador}} <span aria-hidden="true">·</span> Asigna ejercicios e indicaciones a tus socios y controla sus clases.</p>
       </div>
       <div class="trainer-toolbar">
         <span *ngIf="ultimaActualizacion && !erroresModulos.length" class="trainer-last-sync" role="status"><span class="trainer-sync-dot" aria-hidden="true"></span> Datos actualizados {{ultimaActualizacion}}</span>
@@ -380,7 +380,7 @@
 
       <ng-container *ngIf="seccion==='rutinas'">
         <section class="trainer-section-head trainer-heading-outside">
-          <div><span>GESTIÓN DE ENTRENAMIENTO</span><h2>Rutinas de mis socios</h2><p>Crea un plan, añade los ejercicios y publícalo cuando esté listo.</p></div>
+          <div><span>ENTRENAMIENTO DIRIGIDO POR EL ENTRENADOR</span><h2>Rutinas de mis socios</h2><p>Tú preparas la rutina, defines los ejercicios, series y repeticiones, y explicas las indicaciones al socio cuando llega al gimnasio.</p></div>
           <div class="trainer-routine-heading-actions">
             <strong class="trainer-count">{{rutinas.length}} rutinas</strong>
             <button type="button" class="trainer-secondary trainer-new-routine"
