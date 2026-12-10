@@ -55,11 +55,14 @@
     </header>
 
     <section class="trainer-one-task-guide" *ngIf="seccion!=='resumen'" aria-label="Orientación de esta tarea">
-      <div><b>{{tituloAyudaEntrenador}} · ¿Qué hago aquí?</b>
+      <div>
+        <nav class="trainer-task-location" aria-label="Ubicación actual">Mi panel <span aria-hidden="true">›</span> <strong>{{tituloAyudaEntrenador}}</strong></nav>
+        <b>{{tituloAyudaEntrenador}} · ¿Qué hago aquí?</b>
         <p>{{pasosEntrenadorActual[0]}}</p>
       </div>
+      <button type="button" class="trainer-task-return" (click)="cambiar('resumen')">← Volver a mi panel</button>
       <details *ngIf="pasosEntrenadorActual.length>1">
-        <summary>Ver pasos</summary>
+        <summary>Ver los 3 pasos</summary>
         <ol><li *ngFor="let paso of pasosEntrenadorActual">{{paso}}</li></ol>
       </details>
     </section>
@@ -171,7 +174,7 @@
           <section class="trainer-card trainer-plans-panel">
             <header class="trainer-section-head">
               <div><span>MI TRABAJO</span><h2>Rutinas registradas</h2><p>Accede a tus planes sin volver a buscar al socio.</p></div>
-              <button type="button" class="trainer-link-button" (click)="cambiar('rutinas')">Ver mis rutinas <span aria-hidden="true">→</span></button>
+              <button type="button" class="trainer-link-button" (click)="cambiar('rutinas')">Ver rutinas de socios <span aria-hidden="true">→</span></button>
             </header>
             <div class="trainer-plan-list" *ngIf="rutinasSeguimiento.length">
               <article class="trainer-plan-item" *ngFor="let r of rutinasSeguimiento">

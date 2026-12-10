@@ -74,10 +74,27 @@ try{
       'Desbordamiento horizontal en '+modulo.nombre+': '+JSON.stringify(dimensiones));
     assert.ok(!(await page.locator('.member-loading-card').count()),
       'El portal volvió a bloquearse con pantalla de carga completa: '+modulo.nombre);
+    if(modulo.id!=='inicio'){
+      const ubicacion=page.locator('.member-task-breadcrumb');
+      assert.ok(await ubicacion.isVisible(),'Falta ubicación en '+modulo.nombre);
+      assert.match(await ubicacion.innerText(),/Inicio/);
+      assert.ok(await page.locator('.member-task-return').isVisible(),
+        'No hay botón para regresar desde '+modulo.nombre);
+    }
     const nombreArchivo=modulo.id.replace(/[^a-z]+/g,'-');
     await page.screenshot({path:evidence+'/movil-'+nombreArchivo+'.png',animations:'disabled'});
     resultados.push({modulo:modulo.nombre,ms:navegacionMs,ancho:dimensiones.ancho,desborde:false});
     console.log('OK: '+modulo.nombre+' a 390px, '+navegacionMs+' ms');
+  }
+
+  // Submódulos no regresan a una pantalla arbitraria: conservan su área lógica.
+  for(const [modulo,origen] of [['reservas','clases'],['pedidos','productos']]){
+    await page.goto(base+'/usuario?modulo='+modulo,{waitUntil:'domcontentloaded'});
+    await page.locator('.member-task-return').waitFor({state:'visible',timeout:15000});
+    await page.locator('.member-task-return').click();
+    await page.waitForFunction(destino=>new URLSearchParams(location.search).get('modulo')===destino,
+      origen,{timeout:15000});
+    console.log('OK: Volver desde '+modulo+' lleva a '+origen);
   }
 
   await page.goto(base+'/usuario?modulo=productos',{waitUntil:'domcontentloaded'});

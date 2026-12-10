@@ -274,3 +274,23 @@ nav.mg-focus-sidebar.mg-clear-navigation > button.mg-focus-nav-button > span:las
 nav.mg-focus-sidebar.mg-clear-navigation > button.mg-focus-nav-button > .mg-focus-nav-icon {
   font-size: 21px !important;
 }
+
+/* Ubicación y salida inequívoca para cada tarea administrativa. */
+.admin-shell .mg-role-task-guide .mg-task-location{
+  display:block;margin-bottom:5px;font-size:12px;font-weight:650;
+  line-height:1.35;color:#526272;overflow-wrap:anywhere;
+}
+.admin-shell .mg-role-task-guide .mg-task-return{
+  flex:0 0 auto;min-height:42px;padding:9px 13px;
+  border:1px solid #313e4e;border-radius:4px;background:#293644;
+  color:#fff;font-size:13px;font-weight:750;cursor:pointer;white-space:nowrap;
+}
+.admin-shell .mg-role-task-guide .mg-task-return:focus-visible{
+  outline:3px solid #c43a53;outline-offset:2px;
+}
+.admin-shell .mg-role-task-guide .mg-task-return:hover{background:#1d2935}
+@media(max-width:660px){
+  .admin-shell .mg-role-task-guide .mg-task-return{
+    margin-top:10px;width:100%;white-space:normal;text-align:center;
+  }
+}

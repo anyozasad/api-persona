@@ -619,6 +619,11 @@ try {
       'La búsqueda no debe abrir menús laterales adicionales.');
     assert.equal(await page.locator('.mg-mantis-breadcrumb').count(),0,
       'No debe repetirse la ruta del módulo en varias cabeceras.');
+    assert.match(await page.locator('.mg-task-location').innerText(),/Inicio.*Productos.*Stock/,
+      'El administrador necesita saber en qué área y función está.');
+    await page.locator('.mg-role-task-guide .mg-task-return').click();
+    assert.equal(await page.locator('.mg-current-topbar h1').innerText(),'Inicio',
+      'El botón Volver a Inicio debe funcionar desde Stock.');
   });
 
   await paso('Administración abre configuración sin menús ni controles duplicados',async()=>{
@@ -635,6 +640,11 @@ try {
       'Gestionar respaldos','Diagnóstico avanzado']){
       await configuracion.getByRole('button',{name:herramienta}).waitFor({timeout:20000});
     }
+    await configuracion.getByRole('button',{name:'Gestionar respaldos'}).click();
+    await page.locator('.mg-maintenance-grid').waitFor({timeout:15000});
+    assert.match(await page.locator('.mg-current-topbar h1').innerText(),/Respaldo|mantenimiento/i);
+    await page.locator('.mg-role-task-guide .mg-task-return').click();
+    await configuracion.waitFor({timeout:15000});
     assert.equal(await menu.locator('.mg-simple-group').count(),0);
     await page.screenshot({path:'evidencias-dashboard/21_Configuracion_sin_modulos_duplicados.png',
       fullPage:true,animations:'disabled'});
@@ -645,7 +655,7 @@ try {
       {nombre:'Socios',principal:'clientes',min:3,max:3,secundario:'Membresías',destino:'membresias'},
       {nombre:'Clases y reservas',principal:'reservas',min:2,max:2,secundario:'Clases',destino:'clases'},
       {nombre:'Productos',principal:'productos',min:3,max:3,secundario:'Stock',destino:'inventario'},
-      {nombre:'Ventas y caja',principal:'ventas',min:3,max:3,secundario:'Caja',destino:'caja'},
+      {nombre:'Ventas y caja',principal:'ventas',min:4,max:4,secundario:'Caja',destino:'caja'},
       {nombre:'Atención al socio',principal:'soporte',min:3,max:3,secundario:'Avisos',destino:'comunicacion'},
       {nombre:'Administración',principal:'reportes-admin',min:3,max:3,secundario:'Usuarios',destino:'usuarios'}
     ];
@@ -1214,6 +1224,12 @@ try {
           destinos[i],{timeout:15000});
         assert.ok(await clientePage.locator('.member-main').isVisible(),
           'La navegación del socio no abrió '+secciones[i]);
+        if(destinos[i]!=='inicio'){
+          assert.ok(await clientePage.locator('.member-task-return').isVisible(),
+            'El socio no encuentra cómo regresar desde '+secciones[i]);
+          assert.match(await clientePage.locator('.member-task-breadcrumb').innerText(),/Inicio/,
+            'El socio no sabe en qué pantalla está.');
+        }
       }
 
       // "No me hagas pensar": el socio ve su siguiente paso y un único botón.
@@ -1395,8 +1411,13 @@ try {
         await coach.locator('.trainer-content h1').filter({hasText:destino==='Rutinas'?'Rutinas':
           destino==='Socios'?'Socios disponibles':destino==='Asistencia a clases'?'Asistencia a clases':'Horarios de clases'})
           .waitFor({timeout:12000});
+        assert.match(await coach.locator('.trainer-task-location').innerText(),/Mi panel/,
+          'El entrenador debe reconocer su ubicación en '+destino);
+        assert.ok(await coach.locator('.trainer-task-return').isVisible(),
+          'Falta el botón Volver a mi panel en '+destino);
       }
-
+      await coach.locator('.trainer-task-return').click();
+      await coach.locator('.trainer-overview').waitFor({timeout:12000});
       await menu.getByRole('button',{name:'Socios',exact:true}).click();
       const fila=coach.locator('.trainer-table-wrap tbody tr')
         .filter({hasText:'Cuenta Portal Verificado'}).first();
