@@ -113,7 +113,21 @@ import {
         </aside>
       </div>
 
-      <main class="member-main" *ngIf="!cargando || moduloActivo==='inicio' || moduloActivo==='bienestar' || moduloActivo==='pagos'; else cargandoTpl">
+      <main class="member-main">
+        <!-- El menú sigue operativo mientras llega cada respuesta de Laravel.
+             Nunca reemplazar una sección completa por una pantalla vacía. -->
+        <section *ngIf="!modulosConsultados.has(moduloActivo) && (cargando || actualizandoModulo) && !['inicio','pagos','bienestar','soporte','avisos','progreso','calendario'].includes(moduloActivo)"
+          class="member-module-card member-loading-inline" role="status" aria-live="polite">
+          <span class="mg-home-loading-dot" aria-hidden="true"></span>
+          <h2>Abriendo {{tituloModuloActual}}...</h2>
+          <p>Estamos consultando esta sección. Puedes utilizar el menú mientras se actualiza.</p>
+        </section>
+        <section *ngIf="!modulosConsultados.has(moduloActivo) && !cargando && !actualizandoModulo && !['inicio','pagos','bienestar','soporte','avisos','progreso','calendario'].includes(moduloActivo)"
+          class="member-module-card member-loading-inline" role="alert">
+          <h2>No se pudo consultar esta sección</h2>
+          <p>Tus datos siguen guardados. Intenta actualizar la información.</p>
+          <button type="button" class="module-refresh-btn" (click)="sincronizarDatosCliente(false)">Volver a intentar</button>
+        </section>
         <section *ngIf="!cargando && ['rutinas','clases','pagos','productos'].includes(moduloActivo)" class="member-one-task-guide" aria-label="Qué puedes hacer aquí">
           <b>{{moduloActivo==='rutinas' ? 'MIS RUTINAS' : moduloActivo==='clases' ? 'CLASES' : moduloActivo==='pagos' ? 'MEMBRESÍA' : 'PRODUCTOS'}}</b>
           <span>{{moduloActivo==='rutinas' ? 'Tu entrenador decide los ejercicios. Aquí solo consultas lo asignado o solicitas una rutina.' : moduloActivo==='clases' ? 'Elige un horario y confirma una reserva; el entrenador dirige la clase.' : moduloActivo==='pagos' ? 'Consulta tu vigencia y pagos. El personal confirma las operaciones.' : 'Consulta artículos y solicita productos disponibles del gimnasio.'}}</span>
@@ -630,7 +644,7 @@ import {
           </section>
         </section>
 
-        <section *ngIf="moduloActivo==='productos'" class="member-shop-page member-enter-up" aria-label="Productos del gimnasio">
+        <section *ngIf="moduloActivo==='productos' && modulosConsultados.has('productos')" class="member-shop-page member-enter-up" aria-label="Productos del gimnasio">
           <header class="wix-products-head">
             <div class="wix-products-head-copy">
               <small>TIENDA · MALLQUI GYM</small>
@@ -1352,7 +1366,7 @@ import {
           </section>
         </section>
 
-        <section *ngIf="moduloActivo==='rutinas'" class="member-module module-routines-v34 mg-routines-page member-enter-up" aria-label="Mis rutinas de entrenamiento">
+        <section *ngIf="moduloActivo==='rutinas' && modulosConsultados.has('rutinas')" class="member-module module-routines-v34 mg-routines-page member-enter-up" aria-label="Mis rutinas de entrenamiento">
           <header class="mg-focus-routine-hero">
             <div class="mg-focus-routine-heading">
               <span class="mg-focus-kicker">MIS RUTINAS · MALLQUI GYM</span>
@@ -1460,7 +1474,7 @@ import {
           </section>
         </section>
 
-        <section *ngIf="moduloActivo==='clases'" class="member-module classes-live-page member-enter-up">
+        <section *ngIf="moduloActivo==='clases' && modulosConsultados.has('clases')" class="member-module classes-live-page member-enter-up">
           <section class="classes-live-head">
             <div class="classes-live-copy">
               <span>CLASES · MALLQUI GYM</span>
@@ -1614,7 +1628,7 @@ import {
           </section>
         </section>
 
-        <section *ngIf="moduloActivo==='reservas'" class="member-module apex-reservations-page member-enter-up">
+        <section *ngIf="moduloActivo==='reservas' && modulosConsultados.has('reservas')" class="member-module apex-reservations-page member-enter-up">
           <section class="apex-reservations-hero" aria-label="Mis reservas en Mallqui Gym">
             <img class="apex-reservations-photo" src="assets/mallqui/mallqui-hero-interior-4k.webp"
                  alt="" aria-hidden="true" loading="lazy">
@@ -1696,7 +1710,7 @@ import {
           </section>
         </section>
 
-        <section *ngIf="moduloActivo==='asistencias'" class="member-module mg-attendance-page member-enter-up">
+        <section *ngIf="moduloActivo==='asistencias' && modulosConsultados.has('asistencias')" class="member-module mg-attendance-page member-enter-up">
           <div class="member-module-hero hero-photo hero-photo-asistencias">
             <div><span>SEGUIMIENTO · MALLQUI GYM</span><h1>Mis asistencias</h1><p>Consulta las visitas registradas por el personal del gimnasio y las indicaciones de tu entrenador.</p></div>
             <button type="button" class="module-refresh-btn" (click)="sincronizarDatosCliente()" [disabled]="actualizandoModulo">
@@ -1796,18 +1810,18 @@ import {
             <div class="module-hero-icon">▤</div>
           </div>
 
-          <div *ngIf="cargando" class="member-module-card" role="status" aria-live="polite"
+          <div *ngIf="cargando || (!modulosConsultados.has('pagos') && actualizandoModulo)" class="member-module-card" role="status" aria-live="polite"
                style="margin:18px 0;padding:26px;background:#172126;border:1px solid #333f45;color:#f3f5f6;border-radius:0;">
             <h2 style="font-size:20px;margin:0 0 8px;">Consultando tu membresía</h2>
             <p style="margin:0;color:#bac6cb;">Estamos recuperando tu plan y los pagos registrados. Puedes cambiar de sección mientras termina la consulta.</p>
           </div>
-          <div *ngIf="!cargando && !portalCargado" class="member-module-card" role="alert"
+          <div *ngIf="!cargando && !actualizandoModulo && !modulosConsultados.has('pagos')" class="member-module-card" role="alert"
                style="margin:18px 0;padding:26px;background:#172126;border:1px solid #333f45;color:#f3f5f6;border-radius:0;">
             <h2 style="font-size:20px;margin:0 0 8px;">No se pudo cargar tu membresía</h2>
             <p style="margin:0 0 14px;color:#bac6cb;">La información todavía no está disponible. No significa que tu plan o tus pagos se hayan eliminado.</p>
             <button type="button" class="module-refresh-btn" (click)="cargar()">Volver a consultar</button>
           </div>
-          <ng-container *ngIf="!cargando && portalCargado">
+          <ng-container *ngIf="!cargando && portalCargado && modulosConsultados.has('pagos')">
           <section *ngIf="pestanaMembresia==='suscripciones'" class="membership-current-status" id="membresia-actual">
             <article class="membership-current-card" [class.inactive]="!membresiaActual">
               <div class="membership-current-icon">{{membresiaActual ? '✓' : '!'}}</div>
@@ -2090,7 +2104,7 @@ import {
           </ng-container>
         </section>
 
-        <section *ngIf="moduloActivo==='perfil'" class="member-module member-enter-up">
+        <section *ngIf="moduloActivo==='perfil' && modulosConsultados.has('perfil')" class="member-module member-enter-up">
           <div class="member-module-hero hero-photo hero-photo-perfil">
             <div><span>CUENTA PERSONAL</span><h1>Mi perfil</h1><p>Mantén actualizada tu información de contacto y seguridad.</p></div>
             <button type="button" class="module-refresh-btn" (click)="sincronizarDatosCliente()" [disabled]="actualizandoModulo">
@@ -2614,6 +2628,8 @@ import {
 export class UsuarioComponent implements OnInit, OnDestroy {
   @ViewChild('filtrosClases') private filtrosClasesEl?:ElementRef<HTMLDetailsElement>;
   moduloActivo='inicio'; cargando=true; portalCargado=false; error=''; toast='';
+  // Solo muestra datos tras recibir la sección real; evita mensajes falsos de "sin registros".
+  modulosConsultados = new Set<string>();
   modulosConError:string[]=[];
   erroresDetallePortal: Record<string,{http:number}>={};
   guardandoPreferenciaEntrenamiento=false;
@@ -2740,7 +2756,8 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   private navegacionPortal?:Subscription;
   private portalCarga?:Subscription;
   private autoSyncPortal:any=null;
-  private readonly autoSyncCadaMs=30000;
+  // Evita consultas largas de todo el portal cada 30 segundos mientras el socio navega.
+  private readonly autoSyncCadaMs=120000;
   private consultaPortalEnCurso=false;
   private sincronizacionPendiente=false;
   private onWindowFocus=()=>this.sincronizarPortalAutomatico();
@@ -2771,10 +2788,11 @@ export class UsuarioComponent implements OnInit, OnDestroy {
         ? (['casa','club','asistencias'].includes(moduloRuta) ? 'rutinas' : safeModule(moduloRuta))
         : (this.planSolicitadoRuta ? 'pagos' : 'inicio');
     }catch{this.moduloActivo='inicio';}
-    this.cargarEstadoSistema();
+    // El diagnóstico integral comprueba caja/ventas y puede tardar decenas de
+    // segundos; no bloquear ni competir con los datos del socio al iniciar.
     this.cargar();
-    // Inicio también necesita saber si el socio ya solicitó una rutina.
-    this.cargarSolicitudRutina();
+    // Solo consultar solicitudes si esta pantalla las usa.
+    if (this.moduloActivo==='inicio' || this.moduloActivo==='rutinas') this.cargarSolicitudRutina();
 
     // Al retroceder o avanzar en el navegador, restaurar la sección visible.
     // Sin ?modulo la primera entrada siempre empieza en Inicio.
@@ -2810,9 +2828,11 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   sincronizarPortalAutomatico():void{
     if(this.sinConexion || !navigator.onLine || document.hidden || this.cargando || this.actualizandoModulo || this.sesionCasaActiva || this.consultaPortalEnCurso)return;
     this.consultaPortalEnCurso=true;
-    this.api.cargarPortalCliente(this.moduloActivo).subscribe({
+    const vistaSolicitada=this.moduloActivo;
+    this.api.cargarPortalCliente(vistaSolicitada).subscribe({
       next:r=>{
         this.consultaPortalEnCurso=false;
+        this.modulosConsultados.add(vistaSolicitada);
         this.modulosConError=Array.isArray(r?.erroresModulos) ? r.erroresModulos : [];
         this.erroresDetallePortal=r?.erroresDetalle||{};
         const camposPortal:Record<string,string>={Resumen:'resumen',Perfil:'perfil','Membresía':'membresia',Pagos:'pagos',Rutinas:'rutinas',Asistencias:'asistencias',Reservas:'reservas',Compras:'compras',Productos:'productos',Clases:'clases',Planes:'membresiasDisponibles','Configuración':'gymInfo'};
@@ -2873,7 +2893,8 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     this.cargando=true;
     this.portalCargado=false;
     this.error='';
-    this.portalCarga=this.api.cargarPortalCliente(this.moduloActivo).pipe(
+    const vistaSolicitada = this.moduloActivo;
+    this.portalCarga=this.api.cargarPortalCliente(vistaSolicitada).pipe(
       timeout(45000),
       finalize(()=>{this.cargando=false;})
     ).subscribe({
@@ -2902,12 +2923,17 @@ export class UsuarioComponent implements OnInit, OnDestroy {
         this.preseleccionarPlanActual();
         this.aplicarPlanSolicitadoRuta();
         this.portalCargado=true;
+        this.modulosConsultados.add(vistaSolicitada);
+        this.apiConectada=true;
+        this.dbConectada=true; // Se obtuvo información del socio desde Laravel + MySQL.
+        this.dbOperativa=true;
         if(this.moduloActivo==='perfil')this.cargarFotoPerfil();
         if(this.moduloActivo==='casa' || this.moduloActivo==='rutinas')this.cargarEntrenamientoCasa();
         this.cargarContadorAvisos();
       },
       error:e=>{
         this.modulosConError=[];
+        this.cargarEstadoSistema();
         this.error=e?.name==='TimeoutError'
           ? 'La conexión está tardando demasiado. Comprueba Laravel y MySQL y vuelve a intentar.'
           : this.errorApi(e);
@@ -3001,8 +3027,11 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     if(m==='avisos')this.cargarContadorAvisos();
     if(m==='perfil')this.cargarFotoPerfil();
 
-    // Los módulos operativos siempre consultan datos actuales al abrirse.
-    if(['casa','rutinas','clases','reservas','asistencias','pagos','perfil'].includes(m)){
+    // Al navegar, cancelar una consulta inicial para una vista anterior y
+    // solicitar la sección nueva. No esperar 30-45 segundos tras un clic.
+    if (this.cargando && !this.portalCargado) {
+      this.cargar();
+    } else if (['casa','rutinas','clases','reservas','asistencias','pagos','perfil','productos','pedidos','progreso','calendario'].includes(m)) {
       this.sincronizarDatosCliente(false);
     }
 
@@ -3351,8 +3380,10 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     this.actualizandoModulo=true;
     this.error='';
 
-    this.api.cargarPortalCliente(this.moduloActivo).subscribe({
+    const vistaSolicitada=this.moduloActivo;
+    this.api.cargarPortalCliente(vistaSolicitada).subscribe({
       next:r=>{
+        this.modulosConsultados.add(vistaSolicitada);
         this.modulosConError=Array.isArray(r?.erroresModulos) ? r.erroresModulos : [];this.erroresDetallePortal=r?.erroresDetalle||{};
         const camposPortal:Record<string,string>={Resumen:'resumen',Perfil:'perfil','Membresía':'membresia',Pagos:'pagos',Rutinas:'rutinas',Asistencias:'asistencias',Reservas:'reservas',Compras:'compras',Productos:'productos',Clases:'clases',Planes:'membresiasDisponibles','Configuración':'gymInfo'};
         const disponible=(nombre:string)=>!this.modulosConError.includes(nombre) && Object.prototype.hasOwnProperty.call(r||{},camposPortal[nombre]||'');
