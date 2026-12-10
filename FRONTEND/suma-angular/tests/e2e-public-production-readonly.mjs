@@ -20,7 +20,7 @@ try {
   const pagina=await contexto.newPage();
   pagina.on('pageerror',e=>errores.push('JS: '+e.message));
   pagina.on('response',r=>{
-    if (r.status()>=400 && /\\.(?:js|mjs|css)(?:\\?|$)/i.test(new URL(r.url()).pathname))
+    if (r.status()>=400 && /\.(?:js|mjs|css)(?:\?|$)/i.test(new URL(r.url()).pathname))
       errores.push('Recurso '+r.status()+': '+r.url());
   });
 
