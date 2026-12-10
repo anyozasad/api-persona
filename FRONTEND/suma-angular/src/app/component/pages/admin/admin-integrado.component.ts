@@ -4157,7 +4157,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   /** Funciones frecuentes visibles al entrar a cada área; el resto sigue disponible sin duplicarse. */
   readonly opcionesFrecuentesMenu: Record<string,string[]> = {
     members:['membresias','renovaciones'],
-    training:['clases','rutinas'],
+    training:['clases','entrenador'],
     operations:['inventario','compras'],
     finance:['caja','gastos'],
     communication:['soporte','comunicacion'],
