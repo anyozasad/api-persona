@@ -300,7 +300,7 @@ try {
     ['/compras','Compras','26_Compras'],
     ['/ventas','Ventas','27_Ventas'],
     ['/kardex','Kardex','28_Kardex'],
-    ['/auditoria','Auditoría','29_Auditoria']
+    ['/auditoria','Historial del sistema','29_Auditoria']
   ];
   for(const [ruta,contenido,nombre] of modulos){
     await paso('Ruta '+ruta+' abre módulo propio',()=>pantalla(ruta,contenido,nombre));
