@@ -1539,78 +1539,6 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
         </section>
       </ng-container>
 
-      <ng-container *ngIf="seccion==='asistencias' || seccion==='attendance-tools'">
-        <section class="management-grid">
-          <article class="admin-form-card">
-            <div class="management-heading">
-              <div><h2>Acceso con credencial</h2><p>Escanea el código de barras del socio o escribe su código MG/DNI.</p></div>
-              <span>▥</span>
-            </div>
-            <form (ngSubmit)="registrarAccesoPorCodigo()">
-              <label>Código de acceso
-                <input [(ngModel)]="asistenciaCodigo"
-                       name="ascodigo"
-                       autocomplete="off"
-                       placeholder="MG-000001 o DNI"
-                       maxlength="40">
-              </label>
-              <button class="admin-primary" type="submit" [disabled]="procesandoAccesoCodigo || !asistenciaCodigo.trim()">
-                {{procesandoAccesoCodigo ? 'Validando...' : 'Escanear / registrar acceso'}}
-              </button>
-            </form>
-            <div class="access-scan-result" *ngIf="ultimoAccesoCodigo">
-              <span [class.exit]="ultimoAccesoCodigo.accion==='Salida'">{{ultimoAccesoCodigo.accion==='Salida' ? 'SALIDA' : 'ACCESO OK'}}</span>
-              <div>
-                <b>{{nombreCliente(ultimoAccesoCodigo.cliente)}}</b>
-                <small>{{ultimoAccesoCodigo.codigo_socio}} · {{ultimoAccesoCodigo.membresia?.membresia?.nombre || 'Membresía validada'}}</small>
-              </div>
-            </div>
-          </article>
-
-          <article class="admin-form-card">
-            <div class="management-heading"><div><h2>Control manual</h2><p>Alternativa para recepción cuando no se usa lector.</p></div><span>▣</span></div>
-            <form>
-              <label>Cliente
-                <select [(ngModel)]="asistenciaCliente" name="ascliente">
-                  <option [ngValue]="0">Seleccionar</option>
-                  <option *ngFor="let c of clientes" [ngValue]="c.id_cliente">{{nombreCliente(c)}}</option>
-                </select>
-              </label>
-              <p *ngIf="!asistenciaCliente" class="mg-boton-bloqueado-explicacion" role="status">Selecciona primero un socio para registrar su entrada o salida.</p>
-              <div class="form-row">
-                <button class="admin-primary" type="button" (click)="registrarEntrada()" [disabled]="!asistenciaCliente || asistenciaGuardando">{{asistenciaGuardando ? 'Guardando...' : 'Registrar entrada'}}</button>
-                <button class="admin-secondary" type="button" (click)="registrarSalida()" [disabled]="!asistenciaCliente || asistenciaGuardando">Registrar salida</button>
-              </div>
-            </form>
-          </article>
-
-          <article class="admin-list-card wide-card">
-            <div class="management-heading"><div><h2>Historial</h2><p>{{asistencias.length}} registros.</p></div></div>
-            
-            <div class="mg-membership-search mg-context-search" role="search" aria-label="Buscar asistencias registrados">
-              <label class="mg-membership-search-input" for="mg-buscar-asistencias">
-                <span aria-hidden="true">⌕</span>
-                <input id="mg-buscar-asistencias" type="search" [(ngModel)]="busquedasTablas['asistencias']"
-                  placeholder="Socio, DNI, fecha de entrada o estado" aria-label="Buscar asistencias: Socio, DNI, fecha de entrada o estado"
-                  autocomplete="off" spellcheck="false">
-              </label>
-              <button type="button" *ngIf="busquedasTablas['asistencias']" class="mg-membership-search-clear"
-                (click)="busquedasTablas['asistencias']=''" aria-label="Limpiar búsqueda de asistencias">Limpiar</button>
-              <span class="mg-membership-search-count" role="status" aria-live="polite">
-                {{asistenciasBuscadas.length}} de {{asistencias.length}} asistencias
-              </span>
-            </div>
-            <p class="mg-context-empty" *ngIf="asistencias.length && !asistenciasBuscadas.length">
-              No se encontraron asistencias con ese criterio.
-              <button type="button" (click)="busquedasTablas['asistencias']=''">Ver todos</button>
-            </p>
-            <div class="table-wrap"><table class="management-table"><thead><tr><th>Cliente</th><th>Entrada</th><th>Salida</th><th>Estado</th></tr></thead><tbody>
-              <tr *ngFor="let a of asistenciasBuscadas"><td>{{nombreCliente(a.cliente)}}</td><td>{{fecha(a.fecha_hora_entrada)}}</td><td>{{fecha(a.fecha_hora_salida)}}</td><td>{{a.estado}}</td></tr>
-            </tbody></table></div>
-          </article>
-        </section>
-      </ng-container>
-
       <ng-container *ngIf="seccion==='productos'">
         <div class="embedded-productos"><app-productos></app-productos></div>
       </ng-container>
@@ -3855,7 +3783,6 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   readonly accesosPrincipalesAdmin: Array<{id:string;nombre:string;icono:string;ayuda:string}> = [
     {id:'clientes',nombre:'Socios',icono:'♙',ayuda:'Registrar y administrar socios'},
     {id:'reservas',nombre:'Reservas',icono:'◫',ayuda:'Programar y controlar sesiones'},
-    {id:'asistencias',nombre:'Asistencia',icono:'✓',ayuda:'Control de entradas y salidas'},
     {id:'productos',nombre:'Productos',icono:'▦',ayuda:'Fotos, precios y existencias'},
     {id:'ventas',nombre:'Ventas',icono:'▤',ayuda:'Registrar ventas y descontar stock'},
     {id:'pagos',nombre:'Pagos',icono:'S/',ayuda:'Membresías y cobros'}
@@ -3889,10 +3816,9 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
         {id:'renovaciones',nombre:'Por vencer'}
       ]},
     {id:'entrenamiento',nombre:'Clases y reservas',icono:'◫',principal:'reservas',
-      ayuda:'Programa clases, controla asistencias y asigna rutinas.',
+      ayuda:'Organiza horarios y reservas. El entrenador dirige las rutinas y controla sus clases.',
       opciones:[
         {id:'reservas',nombre:'Reservas'},
-        {id:'asistencias',nombre:'Asistencia'},
         {id:'clases',nombre:'Clases'},
         {id:'rutinas',nombre:'Rutinas'}
       ]},
@@ -4206,7 +4132,6 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     ]},
     {id:'training',titulo:'Clases y entrenamiento',icono:'✦',items:[
       {id:'reservas',nombre:'Reservas'},
-      {id:'asistencias',nombre:'Asistencia'},
       {id:'clases',nombre:'Clases y horarios'},
       {id:'rutinas',nombre:'Rutinas'},
       {id:'seguimiento',nombre:'Seguimiento'},
@@ -4469,6 +4394,10 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     // Mantener la ubicación después de F5 sin usar rutas ocultas ni guardar datos privados.
     const moduloEnUrl=this.route?.snapshot?.queryParamMap?.get('modulo');
     this.seccion = this.normalizarSegcion(this.route?.snapshot?.data?.['seccion'] || moduloEnUrl || this.seccionInicial || 'dashboard');
+    // El control de asistencia a clases corresponde al entrenador, no al acceso del administrador.
+    if (['asistencias','attendance-tools','asistencias-legacy'].includes(String(moduloEnUrl || '')) && this.route?.snapshot?.routeConfig?.path === 'admin') {
+      void this.router.navigate([], {relativeTo:this.route, queryParams:{modulo:'reservas'}, queryParamsHandling:'merge', replaceUrl:true});
+    }
     // Enlaces antiguos a Planes van a Membresías, sin conservar una pantalla duplicada.
     if (moduloEnUrl === 'planes' && this.route?.snapshot?.routeConfig?.path === 'admin') {
       void this.router.navigate([], {relativeTo:this.route, queryParams:{modulo:'membresias'}, queryParamsHandling:'merge', replaceUrl:true});
@@ -4566,7 +4495,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       {claves:['socio','socios','cliente','clientes','miembro','miembros'],seccion:'clientes'},
       {claves:['membresia','membresias'],seccion:'membresias'},
       {claves:['pago','pagos'],seccion:'pagos'},
-      {claves:['asistencia','asistencias','entrada','salida','control de acceso'],seccion:'asistencias'},
+      {claves:['asistencia','asistencias','entrada','salida','control de acceso'],seccion:'reservas'},
       {claves:['tarifa','tarifas','plan','planes'],seccion:'membresias'},
       {claves:['clase','clases'],seccion:'clases'},
       {claves:['reserva','reservas','agenda'],seccion:'reservas'},
@@ -4773,7 +4702,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     if(id==='entrenador-admin' || id==='entrenador-legacy') return 'entrenador';
     if(id==='planes' || id==='planes-admin' || id==='planes-legacy') return 'membresias';
     if(id==='rutinas-admin' || id==='rutinas-legacy') return 'rutinas';
-    if(id==='asistencias-legacy') return 'asistencias';
+    if(id==='asistencias' || id==='attendance-tools' || id==='asistencias-legacy') return 'reservas';
     if(id==='nutricion-legacy') return 'nutricion';
     if(['members-list','members-cards','add-member','edit-member','edit-member-details'].includes(id)) return 'clientes';
     if(id==='trainer-profile') return 'entrenador';
@@ -4856,7 +4785,6 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
           {id:'rutinas',nombre:'Rutinas'},
           {id:'seguimiento',nombre:'Seguimiento'},
           {id:'progreso-fisico',nombre:'Progreso'},
-          {id:'asistencias',nombre:'Asistencia'},
           {id:'nutricion',nombre:'Nutrición'},
           {id:'entrenador',nombre:'Entrenador'}
         ];
