@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Support\Str;
 use Tests\TestCase;
 
@@ -23,6 +24,9 @@ class UsuarioCuentaAceptacionTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        // Estas pruebas comprueban la lógica de cuenta, no los límites por IP.
+        // El middleware de rate limiting se valida en pruebas de seguridad aparte.
+        $this->withoutMiddleware(ThrottleRequests::class);
         Mail::fake();
     }
 
@@ -68,6 +72,9 @@ class UsuarioCuentaAceptacionTest extends TestCase
             ->assertOk()->assertJsonPath('usuario.correo', $datos['correo']);
 
         $this->postJson('/api/auth/logout')->assertOk();
+        // PHPUnit reutiliza la aplicación entre peticiones. Reiniciar el guard
+        // equivale a una nueva petición HTTP sin identidad cacheada.
+        $this->app['auth']->forgetGuards();
         $this->getJson('/api/auth/me')->assertUnauthorized();
     }
 
@@ -100,6 +107,29 @@ class UsuarioCuentaAceptacionTest extends TestCase
             'login' => $datos['correo'],
             'contrasena' => 'NuevaClave2026!',
         ])->assertOk();
+    }
+
+    public function test_edicion_de_perfil_se_puede_volver_a_leer_de_mysql(): void
+    {
+        $datos = $this->datosSocio();
+        $registro = $this->postJson('/api/auth/register', $datos);
+        $registro->assertCreated();
+        $this->withToken((string) $registro->json('access_token'));
+
+        $this->putJson('/api/mi-cuenta/perfil', [
+            'nombres' => 'Socio Actualizado',
+            'telefono' => '911222333',
+        ])->assertOk()->assertJsonPath('cliente.nombres', 'Socio Actualizado');
+
+        $this->getJson('/api/mi-cuenta/perfil')
+            ->assertOk()->assertJsonPath('nombres', 'Socio Actualizado')
+            ->assertJsonPath('telefono', '911222333');
+
+        $this->assertDatabaseHas('clientes', [
+            'dni' => $datos['dni'],
+            'nombres' => 'Socio Actualizado',
+            'telefono' => '911222333',
+        ]);
     }
 
     public function test_recuperacion_por_correo_no_filtra_si_existe_la_cuenta_y_restablece_con_token_valido(): void
