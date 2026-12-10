@@ -1,0 +1,62 @@
+name: Mallqui Gym - web publica sin pantallas en blanco
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'FRONTEND/suma-angular/src/index.html'
+      - 'FRONTEND/suma-angular/src/main.ts'
+      - 'FRONTEND/suma-angular/src/app/app.component.ts'
+      - 'FRONTEND/suma-angular/public/mallqui-offline-sw.js'
+      - 'FRONTEND/suma-angular/tests/e2e-public-production-readonly.mjs'
+      - '.github/workflows/mallqui-usuario-publico-readonly.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rutas-publicas:
+    name: Inicio, Login, Registro, Clases, Membresías y privacidad
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: FRONTEND/suma-angular/package-lock.json
+
+      - name: Instalar navegador de pruebas
+        working-directory: FRONTEND/suma-angular
+        run: |
+          npm ci --no-audit --no-fund
+          npm install --no-save --no-package-lock playwright@1.57.0
+          PLAYWRIGHT_HOST_PLATFORM_OVERRIDE=ubuntu24.04-x64 npx playwright install chromium
+
+      - name: Confirmar que Vercel ya publicó esta corrección
+        shell: bash
+        run: |
+          set -euo pipefail
+          LISTO=0
+          for intento in $(seq 1 80); do
+            if curl --fail --silent --show-error --location --max-time 15 \
+              'https://api-persona-rouge.vercel.app/' | grep -q '20261210-pwa-ligera-v5'; then
+              LISTO=1
+              break
+            fi
+            sleep 3
+          done
+          if [[ "$LISTO" != "1" ]]; then
+            echo "Vercel aún no publicó la versión pwa-ligera-v5"
+            exit 1
+          fi
+
+      - name: Comprobar rutas públicas en Chromium con service worker
+        working-directory: FRONTEND/suma-angular
+        env:
+          CI: 'true'
+        run: |
+          PLAYWRIGHT_HOST_PLATFORM_OVERRIDE=ubuntu24.04-x64 \
+            node tests/e2e-public-production-readonly.mjs
