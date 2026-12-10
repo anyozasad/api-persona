@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Support\Str;
 use Tests\TestCase;
@@ -32,11 +33,11 @@ class UsuarioCuentaAceptacionTest extends TestCase
             'usuarios' => ['id_usuario', 'nombre_usuario', 'contrasena', 'nombres', 'apellidos', 'dni', 'correo', 'rol', 'estado', 'id_cliente', 'fecha_registro'],
             'personal_access_tokens' => ['id', 'tokenable_type', 'tokenable_id', 'name', 'token'],
         ] as $tabla => $columnas) {
-            if (!\\Illuminate\\Support\\Facades\\Schema::hasTable($tabla)) {
+            if (!Schema::hasTable($tabla)) {
                 $this->markTestSkipped('El esquema legacy de '.$tabla.' se valida por separado.');
             }
             foreach ($columnas as $columna) {
-                if (!\\Illuminate\\Support\\Facades\\Schema::hasColumn($tabla, $columna)) {
+                if (!Schema::hasColumn($tabla, $columna)) {
                     $this->markTestSkipped('Esquema legacy incompleto: '.$tabla.'.'.$columna);
                 }
             }
