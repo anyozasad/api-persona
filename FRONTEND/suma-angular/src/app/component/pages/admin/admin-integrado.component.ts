@@ -2213,7 +2213,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
             </div>
             <form (ngSubmit)="guardarReservaAdmin()">
               <label><span class="mg-reserva-label">Socio</span>
-                <select name="resSocio" [(ngModel)]="reservaForm.id_cliente" (ngModelChange)="reservaError=''" required>
+                <select name="resSocio" style="font-size:16px!important" [(ngModel)]="reservaForm.id_cliente" (ngModelChange)="reservaError=''" required>
                   <option [ngValue]="0">Selecciona un socio</option>
                   <option *ngFor="let c of clientes" [ngValue]="c.id_cliente" [disabled]="c.estado!=='Activo'">
                     {{nombreCliente(c)}} · {{c.dni}}
@@ -2221,7 +2221,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
                 </select>
               </label>
               <label><span class="mg-reserva-label">Clase y horario</span>
-                <select name="resClase" [(ngModel)]="reservaForm.id_clase" (ngModelChange)="ajustarFechaAlElegirClase()" required>
+                <select name="resClase" style="font-size:16px!important" [(ngModel)]="reservaForm.id_clase" (ngModelChange)="ajustarFechaAlElegirClase()" required>
                   <option [ngValue]="0">Selecciona una clase</option>
                   <option *ngFor="let c of clases" [ngValue]="c.id_clase" [disabled]="c.estado!=='Activo'">
                     {{c.nombre}} · {{c.dia_semana}} · {{c.hora_inicio}}
@@ -2229,7 +2229,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
                 </select>
               </label>
               <label><span class="mg-reserva-label">Fecha de la clase</span>
-                <input type="date" name="resFecha" [(ngModel)]="reservaForm.fecha_clase" (ngModelChange)="reservaError=''"
+                <input type="date" name="resFecha" style="font-size:16px!important" [(ngModel)]="reservaForm.fecha_clase" (ngModelChange)="reservaError=''"
                   [min]="fechaMinimaReserva" [attr.aria-describedby]="'mg-ayuda-reserva'" required>
               </label>
               <p class="mg-reserva-ayuda" id="mg-ayuda-reserva" *ngIf="reservaForm.id_clase">Día de clase: <strong>{{diaClaseSeleccionada}}</strong>. La membresía y los cupos se comprobarán al guardar.</p>
