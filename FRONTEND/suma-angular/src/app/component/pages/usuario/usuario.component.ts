@@ -34,9 +34,9 @@ import {
 
           <nav class="mallqui-apex-menu" aria-label="Navegación principal">
             <button type="button" [class.active]="moduloActivo==='inicio'" (click)="abrirModulo('inicio')">Inicio</button>
-            <button type="button" [class.active]="moduloActivo==='rutinas'" (click)="abrirModulo('rutinas')">Mis rutinas</button>
-            <button type="button" [class.active]="moduloActivo==='clases' || moduloActivo==='reservas' || moduloActivo==='calendario'" (click)="abrirModulo('clases')">Clases</button>
-            <button type="button" [class.active]="moduloActivo==='pagos'" (click)="abrirModulo('pagos')">Membresía</button>
+            <button type="button" [class.active]="moduloActivo==='rutinas'" (click)="abrirModulo('rutinas')" title="Consulta las indicaciones que te asigna el entrenador">Mis rutinas</button>
+            <button type="button" [class.active]="moduloActivo==='clases' || moduloActivo==='reservas' || moduloActivo==='calendario'" (click)="abrirModulo('clases')" title="Consulta horarios y reserva una clase">Clases</button>
+            <button type="button" [class.active]="moduloActivo==='pagos'" (click)="abrirModulo('pagos')" title="Revisa tu mensualidad y los pagos de tu cuenta">Membresía</button>
             <button type="button" [class.active]="moduloActivo==='productos' || moduloActivo==='pedidos'" (click)="abrirModulo('productos')">Productos</button>
             <button type="button" [class.active]="moduloActivo==='soporte'" (click)="abrirModulo('soporte')">Ayuda</button>
           </nav>
@@ -114,6 +114,10 @@ import {
       </div>
 
       <main class="member-main" *ngIf="!cargando || moduloActivo==='inicio' || moduloActivo==='bienestar' || moduloActivo==='pagos'; else cargandoTpl">
+        <section *ngIf="!cargando && ['rutinas','clases','pagos','productos'].includes(moduloActivo)" class="member-one-task-guide" aria-label="Qué puedes hacer aquí">
+          <b>{{moduloActivo==='rutinas' ? 'MIS RUTINAS' : moduloActivo==='clases' ? 'CLASES' : moduloActivo==='pagos' ? 'MEMBRESÍA' : 'PRODUCTOS'}}</b>
+          <span>{{moduloActivo==='rutinas' ? 'Tu entrenador decide los ejercicios. Aquí solo consultas lo asignado o solicitas una rutina.' : moduloActivo==='clases' ? 'Elige un horario y confirma una reserva; el entrenador dirige la clase.' : moduloActivo==='pagos' ? 'Consulta tu vigencia y pagos. El personal confirma las operaciones.' : 'Consulta artículos y solicita productos disponibles del gimnasio.'}}</span>
+        </section>
         <div *ngIf="sinConexion" class="mg-offline-notice" role="status"><strong>Modo sin internet</strong><span>Los consejos y fotos previamente descargados siguen disponibles. Reservas, pagos y cambios de cuenta requieren conexión a Laravel y MySQL.</span></div>
         <div *ngIf="error" class="member-toast member-toast-error" role="alert"><span aria-hidden="true">!</span><b>{{error}}</b></div>
         <div *ngIf="modulosConError.length" class="member-toast member-toast-error member-sync-banner" role="alert">
@@ -474,7 +478,7 @@ import {
               <span class="mallqui-apex-kicker">TU ESPACIO · MALLQUI GYM</span>
               <h1>TU ENTRENAMIENTO,<br><strong>A TU RITMO.</strong></h1>
               <h2>Tu espacio personal en Mallqui Gym.</h2>
-              <p>Hola, <b>{{nombreCorto}}</b>. Aquí puedes entrenar, reservar clases, revisar tu membresía y pedir productos.</p>
+              <p>Hola, <b>{{nombreCorto}}</b>. Tu entrenador te indica qué ejercicios hacer. Aquí puedes consultar tu rutina, reservar clases y revisar tu membresía.</p>
 
               <div *ngIf="cargando" class="mg-home-data-loading" role="status" aria-live="polite">
                 <span class="mg-home-loading-dot" aria-hidden="true"></span>
@@ -495,7 +499,7 @@ import {
               </div>
 
               <div class="mallqui-apex-proof">
-                <span><i>✓</i>Entrenamiento guiado</span>
+                <span><i>✓</i>Ejercicios indicados por tu entrenador</span>
                 <span><i>✓</i>Reservas desde tu cuenta</span>
                 <span><i>✓</i>Seguimiento personal</span>
               </div>
@@ -520,9 +524,9 @@ import {
 
             <div class="mallqui-apex-bottom" *ngIf="portalCargado">
               <div>
-                <small>ASISTENCIAS</small>
-                <b>{{showcaseAsistencias}}</b>
-                <span>este mes</span>
+                <small>MI RUTINA</small>
+                <b>{{tieneRutinaAsignadaGym ? 'ASIGNADA' : 'PENDIENTE'}}</b>
+                <span>indicada por el entrenador</span>
               </div>
               <div>
                 <small>RESERVAS</small>
@@ -617,7 +621,7 @@ import {
           <section class="mg-home-shortcuts" *ngIf="portalCargado" aria-label="Accesos rápidos de mi cuenta">
             <div class="mg-home-shortcuts-title"><span>ACCESOS RÁPIDOS</span><h2>¿Qué deseas hacer?</h2><p>Elige una opción. Cada pantalla tiene una tarea clara.</p></div>
             <div class="mg-home-shortcuts-grid">
-              <button type="button" (click)="abrirModulo('casa')"><span class="mg-shortcut-icon">🏋</span><b>Entrenar</b><small>Solicitar o comenzar mi rutina</small><em>→</em></button>
+              <button type="button" (click)="abrirModulo('rutinas')"><span class="mg-shortcut-icon">🏋</span><b>Mis rutinas</b><small>Consultar o solicitar al entrenador</small><em>→</em></button>
               <button type="button" (click)="abrirModulo('clases')"><span class="mg-shortcut-icon">▣</span><b>Clases</b><small>Reservar y consultar horarios</small><em>→</em></button>
               <button type="button" (click)="abrirModulo('pagos')"><span class="mg-shortcut-icon">▤</span><b>Membresía</b><small>Elegir plan y ver pagos</small><em>→</em></button>
               <button type="button" (click)="abrirModulo('productos')"><span class="mg-shortcut-icon">▧</span><b>Productos</b><small>Pedir suplementos y accesorios</small><em>→</em></button>
@@ -3570,7 +3574,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   get siguientePasoModulo():string{
     if(!this.perfilCompleto)return 'perfil';
     if(!this.membresiaActual)return 'pagos';
-    if(!this.tieneRutinaAsignadaGym)return this.solicitudRutinaPendiente ? 'soporte' : 'casa';
+    if(!this.tieneRutinaAsignadaGym)return this.solicitudRutinaPendiente ? 'soporte' : 'rutinas';
     if(!this.reservasActivas.length)return 'clases';
     return 'progreso';
   }
@@ -3578,7 +3582,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     const m=this.siguientePasoModulo;
     if(m==='perfil')return 'Completa tus datos';
     if(m==='pagos')return 'Activa tu mensualidad';
-    if(m==='casa')return 'Solicita tu rutina al entrenador';
+    if(m==='rutinas')return 'Solicita tu rutina al entrenador';
     if(m==='soporte')return 'Tu solicitud está en revisión';
     if(m==='clases')return 'Reserva tu próxima clase';
     return 'Revisa tu progreso';
@@ -3587,7 +3591,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     const m=this.siguientePasoModulo;
     if(m==='perfil')return 'Agrega teléfono y dirección para dejar tu cuenta lista.';
     if(m==='pagos')return 'Elige una mensualidad o promoción y registra tu pago para comenzar a usar el gimnasio.';
-    if(m==='casa')return 'Entra a Entrenar y envía una sola solicitud. El entrenador te asignará los ejercicios.';
+    if(m==='rutinas')return 'En Mis rutinas solicita indicaciones; el entrenador preparará y publicará los ejercicios.';
     if(m==='soporte')return 'Ya enviaste tu solicitud. Revisa la respuesta del gimnasio en Ayuda y soporte.';
     if(m==='clases')return 'Explora horarios disponibles y reserva una clase que te convenga.';
     return 'Mira tus sesiones, asistencias, calendario y actividad reciente.';
@@ -3596,7 +3600,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     const m=this.siguientePasoModulo;
     if(m==='perfil')return 'Completar perfil';
     if(m==='pagos')return 'Ver membresías';
-    if(m==='casa')return 'Solicitar mi rutina';
+    if(m==='rutinas')return 'Solicitar mi rutina';
     if(m==='soporte')return 'Revisar mi solicitud';
     if(m==='clases')return 'Explorar clases';
     return 'Ver progreso';
@@ -3605,7 +3609,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     const m=this.siguientePasoModulo;
     if(m==='perfil')return '♙';
     if(m==='pagos')return '✦';
-    if(m==='casa')return '🏋';
+    if(m==='rutinas')return '🏋';
     if(m==='soporte')return '✉';
     if(m==='clases')return '▣';
     return '◎';
