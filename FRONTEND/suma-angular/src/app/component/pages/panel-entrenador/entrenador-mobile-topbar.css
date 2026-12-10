@@ -140,3 +140,41 @@
   .trainer-page .trainer-one-task-guide{margin:9px 12px;padding:12px;display:block}
   .trainer-page .trainer-one-task-guide details{margin-top:10px}
 }
+
+/* CIERRE ENTRENADOR: los controles de trabajo mantienen esquinas rectas
+   en escritorio y móvil. Se respetan solo los círculos de indicadores y fotos. */
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-topbar .trainer-toolbar > button.trainer-refresh,
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-topbar .trainer-toolbar > button.trainer-top-exit {
+  border-radius: 4px !important;
+  aspect-ratio: auto !important;
+  box-shadow: none !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-sidebar .trainer-menu button,
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-friendly-shortcuts-grid button,
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-confirm-actions button {
+  border-radius: 4px !important;
+  box-shadow: none !important;
+}
+.trainer-page .trainer-card form :is(input,select,textarea) {
+  min-height: 44px;
+  font-size: 16px !important;
+  line-height: 1.4 !important;
+}
+.trainer-page .trainer-card form label {
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+}
+@media(max-width:700px){
+  .trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+  .trainer-topbar .trainer-toolbar > button.trainer-top-exit {
+    width:44px !important;
+    height:44px !important;
+    min-width:44px !important;
+    border-radius:4px !important;
+  }
+}
