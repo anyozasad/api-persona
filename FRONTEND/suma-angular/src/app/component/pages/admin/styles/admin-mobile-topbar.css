@@ -257,3 +257,20 @@
     min-width: 735px !important;
   }
 }
+
+/* Dashboard: navegación lateral con tamaño legible; ninguna acción cambia. */
+.admin-shell.admin-home-redesign .mg-current-sidebar
+nav.mg-focus-sidebar.mg-clear-navigation > button.mg-focus-nav-button {
+  font-size: 15px !important;
+  line-height: 1.4 !important;
+  border-radius: 4px !important;
+}
+.admin-shell.admin-home-redesign .mg-current-sidebar
+nav.mg-focus-sidebar.mg-clear-navigation > button.mg-focus-nav-button > span:last-child {
+  font-size: 16px !important;
+  line-height: 1.4 !important;
+}
+.admin-shell.admin-home-redesign .mg-current-sidebar
+nav.mg-focus-sidebar.mg-clear-navigation > button.mg-focus-nav-button > .mg-focus-nav-icon {
+  font-size: 21px !important;
+}
