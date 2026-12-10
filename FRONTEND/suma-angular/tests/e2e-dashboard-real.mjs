@@ -336,7 +336,7 @@ try {
       await assert.doesNotReject(async()=>{
         const texto=await aviso.innerText();
         assert.match(texto,/MySQL sin conexión/);
-        assert.match(texto,/Enciende MySQL en XAMPP/);
+        assert.match(texto,/Pulsa Actualizar para volver a consultar/);
         // La base no tiene conexión: no enseñar datos internos del servidor
         // y no duplicar el mismo aviso como otra insignia sobre el panel.
         assert.equal(await page.locator('.mg-efsrt-connection').count(),0);
