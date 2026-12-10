@@ -1021,8 +1021,15 @@ try {
     assert.equal(await inicio.locator('.mg-efsrt-optional-toggle').count(),0,
       'La analítica visible no necesita otro botón para descubrirla.');
     assert.equal(await inicio.locator('.mg-premium-analytics-grid .mg-premium-card').count(),3);
-    assert.equal(await inicio.locator('button').count(),0,
-      'Inicio es un resumen operativo, no debe tener controles duplicados.');
+    const atajosInicio=inicio.locator('.mg-home-shortcuts .mg-first-step');
+    assert.equal(await atajosInicio.count(),3,
+      'Inicio debe tener solo tres accesos útiles: Socios, Membresías y Reservas.');
+    assert.deepEqual(await atajosInicio.evaluateAll(botones=>
+      botones.map(boton=>boton.getAttribute('aria-label'))),
+      ['Abrir Socios','Abrir Membresías','Abrir Reservas'],
+      'Los botones de Inicio deben indicar con claridad a dónde llevan.');
+    assert.equal(await inicio.locator('button').count(),3,
+      'Los tres accesos rápidos son los únicos botones del resumen.');
 
     // Comprobar hover en navegador: valores visibles y cifras recibidas
     // de Laravel; no hay series falsas ni dependencia de bibliotecas externas.
