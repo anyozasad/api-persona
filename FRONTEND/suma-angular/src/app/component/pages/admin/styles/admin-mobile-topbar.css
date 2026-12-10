@@ -209,3 +209,51 @@
   .admin-shell .mg-role-howto summary{justify-content:flex-start}
   .admin-shell .mg-role-nav .mg-focus-task-tabs{gap:6px}
 }
+
+/* CIERRE DASHBOARD: Reservas debe ser legible incluso con las capas CSS
+   heredadas. Este archivo se importa al final del panel administrativo. */
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui
+.admin-form-card form > label {
+  font-size: 15px !important;
+  line-height: 1.5 !important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui
+.admin-form-card form .mg-reserva-label {
+  font-size: 15px !important;
+  line-height: 1.45 !important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui
+.admin-form-card form select,
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui
+.admin-form-card form input[type="date"] {
+  font-size: 16px !important;
+  min-height: 48px !important;
+  line-height: 1.4 !important;
+  border-radius: 4px !important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui
+:is(.mg-reservas-lista,.admin-list-card) .management-table :is(th,td) {
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui
+.mg-reservas-lista .management-table thead th {
+  font-size: 13px !important;
+  white-space: normal !important;
+  overflow-wrap: normal !important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui
+:is(.mg-reserva-submit,.mg-reserva-edit-btn,.mg-reserva-row-actions button,
+  .mg-reserva-row-actions summary) {
+  border-radius: 4px !important;
+}
+@media(max-width:650px) {
+  .admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui
+  .admin-form-card form select {
+    font-size: 16px !important;
+  }
+  .admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui
+  .mg-reservas-lista .management-table {
+    min-width: 735px !important;
+  }
+}
