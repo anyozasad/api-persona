@@ -24,6 +24,13 @@ probar () {
   echo "============================================================"
   local ok=1
   local filtro
+  # Cada bloque empieza con el esquema efímero completo: algunas pruebas
+  # de compatibilidad reconstruyen tablas para reproducir instalaciones antiguas.
+  if ! php artisan migrate:fresh --force; then
+    printf '| %s. %s | Falló al preparar MySQL temporal |\\n' "$numero" "$nombre" >> "$REPORT"
+    fallos=$((fallos+1))
+    return
+  fi
   for filtro in "$@"; do
     if ! php artisan test --filter="$filtro"; then
       ok=0
