@@ -1923,3 +1923,73 @@
   -webkit-text-fill-color: #52677f !important;
   opacity: 1 !important;
 }
+
+
+/* FLUJO DE RUTINAS CLARO | 2026-12-10
+   Los formularios aparecen sólo cuando el entrenador los solicita. */
+.trainer-page .trainer-simple-steps{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;
+  margin:17px 0 19px;width:100%;
+}
+.trainer-page .trainer-simple-steps>div{
+  display:flex;align-items:flex-start;gap:12px;min-width:0;
+  padding:18px 16px;background:#fff;border:1px solid #d9e1e9;
+  border-left:3px solid #7c8795;border-radius:4px;
+  box-shadow:0 2px 8px rgba(21,33,48,.04);
+}
+.trainer-page .trainer-simple-steps>div>b{
+  display:flex;align-items:center;justify-content:center;flex:0 0 31px;
+  height:31px;background:#202b38;color:#fff;font-size:14px;border-radius:3px;
+}
+.trainer-page .trainer-simple-steps span{display:grid;gap:4px;min-width:0}
+.trainer-page .trainer-simple-steps strong{color:#1d2c3b;font-size:14px;line-height:1.3;font-weight:800}
+.trainer-page .trainer-simple-steps small{color:#4b5e71;font-size:12px;line-height:1.5}
+.trainer-page .trainer-simple-intro{
+  padding:20px 23px;background:#edf2f6;border:1px solid #cdd7e1;
+  border-left:4px solid #49596c;border-radius:4px;margin:0 0 20px;
+}
+.trainer-page .trainer-simple-intro strong{font-size:17px;font-weight:800;color:#1e2e3e}
+.trainer-page .trainer-simple-intro p{font-size:14px;line-height:1.65;color:#33485d;margin:7px 0 0}
+.trainer-page .trainer-forms-grid.trainer-forms-single{
+  grid-template-columns:minmax(0,1fr)!important;max-width:880px;width:100%;
+  margin:0 0 22px!important;
+}
+.trainer-page.trainer-page.trainer-page .trainer-forms-grid .trainer-form-cancel{
+  width:100%;min-height:45px;white-space:normal;border-radius:4px!important;
+}
+.trainer-page.trainer-page.trainer-page .trainer-routine-bottom{
+  display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+}
+.trainer-page.trainer-page.trainer-page .trainer-routine-bottom>.trainer-action-edit,
+.trainer-page.trainer-page.trainer-page .trainer-routine-bottom>.trainer-action-finalize{
+  min-height:43px;border-radius:4px!important;padding:9px 15px!important;
+  white-space:normal;
+}
+/* Antes el ejercicio aparecía negro sobre plomo: garantizar legibilidad. */
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-routines .trainer-routine .trainer-exercises{
+  background:#202b37!important;border:1px solid #495b6d!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-routines .trainer-routine .trainer-exercises li{
+  color:#f2f6fa!important;-webkit-text-fill-color:#f2f6fa!important;opacity:1!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-routines .trainer-routine .trainer-exercises li :is(b,small){
+  color:#f2f6fa!important;-webkit-text-fill-color:#f2f6fa!important;
+  opacity:1!important;text-shadow:none!important;font-size:13px!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-routines .trainer-routine .trainer-exercises li b{
+  font-size:15px!important;font-weight:800!important;
+}
+@media(max-width:950px){
+  .trainer-page .trainer-simple-steps{grid-template-columns:1fr;gap:8px}
+  .trainer-page .trainer-forms-grid.trainer-forms-single{max-width:100%}
+}
+@media(max-width:560px){
+  .trainer-page .trainer-simple-steps>div{padding:12px}
+  .trainer-page .trainer-simple-intro{padding:16px}
+  .trainer-page .trainer-routine-bottom>.trainer-action-edit,
+  .trainer-page .trainer-routine-bottom>.trainer-action-finalize{width:100%}
+}
