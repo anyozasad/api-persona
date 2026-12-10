@@ -161,3 +161,51 @@
     flex:1 1 100%!important;
   }
 }
+
+
+/* AYUDA POR TAREA Y NAVEGACIÓN SIMPLE - Mallqui Gym */
+.admin-shell .mg-role-task-guide {
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin:0 0 16px;padding:12px 16px;border:1px solid #d7dee6;
+  border-left:3px solid #45576c;border-radius:4px;background:#f7f9fb;
+  color:#27394b;
+}
+.admin-shell .mg-role-task-guide>div{min-width:0;flex:1}
+.admin-shell .mg-role-task-guide b{display:block;font-size:12px;letter-spacing:.025em;font-weight:800;color:#26384a}
+.admin-shell .mg-role-task-guide p{margin:5px 0 0;font-size:13px;line-height:1.5;color:#43576c}
+.admin-shell .mg-role-howto {flex:0 0 auto;position:relative;max-width:100%}
+.admin-shell .mg-role-howto summary,
+.admin-shell .mg-role-extra-tabs summary{
+  min-height:40px;display:flex;align-items:center;justify-content:center;
+  padding:8px 12px;cursor:pointer;border:1px solid #bdc8d3;
+  background:#fff;color:#26394b;font-size:12px;font-weight:750;
+  border-radius:4px;white-space:nowrap;list-style:none;
+}
+.admin-shell .mg-role-howto summary::after,
+.admin-shell .mg-role-extra-tabs summary::after{content:"⌄";margin-left:7px}
+.admin-shell .mg-role-howto[open] summary::after,
+.admin-shell .mg-role-extra-tabs[open] summary::after{content:"⌃"}
+.admin-shell .mg-role-howto summary::-webkit-details-marker,
+.admin-shell .mg-role-extra-tabs summary::-webkit-details-marker{display:none}
+.admin-shell .mg-role-howto[open]{flex:1 1 100%;width:100%}
+.admin-shell .mg-role-howto ol{margin:10px 0 0;padding:9px 12px 9px 30px;background:#fff;
+  border:1px solid #d7dee6;font-size:13px;line-height:1.6;color:#2e4357}
+.admin-shell .mg-role-extra-tabs{display:inline-block;vertical-align:middle;position:relative}
+.admin-shell .mg-role-extra-tabs .mg-role-extra-list{
+  display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+  padding:10px;background:#fff;border:1px solid #cbd5df;border-radius:4px;
+}
+.admin-shell .mg-role-extra-list button{
+  padding:10px 13px!important;min-height:38px;border:1px solid #d0dae4!important;
+  border-radius:3px!important;background:#f2f5f8!important;color:#26394c!important;
+  font-weight:700!important
+}
+.admin-shell .mg-role-extra-list button.active{background:#243241!important;color:#fff!important}
+.admin-shell .mg-role-nav .mg-focus-task-tabs{flex-wrap:wrap;align-items:center;gap:8px}
+.admin-shell .mg-role-task-guide:has(.mg-role-howto[open]){flex-wrap:wrap}
+@media(max-width:660px){
+  .admin-shell .mg-role-task-guide{padding:11px;display:block}
+  .admin-shell .mg-role-howto{margin-top:10px}
+  .admin-shell .mg-role-howto summary{justify-content:flex-start}
+  .admin-shell .mg-role-nav .mg-focus-task-tabs{gap:6px}
+}
