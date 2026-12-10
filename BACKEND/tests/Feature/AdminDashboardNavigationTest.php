@@ -19,8 +19,8 @@ class AdminDashboardNavigationTest extends TestCase
         $this->assertStringContainsString('<app-admin-dashboard-tools', $source);
 
         $secciones = [
-            'clientes','membresias','pagos','asistencias','planes',
-            'clases','reservas','rutinas','entrenador',
+            'clientes','membresias','pagos',
+            'clases','reservas','entrenador',
             'caja','ventas','historial-ventas','gastos',
             'inventario','compras','proveedores','kardex','categorias',
             'soporte','opiniones','comunicacion',
@@ -28,7 +28,7 @@ class AdminDashboardNavigationTest extends TestCase
             'usuarios','auditoria','configuracion',
         ];
 
-        $this->assertCount(26, $secciones);
+        $this->assertCount(23, $secciones);
 
         // El menú muestra seis áreas claras; las tareas permanecen dentro
         // de su área sin desplegables repetidos en la barra lateral.
@@ -50,6 +50,9 @@ class AdminDashboardNavigationTest extends TestCase
                 $source,
                 'El menú no incluye el acceso funcional a: '.$seccion
             );
+        }
+        foreach (['planes','asistencias','rutinas'] as $retirado) {
+            $this->assertStringNotContainsString("{id:'".$retirado."',nombre:", $source);
         }
         $this->assertStringContainsString('class="client-editor-workspace"', $source);
         $this->assertStringNotContainsString('class="client-editor-backdrop"', $source);
@@ -75,7 +78,7 @@ class AdminDashboardNavigationTest extends TestCase
         $source = (string) file_get_contents($path);
 
         $this->assertStringContainsString(
-            "if(tipo==='rutinas'){ this.cambiarSegcion('rutinas'); return; }",
+            "if(tipo==='rutinas'){ this.cambiarSegcion('soporte'); return; }",
             $source
         );
         $this->assertStringContainsString(
