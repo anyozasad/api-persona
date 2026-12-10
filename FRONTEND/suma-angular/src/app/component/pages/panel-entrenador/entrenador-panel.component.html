@@ -380,7 +380,7 @@
 
       <ng-container *ngIf="seccion==='rutinas'">
         <section class="trainer-section-head trainer-heading-outside">
-          <div><span>ENTRENAMIENTO DIRIGIDO POR EL ENTRENADOR</span><h2>Rutinas de mis socios</h2><p>Tú preparas la rutina, defines los ejercicios, series y repeticiones, y explicas las indicaciones al socio cuando llega al gimnasio.</p></div>
+          <div><span>ENTRENAMIENTO DIRIGIDO POR EL ENTRENADOR</span><h2>Rutinas de mis socios</h2><p>Selecciona una rutina para continuar o crea una nueva. Solo verás el formulario que necesitas.</p></div>
           <div class="trainer-routine-heading-actions">
             <strong class="trainer-count">{{rutinas.length}} rutinas</strong>
             <button type="button" class="trainer-secondary trainer-new-routine"
@@ -388,9 +388,17 @@
               (click)="nuevaRutinaDesdeBoton()" title="Crear otra rutina sin modificar las rutinas guardadas">+ Nueva rutina</button>
           </div>
         </section>
-        <div class="trainer-forms-grid">
-          <section class="trainer-card trainer-routine-panel" id="trainer-create-routine">
-            <div class="trainer-section-head"><div><span>RUTINAS</span><h2>{{rutinaEditandoId ? 'Editar rutina' : 'Preparar borrador de rutina'}}</h2></div><span class="trainer-step-status">{{rutinaEditandoId ? 'Editando plan' : 'Nuevo borrador'}}</span></div>
+        <div class="trainer-simple-steps" aria-label="Cómo preparar la rutina de un socio">
+          <div><b>1</b><span><strong>Prepara la rutina</strong><small>Selecciona socio y guarda un borrador.</small></span></div>
+          <div><b>2</b><span><strong>Agrega ejercicios</strong><small>Indica series, repeticiones y descansos.</small></span></div>
+          <div><b>3</b><span><strong>Publica la rutina</strong><small>El socio podrá consultarla. Tú le explicarás cómo entrenar.</small></span></div>
+        </div>
+        <div *ngIf="!formularioRutinaVisible && !formularioEjercicioVisible" class="trainer-simple-intro" role="status">
+          <div><strong>¿Qué quieres hacer?</strong><p>Para continuar, busca abajo la rutina del socio y pulsa <b>Agregar ejercicio</b> o <b>Editar datos</b>. Para comenzar desde cero, usa <b>+ Nueva rutina</b>.</p></div>
+        </div>
+        <div class="trainer-forms-grid" *ngIf="formularioRutinaVisible || formularioEjercicioVisible" [class.trainer-forms-single]="!(formularioRutinaVisible && formularioEjercicioVisible)">
+          <section *ngIf="formularioRutinaVisible" class="trainer-card trainer-routine-panel" id="trainer-create-routine">
+            <div class="trainer-section-head"><div><span>PASO 1 · SOCIO Y RUTINA</span><h2>{{rutinaEditandoId ? 'Editar datos de la rutina' : 'Crear rutina nueva'}}</h2></div><span class="trainer-step-status">{{rutinaEditandoId ? 'Editando rutina' : 'Nueva rutina'}}</span></div>
             <form (ngSubmit)="crearRutina()" #formRutina="ngForm" autocomplete="off" [attr.aria-busy]="guardandoRutina">
               <label>Socio
                 <select [(ngModel)]="rutinaForm.id_cliente" name="rc" [disabled]="!!rutinaEditandoId || guardandoRutina" required>
@@ -409,11 +417,11 @@
               <button class="trainer-primary trainer-form-submit" type="submit" [disabled]="gestionRutinasBloqueada || !rutinaForm.id_cliente || !rutinaForm.nombre_rutina.trim() || !rutinaForm.fecha_inicio">
                 <svg class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h12l4 4v14H3V3h2zM7 3v6h10V3M7 21v-9h10v9"/></svg><span>{{guardandoRutina ? 'Guardando rutina...' : rutinaEditandoId ? 'Guardar cambios de la rutina' : 'Guardar borrador de rutina'}}</span><svg class="trainer-btn-icon trainer-btn-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
               </button>
-              <button *ngIf="rutinaEditandoId" type="button" class="trainer-secondary trainer-form-cancel" (click)="cancelarEdicionRutina()" [disabled]="guardandoRutina"><svg class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-1"/></svg> Cancelar edición</button>
+              <button type="button" class="trainer-secondary trainer-form-cancel" (click)="cancelarEdicionRutina()" [disabled]="guardandoRutina"><svg class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-1"/></svg> Volver a mis rutinas sin guardar</button>
             </form>
           </section>
-          <section class="trainer-card trainer-exercise-panel" id="trainer-add-exercise">
-            <div class="trainer-section-head"><div><span>EJERCICIOS</span><h2>{{detalleEditandoId ? 'Editar ejercicio' : 'Agregar ejercicio'}}</h2></div><span class="trainer-step-status">{{detalleForm.id_rutina ? 'Rutina seleccionada' : 'Elige una rutina'}}</span></div>
+          <section *ngIf="formularioEjercicioVisible" class="trainer-card trainer-exercise-panel" id="trainer-add-exercise">
+            <div class="trainer-section-head"><div><span>PASO 2 · EJERCICIOS</span><h2>{{detalleEditandoId ? 'Editar ejercicio' : 'Agregar ejercicio a la rutina'}}</h2></div><span class="trainer-step-status">Rutina seleccionada</span></div>
             <form (ngSubmit)="agregarEjercicio()" autocomplete="off">
               <p *ngIf="!rutinas.length && !erroresModulos.includes('rutinas')" class="trainer-form-hint trainer-step-hint">Guarda primero una rutina para poder añadir ejercicios.</p>
               <p *ngIf="rutinaParaEjercicio as seleccionada" class="trainer-selected-routine" role="status"><span>TRABAJANDO EN</span><b>{{seleccionada.nombre_rutina}}</b><small>Socio: {{nombre(seleccionada.cliente)}}</small></p>
@@ -436,13 +444,13 @@
               <button type="submit" class="trainer-primary trainer-form-submit" [disabled]="gestionRutinasBloqueada || !detalleForm.id_rutina || !detalleForm.ejercicio.trim() || detalleForm.series == null || detalleForm.repeticiones == null || detalleForm.descanso_segundos == null">
                 <svg class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span>{{guardandoEjercicio ? 'Guardando ejercicio...' : detalleEditandoId ? 'Guardar cambios del ejercicio' : 'Guardar ejercicio en la rutina'}}</span><svg class="trainer-btn-icon trainer-btn-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
               </button>
-              <button *ngIf="detalleEditandoId" type="button" class="trainer-secondary trainer-form-cancel" (click)="cancelarEdicionEjercicio(detalleForm.id_rutina)" [disabled]="guardandoEjercicio"><svg class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-1"/></svg> Cancelar edición</button>
+              <button type="button" class="trainer-secondary trainer-form-cancel" (click)="cancelarEdicionEjercicio()" [disabled]="guardandoEjercicio"><svg class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-1"/></svg> Volver a mis rutinas sin guardar</button>
             </form>
           </section>
         </div>
 
         <section class="trainer-card trainer-section" id="trainer-routines-list">
-          <div class="trainer-section-head"><div><span>SEGUIMIENTO</span><h2>Rutinas registradas</h2><p>Revisa los borradores, los planes publicados y el historial de cada socio.</p></div>
+          <div class="trainer-section-head"><div><span>PASO 3 · SEGUIMIENTO</span><h2>Mis rutinas registradas</h2><p>Busca al socio y elige una acción. Las rutinas finalizadas solo se consultan.</p></div>
             <strong class="trainer-count">{{rutinasFiltradas.length}} de {{rutinas.length}} planes</strong>
           </div>
           <div class="trainer-routine-summary" aria-label="Estado de las rutinas">
@@ -478,7 +486,7 @@
               </div>
               <ul class="trainer-exercises" *ngIf="r.detalles?.length">
                 <li *ngFor="let d of r.detalles">
-                  <div><b>{{d.ejercicio}}</b><small>{{d.series}} series × {{d.repeticiones}} repeticiones · {{d.peso_recomendado ?? 0}} kg · {{d.descanso_segundos ?? 0}} s</small><small *ngIf="d.observaciones">{{d.observaciones}}</small></div>
+                  <div><b>{{d.ejercicio}}</b><small>{{d.series}} series × {{d.repeticiones}} repeticiones · {{d.peso_recomendado != null ? (d.peso_recomendado + ' kg') : 'Sin peso indicado' }} · {{d.descanso_segundos ?? 0}} s de descanso</small><small *ngIf="d.observaciones">{{d.observaciones}}</small></div>
                   <div class="trainer-actions">
                     <button *ngIf="r.estado!=='Finalizado'" type="button" class="trainer-secondary trainer-action-small" (click)="editarEjercicio(d)" [disabled]="gestionRutinasBloqueada"><svg class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 5 3 3M4 20l4-.8L19 8a2.1 2.1 0 0 0-3-3L5 16l-1 4Z"/></svg> Editar</button>
                     <button *ngIf="r.estado!=='Finalizado'" type="button" class="trainer-danger trainer-action-small" (click)="eliminarEjercicio(d)" [disabled]="gestionRutinasBloqueada || (r.estado==='Activo' && r.detalles?.length===1)"
@@ -491,13 +499,8 @@
                 <button *ngIf="r.estado!=='Finalizado'" type="button" class="trainer-secondary trainer-routine-add" (click)="seleccionarRutinaParaEjercicios(r)" [disabled]="gestionRutinasBloqueada"><svg class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg> {{r.detalles?.length ? 'Añadir otro ejercicio' : 'Añadir el primer ejercicio'}}</button>
                 <button type="button" class="trainer-primary" *ngIf="r.estado==='Inactivo'" (click)="activarRutina(r)" [disabled]="gestionRutinasBloqueada || !r.detalles?.length"
                   [title]="!r.detalles?.length ? 'Primero guarda un ejercicio' : 'El socio podrá consultar su rutina después de confirmar'"><svg class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg> {{r.detalles?.length ? 'Publicar para el socio' : 'Primero agrega ejercicios'}}</button>
-                <details class="trainer-more-actions" *ngIf="r.estado!=='Finalizado'">
-                  <summary>{{r.estado==='Activo' ? 'Editar o finalizar' : 'Editar rutina'}}</summary>
-                  <div class="trainer-more-actions-menu">
-                    <button type="button" class="trainer-secondary" (click)="editarRutina(r)" [disabled]="gestionRutinasBloqueada">Editar datos de la rutina</button>
-                    <button type="button" class="trainer-secondary trainer-action-finalize" *ngIf="r.estado==='Activo'" (click)="finalizarRutina(r)" [disabled]="gestionRutinasBloqueada">Finalizar rutina activa</button>
-                  </div>
-                </details>
+                <button *ngIf="r.estado!=='Finalizado'" type="button" class="trainer-secondary trainer-action-edit" (click)="editarRutina(r)" [disabled]="gestionRutinasBloqueada">Editar datos</button>
+                <button *ngIf="r.estado==='Activo'" type="button" class="trainer-secondary trainer-action-finalize" (click)="finalizarRutina(r)" [disabled]="gestionRutinasBloqueada">Finalizar rutina</button>
               </div>
             </article>
           </div>
