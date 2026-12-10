@@ -203,16 +203,16 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
       </div>
       <section class="mg-focus-taskbar mg-compact-modules mg-role-nav" *ngIf="areaActualAdmin as area" [attr.aria-label]="'Módulos de '+area.nombre">
         <nav class="mg-focus-task-tabs" [attr.aria-label]="'Elegir tarea en '+area.nombre">
-          <button type="button" *ngFor="let tarea of area.opciones.slice(0,3)"
+          <button type="button" *ngFor="let tarea of area.opciones.slice(0, area.id==='ventas' ? 4 : 3)"
             [class.active]="seccion===tarea.id"
             [attr.aria-current]="seccion===tarea.id ? 'page' : null"
             [attr.title]="tarea.nombre + ': ' + (guiasTareasAdmin[tarea.id] || area.ayuda)"
             (click)="cambiarSegcion(tarea.id)">{{tarea.nombre}}</button>
-          <details *ngIf="area.opciones.length>3" class="mg-role-extra-tabs"
-              [open]="area.opciones.length>3 && area.opciones[3].id===seccion">
+          <details *ngIf="area.opciones.length > (area.id==='ventas' ? 4 : 3)" class="mg-role-extra-tabs"
+              [open]="area.opciones[area.id==='ventas' ? 4 : 3].id===seccion">
             <summary>Otras funciones</summary>
             <div class="mg-role-extra-list">
-              <button type="button" *ngFor="let tarea of area.opciones.slice(3)"
+              <button type="button" *ngFor="let tarea of area.opciones.slice(area.id==='ventas' ? 4 : 3)"
                 [class.active]="seccion===tarea.id" [attr.aria-current]="seccion===tarea.id ? 'page' : null"
                 (click)="cambiarSegcion(tarea.id)">{{tarea.nombre}}</button>
             </div>
@@ -3812,7 +3812,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       ayuda:'Registra ventas, consulta movimientos y controla la caja.',
       opciones:[
         {id:'ventas',nombre:'Vender'},
-        {id:'historial-ventas',nombre:'Historial de ventas'},
+        {id:'historial-ventas',nombre:'Historial'},
         {id:'caja',nombre:'Caja'},
         {id:'gastos',nombre:'Gastos'}
       ]},
