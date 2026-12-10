@@ -90,16 +90,16 @@ import {
             <button type="button" [class.active]="moduloActivo==='reservas'" (click)="abrirModulo('reservas')"><i>◷</i><span>Mis reservas</span></button>
             <button type="button" [class.active]="moduloActivo==='perfil'" (click)="abrirModulo('perfil')"><i>♙</i><span>Ajustes de la cuenta</span></button>
             <button type="button" [class.active]="moduloActivo==='pedidos'" (click)="abrirModulo('pedidos')"><i>▧</i><span>Mis pedidos</span></button>
+            <button type="button" [class.active]="moduloActivo==='productos'" [attr.aria-current]="moduloActivo==='productos' ? 'page' : null" (click)="abrirModulo('productos')"><i>▧</i><span>Productos</span></button>
+            <button type="button" [class.active]="moduloActivo==='soporte'" [attr.aria-current]="moduloActivo==='soporte' ? 'page' : null" (click)="abrirModulo('soporte')"><i>?</i><span>Ayuda</span></button>
           </div>
           <details class="member-mobile-more">
-            <summary>Otras opciones de mi cuenta</summary>
+            <summary>Más opciones: progreso, avisos y calendario</summary>
             <div class="member-mobile-menu-grid">
               <button type="button" [class.active]="moduloActivo==='progreso'" (click)="abrirModulo('progreso')"><i>◎</i><span>Mi progreso</span></button>
               <button type="button" [class.active]="moduloActivo==='avisos'" (click)="abrirModulo('avisos')"><i>●</i><span>Avisos</span></button>
-              <button type="button" [class.active]="moduloActivo==='productos'" [attr.aria-current]="moduloActivo==='productos' ? 'page' : null" (click)="abrirModulo('productos')"><i>▧</i><span>Productos</span></button>
               <button type="button" [class.active]="moduloActivo==='bienestar'" [attr.aria-current]="moduloActivo==='bienestar' ? 'page' : null" (click)="abrirModulo('bienestar')"><i>♡</i><span>Bienestar</span></button>
               <button type="button" [class.active]="moduloActivo==='calendario'" [attr.aria-current]="moduloActivo==='calendario' ? 'page' : null" (click)="abrirModulo('calendario')"><i>◫</i><span>Calendario</span></button>
-              <button type="button" [class.active]="moduloActivo==='soporte'" [attr.aria-current]="moduloActivo==='soporte' ? 'page' : null" (click)="abrirModulo('soporte')"><i>?</i><span>Ayuda</span></button>
             </div>
           </details>
           <div class="member-mobile-system" [class.offline]="!dbConectada || !dbOperativa">
