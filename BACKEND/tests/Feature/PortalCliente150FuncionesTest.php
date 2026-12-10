@@ -80,9 +80,12 @@ class PortalCliente150FuncionesTest extends TestCase
         $this->assertStringNotContainsString('>Más</button>', $source);
         $this->assertStringNotContainsString('<span>Más</span>', $source);
         $this->assertStringContainsString('<span>Cuenta</span>', $source);
-        foreach (['progreso','calendario','reservas','asistencias','club','avisos','soporte','perfil'] as $modulo) {
+        foreach (['progreso','calendario','reservas','rutinas','avisos','soporte','perfil'] as $modulo) {
             $this->assertStringContainsString("abrirModulo('".$modulo."')", $source);
         }
+        // El socio ya no controla entradas ni usa credenciales de acceso.
+        $this->assertStringNotContainsString("abrirModulo('asistencias')", $source);
+        $this->assertStringNotContainsString("abrirModulo('club')", $source);
     }
 
     public function test_las_cincuenta_funciones_nuevas_son_visibles_y_tienen_pruebas_frontend(): void
