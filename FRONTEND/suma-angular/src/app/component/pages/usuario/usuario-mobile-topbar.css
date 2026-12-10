@@ -127,3 +127,28 @@
   .member-page .member-one-task-guide{margin:8px 12px;padding:11px}
   .member-page .member-one-task-guide span{font-size:12px}
 }
+
+/* Ubicación y navegación de regreso: una sola acción útil por pantalla. */
+.member-page .member-main .member-task-path{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px 18px;flex-wrap:wrap;margin:8px 18px 4px;
+  padding:6px 2px 11px;border-bottom:1px solid #37444e;
+}
+.member-page .member-task-breadcrumb{
+  display:inline-flex;flex-wrap:wrap;align-items:center;
+  gap:5px;color:#b8c4cb;font-size:12px;line-height:1.5;
+  font-weight:650;overflow-wrap:anywhere;
+}
+.member-page .member-task-breadcrumb i{color:#ed6479;font-style:normal;padding:0 3px}
+.member-page .member-task-breadcrumb strong{color:#f4f7f8;font-weight:800}
+.member-page .member-task-return{
+  min-height:42px;padding:8px 13px;cursor:pointer;
+  background:#29343c;border:1px solid #53626c;border-radius:4px;
+  color:#f2f5f6;font-size:13px;font-weight:750;
+}
+.member-page .member-task-return:hover{background:#3a4750}
+.member-page .member-task-return:focus-visible{outline:3px solid #f15970;outline-offset:2px}
+@media(max-width:620px){
+  .member-page .member-main .member-task-path{margin:7px 12px 3px;padding-bottom:10px}
+  .member-page .member-task-return{min-height:44px}
+}
