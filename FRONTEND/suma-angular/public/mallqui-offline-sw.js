@@ -10,8 +10,7 @@ const BASE_FILES = [
   '/',
   '/index.html',
   '/assets/mallqui-logo.png',
-  '/assets/mallqui-logo.svg',
-  '/assets/mallqui/mallqui-hero-interior-4k.webp'
+  '/assets/mallqui-logo.svg'
 ];
 const STATIC_FILE = /\.(?:js|mjs|css|png|jpe?g|webp|svg|ico|woff2?|webmanifest)$/i;
 const IMAGE_FILE = /\.(?:png|jpe?g|webp|svg|gif)$/i;
