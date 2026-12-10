@@ -936,4 +936,36 @@ describe('Portal del cliente - sincronización real con MySQL', () => {
   });
 
 
+  it('mantiene navegación usable y carga la pantalla solicitada sin esperar otra sección', () => {
+    const consultaAnterior=new Subject<any>();
+    const respuesta={perfil:{nombres:'Socio',apellidos:'Prueba'},
+      resumen:{},membresia:{actual:null,historial:[]},
+      productos:[{id_producto:81,nombre_producto:'Producto registrado',precio_venta:15,stock:3}],
+      erroresModulos:[]};
+    api.cargarPortalCliente.and.returnValues(consultaAnterior.asObservable(), of(respuesta));
+    spyOn(component,'cargarContadorAvisos').and.stub();
+    spyOn(window,'scrollTo').and.stub();
+    component.moduloActivo='rutinas';
+    component.cargar();
+    expect(component.cargando).toBeTrue();
+    component.abrirModulo('productos');
+    expect(api.cargarPortalCliente).toHaveBeenCalledWith('productos');
+    expect(component.moduloActivo).toBe('productos');
+    expect(component.modulosConsultados.has('productos')).toBeTrue();
+    expect(component.cargando).toBeFalse();
+    expect(component.productosDisponibles.map(p=>p.id_producto)).toEqual([81]);
+  });
+
+  it('si falla la API no da una sección como comprobada ni inventa datos del socio', () => {
+    api.cargarPortalCliente.and.returnValue(throwError(()=>({status:503,error:{mensaje:'Servidor no disponible'}})));
+    spyOn(component,'cargarEstadoSistema').and.stub();
+    component.moduloActivo='rutinas';
+    component.cargar();
+    expect(component.cargando).toBeFalse();
+    expect(component.portalCargado).toBeFalse();
+    expect(component.modulosConsultados.has('rutinas')).toBeFalse();
+    expect(component.rutinas).toEqual([]);
+    expect(component.error.length).toBeGreaterThan(0);
+  });
+
 });
