@@ -655,7 +655,7 @@ try {
       {nombre:'Socios',principal:'clientes',min:3,max:3,secundario:'Membresías',destino:'membresias'},
       {nombre:'Clases y reservas',principal:'reservas',min:2,max:2,secundario:'Clases',destino:'clases'},
       {nombre:'Productos',principal:'productos',min:3,max:3,secundario:'Stock',destino:'inventario'},
-      {nombre:'Ventas y caja',principal:'ventas',min:3,max:3,secundario:'Caja',destino:'caja'},
+      {nombre:'Ventas y caja',principal:'ventas',min:4,max:4,secundario:'Caja',destino:'caja'},
       {nombre:'Atención al socio',principal:'soporte',min:3,max:3,secundario:'Avisos',destino:'comunicacion'},
       {nombre:'Administración',principal:'reportes-admin',min:3,max:3,secundario:'Usuarios',destino:'usuarios'}
     ];
