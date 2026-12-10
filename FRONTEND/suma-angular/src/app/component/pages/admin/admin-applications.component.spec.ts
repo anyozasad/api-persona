@@ -10,7 +10,7 @@ describe('Centro de aplicaciones Mantis - funciones reales de Mallqui Gym', () =
   });
 
   it('incluye paneles, aplicaciones, socios, comercio y sistema sin páginas ficticias', () => {
-    expect(component.aplicaciones.length).toBe(44);
+    expect(component.aplicaciones.length).toBe(41);
     expect(component.aplicaciones.some(a=>a.nombre==='Dashboard financiero')).toBeTrue();
     expect(component.aplicaciones.some(a=>a.nombre==='Chat y helpdesk')).toBeTrue();
     expect(component.aplicaciones.some(a=>a.nombre==='Comercio electrónico / ventas')).toBeTrue();
@@ -19,12 +19,13 @@ describe('Centro de aplicaciones Mantis - funciones reales de Mallqui Gym', () =
     expect(component.aplicaciones.every(a=>Boolean(a.id && a.grupo && a.descripcion))).toBeTrue();
   });
 
-  it('todos los 44 accesos se corresponden con una sección válida del dashboard', () => {
+  it('todos los 41 accesos se corresponden con una sección válida del dashboard', () => {
     const admin = new AdminIntegradoComponent({} as any, {} as any, {} as any);
     const desconocidos = component.aplicaciones
       .filter(a=>(admin as any).normalizarSegcion(a.id)!==a.id)
       .map(a=>a.id);
     expect(desconocidos).toEqual([]);
+    expect(component.aplicaciones.some(a=>['planes','asistencias','rutinas'].includes(a.id))).toBeFalse();
   });
 
   it('filtra módulos por grupo y texto sin esconder los demás del sistema', () => {
@@ -36,10 +37,10 @@ describe('Centro de aplicaciones Mantis - funciones reales de Mallqui Gym', () =
     expect(component.aplicacionesFiltradas.every(a=>a.grupo==='Comercio')).toBeTrue();
     component.grupoApp='';
     expect(component.aplicacionesFiltradas.map(a=>a.id)).toEqual([
-      'renovaciones','rutinas','ventas','inventario','soporte','calendario-admin'
+      'renovaciones','compras','ventas','inventario','soporte','calendario-admin'
     ]);
     component.mostrarTodasAplicaciones=true;
-    expect(component.aplicacionesFiltradas.length).toBe(44);
+    expect(component.aplicacionesFiltradas.length).toBe(41);
     component.mostrarTodasAplicaciones=false;
     component.busquedaApp='configuración';
     expect(component.aplicacionesFiltradas.map(a=>a.id)).toEqual(['configuracion']);
@@ -47,7 +48,7 @@ describe('Centro de aplicaciones Mantis - funciones reales de Mallqui Gym', () =
     expect(component.aplicacionesFiltradas.length).toBe(6);
   });
 
-  it('no muestra los 44 botones antes de que el usuario busque o expanda el directorio',()=>{
+  it('no muestra los 41 botones antes de que el usuario busque o expanda el directorio',()=>{
     expect(component.mostrarTodasAplicaciones).toBeFalse();
     expect(component.aplicacionesFiltradas.length).toBe(6);
     expect(component.aplicacionesFiltradas.some(a=>a.id==='dashboard')).toBeFalse();
@@ -57,7 +58,7 @@ describe('Centro de aplicaciones Mantis - funciones reales de Mallqui Gym', () =
     expect(component.aplicacionesFiltradas.every(a=>a.grupo==='Sistema')).toBeTrue();
     component.grupoApp='';
     component.mostrarTodasAplicaciones=true;
-    expect(component.aplicacionesFiltradas.length).toBe(44);
+    expect(component.aplicacionesFiltradas.length).toBe(41);
   });
 
   it('Tareas descarta la respuesta antigua de MySQL cuando se refresca dos veces',()=>{
