@@ -209,7 +209,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
             [attr.title]="tarea.nombre + ': ' + (guiasTareasAdmin[tarea.id] || area.ayuda)"
             (click)="cambiarSegcion(tarea.id)">{{tarea.nombre}}</button>
           <details *ngIf="area.opciones.length>3" class="mg-role-extra-tabs"
-              [open]="area.opciones.slice(3).some(tarea=>tarea.id===seccion)">
+              [open]="area.opciones.length>3 && area.opciones[3].id===seccion">
             <summary>Otras funciones</summary>
             <div class="mg-role-extra-list">
               <button type="button" *ngFor="let tarea of area.opciones.slice(3)"
