@@ -24,14 +24,14 @@ probar () {
   echo "============================================================"
   local ok=1
   local filtro
-  # Cada bloque empieza con el esquema efímero completo: algunas pruebas
-  # de compatibilidad reconstruyen tablas para reproducir instalaciones antiguas.
-  if ! php artisan migrate:fresh --force; then
-    printf '| %s. %s | Falló al preparar MySQL temporal |\\n' "$numero" "$nombre" >> "$REPORT"
-    fallos=$((fallos+1))
-    return
-  fi
+  # Cada caso recibe esquema temporal limpio: las pruebas legacy pueden
+  # recrear tablas y afectar otros filtros ejecutados después.
   for filtro in "$@"; do
+    if ! php artisan migrate:fresh --force; then
+      echo "ERROR: no se pudo recrear MySQL temporal para $filtro" >&2
+      ok=0
+      continue
+    fi
     if ! php artisan test --filter="$filtro"; then
       ok=0
     fi
@@ -74,7 +74,8 @@ probar 7 "Soporte enviado, respondido y notificado" \
 
 probar 8 "Avisos, perfil y cierre de sesión" \
   'ComunicacionClienteAdminFlowTest::test_admin_envia_aviso_y_cliente_puede_marcarlo_como_leido' \
-  'UsuarioCuentaAceptacionTest::test_registro_login_consulta_cuenta_y_cierre_de_sesion'
+  'UsuarioCuentaAceptacionTest::test_registro_login_consulta_cuenta_y_cierre_de_sesion' \
+  'UsuarioCuentaAceptacionTest::test_edicion_de_perfil_se_puede_volver_a_leer_de_mysql'
 
 # El entregable 9 se comprueba con Playwright y viewport real de 390px.
 printf '| 9. Velocidad y navegación en celular | Verificar en prueba de Chromium separada |\n' >> "$REPORT"
