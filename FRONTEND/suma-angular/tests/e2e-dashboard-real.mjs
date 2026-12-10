@@ -613,7 +613,8 @@ try {
     assert.equal(await resultados.getByRole('option').first().innerText().then(t=>/inventario/i.test(t)),true,
       'Inventario debe aparecer antes que Ventas cuando se escribe inventario.');
     await buscador.press('Enter');
-    assert.equal(await page.locator('.mg-current-topbar h1').innerText(),'Inventario');
+    assert.equal(await page.locator('.mg-current-topbar h1').innerText(),'Stock',
+      'Productos abre el catálogo; Stock abre el inventario sin mezclar funciones.');
     assert.equal(await page.locator('.mg-nav-advanced-content').count(),0,
       'La búsqueda no debe abrir menús laterales adicionales.');
     assert.equal(await page.locator('.mg-mantis-breadcrumb').count(),0,
