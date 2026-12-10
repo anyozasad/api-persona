@@ -178,3 +178,32 @@
     border-radius:4px !important;
   }
 }
+
+/* Orientación visible del entrenador: dónde estoy y cómo regreso. */
+.trainer-page .trainer-one-task-guide .trainer-task-location{
+  display:block;margin-bottom:6px;color:#aebbc7;
+  font-size:12px;font-weight:600;line-height:1.35;
+}
+.trainer-page .trainer-one-task-guide .trainer-task-location strong{
+  font-weight:750;color:#f4f6f7;
+}
+.trainer-page .trainer-one-task-guide .trainer-task-location span{
+  padding:0 6px;color:#f07387;
+}
+.trainer-page .trainer-one-task-guide .trainer-task-return{
+  flex:0 0 auto;min-height:44px;padding:10px 14px;
+  border:1px solid #64717b;border-radius:4px;background:#2b343b;
+  color:#f5f6f7;font-size:13px;font-weight:750;cursor:pointer;
+  white-space:nowrap;box-shadow:none;
+}
+.trainer-page .trainer-one-task-guide .trainer-task-return:hover{
+  background:#414c56;
+}
+.trainer-page .trainer-one-task-guide .trainer-task-return:focus-visible{
+  outline:3px solid #e43b5a;outline-offset:2px;
+}
+@media(max-width:700px){
+  .trainer-page .trainer-one-task-guide .trainer-task-return{
+    width:100%;white-space:normal;text-align:center;margin-top:10px;
+  }
+}
