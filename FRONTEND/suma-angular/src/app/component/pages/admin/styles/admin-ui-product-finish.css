@@ -1322,3 +1322,28 @@
 .mg-reservas-lista .management-table th:nth-child(4) { width: 14% !important; }
 .admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui
 .mg-reservas-lista .management-table th:nth-child(5) { width: 37% !important; }
+
+
+/* INVENTARIO DIFERENCIADO DE PRODUCTOS | 2026-12-10 */
+.admin-shell .mg-stock-label{font-size:11px;letter-spacing:.12em;font-weight:850;color:#65798e}
+.admin-shell .mg-stock-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:flex-end}
+.admin-shell .mg-stock-actions button{min-height:43px;border-radius:4px!important;white-space:normal}
+.admin-shell .mg-stock-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:19px 0 22px}
+.admin-shell .mg-stock-summary article{display:flex;flex-direction:column;gap:9px;padding:18px 17px;border:1px solid #dce3eb;background:#f9fafc;border-radius:5px;min-width:0}
+.admin-shell .mg-stock-summary small{font-size:11px;font-weight:850;color:#5f7285;letter-spacing:.055em}
+.admin-shell .mg-stock-summary strong{font-size:28px;font-weight:850;color:#1d2b3b;line-height:1.1}
+.admin-shell .mg-stock-summary span{font-size:12px;color:#53677c;line-height:1.45}
+.admin-shell .mg-stock-toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:10px 0 16px}
+.admin-shell .mg-stock-toolbar label{display:flex;flex-direction:column;gap:7px;font-size:12px;font-weight:780;color:#364a5f;min-width:0}
+.admin-shell .mg-stock-toolbar .mg-stock-search{flex:2 1 300px}
+.admin-shell .mg-stock-toolbar .mg-stock-select{flex:1 1 180px}
+.admin-shell .mg-stock-toolbar input,.admin-shell .mg-stock-toolbar select{width:100%;height:44px;min-width:0;border:1px solid #c8d2dd;border-radius:4px;background:#fff;padding:8px 12px;color:#203144}
+.admin-shell .mg-stock-toolbar :is(input,select):focus-visible{outline:2px solid #546b84;outline-offset:2px}
+.admin-shell .mg-stock-warning{color:#9c2b37;font-weight:800}
+.admin-shell .mg-stock-footnote{color:#5c6e81;font-size:12px;line-height:1.6;margin:16px 0}
+.admin-shell .mg-stock-foot-actions{justify-content:flex-start;border-top:1px solid #e1e6ed;padding-top:16px}
+.admin-shell .mg-stock-loading,.admin-shell .mg-stock-error{border:1px solid #d7e0e9;border-radius:4px;background:#f4f7fa;padding:20px;color:#32485e;line-height:1.6;margin:14px 0}
+.admin-shell .mg-stock-error{border-left:4px solid #a33b48}
+.admin-shell .mg-stock-error p{margin:5px 0 12px}
+@media(max-width:1000px){.admin-shell .mg-stock-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.admin-shell .mg-stock-summary{grid-template-columns:1fr 1fr;gap:8px}.admin-shell .mg-stock-summary article{padding:12px}.admin-shell .mg-stock-summary strong{font-size:23px}.admin-shell .mg-stock-actions button{flex:1 1 100%}.admin-shell .mg-stock-toolbar .mg-stock-search,.admin-shell .mg-stock-toolbar .mg-stock-select{flex:1 1 100%}}
