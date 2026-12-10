@@ -114,7 +114,7 @@ import {
         </aside>
       </div>
 
-      <main class="member-main" *ngIf="!cargando || moduloActivo==='inicio' || moduloActivo==='bienestar'; else cargandoTpl">
+      <main class="member-main" *ngIf="!cargando || moduloActivo==='inicio' || moduloActivo==='bienestar' || moduloActivo==='pagos'; else cargandoTpl">
         <div *ngIf="sinConexion" class="mg-offline-notice" role="status"><strong>Modo sin internet</strong><span>Los consejos y fotos previamente descargados siguen disponibles. Reservas, pagos y cambios de cuenta requieren conexión a Laravel y MySQL.</span></div>
         <div *ngIf="error" class="member-toast member-toast-error" role="alert"><span aria-hidden="true">!</span><b>{{error}}</b></div>
         <div *ngIf="modulosConError.length" class="member-toast member-toast-error member-sync-banner" role="alert">
@@ -1794,6 +1794,18 @@ import {
             <div class="module-hero-icon">▤</div>
           </div>
 
+          <div *ngIf="cargando" class="member-module-card" role="status" aria-live="polite"
+               style="margin:18px 0;padding:26px;background:#172126;border:1px solid #333f45;color:#f3f5f6;border-radius:0;">
+            <h2 style="font-size:20px;margin:0 0 8px;">Consultando tu membresía</h2>
+            <p style="margin:0;color:#bac6cb;">Estamos recuperando tu plan y los pagos registrados. Puedes cambiar de sección mientras termina la consulta.</p>
+          </div>
+          <div *ngIf="!cargando && !portalCargado" class="member-module-card" role="alert"
+               style="margin:18px 0;padding:26px;background:#172126;border:1px solid #333f45;color:#f3f5f6;border-radius:0;">
+            <h2 style="font-size:20px;margin:0 0 8px;">No se pudo cargar tu membresía</h2>
+            <p style="margin:0 0 14px;color:#bac6cb;">La información todavía no está disponible. No significa que tu plan o tus pagos se hayan eliminado.</p>
+            <button type="button" class="module-refresh-btn" (click)="cargar()">Volver a consultar</button>
+          </div>
+          <ng-container *ngIf="!cargando && portalCargado">
           <section *ngIf="pestanaMembresia==='suscripciones'" class="membership-current-status" id="membresia-actual">
             <article class="membership-current-card" [class.inactive]="!membresiaActual">
               <div class="membership-current-icon">{{membresiaActual ? '✓' : '!'}}</div>
@@ -2073,6 +2085,7 @@ import {
                 </div>
               </div>
           </article>
+          </ng-container>
         </section>
 
         <section *ngIf="moduloActivo==='perfil'" class="member-module member-enter-up">
@@ -2795,12 +2808,13 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   sincronizarPortalAutomatico():void{
     if(this.sinConexion || !navigator.onLine || document.hidden || this.cargando || this.actualizandoModulo || this.sesionCasaActiva || this.consultaPortalEnCurso)return;
     this.consultaPortalEnCurso=true;
-    this.api.cargarPortalCliente().subscribe({
+    this.api.cargarPortalCliente(this.moduloActivo).subscribe({
       next:r=>{
         this.consultaPortalEnCurso=false;
         this.modulosConError=Array.isArray(r?.erroresModulos) ? r.erroresModulos : [];
         this.erroresDetallePortal=r?.erroresDetalle||{};
-        const disponible=(nombre:string)=>!this.modulosConError.includes(nombre);
+        const camposPortal:Record<string,string>={Resumen:'resumen',Perfil:'perfil','Membresía':'membresia',Pagos:'pagos',Rutinas:'rutinas',Asistencias:'asistencias',Reservas:'reservas',Compras:'compras',Productos:'productos',Clases:'clases',Planes:'membresiasDisponibles','Configuración':'gymInfo'};
+        const disponible=(nombre:string)=>!this.modulosConError.includes(nombre) && Object.prototype.hasOwnProperty.call(r||{},camposPortal[nombre]||'');
         if(disponible('Resumen')) this.resumen=r.resumen;
         if(disponible('Perfil') && this.moduloActivo!=='perfil' && !this.perfilEnEdicion && !this.guardandoPerfil){
           this.perfil=this.normalizarPerfil(r.perfil||{});
@@ -2857,7 +2871,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     this.cargando=true;
     this.portalCargado=false;
     this.error='';
-    this.portalCarga=this.api.cargarPortalCliente().pipe(
+    this.portalCarga=this.api.cargarPortalCliente(this.moduloActivo).pipe(
       timeout(45000),
       finalize(()=>{this.cargando=false;})
     ).subscribe({
@@ -2886,8 +2900,8 @@ export class UsuarioComponent implements OnInit, OnDestroy {
         this.preseleccionarPlanActual();
         this.aplicarPlanSolicitadoRuta();
         this.portalCargado=true;
-        this.cargarFotoPerfil();
-        this.cargarEntrenamientoCasa();
+        if(this.moduloActivo==='perfil')this.cargarFotoPerfil();
+        if(this.moduloActivo==='casa' || this.moduloActivo==='rutinas')this.cargarEntrenamientoCasa();
         this.cargarContadorAvisos();
       },
       error:e=>{
@@ -3335,10 +3349,11 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     this.actualizandoModulo=true;
     this.error='';
 
-    this.api.cargarPortalCliente().subscribe({
+    this.api.cargarPortalCliente(this.moduloActivo).subscribe({
       next:r=>{
         this.modulosConError=Array.isArray(r?.erroresModulos) ? r.erroresModulos : [];this.erroresDetallePortal=r?.erroresDetalle||{};
-        const disponible=(nombre:string)=>!this.modulosConError.includes(nombre);
+        const camposPortal:Record<string,string>={Resumen:'resumen',Perfil:'perfil','Membresía':'membresia',Pagos:'pagos',Rutinas:'rutinas',Asistencias:'asistencias',Reservas:'reservas',Compras:'compras',Productos:'productos',Clases:'clases',Planes:'membresiasDisponibles','Configuración':'gymInfo'};
+        const disponible=(nombre:string)=>!this.modulosConError.includes(nombre) && Object.prototype.hasOwnProperty.call(r||{},camposPortal[nombre]||'');
         if(disponible('Resumen')) this.resumen=r.resumen;
         if(disponible('Perfil') && !this.perfilEnEdicion && !this.guardandoPerfil){this.perfil=this.normalizarPerfil(r.perfil||{});this.aplicarPreferenciasPerfil();}
         if(disponible('Membresía')){this.membresiaActual=r.membresia?.actual||null;this.membresiaProxima=r.membresia?.proxima||null;this.historialMembresias=safeArray(r.membresia?.historial);}
