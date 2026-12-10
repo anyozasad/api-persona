@@ -132,7 +132,7 @@ import {
           <b>{{moduloActivo==='rutinas' ? 'MIS RUTINAS' : moduloActivo==='clases' ? 'CLASES' : moduloActivo==='pagos' ? 'MEMBRESÍA' : 'PRODUCTOS'}}</b>
           <span>{{moduloActivo==='rutinas' ? 'Tu entrenador decide los ejercicios. Aquí solo consultas lo asignado o solicitas una rutina.' : moduloActivo==='clases' ? 'Elige un horario y confirma una reserva; el entrenador dirige la clase.' : moduloActivo==='pagos' ? 'Consulta tu vigencia y pagos. El personal confirma las operaciones.' : 'Consulta artículos y solicita productos disponibles del gimnasio.'}}</span>
         </section>
-        <div *ngIf="sinConexion" class="mg-offline-notice" role="status"><strong>Modo sin internet</strong><span>Los consejos y fotos previamente descargados siguen disponibles. Reservas, pagos y cambios de cuenta requieren conexión a Laravel y MySQL.</span></div>
+        <div *ngIf="sinConexion" class="mg-offline-notice" role="status"><strong>Información temporalmente no disponible</strong><span>Puedes consultar contenido previamente cargado. Los cambios de cuenta, pagos y reservas solo se confirmarán cuando el sistema responda.</span></div>
         <div *ngIf="error" class="member-toast member-toast-error" role="alert"><span aria-hidden="true">!</span><b>{{error}}</b></div>
         <div *ngIf="modulosConError.length" class="member-toast member-toast-error member-sync-banner" role="alert">
           <span class="member-sync-symbol" aria-hidden="true">!</span>
