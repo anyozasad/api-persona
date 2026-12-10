@@ -296,7 +296,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
                 <span class="mg-first-step-go" aria-hidden="true">→</span>
               </button>
               <button type="button" class="mg-first-step" (click)="cambiarSegcion('membresias')" aria-label="Abrir Membresías">
-                <span class="mg-first-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M7 15h4M15 15h2"/></svg></span><span class="mg-first-step-info"><strong>Membresías</strong><small>Planes y pagos</small></span>
+                <span class="mg-first-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M7 15h4M15 15h2"/></svg></span><span class="mg-first-step-info"><strong>Membresías</strong><small>Registro y pagos</small></span>
                 <span class="mg-first-step-go" aria-hidden="true">→</span>
               </button>
               <button type="button" class="mg-first-step" (click)="cambiarSegcion('reservas')" aria-label="Abrir Reservas">
@@ -1178,11 +1178,11 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
               </div>
             </div>
             <form (ngSubmit)="contratarMembresia()" novalidate>
-              <nav class="mg-simple-wizard" aria-label="Pasos de matrícula">
+              <nav class="mg-simple-wizard" aria-label="Pasos para registrar una membresía">
                 <button type="button" [class.active]="pasoMembresia===1" [class.done]="pasoMembresia>1"
                   (click)="pasoMembresia=1"><span>1</span> Buscar socio</button>
                 <button type="button" [class.active]="pasoMembresia===2" [class.done]="pasoMembresia>2"
-                  [disabled]="!membresiaForm.id_cliente || membresiaEstadoCargando || !!membresiaEstadoError" (click)="pasoMembresia=2"><span>2</span> Elegir plan</button>
+                  [disabled]="!membresiaForm.id_cliente || membresiaEstadoCargando || !!membresiaEstadoError" (click)="pasoMembresia=2"><span>2</span> Elegir membresía</button>
                 <button type="button" [class.active]="pasoMembresia===3"
                   [disabled]="!membresiaForm.id_cliente || !planEnMembresia || membresiaEstadoCargando || !!membresiaEstadoError"
                   (click)="pasoMembresia=3"><span>3</span> Confirmar y guardar</button>
@@ -1222,20 +1222,20 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
                   <p><b>Plan a renovar:</b> {{membresiaVigente.membresia?.nombre}}</p>
                   <p><b>Fecha de vencimiento actual:</b> {{membresiaVigente.fecha_fin | date:'dd/MM/yyyy':'UTC'}}</p>
                 </div>
-                <label *ngIf="!membresiaVigente">Plan del gimnasio
+                <label *ngIf="!membresiaVigente">Tipo de membresía
                   <select [(ngModel)]="membresiaForm.id_membresia" name="mplan" required>
-                    <option [ngValue]="0">Seleccionar plan</option>
+                    <option [ngValue]="0">Seleccionar membresía</option>
                     <option *ngFor="let m of planesOfertaPrincipal" [ngValue]="m.id_membresia">
                       {{m.nombre}} · {{m.duracion_meses}} mes(es) · S/ {{m.precio}}
                     </option>
                   </select>
                 </label>
-                <p *ngIf="planesCargando && !membresiaVigente" role="status">Cargando planes disponibles...</p>
+                <p *ngIf="planesCargando && !membresiaVigente" role="status">Consultando membresías del gimnasio...</p>
                 <p *ngIf="!planesCargando && planesError && !membresiaVigente" role="alert">{{planesError}}</p>
-                <p *ngIf="!planesCargando && !planesError && !planesOfertaPrincipal.length && !membresiaVigente" role="status">Todavía no hay tarifas disponibles. Revisa los planes.</p>
+                <p *ngIf="!planesCargando && !planesError && !planesOfertaPrincipal.length && !membresiaVigente" role="status">No se pudieron encontrar membresías para asignar. Revisa los registros existentes.</p>
                 <p *ngIf="!planesCargando && !planesError && !membresiaVigente && !membresiaForm.id_membresia && planesOfertaPrincipal.length"
                   class="mg-boton-bloqueado-explicacion" role="status">
-                  Elige un plan para activar «Siguiente: confirmar».
+                  Elige una membresía para activar «Siguiente: confirmar».
                 </p>
                 <div class="mg-wizard-actions">
                   <button type="button" class="admin-secondary" (click)="pasoMembresia=1">← Anterior</button>
@@ -1243,7 +1243,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
                     [disabled]="membresiaEstadoCargando || !!membresiaEstadoError || !planEnMembresia || (!membresiaVigente && (planesCargando || !!planesError || !planesOfertaPrincipal.length))"
                     (click)="pasoMembresia=3">Siguiente: confirmar →</button>
                   <button *ngIf="!membresiaVigente && (!planesOfertaPrincipal.length || !!planesError)" type="button" class="admin-secondary"
-                    (click)="cambiarSegcion('planes')">Configurar planes disponibles</button>
+                    (click)="cargarMembresias(false)">Consultar membresías disponibles</button>
                 </div>
               </section>
               <section class="mg-wizard-screen" *ngIf="pasoMembresia===3">
@@ -1253,7 +1253,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
                   <p><b>Socio:</b> {{nombreSocioEnMembresia}}</p>
                   <p><b>Operación:</b> {{membresiaVigente ? "Renovación" : "Membresía nueva"}}</p>
                   <p *ngIf="membresiaVigente"><b>Vigente hasta:</b> {{membresiaVigente.fecha_fin | date:"dd/MM/yyyy":"UTC"}}</p>
-                  <p><b>Plan:</b> {{planEnMembresia?.nombre || 'Sin plan seleccionado'}}</p>
+                  <p><b>Membresía:</b> {{planEnMembresia?.nombre || 'Sin membresía seleccionada'}}</p>
                   <p><b>Total a registrar:</b> S/ {{(planEnMembresia?.precio || 0) | number:'1.2-2'}}</p>
                 </div>
                 <div class="form-row">
@@ -1929,97 +1929,6 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
               </tbody>
             </table>
           </div>
-        </section>
-      </ng-container>
-
-      <ng-container *ngIf="seccion==='planes'">
-        <section class="management-grid mg-plan-page mg-ux-section">
-          <article class="admin-form-card">
-            <div class="management-heading"><div><h2>{{planEditandoId ? 'Editar tarifa' : 'Nueva tarifa'}}</h2><p>Ingresa nombre, duración y precio. El plan se verificará en MySQL antes de confirmar.</p></div></div>
-            <form (ngSubmit)="guardarPlan()" class="mg-plan-form" novalidate>
-              <label>Nombre del plan
-                <input [(ngModel)]="planForm.nombre" (ngModelChange)="planError=''" name="plan_nombre" maxlength="100" placeholder="Ej.: Promoción 2 meses" required>
-              </label>
-              <div class="form-row mg-plan-core-fields">
-                <label>Duración (meses)
-                  <input type="number" min="1" max="36" step="1" [(ngModel)]="planForm.duracion_meses" (ngModelChange)="planError=''" name="plan_duracion" required>
-                </label>
-                <label>Precio en soles (S/)
-                  <input type="number" min="0" step="0.01" [(ngModel)]="planForm.precio" (ngModelChange)="planError=''; planGratisConfirmado=false" name="plan_precio" required>
-                </label>
-              </div>
-              <p class="mg-plan-warning" role="alert" *ngIf="planMesesEnNombre && planMesesEnNombre!==planForm.duracion_meses">
-                El nombre indica {{planMesesEnNombre}} meses, pero la duración es {{planForm.duracion_meses}}.
-                <button class="admin-secondary" type="button" (click)="planForm.duracion_meses=planMesesEnNombre;planError=''">Usar {{planMesesEnNombre}} meses</button>
-              </p>
-              <label class="mg-plan-free-confirm" *ngIf="planForm.precio===0">
-                <input type="checkbox" [(ngModel)]="planGratisConfirmado" name="plan_gratis">
-                <span>Confirmo que esta tarifa será gratuita (S/ 0.00).</span>
-              </label>
-              <details class="mg-plan-optional" [open]="planEditandoId>0">
-                <summary>Descripción y beneficios (opcional)</summary>
-                <label>Descripción<textarea [(ngModel)]="planForm.descripcion" name="plan_descripcion" maxlength="500" rows="2"></textarea></label>
-                <label>Beneficios (uno por línea)<textarea [(ngModel)]="planForm.beneficios_texto" name="plan_beneficios" rows="2"></textarea></label>
-              </details>
-              <div class="mg-plan-checks">
-                <label class="mg-plan-reservas">
-                  <input type="checkbox" [(ngModel)]="planForm.permite_reservas" name="plan_reservas">
-                  <span>Permite reservar clases</span>
-                </label>
-                <label>Estado<select [(ngModel)]="planForm.estado" name="plan_estado"><option>Activo</option><option>Inactivo</option></select></label>
-              </div>
-              <p *ngIf="planError" class="mg-plan-error" role="alert">{{planError}}</p>
-              <div class="form-row mg-plan-actions">
-                <button class="admin-primary" type="submit" [disabled]="guardandoPlan || planesCargando || !!planesError">{{guardandoPlan ? 'Guardando y comprobando…' : (planEditandoId ? 'Guardar cambios' : 'Guardar tarifa')}}</button>
-                <button *ngIf="planEditandoId" class="admin-secondary" type="button" (click)="cancelarEdicionPlan()">Cancelar edición</button>
-              </div>
-              <p class="mg-plan-help">Después de guardar, comprueba el registro en «Planes disponibles».</p>
-            </form>
-          </article>
-          <article class="admin-list-card wide-card mg-plan-list">
-            <div class="management-heading">
-              <div><h2>Planes publicados</h2>
-                <p *ngIf="planesCargando">Consultando tarifas de MySQL...</p>
-                <p *ngIf="!planesCargando && !planesError">Las tres tarifas que puede elegir el socio desde la portada.</p></div>
-              <button type="button" class="admin-secondary" (click)="cargarMembresias(false)" [disabled]="planesCargando">Actualizar planes</button>
-            </div>
-            <p *ngIf="!planesCargando && planesError" role="alert">{{planesError}} <button class="admin-secondary" type="button" (click)="cargarMembresias(false)">Reintentar</button></p>
-            <div class="mg-plans-readable" *ngIf="!planesCargando && !planesError">
-              <p class="mg-plan-publication-warning" role="status" *ngIf="planesOfertaPrincipal.length!==3">Hay {{planesOfertaPrincipal.length}} de 3 planes oficiales activos. Revisa los registros anteriores para recuperar la tarifa que falta.</p>
-              <div class="mg-published-plans">
-                <article class="mg-published-plan" *ngFor="let p of planesOfertaPrincipal">
-                  <div class="mg-plan-card-top"><h3>{{p.nombre}}</h3><span class="mg-readable-status is-active">Publicado</span></div>
-                  <p>{{p.descripcion || 'Plan de entrenamiento de Mallqui Gym'}}</p>
-                  <div class="mg-plan-card-details"><span>{{p.duracion_meses}} {{p.duracion_meses===1 ? 'mes' : 'meses'}}</span><b>S/ {{p.precio | number:'1.2-2'}}</b></div>
-                  <div class="mg-table-actions"><button type="button" class="table-action" (click)="editarPlan(p)">Editar</button>
-                    <button type="button" class="table-danger" (click)="desactivarPlan(p.id_membresia)">Desactivar</button></div>
-                </article>
-              </div>
-              <p class="mg-empty-public-plans" *ngIf="!planesOfertaPrincipal.length">No hay tarifas oficiales activas para mostrar.</p>
-              <div class="mg-other-plans">
-                <button type="button" class="mg-other-plan-toggle" (click)="mostrarOtrosPlanes=!mostrarOtrosPlanes" [attr.aria-expanded]="mostrarOtrosPlanes">
-                  {{mostrarOtrosPlanes ? 'Ocultar otras tarifas' : 'Ver otras tarifas guardadas'}} ({{planesOtrosAdmin.length}})
-                </button>
-                <div *ngIf="mostrarOtrosPlanes">
-                  <p>Estos registros siguen en MySQL para conservar pagos y membresías anteriores. No se publican entre los tres planes de la portada.</p>
-                  <div class="table-wrap"><table class="management-table mg-legacy-plan-table">
-                    <thead><tr><th>Tarifa</th><th>Duración</th><th>Precio</th><th>Estado</th><th>Acciones</th></tr></thead>
-                    <tbody>
-                      <tr *ngFor="let p of planesOtrosAdmin">
-                        <td class="mg-cell-name"><b>{{p.nombre}}</b><small>{{p.descripcion}}</small></td>
-                        <td>{{p.duracion_meses}} {{p.duracion_meses===1 ? 'mes' : 'meses'}}</td>
-                        <td>S/ {{p.precio | number:'1.2-2'}}</td>
-                        <td><span class="mg-readable-status" [class.is-active]="p.estado==='Activo'">{{p.estado}}</span></td>
-                        <td><div class="mg-table-actions"><button type="button" class="table-action" (click)="editarPlan(p)">Editar</button>
-                          <button type="button" *ngIf="p.estado==='Activo'" class="table-danger" (click)="desactivarPlan(p.id_membresia)">Desactivar</button></div></td>
-                      </tr>
-                      <tr *ngIf="!planesOtrosAdmin.length"><td colspan="5">No existen otras tarifas.</td></tr>
-                    </tbody>
-                  </table></div>
-                </div>
-              </div>
-            </div>
-          </article>
         </section>
       </ng-container>
 
@@ -3976,7 +3885,6 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       opciones:[
         {id:'clientes',nombre:'Socios'},
         {id:'membresias',nombre:'Membresías'},
-        {id:'planes',nombre:'Planes'},
         {id:'pagos',nombre:'Pagos'},
         {id:'renovaciones',nombre:'Por vencer'}
       ]},
@@ -4028,7 +3936,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     kardex:['Busca el producto o el movimiento que necesitas.','Revisa entradas, salidas y cantidades registradas.','Consulta el detalle para comprender por qué cambió el inventario.'],
     opiniones:['Abre el comentario que necesitas atender.','Lee la opinión y comprueba su estado.','Registra su revisión con la opción disponible.'],
     clientes:['Busca al socio por nombre o DNI.','Si no existe, pulsa Agregar socio y escribe sus datos.','Guarda y verifica el registro antes de asignar la membresía.'],
-    membresias:['Selecciona al socio.','Elige uno de los planes reales.','Revisa los datos y confirma la membresía y el pago.'],
+    membresias:['Selecciona al socio.','Elige una membresía vigente del gimnasio.','Revisa los datos y confirma la membresía y el pago.'],
     planes:['Consulta los planes publicados.','Elige la tarifa que deseas administrar.','Guarda los cambios y revisa los resultados.'],
     pagos:['Busca el pago y revisa su estado.','Verifica el socio y el importe.','Confirma el pago pendiente desde la acción disponible, si corresponde.'],
     renovaciones:['Consulta las membresías por vencer.','Identifica al socio que necesita renovar.','Abre Membresías y gestiona la renovación.'],
@@ -4291,7 +4199,6 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     {id:'members',titulo:'Socios y membresías',icono:'♙',items:[
       {id:'clientes',nombre:'Socios'},
       {id:'membresias',nombre:'Membresías'},
-      {id:'planes',nombre:'Planes y tarifas'},
       {id:'pagos',nombre:'Pagos'},
       {id:'renovaciones',nombre:'Por vencer'},
       {id:'documentos-socio',nombre:'Carnets y constancias'},
@@ -4656,7 +4563,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       {claves:['membresia','membresias'],seccion:'membresias'},
       {claves:['pago','pagos'],seccion:'pagos'},
       {claves:['asistencia','asistencias','entrada','salida','control de acceso'],seccion:'asistencias'},
-      {claves:['tarifa','tarifas','plan','planes'],seccion:'planes'},
+      {claves:['tarifa','tarifas','plan','planes'],seccion:'membresias'},
       {claves:['clase','clases'],seccion:'clases'},
       {claves:['reserva','reservas','agenda'],seccion:'reservas'},
       {claves:['rutina','rutinas'],seccion:'rutinas'},
@@ -4860,7 +4767,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     if(id==='reportes' || id==='reportes-legacy') return 'reportes-admin';
     if(id==='pagos-admin' || id==='pagos-legacy') return 'pagos';
     if(id==='entrenador-admin' || id==='entrenador-legacy') return 'entrenador';
-    if(id==='planes-admin' || id==='planes-legacy') return 'planes';
+    if(id==='planes' || id==='planes-admin' || id==='planes-legacy') return 'membresias';
     if(id==='rutinas-admin' || id==='rutinas-legacy') return 'rutinas';
     if(id==='asistencias-legacy') return 'asistencias';
     if(id==='nutricion-legacy') return 'nutricion';
@@ -4936,8 +4843,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
           {id:'membresias',nombre:'Membresías'},
           {id:'renovaciones',nombre:'Renovaciones'},
           {id:'pagos',nombre:'Pagos'},
-          {id:'planes',nombre:'Planes'},
-          {id:'documentos-socio',nombre:'Documentos'}
+            {id:'documentos-socio',nombre:'Documentos'}
         ];
       case 'servicios':
         return [
