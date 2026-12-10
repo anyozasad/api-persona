@@ -598,7 +598,6 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
                 <div class="mg-routine-summary" *ngIf="progresoDatos?.rutina; else sinRutinaProgreso">
                   <b>Rutina asignada</b>
                   <p>{{progresoDatos?.rutina?.observaciones || 'Plan de entrenamiento activo.'}}</p>
-                  <button type="button" class="admin-secondary" (click)="cambiarSegcion('rutinas')">Ver rutinas</button>
                 </div>
                 <ng-template #sinRutinaProgreso><p class="mg-empty-copy">{{rutinasProgresoIncompletas ? 'No se puede comprobar la rutina porque faltan columnas o tablas de MySQL.' : 'El socio todavía no tiene una rutina asignada.'}}</p></ng-template>
               </article>
@@ -2097,160 +2096,6 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
               <tr *ngFor="let c of categoriasBuscadas"><td>{{c.id_categoria}}</td><td><b>{{c.nombre_categoria}}</b></td><td>{{c.descripcion || '-'}}</td><td>{{c.productos_count ?? 0}}</td><td>{{c.estado}}</td><td><button class="table-action" type="button" (click)="editarCategoria(c)">Editar</button> <button *ngIf="c.estado==='Activo'" class="table-danger" type="button" (click)="desactivarCategoria(c.id_categoria)">Desactivar</button></td></tr>
               <tr *ngIf="!categorias.length"><td colspan="6">No hay categorías registradas.</td></tr>
             </tbody></table></div>
-          </article>
-        </section>
-      </ng-container>
-
-      <ng-container *ngIf="seccion==='rutinas'">
-        <div *ngIf="solicitudRutinaContexto" class="admin-request-context">
-          <div>
-            <span>SOLICITUD DEL PORTAL DEL CLIENTE</span>
-            <b>{{nombreSolicitudRutina(solicitudRutinaContexto)}}</b>
-            <p>{{solicitudRutinaContexto.mensaje || solicitudRutinaContexto.detalle || 'El cliente solicitó una rutina personalizada.'}}</p>
-            <small>Completa la rutina con ejercicios reales. Al guardar, la solicitud se cerrará y el cliente recibirá una notificación.</small>
-          </div>
-          <button type="button" (click)="cancelarSolicitudRutinaContexto()" aria-label="Cerrar solicitud">×</button>
-        </div>
-
-        <section class="management-grid routine-management">
-          <article class="admin-form-card routine-editor-card">
-            <div class="management-heading">
-              <div>
-                <h2>{{rutinaEditandoId ? 'Editar rutina' : 'Nueva rutina'}}</h2>
-                <p>{{rutinaEditandoId ? 'Revisa y guarda tus cambios.' : 'Sigue los tres pasos para asignar un entrenamiento completo al socio.'}}</p>
-              </div>
-              <span>🏋</span>
-            </div>
-
-            <form (ngSubmit)="guardarRutina()" class="mg-routine-form">
-              <h3 class="mg-routine-step"><span>1</span> Selecciona el socio y entrenador</h3>
-              <div class="form-row mg-routine-first-row">
-                <label>Cliente
-                  <select [(ngModel)]="rutinaForm.id_cliente" name="rucliente" required>
-                    <option [ngValue]="0">Seleccionar</option>
-                    <option *ngFor="let c of clientes" [ngValue]="c.id_cliente">{{nombreCliente(c)}}</option>
-                  </select>
-                </label>
-                <label *ngIf="entrenadorPrincipalActivo as entrenadorPrincipal">Entrenador principal
-                  <input [value]="nombreEntrenador(entrenadorPrincipal)" readonly>
-                </label>
-                <div *ngIf="!entrenadorPrincipalActivo" class="trainer-required-note compact mg-required-cta" role="alert">
-                  <span>!</span><div><b>Primero registra el entrenador principal.</b><small>La rutina necesita un entrenador activo para poder guardarse.</small>
-                    <button type="button" class="admin-secondary" (click)="cambiarSegcion('entrenador')">Ir a Entrenadores</button></div>
-                </div>
-              </div>
-
-              <div class="routine-profile-helper" *ngIf="!rutinaEditandoId">
-                <div>
-                  <strong>Preparar rutina según el socio</strong>
-                  <small *ngIf="clienteSeleccionadoRutina() as perfil">
-                    Nivel: {{perfil.nivel_entrenamiento || 'Sin nivel definido'}} ·
-                    Objetivo: {{perfil.enfoque_entrenamiento || 'General'}}
-                  </small>
-                  <small *ngIf="!clienteSeleccionadoRutina()">Selecciona un socio para usar su nivel y tipo de entrenamiento.</small>
-                </div>
-                <button type="button" class="admin-secondary"
-                  [disabled]="!rutinaForm.id_cliente" (click)="prepararRutinaSegunPerfil()">
-                  Sugerir ejercicios
-                </button>
-              </div>
-              <h3 class="mg-routine-step"><span>2</span> Describe el entrenamiento</h3>
-              <label>Nombre de la rutina
-                <input [(ngModel)]="rutinaForm.nombre_rutina" name="runombre" required placeholder="Ej. Rutina fuerza inicial">
-              </label>
-              <label>Objetivo
-                <input [(ngModel)]="rutinaForm.objetivo" name="ruobjetivo" placeholder="Ej. Ganar fuerza y mejorar resistencia">
-              </label>
-              <label>Indicaciones generales
-                <textarea [(ngModel)]="rutinaForm.descripcion" name="rudescripcion" placeholder="Indicaciones que verá el cliente"></textarea>
-              </label>
-
-              <div class="form-row">
-                <label>Inicio<input type="date" [(ngModel)]="rutinaForm.fecha_inicio" name="ruinicio" required></label>
-                <label>Fin<input type="date" [(ngModel)]="rutinaForm.fecha_fin" name="rufin"></label>
-              </div>
-              <label>Estado
-                <select [(ngModel)]="rutinaForm.estado" name="ruestado">
-                  <option>Activo</option><option>Finalizado</option><option>Inactivo</option>
-                </select>
-              </label>
-
-              <section class="routine-exercises-editor">
-                <h3 class="mg-routine-step"><span>3</span> Revisa los ejercicios</h3>
-                <header>
-                  <div><span>EJERCICIOS</span><h3>Plan que verá el cliente</h3><p>Agrega series, repeticiones, peso y descanso para que la rutina tenga sentido al entrenar.</p></div>
-                  <button type="button" class="admin-secondary" (click)="agregarEjercicioRutina()">＋ Agregar ejercicio</button>
-                </header>
-
-                <article *ngFor="let d of rutinaDetallesForm; let i=index" class="routine-exercise-row">
-                  <div class="routine-exercise-number">{{i+1}}</div>
-                  <div class="routine-exercise-fields">
-                    <label>Ejercicio
-                      <input [(ngModel)]="d.ejercicio" [name]="'ejercicio_'+i" required placeholder="Ej. Press de banca">
-                    </label>
-                    <div class="routine-exercise-grid">
-                      <label>Series<input type="number" min="1" max="20" [(ngModel)]="d.series" [name]="'series_'+i" required></label>
-                      <label>Repeticiones<input type="number" min="1" max="200" [(ngModel)]="d.repeticiones" [name]="'reps_'+i" required></label>
-                      <label>Peso recomendado<input type="number" min="0" step="0.5" [(ngModel)]="d.peso_recomendado" [name]="'peso_'+i" placeholder="Opcional"></label>
-                      <label>Descanso (seg)<input type="number" min="0" max="3600" [(ngModel)]="d.descanso_segundos" [name]="'descanso_'+i"></label>
-                    </div>
-                    <label>Observaciones
-                      <input [(ngModel)]="d.observaciones" [name]="'obs_'+i" placeholder="Ej. Mantener técnica y controlar el movimiento">
-                    </label>
-                  </div>
-                  <button *ngIf="rutinaDetallesForm.length>1" type="button" class="table-danger routine-remove" (click)="quitarEjercicioRutina(i)">Quitar</button>
-                </article>
-              </section>
-
-              <div class="form-row">
-                <button class="admin-primary" type="submit" [disabled]="!entrenadorPrincipalActivo">{{rutinaEditandoId ? 'Guardar cambios' : 'Asignar rutina al socio'}}</button>
-                <button *ngIf="rutinaEditandoId" class="admin-secondary" type="button" (click)="cancelarEdicionRutina()">Cancelar</button>
-              </div>
-            </form>
-          </article>
-
-          <article class="admin-list-card wide-card">
-            <div class="management-heading">
-              <div><h2>Rutinas asignadas</h2><p>{{rutinas.length}} registradas. El cliente ve la rutina activa y sus ejercicios desde su portal.</p></div>
-            </div>
-            
-            <div class="mg-membership-search mg-context-search" role="search" aria-label="Buscar rutinas registrados">
-              <label class="mg-membership-search-input" for="mg-buscar-rutinas">
-                <span aria-hidden="true">⌕</span>
-                <input id="mg-buscar-rutinas" type="search" [(ngModel)]="busquedasTablas['rutinas']"
-                  placeholder="Socio, entrenador, rutina, objetivo o estado" aria-label="Buscar rutinas: Socio, entrenador, rutina, objetivo o estado"
-                  autocomplete="off" spellcheck="false">
-              </label>
-              <button type="button" *ngIf="busquedasTablas['rutinas']" class="mg-membership-search-clear"
-                (click)="busquedasTablas['rutinas']=''" aria-label="Limpiar búsqueda de rutinas">Limpiar</button>
-              <span class="mg-membership-search-count" role="status" aria-live="polite">
-                {{rutinasBuscadas.length}} de {{rutinas.length}} rutinas
-              </span>
-            </div>
-            <p class="mg-context-empty" *ngIf="rutinas.length && !rutinasBuscadas.length">
-              No se encontraron rutinas con ese criterio.
-              <button type="button" (click)="busquedasTablas['rutinas']=''">Ver todos</button>
-            </p>
-            <div class="table-wrap">
-              <table class="management-table">
-                <thead><tr><th>Cliente</th><th>Entrenador</th><th>Rutina</th><th>Ejercicios</th><th>Periodo</th><th>Estado</th><th>Acción</th></tr></thead>
-                <tbody>
-                  <tr *ngFor="let r of rutinasBuscadas">
-                    <td><b>{{nombreCliente(r.cliente)}}</b></td>
-                    <td>{{nombreEntrenador(r.entrenador)}}</td>
-                    <td><b>{{r.nombre_rutina}}</b><br><small>{{r.objetivo || 'Sin objetivo indicado'}}</small></td>
-                    <td><b>{{r.detalles?.length || 0}}</b> ejercicio(s)</td>
-                    <td>{{r.fecha_inicio}} - {{r.fecha_fin || 'Sin fin'}}</td>
-                    <td>{{r.estado}}</td>
-                    <td>
-                      <button class="table-action" type="button" [attr.aria-label]="'Editar rutina '+r.nombre_rutina" title="Modificar la rutina seleccionada" (click)="editarRutina(r)">Editar</button>
-                      <button *ngIf="r.estado==='Activo'" class="table-danger" type="button" [attr.aria-label]="'Desactivar rutina '+r.nombre_rutina" title="Dejar esta rutina inactiva" (click)="desactivarRutina(r.id_rutina)">Desactivar</button>
-                    </td>
-                  </tr>
-                  <tr *ngIf="!rutinas.length"><td colspan="7">No hay rutinas registradas.</td></tr>
-                </tbody>
-              </table>
-            </div>
           </article>
         </section>
       </ng-container>
@@ -3820,7 +3665,6 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       opciones:[
         {id:'reservas',nombre:'Reservas'},
         {id:'clases',nombre:'Clases'},
-        {id:'rutinas',nombre:'Rutinas'}
       ]},
     {id:'inventario',nombre:'Productos',icono:'▦',principal:'productos',
       ayuda:'Registra productos, consulta el stock y administra compras.',
@@ -4133,7 +3977,6 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     {id:'training',titulo:'Clases y entrenamiento',icono:'✦',items:[
       {id:'reservas',nombre:'Reservas'},
       {id:'clases',nombre:'Clases y horarios'},
-      {id:'rutinas',nombre:'Rutinas'},
       {id:'seguimiento',nombre:'Seguimiento'},
       {id:'entrenador',nombre:'Entrenador'},
       {id:'nutricion',nombre:'Nutrición'}
@@ -4394,6 +4237,10 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     // Mantener la ubicación después de F5 sin usar rutas ocultas ni guardar datos privados.
     const moduloEnUrl=this.route?.snapshot?.queryParamMap?.get('modulo');
     this.seccion = this.normalizarSegcion(this.route?.snapshot?.data?.['seccion'] || moduloEnUrl || this.seccionInicial || 'dashboard');
+    // Las rutinas se gestionan desde el panel del entrenador.
+    if (['rutinas','rutinas-admin','rutinas-legacy'].includes(String(moduloEnUrl || '')) && this.route?.snapshot?.routeConfig?.path === 'admin') {
+      void this.router.navigate([], {relativeTo:this.route, queryParams:{modulo:'reservas'}, queryParamsHandling:'merge', replaceUrl:true});
+    }
     // El control de asistencia a clases corresponde al entrenador, no al acceso del administrador.
     if (['asistencias','attendance-tools','asistencias-legacy'].includes(String(moduloEnUrl || '')) && this.route?.snapshot?.routeConfig?.path === 'admin') {
       void this.router.navigate([], {relativeTo:this.route, queryParams:{modulo:'reservas'}, queryParamsHandling:'merge', replaceUrl:true});
@@ -4701,7 +4548,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     if(id==='pagos-admin' || id==='pagos-legacy') return 'pagos';
     if(id==='entrenador-admin' || id==='entrenador-legacy') return 'entrenador';
     if(id==='planes' || id==='planes-admin' || id==='planes-legacy') return 'membresias';
-    if(id==='rutinas-admin' || id==='rutinas-legacy') return 'rutinas';
+    if(id==='rutinas' || id==='rutinas-admin' || id==='rutinas-legacy') return 'reservas';
     if(id==='asistencias' || id==='attendance-tools' || id==='asistencias-legacy') return 'reservas';
     if(id==='nutricion-legacy') return 'nutricion';
     if(['members-list','members-cards','add-member','edit-member','edit-member-details'].includes(id)) return 'clientes';
@@ -4782,7 +4629,6 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
         return [
           {id:'clases',nombre:'Clases'},
           {id:'reservas',nombre:'Agenda'},
-          {id:'rutinas',nombre:'Rutinas'},
           {id:'seguimiento',nombre:'Seguimiento'},
           {id:'progreso-fisico',nombre:'Progreso'},
           {id:'nutricion',nombre:'Nutrición'},
@@ -4887,7 +4733,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
 
   abrirPrioridad(p:any):void{
     const tipo=String(p?.tipo||'').toLowerCase();
-    if(tipo==='rutinas'){ this.cambiarSegcion('rutinas'); return; }
+    if(tipo==='rutinas'){ this.cambiarSegcion('soporte'); return; }
     if(tipo==='soporte'){ this.cambiarSegcion('soporte'); return; }
     if(tipo==='opiniones'){ this.cambiarSegcion('opiniones'); return; }
     if(tipo==='inventario'){ this.cambiarSegcion('inventario'); return; }
@@ -5513,7 +5359,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       return;
     }
     if(Number(this.dashboard?.alertas?.rutinas_pendientes||0)>0){
-      this.cambiarSegcion('rutinas');
+      this.cambiarSegcion('soporte');
       return;
     }
     if(Number(this.dashboard?.inventario?.productos_stock_bajo||0)>0){
@@ -8117,26 +7963,12 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   atenderSolicitudRutina(s:any):void{
     const idCliente=Number(s?.id_cliente ?? s?.cliente?.id_cliente ?? 0);
     if(!idCliente){
-      this.error='No se pudo identificar al cliente de la solicitud de rutina.';
+      this.error='No se pudo identificar al socio que solicitó la rutina.';
       return;
     }
-
-    this.solicitudRutinaContexto=s;
-    this.solicitudRutinaIdPendiente=Number(s?.id_soporte ?? s?.id ?? 0);
-    this.rutinaEditandoId=0;
-    this.rutinaForm={
-      id_cliente:idCliente,
-      id_entrenador:Number(this.entrenadores[0]?.id_entrenador||0),
-      nombre_rutina:'',
-      objetivo:'',
-      descripcion:'',
-      fecha_inicio:this.fechaLocalHoy(),
-      fecha_fin:'',
-      estado:'Activo'
-    };
-    this.rutinaDetallesForm=[{ejercicio:'',series:3,repeticiones:12,peso_recomendado:null,descanso_segundos:60,observaciones:''}];
-    this.cambiarSegcion('rutinas');
-    this.ok('Solicitud cargada: completa la rutina y guárdala para notificar al cliente');
+    // El administrador solo consulta la solicitud; el entrenador prepara la rutina.
+    this.cambiarSegcion('entrenador');
+    this.ok('Solicitud recibida. El entrenador debe preparar y asignar la rutina desde su panel.');
   }
 
   cancelarSolicitudRutinaContexto():void{
