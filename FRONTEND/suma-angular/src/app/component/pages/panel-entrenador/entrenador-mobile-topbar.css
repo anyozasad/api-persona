@@ -118,3 +118,25 @@
   .trainer-page .trainer-sidebar .trainer-menu button{min-height:44px!important;}
   .trainer-page .trainer-table-wrap{min-width:0!important;max-width:100%!important;overflow-x:auto!important;}
 }
+
+
+/* GUÍA COMPACTA POR TAREA DEL ENTRENADOR */
+.trainer-page .trainer-one-task-guide{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  margin:14px 24px 10px;padding:12px 17px;border:1px solid #d7dfe8;
+  border-left:3px solid #43576d;background:#f5f7fa;border-radius:4px;
+}
+.trainer-page .trainer-one-task-guide div{min-width:0}
+.trainer-page .trainer-one-task-guide b{font-size:13px;color:#1f3041}
+.trainer-page .trainer-one-task-guide p{font-size:13px;color:#42576b;line-height:1.5;margin:5px 0 0}
+.trainer-page .trainer-one-task-guide details{flex:0 0 auto;max-width:100%}
+.trainer-page .trainer-one-task-guide summary{
+  display:block;cursor:pointer;padding:9px 13px;background:#e4eaf0;
+  border:1px solid #c7d1dc;color:#25374a;border-radius:3px;font-size:12px;font-weight:800;
+}
+.trainer-page .trainer-one-task-guide ol{padding:10px 10px 10px 27px;margin:8px 0 0;
+  color:#26394a;background:#fff;border:1px solid #dbe2e9;font-size:12px;line-height:1.6}
+@media(max-width:720px){
+  .trainer-page .trainer-one-task-guide{margin:9px 12px;padding:12px;display:block}
+  .trainer-page .trainer-one-task-guide details{margin-top:10px}
+}
