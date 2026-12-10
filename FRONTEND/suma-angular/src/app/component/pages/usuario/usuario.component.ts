@@ -99,7 +99,6 @@ import {
               <button type="button" [class.active]="moduloActivo==='productos'" [attr.aria-current]="moduloActivo==='productos' ? 'page' : null" (click)="abrirModulo('productos')"><i>▧</i><span>Productos</span></button>
               <button type="button" [class.active]="moduloActivo==='bienestar'" [attr.aria-current]="moduloActivo==='bienestar' ? 'page' : null" (click)="abrirModulo('bienestar')"><i>♡</i><span>Bienestar</span></button>
               <button type="button" [class.active]="moduloActivo==='calendario'" [attr.aria-current]="moduloActivo==='calendario' ? 'page' : null" (click)="abrirModulo('calendario')"><i>◫</i><span>Calendario</span></button>
-              <button type="button" [class.active]="moduloActivo==='asistencias'" [attr.aria-current]="moduloActivo==='asistencias' ? 'page' : null" (click)="abrirModulo('asistencias')"><i>✓</i><span>Asistencias</span></button>
               <button type="button" [class.active]="moduloActivo==='soporte'" [attr.aria-current]="moduloActivo==='soporte' ? 'page' : null" (click)="abrirModulo('soporte')"><i>?</i><span>Ayuda</span></button>
             </div>
           </details>
@@ -1076,7 +1075,6 @@ import {
             <summary>Servicios adicionales de mi cuenta <span aria-hidden="true">⌄</span></summary>
             <nav class="mg-training-quicklinks" aria-label="Herramientas de acceso al gimnasio">
             <button type="button" (click)="abrirModulo('rutinas')">Indicaciones del entrenador <span aria-hidden="true">→</span></button>
-            <button type="button" (click)="abrirModulo('asistencias')">Mis asistencias <span aria-hidden="true">→</span></button>
             <button type="button" *ngIf="ultimoPagoCompletado"
                     (click)="comprobante(ultimoPagoCompletado)">Último comprobante <span aria-hidden="true">→</span></button>
             </nav>
@@ -2280,7 +2278,7 @@ import {
         <button type="button" [class.active]="moduloActivo==='rutinas'" (click)="abrirModulo('rutinas')"><i>⚡</i><span>Mi rutina</span></button>
         <button type="button" [class.active]="moduloActivo==='clases' || moduloActivo==='reservas' || moduloActivo==='calendario'" (click)="abrirModulo('clases')"><i>▣</i><span>Clases</span></button>
         <button type="button" [class.active]="moduloActivo==='pagos'" (click)="abrirModulo('pagos')"><i>▤</i><span>Membresía</span></button>
-        <button type="button" [class.active]="mobileMenuAbierto || ['perfil','progreso','avisos','asistencias','soporte','pedidos','productos'].includes(moduloActivo)" [attr.aria-expanded]="mobileMenuAbierto" aria-label="Abrir opciones de mi cuenta" (click)="mobileMenuAbierto=!mobileMenuAbierto"><i>♙</i><span>Cuenta</span></button>
+        <button type="button" [class.active]="mobileMenuAbierto || ['perfil','progreso','avisos','soporte','pedidos','productos'].includes(moduloActivo)" [attr.aria-expanded]="mobileMenuAbierto" aria-label="Abrir opciones de mi cuenta" (click)="mobileMenuAbierto=!mobileMenuAbierto"><i>♙</i><span>Cuenta</span></button>
       </nav>
 
       <ng-template #cargandoTpl>
@@ -2766,7 +2764,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     // abrir directamente otra sección; nunca restaurar la anterior.
     try{
       this.moduloActivo=moduloRuta
-        ? (['casa','club'].includes(moduloRuta) ? 'rutinas' : safeModule(moduloRuta))
+        ? (['casa','club','asistencias'].includes(moduloRuta) ? 'rutinas' : safeModule(moduloRuta))
         : (this.planSolicitadoRuta ? 'pagos' : 'inicio');
     }catch{this.moduloActivo='inicio';}
     this.cargarEstadoSistema();
@@ -2780,7 +2778,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
       const valor=parametros.get('modulo');
       if(valor===null && !this.moduloRutaObservado) return;
       this.moduloRutaObservado=true;
-      const destino=['casa','club'].includes(String(valor||'')) ? 'rutinas' : safeModule(valor||'inicio');
+      const destino=['casa','club','asistencias'].includes(String(valor||'')) ? 'rutinas' : safeModule(valor||'inicio');
       if(destino!==this.moduloActivo) this.abrirModulo(destino,true);
     });
 
@@ -2964,7 +2962,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
 
   abrirModulo(m:string,desdeUrl=false){
     this.mobileMenuAbierto=false;
-    m=['casa','club'].includes(m) ? 'rutinas' : safeModule(m);
+    m=['casa','club','asistencias'].includes(m) ? 'rutinas' : safeModule(m);
     // Al abrir Mis reservas desde una clase, mostrar la reserva actual y no
     // conservar accidentalmente el filtro Historial de una visita anterior.
     if(m==='reservas' && this.moduloActivo!=='reservas'){
