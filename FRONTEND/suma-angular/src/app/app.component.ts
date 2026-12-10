@@ -60,21 +60,44 @@ export class AppComponent implements OnDestroy {
   cargandoRuta = true;
   errorRuta = false;
   private readonly navegacion: Subscription;
+  private temporizadorCarga: ReturnType<typeof setTimeout> | null = null;
 
   constructor(private router: Router) {
     this.navegacion = router.events.subscribe(event => {
       if (event instanceof NavigationStart) {
         this.cargandoRuta = true;
         this.errorRuta = false;
+        this.iniciarVigilancia();
       }
       if (event instanceof NavigationEnd || event instanceof NavigationCancel) {
         this.cargandoRuta = false;
+        this.detenerVigilancia();
       }
       if (event instanceof NavigationError) {
         this.cargandoRuta = false;
         this.errorRuta = true;
+        this.detenerVigilancia();
       }
     });
+    this.iniciarVigilancia();
+  }
+
+  // Nunca mantener una superposición infinita si falla la descarga de un módulo.
+  private iniciarVigilancia(): void {
+    this.detenerVigilancia();
+    this.temporizadorCarga = setTimeout(() => {
+      if (this.cargandoRuta) {
+        this.cargandoRuta = false;
+        this.errorRuta = true;
+      }
+    }, 15000);
+  }
+
+  private detenerVigilancia(): void {
+    if (this.temporizadorCarga !== null) {
+      clearTimeout(this.temporizadorCarga);
+      this.temporizadorCarga = null;
+    }
   }
 
   reintentar(): void {
@@ -82,6 +105,7 @@ export class AppComponent implements OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.detenerVigilancia();
     this.navegacion.unsubscribe();
   }
 }

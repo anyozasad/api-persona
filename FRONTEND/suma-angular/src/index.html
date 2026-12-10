@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <title>Mallqui Gym</title>
   <meta name="mallqui-repositorio" content="anyozasad/api-persona">
+  <meta name="mallqui-performance-release" content="20261210-pwa-ligera-v5">
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/png" href="/assets/mallqui-logo.png">
@@ -24,5 +25,25 @@
     </main>
   </app-root>
   <noscript>Para utilizar Mallqui Gym, activa JavaScript en tu navegador.</noscript>
+  <script>
+    // El fallback inicial solo existe mientras Angular aún no ha arrancado.
+    // Mostrar una recuperación concreta, en lugar de quedarse indefinidamente
+    // en «Preparando tu pantalla...» cuando se pierde un archivo JS.
+    window.setTimeout(function () {
+      var pantalla = document.querySelector('app-root .mallqui-preboot');
+      if (!pantalla) return;
+      var mensaje = pantalla.querySelector('p');
+      if (mensaje) mensaje.textContent =
+        'La página está tardando más de lo normal. Comprueba tu conexión y vuelve a intentar.';
+      if (!pantalla.querySelector('.mallqui-retry')) {
+        var enlace = document.createElement('a');
+        enlace.className = 'mallqui-retry';
+        enlace.textContent = 'Reintentar la carga';
+        enlace.href = location.pathname + location.search + location.hash;
+        enlace.style.marginTop = '12px';
+        pantalla.appendChild(enlace);
+      }
+    }, 15000);
+  </script>
 </body>
 </html>
