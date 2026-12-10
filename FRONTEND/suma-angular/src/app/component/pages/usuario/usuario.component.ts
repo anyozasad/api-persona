@@ -86,7 +86,7 @@ import {
             <button type="button" (click)="mobileMenuAbierto=false" aria-label="Cerrar menú">×</button>
           </div>
           <div class="member-mobile-menu-grid">
-            <button type="button" [class.active]="moduloActivo==='pagos'" (click)="abrirModulo('pagos')"><i>▤</i><span>Mis suscripciones</span></button>
+            <button type="button" [class.active]="moduloActivo==='pagos'" (click)="abrirModulo('pagos')"><i>▤</i><span>Mi membresía</span></button>
             <button type="button" [class.active]="moduloActivo==='reservas'" (click)="abrirModulo('reservas')"><i>◷</i><span>Mis reservas</span></button>
             <button type="button" [class.active]="moduloActivo==='perfil'" (click)="abrirModulo('perfil')"><i>♙</i><span>Ajustes de la cuenta</span></button>
             <button type="button" [class.active]="moduloActivo==='pedidos'" (click)="abrirModulo('pedidos')"><i>▧</i><span>Mis pedidos</span></button>
@@ -637,7 +637,7 @@ import {
             <div class="mg-home-shortcuts-grid">
               <button type="button" (click)="abrirModulo('rutinas')"><span class="mg-shortcut-icon">🏋</span><b>Mis rutinas</b><small>Consultar o solicitar al entrenador</small><em>→</em></button>
               <button type="button" (click)="abrirModulo('clases')"><span class="mg-shortcut-icon">▣</span><b>Clases</b><small>Reservar y consultar horarios</small><em>→</em></button>
-              <button type="button" (click)="abrirModulo('pagos')"><span class="mg-shortcut-icon">▤</span><b>Membresía</b><small>Elegir plan y ver pagos</small><em>→</em></button>
+              <button type="button" (click)="abrirModulo('pagos')"><span class="mg-shortcut-icon">▤</span><b>Membresía</b><small>Consultar vigencia y pagos</small><em>→</em></button>
               <button type="button" (click)="abrirModulo('productos')"><span class="mg-shortcut-icon">▧</span><b>Productos</b><small>Pedir suplementos y accesorios</small><em>→</em></button>
             </div>
             <button type="button" class="mg-home-extra-link" (click)="abrirModulo('bienestar')">Ver consejos de bienestar <span aria-hidden="true">→</span></button>
