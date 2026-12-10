@@ -87,6 +87,10 @@ export class EntrenadorPanelComponent implements OnInit {
   busquedaAsistencias = '';
   filtroClaseId = 0;
   rutinaEditandoId = 0;
+  // Un solo formulario visible por tarea: iniciar, añadir ejercicios o editar.
+  creandoNuevaRutina = false;
+  get formularioRutinaVisible(): boolean { return this.creandoNuevaRutina || this.rutinaEditandoId > 0; }
+  get formularioEjercicioVisible(): boolean { return Number(this.detalleForm.id_rutina || 0) > 0; }
   detalleEditandoId = 0;
   rutinaForm: any = this.nuevaRutina();
   detalleForm: any = this.nuevoEjercicio();
@@ -398,7 +402,9 @@ export class EntrenadorPanelComponent implements OnInit {
     if (this.guardandoRutina || this.guardandoEjercicio) return;
     this.cancelarEdicionRutina();
     this.cancelarEdicionEjercicio();
+    this.creandoNuevaRutina = true;
     this.cambiar('rutinas');
+    this.enfocarPasoRutina();
   }
 
   /** Entrar a Rutinas nunca debe limpiar un formulario accidentalmente.
@@ -471,6 +477,7 @@ export class EntrenadorPanelComponent implements OnInit {
       this.error='Esta rutina ya no está disponible. Actualiza el listado y vuelve a elegir.';
       return;
     }
+    this.cancelarEdicionRutina();
     this.cancelarEdicionEjercicio(id);
     this.filtroEstadoRutinas='Todas';
     this.cambiar('rutinas');
@@ -539,6 +546,7 @@ export class EntrenadorPanelComponent implements OnInit {
     this.cancelarEdicionRutina();
     this.cancelarEdicionEjercicio();
     this.rutinaForm.id_cliente=id;
+    this.creandoNuevaRutina=true;
     this.cambiar('rutinas');
     this.enfocarPasoRutina();
   }
@@ -604,6 +612,8 @@ export class EntrenadorPanelComponent implements OnInit {
 
   editarRutina(r: any): void {
     if (!this.validarGestionRutinas()) return;
+    this.creandoNuevaRutina=false;
+    this.cancelarEdicionEjercicio();
     if (r?.estado === 'Finalizado') {
       this.error='La rutina ya finalizó. Crea un borrador nuevo para continuar con el socio.';
       return;
@@ -623,6 +633,7 @@ export class EntrenadorPanelComponent implements OnInit {
   }
 
   cancelarEdicionRutina(): void {
+    this.creandoNuevaRutina=false;
     this.rutinaEditandoId = 0;
     this.rutinaForm = {
       ...this.nuevaRutina(),
@@ -786,6 +797,7 @@ export class EntrenadorPanelComponent implements OnInit {
 
   editarEjercicio(d: any): void {
     if (!this.validarGestionRutinas()) return;
+    this.cancelarEdicionRutina();
     const rutina=this.rutinas.find(r=>Number(r.id_rutina)===Number(d?.id_rutina)
       && Number(r.id_entrenador)===Number(this.resumen?.entrenador?.id_entrenador));
     if (!rutina || rutina.estado==='Finalizado') {
