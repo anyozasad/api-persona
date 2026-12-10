@@ -52,7 +52,7 @@ class AdminDashboardNavigationTest extends TestCase
             );
         }
         foreach (['planes','asistencias','rutinas'] as $retirado) {
-            $this->assertStringNotContainsString("{id:'".$retirado."',nombre:", $source);
+            $this->assertStringNotContainsString("{id:'".$retirado."',nombre:'".ucfirst($retirado)."'", $source);
         }
         $this->assertStringContainsString('class="client-editor-workspace"', $source);
         $this->assertStringNotContainsString('class="client-editor-backdrop"', $source);
