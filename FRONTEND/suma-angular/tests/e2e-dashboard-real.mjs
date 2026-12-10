@@ -1193,6 +1193,17 @@ try {
         'El portal debe usar la ficha creada por administración.');
       // Probar los botones del cliente como persona real, no solo el token.
       await clientePage.locator('.mallqui-apex-home').waitFor({timeout:25000});
+      // Requisito no funcional: el socio debe leer su panel sin desplazamiento lateral.
+      await clientePage.setViewportSize({width:390,height:844});
+      const anchoCliente=await clientePage.evaluate(()=>({
+        ancho:innerWidth,documento:document.documentElement.scrollWidth,
+        contenido:Boolean(document.querySelector('.member-main'))
+      }));
+      assert.ok(anchoCliente.documento<=anchoCliente.ancho+3,
+        'El portal del socio se sale del ancho del celular: '+JSON.stringify(anchoCliente));
+      assert.ok(anchoCliente.contenido,'La pantalla del socio no tiene contenido en celular.');
+      await clientePage.screenshot({path:'evidencias-dashboard/52_Socio_celular_390px.png',fullPage:true,animations:'disabled'});
+      await clientePage.setViewportSize({width:1280,height:800});
       const secciones=['Mis rutinas','Clases','Membresía','Inicio'];
       const destinos=['rutinas','clases','pagos','inicio'];
       for(let i=0;i<secciones.length;i++){
@@ -1365,6 +1376,17 @@ try {
       await coach.locator('.mq-login-submit').click();
       await coach.waitForURL('**/entrenador',{timeout:25000});
       await coach.locator('.trainer-overview').waitFor({timeout:25000});
+      // Requisito no funcional: entrenador en un teléfono de 390 px.
+      await coach.setViewportSize({width:390,height:844});
+      const anchoEntrenador=await coach.evaluate(()=>({
+        ancho:innerWidth,documento:document.documentElement.scrollWidth,
+        menu:Boolean(document.querySelector('.trainer-menu'))
+      }));
+      assert.ok(anchoEntrenador.documento<=anchoEntrenador.ancho+3,
+        'El panel entrenador se sale del celular: '+JSON.stringify(anchoEntrenador));
+      assert.ok(anchoEntrenador.menu,'El menú del entrenador falta en el celular.');
+      await coach.screenshot({path:'evidencias-dashboard/53_Entrenador_celular_390px.png',fullPage:true,animations:'disabled'});
+      await coach.setViewportSize({width:1280,height:800});
 
       const menu=coach.locator('.trainer-menu');
       for(const destino of ['Socios','Horarios de clases','Asistencia a clases','Rutinas']){
@@ -2041,7 +2063,15 @@ try {
   await paso('Dashboard adaptable en pantalla móvil',async()=>{
     await mobile.goto(base+'/admin',{waitUntil:'domcontentloaded'});
     await mobile.locator('.mg-current-topbar h1').waitFor({timeout:25000});
-    await mobile.screenshot({path:'evidencias-dashboard/12_Movil.png',fullPage:true});
+    const anchoAdmin=await mobile.evaluate(()=>({
+      ancho:innerWidth,documento:document.documentElement.scrollWidth,
+      barra:document.querySelector('.mg-current-topbar')?.getBoundingClientRect().width||0
+    }));
+    assert.ok(anchoAdmin.documento<=anchoAdmin.ancho+3,
+      'El dashboard administrador se sale del celular: '+JSON.stringify(anchoAdmin));
+    assert.ok(anchoAdmin.barra>0 && anchoAdmin.barra<=anchoAdmin.ancho+3,
+      'La barra principal del administrador no se adapta: '+JSON.stringify(anchoAdmin));
+    await mobile.screenshot({path:'evidencias-dashboard/12_Movil.png',fullPage:true,animations:'disabled'});
   });
 
   await fs.writeFile('evidencias-dashboard/reporte.json',JSON.stringify({
