@@ -3029,7 +3029,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
 
     // Al navegar, cancelar una consulta inicial para una vista anterior y
     // solicitar la sección nueva. No esperar 30-45 segundos tras un clic.
-    if (this.cargando && !this.portalCargado) {
+    if (this.cargando && !this.portalCargado && this.portalCarga) {
       this.cargar();
     } else if (['casa','rutinas','clases','reservas','asistencias','pagos','perfil','productos','pedidos','progreso','calendario'].includes(m)) {
       this.sincronizarDatosCliente(false);
