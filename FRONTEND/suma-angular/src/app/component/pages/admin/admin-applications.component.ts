@@ -238,14 +238,11 @@ export class AdminApplicationsComponent implements OnInit, OnChanges {
     {id:'clientes',nombre:'Clientes y socios',icono:'♙',descripcion:'Registrar, editar, buscar y desactivar socios',grupo:'Socios'},
     {id:'usuarios',nombre:'Usuarios y perfiles',icono:'♧',descripcion:'Gestionar cuentas, accesos y roles',grupo:'Socios'},
     {id:'membresias',nombre:'Membresías',icono:'✧',descripcion:'Matricular y administrar suscripciones',grupo:'Socios'},
-    {id:'planes',nombre:'Planes y tarifas',icono:'▧',descripcion:'Gestionar planes del gimnasio',grupo:'Socios'},
     {id:'renovaciones',nombre:'Renovaciones y avisos',icono:'◷',descripcion:'Consultar vencimientos y renovaciones',grupo:'Socios'},
     {id:'pagos',nombre:'Pagos',icono:'S/',descripcion:'Confirmar pagos y consultar constancias',grupo:'Socios'},
     {id:'reservas',nombre:'Reservas',icono:'⌁',descripcion:'Crear, editar y cancelar reservas',grupo:'Socios'},
     {id:'clases',nombre:'Clases',icono:'▦',descripcion:'Programar sesiones, entrenadores y cupos',grupo:'Socios'},
     {id:'entrenador',nombre:'Entrenador',icono:'♧',descripcion:'Control de entrenador asignado',grupo:'Socios'},
-    {id:'asistencias',nombre:'Asistencias',icono:'◷',descripcion:'Registrar entradas, salidas y consultas',grupo:'Socios'},
-    {id:'rutinas',nombre:'Rutinas',icono:'▣',descripcion:'Asignar y editar entrenamientos',grupo:'Socios'},
     {id:'seguimiento',nombre:'Seguimiento',icono:'⌁',descripcion:'Controlar actividad y progreso de socios',grupo:'Socios'},
     {id:'progreso-fisico',nombre:'Progreso físico',icono:'▤',descripcion:'Medidas y evolución individual',grupo:'Socios'},
     {id:'nutricion',nombre:'Nutrición',icono:'◇',descripcion:'Gestionar fichas y planes nutricionales',grupo:'Socios'},
@@ -275,7 +272,7 @@ export class AdminApplicationsComponent implements OnInit, OnChanges {
   busquedaApp = '';
   mostrarTodasAplicaciones = false;
   /** Opciones distintas de los cinco accesos habituales del menú lateral. */
-  readonly aplicacionesSugeridas=['renovaciones','rutinas','ventas','inventario','soporte','calendario-admin'];
+  readonly aplicacionesSugeridas=['renovaciones','compras','ventas','inventario','soporte','calendario-admin'];
 
   hoyISO = this.formatearFecha(new Date());
   fechaSeleccionada = this.hoyISO;
