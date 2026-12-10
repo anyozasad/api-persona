@@ -3,7 +3,7 @@
  * NO guarda /api, perfiles, pagos, credenciales ni respuestas privadas.
  * Para acceder sin red se debe abrir una vez la aplicación con servidor activo.
  */
-const VERSION = 'mallqui-estaticos-2026-12-03-v3';
+const VERSION = 'mallqui-estaticos-2026-12-10-rutas-v4';
 const BASE_FILES = ['/', '/index.html',  "/assets/exercises/deadbug_human.webp",
   "/assets/mallqui-logo.png",
   "/assets/mallqui-logo.svg",

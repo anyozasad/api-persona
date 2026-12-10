@@ -7,6 +7,22 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/png" href="/assets/mallqui-logo.png">
+  <style>
+    .mallqui-preboot { min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;box-sizing:border-box;padding:24px;background:#14171c;color:#f6f6f6;text-align:center;font:500 15px/1.6 Arial,sans-serif; }
+    .mallqui-preboot b {font-size:26px;letter-spacing:.07em;}
+    .mallqui-preboot b span {color:#ed4058;}
+    .mallqui-preboot p {color:#c3c7ce;}
+    .mallqui-preboot a {color:#f6f6f6;text-decoration:underline;}
+  </style>
 </head>
-<body><app-root></app-root></body>
+<body>
+  <app-root>
+    <main class="mallqui-preboot" role="status">
+      <b>MALLQUI <span>GYM</span></b>
+      <p>Preparando tu pantalla...</p>
+      <a href="/">Volver al inicio</a>
+    </main>
+  </app-root>
+  <noscript>Para utilizar Mallqui Gym, activa JavaScript en tu navegador.</noscript>
+</body>
 </html>
