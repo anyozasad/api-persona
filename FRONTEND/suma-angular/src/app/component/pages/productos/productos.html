@@ -1,9 +1,9 @@
 <div class="productos-page">
   <section class="inventario-intro">
     <div class="inventario-intro-copy">
-      <span class="inventario-kicker">CONTROL DE INVENTARIO</span>
-      <h2>Gestión de Productos</h2>
-      <p>Administra los productos, precios y stock del gimnasio desde un solo lugar.</p>
+      <span class="inventario-kicker">CATÁLOGO DE PRODUCTOS</span>
+      <h2>Productos del gimnasio</h2>
+      <p>Registra artículos, fotografías, categorías y precios. Para consultar o ajustar cantidades, utiliza la pestaña Stock.</p>
     </div>
     <button *ngIf="!formularioVisible" type="button" class="productos-nuevo-boton"
       (click)="mostrarFormularioNuevo()" aria-controls="mallqui-formulario-producto"
@@ -11,13 +11,13 @@
     <div class="inventario-status">
       <span class="status-dot"></span>
       <div>
-        <b>{{ cargando ? 'Consultando MySQL…' : (error ? 'Revisar conexión' : 'Inventario en MySQL') }}</b>
+        <b>{{ cargando ? 'Consultando MySQL…' : (error ? 'Revisar conexión' : 'Catálogo en MySQL') }}</b>
         <small>{{ totalProductos }} {{ totalProductos === 1 ? 'producto registrado' : 'productos registrados' }}</small>
       </div>
     </div>
   </section>
 
-  <section class="inventario-resumen" aria-label="Resumen del inventario">
+  <section class="inventario-resumen" aria-label="Resumen del catálogo de productos">
     <article class="resumen-card">
       <span class="resumen-icon resumen-blue">▦</span>
       <div>
@@ -37,17 +37,17 @@
     <article class="resumen-card" [class.resumen-alerta]="productosStockBajo > 0">
       <span class="resumen-icon resumen-orange">!</span>
       <div>
-        <small>STOCK BAJO</small>
-        <strong>{{ productosStockBajo }}</strong>
-        <p>Requieren atención</p>
+        <small>SIN FOTOGRAFÍA</small>
+        <strong>{{ productosSinFoto }}</strong>
+        <p>Con imagen pendiente</p>
       </div>
     </article>
     <article class="resumen-card">
       <span class="resumen-icon resumen-red">S/</span>
       <div>
-        <small>VALOR EN STOCK</small>
-        <strong>S/ {{ valorInventario | number:'1.2-2' }}</strong>
-        <p>Según precio de compra</p>
+        <small>CATEGORÍAS</small>
+        <strong>{{ categorias.length }}</strong>
+        <p>Categorías disponibles</p>
       </div>
     </article>
   </section>
@@ -160,7 +160,7 @@
 
       <div class="form-section-title span-2">
         <span>2</span>
-        <div><b>Precios y existencias</b><small>Control comercial y nivel de stock</small></div>
+        <div><b>Precio y configuración</b><small>Las existencias de productos registrados se ajustan desde Stock.</small></div>
       </div>
 
       <label>
@@ -174,9 +174,9 @@
       </label>
 
       <label>
-        <span class="field-label">Stock actual</span>
+        <span class="field-label">{{editando ? 'Stock actual (solo lectura)' : 'Cantidad inicial'}}</span>
         <input type="number" min="0" name="stock" [(ngModel)]="producto.stock" [disabled]="editando">
-        @if (editando) { <small class="field-help">El stock se modifica desde los movimientos de inventario.</small> }
+        <small class="field-help">{{editando ? 'Para ajustar cantidades, ve a Stock → Registrar ajuste.' : 'Solo al registrar el producto. Después utiliza Stock para ajustar existencias.'}}</small>
       </label>
 
       <label>
@@ -211,9 +211,9 @@
   <section class="producto-card producto-list-card">
     <div class="list-heading">
       <div>
-        <span class="card-kicker">INVENTARIO</span>
+        <span class="card-kicker">CATÁLOGO</span>
         <h3>Productos registrados</h3>
-        <p>Consulta existencias, precios y estado de cada producto.</p>
+        <p>Consulta los artículos, fotografías y precios. El control de existencias está en Stock.</p>
       </div>
       <div class="buscador-productos">
         <span>⌕</span>
@@ -236,7 +236,7 @@
               <th>Código</th>
               <th>Categoría</th>
               <th>Precio venta</th>
-              <th>Stock</th>
+              <th>Existencias</th>
               <th>Estado</th>
               <th class="th-actions">Acciones</th>
             </tr>
@@ -288,7 +288,7 @@
                   <div class="empty-productos">
                     <span>▦</span>
                     @if (error) {
-                      <b>No se pudo cargar el inventario</b>
+                      <b>No se pudo cargar el catálogo</b>
                       <p>{{ error }}</p>
                     } @else if (busqueda) {
                       <b>No hay resultados para esta búsqueda</b>
@@ -309,7 +309,7 @@
       </div>
       <div class="tabla-footer">
         <span>Mostrando {{ productosFiltrados.length }} de {{ totalProductos }} productos</span>
-        <span *ngIf="productosStockBajo > 0" class="footer-alert">⚠ {{ productosStockBajo }} con stock bajo</span>
+        <span *ngIf="productosSinFoto > 0" class="footer-alert">{{ productosSinFoto }} producto(s) sin fotografía</span>
       </div>
     }
   </section>
