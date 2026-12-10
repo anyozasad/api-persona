@@ -48,6 +48,31 @@ class PortalClienteController extends Controller
             'gymInfo' => ['Configuración', fn () => app(ConfiguracionSistemaController::class)->publico(), []],
         ];
 
+        // Cada pantalla pide únicamente los módulos que utiliza. El contrato
+        // anterior (sin vista) se mantiene para clientes aún no actualizados.
+        // No modifica socios, pagos, membresías ni registros de MySQL.
+        $vista = strtolower(trim((string) $request->query('vista', '')));
+        $vistas = [
+            'inicio' => ['resumen', 'perfil', 'membresia', 'pagos', 'rutinas', 'asistencias', 'reservas', 'clases', 'membresiasDisponibles', 'gymInfo'],
+            'pagos' => ['resumen', 'perfil', 'membresia', 'pagos', 'membresiasDisponibles', 'gymInfo'],
+            'rutinas' => ['resumen', 'perfil', 'membresia', 'rutinas', 'gymInfo'],
+            'casa' => ['resumen', 'perfil', 'membresia', 'rutinas', 'gymInfo'],
+            'clases' => ['perfil', 'membresia', 'clases', 'reservas', 'rutinas'],
+            'reservas' => ['perfil', 'membresia', 'reservas', 'clases'],
+            'asistencias' => ['perfil', 'membresia', 'asistencias', 'rutinas'],
+            'productos' => ['perfil', 'membresia', 'productos'],
+            'pedidos' => ['perfil', 'membresia', 'productos', 'compras'],
+            'perfil' => ['perfil', 'membresia', 'pagos'],
+            'progreso' => ['perfil', 'resumen', 'membresia', 'rutinas', 'asistencias'],
+            'calendario' => ['perfil', 'clases', 'reservas'],
+            'avisos' => ['perfil', 'membresia'],
+            'soporte' => ['perfil', 'membresia'],
+            'bienestar' => ['perfil', 'membresia'],
+        ];
+        if (array_key_exists($vista, $vistas)) {
+            $fuentes = array_intersect_key($fuentes, array_flip($vistas[$vista]));
+        }
+
         $datos = [];
         $fallos = [];
         $detalles = [];
