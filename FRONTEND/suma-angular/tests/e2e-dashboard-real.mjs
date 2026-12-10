@@ -286,12 +286,10 @@ try {
 
   const modulos=[
     ['/clientes','Socios','01_Socios'],
-    ['/productos','Gestión de Productos','02_Productos'],
+    ['/productos','Productos del gimnasio','02_Productos'],
     ['/pagos','Pagos','03_Pagos'],
     ['/reservas','Reservas','04_Reservas'],
     ['/membresias','Membresías','05_Membresias'],
-    ['/rutinas','Rutinas','06_Rutinas'],
-    ['/asistencias','Asistencias','07_Asistencias'],
     ['/caja','Caja','08_Caja'],
     ['/reportes','Reportes','09_Reportes'],
     ['/usuarios','Usuarios','10_Usuarios'],
@@ -552,16 +550,17 @@ try {
       'Texto e iconos demasiado pequeños o comprimidos en el menú: '+JSON.stringify(tamaños));
     await menu.getByRole('button',{name:'Socios',exact:true}).click();
     const tabs=page.locator('.mg-focus-task-tabs');
-    assert.equal(await tabs.locator('button').count(),5);
-    assert.deepEqual((await tabs.locator('button').allTextContents()).map(x=>x.trim()),
-      ['Socios','Membresías','Planes','Pagos','Vencimientos']);
-    await tabs.getByRole('button',{name:'Vencimientos',exact:true}).click();
+    assert.equal(await tabs.locator('button:visible').count(),3);
+    assert.deepEqual((await tabs.locator('button:visible').allTextContents()).map(x=>x.trim()),
+      ['Socios','Membresías','Pagos']);
+    await tabs.locator('.mg-role-extra-tabs summary').click();
+    await tabs.getByRole('button',{name:'Por vencer',exact:true}).click();
     await page.waitForURL(url=>url.searchParams.get('modulo')==='renovaciones',{timeout:15000});
-    assert.equal(await tabs.getByRole('button',{name:'Vencimientos',exact:true}).getAttribute('aria-current'),'page');
+    assert.equal(await tabs.getByRole('button',{name:'Por vencer',exact:true}).getAttribute('aria-current'),'page');
     await page.screenshot({path:'evidencias-dashboard/40_Menu_sin_textos_cortados.png',fullPage:true,animations:'disabled'});
   });
 
-  await paso('Centro de aplicaciones tiene seis tareas y 44 módulos accesibles sin duplicar pestañas',async()=>{
+  await paso('Centro de aplicaciones tiene seis tareas y 41 módulos accesibles sin duplicar pestañas',async()=>{
     await page.goto(base+'/admin',{waitUntil:'domcontentloaded'});
     const menu=page.locator('.mg-clear-navigation');
     await elegirModulo(menu,'aplicaciones');
@@ -587,7 +586,7 @@ try {
       'Buscar una función debe permitir encontrar un módulo que no es frecuente.');
     await buscar.fill('');
     await apps.locator('.mg-app-directory-toggle').click();
-    assert.equal(await apps.locator('.mg-app-grid .mg-app-tile').count(),44,
+    assert.equal(await apps.locator('.mg-app-grid .mg-app-tile').count(),41,
       'El directorio completo conserva los 44 destinos al expandirse.');
     await apps.locator('.mg-app-directory-toggle').click();
     assert.equal(await apps.locator('.mg-app-grid .mg-app-tile').count(),6);
@@ -626,9 +625,9 @@ try {
     const menu=page.locator('.mg-focus-sidebar');
     await menu.getByRole('button',{name:'Administración',exact:true}).click();
     const tabs=page.locator('.mg-focus-task-tabs');
-    assert.deepEqual((await tabs.locator('button').allTextContents()).map(s=>s.trim()),
-      ['Reportes','Usuarios','Configuración','Auditoría']);
-    await tabs.getByRole('button',{name:'Configuración',exact:true}).click();
+    assert.deepEqual((await tabs.locator('button:visible').allTextContents()).map(s=>s.trim()),
+      ['Reportes','Usuarios','Ajustes']);
+    await tabs.getByRole('button',{name:'Ajustes',exact:true}).click();
     const configuracion=page.locator('.config-page');
     await configuracion.waitFor({timeout:15000});
     for(const herramienta of ['Usuarios y permisos','Historial de actividad',
@@ -642,12 +641,12 @@ try {
 
   await paso('Las seis áreas muestran solo las tareas relacionadas',async()=>{
     const areas=[
-      {nombre:'Socios',principal:'clientes',min:5,max:5,secundario:'Vencimientos',destino:'renovaciones'},
-      {nombre:'Clases y reservas',principal:'reservas',min:4,max:4,secundario:'Asistencia',destino:'asistencias'},
-      {nombre:'Productos',principal:'productos',min:4,max:4,secundario:'Stock',destino:'inventario'},
-      {nombre:'Ventas y caja',principal:'ventas',min:4,max:4,secundario:'Caja',destino:'caja'},
-      {nombre:'Atención al socio',principal:'soporte',min:3,max:3,secundario:'Opiniones',destino:'opiniones'},
-      {nombre:'Administración',principal:'reportes-admin',min:4,max:4,secundario:'Auditoría',destino:'auditoria'}
+      {nombre:'Socios',principal:'clientes',min:3,max:3,secundario:'Membresías',destino:'membresias'},
+      {nombre:'Clases y reservas',principal:'reservas',min:2,max:2,secundario:'Clases',destino:'clases'},
+      {nombre:'Productos',principal:'productos',min:3,max:3,secundario:'Stock',destino:'inventario'},
+      {nombre:'Ventas y caja',principal:'ventas',min:3,max:3,secundario:'Caja',destino:'caja'},
+      {nombre:'Atención al socio',principal:'soporte',min:3,max:3,secundario:'Avisos',destino:'comunicacion'},
+      {nombre:'Administración',principal:'reportes-admin',min:3,max:3,secundario:'Usuarios',destino:'usuarios'}
     ];
     for(const area of areas){
       await page.goto(base+'/admin',{waitUntil:'domcontentloaded'});
@@ -656,7 +655,7 @@ try {
       await boton.click();
       await page.waitForURL(url=>url.searchParams.get('modulo')===area.principal,{timeout:15000});
       const tabs=page.locator('.mg-focus-task-tabs');
-      const cantidad=await tabs.locator('button').count();
+      const cantidad=await tabs.locator('button:visible').count();
       assert.ok(cantidad>=area.min && cantidad<=area.max,area.nombre+': '+cantidad);
       await tabs.getByRole('button',{name:area.secundario,exact:true}).click();
       await page.waitForURL(url=>url.searchParams.get('modulo')===area.destino,{timeout:15000});
@@ -664,10 +663,10 @@ try {
     }
   });
 
-  await paso('Las 46 funciones reconocidas abren un contenido real sin errores JavaScript',async()=>{
-    const ids=["clientes","membresias","planes","pagos","renovaciones","documentos-socio","progreso-fisico","reservas","asistencias","clases","rutinas","seguimiento","entrenador","nutricion","productos","categorias","proveedores","compras","inventario","kardex","equipos","ventas","historial-ventas","caja","gastos","ingresos","facturas","salarios","soporte","comunicacion","opiniones","eventos","galeria","noticias","reportes-admin","reporte-asistencias","usuarios","auditoria","configuracion","mantenimiento-sistema","verificacion-efsrt","calendario-admin","tareas-admin","tablas-admin","aplicaciones","componentes-ui"];
-    assert.equal(ids.length,46);
-    assert.equal(new Set(ids).size,46);
+  await paso('Las 43 funciones administrativas reconocidas abren contenido real sin errores JavaScript',async()=>{
+    const ids=["clientes","membresias","pagos","renovaciones","documentos-socio","progreso-fisico","reservas","clases","seguimiento","entrenador","nutricion","productos","categorias","proveedores","compras","inventario","kardex","equipos","ventas","historial-ventas","caja","gastos","ingresos","facturas","salarios","soporte","comunicacion","opiniones","eventos","galeria","noticias","reportes-admin","reporte-asistencias","usuarios","auditoria","configuracion","mantenimiento-sistema","verificacion-efsrt","calendario-admin","tareas-admin","tablas-admin","aplicaciones","componentes-ui"];
+    assert.equal(ids.length,43);
+    assert.equal(new Set(ids).size,43);
     const fallos=[];
     const js=e=>fallos.push('JavaScript: '+e.message);
     page.on('pageerror',js);
@@ -681,7 +680,7 @@ try {
       }
       assert.equal(fallos.length,0,'Errores de interfaz: '+fallos.join(' | '));
     }finally{page.off('pageerror',js);}
-    await page.screenshot({path:'evidencias-dashboard/36_46_Modulos_Navegacion_Revisada.png',
+    await page.screenshot({path:'evidencias-dashboard/36_43_Modulos_Navegacion_Revisada.png',
       fullPage:true,animations:'disabled'});
   });
 
@@ -1194,8 +1193,8 @@ try {
         'El portal debe usar la ficha creada por administración.');
       // Probar los botones del cliente como persona real, no solo el token.
       await clientePage.locator('.mallqui-apex-home').waitFor({timeout:25000});
-      const secciones=['Entrenar','Mis rutinas','Clases','Membresía','Inicio'];
-      const destinos=['casa','rutinas','clases','pagos','inicio'];
+      const secciones=['Mis rutinas','Clases','Membresía','Inicio'];
+      const destinos=['rutinas','clases','pagos','inicio'];
       for(let i=0;i<secciones.length;i++){
         await clientePage.locator('.mallqui-apex-menu').getByRole('button',{name:secciones[i],exact:true}).click();
         await clientePage.waitForFunction(modulo=>
@@ -1226,7 +1225,7 @@ try {
         'La guía del cliente sigue pequeña o difícil de pulsar: '+JSON.stringify(legibilidad));
       await accion.click();
       await clientePage.waitForFunction(()=>
-        ['perfil','pagos','casa','soporte','clases','progreso'].includes(
+        ['perfil','pagos','rutinas','soporte','clases','progreso'].includes(
           new URLSearchParams(location.search).get('modulo')),null,{timeout:15000});
       await clientePage.locator('.mallqui-apex-menu').getByRole('button',{name:'Inicio',exact:true}).click();
       await guia.waitFor({timeout:15000});
@@ -1368,10 +1367,10 @@ try {
       await coach.locator('.trainer-overview').waitFor({timeout:25000});
 
       const menu=coach.locator('.trainer-menu');
-      for(const destino of ['Socios','Mis clases','Asistencia','Rutinas']){
+      for(const destino of ['Socios','Horarios de clases','Asistencia a clases','Rutinas']){
         await menu.getByRole('button',{name:destino,exact:true}).click();
         await coach.locator('.trainer-content h1').filter({hasText:destino==='Rutinas'?'Rutinas':
-          destino==='Socios'?'Socios disponibles':destino==='Asistencia'?'Control de asistencia':'Mis clases'})
+          destino==='Socios'?'Socios disponibles':destino==='Asistencia a clases'?'Asistencia a clases':'Horarios de clases'})
           .waitFor({timeout:12000});
       }
 
@@ -1388,7 +1387,7 @@ try {
       const creando=coach.waitForResponse(r=>
         new URL(r.url()).pathname==='/api/rutinas' &&
         r.request().method()==='POST',{timeout:25000});
-      await formRutina.getByRole('button',{name:'Guardar borrador'}).click();
+      await formRutina.getByRole('button',{name:'Guardar borrador de rutina'}).click();
       const creada=await creando;
       assert.equal(creada.status(),201,'Entrenador no pudo guardar borrador en MySQL.');
       const rutina=await creada.json();
@@ -1404,7 +1403,7 @@ try {
       const creandoDetalle=coach.waitForResponse(r=>
         new URL(r.url()).pathname==='/api/detalle-rutinas' &&
         r.request().method()==='POST',{timeout:25000});
-      await formEjercicio.getByRole('button',{name:'Agregar ejercicio'}).click();
+      await formEjercicio.getByRole('button',{name:'Guardar ejercicio en la rutina'}).click();
       const detalle=await creandoDetalle;
       assert.equal(detalle.status(),201,'El ejercicio no se guardó en MySQL.');
 
@@ -1413,7 +1412,7 @@ try {
       const activando=coach.waitForResponse(r=>
         /\/api\/rutinas\/\d+$/.test(new URL(r.url()).pathname) &&
         r.request().method()==='PUT',{timeout:25000});
-      await tarjeta.getByRole('button',{name:'Activar para el socio'}).click();
+      await tarjeta.getByRole('button',{name:'Publicar para el socio'}).click();
       await coach.locator('.trainer-confirm-dialog').getByRole('button',{name:'Sí, activar rutina'}).click();
       const activada=await activando;
       assert.equal(activada.status(),200,'No se pudo activar la rutina con ejercicios.');
@@ -1421,12 +1420,12 @@ try {
 
       // Probar también los botones Editar rutina y Editar ejercicio sobre
       // MySQL real; los cambios tienen que sobrevivir a la recarga.
-      await tarjeta.getByRole('button',{name:'Editar rutina'}).click();
+      await tarjeta.getByRole('button',{name:'Editar datos'}).click();
       await formRutina.locator('input[name=ro]').fill('Objetivo actualizado desde entrenador');
       const guardadoRutina=coach.waitForResponse(r=>
         /\/api\/rutinas\/\d+$/.test(new URL(r.url()).pathname)
         && r.request().method()==='PUT',{timeout:25000});
-      await formRutina.getByRole('button',{name:'Guardar cambios'}).click();
+      await formRutina.getByRole('button',{name:'Guardar cambios de la rutina'}).click();
       assert.equal((await guardadoRutina).status(),200,
         'Editar rutina no guardó los cambios del entrenador en MySQL.');
       await tarjeta.getByText('Objetivo actualizado desde entrenador')
@@ -1438,7 +1437,7 @@ try {
       const editandoDetalle=coach.waitForResponse(r=>
         /\/api\/detalle-rutinas\/\d+$/.test(new URL(r.url()).pathname)
         && r.request().method()==='PUT',{timeout:25000});
-      await formEjercicio.getByRole('button',{name:'Guardar ejercicio'}).click();
+      await formEjercicio.getByRole('button',{name:'Guardar cambios del ejercicio'}).click();
       assert.equal((await editandoDetalle).status(),200,
         'Editar ejercicio no guardó los cambios del entrenador en MySQL.');
 
@@ -1453,6 +1452,8 @@ try {
       // base real: no basta con cambiar la vista. El ejercicio final se conserva.
       // Al pulsar F5 el formulario vuelve a no tener rutina seleccionada.
       // Seleccionarla explícitamente es el mismo paso que sigue el usuario.
+      await coach.locator('.trainer-routine').filter({hasText:nombreRutina})
+        .getByRole('button',{name:/Añadir otro ejercicio/}).click();
       const opcionRutina=coach.locator('select[name=dr] option').filter({hasText:nombreRutina});
       // Los <option> nativos están adjuntos al DOM pero Chromium puede
       // considerarlos ocultos hasta abrir el <select>; exigir visible
@@ -1465,7 +1466,7 @@ try {
       const creandoSegundo=coach.waitForResponse(r=>
         new URL(r.url()).pathname==='/api/detalle-rutinas' &&
         r.request().method()==='POST',{timeout:25000});
-      await formEjercicio.getByRole('button',{name:'Agregar ejercicio'}).click();
+      await formEjercicio.getByRole('button',{name:'Guardar ejercicio en la rutina'}).click();
       assert.equal((await creandoSegundo).status(),201,
         'No se pudo agregar el segundo ejercicio desde el entrenador.');
       const temporal=coach.locator('.trainer-routine').filter({hasText:nombreRutina})
@@ -1529,7 +1530,7 @@ try {
         await coach.locator('.trainer-menu').getByRole('button',{name:'Rutinas',exact:true}).click();
         const historial=coach.locator('.trainer-routine').filter({hasText:nombreRutina});
         await historial.getByText('Finalizado',{exact:true}).waitFor({timeout:15000});
-        assert.equal(await historial.getByRole('button',{name:'Editar rutina'}).count(),0,
+        assert.equal(await historial.getByRole('button',{name:'Editar datos'}).count(),0,
           'Una rutina finalizada no debe tener botón Editar rutina.');
         await socio.reload({waitUntil:'domcontentloaded'});
         // El historial permanece plegado a propósito: el socio no debe
@@ -1547,43 +1548,7 @@ try {
     }
   });
 
-  await paso('Planes, notificaciones, eventos y noticias funcionan y persisten en MySQL',async()=>{
-    await page.goto(base+'/admin?modulo=planes',{waitUntil:'domcontentloaded'});
-    const plan=page.locator('input[name="plan_nombre"]');
-    await plan.waitFor({timeout:15000});
-    // La captura real mostraba "Promoción 2 meses" con duración 1 y precio 0.
-    // Verificar que el formulario oriente al administrador ANTES del guardado.
-    await plan.fill('Promoción 2 meses CI');
-    const duracion=page.locator('input[name="plan_duracion"]');
-    const precio=page.locator('input[name="plan_precio"]');
-    await duracion.fill('1');
-    await precio.fill('95.50');
-    const avisoMeses=page.locator('.mg-plan-warning');
-    await avisoMeses.waitFor({timeout:10000});
-    assert.match(await avisoMeses.innerText(),/2 meses/i);
-    await avisoMeses.getByRole('button',{name:'Usar 2 meses'}).click();
-    assert.equal(await duracion.inputValue(),'2');
-    await precio.fill('0');
-    await page.getByRole('button',{name:'Guardar tarifa'}).click();
-    assert.match(await page.locator('.mg-plan-error').innerText(),/gratuita/i);
-    await precio.fill('95.50');
-    await plan.fill('Plan prueba funcional 2026');
-    const respuestaPlan=page.waitForResponse(respuesta=>respuesta.url().includes('/api/membresias')
-      && respuesta.request().method()==='POST',{timeout:20000});
-    await page.getByRole('button',{name:'Guardar tarifa'}).click();
-    assert.equal((await respuestaPlan).status(),201,'Guardar tarifa debe persistir en MySQL.');
-    await page.getByText('Plan prueba funcional 2026',{exact:true}).first().waitFor({timeout:15000});
-    await page.getByText('Tarifa creada y verificada en MySQL',{exact:false})
-      .first().waitFor({timeout:15000});
-    await page.reload({waitUntil:'domcontentloaded'});
-    // Las tarifas no publicadas se conservan en MySQL y ahora se consultan
-    // desde «Otras tarifas» para no confundirlas con los tres planes oficiales.
-    await page.getByRole('button',{name:/Ver otras tarifas guardadas/}).waitFor({timeout:15000});
-    await page.getByRole('button',{name:/Ver otras tarifas guardadas/}).click();
-    await page.getByText('Plan prueba funcional 2026',{exact:true}).first().waitFor({timeout:15000});
-    await page.screenshot({path:'evidencias-dashboard/45_Planes_registro_confirmado.png',
-      fullPage:true,animations:'disabled'});
-
+  await paso('Notificaciones, eventos y noticias persisten sin pantalla duplicada de planes',async()=>{
     await page.goto(base+'/admin?modulo=comunicacion',{waitUntil:'domcontentloaded'});
     await page.locator('input[name="notif_titulo"]').fill('Aviso funcional de prueba');
     await page.locator('textarea[name="notif_mensaje"]').fill('Horario de prueba exclusivo del entorno CI.');
@@ -1616,28 +1581,14 @@ try {
       fullPage:true,animations:'disabled'});
   });
 
-  await paso('Semana 06: preparar ejercicios editables de acuerdo al perfil del socio',async()=>{
-    await page.goto(base+'/rutinas',{waitUntil:'domcontentloaded'});
-    const editor=page.locator('.routine-management .routine-editor-card');
-    await editor.waitFor({timeout:25000});
-    const socios=editor.locator('select[name=rucliente]');
-    await socios.evaluate(async el=>{
-      const inicio=Date.now();
-      while(el.options.length<2 && Date.now()-inicio<15000){
-        await new Promise(resolve=>setTimeout(resolve,100));
-      }
-      if(el.options.length<2) throw new Error('No hay socios para revisar rutinas.');
-    });
-    await socios.selectOption({index:1});
-    await editor.getByRole('button',{name:'Sugerir ejercicios'}).click();
-    assert.equal(await editor.locator('.routine-exercise-row').count(),3,
-      'La propuesta inicial debe preparar ejercicios editables.');
-    const nombre=await editor.locator('input[name=runombre]').inputValue();
-    assert.match(nombre,/Plan .+ - (Principiante|Intermedio|Avanzado)/);
-    await page.screenshot({
-      path:'evidencias-dashboard/30_Rutina_segun_nivel_y_objetivo.png',
-      fullPage:true,animations:'disabled'
-    });
+  await paso('Enlaces antiguos respetan los roles sin volver a abrir controles duplicados',async()=>{
+    for(const [modulo,destino] of [
+      ['planes','membresias'],['asistencias','reservas'],['rutinas','reservas']
+    ]){
+      await page.goto(base+'/admin?modulo='+modulo,{waitUntil:'domcontentloaded'});
+      await page.waitForURL(url=>url.searchParams.get('modulo')===destino,{timeout:20000});
+      await page.locator('.mg-current-topbar h1').waitFor({timeout:15000});
+    }
   });
 
   await paso('Móvil muestra cinco accesos y Reservas abre la pantalla correcta',async()=>{
