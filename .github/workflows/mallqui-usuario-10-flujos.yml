@@ -1,0 +1,128 @@
+name: Mallqui Gym - Usuario 10 flujos de aceptacion
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+    paths:
+      - 'FRONTEND/suma-angular/src/app/component/pages/usuario/**'
+      - 'FRONTEND/suma-angular/tests/e2e-usuario-10-flujos.mjs'
+      - 'BACKEND/app/**'
+      - 'BACKEND/routes/**'
+      - 'BACKEND/tests/Feature/**'
+      - 'scripts/validar_usuario_10_flujos.sh'
+      - '.github/workflows/mallqui-usuario-10-flujos.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  usuario:
+    name: Usuario - integracion MySQL y navegador 390px
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: gymci
+          MYSQL_DATABASE: mallqui_gym_e2e
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -pgymci"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=12
+    env:
+      CI: 'true'
+      APP_ENV: testing
+      DB_CONNECTION: mysql
+      DB_HOST: 127.0.0.1
+      DB_PORT: '3306'
+      DB_DATABASE: mallqui_gym_e2e
+      GYM_DB_DATABASE: mallqui_gym_e2e
+      DB_USERNAME: root
+      DB_PASSWORD: gymci
+      MAIL_MAILER: array
+      CACHE_STORE: array
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring,pdo_mysql,bcmath,intl,dom,curl,xml,gd
+          tools: composer:v2
+          coverage: none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: FRONTEND/suma-angular/package-lock.json
+
+      - name: Instalar PHP y preparar solo la base temporal
+        working-directory: BACKEND
+        run: |
+          composer install --no-interaction --prefer-dist --no-progress
+          cp .env.example .env
+          php artisan key:generate --force
+          php artisan migrate --force
+
+      - name: Ejecutar criterios 1-8 y 10 de forma aislada
+        run: bash scripts/validar_usuario_10_flujos.sh
+
+      - name: Preparar datos ficticios exclusivamente para Chromium
+        working-directory: BACKEND
+        run: |
+          php artisan migrate:fresh --force
+          php artisan db:seed --force
+
+      - name: Instalar Angular y Chromium
+        working-directory: FRONTEND/suma-angular
+        run: |
+          npm ci --no-audit --no-fund
+          npm install --no-save --no-package-lock playwright@1.57.0
+          PLAYWRIGHT_HOST_PLATFORM_OVERRIDE=ubuntu24.04-x64 npx playwright install chromium
+
+      - name: Verificar rendimiento y navegación del socio en celular
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd BACKEND
+          php artisan serve --host=127.0.0.1 --port=8000 > ../laravel-usuario-qa.log 2>&1 &
+          BACKEND_PID=$!
+          cd ../FRONTEND/suma-angular
+          npm start -- --host 127.0.0.1 --port 4200 > ../../angular-usuario-qa.log 2>&1 &
+          FRONTEND_PID=$!
+          trap 'kill "$BACKEND_PID" "$FRONTEND_PID" 2>/dev/null || true' EXIT
+          LISTO=0
+          for intento in $(seq 1 110); do
+            if curl -fsS 'http://127.0.0.1:8000/up' >/dev/null 2>&1 && \
+               curl -fsS 'http://127.0.0.1:4200/login' >/dev/null 2>&1; then
+              LISTO=1
+              break
+            fi
+            sleep 1
+          done
+          if [[ "$LISTO" != "1" ]]; then
+            echo "Los servidores no respondieron durante la prueba."
+            exit 1
+          fi
+          PLAYWRIGHT_HOST_PLATFORM_OVERRIDE=ubuntu24.04-x64 \
+            node tests/e2e-usuario-10-flujos.mjs
+
+      - name: Evidencias de pruebas (sin datos reales)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mallqui-usuario-diez-flujos
+          retention-days: 30
+          if-no-files-found: warn
+          path: |
+            usuario-10-flujos-resultados.md
+            FRONTEND/suma-angular/evidencias-usuario/
+            laravel-usuario-qa.log
+            angular-usuario-qa.log
