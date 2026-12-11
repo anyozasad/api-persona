@@ -119,8 +119,11 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
         <button type="button" [attr.aria-expanded]="gdOtrasAreasAbiertas"
           (click)="gdOtrasAreasAbiertas=!gdOtrasAreasAbiertas">☷ Otras funciones del gimnasio</button>
         <div *ngIf="gdOtrasAreasAbiertas" class="gd-other-areas" role="group" aria-label="Módulos anteriores de Mallqui Gym">
-          <button type="button" *ngFor="let area of areasPanelAdmin"
-            (click)="gdOtrasAreasAbiertas=false;abrirAreaPrincipalAdmin(area.id)">{{area.nombre}}</button>
+          <div class="gd-other-area-group" *ngFor="let area of areasPanelAdmin">
+            <strong>{{area.nombre}}</strong>
+            <button type="button" *ngFor="let tarea of area.opciones"
+              (click)="gdOtrasAreasAbiertas=false;cambiarSegcion(tarea.id)">{{tarea.nombre}}</button>
+          </div>
         </div>
         <button type="button" (click)="cerrarMenusMantis(); cerrarSesion()">↪ Cerrar sesión</button>
       </div>
