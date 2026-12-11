@@ -169,62 +169,31 @@ import { AdminApiService } from './admin-api.service';
             </article>
           </div>
 
-          <div class="gd-notif-list" [class.gd-notif-sent-list]="filtroEstado==='enviadas'" *ngIf="filtroEstado!=='todas' && notificacionesFiltradas.length">
-            <article class="gd-notif-entry" [class.gd-notif-simple]="filtroEstado!=='todas'"
-                     *ngFor="let n of notificacionesFiltradas; trackBy: trackNotificacion">
+          <div class="gd-notif-list" [class.gd-notif-sent-list]="filtroEstado==='enviadas'"
+               *ngIf="filtroEstado!=='todas' && notificacionesFiltradas.length">
+            <article class="gd-notif-entry gd-notif-simple" *ngFor="let n of notificacionesFiltradas; trackBy: trackNotificacion">
               <div class="gd-notif-entry-head">
-                <div class="gd-notif-entry-titles">
-                  <h3>{{n.titulo || 'Sin título'}}</h3>
-                  <ng-container *ngIf="filtroEstado==='todas'">
-                    <span class="gd-notif-chip" [class.reminder]="n.tipo==='Clase' || n.tipo==='Entrenamiento'"
-                      [class.alert]="n.tipo==='Pago'" [class.promo]="n.tipo==='Membresia'">{{etiquetaTipo(n.tipo)}}</span>
-                    <span class="gd-notif-status" [class.draft]="n.esBorrador" [class.scheduled]="n.esProgramada">
-                      {{n.esBorrador ? 'draft' : n.esProgramada ? 'scheduled' : 'sent'}}
-                    </span>
-                  </ng-container>
-                </div>
-                <button *ngIf="filtroEstado==='borradores' && n.esBorrador" type="button"
-                        class="gd-notif-draft-send" (click)="editarBorrador(n)"
-                        [attr.aria-label]="'Revisar y enviar borrador: ' + n.titulo">
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4Z"/></svg>
+                <div class="gd-notif-entry-titles"><h3>{{n.titulo || 'Sin título'}}</h3></div>
+                <button *ngIf="filtroEstado==='borradores' && n.esBorrador"
+                        class="gd-notif-draft-send" type="button" (click)="editarBorrador(n)"
+                        [attr.aria-label]="'Revisar borrador: ' + (n.titulo || '')">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
                   Enviar
                 </button>
-                <div class="gd-notif-menu-wrap" *ngIf="filtroEstado==='todas'">
-                  <button class="gd-notif-more" type="button" aria-label="Más acciones de la notificación"
-                     [attr.aria-expanded]="menuNotificacionId===idNotificacion(n)" (click)="alternarMenuNotificacion(n)">···</button>
-                  <div *ngIf="menuNotificacionId===idNotificacion(n)" class="gd-notif-popover">
-                    <button type="button" (click)="n.esBorrador ? editarBorrador(n) : duplicarNotificacion(n)">
-                      {{n.esBorrador ? 'Editar borrador' : 'Duplicar aviso'}}
-                    </button>
-                    <button *ngIf="true" type="button" class="danger"
-                            (click)="n.esProgramada ? cancelarProgramada(n) : n.esBorrador ? eliminarBorrador(n) : eliminarNotificacion(n)">
-                      {{n.esProgramada ? 'Cancelar programación' : n.esBorrador ? 'Eliminar borrador' : 'Eliminar aviso'}}
-                    </button>
-                  </div>
-                </div>
                 <button *ngIf="filtroEstado==='programadas' && n.esProgramada"
-                        class="gd-notif-cancel" type="button" (click)="cancelarProgramada(n)">Cancelar</button>
+                        type="button" class="gd-notif-cancel" (click)="cancelarProgramada(n)">Cancelar</button>
               </div>
-              <p>{{n.mensaje}}</p>
-              <div class="gd-notif-entry-meta" *ngIf="filtroEstado==='borradores'">
-                <span>Borrador</span>
-              </div>
-              <div class="gd-notif-entry-meta" *ngIf="filtroEstado==='programadas'">
-                <span>{{n.destinatarios}} destinatario{{n.destinatarios===1 ? '' : 's'}}</span>
-                <span>Programado para {{fechaProgramacion(n.fecha_programada)}}</span>
-              </div>
-              <div class="gd-notif-entry-meta" *ngIf="filtroEstado==='enviadas'">
-                <span>{{n.destinatarios}} destinatario{{n.destinatarios===1 ? '' : 's'}}</span>
-                <span>{{fechaRelativaNotificacion(n.fecha)}}</span>
-              </div>
-              <div class="gd-notif-entry-meta" *ngIf="filtroEstado==='todas'">
-                <span class="gd-notif-meta-icon"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="m3 7 9 7 9-7"/></svg>
-                  {{n.esBorrador ? 'Sin enviar' : 'Portal del socio'}}
-                </span>
-                <span class="gd-notif-meta-icon"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>
-                  {{n.esProgramada ? (n.destinatarios + ' destinatarios') : n.esBorrador ? (n.id_cliente ? '1 destinatario' : 'Sin destinatarios asignados') : (n.destinatarios + ' destinatarios')}}
-                </span>
-                <span>{{n.esProgramada ? 'Programado para ' + fechaProgramacion(n.fecha_programada) : n.esBorrador ? 'Borrador' : fechaRelativaNotificacion(n.fecha)}}</span>
+              <p>{{n.mensaje || 'Sin mensaje'}}</p>
+              <div class="gd-notif-entry-meta">
+                <span *ngIf="filtroEstado==='borradores'">Borrador</span>
+                <ng-container *ngIf="filtroEstado==='enviadas'">
+                  <span>{{n.destinatarios}} destinatario{{n.destinatarios===1?'':'s'}}</span>
+                  <span>{{fechaRelativaNotificacion(n.fecha)}}</span>
+                </ng-container>
+                <ng-container *ngIf="filtroEstado==='programadas'">
+                  <span>{{n.destinatarios}} destinatario{{n.destinatarios===1?'':'s'}}</span>
+                  <span>Programado para {{fechaProgramacion(n.fecha_programada)}}</span>
+                </ng-container>
               </div>
             </article>
           </div>
