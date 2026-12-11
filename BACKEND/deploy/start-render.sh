@@ -24,9 +24,13 @@ if [ "${GYM_AUTO_MIGRATE:-false}" = "true" ]; then
     fi
 fi
 
-# El scheduler procesa avisos que se han programado sin enviar datos de demostración.
-# Al reactivarse una instancia dormida, la consulta de Programadas también procesa vencidos.
-if [ "${GYM_AUTO_MIGRATE:-false}" = "true" ]; then
+# Activar solamente la nueva tabla del modulo de programación, sin ejecutar
+# migraciones antiguas pendientes ni alterar datos previos del gimnasio.
+if [ -n "${DB_HOST:-}" ] && [ -n "${DB_USERNAME:-}" ] && [ -n "${DB_PASSWORD:-}" ]; then
+    echo "[Mallqui Gym] Verificando tabla de avisos programados."
+    php artisan migrate --path=database/migrations/2026_12_11_194900_create_notificaciones_programadas_table.php --force --no-interaction \
+        || echo "[Mallqui Gym] No se pudo verificar la tabla de avisos programados; revisar permisos y base." >&2
+    # Procesador de avisos programados mientras la instancia esté activa.
     php artisan schedule:work > storage/logs/notificaciones-scheduler.log 2>&1 &
 fi
 
