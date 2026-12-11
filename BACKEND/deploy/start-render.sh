@@ -24,4 +24,10 @@ if [ "${GYM_AUTO_MIGRATE:-false}" = "true" ]; then
     fi
 fi
 
+# El scheduler procesa avisos que se han programado sin enviar datos de demostración.
+# Al reactivarse una instancia dormida, la consulta de Programadas también procesa vencidos.
+if [ "${GYM_AUTO_MIGRATE:-false}" = "true" ]; then
+    php artisan schedule:work > storage/logs/notificaciones-scheduler.log 2>&1 &
+fi
+
 exec apache2-foreground
