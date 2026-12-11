@@ -37,13 +37,27 @@
           </g>
           <line x1="72" y1="38" x2="72" y2="278" stroke="#bdc1c9" stroke-width="1"/>
           <line x1="72" y1="278" x2="600" y2="278" stroke="#bdc1c9" stroke-width="1"/>
-          <g *ngFor="let b of barrasCrecimiento">
-            <rect class="fs-growth-bar"
+          <g class="fs-bar-hit" *ngFor="let b of barrasCrecimiento; let i=index"
+             tabindex="0" role="button"
+             [attr.aria-label]="b.mes + ': ' + b.total + ' usuarios nuevos'"
+             (mouseenter)="seleccionarBarra(i)" (mouseleave)="seleccionarBarra(null)"
+             (focus)="seleccionarBarra(i)" (blur)="seleccionarBarra(null)"
+             (click)="seleccionarBarra(i)"
+             (keydown.enter)="seleccionarBarra(i)"
+             (keydown.space)="$event.preventDefault(); seleccionarBarra(i)">
+            <rect class="fs-growth-bar" [class.fs-data-active]="barraActiva===i"
+                  [style.animation-delay.ms]="240+i*95"
                   [attr.x]="b.x" [attr.y]="b.y"
-                  [attr.width]="60" [attr.height]="b.altura" rx="5"
-                  [attr.aria-label]="b.total + ' usuarios registrados en ' + b.mes"/>
+                  [attr.width]="60" [attr.height]="b.altura" rx="5"/>
+            <rect class="fs-bar-hit-target" [attr.x]="b.x" y="38"
+                  width="60" height="240" fill="transparent"/>
             <text class="fs-month-label" [attr.x]="b.x + 30"
                   y="305" text-anchor="middle">{{b.mes}}</text>
+            <g *ngIf="barraActiva===i" class="fs-svg-tooltip"
+               [attr.transform]="'translate(' + (b.x+30) + ',' + Math.max(22,b.y-29) + ')'">
+              <rect x="-70" y="-23" width="140" height="29" rx="8"/>
+              <text x="0" y="-4" text-anchor="middle">{{b.mes}} · {{b.total}} usuarios</text>
+            </g>
           </g>
         </svg>
       </div>
@@ -51,10 +65,47 @@
     </article>
     <article class="fs-panel fs-plan-panel" style="border-radius:22px !important; overflow:hidden !important; background:#ffffff !important; border:1px solid #f0f1f4 !important; box-shadow:0 4px 13px rgba(20,30,45,.09) !important;">
       <header><h3>Distribución de Membresías</h3><small>Socios con membresía vigente</small></header>
-      <div class="fs-donut-box"><div class="fs-donut" [style.background]="donutFondo" role="img" [attr.aria-label]="donutDescripcion">
-        <div class="fs-donut-hole"><strong>{{totalMembresias}}</strong><small>Vigentes</small></div>
-      </div></div>
-      <div class="fs-legend" *ngIf="sectores.length"><span *ngFor="let s of sectores"><i [style.background]="s.color"></i>{{s.nombre}} ({{s.porcentaje | number:'1.0-0'}}%)</span></div>
+      <div class="fs-donut-box">
+        <div class="fs-donut" role="group" [attr.aria-label]="donutDescripcion">
+          <svg class="fs-donut-svg" viewBox="0 0 240 240" role="img"
+               [attr.aria-label]="donutDescripcion">
+            <circle *ngIf="!arcosMembresias.length" cx="120" cy="120" r="82"
+                    stroke="#e7e9ed" stroke-width="44" fill="none"/>
+            <g *ngFor="let arco of arcosMembresias; let i=index"
+               class="fs-slice-hit" tabindex="0" role="button"
+               [attr.aria-label]="arco.nombre + ': ' + arco.total + ' socios, ' + (arco.porcentaje | number:'1.0-0') + '%'"
+               (mouseenter)="seleccionarSector(i)" (mouseleave)="seleccionarSector(null)"
+               (focus)="seleccionarSector(i)" (blur)="seleccionarSector(null)"
+               (click)="seleccionarSector(i)"
+               (keydown.enter)="seleccionarSector(i)"
+               (keydown.space)="$event.preventDefault(); seleccionarSector(i)">
+              <circle class="fs-slice" [class.fs-slice-active]="sectorActivo===i"
+                      cx="120" cy="120" r="82" fill="none"
+                      [attr.stroke]="arco.color" stroke-width="44"
+                      [attr.stroke-dasharray]="arco.trazo"
+                      [attr.stroke-dashoffset]="arco.desfase"
+                      transform="rotate(-90 120 120)"/>
+            </g>
+          </svg>
+          <div class="fs-donut-hole" [class.fs-donut-details]="sectorActivo!==null">
+            <ng-container *ngIf="sectorDestacado as destacado">
+              <strong>{{destacado.total}}</strong><small>{{destacado.porcentaje | number:'1.0-0'}}%</small>
+            </ng-container>
+          </div>
+        </div>
+        <div *ngIf="sectorDestacado as destacado" class="fs-donut-tooltip"
+             role="status">{{destacado.nombre}} · {{destacado.total}} socios</div>
+      </div>
+      <div class="fs-legend" *ngIf="sectores.length">
+        <button type="button" class="fs-legend-item"
+                *ngFor="let s of sectores; let i=index"
+                [class.fs-legend-active]="sectorActivo===i"
+                (mouseenter)="seleccionarSector(i)" (mouseleave)="seleccionarSector(null)"
+                (focus)="seleccionarSector(i)" (blur)="seleccionarSector(null)"
+                (click)="seleccionarSector(i)">
+          <i [style.background]="s.color"></i>{{s.nombre}} ({{s.porcentaje | number:'1.0-0'}}%)
+        </button>
+      </div>
       <p class="fs-empty" *ngIf="!sectores.length">No hay membresías vigentes registradas.</p>
     </article>
   </div>
@@ -81,9 +132,24 @@
               [attr.stroke-width]="actividadConDatos ? 2.7 : 1.6"
               [attr.opacity]="actividadConDatos ? 1 : 0.6"
               stroke-linejoin="round" stroke-linecap="round"/>
-        <g *ngFor="let p of puntosHoras">
-          <circle *ngIf="actividadConDatos" [attr.cx]="p.x" [attr.cy]="p.y" r="4.3" fill="#397ef1"/>
+        <g class="fs-hour-hit" *ngFor="let p of puntosHoras; let i=index"
+           tabindex="0" role="button"
+           [attr.aria-label]="p.hora + ': ' + p.total + ' asistencias'"
+           (mouseenter)="seleccionarHora(i)" (mouseleave)="seleccionarHora(null)"
+           (focus)="seleccionarHora(i)" (blur)="seleccionarHora(null)"
+           (click)="seleccionarHora(i)"
+           (keydown.enter)="seleccionarHora(i)"
+           (keydown.space)="$event.preventDefault(); seleccionarHora(i)">
+          <circle class="fs-hour-dot" [attr.cx]="p.x" [attr.cy]="p.y"
+                  [attr.r]="horaActiva===i ? 6 : 4.3" fill="#397ef1"
+                  [attr.opacity]="actividadConDatos ? 1 : 0.35"/>
+          <circle [attr.cx]="p.x" [attr.cy]="p.y" r="18" fill="transparent"/>
           <text class="fs-hour-label" [attr.x]="p.x" y="263" text-anchor="middle">{{p.hora}}</text>
+          <g class="fs-svg-tooltip" *ngIf="horaActiva===i"
+             [attr.transform]="'translate(' + ubicacionTooltipHora(p.x) + ',' + alturaTooltipHora(p.y) + ')'">
+            <rect x="-93" y="-24" width="186" height="30" rx="8"/>
+            <text x="0" y="-4" text-anchor="middle">{{p.hora}} · {{p.total}} asistencias</text>
+          </g>
         </g>
       </svg>
       <p class="fs-empty" *ngIf="!actividadConDatos">Todavía no hay asistencias registradas este mes.</p>
@@ -91,9 +157,21 @@
     <article class="fs-panel fs-popular" style="border-radius:22px !important; overflow:hidden !important; background:#ffffff !important; border:1px solid #f0f1f4 !important; box-shadow:0 4px 13px rgba(20,30,45,.09) !important;">
       <header><h3>Ejercicios Más Populares</h3><small>Según frecuencia en las rutinas</small></header>
       <div class="fs-exercises" *ngIf="ejercicios.length">
-        <div class="fs-exercise" *ngFor="let item of ejercicios">
-          <div><span [title]="item.nombre">{{item.nombre}}</span><small>{{item.total}}</small></div>
-          <section class="fs-track"><i [style.width.%]="anchoEjercicio(item.total)"></i></section>
+        <div class="fs-exercise" *ngFor="let item of ejercicios; let i=index"
+             tabindex="0" role="button"
+             [attr.aria-label]="item.nombre + ': ' + item.total + ' registros de rutinas'"
+             [class.fs-exercise-active]="ejercicioActivo===i"
+             (mouseenter)="seleccionarEjercicio(i)" (mouseleave)="seleccionarEjercicio(null)"
+             (focus)="seleccionarEjercicio(i)" (blur)="seleccionarEjercicio(null)"
+             (click)="seleccionarEjercicio(i)"
+             (keydown.enter)="seleccionarEjercicio(i)"
+             (keydown.space)="$event.preventDefault(); seleccionarEjercicio(i)">
+          <div><span>{{item.nombre}}</span><small>{{item.total}}</small></div>
+          <section class="fs-track">
+            <i [style.width.%]="anchoEjercicio(item.total)" [style.animation-delay.ms]="450+i*110"></i>
+          </section>
+          <span class="fs-exercise-tooltip" *ngIf="ejercicioActivo===i"
+                role="status">{{item.total}} registros en rutinas</span>
         </div>
       </div>
       <p class="fs-empty" *ngIf="!ejercicios.length">Sin ejercicios registrados en las rutinas.</p>
