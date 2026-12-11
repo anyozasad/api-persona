@@ -225,6 +225,10 @@ export class VinculoEntrenamientoComponent implements OnInit, OnChanges {
       this.error = 'Comprueba la fecha, series, repeticiones, peso y observaciones.';
       return;
     }
+    if (this.estadoAvance === 'Completado' && (series < 1 || repeticiones < 1)) {
+      this.error = 'Para completar un ejercicio indica al menos una serie y una repetición.';
+      return;
+    }
     this.guardando = true;
     this.error = '';
     this.http.post('/api/mi-entrenador/avances-entrenamiento', {
