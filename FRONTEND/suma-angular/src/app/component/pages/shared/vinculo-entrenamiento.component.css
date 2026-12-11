@@ -1,0 +1,85 @@
+/* FitMove adaptado a Mallqui Gym: funcionalidad nueva dentro de Rutinas.
+   Aislado en el componente. No modifica Login, dashboard ni navegación. */
+:host{display:block;min-width:0;width:100%}
+.mg-vinculo-hub{
+  --mg-v-fondo:#1e2227;
+  --mg-v-panel:#282d33;
+  --mg-v-campo:#1b2025;
+  --mg-v-linea:#49515a;
+  --mg-v-letra:#f4f5f7;
+  --mg-v-muted:#c4c9ce;
+  --mg-v-primary:#48515c;
+  box-sizing:border-box;
+  width:100%;max-width:100%;min-width:0;
+  margin:22px 0;padding:clamp(16px,2.4vw,28px);
+  color:var(--mg-v-letra);
+  background:var(--mg-v-fondo);
+  border:1px solid var(--mg-v-linea);
+  border-radius:4px;
+  font:inherit;
+}
+.mg-vinculo-cliente{--mg-v-fondo:#191b1e;--mg-v-panel:#25272c;--mg-v-campo:#191b20;--mg-v-linea:#424248;--mg-v-primary:#ab323d}
+.mg-vinculo-cabecera{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:15px;margin-bottom:18px}
+.mg-vinculo-cabecera h2{font:650 clamp(22px,2.6vw,30px)/1.2 Inter,'Segoe UI',Arial,sans-serif!important;color:var(--mg-v-letra)!important;margin:6px 0 8px!important}
+.mg-vinculo-cabecera p{margin:0;color:var(--mg-v-muted);font-size:13px;line-height:1.6;max-width:650px}
+.mg-vinculo-kicker{display:block;color:#cebca0;font-size:11px;letter-spacing:.12em;font-weight:800}
+.mg-vinculo-refresh{border:1px solid var(--mg-v-linea);background:#343a41;color:#fff;border-radius:3px;padding:10px 14px;font-size:12px;font-weight:700;cursor:pointer}
+.mg-vinculo-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:15px;align-items:start}
+.mg-vinculo-card{min-width:0;box-sizing:border-box;padding:18px;background:var(--mg-v-panel);border:1px solid var(--mg-v-linea);border-radius:4px;box-shadow:0 8px 20px rgba(0,0,0,.09)}
+.mg-vinculo-card header{padding:0 0 14px;margin-bottom:13px;border-bottom:1px solid var(--mg-v-linea)}
+.mg-vinculo-card h3{color:var(--mg-v-letra)!important;font:700 19px/1.3 Inter,'Segoe UI',Arial,sans-serif!important;margin:0 0 5px!important}
+.mg-vinculo-card header small{display:block;color:var(--mg-v-muted);font-size:12px}
+.mg-vinculo-hub label{display:flex;flex-direction:column;gap:6px;min-width:0;font-size:12px;color:var(--mg-v-letra);font-weight:650;line-height:1.5}
+.mg-vinculo-hub input,.mg-vinculo-hub select,.mg-vinculo-hub textarea{
+  box-sizing:border-box;display:block;width:100%;min-width:0;min-height:42px;
+  padding:10px 12px;background:var(--mg-v-campo)!important;
+  color:var(--mg-v-letra)!important;
+  border:1px solid var(--mg-v-linea)!important;border-radius:3px!important;
+  font:500 13px/1.45 Inter,'Segoe UI',Arial,sans-serif!important;
+  outline:0;box-shadow:none!important;
+}
+.mg-vinculo-hub input:focus-visible,.mg-vinculo-hub select:focus-visible,.mg-vinculo-hub textarea:focus-visible{outline:2px solid #adb5c4!important;outline-offset:2px}
+.mg-vinculo-hub input::placeholder,.mg-vinculo-hub textarea::placeholder{color:#a1aab2!important;opacity:1}
+.mg-vinculo-hub select option{background:#252930;color:#f6f6f6}
+.mg-vinculo-chooser{display:flex;flex-wrap:wrap;align-items:end;gap:16px;margin-bottom:18px;padding:12px 15px;background:var(--mg-v-panel);border:1px solid var(--mg-v-linea);border-radius:3px}
+.mg-vinculo-chooser label{min-width:min(100%,250px);flex:1 1 250px}
+.mg-vinculo-chooser p{flex:1 1 220px;margin:0 0 8px;color:var(--mg-v-muted);font-size:12px;line-height:1.5}
+.mg-vinculo-form{display:grid;gap:11px}
+.mg-vinculo-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mg-vinculo-primary{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:43px;width:100%;padding:10px 12px;
+  background:var(--mg-v-primary)!important;color:#fff!important;
+  border:1px solid transparent!important;border-radius:3px!important;
+  font:700 13px/1.4 Inter,'Segoe UI',Arial,sans-serif;
+  cursor:pointer;box-shadow:none!important;transform:none!important;
+}
+.mg-vinculo-primary:hover:not(:disabled){filter:brightness(1.12)}
+.mg-vinculo-primary:disabled,.mg-vinculo-refresh:disabled{opacity:.55;cursor:not-allowed}
+.mg-vinculo-hint,.mg-vinculo-note{color:var(--mg-v-muted);font-size:12px;line-height:1.6;margin:12px 0}
+.mg-vinculo-error,.mg-vinculo-ok{margin:10px 0;padding:10px 12px;border-radius:3px;font-size:13px;line-height:1.5}
+.mg-vinculo-error{background:#47292d;color:#fff0f0;border-left:3px solid #d6767f}
+.mg-vinculo-ok{background:#263c35;color:#e9f6ee;border-left:3px solid #8caf98}
+.mg-vinculo-historial{display:grid;gap:9px;margin-top:17px;max-height:320px;overflow-y:auto}
+.mg-vinculo-registro{display:flex;justify-content:space-between;align-items:start;gap:9px;padding:12px;border:1px solid var(--mg-v-linea);border-radius:3px;background:rgba(255,255,255,.025)}
+.mg-vinculo-registro strong{display:block;color:var(--mg-v-letra);font-size:13px}
+.mg-vinculo-registro small{display:block;margin-top:4px;color:var(--mg-v-muted);font-size:11px;overflow-wrap:anywhere}
+.mg-vinculo-estado{flex:0 0 auto;max-width:90px;font-size:10px;font-weight:800;color:#f4e5bd;border:1px solid #b59757;border-radius:2px;padding:4px 5px;text-align:center}
+.mg-vinculo-estado.completo{color:#d6ebdb;border-color:#759d83}
+.mg-vinculo-conversacion{display:flex;flex-direction:column;gap:9px;max-height:345px;overflow-y:auto;min-height:110px;padding:5px 2px 15px}
+.mg-vinculo-mensaje{max-width:94%;align-self:flex-start;box-sizing:border-box;background:#393e45;border:1px solid #4c535b;border-radius:4px;padding:9px 11px}
+.mg-vinculo-mensaje.mio{align-self:flex-end;background:#34423e;border-color:#506458}
+.mg-vinculo-cliente .mg-vinculo-mensaje.mio{background:#492c33;border-color:#6a3c44}
+.mg-vinculo-mensaje p{margin:4px 0 0;color:#f8f8fa;overflow-wrap:anywhere;font-size:13px;line-height:1.55;white-space:pre-wrap}
+.mg-vinculo-mensaje small{display:block;color:#d8dbdf;font-size:10px}
+.mg-vinculo-chat-form{display:grid;gap:10px;border-top:1px solid var(--mg-v-linea);padding-top:14px}
+@media(max-width:1000px){.mg-vinculo-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:500px){
+ .mg-vinculo-hub{padding:13px}
+ .mg-vinculo-card{padding:12px}
+ .mg-vinculo-form-grid{grid-template-columns:minmax(0,1fr)}
+ .mg-vinculo-cabecera{flex-direction:column}
+ .mg-vinculo-refresh{width:100%}
+ .mg-vinculo-registro{flex-direction:column}
+ .mg-vinculo-estado{max-width:100%}
+}
