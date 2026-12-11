@@ -756,3 +756,121 @@
     transform:none!important;
   }
 }
+
+
+/* NAVEGACIÓN VISIBLE /admin · 2026-12-11
+   No hay menús secundarios ni tareas escondidas: todas las opciones
+   del grupo (Socios, Membresías, Pagos, Por vencer) están a un toque. */
+.admin-shell.admin-home-redesign.mg-admin-studio
+.mg-current-workspace section.mg-focus-taskbar.mg-compact-modules.mg-role-nav {
+  display:block!important;
+  min-height:0!important;
+  height:auto!important;
+  margin:0 0 16px!important;
+  padding:10px 12px!important;
+  border:1px solid #3c4b60!important;
+  border-radius:4px!important;
+  background:#172232!important;
+  box-shadow:0 9px 24px rgba(7,16,28,.12)!important;
+  overflow:visible!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio
+.mg-current-workspace section.mg-role-nav nav.mg-focus-task-tabs.mg-task-tabs-visible {
+  display:grid!important;
+  grid-template-columns:repeat(auto-fit,minmax(140px,1fr))!important;
+  align-items:stretch!important;
+  justify-content:stretch!important;
+  gap:10px!important;
+  width:100%!important;
+  max-width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  padding:0!important;
+  margin:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  overflow:visible!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio
+.mg-current-workspace section.mg-role-nav nav.mg-focus-task-tabs.mg-task-tabs-visible>button {
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex:1 1 auto!important;
+  min-width:0!important;
+  width:100%!important;
+  min-height:49px!important;
+  height:auto!important;
+  padding:11px 14px!important;
+  margin:0!important;
+  border:1px solid #556277!important;
+  border-radius:3px!important;
+  background:#243247!important;
+  color:#edf3fb!important;
+  -webkit-text-fill-color:#edf3fb!important;
+  box-shadow:none!important;
+  font-size:14px!important;
+  line-height:1.35!important;
+  font-weight:780!important;
+  letter-spacing:.01em!important;
+  text-align:center!important;
+  white-space:normal!important;
+  overflow-wrap:break-word!important;
+  cursor:pointer!important;
+  transition:background-color .15s ease,border-color .15s ease!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio
+.mg-current-workspace section.mg-role-nav nav.mg-focus-task-tabs.mg-task-tabs-visible>button:hover:not(.active) {
+  border-color:#df7591!important;
+  background:#344159!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  transform:none!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio
+.mg-current-workspace section.mg-role-nav nav.mg-focus-task-tabs.mg-task-tabs-visible>button.active {
+  border:1px solid #ff809b!important;
+  border-left:4px solid #ffc1d0!important;
+  background:linear-gradient(105deg,#f03e61,#bc2347)!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  font-weight:880!important;
+  box-shadow:0 4px 13px rgba(213,36,77,.18)!important;
+  transform:none!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio
+.mg-current-workspace section.mg-role-nav nav.mg-focus-task-tabs.mg-task-tabs-visible>button:focus-visible {
+  outline:3px solid #ff9eb3!important;
+  outline-offset:2px!important;
+}
+@media(max-width:760px){
+  .admin-shell.admin-home-redesign.mg-admin-studio
+  .mg-current-workspace section.mg-role-nav nav.mg-focus-task-tabs.mg-task-tabs-visible {
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:8px!important;
+  }
+  .admin-shell.admin-home-redesign.mg-admin-studio
+  .mg-current-workspace section.mg-focus-taskbar.mg-compact-modules.mg-role-nav {
+    padding:10px!important;
+  }
+  .admin-shell.admin-home-redesign.mg-admin-studio
+  .mg-current-workspace section.mg-role-nav nav.mg-focus-task-tabs.mg-task-tabs-visible>button {
+    min-height:48px!important;
+    padding:10px 9px!important;
+    font-size:13px!important;
+  }
+}
+@media(max-width:330px){
+  .admin-shell.admin-home-redesign.mg-admin-studio
+  .mg-current-workspace section.mg-role-nav nav.mg-focus-task-tabs.mg-task-tabs-visible {
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .admin-shell.admin-home-redesign.mg-admin-studio
+  .mg-current-workspace section.mg-role-nav nav.mg-focus-task-tabs.mg-task-tabs-visible>button {
+    transition:none!important;
+  }
+}
