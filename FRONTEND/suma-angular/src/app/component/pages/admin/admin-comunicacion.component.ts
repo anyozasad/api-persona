@@ -56,13 +56,13 @@ import { AdminApiService } from './admin-api.service';
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="7.5" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M17 5a3 3 0 0 1 0 6m1 3a5 5 0 0 1 3 5v1"/></svg>
               </div>
               <strong>{{tasaDeLectura}}</strong>
-              <span>Tasa de lectura</span>
+              <span>Tasa de Apertura</span>
             </article>
             <article class="gd-notif-stat">
               <div class="gd-notif-stat-icon yellow">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 9h18c0-1-3-2-3-9M10 21h4"/></svg>
               </div>
-              <strong>0</strong>
+              <strong>{{programadasPendientes}}</strong>
               <span>Programadas</span>
             </article>
             <article class="gd-notif-stat">
@@ -87,31 +87,31 @@ import { AdminApiService } from './admin-api.service';
                 <div class="gd-notif-entry-titles">
                   <h3>{{n.titulo || 'Sin título'}}</h3>
                   <span class="gd-notif-chip" [class.reminder]="n.tipo==='Clase' || n.tipo==='Entrenamiento'" [class.alert]="n.tipo==='Pago'" [class.promo]="n.tipo==='Membresia'">{{etiquetaTipo(n.tipo)}}</span>
-                  <span class="gd-notif-status" [class.draft]="n.esBorrador">{{n.esBorrador ? 'borrador' : 'enviada'}}</span>
+                  <span class="gd-notif-status" [class.draft]="n.esBorrador" [class.scheduled]="n.esProgramada">{{n.esBorrador ? 'borrador' : n.esProgramada ? 'programada' : 'enviada'}}</span>
                 </div>
                 <div class="gd-notif-menu-wrap">
                   <button class="gd-notif-more" type="button" aria-label="Más acciones de la notificación" [attr.aria-expanded]="menuNotificacionId===idNotificacion(n)" (click)="alternarMenuNotificacion(n)">···</button>
                   <div *ngIf="menuNotificacionId===idNotificacion(n)" class="gd-notif-popover">
                     <button type="button" (click)="n.esBorrador ? editarBorrador(n) : duplicarNotificacion(n)">{{n.esBorrador ? 'Editar borrador' : 'Duplicar aviso'}}</button>
-                    <button type="button" class="danger" (click)="n.esBorrador ? eliminarBorrador(n) : eliminarNotificacion(n)">{{n.esBorrador ? 'Eliminar borrador' : 'Eliminar aviso'}}</button>
+                    <button type="button" class="danger" (click)="n.esProgramada ? cancelarProgramada(n) : n.esBorrador ? eliminarBorrador(n) : eliminarNotificacion(n)">{{n.esProgramada ? 'Cancelar programación' : n.esBorrador ? 'Eliminar borrador' : 'Eliminar aviso'}}</button>
                   </div>
                 </div>
               </div>
               <p>{{n.mensaje}}</p>
               <div class="gd-notif-entry-meta">
                 <span>✉ {{n.esBorrador ? 'Sin enviar' : 'Portal del socio'}}</span>
-                <span>♙ {{n.esBorrador ? (n.id_cliente ? 'Un socio' : 'Todos los socios activos') : nombreCliente(n.cliente)}}</span>
-                <span>{{n.esBorrador ? 'Guardado: ' : ''}}{{fecha(n.esBorrador ? n.guardadoEn : n.fecha)}}</span>
+                <span>♙ {{n.esProgramada ? (n.destinatarios + ' destinatarios previstos') : n.esBorrador ? (n.id_cliente ? 'Un socio' : 'Todos los socios activos') : nombreCliente(n.cliente)}}</span>
+                <span>{{n.esProgramada ? 'Programado para: ' : n.esBorrador ? 'Guardado: ' : ''}}{{fecha(n.esProgramada ? n.fecha_programada : n.esBorrador ? n.guardadoEn : n.fecha)}}</span>
               </div>
             </article>
           </div>
           <ng-template #avisosVacios>
             <div class="gd-notif-no-data">
               <strong>{{filtroEstado==='programadas' ? 'No hay envíos programados' : filtroEstado==='borradores' ? 'Todavía no tienes borradores' : 'No hay notificaciones para mostrar'}}</strong>
-              <p *ngIf="filtroEstado==='programadas'">El sistema actual envía los avisos al momento. No permite programar envíos automáticos todavía.</p>
+              <p *ngIf="filtroEstado==='programadas'">Aún no hay avisos programados. Crea uno indicando la fecha y hora de envío.</p>
               <p *ngIf="filtroEstado==='borradores'">Los borradores se guardan en este navegador hasta que decidas enviarlos.</p>
               <p *ngIf="filtroEstado!=='programadas' && filtroEstado!=='borradores'">{{notificacionesConsultadas ? 'Crea una notificación o modifica los filtros para encontrar avisos.' : 'No se ha cargado el historial. Prueba a actualizar la página.'}}</p>
-              <button type="button" *ngIf="filtroEstado!=='programadas'" (click)="abrirNuevaNotificacion()">＋ Nueva Notificación</button>
+              <button type="button" (click)="filtroEstado==='programadas' ? abrirProgramacion() : abrirNuevaNotificacion()">{{filtroEstado==='programadas' ? '＋ Programar aviso' : '＋ Nueva Notificación'}}</button>
             </div>
           </ng-template>
 
@@ -151,8 +151,13 @@ import { AdminApiService } from './admin-api.service';
                 </select>
               </label>
               <p class="gd-notif-audience-info">Se enviará a: <strong>{{notificacionForm.id_cliente ? '1 socio' : clientes.length + ' socios activos'}}</strong></p>
+              <label class="gd-notif-schedule-toggle"><input type="checkbox" name="notif_programada" [(ngModel)]="programarEnvio"> Programar envío para más adelante</label>
+              <label *ngIf="programarEnvio">Fecha y hora del aviso
+                <input type="datetime-local" name="notif_fecha" [(ngModel)]="fechaEnvioLocal" [min]="fechaMinima" required>
+              </label>
+              <p *ngIf="programarEnvio" class="gd-notif-schedule-help">La fecha se guarda en el sistema. El aviso se enviará cuando el servicio esté activo y llegue la hora indicada.</p>
               <div class="gd-notif-modal-actions">
-                <button type="submit" class="gd-notif-send" [disabled]="guardando || !notificacionForm.titulo.trim() || notificacionForm.mensaje.trim().length < 2">{{guardando ? 'Enviando...' : '➤  Enviar Ahora'}}</button>
+                <button type="submit" class="gd-notif-send" [disabled]="guardando || !notificacionForm.titulo.trim() || notificacionForm.mensaje.trim().length < 2">{{guardando ? 'Guardando...' : programarEnvio ? '◷  Programar aviso' : '➤  Enviar Ahora'}}</button>
                 <button type="button" class="gd-notif-draft" [disabled]="guardando || (!notificacionForm.titulo.trim() && !notificacionForm.mensaje.trim())" (click)="guardarBorrador()">Guardar Borrador</button>
               </div>
             </form>
@@ -377,6 +382,7 @@ import { AdminApiService } from './admin-api.service';
     .gd-notif-chip.promo {background:#ddf9ec!important;color:#196a49!important}
     .gd-notif-status {background:#e3faed!important;color:#27724c!important}
     .gd-notif-status.draft {background:#f0f1f3!important;color:#555b66!important}
+    .gd-notif-status.scheduled {background:#e7efff!important;color:#1a498f!important}
     .gd-notif-entry>p {margin:0!important;font-size:14px!important;line-height:1.65!important;color:#656970!important;overflow-wrap:anywhere!important}
     .gd-notif-entry-meta {display:flex!important;align-items:center!important;gap:18px!important;flex-wrap:wrap!important;color:#81858b!important;font-size:12px!important;font-weight:450!important}
     .gd-notif-menu-wrap {position:relative!important;flex:none!important}
@@ -412,6 +418,9 @@ import { AdminApiService } from './admin-api.service';
     .gd-notif-send {background:#0c0d20!important;border:1px solid #0c0d20!important;color:#fff!important}
     .gd-notif-draft {background:#fff!important;border:1px solid #e5e5e9!important;color:#20222b!important}
     .gd-notif-modal-actions button:disabled {opacity:.5!important;cursor:not-allowed!important}
+    .gd-notif-schedule-toggle {display:flex!important;flex-direction:row!important;align-items:center!important;gap:10px!important;font-size:13px!important;font-weight:550!important;color:#292d39!important;cursor:pointer!important}
+    .gd-notif-schedule-toggle input[type=checkbox] {width:16px!important;height:16px!important;min-height:16px!important;accent-color:#101126!important;flex:none!important}
+    .gd-notif-schedule-help {margin:-10px 0 0!important;font-size:12px!important;line-height:1.35!important;color:#7a7e88!important}
     dialog.gd-notif-modal[open] .gd-notif-modal-form :is(input,textarea,select) {background:#f4f4f6!important;border:1px solid transparent!important;color:#191b24!important;box-shadow:none!important}
     dialog.gd-notif-modal[open] .gd-notif-modal-form :is(input,textarea,select):focus {border-color:#9ca1ae!important;outline:2px solid #a7abb3!important}
     dialog.gd-notif-modal[open] button.gd-notif-send:disabled {background:#0c0d20!important;color:#fff!important;opacity:1!important;border-color:#0c0d20!important}
@@ -437,6 +446,11 @@ export class AdminComunicacionComponent implements OnInit, OnChanges, OnDestroy 
   modalNotificacionAbierto = false;
   menuNotificacionId: string | null = null;
   borradores: any[] = [];
+  programadas: any[] = [];
+  programadasConsultadas = false;
+  programarEnvio = false;
+  fechaEnvioLocal = '';
+  fechaMinima = '';
   idBorradorEditando: number | null = null;
   private readonly borradoresStorageKey = 'mallqui-gym-admin-notif-drafts-v1';
   soporte: any[] = [];
@@ -462,7 +476,7 @@ export class AdminComunicacionComponent implements OnInit, OnChanges, OnDestroy 
     this.autoRefreshId = setInterval(() => {
       if (this.guardando) return;
       if (this.modo === 'soporte') this.cargarSoporte();
-      if (this.modo === 'comunicacion') this.cargarNotificaciones();
+      if (this.modo === 'comunicacion') { this.cargarNotificaciones(); this.cargarProgramadas(); }
     }, 15000);
   }
 
@@ -481,7 +495,7 @@ export class AdminComunicacionComponent implements OnInit, OnChanges, OnDestroy 
       error: e => this.error = this.mensajeError(e)
     });
 
-    if (this.modo === 'comunicacion') this.cargarNotificaciones();
+    if (this.modo === 'comunicacion') { this.cargarNotificaciones(); this.cargarProgramadas(); }
     if (this.modo === 'soporte') this.cargarSoporte();
   }
 
@@ -499,6 +513,7 @@ export class AdminComunicacionComponent implements OnInit, OnChanges, OnDestroy 
   }
 
   enviarNotificacion(): void {
+    if (this.programarEnvio) { this.crearProgramada(); return; }
     if (this.guardando) return;
     const titulo = String(this.notificacionForm.titulo || '').trim();
     const mensaje = String(this.notificacionForm.mensaje || '').trim();
@@ -547,6 +562,72 @@ export class AdminComunicacionComponent implements OnInit, OnChanges, OnDestroy 
   }
 
 
+  get programadasPendientes(): number {
+    return this.programadas.filter(p => p.estado === 'Pendiente').length;
+  }
+
+  cargarProgramadas(): void {
+    this.api.notificacionesProgramadas().subscribe({
+      next: data => {
+        this.programadas = Array.isArray(data) ? data : [];
+        this.programadasConsultadas = true;
+      },
+      error: e => this.error = this.mensajeError(e)
+    });
+  }
+
+  abrirProgramacion(): void {
+    this.abrirNuevaNotificacion();
+    this.programarEnvio = true;
+  }
+
+  crearProgramada(): void {
+    if (this.guardando) return;
+    const titulo = String(this.notificacionForm.titulo || '').trim();
+    const mensaje = String(this.notificacionForm.mensaje || '').trim();
+    if (!titulo || mensaje.length < 2) {
+      this.error = 'Completa el título y el mensaje antes de programarlo.';
+      return;
+    }
+    const fecha = new Date(this.fechaEnvioLocal);
+    if (!this.fechaEnvioLocal || Number.isNaN(fecha.getTime()) || fecha.getTime() <= Date.now()) {
+      this.error = 'Elige una fecha y hora futuras para programar el envío.';
+      return;
+    }
+    this.guardando = true;
+    this.error = '';
+    this.api.crearNotificacionProgramada({
+      id_cliente: this.notificacionForm.id_cliente,
+      titulo, mensaje, tipo: this.notificacionForm.tipo,
+      fecha_programada: fecha.toISOString()
+    }).subscribe({
+      next: r => {
+        this.guardando = false;
+        this.borrarBorradorEnviado();
+        this.cerrarModalNotificacion();
+        this.filtroEstado = 'programadas';
+        this.cargarProgramadas();
+        this.mostrarToast(r?.mensaje || 'Notificación programada.');
+      },
+      error: e => {
+        this.guardando = false;
+        this.error = this.mensajeError(e);
+      }
+    });
+  }
+
+  cancelarProgramada(n: any): void {
+    if (!n?.id_programacion || !confirm('¿Cancelar el envío programado de este aviso?')) return;
+    this.api.cancelarNotificacionProgramada(Number(n.id_programacion)).subscribe({
+      next: r => {
+        this.mostrarToast(r?.mensaje || 'Programación cancelada.');
+        this.menuNotificacionId = null;
+        this.cargarProgramadas();
+      },
+      error: e => this.error = this.mensajeError(e)
+    });
+  }
+
   get enviadasEsteMes(): number {
     const ahora = new Date();
     return this.notificaciones.filter(n => {
@@ -564,11 +645,11 @@ export class AdminComunicacionComponent implements OnInit, OnChanges, OnDestroy 
 
   get notificacionesFiltradas(): any[] {
     let datos: any[] = this.filtroEstado === 'programadas'
-      ? []
+      ? this.programadas.filter(p => p.estado === 'Pendiente').map(p => ({...p, esProgramada: true}))
       : this.filtroEstado === 'borradores'
         ? this.borradores.map(b => ({ ...b, esBorrador: true }))
         : this.filtroEstado === 'todas'
-          ? [...this.borradores.map(b => ({ ...b, esBorrador: true })), ...this.notificaciones]
+          ? [...this.programadas.filter(p => p.estado === 'Pendiente').map(p => ({ ...p, esProgramada: true })), ...this.borradores.map(b => ({ ...b, esBorrador: true })), ...this.notificaciones]
           : this.notificaciones;
     if (this.tipoFiltro) datos = datos.filter(n => n.tipo === this.tipoFiltro);
     const texto = this.busquedaNotificacion.trim().toLocaleLowerCase('es-PE');
@@ -586,7 +667,7 @@ export class AdminComunicacionComponent implements OnInit, OnChanges, OnDestroy 
   }
 
   idNotificacion(n: any): string {
-    return (n.esBorrador ? 'draft-' : 'sent-') + String(n.esBorrador ? n.id_borrador : n.id_notificacion);
+    return (n.esProgramada ? 'scheduled-' : n.esBorrador ? 'draft-' : 'sent-') + String(n.esProgramada ? n.id_programacion : n.esBorrador ? n.id_borrador : n.id_notificacion);
   }
 
   trackNotificacion(_index: number, n: any): string {
@@ -602,8 +683,12 @@ export class AdminComunicacionComponent implements OnInit, OnChanges, OnDestroy 
     this.menuNotificacionId = null;
     this.idBorradorEditando = null;
     this.notificacionForm = { id_cliente: null, tipo: 'Informacion', titulo: '', mensaje: '' };
+    this.programarEnvio = false;
+    this.fechaEnvioLocal = '';
     this.error = '';
     this.modalNotificacionAbierto = true;
+    const ahora = new Date(Date.now() + 60000);
+    this.fechaMinima = new Date(ahora.getTime() - ahora.getTimezoneOffset() * 60000).toISOString().slice(0,16);
     const dialogo = this.notifDialog?.nativeElement;
     if (dialogo && !dialogo.open) dialogo.showModal();
   }
