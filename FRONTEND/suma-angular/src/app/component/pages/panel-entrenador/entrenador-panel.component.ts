@@ -4,6 +4,8 @@ import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthService } from '../../../auth.service';
 import { GymApiService } from '../../../core/services/gym-api.service';
+import { VinculoEntrenamientoComponent } from '../shared/vinculo-entrenamiento.component';
+import { AgendaSemanalGymComponent } from '../shared/agenda-semanal-gym.component';
 
 type TipoConfirmacionEntrenador = 'activar' | 'finalizar' | 'eliminar-ejercicio' | 'asistencia' | 'salir' | 'nueva-rutina' | 'preparar-socio' | 'seleccionar-rutina';
 interface ConfirmacionEntrenador {
@@ -20,7 +22,7 @@ interface ConfirmacionEntrenador {
 @Component({
   selector: 'app-entrenador-panel',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, VinculoEntrenamientoComponent, AgendaSemanalGymComponent],
   templateUrl: './entrenador-panel.component.html',
   styleUrls: ['./entrenador-panel.component.css', './entrenador-experience-premium.css', './entrenador-ux-profesional.css', './entrenador-carbon-premium.css', './entrenador-ui-product-finish.css', './entrenador-mobile-topbar.css', './entrenador-identidad-vibrante.css', './entrenador-direccion-arte-premium.css', './entrenador-vigorlook-unificado.css']
 })

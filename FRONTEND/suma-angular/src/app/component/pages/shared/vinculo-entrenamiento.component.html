@@ -1,0 +1,141 @@
+<section class="mg-vinculo-hub" [class.mg-vinculo-entrenador]="modo==='entrenador'"
+         [class.mg-vinculo-cliente]="modo==='cliente'" aria-label="Avances y comunicación con entrenador">
+  <header class="mg-vinculo-cabecera">
+    <div>
+      <span class="mg-vinculo-kicker">SEGUIMIENTO · MALLQUI GYM</span>
+      <h2>{{modo==='entrenador' ? 'Avances y mensajes de mis socios' : 'Mis avances y mi entrenador'}}</h2>
+      <p>{{modo==='entrenador'
+        ? 'Registra los resultados reales de tus rutinas. El socio verá cada avance en su cuenta.'
+        : 'Consulta los avances registrados por tu entrenador y envíale una consulta sin salir de tus rutinas.'}}</p>
+    </div>
+    <button type="button" class="mg-vinculo-refresh" (click)="cargar()" [disabled]="cargando">
+      {{cargando ? 'Consultando...' : 'Actualizar'}}
+    </button>
+  </header>
+
+  <div *ngIf="modo==='entrenador' && socios.length" class="mg-vinculo-chooser">
+    <label>Socio
+      <select [(ngModel)]="idCliente" (ngModelChange)="cambioSocio()" aria-label="Elegir socio para seguimiento">
+        <option *ngFor="let socio of socios" [ngValue]="socio.id_cliente">{{socio.nombre}}</option>
+      </select>
+    </label>
+    <p>Solo se muestran socios vinculados a tus rutinas. No se modifican sus datos personales.</p>
+  </div>
+
+  <div *ngIf="modo==='cliente' && contactos.length" class="mg-vinculo-chooser">
+    <label>Entrenador
+      <select [(ngModel)]="idEntrenador" (ngModelChange)="cargarMensajesCliente()" aria-label="Elegir entrenador para mensajes">
+        <option *ngFor="let entrenador of contactos" [ngValue]="entrenador.id_entrenador">
+          {{nombrePersona(entrenador)}}{{entrenador.especialidad ? ' · ' + entrenador.especialidad : ''}}
+        </option>
+      </select>
+    </label>
+    <p>La conversación es privada entre tú y el entrenador con quien tienes una rutina o una reserva.</p>
+  </div>
+
+  <p class="mg-vinculo-error" role="alert" *ngIf="error">{{error}}</p>
+  <p class="mg-vinculo-ok" role="status" *ngIf="aviso">{{aviso}}</p>
+  <p class="mg-vinculo-note" role="status" *ngIf="cargando">Consultando avances y mensajes guardados...</p>
+  <p class="mg-vinculo-note" *ngIf="modo==='entrenador' && !socios.length">
+    Asigna primero una rutina a un socio desde esta misma sección para comenzar el seguimiento.
+  </p>
+
+  <div class="mg-vinculo-grid" *ngIf="modo==='cliente' || idCliente">
+    <article class="mg-vinculo-card">
+      <header><h3>Progreso de ejercicios</h3><small>Registros hechos por el entrenador</small></header>
+      <form *ngIf="modo==='entrenador' && rutinasDelSocio.length" class="mg-vinculo-form"
+            (ngSubmit)="guardarAvance()" autocomplete="off">
+        <label>Rutina activa
+          <select name="vinculoRutina" [(ngModel)]="idRutina" (ngModelChange)="cambioRutina()" required>
+            <option *ngFor="let rutina of rutinasDelSocio" [ngValue]="rutina.id_rutina">{{rutina.nombre_rutina}}</option>
+          </select>
+        </label>
+        <label>Ejercicio realizado
+          <select name="vinculoDetalle" [(ngModel)]="idDetalle" required>
+            <option [ngValue]="0">Seleccionar ejercicio</option>
+            <option *ngFor="let d of ejercicios" [ngValue]="d.id_detalle_rutina">{{d.ejercicio}}</option>
+          </select>
+        </label>
+        <div class="mg-vinculo-form-grid">
+          <label>Fecha
+            <input type="date" name="vinculoFecha" [(ngModel)]="fechaAvance" required>
+          </label>
+          <label>Estado
+            <select name="vinculoEstado" [(ngModel)]="estadoAvance" required>
+              <option value="En progreso">En progreso</option>
+              <option value="Completado">Completado</option>
+            </select>
+          </label>
+          <label>Series realizadas
+            <input type="number" name="vinculoSeries" [(ngModel)]="seriesRealizadas" min="0" max="20" required>
+          </label>
+          <label>Repeticiones realizadas
+            <input type="number" name="vinculoRepeticiones" [(ngModel)]="repeticionesRealizadas" min="0" max="200" required>
+          </label>
+          <label>Peso utilizado (kg, opcional)
+            <input type="number" name="vinculoPeso" [(ngModel)]="pesoReal" min="0" max="1000" step="0.5" placeholder="Sin peso">
+          </label>
+        </div>
+        <label>Observación para el socio
+          <textarea name="vinculoObservaciones" [(ngModel)]="observaciones"
+                    maxlength="500" rows="2" placeholder="Ej.: Técnica correcta; aumentar repeticiones progresivamente."></textarea>
+        </label>
+        <button type="submit" class="mg-vinculo-primary"
+                [disabled]="guardando || cargando || !idRutina || !idDetalle || !fechaAvance">
+          {{guardando ? 'Guardando avance...' : 'Guardar avance del socio'}}
+        </button>
+        <p class="mg-vinculo-hint">El resultado se guarda por ejercicio y día. Si corriges el mismo día, se actualiza ese registro.</p>
+      </form>
+      <p class="mg-vinculo-note" *ngIf="modo==='entrenador' && !rutinasDelSocio.length">
+        Este socio aún no tiene una rutina activa. Publícala desde Mis rutinas antes de registrar avances.
+      </p>
+      <div class="mg-vinculo-historial" *ngIf="avances.length">
+        <div *ngFor="let avance of avances" class="mg-vinculo-registro">
+          <div>
+            <strong>{{avance.ejercicio || 'Ejercicio registrado'}}</strong>
+            <small>{{avance.fecha | date:'dd/MM/yyyy'}} · {{avance.series_realizadas}} series ·
+              {{avance.repeticiones_realizadas}} repeticiones
+              <ng-container *ngIf="avance.peso_real !== null"> · {{avance.peso_real}} kg</ng-container>
+            </small>
+            <small *ngIf="avance.observaciones">{{avance.observaciones}}</small>
+          </div>
+          <span class="mg-vinculo-estado" [class.completo]="avance.estado==='Completado'">{{avance.estado}}</span>
+        </div>
+      </div>
+      <p class="mg-vinculo-note" *ngIf="!cargando && !avances.length && !error">
+        Aún no se han registrado resultados de ejercicios. Cuando el entrenador guarde un avance, aparecerá aquí.
+      </p>
+    </article>
+
+    <article class="mg-vinculo-card">
+      <header><h3>Mensajes con el entrenador</h3><small>
+        {{modo==='entrenador' ? 'Conversación privada con el socio seleccionado' : 'Comunicación privada con el entrenador seleccionado'}}
+      </small></header>
+      <p class="mg-vinculo-note" *ngIf="modo==='cliente' && !contactos.length && !error">
+        Podrás escribir cuando un entrenador tenga una rutina activa para ti o una clase reservada contigo.
+      </p>
+      <ng-container *ngIf="modo==='entrenador' ? idCliente : idEntrenador">
+        <div class="mg-vinculo-conversacion" role="log" aria-label="Mensajes guardados" aria-live="polite">
+          <div class="mg-vinculo-mensaje" *ngFor="let m of mensajes"
+               [class.mio]="(modo==='entrenador' ? 'Entrenador' : 'Cliente') === m.remitente_rol">
+            <small>{{m.remitente_rol==='Entrenador' ? 'Entrenador' : 'Socio'}} · {{m.created_at | date:'dd/MM/yyyy HH:mm'}}</small>
+            <p>{{m.mensaje}}</p>
+          </div>
+          <p class="mg-vinculo-note" *ngIf="!mensajes.length && !cargando && !error">
+            Todavía no hay mensajes. Puedes iniciar la conversación aquí.
+          </p>
+        </div>
+        <form class="mg-vinculo-chat-form" (ngSubmit)="enviarMensaje()">
+          <label>Escribir mensaje
+            <textarea name="mensajeEntrenamiento" [(ngModel)]="mensajeNuevo" maxlength="1000"
+                      rows="3" placeholder="Escribe tu consulta sobre el entrenamiento..." required></textarea>
+          </label>
+          <button type="submit" class="mg-vinculo-primary"
+                  [disabled]="enviando || cargando || !mensajeNuevo.trim()">
+            {{enviando ? 'Enviando...' : 'Enviar mensaje'}}
+          </button>
+        </form>
+      </ng-container>
+    </article>
+  </div>
+</section>

@@ -333,3 +333,28 @@
     transform: none !important;
   }
 }
+
+
+/* FitMove funcional: ficha breve integrada en cada clase existente. */
+.member-page .classes-live-card .mg-fitmove-class-detail{
+  width:100%;max-width:100%;box-sizing:border-box;
+  margin:10px 0;padding:0;border:1px solid rgba(255,255,255,.2);
+  border-radius:3px;background:rgba(16,19,22,.76);color:#f4f4f5;
+}
+.member-page .classes-live-card .mg-fitmove-class-detail summary{
+  display:block;cursor:pointer;list-style:none;
+  padding:11px 13px;color:#f4f5f6;font-size:12px;font-weight:750;
+}
+.member-page .classes-live-card .mg-fitmove-class-detail summary::-webkit-details-marker{display:none}
+.member-page .classes-live-card .mg-fitmove-class-detail summary:after{content:'+';float:right;color:#e3bfc3;font-weight:800}
+.member-page .classes-live-card .mg-fitmove-class-detail[open] summary:after{content:'−'}
+.member-page .classes-live-card .mg-fitmove-class-detail>div{
+  padding:12px;border-top:1px solid rgba(255,255,255,.17);
+}
+.member-page .classes-live-card .mg-fitmove-class-detail p{
+  margin:0 0 7px;color:#e7e7eb;font-size:12px;line-height:1.55;overflow-wrap:anywhere;
+}
+.member-page .classes-live-card .mg-fitmove-class-detail b{color:#fff;font-weight:750}
+.member-page .mg-fitmove-instruction{
+  display:block;margin:6px 0 0;color:#dadcde;font-size:12px;line-height:1.5;
+}

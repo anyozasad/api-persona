@@ -8,6 +8,8 @@ import { GymApiService } from '../../../core/services/gym-api.service';
 import { ClienteExperienciaComponent } from './cliente-experiencia.component';
 import { ClienteHerramientasComponent } from './cliente-herramientas.component';
 import { PedidosClienteComponent } from './pedidos-cliente.component';
+import { VinculoEntrenamientoComponent } from '../shared/vinculo-entrenamiento.component';
+import { AgendaSemanalGymComponent } from '../shared/agenda-semanal-gym.component';
 import { code128DataUri, code128Svg } from '../../../shared/code128';
 import {
   activeClasses, activeRoutine, attendanceOpen, attendanceThisMonth, daysUntil,
@@ -20,7 +22,7 @@ import {
 @Component({
   selector: 'app-usuario',
   standalone: true,
-  imports: [CommonModule, FormsModule, ClienteExperienciaComponent, ClienteHerramientasComponent, PedidosClienteComponent],
+  imports: [CommonModule, FormsModule, ClienteExperienciaComponent, ClienteHerramientasComponent, PedidosClienteComponent, VinculoEntrenamientoComponent, AgendaSemanalGymComponent],
   styleUrls: ['../mallqui-member.css', '../ui-readable.css', './usuario-productos.css', './usuario-clases.css', './usuario-perfil.css', './usuario-ux-claro.css', './usuario-ux-final.css', './usuario-ux-compacto.css', './usuario-rojo-ux.css', './usuario-paleta-carbon.css', './usuario-entrenamiento-profesional.css', './usuario-experiencia-final.css', './usuario-rutinas-claro.css', './usuario-interiores-premium.css', './usuario-wix-refinado.css', './usuario-wix-flujos.css', './usuario-entrenar-rutinas-clases.css', './usuario-wix-cuenta-avisos.css', './usuario-wix-flujo-premium.css', './usuario-wix-bienestar-rediseno.css', './usuario-mobile-topbar.css', './usuario-identidad-vibrante.css', './usuario-direccion-arte-premium.css'],
   encapsulation: ViewEncapsulation.None,
   template: `
@@ -1446,7 +1448,7 @@ import {
                 <div class="mg-routine-exercises" *ngIf="r.detalles?.length">
                   <div *ngFor="let e of r.detalles; let i=index">
                     <span class="mg-routine-number">{{i+1}}</span>
-                    <div><strong>{{e.ejercicio}}</strong><p>{{e.series || 0}} series · {{e.repeticiones || 0}} repeticiones <span *ngIf="e.peso_recomendado">· {{e.peso_recomendado}} kg</span> · {{e.descanso_segundos || 0}} s de descanso</p></div>
+                    <div><strong>{{e.ejercicio}}</strong><p>{{e.series || 0}} series · {{e.repeticiones || 0}} repeticiones <span *ngIf="e.peso_recomendado">· {{e.peso_recomendado}} kg</span> · {{e.descanso_segundos || 0}} s de descanso</p><small class="mg-fitmove-instruction" *ngIf="e.observaciones">Indicaciones: {{e.observaciones}}</small></div>
                   </div>
                 </div>
                 <p *ngIf="!r.detalles?.length" class="mg-routine-missing">Este plan todavía no tiene ejercicios. Consulta con el entrenador antes de iniciar.</p>
@@ -1478,7 +1480,7 @@ import {
                     <div class="mg-routine-exercises" *ngIf="r.detalles?.length">
                       <div *ngFor="let e of r.detalles; let i=index">
                         <span class="mg-routine-number">{{i+1}}</span>
-                        <div><strong>{{e.ejercicio}}</strong><p>{{e.series || 0}} series · {{e.repeticiones || 0}} repeticiones <span *ngIf="e.peso_recomendado">· {{e.peso_recomendado}} kg</span> · {{e.descanso_segundos || 0}} s de descanso</p></div>
+                        <div><strong>{{e.ejercicio}}</strong><p>{{e.series || 0}} series · {{e.repeticiones || 0}} repeticiones <span *ngIf="e.peso_recomendado">· {{e.peso_recomendado}} kg</span> · {{e.descanso_segundos || 0}} s de descanso</p><small class="mg-fitmove-instruction" *ngIf="e.observaciones">Indicaciones: {{e.observaciones}}</small></div>
                       </div>
                     </div>
                     <p class="mg-archive-hint" *ngIf="!r.detalles?.length">Esta rutina no tiene ejercicios guardados.</p>
@@ -1495,6 +1497,7 @@ import {
               </div>
             </div>
           </section>
+          <app-vinculo-entrenamiento modo="cliente"></app-vinculo-entrenamiento>
         </section>
 
         <section *ngIf="moduloActivo==='clases' && modulosConsultados.has('clases')" class="member-module classes-live-page member-enter-up">
@@ -1511,6 +1514,9 @@ import {
 
 
           </section>
+
+          <app-agenda-semanal-gym modo="cliente" [clases]="clases" [reservas]="reservas"
+            (reservar)="$event.reservado ? abrirModulo('reservas') : abrirCalendarioReserva($event.clase,$event.fecha)"></app-agenda-semanal-gym>
 
           <section class="classes-live-content">
             <header class="classes-live-section-head">
@@ -1602,6 +1608,19 @@ import {
                     <strong>{{horaClaseCorta(c.hora_inicio)}} - {{horaClaseCorta(c.hora_fin)}}</strong>
                   </div>
                 </div>
+
+                <details class="mg-fitmove-class-detail">
+                  <summary>Ver información de la clase y el entrenador</summary>
+                  <div>
+                    <p><b>Clase:</b> {{c.nombre}}</p>
+                    <p><b>Entrenador:</b> {{nombrePersona(c.entrenador) && nombrePersona(c.entrenador)!=='-' ? nombrePersona(c.entrenador) : 'Por asignar'}}</p>
+                    <p *ngIf="c.entrenador?.especialidad"><b>Especialidad:</b> {{c.entrenador.especialidad}}</p>
+                    <p><b>Horario:</b> {{c.dia_semana}} · {{horaClaseCorta(c.hora_inicio)}} – {{horaClaseCorta(c.hora_fin)}}</p>
+                    <p *ngIf="c.cupo_maximo"><b>Cupo máximo por sesión:</b> {{c.cupo_maximo}}</p>
+                    <p *ngIf="c.descripcion">{{c.descripcion}}</p>
+                    <p>Para reservar, selecciona una fecha y confirma la disponibilidad de cupos.</p>
+                  </div>
+                </details>
 
                 <div class="classes-live-card-bottom">
                   <span *ngIf="claseAfinObjetivo(c)">Coincide con tu objetivo: {{enfoqueInicioSeleccionado}}</span>
@@ -2700,6 +2719,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   soloClasesAfinObjetivo=false;
   clasePendienteConfirmacion:any=null;
   claseCalendarioReserva:any=null;
+  fechaPreferidaCalendario='';
   fechasDisponiblesCalendario:Array<{fecha:string;cupos_disponibles:number}>=[];
   fechaElegidaCalendario='';
   cargandoCalendarioReserva=false;
@@ -5155,7 +5175,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
       String(r?.fecha_clase||'').slice(0,10)===proxima) || null;
   }
 
-  abrirCalendarioReserva(c:any):void{
+  abrirCalendarioReserva(c:any,fechaPreferida:string=''):void{
     const id=Number(c?.id_clase||0);
     if(!Number.isInteger(id) || id<1){
       this.error='Esta clase todavía no tiene un horario válido registrado.';
@@ -5168,6 +5188,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     this.claseReservaOrigenFoco=document.activeElement instanceof HTMLElement
       ? document.activeElement : null;
     this.claseCalendarioReserva=c;
+    this.fechaPreferidaCalendario=/^\d{4}-\d{2}-\d{2}$/.test(fechaPreferida)?fechaPreferida:'';
     this.cargarDisponibilidadCalendario();
     setTimeout(()=>{
       if(this.claseCalendarioReserva===c){
@@ -5196,6 +5217,12 @@ export class UsuarioComponent implements OnInit, OnDestroy {
             && String(d.fecha)>=hoy && d.disponible && Number(d.cupos_disponibles)>0)
           .map((d:any)=>({fecha:String(d.fecha),cupos_disponibles:Number(d.cupos_disponibles)}))
           .sort((a,b)=>a.fecha.localeCompare(b.fecha));
+        // Preseleccionar solo una fecha que la API confirme disponible
+        // y que esté cubierta por la membresía.
+        if(this.fechaPreferidaCalendario && this.fechaDentroDeMembresia(this.fechaPreferidaCalendario)
+            && this.fechasDisponiblesCalendario.some(d=>d.fecha===this.fechaPreferidaCalendario)){
+          this.fechaElegidaCalendario=this.fechaPreferidaCalendario;
+        }
         this.cargandoCalendarioReserva=false;
       },
       error:()=>{
