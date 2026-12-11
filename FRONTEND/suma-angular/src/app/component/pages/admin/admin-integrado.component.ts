@@ -16,10 +16,10 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
   selector: 'app-admin-integrado',
   standalone: true,
   imports: [CommonModule, FormsModule, ProductosComponent, AdminComunicacionComponent, AdminClienteFichaComponent, AdminGymSuiteComponent, AdminApplicationsComponent, AdminDashboardToolsComponent],
-  styleUrls: ['../mallqui-admin.css', '../ui-readable.css', './styles/admin-live.css', '../crossfit-final.css', './styles/admin-dashboard-polish.css', './styles/admin-dashboard-premium.css', './styles/admin-mantis-interactions.css', './styles/admin-dashboard-refined.css', './styles/admin-mantis-reference.css', './styles/admin-efsrt-validation.css', './styles/admin-mallqui-original-palette.css', './styles/admin-claridad.css', './styles/admin-efsrt-simplificado.css', './styles/admin-navegacion-clara.css', './styles/admin-usabilidad.css', './styles/admin-ux-claridad-final.css', './styles/admin-auditoria-practica.css', './styles/admin-pasos-faciles.css', './styles/admin-experiencia-amigable.css', './styles/admin-carbon-premium.css', './styles/admin-reservas-claras.css', './styles/admin-ui-product-finish.css', './styles/admin-mobile-topbar.css', './styles/admin-identidad-premium-real.css'],
+  styleUrls: ['../mallqui-admin.css', '../ui-readable.css', './styles/admin-live.css', '../crossfit-final.css', './styles/admin-dashboard-polish.css', './styles/admin-dashboard-premium.css', './styles/admin-mantis-interactions.css', './styles/admin-dashboard-refined.css', './styles/admin-mantis-reference.css', './styles/admin-efsrt-validation.css', './styles/admin-mallqui-original-palette.css', './styles/admin-claridad.css', './styles/admin-efsrt-simplificado.css', './styles/admin-navegacion-clara.css', './styles/admin-usabilidad.css', './styles/admin-ux-claridad-final.css', './styles/admin-auditoria-practica.css', './styles/admin-pasos-faciles.css', './styles/admin-experiencia-amigable.css', './styles/admin-carbon-premium.css', './styles/admin-reservas-claras.css', './styles/admin-ui-product-finish.css', './styles/admin-mobile-topbar.css', './styles/admin-identidad-premium-real.css', './styles/admin-diseno-referencia-vigorlook.css'],
   encapsulation: ViewEncapsulation.None,
   template: `
-  <div class="admin-shell admin-home-redesign mg-admin-studio" [class.admin-sidebar-collapsed]="sidebarCerrado" [class.mg-mantis-collapsed]="sidebarCerrado" [class.mg-mantis-dark]="modoDashboard==='oscuro'" [class.mg-mantis-compact]="densidadDashboard==='compacta'">
+  <div class="admin-shell admin-home-redesign mg-admin-studio mg-admin-vigorlook" [class.admin-sidebar-collapsed]="sidebarCerrado" [class.mg-mantis-collapsed]="sidebarCerrado" [class.mg-mantis-dark]="modoDashboard==='oscuro'" [class.mg-mantis-compact]="densidadDashboard==='compacta'">
     <header class="mg-current-topbar">
       <div class="mg-mantis-identity">
         <button type="button" class="mg-mantis-icon-button mg-mantis-nav-toggle" (click)="toggleSidebar()"
@@ -242,25 +242,22 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
 
       <ng-container *ngIf="seccion==='dashboard'">
         <section class="mg-dashboard mg-efsrt-dashboard" aria-label="Panel de control de Mallqui Gym">
-          <header class="mg-efsrt-hero">
+
+          <header class="mg-efsrt-hero mg-vigor-welcome">
             <img class="mg-admin-hero-photo" src="/assets/mallqui/mallqui-referencia-gym-equipos-4k.webp"
                  alt="" aria-hidden="true" fetchpriority="high" decoding="async">
-            <div>
-              <span class="mg-efsrt-eyebrow">MALLQUI GYM · CENTRO DE ADMINISTRACIÓN</span>
-              <h2>Tu gimnasio,<br><span>bajo control.</span></h2>
-              <p>Organiza tus socios, membresías, reservas y ventas desde un solo lugar. Cada opción te lleva directamente a la tarea que necesitas realizar.</p>
-              <div class="mg-admin-hero-ctas" aria-label="Acciones importantes del gimnasio">
-                <button type="button" class="mg-admin-cta-main" (click)="abrirNuevoSocioDesdeDashboard()">Registrar socio <span aria-hidden="true">→</span></button>
-                <button type="button" class="mg-admin-cta-alt" (click)="cambiarSegcion('reservas')">Ver reservas <span aria-hidden="true">↗</span></button>
-              </div>
+            <div class="mg-vigor-welcome-copy">
+              <span class="mg-efsrt-eyebrow">MALLQUI GYM · ADMINISTRACIÓN</span>
+              <h2>Buenos días, administrador</h2>
+              <p>{{fechaDashboard}} · Gestión de socios, membresías y reservas del gimnasio.</p>
             </div>
-            <div class="mg-efsrt-hero-aside" *ngIf="sistemaSincronizado">
-              <span class="mg-efsrt-connection">● Sistema conectado</span>
-              <div class="mg-admin-hero-stat" *ngIf="fuenteKpiDisponible('socios')">
-                <small>SOCIOS ACTIVOS</small>
-                <strong>{{dashboard?.clientes?.activos ?? clientesActivos ?? 0}}</strong>
-                <span>Registro actualizado de tu gimnasio</span>
-              </div>
+            <div class="mg-admin-hero-ctas" aria-label="Acciones principales">
+              <button type="button" class="mg-admin-cta-main" (click)="abrirNuevoSocioDesdeDashboard()">
+                <span aria-hidden="true">＋</span> Nuevo socio
+              </button>
+              <button type="button" class="mg-admin-cta-alt" (click)="cambiarSegcion('pagos')">
+                <span aria-hidden="true">▣</span> Ver pagos
+              </button>
             </div>
           </header>
 
@@ -310,6 +307,73 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
           </section>
 
 
+
+          <section class="mg-efsrt-kpis" aria-label="Indicadores obtenidos de MySQL">
+            <article>
+              <span>Socios activos</span>
+              <strong>{{fuenteKpiDisponible('socios') ? (dashboard?.clientes?.activos ?? clientesActivos ?? 0) : '—'}}</strong>
+              <small>{{dashboardCargando ? 'Cargando información...' : (fuenteKpiDisponible('socios') ? 'Miembros registrados' : 'Datos de socios no disponibles')}}</small>
+            </article>
+            <article>
+              <span>Reservas de hoy</span>
+              <strong>{{fuenteKpiDisponible('reservas') ? (dashboard?.reservas?.hoy ?? reservasHoyDashboard().length) : '—'}}</strong>
+              <small>{{dashboardCargando ? 'Cargando información...' : (fuenteKpiDisponible('reservas') ? 'Sesiones programadas' : 'Falta habilitar las reservas en MySQL')}}</small>
+            </article>
+            <article>
+              <span>Membresías por vencer</span>
+              <strong>{{dashboardCargando ? '—' : (dashboard?.membresias ? totalMembresiasPorVencerDashboard : '—')}}</strong>
+              <small>{{dashboardCargando ? 'Cargando información...' : (dashboard?.membresias ? 'Próximos 7 días' : 'Información no disponible')}}</small>
+            </article>
+            <article>
+              <span>Ingresos del mes</span>
+              <strong>{{fuenteKpiDisponible('ingresos') ? 'S/ ' + ((dashboard?.ingresos?.total_mes ?? 0) | number:'1.2-2') : '—'}}</strong>
+              <small>{{dashboardCargando ? 'Cargando información...' : (fuenteKpiDisponible('ingresos') ? 'Pagos y ventas' : 'Faltan tablas de pagos y ventas')}}</small>
+            </article>
+          </section>
+
+          <section class="mg-vigor-operations" aria-label="Reservas y renovaciones">
+            <article class="mg-vigor-panel mg-vigor-reservations">
+              <header class="mg-vigor-panel-heading">
+                <div><span>AGENDA</span><h3>Reservas de hoy</h3></div>
+                <button type="button" (click)="cambiarSegcion('reservas')">Ver todas →</button>
+              </header>
+              <div class="mg-vigor-bookings" *ngIf="reservasHoyDashboard().length; else mgVigorNoReservations">
+                <div class="mg-vigor-booking" *ngFor="let reserva of reservasHoyDashboard().slice(0,4)">
+                  <strong>{{reserva.clase?.hora_inicio || '—'}}</strong>
+                  <div><b>{{reserva.clase?.nombre || 'Clase reservada'}}</b><small>{{nombreCliente(reserva.cliente) || 'Socio registrado'}}</small></div>
+                  <span>Registrada</span>
+                </div>
+              </div>
+              <ng-template #mgVigorNoReservations>
+                <div class="mg-vigor-empty">No hay reservas registradas para hoy.</div>
+              </ng-template>
+              <button type="button" class="mg-vigor-footer-action" (click)="cambiarSegcion('clases')">Consultar horarios y clases →</button>
+            </article>
+            <article class="mg-vigor-panel mg-vigor-renewals">
+              <header class="mg-vigor-panel-heading">
+                <div><span>SEGUIMIENTO</span><h3>Renovaciones pendientes</h3></div>
+                <button type="button" (click)="cambiarSegcion('renovaciones')">Ver socios →</button>
+              </header>
+              <div class="mg-vigor-renewal-summary">
+                <div><strong>{{dashboardCargando ? '—' : (dashboard?.membresias ? totalMembresiasPorVencerDashboard : '—')}}</strong><small>Membresías próximas a vencer</small></div>
+                <span class="mg-vigor-due-pill" *ngIf="totalMembresiasPorVencerDashboard>0">Requieren atención</span>
+              </div>
+              <div class="mg-vigor-renewal-rows" *ngIf="membresiasPorVencerDashboard.length">
+                <div *ngFor="let registro of membresiasPorVencerDashboard.slice(0,2)">
+                  <b>{{nombreCliente(registro.cliente)}}</b>
+                  <span>Vence: {{registro.fecha_fin || 'Sin fecha'}}</span>
+                </div>
+              </div>
+              <div class="mg-vigor-empty" *ngIf="!dashboardCargando && dashboard?.membresias && totalMembresiasPorVencerDashboard===0">
+                No hay membresías próximas a vencer.
+              </div>
+              <div class="mg-vigor-pending-payments">
+                <div><small>PAGOS PENDIENTES</small><strong>{{dashboard?.membresias?.pagos_pendientes ?? '—'}}</strong></div>
+                <button type="button" (click)="cambiarSegcion('pagos')">Revisar pagos →</button>
+              </div>
+            </article>
+          </section>
+
           <section class="mg-first-steps mg-home-shortcuts" aria-label="Accesos rápidos">
             <div class="mg-first-steps-heading">
               <h3>Accesos rápidos</h3>
@@ -337,28 +401,6 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
             </div>
           </section>
 
-          <section class="mg-efsrt-kpis" aria-label="Indicadores obtenidos de MySQL">
-            <article>
-              <span>Socios activos</span>
-              <strong>{{fuenteKpiDisponible('socios') ? (dashboard?.clientes?.activos ?? clientesActivos ?? 0) : '—'}}</strong>
-              <small>{{dashboardCargando ? 'Cargando información...' : (fuenteKpiDisponible('socios') ? 'Miembros registrados' : 'Datos de socios no disponibles')}}</small>
-            </article>
-            <article>
-              <span>Reservas de hoy</span>
-              <strong>{{fuenteKpiDisponible('reservas') ? (dashboard?.reservas?.hoy ?? reservasHoyDashboard().length) : '—'}}</strong>
-              <small>{{dashboardCargando ? 'Cargando información...' : (fuenteKpiDisponible('reservas') ? 'Sesiones programadas' : 'Falta habilitar las reservas en MySQL')}}</small>
-            </article>
-            <article>
-              <span>Asistencias de hoy</span>
-              <strong>{{fuenteKpiDisponible('asistencias') ? (dashboard?.asistencias?.hoy ?? 0) : '—'}}</strong>
-              <small>{{dashboardCargando ? 'Cargando información...' : (fuenteKpiDisponible('asistencias') ? 'Ingresos al gimnasio' : 'Falta habilitar la asistencia en MySQL')}}</small>
-            </article>
-            <article>
-              <span>Ingresos del mes</span>
-              <strong>{{fuenteKpiDisponible('ingresos') ? 'S/ ' + ((dashboard?.ingresos?.total_mes ?? 0) | number:'1.2-2') : '—'}}</strong>
-              <small>{{dashboardCargando ? 'Cargando información...' : (fuenteKpiDisponible('ingresos') ? 'Pagos y ventas' : 'Faltan tablas de pagos y ventas')}}</small>
-            </article>
-          </section>
 
           <section class="mg-efsrt-optional mg-efsrt-charts-first">
             <section class="mg-premium-analytics" aria-label="Gráficos de actividad e ingresos">
