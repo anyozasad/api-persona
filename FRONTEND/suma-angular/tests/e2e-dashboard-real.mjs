@@ -826,9 +826,9 @@ try {
 
   await paso('Ventas y caja conserva Historial y Gastos sin botones repetidos',async()=>{
     await page.goto(base+'/admin',{waitUntil:'domcontentloaded'});
-    const menu=page.locator('.mg-focus-sidebar');
-    assert.equal(await menu.getByText('Otras funciones',{exact:true}).count(),0);
-    await menu.getByRole('button',{name:'Ventas y caja',exact:true}).click();
+    // Las áreas heredadas se conservan bajo Perfil > Otras funciones.
+    await abrirModuloMallqui('Vender');
+    await page.waitForURL(url=>url.searchParams.get('modulo')==='ventas',{timeout:15000});
     const tabs=page.locator('.mg-focus-task-tabs');
     assert.equal(await tabs.getByRole('button',{name:'Historial',exact:true}).count(),1);
     assert.equal(await tabs.getByRole('button',{name:'Gastos',exact:true}).count(),1);
