@@ -531,14 +531,14 @@
           <article><small>Rutinas activas</small><strong>{{rutinasActivas}}</strong></article>
         </div>
         <div class="gd-coach-notices-list">
-          <article *ngFor="let c of sociosConSolicitud">
+          <article *ngFor="let c of gdSolicitudesPendientesEntrenador">
             <div><strong>{{nombre(c)}}</strong>
               <p>{{c.solicitud_rutina?.asunto || 'Solicitud de rutina'}}</p>
               <small>Socio #{{c.id_cliente}} · Pendiente</small>
             </div>
             <button type="button" [disabled]="gestionRutinasBloqueada" (click)="prepararRutinaSocio(c)">Atender solicitud</button>
           </article>
-          <div *ngIf="!sociosConSolicitud.length" class="gd-coach-special-empty">
+          <div *ngIf="!gdSolicitudesPendientesEntrenador.length" class="gd-coach-special-empty">
             <h3>No hay solicitudes pendientes</h3><p>Las nuevas solicitudes de rutina aparecerán aquí.</p>
             <button type="button" (click)="cambiar('clientes')">Ver mis socios</button>
           </div>
