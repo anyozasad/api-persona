@@ -174,6 +174,12 @@ class VinculoEntrenamientoController extends Controller
             'peso_real' => 'nullable|numeric|min:0|max:1000',
             'observaciones' => 'nullable|string|max:500',
         ]);
+        if ($datos['estado'] === 'Completado'
+            && ((int) $datos['series_realizadas'] < 1 || (int) $datos['repeticiones_realizadas'] < 1)) {
+            throw ValidationException::withMessages([
+                'series_realizadas' => 'Para marcar un ejercicio completado, indica al menos una serie y una repetición.',
+            ]);
+        }
         $idEntrenador = (int) $entrenador->id_entrenador;
 
         $rutina = Rutina::where('id_rutina', $datos['id_rutina'])
