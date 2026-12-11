@@ -94,7 +94,7 @@ export class VinculoEntrenamientoComponent implements OnInit, OnChanges {
     return (this.rutinas || []).filter(r => Number(r?.id_cliente) === this.idCliente && r?.estado === 'Activo');
   }
   get ejercicios(): any[] {
-    const rutina = this.rutinasDelSocio.find(r => Number(r.id_rutina) === this.idRutina);
+    const rutina = this.rutinasDelSocio.find(r => Number(r.id_rutina) === Number(this.idRutina));
     return Array.isArray(rutina?.detalles) ? rutina.detalles : [];
   }
   private seleccionarClienteInicial(): void {
@@ -103,7 +103,7 @@ export class VinculoEntrenamientoComponent implements OnInit, OnChanges {
     this.cambioSocio();
   }
   cambioSocio(): void {
-    this.idRutina = this.rutinasDelSocio[0]?.id_rutina || 0;
+    this.idRutina = Number(this.rutinasDelSocio[0]?.id_rutina || 0);
     this.cambioRutina();
     this.cargarEntrenador();
   }
