@@ -1043,6 +1043,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
 
       <ng-container *ngIf="seccion==='clientes'">
         <section class="clients-v3-shell" *ngIf="!clienteFormularioAbierto">
+          <article class="clients-v3-card gd-members-directory">
           <div class="gd-members-toolbar" role="search" aria-label="Buscar y filtrar socios">
             <label class="gd-members-search">
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
