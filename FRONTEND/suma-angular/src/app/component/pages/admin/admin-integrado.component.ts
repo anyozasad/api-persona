@@ -2496,6 +2496,10 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
               </label>
               <button type="button" *ngIf="reservasBusqueda" class="mg-membership-search-clear"
                 (click)="reservasBusqueda=''" aria-label="Limpiar búsqueda de reservas">Limpiar</button>
+              <button type="button" *ngIf="reservasSocioId" class="mg-membership-search-clear"
+                (click)="reservasSocioId=null;reservasSocioNombre=''" aria-label="Quitar filtro de socio">
+                Socio: {{reservasSocioNombre}} ×
+              </button>
               <span class="mg-membership-search-count" role="status" aria-live="polite">
                 {{reservasFiltradas.length}} de {{reservas.length}} reservas
               </span>
@@ -2532,7 +2536,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
                   <tr *ngIf="reservas.length && !reservasFiltradas.length">
                     <td colspan="5" class="mg-membership-search-empty">
                       No se encontraron reservas con ese criterio.
-                      <button type="button" (click)="reservasBusqueda=''">Ver todas</button>
+                      <button type="button" (click)="reservasBusqueda='';reservasSocioId=null;reservasSocioNombre=''">Ver todas</button>
                     </td>
                   </tr>
                 </tbody>
@@ -3758,6 +3762,8 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   rutinas: any[] = [];
   reservas: any[] = [];
   reservasBusqueda = '';
+  reservasSocioId: number | null = null;
+  reservasSocioNombre = '';
   menuReservaActual: any | null = null;
   menuReservaTipo: 'asistencia' | 'mas' | null = null;
   menuReservaDecision: 'Asistio' | 'NoAsistio' | 'Cancelar' | null = null;
@@ -3812,8 +3818,11 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   /** Filtra únicamente reservas consultadas; no altera estados, pagos ni operaciones. */
   get reservasFiltradas(): any[] {
     const termino = this.textoBusqueda(this.reservasBusqueda);
-    if (!termino) return this.reservas;
-    return this.reservas.filter((reserva: any) => {
+    const delSocio=this.reservasSocioId
+      ? this.reservas.filter((reserva:any)=>Number(reserva?.id_cliente||reserva?.cliente?.id_cliente)===this.reservasSocioId)
+      : this.reservas;
+    if (!termino) return delSocio;
+    return delSocio.filter((reserva: any) => {
       const fechaIso = String(reserva?.fecha_clase ?? '').split('T')[0];
       const fechaPartes = /^(\d{4})-(\d{2})-(\d{2})$/.exec(fechaIso);
       const fechaMostrada = fechaPartes
@@ -7159,7 +7168,9 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     if(!id) { this.error='No se pudo identificar al socio seleccionado.'; return; }
     this.clienteMenuAbiertoId=null;
     this.cambiarSegcion('reservas');
-    this.reservasBusqueda=String(id);
+    this.reservasSocioId=id;
+    this.reservasSocioNombre=this.nombreCliente(c);
+    this.reservasBusqueda='';
   }
 
   editarCliente(c:any){
