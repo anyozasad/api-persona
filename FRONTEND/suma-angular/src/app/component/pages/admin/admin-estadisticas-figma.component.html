@@ -37,7 +37,7 @@
           </g>
           <line x1="72" y1="38" x2="72" y2="278" stroke="#bdc1c9" stroke-width="1"/>
           <line x1="72" y1="278" x2="600" y2="278" stroke="#bdc1c9" stroke-width="1"/>
-          <g class="fs-bar-hit" *ngFor="let b of barrasCrecimiento; let i=index"
+          <g class="fs-bar-hit" *ngFor="let b of barrasCrecimiento; let i=index; trackBy: porIndice"
              tabindex="0" role="button"
              [attr.aria-label]="b.mes + ': ' + b.total + ' usuarios nuevos'"
              (mouseenter)="seleccionarBarra(i)" (mouseleave)="seleccionarBarra(null)"
@@ -71,7 +71,7 @@
                [attr.aria-label]="donutDescripcion">
             <circle *ngIf="!arcosMembresias.length" cx="120" cy="120" r="82"
                     stroke="#e7e9ed" stroke-width="44" fill="none"/>
-            <g *ngFor="let arco of arcosMembresias; let i=index"
+            <g *ngFor="let arco of arcosMembresias; let i=index; trackBy: porIndice"
                class="fs-slice-hit" tabindex="0" role="button"
                [attr.aria-label]="arco.nombre + ': ' + arco.total + ' socios, ' + (arco.porcentaje | number:'1.0-0') + '%'"
                (mouseenter)="seleccionarSector(i)" (mouseleave)="seleccionarSector(null)"
@@ -98,7 +98,7 @@
       </div>
       <div class="fs-legend" *ngIf="sectores.length">
         <button type="button" class="fs-legend-item"
-                *ngFor="let s of sectores; let i=index"
+                *ngFor="let s of sectores; let i=index; trackBy: porIndice"
                 [class.fs-legend-active]="sectorActivo===i"
                 (mouseenter)="seleccionarSector(i)" (mouseleave)="seleccionarSector(null)"
                 (focus)="seleccionarSector(i)" (blur)="seleccionarSector(null)"
@@ -132,7 +132,7 @@
               [attr.stroke-width]="actividadConDatos ? 2.7 : 1.6"
               [attr.opacity]="actividadConDatos ? 1 : 0.6"
               stroke-linejoin="round" stroke-linecap="round"/>
-        <g class="fs-hour-hit" *ngFor="let p of puntosHoras; let i=index"
+        <g class="fs-hour-hit" *ngFor="let p of puntosHoras; let i=index; trackBy: porIndice"
            tabindex="0" role="button"
            [attr.aria-label]="p.hora + ': ' + p.total + ' asistencias'"
            (mouseenter)="seleccionarHora(i)" (mouseleave)="seleccionarHora(null)"
