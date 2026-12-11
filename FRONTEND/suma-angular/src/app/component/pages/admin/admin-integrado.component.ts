@@ -69,7 +69,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
             <circle cx="12" cy="8" r="3.3"/><path d="M5 20v-1.5a7 7 0 0 1 14 0V20"/>
           </svg>
-          <span class="gd-account-label">{{gdNombreCuenta}}</span>
+          <span class="gd-profile-fullname">{{gdNombreCuenta}}</span>
           <span class="gd-account-chevron" aria-hidden="true">⌄</span>
         </button>
         <button type="button" class="mg-mantis-icon-button mg-mantis-exit-button"
@@ -2757,7 +2757,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
           <nav class="gd-config-tabs" role="tablist" aria-label="Configuración del gimnasio">
             <button type="button" role="tab" *ngFor="let tab of gdConfigTabs"
               [class.active]="gdConfigTab===tab.id" [attr.aria-selected]="gdConfigTab===tab.id"
-              (click)="gdConfigTab=tab.id">{{tab.nombre}}</button>
+              (click)="gdSeleccionarConfigTab(tab.id)">{{tab.nombre}}</button>
           </nav>
           <div class="config-hero">
             <div>
@@ -2878,26 +2878,47 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
               <button type="button" class="gd-config-save-button" (click)="guardarConfiguracion()" [disabled]="configGuardando || !configDisponible">▣ {{configGuardando ? 'Guardando...' : 'Guardar Cambios'}}</button>
             </article>
 
-            <article class="config-card">
-              <div class="config-card-head simple">
-                <div><span>02</span><div><h3>Horario de atención</h3><p>Horario general y excepciones de cada día, guardados en MySQL.</p></div></div>
+            <article class="config-card gd-hours-card">
+              <div class="gd-settings-heading">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>
+                <h3>Horarios de Funcionamiento</h3>
               </div>
-              <div class="config-time-grid">
-                <label>Primera apertura habitual<input type="time" [(ngModel)]="configuracionForm.hora_apertura" name="cfg_apertura" required></label>
-                <label>Último cierre habitual<input type="time" [(ngModel)]="configuracionForm.hora_cierre" name="cfg_cierre" required></label>
+              <div class="gd-hours-grid">
+                <fieldset class="gd-hours-period">
+                  <legend>Lunes a Viernes</legend>
+                  <div class="gd-hours-fields">
+                    <label><span>Desde</span><input type="time" [(ngModel)]="configuracionForm.hora_apertura" name="cfg_apertura" [disabled]="!configDisponible" required></label>
+                    <span aria-hidden="true">–</span>
+                    <label><span>Hasta</span><input type="time" [(ngModel)]="configuracionForm.hora_cierre" name="cfg_cierre" [disabled]="!configDisponible" required></label>
+                  </div>
+                </fieldset>
+                <fieldset class="gd-hours-period">
+                  <legend>Sábados y Domingos</legend>
+                  <div class="gd-hours-fields">
+                    <label><span>Desde</span><input type="time" [(ngModel)]="gdFinSemanaInicio" name="cfg_finde_inicio" [disabled]="!configDisponible" aria-label="Horario común del fin de semana, inicio"></label>
+                    <span aria-hidden="true">–</span>
+                    <label><span>Hasta</span><input type="time" [(ngModel)]="gdFinSemanaCierre" name="cfg_finde_cierre" [disabled]="!configDisponible" aria-label="Horario común del fin de semana, cierre"></label>
+                  </div>
+                </fieldset>
               </div>
-              <div class="config-days">
-                <button type="button" *ngFor="let dia of diasSemana"
-                  [class.active]="configuracionForm.dias_atencion?.includes(dia)"
-                  (click)="toggleDiaConfiguracion(dia)" [attr.aria-pressed]="configuracionForm.dias_atencion?.includes(dia)">
-                  {{dia.substring(0,3)}}
-                </button>
-              </div>
-              <p class="config-schedule-help">Selecciona los días de atención. Indica abajo descansos, horario del sábado y domingo u otros cambios: este detalle se muestra en el portal del cliente.</p>
-              <label class="config-schedule-detail">Horario detallado por día y descansos
-                <textarea [(ngModel)]="configuracionForm.horario_detalle" name="cfg_horario_detalle" rows="5" placeholder="Ej. Lunes a viernes 6:00-12:00 y 14:00-21:30; sábado 6:00-12:00..."></textarea>
-              </label>
+              <details class="gd-hours-extras">
+                <summary>Horario por día, descansos y excepciones</summary>
+                <p>Si sábado y domingo tienen horarios diferentes, consérvalos aquí. El horario común de fin de semana es opcional.</p>
+                <div class="config-days">
+                  <button type="button" *ngFor="let dia of diasSemana"
+                    [class.active]="configuracionForm.dias_atencion?.includes(dia)"
+                    (click)="toggleDiaConfiguracion(dia)" [attr.aria-pressed]="configuracionForm.dias_atencion?.includes(dia)">
+                    {{dia.substring(0,3)}}
+                  </button>
+                </div>
+                <label class="config-schedule-detail">Horario detallado y descansos
+                  <textarea [(ngModel)]="configuracionForm.horario_detalle" name="cfg_horario_detalle" rows="5" [disabled]="!configDisponible"></textarea>
+                </label>
+              </details>
             </article>
+          </div>
+
+          <div class="config-secondary-grid"            </article>
           </div>
 
           <div class="config-secondary-grid" *ngIf="gdConfigTab==='avanzado' || gdConfigTab==='notificaciones'">
@@ -2913,34 +2934,97 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
               </div>
             </article>
 
-            <article class="config-card" *ngIf="gdConfigTab==='notificaciones'">
-              <div class="config-card-head simple">
-                <div><span>04</span><div><h3>Notificaciones internas</h3><p>Preferencias guardadas para los módulos de avisos del gimnasio.</p></div></div>
+            <article class="config-card gd-settings-card" *ngIf="gdConfigTab==='notificaciones'">
+              <div class="gd-settings-heading">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+                <h3>Preferencias de Notificaciones</h3>
               </div>
-              <div class="config-switches">
-                <label><div><b>Membresías por vencer</b><small>Mostrar alertas antes del vencimiento.</small></div><input type="checkbox" [(ngModel)]="configuracionForm.notificar_vencimientos" name="cfg_not_venc"><i></i></label>
-                <label><div><b>Stock bajo</b><small>Avisar cuando un producto llegue al mínimo.</small></div><input type="checkbox" [(ngModel)]="configuracionForm.notificar_stock_bajo" name="cfg_not_stock"><i></i></label>
-                <label><div><b>Compras de membresía</b><small>Las compras del portal se registran automáticamente y quedan en el historial.</small></div><input type="checkbox" [(ngModel)]="configuracionForm.notificar_pagos_pendientes" name="cfg_not_pagos"><i></i></label>
+              <div class="gd-settings-group">
+                <h4>Canales de Notificación</h4>
+                <label class="gd-settings-row gd-settings-unavailable">
+                  <span><b>Notificaciones por Email</b><small>Recibir notificaciones importantes por correo</small></span>
+                  <input type="checkbox" disabled aria-label="Correo externo no configurado"><i></i>
+                </label>
+                <label class="gd-settings-row gd-settings-unavailable">
+                  <span><b>Notificaciones SMS</b><small>Recibir alertas críticas por mensaje de texto</small></span>
+                  <input type="checkbox" disabled aria-label="SMS no configurado"><i></i>
+                </label>
+                <label class="gd-settings-row gd-settings-unavailable">
+                  <span><b>Notificaciones Push</b><small>Alertas en tiempo real desde la aplicación</small></span>
+                  <input type="checkbox" disabled aria-label="Push externo no configurado"><i></i>
+                </label>
+                <p class="gd-settings-footnote">Los canales externos no están configurados; activarlos aquí no enviaría mensajes. Los avisos internos sí se guardan en MySQL.</p>
               </div>
+              <div class="gd-settings-group gd-settings-group-bordered">
+                <h4>Tipos de Notificación</h4>
+                <label class="gd-settings-row">
+                  <span><b>Recordatorios de Membresía</b><small>Avisos de vencimiento y renovación</small></span>
+                  <input type="checkbox" [(ngModel)]="configuracionForm.notificar_vencimientos" name="cfg_not_venc" [disabled]="!configDisponible"><i></i>
+                </label>
+                <label class="gd-settings-row gd-settings-unavailable">
+                  <span><b>Recordatorios de Clases</b><small>Requiere configurar el envío automático de clases</small></span>
+                  <input type="checkbox" disabled aria-label="Avisos automáticos de clases no configurados"><i></i>
+                </label>
+                <label class="gd-settings-row">
+                  <span><b>Alertas de Pago</b><small>Avisos internos sobre compras de membresía</small></span>
+                  <input type="checkbox" [(ngModel)]="configuracionForm.notificar_pagos_pendientes" name="cfg_not_pagos" [disabled]="!configDisponible"><i></i>
+                </label>
+                <label class="gd-settings-row">
+                  <span><b>Stock bajo</b><small>Alertar al personal cuando falten productos</small></span>
+                  <input type="checkbox" [(ngModel)]="configuracionForm.notificar_stock_bajo" name="cfg_not_stock" [disabled]="!configDisponible"><i></i>
+                </label>
+              </div>
+              <button class="gd-config-save-button" type="button" [disabled]="!configDisponible || configGuardando" (click)="guardarConfiguracion()">
+                {{configGuardando?'Guardando...':'Guardar Cambios'}}
+              </button>
             </article>
           </div>
 
+          <div class="config-secondary-grid"            </article>
+          </div>
+
           <div class="config-secondary-grid" *ngIf="gdConfigTab==='seguridad' || gdConfigTab==='avanzado'">
-            <article class="config-card" *ngIf="gdConfigTab==='seguridad'">
-              <div class="config-card-head simple">
-                <div><span>05</span><div><h3>Seguridad del administrador</h3><p>Cambia tu contraseña sin salir del panel.</p></div></div>
+            <article class="config-card gd-settings-card" *ngIf="gdConfigTab==='seguridad'">
+              <div class="gd-settings-heading">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2 4 5v6c0 5.1 3.1 8.6 8 11 4.9-2.4 8-5.9 8-11V5z"/></svg>
+                <h3>Configuración de Seguridad</h3>
               </div>
-              <div class="config-password">
-                <label>Contraseña actual<input type="password" [(ngModel)]="configPassword.actual" name="cfg_pass_actual" autocomplete="current-password"></label>
-                <label>Nueva contraseña<input type="password" [(ngModel)]="configPassword.nueva" name="cfg_pass_nueva" autocomplete="new-password"></label>
-                <label>Confirmar nueva<input type="password" [(ngModel)]="configPassword.confirmacion" name="cfg_pass_confirmar" autocomplete="new-password"></label>
-                <button type="button" class="config-secondary-button" (click)="cambiarContrasenaConfiguracion()">Actualizar contraseña</button>
+              <div class="gd-settings-group">
+                <label class="gd-settings-row gd-settings-unavailable">
+                  <span><b>Autenticación de Dos Factores</b><small>Añade una capa extra de seguridad a tu cuenta (aún no configurada)</small></span>
+                  <input type="checkbox" disabled aria-label="Doble factor no implementado"><i></i>
+                </label>
+                <label class="gd-settings-select">Tiempo de Sesión (minutos)
+                  <select disabled aria-label="Tiempo de sesión determinado por la configuración del servidor">
+                    <option>Configurado por el servidor</option>
+                  </select>
+                </label>
+                <label class="gd-settings-select">Política de Contraseñas
+                  <select disabled aria-label="Política mínima actualmente verificada">
+                    <option>Mínimo 8 caracteres</option>
+                  </select>
+                </label>
+                <label class="gd-settings-row gd-settings-unavailable">
+                  <span><b>Acceso API</b><small>Protegido por autenticación y permisos de Laravel</small></span>
+                  <input type="checkbox" checked disabled aria-label="API con acceso protegido por la sesión"><i></i>
+                </label>
               </div>
-              <div class="config-action-grid" aria-label="Accesos de seguridad administrativa">
+              <details class="gd-security-password">
+                <summary>Cambiar mi contraseña</summary>
+                <div class="config-password">
+                  <label>Contraseña actual<input type="password" [(ngModel)]="configPassword.actual" name="cfg_pass_actual" autocomplete="current-password"></label>
+                  <label>Nueva contraseña<input type="password" [(ngModel)]="configPassword.nueva" name="cfg_pass_nueva" autocomplete="new-password"></label>
+                  <label>Confirmar nueva<input type="password" [(ngModel)]="configPassword.confirmacion" name="cfg_pass_confirmar" autocomplete="new-password"></label>
+                  <button type="button" class="config-secondary-button" (click)="cambiarContrasenaConfiguracion()">Actualizar contraseña</button>
+                </div>
+              </details>
+              <div class="gd-config-invoice-links gd-security-links">
                 <button type="button" (click)="cambiarSegcion('usuarios')">Usuarios y permisos</button>
                 <button type="button" (click)="cambiarSegcion('auditoria')">Historial de actividad</button>
               </div>
             </article>
+
+            <article class="config-card" *ngIf="gdConfigTab==='avanzado'">            </article>
 
             <article class="config-card" *ngIf="gdConfigTab==='avanzado'">
               <div class="config-card-head simple">
