@@ -16,7 +16,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
   selector: 'app-admin-integrado',
   standalone: true,
   imports: [CommonModule, FormsModule, ProductosComponent, AdminComunicacionComponent, AdminClienteFichaComponent, AdminGymSuiteComponent, AdminApplicationsComponent, AdminDashboardToolsComponent],
-  styleUrls: ['../mallqui-admin.css', '../ui-readable.css', './styles/admin-live.css', '../crossfit-final.css', './styles/admin-dashboard-polish.css', './styles/admin-dashboard-premium.css', './styles/admin-mantis-interactions.css', './styles/admin-dashboard-refined.css', './styles/admin-mantis-reference.css', './styles/admin-efsrt-validation.css', './styles/admin-mallqui-original-palette.css', './styles/admin-claridad.css', './styles/admin-efsrt-simplificado.css', './styles/admin-navegacion-clara.css', './styles/admin-usabilidad.css', './styles/admin-ux-claridad-final.css', './styles/admin-auditoria-practica.css', './styles/admin-pasos-faciles.css', './styles/admin-experiencia-amigable.css', './styles/admin-carbon-premium.css', './styles/admin-reservas-claras.css', './styles/admin-ui-product-finish.css', './styles/admin-mobile-topbar.css', './styles/admin-identidad-premium-real.css', './styles/admin-diseno-referencia-vigorlook.css', './styles/admin-vigorlook-sistema-unificado.css', './styles/admin-navegacion-interior-editorial.css', './styles/admin-menu-logout-premium-final.css', './styles/admin-notificaciones-vigorlook-premium.css', './styles/admin-cinco-modulos-refinados.css', './styles/admin-gymdash-figma-2026.css', './styles/admin-gymdash-layout-final.css', './styles/admin-gymdash-fidelidad-final.css', './styles/admin-gymdash-captura-exacta.css', './styles/admin-gymdash-usuarios-cards.css', './styles/admin-gymdash-menu-botones.css'],
+  styleUrls: ['../mallqui-admin.css', '../ui-readable.css', './styles/admin-live.css', '../crossfit-final.css', './styles/admin-dashboard-polish.css', './styles/admin-dashboard-premium.css', './styles/admin-mantis-interactions.css', './styles/admin-dashboard-refined.css', './styles/admin-mantis-reference.css', './styles/admin-efsrt-validation.css', './styles/admin-mallqui-original-palette.css', './styles/admin-claridad.css', './styles/admin-efsrt-simplificado.css', './styles/admin-navegacion-clara.css', './styles/admin-usabilidad.css', './styles/admin-ux-claridad-final.css', './styles/admin-auditoria-practica.css', './styles/admin-pasos-faciles.css', './styles/admin-experiencia-amigable.css', './styles/admin-carbon-premium.css', './styles/admin-reservas-claras.css', './styles/admin-ui-product-finish.css', './styles/admin-mobile-topbar.css', './styles/admin-identidad-premium-real.css', './styles/admin-diseno-referencia-vigorlook.css', './styles/admin-vigorlook-sistema-unificado.css', './styles/admin-navegacion-interior-editorial.css', './styles/admin-menu-logout-premium-final.css', './styles/admin-notificaciones-vigorlook-premium.css', './styles/admin-cinco-modulos-refinados.css', './styles/admin-gymdash-figma-2026.css', './styles/admin-gymdash-layout-final.css', './styles/admin-gymdash-fidelidad-final.css', './styles/admin-gymdash-captura-exacta.css', './styles/admin-gymdash-usuarios-cards.css', './styles/admin-gymdash-menu-botones.css', './styles/admin-gymdash-config-fiel.css'],
   encapsulation: ViewEncapsulation.None,
   template: `
   <div id="mallqui-gymdash-reference" class="admin-shell admin-home-redesign mg-admin-studio mg-admin-vigorlook" [class.admin-sidebar-collapsed]="sidebarCerrado" [class.mg-mantis-collapsed]="sidebarCerrado" [class.mg-mantis-dark]="modoDashboard==='oscuro'" [class.mg-mantis-compact]="densidadDashboard==='compacta'" [class.mg-gymdash-home]="seccion==='dashboard'" [class.gd-members-screen]="seccion==='clientes'" [class.gd-figma-primary]="gdVistaFigmaPrincipal">
@@ -65,11 +65,11 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
         <button type="button" class="mg-mantis-profile-button"
           (click)="alternarPerfilMantis()" [attr.aria-expanded]="perfilAbiertoMantis"
           aria-label="Opciones de mi cuenta" title="Opciones de mi cuenta">
-          <span class="gd-user-avatar" aria-hidden="true">{{(auth.usuario?.nombre_usuario || 'MG').slice(0,2).toUpperCase()}}</span>
+          <span class="gd-user-avatar" aria-hidden="true">{{gdInicialesCuenta}}</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
             <circle cx="12" cy="8" r="3.3"/><path d="M5 20v-1.5a7 7 0 0 1 14 0V20"/>
           </svg>
-          <span class="gd-account-label">{{auth.usuario?.nombre_usuario || 'Administrador'}}</span>
+          <span class="gd-account-label">{{gdNombreCuenta}}</span>
           <span class="gd-account-chevron" aria-hidden="true">⌄</span>
         </button>
         <button type="button" class="mg-mantis-icon-button mg-mantis-exit-button"
@@ -2753,7 +2753,12 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
       </ng-container>
 
       <ng-container *ngIf="seccion==='configuracion'">
-        <section class="config-page">
+        <section class="config-page gd-figma-config">
+          <nav class="gd-config-tabs" role="tablist" aria-label="Configuración del gimnasio">
+            <button type="button" role="tab" *ngFor="let tab of gdConfigTabs"
+              [class.active]="gdConfigTab===tab.id" [attr.aria-selected]="gdConfigTab===tab.id"
+              (click)="gdConfigTab=tab.id">{{tab.nombre}}</button>
+          </nav>
           <div class="config-hero">
             <div>
               <span class="config-eyebrow">CONFIGURACIÓN GENERAL</span>
@@ -2766,7 +2771,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
           <!-- Mantenimiento no ocupa una tarjeta enorme al abrir Configuración.
                El estado queda visible sin duplicados. Abrir para revisar o reparar.
                Solo se declara completo cuando Laravel verifica la base REAL. -->
-          <details class="config-maintenance" aria-label="Mantenimiento de la base de datos">
+          <details *ngIf="gdConfigTab==='avanzado'" class="config-maintenance" aria-label="Mantenimiento de la base de datos">
             <summary class="config-maintenance-summary">
               <span class="config-maintenance-icon" aria-hidden="true">BD</span>
               <span class="config-maintenance-title">
@@ -2834,42 +2839,43 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
             <p class="config-source-info warning" *ngIf="!configDisponible">
               Los campos están disponibles para inspección. No se presenta ninguna información como guardada ni se permiten cambios hasta recuperar MySQL.
             </p>
-          <div class="config-main-grid">
+          <div class="config-main-grid" *ngIf="gdConfigTab==='general'">
             <article class="config-card config-business">
-              <div class="config-card-head">
-                <div><span>01</span><div><h3>Datos del gimnasio</h3><p>Información principal que identifica al negocio.</p></div></div>
-                <img src="assets/mallqui-logo.svg" alt="Mallqui Gym">
+              <div class="config-card-head gd-config-main-heading">
+                <span class="gd-config-heading-symbol" aria-hidden="true">▦</span>
+                <h3>Información del Gimnasio</h3>
               </div>
 
-              <div class="config-form-grid">
-                <label class="span-2">Nombre del gimnasio
-                  <input [(ngModel)]="configuracionForm.nombre_gimnasio" name="cfg_nombre" placeholder="Mallqui Gym">
-                </label>
-                <label>RUC del gimnasio (si está registrado)
-                  <input [(ngModel)]="configuracionForm.ruc" name="cfg_ruc" inputmode="numeric" maxlength="11" pattern="[0-9]{11}" placeholder="11 dígitos">
+              <div class="config-form-grid gd-config-fields">
+                <label>Nombre del Gimnasio
+                  <input [(ngModel)]="configuracionForm.nombre_gimnasio" name="cfg_nombre" maxlength="120" [disabled]="!configDisponible">
                 </label>
                 <label>Teléfono
-                  <input [(ngModel)]="configuracionForm.telefono" name="cfg_telefono" inputmode="tel" placeholder="Teléfono de contacto">
+                  <input [(ngModel)]="configuracionForm.telefono" name="cfg_telefono" maxlength="30" inputmode="tel" [disabled]="!configDisponible">
                 </label>
-                <label>Correo de contacto
-                  <input type="email" [(ngModel)]="configuracionForm.correo" name="cfg_correo" placeholder="contacto@...">
+                <label class="span-2">Dirección
+                  <input [(ngModel)]="configuracionForm.direccion" name="cfg_direccion" maxlength="255" [disabled]="!configDisponible">
                 </label>
-                <label>Dirección
-                  <input [(ngModel)]="configuracionForm.direccion" name="cfg_direccion" placeholder="Dirección del gimnasio">
+                <label>Correo electrónico
+                  <input type="email" [(ngModel)]="configuracionForm.correo" name="cfg_correo" maxlength="150" placeholder="Correo del gimnasio" [disabled]="!configDisponible">
                 </label>
-                <label>Referencia
-                  <input [(ngModel)]="configuracionForm.referencia" name="cfg_referencia" placeholder="Referencia del local">
+                <label>Sitio web
+                  <input readonly value="mallqui-gym-gymdash-frontend.onrender.com" aria-label="Sitio web del sistema, solo lectura" title="El dominio se configura en Render, no en MySQL">
                 </label>
-                <label>Tarifa diaria (S/)
-                  <input type="number" min="0" step="0.50" [(ngModel)]="configuracionForm.tarifa_diaria" name="cfg_tarifa_diaria">
-                </label>
-                <label class="span-2">Frase del gimnasio
-                  <input [(ngModel)]="configuracionForm.frase_publicitaria" name="cfg_frase" placeholder="Frase que verá el cliente">
-                </label>
-                <label class="span-2">Información de productos
-                  <textarea [(ngModel)]="configuracionForm.mensaje_productos" name="cfg_productos" rows="3"></textarea>
+                <label class="span-2">Descripción
+                  <textarea [(ngModel)]="configuracionForm.frase_publicitaria" name="cfg_frase" rows="3" maxlength="255" [disabled]="!configDisponible"></textarea>
                 </label>
               </div>
+              <details class="gd-config-extra">
+                <summary>Otros datos del gimnasio</summary>
+                <div class="config-form-grid gd-config-fields">
+                  <label>RUC (opcional)<input [(ngModel)]="configuracionForm.ruc" name="cfg_ruc" maxlength="11" inputmode="numeric" placeholder="11 dígitos" [disabled]="!configDisponible"></label>
+                  <label>Referencia del local<input [(ngModel)]="configuracionForm.referencia" name="cfg_referencia" maxlength="255" [disabled]="!configDisponible"></label>
+                  <label>Tarifa diaria (S/)<input type="number" min="0" step="0.50" [(ngModel)]="configuracionForm.tarifa_diaria" name="cfg_tarifa_diaria" [disabled]="!configDisponible"></label>
+                  <label class="span-2">Información de productos<textarea [(ngModel)]="configuracionForm.mensaje_productos" name="cfg_productos" rows="3" [disabled]="!configDisponible"></textarea></label>
+                </div>
+              </details>
+              <button type="button" class="gd-config-save-button" (click)="guardarConfiguracion()" [disabled]="configGuardando || !configDisponible">▣ {{configGuardando ? 'Guardando...' : 'Guardar Cambios'}}</button>
             </article>
 
             <article class="config-card">
@@ -2894,8 +2900,8 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
             </article>
           </div>
 
-          <div class="config-secondary-grid">
-            <article class="config-card">
+          <div class="config-secondary-grid" *ngIf="gdConfigTab==='avanzado' || gdConfigTab==='notificaciones'">
+            <article class="config-card" *ngIf="gdConfigTab==='avanzado'">
               <div class="config-card-head simple">
                 <div><span>03</span><div><h3>Reglas operativas</h3><p>Automatiza controles que el personal usa todos los días.</p></div></div>
               </div>
@@ -2907,7 +2913,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
               </div>
             </article>
 
-            <article class="config-card">
+            <article class="config-card" *ngIf="gdConfigTab==='notificaciones'">
               <div class="config-card-head simple">
                 <div><span>04</span><div><h3>Notificaciones internas</h3><p>Preferencias guardadas para los módulos de avisos del gimnasio.</p></div></div>
               </div>
@@ -2919,8 +2925,8 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
             </article>
           </div>
 
-          <div class="config-secondary-grid">
-            <article class="config-card">
+          <div class="config-secondary-grid" *ngIf="gdConfigTab==='seguridad' || gdConfigTab==='avanzado'">
+            <article class="config-card" *ngIf="gdConfigTab==='seguridad'">
               <div class="config-card-head simple">
                 <div><span>05</span><div><h3>Seguridad del administrador</h3><p>Cambia tu contraseña sin salir del panel.</p></div></div>
               </div>
@@ -2936,7 +2942,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
               </div>
             </article>
 
-            <article class="config-card">
+            <article class="config-card" *ngIf="gdConfigTab==='avanzado'">
               <div class="config-card-head simple">
                 <div><span>06</span><div><h3>Respaldo y mantenimiento</h3><p>Herramientas para cuidar la información del sistema.</p></div></div>
               </div>
@@ -2957,7 +2963,17 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
             </article>
           </div>
 
-          <article class="config-card config-system-info">
+          <article class="config-card gd-config-invoice" *ngIf="gdConfigTab==='facturacion'">
+            <h3>Facturación y cobros</h3>
+            <p>Consulta los pagos y comprobantes reales del gimnasio. La tarifa diaria se guarda en MySQL.</p>
+            <label>Tarifa diaria (S/) <input type="number" min="0" step="0.50" [(ngModel)]="configuracionForm.tarifa_diaria" name="cfg_tarifa_facturacion" [disabled]="!configDisponible"></label>
+            <div class="gd-config-invoice-links">
+              <button type="button" (click)="cambiarSegcion('pagos')">Consultar pagos</button>
+              <button type="button" (click)="cambiarSegcion('facturas')">Ver comprobantes</button>
+              <button type="button" (click)="cambiarSegcion('ventas')">Ver ventas</button>
+            </div>
+          </article>
+          <article class="config-card config-system-info" *ngIf="gdConfigTab==='avanzado'">
             <div class="config-card-head simple">
               <div><span>07</span><div><h3>Información del sistema</h3><p>Datos técnicos para soporte y diagnóstico.</p></div></div>
               <small *ngIf="configEstado?.fecha_revision">Revisado: {{fecha(configEstado.fecha_revision)}}</small>
@@ -2973,7 +2989,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
             </div>
           </article>
 
-          <div class="config-save-bar">
+          <div class="config-save-bar" *ngIf="gdConfigTab==='notificaciones' || gdConfigTab==='facturacion' || gdConfigTab==='avanzado'">
             <div><b>Configuración del negocio</b><small>Los cambios se guardan cuando confirmas.</small></div>
             <button type="button" (click)="guardarConfiguracion()" [disabled]="configGuardando || !configDisponible">{{configGuardando ? 'Guardando...' : 'Guardar configuración en MySQL'}}</button>
           </div>
@@ -4520,6 +4536,21 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   private autoRefreshId: any = null;
 
   diasSemana = ['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
+  gdConfigTab: 'general' | 'notificaciones' | 'seguridad' | 'facturacion' | 'avanzado' = 'general';
+  readonly gdConfigTabs = [
+    {id:'general',nombre:'General'},{id:'notificaciones',nombre:'Notificaciones'},
+    {id:'seguridad',nombre:'Seguridad'},{id:'facturacion',nombre:'Facturación'},
+    {id:'avanzado',nombre:'Avanzado'}
+  ] as const;
+  get gdNombreCuenta():string{
+    const u:any=this.auth.usuario;
+    const nombre=[u?.nombres,u?.apellidos].map(v=>String(v||'').trim()).filter(Boolean).join(' ');
+    return nombre || String(u?.nombre_usuario||'Administrador');
+  }
+  get gdInicialesCuenta():string{
+    const nombre=this.gdNombreCuenta,partes=nombre.trim().split(/\s+/).filter(Boolean);
+    return (partes.length>1 ? partes.slice(0,2).map(p=>p.charAt(0)).join('') : nombre.slice(0,2)).toUpperCase();
+  }
   configuracionForm: any = {
     nombre_gimnasio:'Mallqui Gym', ruc:'', telefono:'939398148', correo:'',
     direccion:'Jr. Los Laureles Mz 17 Lt 18', referencia:'Referencia: Plaza de Laura Bosso',
