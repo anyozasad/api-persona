@@ -1058,7 +1058,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16l-6.5 7v6l-3 2v-8L4 5Z"/></svg>
               Filtros <span *ngIf="clientesEstadoFiltro" class="gd-filter-count">1</span>
             </button>
-            <button type="button" class="gd-members-new" (click)="nuevoCliente()">
+            <button type="button" class="gd-members-new" aria-label="Agregar Socio" title="Registrar un nuevo socio" (click)="nuevoCliente()">
               <span aria-hidden="true">＋</span> Nuevo socio
             </button>
           </div>
