@@ -33,6 +33,45 @@ describe('Portal Entrenador - funcionalidad real y acceso seguro', () => {
   });
 
 
+  it('edita desde la biblioteca el ejercicio guardado, no solo abre su rutina', () => {
+    const ejercicio = { id_detalle_rutina: 77, id_rutina: 21,
+      ejercicio: 'Sentadilla', series: 4, repeticiones: 10, descanso_segundos: 90 };
+    component.rutinas[0].detalles = [ejercicio];
+    component.gdEditarEjercicioDesdeBiblioteca(ejercicio);
+    expect(component.seccion).toBe('rutinas');
+    expect(component.detalleEditandoId).toBe(77);
+    expect(component.detalleForm.ejercicio).toBe('Sentadilla');
+    expect(component.detalleForm.series).toBe(4);
+    expect(api.actualizarDetalleRutina).not.toHaveBeenCalled();
+  });
+
+  it('protege formularios pendientes al editar un ejercicio desde la biblioteca', () => {
+    const ejercicio = { id_detalle_rutina: 78, id_rutina: 21,
+      ejercicio: 'Plancha', series: 3, repeticiones: 12 };
+    component.rutinas[0].detalles = [ejercicio];
+    component.detalleForm = {...component.detalleForm, ejercicio: 'Cambios sin guardar'};
+    component.gdEditarEjercicioDesdeBiblioteca(ejercicio);
+    expect(component.confirmacion?.tipo).toBe('editar-ejercicio');
+    expect(component.detalleForm.ejercicio).toBe('Cambios sin guardar');
+    component.cerrarConfirmacion();
+    expect(component.detalleForm.ejercicio).toBe('Cambios sin guardar');
+    component.gdEditarEjercicioDesdeBiblioteca(ejercicio);
+    component.confirmarOperacion();
+    expect(component.detalleEditandoId).toBe(78);
+    expect(component.detalleForm.ejercicio).toBe('Plancha');
+  });
+
+  it('impide editar un ejercicio de una rutina finalizada desde la biblioteca', () => {
+    const ejercicio = { id_detalle_rutina: 79, id_rutina: 21,
+      ejercicio: 'Plancha', series: 3, repeticiones: 12 };
+    component.rutinas[0].estado = 'Finalizado';
+    component.rutinas[0].detalles = [ejercicio];
+    component.gdEditarEjercicioDesdeBiblioteca(ejercicio);
+    expect(component.detalleEditandoId).toBe(0);
+    expect(component.error).toContain('no está disponible');
+  });
+
+
   it('pide confirmación antes de reemplazar una rutina que estaba escribiendo', () => {
     component.clientes.push({id_cliente:15,nombres:'Ana',apellidos:'Socio',estado:'Activo'});
     component.rutinaForm={...component.rutinaForm,id_cliente:11,nombre_rutina:'Rutina sin guardar'};
