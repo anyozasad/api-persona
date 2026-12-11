@@ -16,10 +16,10 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
   selector: 'app-admin-integrado',
   standalone: true,
   imports: [CommonModule, FormsModule, ProductosComponent, AdminComunicacionComponent, AdminClienteFichaComponent, AdminGymSuiteComponent, AdminApplicationsComponent, AdminDashboardToolsComponent],
-  styleUrls: ['../mallqui-admin.css', '../ui-readable.css', './styles/admin-live.css', '../crossfit-final.css', './styles/admin-dashboard-polish.css', './styles/admin-dashboard-premium.css', './styles/admin-mantis-interactions.css', './styles/admin-dashboard-refined.css', './styles/admin-mantis-reference.css', './styles/admin-efsrt-validation.css', './styles/admin-mallqui-original-palette.css', './styles/admin-claridad.css', './styles/admin-efsrt-simplificado.css', './styles/admin-navegacion-clara.css', './styles/admin-usabilidad.css', './styles/admin-ux-claridad-final.css', './styles/admin-auditoria-practica.css', './styles/admin-pasos-faciles.css', './styles/admin-experiencia-amigable.css', './styles/admin-carbon-premium.css', './styles/admin-reservas-claras.css', './styles/admin-ui-product-finish.css', './styles/admin-mobile-topbar.css', './styles/admin-identidad-premium-real.css', './styles/admin-diseno-referencia-vigorlook.css', './styles/admin-vigorlook-sistema-unificado.css', './styles/admin-navegacion-interior-editorial.css', './styles/admin-menu-logout-premium-final.css', './styles/admin-notificaciones-vigorlook-premium.css', './styles/admin-cinco-modulos-refinados.css', './styles/admin-gymdash-figma-2026.css', './styles/admin-gymdash-layout-final.css', './styles/admin-gymdash-fidelidad-final.css', './styles/admin-gymdash-captura-exacta.css', './styles/admin-gymdash-usuarios-cards.css'],
+  styleUrls: ['../mallqui-admin.css', '../ui-readable.css', './styles/admin-live.css', '../crossfit-final.css', './styles/admin-dashboard-polish.css', './styles/admin-dashboard-premium.css', './styles/admin-mantis-interactions.css', './styles/admin-dashboard-refined.css', './styles/admin-mantis-reference.css', './styles/admin-efsrt-validation.css', './styles/admin-mallqui-original-palette.css', './styles/admin-claridad.css', './styles/admin-efsrt-simplificado.css', './styles/admin-navegacion-clara.css', './styles/admin-usabilidad.css', './styles/admin-ux-claridad-final.css', './styles/admin-auditoria-practica.css', './styles/admin-pasos-faciles.css', './styles/admin-experiencia-amigable.css', './styles/admin-carbon-premium.css', './styles/admin-reservas-claras.css', './styles/admin-ui-product-finish.css', './styles/admin-mobile-topbar.css', './styles/admin-identidad-premium-real.css', './styles/admin-diseno-referencia-vigorlook.css', './styles/admin-vigorlook-sistema-unificado.css', './styles/admin-navegacion-interior-editorial.css', './styles/admin-menu-logout-premium-final.css', './styles/admin-notificaciones-vigorlook-premium.css', './styles/admin-cinco-modulos-refinados.css', './styles/admin-gymdash-figma-2026.css', './styles/admin-gymdash-layout-final.css', './styles/admin-gymdash-fidelidad-final.css', './styles/admin-gymdash-captura-exacta.css', './styles/admin-gymdash-usuarios-cards.css', './styles/admin-gymdash-menu-botones.css'],
   encapsulation: ViewEncapsulation.None,
   template: `
-  <div id="mallqui-gymdash-reference" class="admin-shell admin-home-redesign mg-admin-studio mg-admin-vigorlook" [class.admin-sidebar-collapsed]="sidebarCerrado" [class.mg-mantis-collapsed]="sidebarCerrado" [class.mg-mantis-dark]="modoDashboard==='oscuro'" [class.mg-mantis-compact]="densidadDashboard==='compacta'" [class.mg-gymdash-home]="seccion==='dashboard'" [class.gd-members-screen]="seccion==='clientes'">
+  <div id="mallqui-gymdash-reference" class="admin-shell admin-home-redesign mg-admin-studio mg-admin-vigorlook" [class.admin-sidebar-collapsed]="sidebarCerrado" [class.mg-mantis-collapsed]="sidebarCerrado" [class.mg-mantis-dark]="modoDashboard==='oscuro'" [class.mg-mantis-compact]="densidadDashboard==='compacta'" [class.mg-gymdash-home]="seccion==='dashboard'" [class.gd-members-screen]="seccion==='clientes'" [class.gd-figma-primary]="gdVistaFigmaPrincipal">
     <header class="mg-current-topbar">
       <div class="mg-mantis-identity">
         <button type="button" class="mg-mantis-icon-button mg-mantis-nav-toggle" (click)="toggleSidebar()"
@@ -115,6 +115,13 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
         <p class="mg-mantis-dropdown-subtitle">{{auth.usuario?.nombre_usuario || 'Administrador'}} · Administrador</p>
         <button type="button" (click)="irAAccesoRapido('configuracion')">⚙ Ajustes del gimnasio</button>
         <button type="button" (click)="irAAccesoRapido('auditoria')">▤ Historial de actividad</button>
+        <button type="button" (click)="actualizarSegcionActual(); cerrarMenusMantis()">↻ Actualizar pantalla</button>
+        <button type="button" [attr.aria-expanded]="gdOtrasAreasAbiertas"
+          (click)="gdOtrasAreasAbiertas=!gdOtrasAreasAbiertas">☷ Otras funciones del gimnasio</button>
+        <div *ngIf="gdOtrasAreasAbiertas" class="gd-other-areas" role="group" aria-label="Módulos anteriores de Mallqui Gym">
+          <button type="button" *ngFor="let area of areasPanelAdmin"
+            (click)="gdOtrasAreasAbiertas=false;abrirAreaPrincipalAdmin(area.id)">{{area.nombre}}</button>
+        </div>
         <button type="button" (click)="cerrarMenusMantis(); cerrarSesion()">↪ Cerrar sesión</button>
       </div>
     </header>
@@ -175,20 +182,16 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
         <button type="button" class="gd-sidebar-close" [attr.aria-label]="sidebarCerrado ? 'Mostrar navegación' : 'Contraer navegación'" title="Contraer menú" (click)="toggleSidebar()">×</button>
       </div>
 
-      <nav class="admin-main-nav mg-clear-navigation mg-focus-sidebar" aria-label="Ir a un área del gimnasio">
-        <button type="button" class="mg-focus-nav-button" [class.active]="seccion==='dashboard'"
-          [attr.aria-current]="seccion==='dashboard' ? 'page' : null"
-          (click)="cambiarSegcion('dashboard')">
-          <span class="mg-focus-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></span>
-          <span>Dashboard</span>
-        </button>
-        <button type="button" class="mg-focus-nav-button" *ngFor="let area of areasPanelAdmin"
-          [class.active]="areaActualAdmin?.id===area.id"
-          [attr.aria-current]="areaActualAdmin?.id===area.id ? 'page' : null"
-          [attr.title]="area.ayuda"
-          (click)="abrirAreaPrincipalAdmin(area.id)">
-          <span class="mg-focus-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path [attr.d]="iconoSeccionAdmin[area.id]"/></svg></span>
-          <span>{{area.nombre}}</span>
+      <nav class="admin-main-nav mg-clear-navigation mg-focus-sidebar gd-figma-nav" aria-label="Menú principal GymDash">
+        <button type="button" *ngFor="let item of gdMenuPrincipal" class="mg-focus-nav-button"
+          [class.active]="seccion===item.destino" [attr.aria-current]="seccion===item.destino?'page':null"
+          [attr.title]="item.ayuda" (click)="cambiarSegcion(item.destino)">
+          <span class="mg-focus-nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path [attr.d]="item.icono"/>
+            </svg>
+          </span>
+          <span>{{item.nombre}}</span>
         </button>
       </nav>
 
@@ -3843,6 +3846,17 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   readonly accesosDirectosAdmin=[...this.accesosPrincipalesAdmin];
   /** Navegación por tareas: un área abre su pantalla real sin menús secundarios. */
   /** Íconos lineales uniformes para el menú administrativo (sin caracteres de fuente inconsistentes). */
+  /** Menú visible idéntico a GymDash; todos los destinos usan datos y acciones existentes. */
+  readonly gdMenuPrincipal = [
+    {nombre:'Dashboard',destino:'dashboard',ayuda:'Resumen y actividad real',icono:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'},
+    {nombre:'Usuarios',destino:'clientes',ayuda:'Socios, ficha, filtros y registro',icono:'M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8a4 4 0 0 0 0 8M17 11a3 3 0 1 0 0-6M19 15a4 4 0 0 1 3 4v1'},
+    {nombre:'Ejercicios',destino:'ejercicios-gymdash',ayuda:'Ejercicios registrados en las rutinas reales',icono:'M13 2 4 13h7l-1 9 10-12h-7z'},
+    {nombre:'Rutinas',destino:'rutinas-gymdash',ayuda:'Rutinas publicadas y asignadas por entrenadores',icono:'M6.5 6.5 4 9l2.5 2.5m11-5L20 9l-2.5 2.5M4 9l6 6m4-6 6 6M9 18l9-9M6 15l3 3M15 6l3 3'},
+    {nombre:'Estadísticas',destino:'reportes-admin',ayuda:'Gráficos y reportes con cifras reales',icono:'M4 20V9m5 11V4m5 16v-8m5 8V7M2 21h20'},
+    {nombre:'Notificaciones',destino:'comunicacion',ayuda:'Avisos y mensajes del gimnasio',icono:'M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4'},
+    {nombre:'Configuración',destino:'configuracion',ayuda:'Ajustes del gimnasio y cuenta',icono:'M12 3v2M12 19v2M3 12h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0z'}
+  ];
+
   readonly iconoSeccionAdmin: Record<string,string> = {
     socios:'M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8a4 4 0 0 0 0 8M17 11a3 3 0 1 0 0-6M19 15a4 4 0 0 1 3 4v1',
     entrenamiento:'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4M8 15h3M14 15h3M8 18h3',
@@ -4723,7 +4737,18 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       :this.estadoOperativoDashboard?.database===true?'MySQL conectado · esquema pendiente':'Estado sin verificar';
   }
 
-  get tituloActual(): string { return this.titulos[this.seccion]?.[0] ?? 'Administrador'; }
+  get tituloActual(): string {
+    const nombres:Record<string,string>={
+      clientes:'Usuarios','ejercicios-gymdash':'Biblioteca de Ejercicios',
+      'rutinas-gymdash':'Rutinas','reportes-admin':'Estadísticas',
+      comunicacion:'Notificaciones',configuracion:'Configuración'
+    };
+    return nombres[this.seccion] || this.titulos[this.seccion]?.[0] || 'Administrador';
+  }
+  get gdVistaFigmaPrincipal():boolean{
+    return ['dashboard','clientes','ejercicios-gymdash','rutinas-gymdash','reportes-admin','comunicacion','configuracion'].includes(this.seccion);
+  }
+  gdOtrasAreasAbiertas=false;
   get subtituloActual(): string { return this.titulos[this.seccion]?.[1] ?? ''; }
   get esSegcionSociosSegundaria(): boolean {
     return ['clientes','membresias','asistencias','pagos'].includes(this.seccion);
@@ -4767,7 +4792,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     if(id==='atencion') return 'soporte';
     if(id==='gestion') return 'caja';
     const validas=[
-      'dashboard','aplicaciones','calendario-admin','tareas-admin','tablas-admin','componentes-ui','clientes','membresias','renovaciones','pagos','planes','documentos-socio',
+      'dashboard','ejercicios-gymdash','rutinas-gymdash','aplicaciones','calendario-admin','tareas-admin','tablas-admin','componentes-ui','clientes','membresias','renovaciones','pagos','planes','documentos-socio',
       'clases','reservas','rutinas','seguimiento','progreso-fisico','nutricion','asistencias','reporte-asistencias','entrenador',
       'caja','ventas','historial-ventas','gastos','compras',
       'inventario','productos','categorias','proveedores','kardex','equipos',
