@@ -2908,7 +2908,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
                   <textarea [(ngModel)]="configuracionForm.frase_publicitaria" name="cfg_frase" rows="3" maxlength="255" [disabled]="!configDisponible"></textarea>
                 </label>
               </div>
-              <button type="button" class="gd-config-save-button" (click)="guardarConfiguracion()" [disabled]="configGuardando || !configDisponible">▣ {{configGuardando ? 'Guardando...' : 'Guardar Cambios'}}</button>
+              <button type="button" class="gd-config-save-button" (click)="guardarConfiguracion()" [disabled]="configGuardando || !configDisponible"><svg class="gd-save-disk" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h13l4 4v14H3V3h1z"/><path d="M7 3v6h9V3M7 21v-9h10v9M10 15h4"/></svg><span>{{configGuardando ? 'Guardando...' : 'Guardar Cambios'}}</span></button>
             </article>
 
             <article class="config-card gd-hours-card">
@@ -4170,7 +4170,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     {nombre:'Rutinas',destino:'rutinas-gymdash',ayuda:'Rutinas publicadas y asignadas por entrenadores',icono:'M6.5 6.5 4 9l2.5 2.5m11-5L20 9l-2.5 2.5M4 9l6 6m4-6 6 6M9 18l9-9M6 15l3 3M15 6l3 3'},
     {nombre:'Estadísticas',destino:'reportes-admin',ayuda:'Gráficos y reportes con cifras reales',icono:'M4 20V9m5 11V4m5 16v-8m5 8V7M2 21h20'},
     {nombre:'Notificaciones',destino:'comunicacion',ayuda:'Avisos y mensajes del gimnasio',icono:'M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4'},
-    {nombre:'Configuración',destino:'configuracion',ayuda:'Ajustes del gimnasio y cuenta',icono:'M12 3v2M12 19v2M3 12h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0z'}
+    {nombre:'Configuración',destino:'configuracion',ayuda:'Ajustes del gimnasio y cuenta',icono:'M10 2h4l.6 2.3 1.9.8 2.1-1.2 2.8 2.8-1.2 2.1.8 1.9L22 10v4l-2.3.6-.8 1.9 1.2 2.1-2.8 2.8-2.1-1.2-1.9.8L14 22h-4l-.6-2.3-1.9-.8-2.1 1.2-2.8-2.8 1.2-2.1-.8-1.9L2 14v-4l2.3-.6.8-1.9-1.2-2.1 2.8-2.8 2.1 1.2 1.9-.8z M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6'}
   ];
 
   readonly iconoSeccionAdmin: Record<string,string> = {

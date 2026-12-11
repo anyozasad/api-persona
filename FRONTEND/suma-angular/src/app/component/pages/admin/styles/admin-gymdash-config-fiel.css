@@ -765,3 +765,16 @@
  height:auto!important;min-height:75px!important;max-height:140px!important;resize:vertical!important;
  }
 }
+
+/* Guardar Cambios: icono disquete fiel a la referencia, no glifo cuadrado. */
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary .gd-figma-config
+.config-business .gd-config-save-button .gd-save-disk{
+ display:block!important;flex:0 0 16px!important;width:16px!important;height:16px!important;
+ color:#fff!important;stroke:#fff!important;background:transparent!important;
+ margin:0!important;padding:0!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary .gd-figma-config
+.config-business .gd-config-save-button>span{
+ color:#fff!important;-webkit-text-fill-color:#fff!important;
+ font:600 14px/1.3 Inter,"Segoe UI",Arial,sans-serif!important;
+}
