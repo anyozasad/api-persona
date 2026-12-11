@@ -562,7 +562,9 @@ export class AdminComunicacionComponent implements OnInit, OnChanges, OnDestroy 
       ? []
       : this.filtroEstado === 'borradores'
         ? this.borradores.map(b => ({ ...b, esBorrador: true }))
-        : this.notificaciones;
+        : this.filtroEstado === 'todas'
+          ? [...this.borradores.map(b => ({ ...b, esBorrador: true })), ...this.notificaciones]
+          : this.notificaciones;
     if (this.tipoFiltro) datos = datos.filter(n => n.tipo === this.tipoFiltro);
     const texto = this.busquedaNotificacion.trim().toLocaleLowerCase('es-PE');
     if (texto) datos = datos.filter(n => [n.titulo, n.mensaje, n.tipo, this.nombreCliente(n.cliente)]
