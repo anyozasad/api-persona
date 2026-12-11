@@ -76,11 +76,31 @@ import { AdminApiService } from './admin-api.service';
           </div>
 
           <div class="gd-notif-tabs" role="tablist" aria-label="Estados de notificación">
-            <button type="button" role="tab" [attr.aria-selected]="filtroEstado==='todas'" [class.active]="filtroEstado==='todas'" (click)="filtroEstado='todas';menuNotificacionId=null">Todas</button>
-            <button type="button" role="tab" [attr.aria-selected]="filtroEstado==='enviadas'" [class.active]="filtroEstado==='enviadas'" (click)="filtroEstado='enviadas';menuNotificacionId=null">Enviadas</button>
-            <button type="button" role="tab" [attr.aria-selected]="filtroEstado==='programadas'" [class.active]="filtroEstado==='programadas'" (click)="filtroEstado='programadas';menuNotificacionId=null">Programadas</button>
-            <button type="button" role="tab" [attr.aria-selected]="filtroEstado==='borradores'" [class.active]="filtroEstado==='borradores'" (click)="filtroEstado='borradores';menuNotificacionId=null">Borradores</button>
+            <button type="button" role="tab" [attr.aria-selected]="filtroEstado==='todas'" [class.active]="filtroEstado==='todas'" (click)="cambiarPestanaNotificaciones('todas')">Todas</button>
+            <button type="button" role="tab" [attr.aria-selected]="filtroEstado==='enviadas'" [class.active]="filtroEstado==='enviadas'" (click)="cambiarPestanaNotificaciones('enviadas')">Enviadas</button>
+            <button type="button" role="tab" [attr.aria-selected]="filtroEstado==='programadas'" [class.active]="filtroEstado==='programadas'" (click)="cambiarPestanaNotificaciones('programadas')">Programadas</button>
+            <button type="button" role="tab" [attr.aria-selected]="filtroEstado==='borradores'" [class.active]="filtroEstado==='borradores'" (click)="cambiarPestanaNotificaciones('borradores')">Borradores</button>
           </div>
+
+          <!-- Borradores: fuente local directa, independiente del filtro del historial/API. -->
+          <section class="gd-notif-drafts-direct" *ngIf="filtroEstado==='borradores'" aria-label="Borradores guardados">
+            <article class="gd-notif-entry gd-notif-draft-card" *ngFor="let b of borradores">
+              <div class="gd-notif-entry-head">
+                <div class="gd-notif-entry-titles"><h3>{{b.titulo || 'Borrador sin título'}}</h3></div>
+                <button type="button" class="gd-notif-draft-send" (click)="editarBorrador(b)" aria-label="Revisar y enviar este borrador">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4Z"/></svg>
+                  Enviar
+                </button>
+              </div>
+              <p>{{b.mensaje || 'Escribe el contenido de este aviso.'}}</p>
+              <div class="gd-notif-entry-meta"><span>Borrador</span></div>
+            </article>
+            <div class="gd-notif-no-data" *ngIf="borradores.length===0">
+              <strong>Todavía no tienes borradores</strong>
+              <p>Guarda un aviso desde Nueva Notificación y aparecerá aquí.</p>
+              <button type="button" (click)="abrirNuevaNotificacion()">＋ Nueva Notificación</button>
+            </div>
+          </section>
 
           <!-- Todas: lista directa de datos reales, sin depender del filtro combinado de otras pestañas. -->
           <div class="gd-notif-list gd-notif-all-feed" *ngIf="filtroEstado==='todas'">
@@ -170,22 +190,15 @@ import { AdminApiService } from './admin-api.service';
           </div>
 
           <div class="gd-notif-list" [class.gd-notif-sent-list]="filtroEstado==='enviadas'"
-               *ngIf="filtroEstado!=='todas' && notificacionesFiltradas.length">
+               *ngIf="(filtroEstado==='enviadas' || filtroEstado==='programadas') && notificacionesFiltradas.length">
             <article class="gd-notif-entry gd-notif-simple" *ngFor="let n of notificacionesFiltradas; trackBy: trackNotificacion">
               <div class="gd-notif-entry-head">
                 <div class="gd-notif-entry-titles"><h3>{{n.titulo || 'Sin título'}}</h3></div>
-                <button *ngIf="filtroEstado==='borradores' && n.esBorrador"
-                        class="gd-notif-draft-send" type="button" (click)="editarBorrador(n)"
-                        [attr.aria-label]="'Revisar borrador: ' + (n.titulo || '')">
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
-                  Enviar
-                </button>
                 <button *ngIf="filtroEstado==='programadas' && n.esProgramada"
                         type="button" class="gd-notif-cancel" (click)="cancelarProgramada(n)">Cancelar</button>
               </div>
               <p>{{n.mensaje || 'Sin mensaje'}}</p>
               <div class="gd-notif-entry-meta">
-                <span *ngIf="filtroEstado==='borradores'">Borrador</span>
                 <ng-container *ngIf="filtroEstado==='enviadas'">
                   <span>{{n.destinatarios}} destinatario{{n.destinatarios===1?'':'s'}}</span>
                   <span>{{fechaRelativaNotificacion(n.fecha)}}</span>
@@ -229,7 +242,7 @@ import { AdminApiService } from './admin-api.service';
           </div>
 
           <div class="gd-notif-no-data"
-               *ngIf="filtroEstado!=='todas' && !notificacionesFiltradas.length && (filtroEstado==='borradores' || !notificacionesConsultadas && filtroEstado==='enviadas' || !programadasConsultadas && filtroEstado==='programadas' || !!busquedaNotificacion || !!tipoFiltro)">
+               *ngIf="(filtroEstado==='enviadas' || filtroEstado==='programadas') && !notificacionesFiltradas.length && ((!notificacionesConsultadas && filtroEstado==='enviadas') || (!programadasConsultadas && filtroEstado==='programadas') || !!busquedaNotificacion || !!tipoFiltro)">
             <strong>{{filtroEstado==='borradores' ? 'Todavía no tienes borradores' : filtroEstado==='programadas' ? 'No hay avisos programados' : 'No hay notificaciones para mostrar'}}</strong>
             <p>{{filtroEstado==='borradores' ? 'Guarda un borrador desde Nueva Notificación y aparecerá en esta sección.' : 'Los avisos reales aparecerán aquí cuando existan registros. Puedes crear uno nuevo.'}}</p>
             <button type="button" (click)="filtroEstado==='programadas' ? abrirProgramacion() : abrirNuevaNotificacion()">＋ Nueva Notificación</button>
@@ -545,6 +558,14 @@ import { AdminApiService } from './admin-api.service';
     .gd-notif-example-heading {margin:0!important;font:450 12px/1.45 Inter,"Segoe UI",Arial,sans-serif!important;color:#7a7e8a!important}
     .gd-notif-all-feed>.gd-notif-figma-card {padding:25px!important}
     .gd-notifications .gd-notif-tabs button.active {border-radius:20px!important}
+    .gd-notif-drafts-direct{width:100%!important;min-width:0!important;display:flex!important;flex-direction:column!important;gap:16px!important;align-self:stretch!important;min-height:145px!important}
+    .gd-notif-drafts-direct .gd-notif-draft-card{display:flex!important;visibility:visible!important;opacity:1!important;position:relative!important;min-width:0!important;width:100%!important;min-height:143px!important;padding:25px 25px 23px!important;border:1px solid #f0f0f4!important;border-radius:17px!important;background:#fff!important;box-shadow:0 3px 8px rgba(20,28,42,.075)!important}
+    .gd-notif-drafts-direct .gd-notif-draft-card .gd-notif-entry-head{align-items:center!important}
+    .gd-notif-drafts-direct .gd-notif-draft-card h3{font-size:16px!important;font-weight:600!important}
+    .gd-notif-drafts-direct .gd-notif-draft-card p{font-size:14px!important;line-height:1.55!important;color:#606671!important}
+    .gd-notif-drafts-direct .gd-notif-draft-card .gd-notif-entry-meta{color:#80858d!important;font-size:12px!important}
+    .gd-notif-drafts-direct .gd-notif-draft-send{min-width:94px!important;height:37px!important;background:#0d0c1e!important;color:#fff!important;border-radius:9px!important}
+    @media(max-width:700px){.gd-notif-drafts-direct .gd-notif-draft-card{padding:18px 15px!important}}
     /* 11-DIC-2026: Figma GymDash - esquinas SUAVES, no tarjetas cuadradas.
        Limitado al módulo Notificaciones; sin modificar Dashboard general ni Entrenador. */
     .gd-notifications .gd-notif-stat-grid .gd-notif-stat {
@@ -900,6 +921,16 @@ export class AdminComunicacionComponent implements OnInit, OnChanges, OnDestroy 
       }
     }
     return Array.from(mapa.values());
+  }
+
+  cambiarPestanaNotificaciones(estado: 'todas' | 'enviadas' | 'programadas' | 'borradores'): void {
+    this.filtroEstado = estado;
+    this.menuNotificacionId = null;
+    // No conservar filtros invisibles que oculten un borrador aunque el indicador muestre 1.
+    this.busquedaNotificacion = '';
+    this.tipoFiltro = '';
+    this.filtrosAbiertos = false;
+    if (estado === 'borradores') this.cargarBorradores();
   }
 
   get notificacionesFiltradas(): any[] {
