@@ -261,6 +261,20 @@ export class AdminApiService {
     return this.http.delete(`/api/notificaciones-clientes/${id}`);
   }
 
+  notificacionesProgramadas(): Observable<any[]> {
+    return this.http.get<any[]>('/api/notificaciones-programadas');
+  }
+
+  crearNotificacionProgramada(datos: {
+    id_cliente: number | null; titulo: string; mensaje: string; tipo: string; fecha_programada: string;
+  }): Observable<any> {
+    return this.http.post('/api/notificaciones-programadas', datos);
+  }
+
+  cancelarNotificacionProgramada(id: number): Observable<any> {
+    return this.http.delete(`/api/notificaciones-programadas/${id}`);
+  }
+
   solicitudesSoporte(): Observable<any[]> {
     return this.http.get<any[]>('/api/soporte-clientes');
   }
