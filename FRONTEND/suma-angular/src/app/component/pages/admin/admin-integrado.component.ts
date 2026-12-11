@@ -1249,6 +1249,10 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
                    [attr.aria-label]="'Acciones disponibles para '+nombreCliente(c)">
                 <button type="button" (click)="clienteMenuAbiertoId=null;abrirFichaCliente(c.id_cliente)">Ver ficha del socio</button>
                 <button type="button" (click)="clienteMenuAbiertoId=null;editarCliente(c)">Editar información</button>
+                <button type="button" (click)="clienteMenuAbiertoId=null;abrirMembresiaDeSocio(c)">
+                  {{c.estado==='Activo' ? 'Consultar o renovar membresía' : 'Consultar membresías'}}
+                </button>
+                <button type="button" (click)="clienteMenuAbiertoId=null;abrirReservasDeSocio(c)">Ver reservas del socio</button>
                 <button type="button" *ngIf="c.estado==='Activo'"
                         (click)="clienteMenuAbiertoId=null;desactivarCliente(c.id_cliente)">Desactivar socio</button>
                 <button type="button" *ngIf="c.estado!=='Activo'"
@@ -2492,6 +2496,10 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
               </label>
               <button type="button" *ngIf="reservasBusqueda" class="mg-membership-search-clear"
                 (click)="reservasBusqueda=''" aria-label="Limpiar búsqueda de reservas">Limpiar</button>
+              <button type="button" *ngIf="reservasSocioId" class="mg-membership-search-clear"
+                (click)="reservasSocioId=null;reservasSocioNombre=''" aria-label="Quitar filtro de socio">
+                Socio: {{reservasSocioNombre}} ×
+              </button>
               <span class="mg-membership-search-count" role="status" aria-live="polite">
                 {{reservasFiltradas.length}} de {{reservas.length}} reservas
               </span>
@@ -2528,7 +2536,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
                   <tr *ngIf="reservas.length && !reservasFiltradas.length">
                     <td colspan="5" class="mg-membership-search-empty">
                       No se encontraron reservas con ese criterio.
-                      <button type="button" (click)="reservasBusqueda=''">Ver todas</button>
+                      <button type="button" (click)="reservasBusqueda='';reservasSocioId=null;reservasSocioNombre=''">Ver todas</button>
                     </td>
                   </tr>
                 </tbody>
@@ -3754,6 +3762,8 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   rutinas: any[] = [];
   reservas: any[] = [];
   reservasBusqueda = '';
+  reservasSocioId: number | null = null;
+  reservasSocioNombre = '';
   menuReservaActual: any | null = null;
   menuReservaTipo: 'asistencia' | 'mas' | null = null;
   menuReservaDecision: 'Asistio' | 'NoAsistio' | 'Cancelar' | null = null;
@@ -3808,8 +3818,11 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   /** Filtra únicamente reservas consultadas; no altera estados, pagos ni operaciones. */
   get reservasFiltradas(): any[] {
     const termino = this.textoBusqueda(this.reservasBusqueda);
-    if (!termino) return this.reservas;
-    return this.reservas.filter((reserva: any) => {
+    const delSocio=this.reservasSocioId
+      ? this.reservas.filter((reserva:any)=>Number(reserva?.id_cliente||reserva?.cliente?.id_cliente)===this.reservasSocioId)
+      : this.reservas;
+    if (!termino) return delSocio;
+    return delSocio.filter((reserva: any) => {
       const fechaIso = String(reserva?.fecha_clase ?? '').split('T')[0];
       const fechaPartes = /^(\d{4})-(\d{2})-(\d{2})$/.exec(fechaIso);
       const fechaMostrada = fechaPartes
@@ -7135,6 +7148,30 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   }
 
   abrirFichaCliente(id:number){this.clienteFichaId=id;}
+
+  /**
+   * Enlaza cada tarjeta GymDash con los módulos existentes; no inventa
+   * otra ficha, pago o membresía. El paso de comprobación consulta MySQL.
+   */
+  abrirMembresiaDeSocio(c:any): void {
+    const id=Number(c?.id_cliente||0);
+    if(!id) { this.error='No se pudo identificar al socio seleccionado.'; return; }
+    this.clienteMenuAbiertoId=null;
+    this.cambiarSegcion('membresias');
+    this.membresiaForm={...this.membresiaForm,id_cliente:id,id_membresia:0};
+    this.consultarEstadoMembresiaSocio();
+  }
+
+  /** Abre las reservas reales ya existentes y filtra por el ID del socio. */
+  abrirReservasDeSocio(c:any): void {
+    const id=Number(c?.id_cliente||0);
+    if(!id) { this.error='No se pudo identificar al socio seleccionado.'; return; }
+    this.clienteMenuAbiertoId=null;
+    this.cambiarSegcion('reservas');
+    this.reservasSocioId=id;
+    this.reservasSocioNombre=this.nombreCliente(c);
+    this.reservasBusqueda='';
+  }
 
   editarCliente(c:any){
     this.clienteEditandoId=c.id_cliente;

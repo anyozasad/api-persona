@@ -2207,4 +2207,35 @@ describe('AdminIntegradoComponent - pruebas funcionales del dashboard', () => {
     expect(navegar).toHaveBeenCalledWith('ventas');
   });
 
+  it('tarjetas GymDash abren la membresía del socio correcto sin registrar pagos', () => {
+    const navegar=spyOn(component,'cambiarSegcion').and.stub();
+    const consultar=spyOn(component,'consultarEstadoMembresiaSocio').and.stub();
+    component.clienteMenuAbiertoId=8;
+    component.membresiaForm={id_cliente:0,id_membresia:12,metodo_pago:'Efectivo'};
+    component.abrirMembresiaDeSocio({id_cliente:8,nombres:'Ana',apellidos:'Pérez'});
+    expect(navegar).toHaveBeenCalledWith('membresias');
+    expect(component.membresiaForm.id_cliente).toBe(8);
+    expect(component.membresiaForm.id_membresia).toBe(0);
+    expect(consultar).toHaveBeenCalledTimes(1);
+    expect(component.clienteMenuAbiertoId).toBeNull();
+  });
+
+  it('tarjetas GymDash filtran las reservas por id exacto sin mezclar socios', () => {
+    const navegar=spyOn(component,'cambiarSegcion').and.stub();
+    component.clienteMenuAbiertoId=8;
+    component.reservas=[
+      {id_reserva:8,id_cliente:2,estado:'Reservada'},
+      {id_reserva:19,id_cliente:8,estado:'Confirmada'},
+      {id_reserva:28,id_cliente:8,estado:'Asistio'}
+    ];
+    component.abrirReservasDeSocio({id_cliente:8,nombres:'Ana',apellidos:'Pérez'});
+    expect(navegar).toHaveBeenCalledWith('reservas');
+    expect(component.reservasSocioId).toBe(8);
+    expect(component.reservasFiltradas.map((r:any)=>r.id_reserva)).toEqual([19,28]);
+    component.reservasSocioId=null;
+    expect(component.reservasFiltradas.length).toBe(3);
+    expect(component.clienteMenuAbiertoId).toBeNull();
+  });
+
+
 });
