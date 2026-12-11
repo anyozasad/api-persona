@@ -34,6 +34,7 @@ interface MensajeEntrenamiento {
 export class VinculoEntrenamientoComponent implements OnInit, OnChanges {
   @Input() modo: 'cliente' | 'entrenador' = 'cliente';
   @Input() rutinas: any[] = [];
+  @Input() reservas: any[] = [];
   idCliente = 0;
   idEntrenador = 0;
   idRutina = 0;
@@ -79,6 +80,11 @@ export class VinculoEntrenamientoComponent implements OnInit, OnChanges {
       if (!['Activo', 'Inactivo'].includes(String(r?.estado))) continue;
       const id = Number(r?.id_cliente || 0);
       if (id && !mapa.has(id)) mapa.set(id, r?.cliente || { id_cliente: id });
+    }
+    for (const reserva of this.reservas || []) {
+      if (!['Reservada', 'Confirmada', 'Asistio'].includes(String(reserva?.estado))) continue;
+      const id = Number(reserva?.id_cliente || 0);
+      if (id && !mapa.has(id)) mapa.set(id, reserva?.cliente || { id_cliente: id });
     }
     return [...mapa.entries()].map(([id, c]) => ({
       id_cliente: id, nombre: this.nombrePersona(c) !== 'Sin nombre' ? this.nombrePersona(c) : 'Socio #' + id
