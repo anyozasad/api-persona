@@ -30,20 +30,23 @@ class AdminDashboardNavigationTest extends TestCase
 
         $this->assertCount(23, $secciones);
 
-        // El menú muestra seis áreas claras; las tareas permanecen dentro
-        // de su área sin desplegables repetidos en la barra lateral.
-        $inicio = strpos($source, '<nav class="admin-main-nav mg-clear-navigation mg-focus-sidebar"');
+        // Figma GymDash muestra siete botones. El panel mantiene las áreas
+        // históricas bajo Mi cuenta > Otras funciones, sin perder sus rutas.
+        $inicio = strpos($source, '<nav class="admin-main-nav mg-clear-navigation mg-focus-sidebar gd-figma-nav"');
         $this->assertNotFalse($inicio);
         $fin = strpos($source, '</nav>', $inicio);
         $this->assertNotFalse($fin);
         $menu = substr($source, $inicio, $fin - $inicio);
-        $this->assertStringContainsString('*ngFor="let area of areasPanelAdmin"', $menu);
-        $this->assertStringContainsString('(click)="abrirAreaPrincipalAdmin(area.id)"', $menu);
+        $this->assertStringContainsString('*ngFor="let item of gdMenuPrincipal"', $menu);
+        $this->assertStringContainsString('(click)="cambiarSegcion(item.destino)"', $menu);
         $this->assertStringNotContainsString('mg-simple-group', $menu);
-        $this->assertStringNotContainsString('Otras funciones', $menu);
+        $this->assertStringContainsString('readonly gdMenuPrincipal = [', $source);
+        foreach (['Dashboard','Usuarios','Ejercicios','Rutinas','Estadísticas','Notificaciones','Configuración'] as $nombre) {
+            $this->assertStringContainsString("nombre:'".$nombre."'", $source);
+        }
         $this->assertStringContainsString('readonly areasPanelAdmin:', $source);
         $this->assertStringContainsString('class="mg-focus-task-tabs"', $source);
-        $this->assertStringContainsString('(click)="cambiarSegcion(tarea.id)"', $source);
+        $this->assertStringContainsString('(click)="gdOtrasAreasAbiertas=false;cambiarSegcion(tarea.id)"', $source);
         foreach ($secciones as $seccion) {
             $this->assertStringContainsString(
                 "id:'".$seccion."'",
