@@ -2771,7 +2771,35 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
           <!-- Mantenimiento no ocupa una tarjeta enorme al abrir Configuración.
                El estado queda visible sin duplicados. Abrir para revisar o reparar.
                Solo se declara completo cuando Laravel verifica la base REAL. -->
-          <details *ngIf="gdConfigTab==='avanzado'" class="config-maintenance" aria-label="Mantenimiento de la base de datos">
+          <article *ngIf="gdConfigTab==='avanzado'" class="config-card gd-advanced-figma">
+            <div class="gd-settings-heading">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>
+              <h3>Configuración Avanzada</h3>
+            </div>
+            <div class="gd-advanced-group">
+              <h4>Base de Datos</h4>
+              <button type="button" [disabled]="gdExportandoUsuarios" (click)="gdExportarUsuariosCsv()">
+                {{gdExportandoUsuarios?'Exportando...':'Exportar Datos de Usuarios'}}
+              </button>
+              <button type="button" [disabled]="configAccion==='respaldo'" (click)="crearRespaldoConfiguracion()">
+                {{configAccion==='respaldo'?'Creando respaldo...':'Respaldar Base de Datos'}}
+              </button>
+              <button type="button" [disabled]="configAccion==='cache'" (click)="limpiarCacheConfiguracion()">
+                {{configAccion==='cache'?'Limpiando...':'Limpiar Caché'}}
+              </button>
+            </div>
+            <div class="gd-advanced-group gd-advanced-system">
+              <h4>Sistema</h4>
+              <div><span>Versión del Sistema</span><strong>2026 · Angular / Laravel</strong></div>
+              <div><span>Último Backup</span><strong>{{ultimoRespaldo?.fecha?fecha(ultimoRespaldo.fecha):'No se ha registrado'}}</strong></div>
+              <div><span>Estado del Sistema</span><strong [class.gd-system-good]="configEstado?.operativo===true">{{estadoConfiguracionTexto}}</strong></div>
+            </div>
+            <button type="button" class="gd-advanced-expand" [attr.aria-expanded]="gdMostrarHerramientasAvanzadas"
+              (click)="gdMostrarHerramientasAvanzadas=!gdMostrarHerramientasAvanzadas">
+              {{gdMostrarHerramientasAvanzadas?'Ocultar herramientas de diagnóstico':'Ver otras herramientas y reglas operativas'}}
+            </button>
+          </article>
+          <details *ngIf="gdConfigTab==='avanzado' && gdMostrarHerramientasAvanzadas" class="config-maintenance" aria-label="Mantenimiento de la base de datos">
             <summary class="config-maintenance-summary">
               <span class="config-maintenance-icon" aria-hidden="true">BD</span>
               <span class="config-maintenance-title">
@@ -2921,7 +2949,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
           <div class="config-secondary-grid"            </article>
           </div>
 
-          <div class="config-secondary-grid" *ngIf="gdConfigTab==='avanzado' || gdConfigTab==='notificaciones'">
+          <div class="config-secondary-grid" *ngIf="(gdConfigTab==='avanzado' && gdMostrarHerramientasAvanzadas) || gdConfigTab==='notificaciones'">
             <article class="config-card" *ngIf="gdConfigTab==='avanzado'">
               <div class="config-card-head simple">
                 <div><span>03</span><div><h3>Reglas operativas</h3><p>Automatiza controles que el personal usa todos los días.</p></div></div>
@@ -2983,7 +3011,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
           <div class="config-secondary-grid"            </article>
           </div>
 
-          <div class="config-secondary-grid" *ngIf="gdConfigTab==='seguridad' || gdConfigTab==='avanzado'">
+          <div class="config-secondary-grid" *ngIf="gdConfigTab==='seguridad' || (gdConfigTab==='avanzado' && gdMostrarHerramientasAvanzadas)">
             <article class="config-card gd-settings-card" *ngIf="gdConfigTab==='seguridad'">
               <div class="gd-settings-heading">
                 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2 4 5v6c0 5.1 3.1 8.6 8 11 4.9-2.4 8-5.9 8-11V5z"/></svg>
@@ -3047,17 +3075,34 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
             </article>
           </div>
 
-          <article class="config-card gd-config-invoice" *ngIf="gdConfigTab==='facturacion'">
-            <h3>Facturación y cobros</h3>
-            <p>Consulta los pagos y comprobantes reales del gimnasio. La tarifa diaria se guarda en MySQL.</p>
-            <label>Tarifa diaria (S/) <input type="number" min="0" step="0.50" [(ngModel)]="configuracionForm.tarifa_diaria" name="cfg_tarifa_facturacion" [disabled]="!configDisponible"></label>
-            <div class="gd-config-invoice-links">
-              <button type="button" (click)="cambiarSegcion('pagos')">Consultar pagos</button>
-              <button type="button" (click)="cambiarSegcion('facturas')">Ver comprobantes</button>
-              <button type="button" (click)="cambiarSegcion('ventas')">Ver ventas</button>
+          <article class="config-card gd-billing-figma" *ngIf="gdConfigTab==='facturacion'">
+            <div class="gd-settings-heading">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>
+              <h3>Información de Facturación</h3>
             </div>
+            <div class="gd-billing-summary">
+              <div><b>Cobros de Mallqui Gym</b><small>{{pagosCargando?'Consultando pagos reales...':pagosError||'Pagos registrados en el sistema'}}</small></div>
+              <strong *ngIf="!pagosCargando && !pagosError">{{pagos.length}} registrados</strong>
+            </div>
+            <div class="gd-billing-details">
+              <div><h4>Método de Pago</h4>
+                <div class="gd-billing-value">{{gdMetodoPagoReciente}}</div>
+              </div>
+              <div><h4>Facturación</h4><p>Administración de mensualidades y comprobantes del gimnasio.</p></div>
+            </div>
+            <div class="gd-config-invoice-links gd-billing-actions">
+              <button type="button" (click)="cambiarSegcion('membresias')">Membresías</button>
+              <button type="button" (click)="cambiarSegcion('pagos')">Consultar pagos</button>
+              <button type="button" (click)="cambiarSegcion('facturas')">Ver historial</button>
+            </div>
+            <details class="gd-config-extra">
+              <summary>Editar tarifa diaria del gimnasio</summary>
+              <label class="gd-billing-price">Tarifa diaria (S/)
+                <input type="number" min="0" step="0.50" [(ngModel)]="configuracionForm.tarifa_diaria" name="cfg_tarifa_facturacion" [disabled]="!configDisponible">
+              </label>
+            </details>
           </article>
-          <article class="config-card config-system-info" *ngIf="gdConfigTab==='avanzado'">
+          <article class="config-card config-system-info" *ngIf="gdConfigTab==='avanzado' && gdMostrarHerramientasAvanzadas">
             <div class="config-card-head simple">
               <div><span>07</span><div><h3>Información del sistema</h3><p>Datos técnicos para soporte y diagnóstico.</p></div></div>
               <small *ngIf="configEstado?.fecha_revision">Revisado: {{fecha(configEstado.fecha_revision)}}</small>
@@ -3073,7 +3118,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
             </div>
           </article>
 
-          <div class="config-save-bar" *ngIf="gdConfigTab==='notificaciones' || gdConfigTab==='facturacion' || gdConfigTab==='avanzado'">
+          <div class="config-save-bar" *ngIf="gdConfigTab==='avanzado' && gdMostrarHerramientasAvanzadas">
             <div><b>Configuración del negocio</b><small>Los cambios se guardan cuando confirmas.</small></div>
             <button type="button" (click)="guardarConfiguracion()" [disabled]="configGuardando || !configDisponible">{{configGuardando ? 'Guardando...' : 'Guardar configuración en MySQL'}}</button>
           </div>
@@ -4634,6 +4679,59 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   get gdInicialesCuenta():string{
     const nombre=this.gdNombreCuenta,partes=nombre.trim().split(/\s+/).filter(Boolean);
     return (partes.length>1 ? partes.slice(0,2).map(p=>p.charAt(0)).join('') : nombre.slice(0,2)).toUpperCase();
+  }
+  gdFinSemanaInicio='';
+  gdFinSemanaCierre='';
+  gdMostrarHerramientasAvanzadas=false;
+  gdExportandoUsuarios=false;
+  gdSeleccionarConfigTab(tab:'general'|'notificaciones'|'seguridad'|'facturacion'|'avanzado'):void {
+    this.gdConfigTab=tab;
+    if(tab==='facturacion')this.cargarPagos();
+    if(tab==='avanzado')this.verificarSistemaConfiguracion();
+  }
+  get gdMetodoPagoReciente():string {
+    if(this.pagosCargando)return 'Consultando...';
+    if(this.pagosError)return 'Sin información verificada';
+    const ultimo=[...this.pagos].sort((a,b)=>String(b?.fecha_pago||b?.created_at||'').localeCompare(String(a?.fecha_pago||a?.created_at||'')))[0];
+    return ultimo?.metodo_pago?String(ultimo.metodo_pago):'Sin pagos registrados';
+  }
+  private gdLeerHorarioFinSemana(detalle:string):void {
+    const m=String(detalle||'').match(/(?:^|\s*\|\s*)Sábados y domingos: (\d{2}:\d{2})-(\d{2}:\d{2})(?=\s*\||$)/);
+    this.gdFinSemanaInicio=m?.[1]||'';
+    this.gdFinSemanaCierre=m?.[2]||'';
+  }
+  private gdDetalleConFinSemana():string|null {
+    const actual=String(this.configuracionForm.horario_detalle||'')
+      .replace(/(?:^|\s*\|\s*)Sábados y domingos: \d{2}:\d{2}-\d{2}:\d{2}(?=\s*\||$)/g,'')
+      .replace(/\s*\|\s*\|/g,' | ').replace(/^\s*\|\s*|\s*\|\s*$/g,'').trim();
+    const inicio=this.gdFinSemanaInicio,final=this.gdFinSemanaCierre;
+    if(Boolean(inicio)!==Boolean(final)||Boolean(inicio && final && final<=inicio)){
+      this.error='Completa correctamente ambos horarios del fin de semana; la salida debe ser posterior a la entrada.';
+      return null;
+    }
+    return inicio&&final?[actual,'Sábados y domingos: '+inicio+'-'+final].filter(Boolean).join(' | '):actual;
+  }
+  gdExportarUsuariosCsv():void {
+    if(this.gdExportandoUsuarios)return;
+    this.gdExportandoUsuarios=true;
+    this.api.usuarios().subscribe({
+      next:(respuesta:any)=>{
+        this.gdExportandoUsuarios=false;
+        const usuarios=Array.isArray(respuesta)?respuesta:(Array.isArray(respuesta?.usuarios)?respuesta.usuarios:[]);
+        const csvCell=(valor:any)=>{
+          let v=String(valor??'').replace(/\r?\n/g,' ').trim();
+          if(/^[=+@\-\t]/.test(v))v="'"+v;
+          return '"'+v.replace(/"/g,'""')+'"';
+        };
+        const filas=[['ID','Usuario','Nombres','Apellidos','Correo','Rol','Estado'],
+          ...usuarios.map((u:any)=>[u.id_usuario,u.nombre_usuario,u.nombres,u.apellidos,u.correo,u.rol,u.estado])];
+        const csv='\ufeff'+filas.map(row=>row.map(csvCell).join(';')).join('\r\n');
+        const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+        const a=document.createElement('a');a.href=url;a.download='mallqui-gym-usuarios.csv';a.click();
+        URL.revokeObjectURL(url);this.ok('Usuarios exportados desde el servidor.');
+      },
+      error:(e:any)=>{this.gdExportandoUsuarios=false;this.mostrarError(e);}
+    });
   }
   configuracionForm: any = {
     nombre_gimnasio:'Mallqui Gym', ruc:'', telefono:'939398148', correo:'',
@@ -8480,6 +8578,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
           hora_cierre:String(cfg.hora_cierre||'').slice(0,5),
           dias_atencion:Array.isArray(cfg.dias_atencion)?cfg.dias_atencion:[]
         };
+        this.gdLeerHorarioFinSemana(String(cfg.horario_detalle||''));
         this.configUltimoGuardado=String(cfg.updated_at||'');
         this.configEstado=r?.estado||null;
         this.ultimoRespaldo=r?.ultimo_respaldo||null;
@@ -8554,10 +8653,13 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       this.error='Ingresa un correo de contacto válido o deja el campo vacío.';
       return;
     }
+    const horarioFinSemana=this.gdDetalleConFinSemana();
+    if(horarioFinSemana===null)return;
     this.error='';
     this.configGuardando=true;
     const datos={
       ...this.configuracionForm,
+      horario_detalle:horarioFinSemana,
       ruc:ruc||null,
       hora_apertura:inicio,
       hora_cierre:fin
