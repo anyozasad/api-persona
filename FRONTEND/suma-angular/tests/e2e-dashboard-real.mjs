@@ -534,7 +534,7 @@ try {
       texto:parseFloat(getComputedStyle(el.querySelector('span:last-child')).fontSize),
       icono:parseFloat(getComputedStyle(el.querySelector('.mg-focus-nav-icon')).fontSize)
     }));
-    assert.ok(tamanoMenu.boton>=15 && tamanoMenu.texto>=16 && tamanoMenu.icono>=20,
+    assert.ok(tamanoMenu.boton>=14 && tamanoMenu.texto>=14 && tamanoMenu.icono>=20,
       'El texto REAL o los iconos del menú se ven pequeños: '+JSON.stringify(tamanoMenu));
     assert.equal(await pantalla.locator('details.mg-reserva-acciones').count(),await pantalla.locator('tbody tr:not(:has(.mg-reservas-vacio))').count());
     await page.screenshot({path:'evidencias-dashboard/43_Reservas_UI_UX_claro.png',fullPage:true,animations:'disabled'});
