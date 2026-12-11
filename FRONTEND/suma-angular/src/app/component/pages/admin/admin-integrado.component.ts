@@ -16,10 +16,10 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
   selector: 'app-admin-integrado',
   standalone: true,
   imports: [CommonModule, FormsModule, ProductosComponent, AdminComunicacionComponent, AdminClienteFichaComponent, AdminGymSuiteComponent, AdminApplicationsComponent, AdminDashboardToolsComponent],
-  styleUrls: ['../mallqui-admin.css', '../ui-readable.css', './styles/admin-live.css', '../crossfit-final.css', './styles/admin-dashboard-polish.css', './styles/admin-dashboard-premium.css', './styles/admin-mantis-interactions.css', './styles/admin-dashboard-refined.css', './styles/admin-mantis-reference.css', './styles/admin-efsrt-validation.css', './styles/admin-mallqui-original-palette.css', './styles/admin-claridad.css', './styles/admin-efsrt-simplificado.css', './styles/admin-navegacion-clara.css', './styles/admin-usabilidad.css', './styles/admin-ux-claridad-final.css', './styles/admin-auditoria-practica.css', './styles/admin-pasos-faciles.css', './styles/admin-experiencia-amigable.css', './styles/admin-carbon-premium.css', './styles/admin-reservas-claras.css', './styles/admin-ui-product-finish.css', './styles/admin-mobile-topbar.css', './styles/admin-identidad-premium-real.css', './styles/admin-diseno-referencia-vigorlook.css', './styles/admin-vigorlook-sistema-unificado.css', './styles/admin-navegacion-interior-editorial.css', './styles/admin-menu-logout-premium-final.css', './styles/admin-notificaciones-vigorlook-premium.css', './styles/admin-cinco-modulos-refinados.css', './styles/admin-gymdash-figma-2026.css', './styles/admin-gymdash-layout-final.css', './styles/admin-gymdash-fidelidad-final.css'],
+  styleUrls: ['../mallqui-admin.css', '../ui-readable.css', './styles/admin-live.css', '../crossfit-final.css', './styles/admin-dashboard-polish.css', './styles/admin-dashboard-premium.css', './styles/admin-mantis-interactions.css', './styles/admin-dashboard-refined.css', './styles/admin-mantis-reference.css', './styles/admin-efsrt-validation.css', './styles/admin-mallqui-original-palette.css', './styles/admin-claridad.css', './styles/admin-efsrt-simplificado.css', './styles/admin-navegacion-clara.css', './styles/admin-usabilidad.css', './styles/admin-ux-claridad-final.css', './styles/admin-auditoria-practica.css', './styles/admin-pasos-faciles.css', './styles/admin-experiencia-amigable.css', './styles/admin-carbon-premium.css', './styles/admin-reservas-claras.css', './styles/admin-ui-product-finish.css', './styles/admin-mobile-topbar.css', './styles/admin-identidad-premium-real.css', './styles/admin-diseno-referencia-vigorlook.css', './styles/admin-vigorlook-sistema-unificado.css', './styles/admin-navegacion-interior-editorial.css', './styles/admin-menu-logout-premium-final.css', './styles/admin-notificaciones-vigorlook-premium.css', './styles/admin-cinco-modulos-refinados.css', './styles/admin-gymdash-figma-2026.css', './styles/admin-gymdash-layout-final.css', './styles/admin-gymdash-fidelidad-final.css', './styles/admin-gymdash-captura-exacta.css'],
   encapsulation: ViewEncapsulation.None,
   template: `
-  <div class="admin-shell admin-home-redesign mg-admin-studio mg-admin-vigorlook" [class.admin-sidebar-collapsed]="sidebarCerrado" [class.mg-mantis-collapsed]="sidebarCerrado" [class.mg-mantis-dark]="modoDashboard==='oscuro'" [class.mg-mantis-compact]="densidadDashboard==='compacta'" [class.mg-gymdash-home]="seccion==='dashboard'">
+  <div id="mallqui-gymdash-reference" class="admin-shell admin-home-redesign mg-admin-studio mg-admin-vigorlook" [class.admin-sidebar-collapsed]="sidebarCerrado" [class.mg-mantis-collapsed]="sidebarCerrado" [class.mg-mantis-dark]="modoDashboard==='oscuro'" [class.mg-mantis-compact]="densidadDashboard==='compacta'" [class.mg-gymdash-home]="seccion==='dashboard'">
     <header class="mg-current-topbar">
       <div class="mg-mantis-identity">
         <button type="button" class="mg-mantis-icon-button mg-mantis-nav-toggle" (click)="toggleSidebar()"
@@ -65,6 +65,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
         <button type="button" class="mg-mantis-profile-button"
           (click)="alternarPerfilMantis()" [attr.aria-expanded]="perfilAbiertoMantis"
           aria-label="Opciones de mi cuenta" title="Opciones de mi cuenta">
+          <span class="gd-user-avatar" aria-hidden="true">{{(auth.usuario?.nombre_usuario || 'MG').slice(0,2).toUpperCase()}}</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
             <circle cx="12" cy="8" r="3.3"/><path d="M5 20v-1.5a7 7 0 0 1 14 0V20"/>
           </svg>
@@ -168,16 +169,17 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
       </aside>
     </div>
     <aside class="mg-current-sidebar">
-      <div class="mg-brand" aria-label="Mallqui Gym, panel de administración">
+      <div class="mg-brand" aria-label="GymDash, panel de administración de Mallqui Gym">
         <img class="mg-brand-logo" src="/assets/mallqui-logo.svg" alt="" width="44" height="44">
-        <span><strong>Mallqui</strong><b>Gym</b></span>
+        <span class="gd-plain-brand">GymDash</span>
+        <button type="button" class="gd-sidebar-close" [attr.aria-label]="sidebarCerrado ? 'Mostrar navegación' : 'Contraer navegación'" title="Contraer menú" (click)="toggleSidebar()">×</button>
       </div>
 
       <nav class="admin-main-nav mg-clear-navigation mg-focus-sidebar" aria-label="Ir a un área del gimnasio">
         <button type="button" class="mg-focus-nav-button" [class.active]="seccion==='dashboard'"
           [attr.aria-current]="seccion==='dashboard' ? 'page' : null"
           (click)="cambiarSegcion('dashboard')">
-          <span class="mg-focus-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5M5.5 9.5V21h13V9.5M9 21v-7h6v7"/></svg></span>
+          <span class="mg-focus-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></span>
           <span>Dashboard</span>
         </button>
         <button type="button" class="mg-focus-nav-button" *ngFor="let area of areasPanelAdmin"
@@ -324,24 +326,24 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
 
           <section class="mg-efsrt-kpis" aria-label="Indicadores obtenidos de MySQL">
             <article>
-              <span>Socios activos</span><span class="gd-kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M17 9a3 3 0 0 1 0 6M17 17a4 4 0 0 1 4 3"/></svg></span>
+              <span>Alumnos activos</span><span class="gd-kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M17 9a3 3 0 0 1 0 6M17 17a4 4 0 0 1 4 3"/></svg></span>
               <strong>{{indicadoresRapidos?.clientes?.activos ?? (fuenteKpiDisponible('socios') ? (dashboard?.clientes?.activos ?? clientesActivos ?? 0) : '—')}}</strong>
-              <small>{{indicadoresRapidos?.clientes ? 'Miembros registrados' : (dashboardCargando ? 'Consultando socios...' : (fuenteKpiDisponible('socios') ? 'Miembros registrados' : 'Datos de socios no disponibles'))}}</small>
+              <small>{{indicadoresRapidos?.clientes || fuenteKpiDisponible('socios') ? 'Activos' : (dashboardCargando ? 'Cargando…' : 'Sin datos')}}</small>
             </article>
             <article>
               <span>Reservas de hoy</span><span class="gd-kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M7 2v5M17 2v5M3 9h18M8 14l3 3 5-5"/></svg></span>
               <strong>{{indicadoresRapidos?.reservas?.hoy ?? (fuenteKpiDisponible('reservas') ? (dashboard?.reservas?.hoy ?? reservasHoyDashboard().length) : '—')}}</strong>
-              <small>{{indicadoresRapidos?.reservas ? 'Sesiones programadas' : (dashboardCargando ? 'Consultando reservas...' : (fuenteKpiDisponible('reservas') ? 'Sesiones programadas' : 'Falta habilitar las reservas en MySQL'))}}</small>
+              <small>{{indicadoresRapidos?.reservas || fuenteKpiDisponible('reservas') ? 'Hoy' : (dashboardCargando ? 'Cargando…' : 'Sin datos')}}</small>
             </article>
             <article>
               <span>Membresías por vencer</span><span class="gd-kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>
               <strong>{{indicadoresRapidos?.membresias?.por_vencer_7_dias ?? (dashboardCargando ? '—' : (dashboard?.membresias ? totalMembresiasPorVencerDashboard : '—'))}}</strong>
-              <small>{{indicadoresRapidos?.membresias ? 'Próximos 7 días' : (dashboardCargando ? 'Consultando membresías...' : (dashboard?.membresias ? 'Próximos 7 días' : 'Información no disponible'))}}</small>
+              <small>{{indicadoresRapidos?.membresias || dashboard?.membresias ? '7 días' : (dashboardCargando ? 'Cargando…' : 'Sin datos')}}</small>
             </article>
             <article>
               <span>Ingresos del mes</span><span class="gd-kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 15h3M14 15h4"/></svg></span>
               <strong>{{indicadoresRapidos?.ingresos ? 'S/ ' + (indicadoresRapidos.ingresos.total_mes | number:'1.2-2') : (fuenteKpiDisponible('ingresos') ? 'S/ ' + ((dashboard?.ingresos?.total_mes ?? 0) | number:'1.2-2') : '—')}}</strong>
-              <small>{{indicadoresRapidos?.ingresos ? 'Pagos y ventas confirmados' : (dashboardCargando ? 'Consultando ingresos...' : (fuenteKpiDisponible('ingresos') ? 'Pagos y ventas' : 'Faltan tablas de pagos y ventas'))}}</small>
+              <small>{{indicadoresRapidos?.ingresos || fuenteKpiDisponible('ingresos') ? 'Este mes' : (dashboardCargando ? 'Cargando…' : 'Sin datos')}}</small>
             </article>
           </section>
 
@@ -349,7 +351,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
             <article class="gd-feed-card gd-activity-card">
               <header>
                 <div>
-                  <h3>Actividad reciente</h3>
+                  <h3>Actividad Reciente</h3>
                   <p>Últimos movimientos registrados en el gimnasio.</p>
                 </div>
                 <button type="button" (click)="cambiarSegcion('reservas')" aria-label="Consultar todas las reservas">Ver reservas →</button>
@@ -381,7 +383,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
 
             <article class="gd-feed-card gd-upcoming-card">
               <header>
-                <div><h3>Próximos eventos</h3><p>Clases y reservas programadas.</p></div>
+                <div><h3>Próximos Eventos</h3><p>Clases y reservas programadas.</p></div>
                 <button type="button" (click)="cambiarSegcion('clases')" aria-label="Ver todas las clases">Ver clases →</button>
               </header>
               <div class="gd-upcoming-list" *ngIf="eventosProximosGymDash().length; else gdSinEventos">
