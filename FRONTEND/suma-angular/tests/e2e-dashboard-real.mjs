@@ -188,8 +188,23 @@ try {
       .waitFor({timeout:20000});
     assert.equal(await page.locator('.mg-premium-analytics-grid .mg-premium-card').count(),3,
       'Los tres gráficos del gimnasio deben aparecer después de los KPI.');
+    // Portada editorial: puede ser más alta que la portada compacta anterior.
+    // Conservamos una comprobación funcional: indicadores visibles en el primer pantallazo.
     const encabezado=await page.locator('.mg-efsrt-hero').boundingBox();
-    assert.ok(encabezado && encabezado.height<165,'El encabezado no debe ocultar la información útil.');
+    const primerKpi=await page.locator('.mg-efsrt-kpis article').first().boundingBox();
+    const viewport=page.viewportSize();
+    assert.ok(encabezado && viewport && encabezado.height<Math.min(450,viewport.height*.52),
+      'La portada premium no debe ocupar más de la mitad de la pantalla.');
+    assert.ok(primerKpi && primerKpi.y<viewport.height,
+      'Al abrir Inicio debe verse al menos el comienzo de los indicadores reales.');
+    assert.equal(await page.locator('.mg-admin-hero-ctas>button').count(),2,
+      'Registrar socio y Ver reservas deben quedar visibles y sin duplicar accesos.');
+    assert.equal(await page.locator('.mg-first-steps-grid .mg-admin-step-photo').count(),3,
+      'Socios, membresías y reservas deben mostrar sus fotos locales.');
+    await page.waitForFunction(()=>{
+      const img=document.querySelector('.mg-admin-hero-photo');
+      return Boolean(img && img.complete && img.naturalWidth>0);
+    },null,{timeout:12000});
     await page.screenshot({
       path:'evidencias-dashboard/20_Panel_operativo_compacto.png',
       fullPage:true,animations:'disabled'
