@@ -602,3 +602,9 @@
     opacity:1!important;background:#d7183c!important;
   }
 }
+
+
+/* La referencia de Configuración no muestra un pie adicional debajo de la tarjeta. */
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary:has(.gd-figma-config)>main.mg-current-content>footer.cf-global-footer{
+  display:none!important;
+}
