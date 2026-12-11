@@ -82,7 +82,94 @@ import { AdminApiService } from './admin-api.service';
             <button type="button" role="tab" [attr.aria-selected]="filtroEstado==='borradores'" [class.active]="filtroEstado==='borradores'" (click)="filtroEstado='borradores';menuNotificacionId=null">Borradores</button>
           </div>
 
-          <div class="gd-notif-list" [class.gd-notif-sent-list]="filtroEstado==='enviadas'" *ngIf="notificacionesFiltradas.length">
+          <!-- Todas: lista directa de datos reales, sin depender del filtro combinado de otras pestañas. -->
+          <div class="gd-notif-list gd-notif-all-feed" *ngIf="filtroEstado==='todas'">
+            <ng-container *ngIf="!notificaciones.length">
+              <p class="gd-notif-example-heading">Vista previa del diseño · Los siguientes ejemplos no son notificaciones enviadas</p>
+              <article class="gd-notif-entry gd-notif-preview gd-notif-figma-card">
+                <div class="gd-notif-entry-head">
+                  <div class="gd-notif-entry-titles">
+                    <h3>Recordatorio de Clase</h3>
+                    <span class="gd-notif-chip reminder">reminder</span>
+                    <span class="gd-notif-status draft">ejemplo</span>
+                  </div>
+                </div>
+                <p>Tu clase de yoga comienza en 30 minutos. ¡No olvides tu esterilla!</p>
+                <div class="gd-notif-entry-meta">
+                  <span class="gd-notif-meta-icon"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 9h18c0-1-3-2-3-9"/><path d="M10 21h4"/></svg> Portal del socio</span>
+                  <span>Sin destinatarios · Ejemplo</span>
+                </div>
+              </article>
+              <article class="gd-notif-entry gd-notif-preview gd-notif-figma-card">
+                <div class="gd-notif-entry-head">
+                  <div class="gd-notif-entry-titles">
+                    <h3>Promoción Especial</h3>
+                    <span class="gd-notif-chip promo">promotion</span>
+                    <span class="gd-notif-status draft">ejemplo</span>
+                  </div>
+                </div>
+                <p>¡50% de descuento en membresías Premium este mes! No dejes pasar esta oportunidad.</p>
+                <div class="gd-notif-entry-meta"><span>✉ Sin enviar</span><span>Sin destinatarios · Ejemplo</span></div>
+              </article>
+            </ng-container>
+
+            <article class="gd-notif-entry" *ngFor="let n of notificacionesAgrupadas; trackBy: trackNotificacion">
+              <div class="gd-notif-entry-head">
+                <div class="gd-notif-entry-titles">
+                  <h3>{{n.titulo || 'Sin título'}}</h3>
+                  <span class="gd-notif-chip" [class.reminder]="n.tipo==='Clase' || n.tipo==='Entrenamiento'" [class.alert]="n.tipo==='Pago'" [class.promo]="n.tipo==='Membresia'">{{etiquetaTipo(n.tipo)}}</span>
+                  <span class="gd-notif-status">sent</span>
+                </div>
+                <div class="gd-notif-menu-wrap">
+                  <button class="gd-notif-more" type="button" [attr.aria-expanded]="menuNotificacionId===idNotificacion(n)" (click)="alternarMenuNotificacion(n)" aria-label="Acciones del aviso enviado">···</button>
+                  <div *ngIf="menuNotificacionId===idNotificacion(n)" class="gd-notif-popover">
+                    <button type="button" (click)="duplicarNotificacion(n)">Duplicar aviso</button>
+                    <button type="button" class="danger" (click)="eliminarNotificacion(n)">Eliminar aviso</button>
+                  </div>
+                </div>
+              </div>
+              <p>{{n.mensaje}}</p>
+              <div class="gd-notif-entry-meta">
+                <span>✉ Portal del socio</span>
+                <span>{{n.destinatarios}} destinatario{{n.destinatarios===1?'':'s'}}</span>
+                <span>{{fechaRelativaNotificacion(n.fecha)}}</span>
+              </div>
+            </article>
+
+            <ng-container *ngFor="let n of programadas">
+              <article class="gd-notif-entry" *ngIf="n && n.estado==='Pendiente'">
+                <div class="gd-notif-entry-head">
+                  <div class="gd-notif-entry-titles">
+                    <h3>{{n.titulo}}</h3><span class="gd-notif-chip alert">{{etiquetaTipo(n.tipo)}}</span><span class="gd-notif-status scheduled">scheduled</span>
+                  </div>
+                  <button type="button" class="gd-notif-more" (click)="cancelarProgramada(n)" aria-label="Cancelar notificación programada">···</button>
+                </div>
+                <p>{{n.mensaje}}</p>
+                <div class="gd-notif-entry-meta"><span>✉ Portal del socio</span><span>{{n.destinatarios}} destinatarios</span><span>Programada para {{fechaProgramacion(n.fecha_programada)}}</span></div>
+              </article>
+            </ng-container>
+
+            <article class="gd-notif-entry" *ngFor="let n of borradores">
+              <div class="gd-notif-entry-head">
+                <div class="gd-notif-entry-titles">
+                  <h3>{{n.titulo || 'Borrador sin título'}}</h3>
+                  <span class="gd-notif-chip">{{etiquetaTipo(n.tipo)}}</span>
+                  <span class="gd-notif-status draft">draft</span>
+                </div>
+                <div class="gd-notif-menu-wrap">
+                  <button class="gd-notif-more" type="button" [attr.aria-expanded]="menuNotificacionId===idNotificacionBorrador(n)" (click)="alternarMenuBorrador(n)" aria-label="Acciones del borrador">···</button>
+                  <div *ngIf="menuNotificacionId===idNotificacionBorrador(n)" class="gd-notif-popover">
+                    <button type="button" (click)="editarBorrador(n)">Editar borrador</button>
+                    <button type="button" class="danger" (click)="eliminarBorrador(n)">Eliminar borrador</button>
+                  </div>
+                </div>
+              </div>
+              <p>{{n.mensaje || 'Sin mensaje'}}</p>
+              <div class="gd-notif-entry-meta"><span>✉ Sin enviar</span><span>{{n.id_cliente ? '1 destinatario' : 'Sin destinatarios asignados'}}</span><span>Borrador</span></div>
+            </article>
+          </div>
+
+          <div class="gd-notif-list" [class.gd-notif-sent-list]="filtroEstado==='enviadas'" *ngIf="filtroEstado!=='todas' && notificacionesFiltradas.length">
             <article class="gd-notif-entry" [class.gd-notif-simple]="filtroEstado!=='todas'"
                      *ngFor="let n of notificacionesFiltradas; trackBy: trackNotificacion">
               <div class="gd-notif-entry-head">
@@ -173,7 +260,7 @@ import { AdminApiService } from './admin-api.service';
           </div>
 
           <div class="gd-notif-no-data"
-               *ngIf="!notificacionesFiltradas.length && (filtroEstado==='borradores' || !notificacionesConsultadas && filtroEstado==='enviadas' || !programadasConsultadas && filtroEstado==='programadas' || filtroEstado==='todas' || !!busquedaNotificacion || !!tipoFiltro)">
+               *ngIf="!notificacionesFiltradas.length && (filtroEstado==='borradores' || !notificacionesConsultadas && filtroEstado==='enviadas' || !programadasConsultadas && filtroEstado==='programadas' || !!busquedaNotificacion || !!tipoFiltro)">
             <strong>{{filtroEstado==='borradores' ? 'Todavía no tienes borradores' : filtroEstado==='programadas' ? 'No hay avisos programados' : 'No hay notificaciones para mostrar'}}</strong>
             <p>{{filtroEstado==='borradores' ? 'Guarda un borrador desde Nueva Notificación y aparecerá en esta sección.' : 'Los avisos reales aparecerán aquí cuando existan registros. Puedes crear uno nuevo.'}}</p>
             <button type="button" (click)="filtroEstado==='programadas' ? abrirProgramacion() : abrirNuevaNotificacion()">＋ Nueva Notificación</button>
@@ -483,6 +570,12 @@ import { AdminApiService } from './admin-api.service';
     .gd-notif-meta-icon svg{width:15px!important;height:15px!important}
     @media(max-width:700px){.gd-notifications{margin-right:0!important}.gd-notif-entry.gd-notif-simple{padding:20px 16px!important;min-height:130px!important}.gd-notif-draft-send{height:36px!important}}
 
+    .gd-notif-all-feed {display:flex!important;flex-direction:column!important;gap:16px!important;min-height:160px!important}
+    .gd-notif-all-feed>.gd-notif-entry {display:flex!important;visibility:visible!important;opacity:1!important;min-height:139px!important;border-radius:17px!important}
+    .gd-notif-all-feed .gd-notif-entry-head {display:flex!important;align-items:center!important}
+    .gd-notif-example-heading {margin:0!important;font:450 12px/1.45 Inter,"Segoe UI",Arial,sans-serif!important;color:#7a7e8a!important}
+    .gd-notif-all-feed>.gd-notif-figma-card {padding:25px!important}
+    .gd-notifications .gd-notif-tabs button.active {border-radius:20px!important}
     /* 11-DIC-2026: Figma GymDash - esquinas SUAVES, no tarjetas cuadradas.
        Limitado al módulo Notificaciones; sin modificar Dashboard general ni Entrenador. */
     .gd-notifications .gd-notif-stat-grid .gd-notif-stat {
@@ -868,6 +961,15 @@ export class AdminComunicacionComponent implements OnInit, OnChanges, OnDestroy 
 
   trackNotificacion(_index: number, n: any): string {
     return this.idNotificacion(n);
+  }
+
+  idNotificacionBorrador(n: any): string {
+    return 'draft-' + String(n?.id_borrador || '');
+  }
+
+  alternarMenuBorrador(n: any): void {
+    const id = this.idNotificacionBorrador(n);
+    this.menuNotificacionId = this.menuNotificacionId === id ? null : id;
   }
 
   alternarMenuNotificacion(n: any): void {
