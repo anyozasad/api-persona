@@ -25,7 +25,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
         <button type="button" class="mg-mantis-icon-button mg-mantis-nav-toggle" (click)="toggleSidebar()"
           [attr.aria-label]="sidebarCerrado ? 'Expandir menú' : 'Contraer menú'" [attr.title]="sidebarCerrado ? 'Expandir menú' : 'Contraer menú'">☰</button>
         <div class="mg-top-greeting">
-          <h1>{{seccion==='dashboard' ? 'Inicio' : tituloActual}}</h1>
+          <h1>{{seccion==='dashboard' ? 'Dashboard' : tituloActual}}</h1>
           <span>{{fechaDashboard}}</span>
         </div>
       </div>
@@ -261,21 +261,15 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
       <ng-container *ngIf="seccion==='dashboard'">
         <section class="mg-dashboard mg-efsrt-dashboard" aria-label="Panel de control de Mallqui Gym">
 
-          <header class="mg-efsrt-hero mg-vigor-welcome">
-            <img class="mg-admin-hero-photo" src="/assets/mallqui/mallqui-referencia-gym-equipos-4k.webp"
-                 alt="" aria-hidden="true" fetchpriority="high" decoding="async">
-            <div class="mg-vigor-welcome-copy">
-              <span class="mg-efsrt-eyebrow">MALLQUI GYM · ADMINISTRACIÓN</span>
-              <h2>Buenos días, administrador</h2>
-              <p>{{fechaDashboard}} · Gestión de socios, membresías y reservas del gimnasio.</p>
+          <header class="gd-live-heading" aria-label="Resumen de administración">
+            <div class="gd-live-intro">
+              <span class="gd-section-kicker">MALLQUI GYM / ADMINISTRACIÓN</span>
+              <h2>Resumen del gimnasio</h2>
+              <p>Socios, reservas y movimientos reales del gimnasio · {{fechaDashboard}}</p>
             </div>
-            <div class="mg-admin-hero-ctas" aria-label="Acciones principales">
-              <button type="button" class="mg-admin-cta-main" (click)="abrirNuevoSocioDesdeDashboard()">
-                <span aria-hidden="true">＋</span> Nuevo socio
-              </button>
-              <button type="button" class="mg-admin-cta-alt" (click)="cambiarSegcion('pagos')">
-                <span aria-hidden="true">▣</span> Ver pagos
-              </button>
+            <div class="gd-live-hero-actions">
+              <button type="button" class="gd-button-primary" (click)="abrirNuevoSocioDesdeDashboard()">＋ Nuevo socio</button>
+              <button type="button" class="gd-button-outline" (click)="cambiarSegcion('pagos')">Ver pagos</button>
             </div>
           </header>
 
@@ -328,66 +322,91 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
 
           <section class="mg-efsrt-kpis" aria-label="Indicadores obtenidos de MySQL">
             <article>
-              <span>Socios activos</span>
+              <span>Socios activos</span><span class="gd-kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M17 9a3 3 0 0 1 0 6M17 17a4 4 0 0 1 4 3"/></svg></span>
               <strong>{{fuenteKpiDisponible('socios') ? (dashboard?.clientes?.activos ?? clientesActivos ?? 0) : '—'}}</strong>
               <small>{{dashboardCargando ? 'Cargando información...' : (fuenteKpiDisponible('socios') ? 'Miembros registrados' : 'Datos de socios no disponibles')}}</small>
             </article>
             <article>
-              <span>Reservas de hoy</span>
+              <span>Reservas de hoy</span><span class="gd-kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M7 2v5M17 2v5M3 9h18M8 14l3 3 5-5"/></svg></span>
               <strong>{{fuenteKpiDisponible('reservas') ? (dashboard?.reservas?.hoy ?? reservasHoyDashboard().length) : '—'}}</strong>
               <small>{{dashboardCargando ? 'Cargando información...' : (fuenteKpiDisponible('reservas') ? 'Sesiones programadas' : 'Falta habilitar las reservas en MySQL')}}</small>
             </article>
             <article>
-              <span>Membresías por vencer</span>
+              <span>Membresías por vencer</span><span class="gd-kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>
               <strong>{{dashboardCargando ? '—' : (dashboard?.membresias ? totalMembresiasPorVencerDashboard : '—')}}</strong>
               <small>{{dashboardCargando ? 'Cargando información...' : (dashboard?.membresias ? 'Próximos 7 días' : 'Información no disponible')}}</small>
             </article>
             <article>
-              <span>Ingresos del mes</span>
+              <span>Ingresos del mes</span><span class="gd-kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 15h3M14 15h4"/></svg></span>
               <strong>{{fuenteKpiDisponible('ingresos') ? 'S/ ' + ((dashboard?.ingresos?.total_mes ?? 0) | number:'1.2-2') : '—'}}</strong>
               <small>{{dashboardCargando ? 'Cargando información...' : (fuenteKpiDisponible('ingresos') ? 'Pagos y ventas' : 'Faltan tablas de pagos y ventas')}}</small>
             </article>
           </section>
 
-          <section class="mg-vigor-operations" aria-label="Reservas y renovaciones">
-            <article class="mg-vigor-panel mg-vigor-reservations">
-              <header class="mg-vigor-panel-heading">
-                <div><span>AGENDA</span><h3>Reservas de hoy</h3></div>
-                <button type="button" (click)="cambiarSegcion('reservas')">Ver todas →</button>
-              </header>
-              <div class="mg-vigor-bookings" *ngIf="reservasHoyDashboard().length; else mgVigorNoReservations">
-                <div class="mg-vigor-booking" *ngFor="let reserva of reservasHoyDashboard().slice(0,4)">
-                  <strong>{{reserva.clase?.hora_inicio ? (''+reserva.clase.hora_inicio).slice(0,5) : '—'}}</strong>
-                  <div><b>{{reserva.clase?.nombre || 'Clase reservada'}}</b><small>{{nombreCliente(reserva.cliente) || 'Socio registrado'}}</small></div>
-                  <span>Registrada</span>
+          <section class="gd-live-feed" aria-label="Actividad reciente y próximos eventos">
+            <article class="gd-feed-card gd-activity-card">
+              <header>
+                <div>
+                  <h3>Actividad reciente</h3>
+                  <p>Últimos movimientos registrados en el gimnasio.</p>
                 </div>
+                <button type="button" (click)="cambiarSegcion('reservas')" aria-label="Consultar todas las reservas">Ver reservas →</button>
+              </header>
+              <div class="gd-activity-stream" *ngIf="actividadRecienteGymDash().length; else gdSinActividad">
+                <button type="button" class="gd-activity-line"
+                        *ngFor="let item of actividadRecienteGymDash().slice(0,5)"
+                        (click)="cambiarSegcion(item.destino)" [attr.aria-label]="'Abrir '+item.titulo">
+                  <span class="gd-activity-dot" [class.gd-money]="item.tipo==='pago'"
+                        [class.gd-booked]="item.tipo==='reserva'" aria-hidden="true"></span>
+                  <span class="gd-activity-main">
+                    <strong>{{item.titulo}}</strong>
+                    <small>{{item.descripcion}}</small>
+                  </span>
+                  <time>{{item.fecha | date:'dd/MM, HH:mm'}}</time>
+                </button>
               </div>
-              <ng-template #mgVigorNoReservations>
-                <div class="mg-vigor-empty">No hay reservas registradas para hoy.</div>
+              <ng-template #gdSinActividad>
+                <div class="gd-feed-empty">
+                  <strong>{{dashboardCargando ? 'Consultando movimientos...' : 'Sin movimientos recientes'}}</strong>
+                  <p>{{dashboardCargando ? 'Cargando registros del gimnasio.' : 'Las reservas y pagos registrados aparecerán aquí.'}}</p>
+                </div>
               </ng-template>
-              <button type="button" class="mg-vigor-footer-action" (click)="cambiarSegcion('clases')">Consultar horarios y clases →</button>
+              <div class="gd-feed-footer">
+                <span class="gd-data-dot"></span> Información del sistema
+                <button type="button" (click)="cambiarSegcion('pagos')">Consultar pagos →</button>
+              </div>
             </article>
-            <article class="mg-vigor-panel mg-vigor-renewals">
-              <header class="mg-vigor-panel-heading">
-                <div><span>SEGUIMIENTO</span><h3>Renovaciones pendientes</h3></div>
-                <button type="button" (click)="cambiarSegcion('renovaciones')">Ver socios →</button>
+
+            <article class="gd-feed-card gd-upcoming-card">
+              <header>
+                <div><h3>Próximos eventos</h3><p>Clases y reservas programadas.</p></div>
+                <button type="button" (click)="cambiarSegcion('clases')" aria-label="Ver todas las clases">Ver clases →</button>
               </header>
-              <div class="mg-vigor-renewal-summary">
-                <div><strong>{{dashboardCargando ? '—' : (dashboard?.membresias ? totalMembresiasPorVencerDashboard : '—')}}</strong><small>Membresías próximas a vencer</small></div>
-                <span class="mg-vigor-due-pill" *ngIf="totalMembresiasPorVencerDashboard>0">Requieren atención</span>
+              <div class="gd-upcoming-list" *ngIf="eventosProximosGymDash().length; else gdSinEventos">
+                <button type="button" class="gd-upcoming-item"
+                        *ngFor="let evento of eventosProximosGymDash().slice(0,4)"
+                        (click)="cambiarSegcion(evento.destino)"
+                        [attr.aria-label]="'Ver '+evento.titulo">
+                  <span class="gd-event-date">
+                    <strong>{{evento.fecha | date:'dd'}}</strong>
+                    <small>{{evento.fecha | date:'MMM'}}</small>
+                  </span>
+                  <span class="gd-event-info">
+                    <strong>{{evento.titulo}}</strong>
+                    <small>{{evento.descripcion}}</small>
+                    <time>{{evento.fecha | date:'EEE, HH:mm'}}</time>
+                  </span>
+                  <span class="gd-event-arrow" aria-hidden="true">›</span>
+                </button>
               </div>
-              <div class="mg-vigor-renewal-rows" *ngIf="membresiasPorVencerDashboard.length">
-                <div *ngFor="let registro of membresiasPorVencerDashboard.slice(0,2)">
-                  <b>{{nombreCliente(registro.cliente)}}</b>
-                  <span>Vence: {{registro.fecha_fin || 'Sin fecha'}}</span>
+              <ng-template #gdSinEventos>
+                <div class="gd-feed-empty">
+                  <strong>{{dashboardCargando ? 'Consultando agenda...' : 'No hay clases próximas'}}</strong>
+                  <p>Cuando se registren horarios o reservas aparecerán aquí.</p>
                 </div>
-              </div>
-              <div class="mg-vigor-empty" *ngIf="!dashboardCargando && dashboard?.membresias && totalMembresiasPorVencerDashboard===0">
-                No hay membresías próximas a vencer.
-              </div>
-              <div class="mg-vigor-pending-payments">
-                <div><small>PAGOS PENDIENTES</small><strong>{{dashboard?.membresias?.pagos_pendientes ?? '—'}}</strong></div>
-                <button type="button" (click)="cambiarSegcion('pagos')">Revisar pagos →</button>
+              </ng-template>
+              <div class="gd-upcoming-footer">
+                <button type="button" (click)="cambiarSegcion('reservas')">Gestionar reservas →</button>
               </div>
             </article>
           </section>
@@ -5892,6 +5911,73 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       },
       error:e=>this.mostrarError(e)
     });
+  }
+
+  /** Actividad reciente con registros reales; no usa cifras ni personas de ejemplo. */
+  actividadRecienteGymDash(): Array<{fecha:string;titulo:string;descripcion:string;tipo:string;destino:string}> {
+    const pagos = (Array.isArray(this.pagos) ? this.pagos : []).map((p:any) => ({
+      fecha: String(p?.fecha_pago || p?.created_at || p?.fecha || ''),
+      titulo: 'Pago registrado',
+      descripcion: this.nombreCliente(p?.cliente) || 'Pago de membresía o compra',
+      tipo: 'pago',
+      destino: 'pagos'
+    }));
+    const reservas = (Array.isArray(this.reservas) ? this.reservas : []).map((r:any) => ({
+      fecha: String(r?.created_at || r?.fecha_reserva || r?.fecha_clase || ''),
+      titulo: String(r?.estado || '').toLowerCase() === 'cancelada' ? 'Reserva cancelada' : 'Reserva de clase',
+      descripcion: [this.nombreCliente(r?.cliente),r?.clase?.nombre].filter(Boolean).join(' · ') || 'Reserva del gimnasio',
+      tipo: 'reserva',
+      destino: 'reservas'
+    }));
+    return [...pagos,...reservas]
+      .filter(item => item.fecha && !Number.isNaN(new Date(item.fecha.replace(' ','T')).getTime()))
+      .sort((a,b) => new Date(b.fecha.replace(' ','T')).getTime() - new Date(a.fecha.replace(' ','T')).getTime())
+      .slice(0,6);
+  }
+
+  /** Agenda de los próximos siete días, solo con clases/fechas registradas. */
+  eventosProximosGymDash(): Array<{fecha:string;titulo:string;descripcion:string;destino:string}> {
+    const inicio = new Date();
+    inicio.setHours(0,0,0,0);
+    const limite = new Date(inicio);
+    limite.setDate(limite.getDate()+7);
+    const reservas = (Array.isArray(this.reservas) ? this.reservas : [])
+      .filter((r:any) => String(r?.estado || '').toLowerCase()!=='cancelada')
+      .map((r:any) => ({
+        fecha: String(r?.fecha_clase || '').slice(0,10)+'T'+String(r?.clase?.hora_inicio || '08:00').slice(0,5)+':00',
+        titulo: String(r?.clase?.nombre || 'Clase reservada'),
+        descripcion: this.nombreCliente(r?.cliente) || 'Socio con reserva',
+        destino: 'reservas'
+      }))
+      .filter((r:any) => {
+        const fecha = new Date(r.fecha);
+        return !Number.isNaN(fecha.getTime()) && fecha>=inicio && fecha<limite;
+      });
+    if (reservas.length) {
+      return reservas.sort((a,b)=>a.fecha.localeCompare(b.fecha)).slice(0,5);
+    }
+
+    const nombres = ['domingo','lunes','martes','miercoles','jueves','viernes','sabado'];
+    const eventos: Array<{fecha:string;titulo:string;descripcion:string;destino:string}> = [];
+    for (let i=0;i<7;i++) {
+      const dia = new Date(inicio);
+      dia.setDate(inicio.getDate()+i);
+      const clave = nombres[dia.getDay()];
+      for (const clase of Array.isArray(this.clases)?this.clases:[]) {
+        if (String(clase?.estado || 'Activo').toLowerCase()!=='activo') continue;
+        const diaClase = String(clase?.dia_semana || '').normalize('NFD')
+          .replace(/[\u0300-\u036f]/g,'').toLowerCase();
+        if (!diaClase.includes(clave)) continue;
+        const hora = String(clase?.hora_inicio || '00:00').slice(0,5);
+        eventos.push({
+          fecha: [dia.getFullYear(),String(dia.getMonth()+1).padStart(2,'0'),String(dia.getDate()).padStart(2,'0')].join('-')+'T'+hora+':00',
+          titulo: String(clase?.nombre || 'Clase programada'),
+          descripcion: 'Horario registrado · '+hora,
+          destino: 'clases'
+        });
+      }
+    }
+    return eventos.sort((a,b)=>a.fecha.localeCompare(b.fecha)).slice(0,5);
   }
 
   /** Agenda real del día: no mezcla reservas antiguas ni futuras. */
