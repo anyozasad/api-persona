@@ -25,7 +25,7 @@
           <summary>
             <small>{{hora(evento.clase.hora_inicio)}}</small>
             <strong>{{evento.clase.nombre}}</strong>
-            <span *ngIf="evento.reservado" class="mg-agenda-reservado">Reservada</span>
+            <span *ngIf="evento.reservado" class="mg-agenda-reservado">{{modo==='entrenador' ? 'Con reservas' : 'Reservada'}}</span>
             <span class="mg-agenda-expande">Ver detalles</span>
           </summary>
           <div class="mg-agenda-detalle">
