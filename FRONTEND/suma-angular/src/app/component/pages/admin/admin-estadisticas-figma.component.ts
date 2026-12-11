@@ -82,7 +82,24 @@ export class AdminEstadisticasFigmaComponent implements OnInit {
     }));
   }
   get lineaHoras(): string {
-    return this.puntosHoras.map((p,i)=>(i?' L ':'M ')+p.x.toFixed(1)+' '+p.y.toFixed(1)).join('');
+    // La referencia Figma utiliza una curva suave, no segmentos angulares.
+    // Los puntos siguen siendo los conteos reales devueltos por la API.
+    const puntos = this.puntosHoras;
+    if (!puntos.length) return '';
+    const formato = (v: number) => v.toFixed(1);
+    let trazado = 'M ' + formato(puntos[0].x) + ' ' + formato(puntos[0].y);
+    for (let i = 0; i < puntos.length - 1; i++) {
+      const a = puntos[Math.max(0, i - 1)];
+      const b = puntos[i];
+      const c = puntos[i + 1];
+      const d = puntos[Math.min(puntos.length - 1, i + 2)];
+      const c1x = b.x + (c.x - a.x) / 6;
+      const c1y = b.y + (c.y - a.y) / 6;
+      const c2x = c.x - (d.x - b.x) / 6;
+      const c2y = c.y - (d.y - b.y) / 6;
+      trazado += ' C ' + [c1x, c1y, c2x, c2y, c.x, c.y].map(formato).join(' ');
+    }
+    return trazado;
   }
   get ejercicios(): {nombre:string;total:number}[] {
     return Array.isArray(this.estadisticas?.ejercicios_populares) ? this.estadisticas!.ejercicios_populares : [];
