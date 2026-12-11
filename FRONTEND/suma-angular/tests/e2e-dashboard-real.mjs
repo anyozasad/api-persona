@@ -1076,8 +1076,8 @@ try {
       'Inicio debe tener solo tres accesos útiles: Socios, Membresías y Reservas.');
     assert.deepEqual(await atajosInicio.evaluateAll(botones=>
       botones.map(boton=>boton.getAttribute('aria-label'))),
-      ['Abrir Socios','Abrir Membresías','Abrir Reservas'],
-      'Los botones de Inicio deben indicar con claridad a dónde llevan.');
+      ['Abrir Socios para registrar y consultar','Abrir Membresías para consultar vigencia y pagos','Abrir Reservas para consultar clases y horarios'],
+      'Los accesos de Inicio deben explicar su destino y la tarea disponible.');
     assert.equal(await inicio.locator('button').count(),3,
       'Los tres accesos rápidos son los únicos botones del resumen.');
 
