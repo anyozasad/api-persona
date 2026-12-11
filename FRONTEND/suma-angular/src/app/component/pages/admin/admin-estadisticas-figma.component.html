@@ -1,0 +1,94 @@
+
+<section class="fs-stats" aria-label="Estadísticas del gimnasio">
+  <div class="fs-kpis">
+    <article class="fs-kpi">
+      <div><span>Usuarios Totales</span><strong>{{estadisticas?.usuarios_total ?? dashboard?.clientes?.total ?? '—'}}</strong>
+        <small class="fs-good" *ngIf="dashboard?.clientes?.nuevos_mes !== undefined">↗ {{dashboard?.clientes?.nuevos_mes}} nuevos este mes</small>
+        <small class="fs-muted" *ngIf="dashboard?.clientes?.nuevos_mes === undefined">Socios registrados</small></div>
+      <div class="fs-icon fs-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="9" cy="7" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6M19 14a5 5 0 0 1 3 5v1"/></svg></div>
+    </article>
+    <article class="fs-kpi">
+      <div><span>Entrenamientos/Mes</span><strong>{{estadisticas?.entrenamientos_mes ?? '—'}}</strong><small class="fs-muted">Sesiones completadas registradas</small></div>
+      <div class="fs-icon fs-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M2 12h4l3-7 5 14 3-7h5"/></svg></div>
+    </article>
+    <article class="fs-kpi">
+      <div><span>Ingresos Mensuales</span><strong>S/ {{ingresos | number:'1.0-0'}}</strong>
+        <small class="fs-good" *ngIf="tieneVariacion && variacionIngresos >= 0">↗ +{{variacionIngresos | number:'1.1-1'}}% respecto al mes anterior</small>
+        <small class="fs-down" *ngIf="tieneVariacion && variacionIngresos < 0">↘ {{variacionIngresos | number:'1.1-1'}}% respecto al mes anterior</small>
+        <small class="fs-muted" *ngIf="!tieneVariacion">Ingresos reales del mes</small></div>
+      <div class="fs-icon fs-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 20V9m5 11V5m5 15v-8m5 8V3M2 21h20"/></svg></div>
+    </article>
+    <article class="fs-kpi">
+      <div><span>Retención</span><strong>{{estadisticas?.retencion_pct === null || estadisticas?.retencion_pct === undefined ? '—' : (estadisticas?.retencion_pct | number:'1.1-1') + '%'}}</strong>
+        <small class="fs-muted">Renovaciones · últimos 30 días</small></div>
+      <div class="fs-icon fs-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 17 9 11l4 4 8-9M15 6h6v6"/></svg></div>
+    </article>
+  </div>
+
+  <div class="fs-primary">
+    <article class="fs-panel">
+      <header><h3>Crecimiento Mensual</h3><small>Usuarios nuevos</small></header>
+      <div class="fs-growth" role="img" aria-label="Altas de socios durante los últimos seis meses">
+        <div class="fs-ticks"><span *ngFor="let tick of ticksCrecimiento">{{tick}}</span></div>
+        <div class="fs-bars-space">
+          <div class="fs-lines"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="fs-bars"><div class="fs-bar-group" *ngFor="let p of crecimiento">
+            <div class="fs-bar" [style.height.%]="alturaBarra(p.total)" [attr.title]="p.total + ' usuarios nuevos'"></div>
+            <span>{{p.mes}}</span>
+          </div></div>
+        </div>
+      </div>
+      <p class="fs-empty" *ngIf="!crecimientoConDatos">No hay nuevas inscripciones registradas durante estos meses.</p>
+    </article>
+    <article class="fs-panel fs-plan-panel">
+      <header><h3>Distribución de Membresías</h3><small>Socios con membresía vigente</small></header>
+      <div class="fs-donut-box"><div class="fs-donut" [style.background]="donutFondo" role="img" [attr.aria-label]="donutDescripcion">
+        <div class="fs-donut-hole"><strong>{{totalMembresias}}</strong><small>Vigentes</small></div>
+      </div></div>
+      <div class="fs-legend" *ngIf="sectores.length"><span *ngFor="let s of sectores"><i [style.background]="s.color"></i>{{s.nombre}} ({{s.porcentaje | number:'1.0-0'}}%)</span></div>
+      <p class="fs-empty" *ngIf="!sectores.length">No hay membresías vigentes registradas.</p>
+    </article>
+  </div>
+
+  <div class="fs-secondary">
+    <article class="fs-panel">
+      <header><h3>Actividad por Horas</h3><small>Asistencias del mes en intervalos de dos horas</small></header>
+      <svg class="fs-line-graph" viewBox="0 0 680 285" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Asistencias según la hora de entrada">
+        <g class="fs-grid">
+          <line x1="54" y1="28" x2="650" y2="28"/><line x1="54" y1="80" x2="650" y2="80"/>
+          <line x1="54" y1="132" x2="650" y2="132"/><line x1="54" y1="184" x2="650" y2="184"/>
+          <line x1="54" y1="236" x2="650" y2="236"/>
+        </g>
+        <g class="fs-axis">
+          <text x="45" y="32" text-anchor="end">{{maxHora}}</text>
+          <text x="45" y="84" text-anchor="end">{{tickHora(0.75)}}</text>
+          <text x="45" y="136" text-anchor="end">{{tickHora(0.5)}}</text>
+          <text x="45" y="188" text-anchor="end">{{tickHora(0.25)}}</text>
+          <text x="45" y="240" text-anchor="end">0</text>
+        </g>
+        <line x1="54" y1="236" x2="650" y2="236" stroke="#a9adb5" stroke-width="1"/>
+        <line x1="54" y1="28" x2="54" y2="236" stroke="#a9adb5" stroke-width="1"/>
+        <path *ngIf="actividadConDatos" [attr.d]="lineaHoras" stroke="#397ef1" fill="none" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+        <g *ngFor="let p of puntosHoras">
+          <circle *ngIf="actividadConDatos" [attr.cx]="p.x" [attr.cy]="p.y" r="4.3" fill="#397ef1"/>
+          <text class="fs-hour-label" [attr.x]="p.x" y="263" text-anchor="middle">{{p.hora}}</text>
+        </g>
+      </svg>
+      <p class="fs-empty" *ngIf="!actividadConDatos">Todavía no hay asistencias registradas este mes.</p>
+    </article>
+    <article class="fs-panel fs-popular">
+      <header><h3>Ejercicios Más Populares</h3><small>Según frecuencia en las rutinas</small></header>
+      <div class="fs-exercises" *ngIf="ejercicios.length">
+        <div class="fs-exercise" *ngFor="let item of ejercicios">
+          <div><span [title]="item.nombre">{{item.nombre}}</span><small>{{item.total}}</small></div>
+          <section class="fs-track"><i [style.width.%]="anchoEjercicio(item.total)"></i></section>
+        </div>
+      </div>
+      <p class="fs-empty" *ngIf="!ejercicios.length">Sin ejercicios registrados en las rutinas.</p>
+    </article>
+  </div>
+
+  <p class="fs-source-note" *ngIf="!cargando && !error">Datos registrados en Mallqui Gym · {{estadisticas?.periodo || 'Mes actual'}}. No se utilizan cifras de demostración.</p>
+  <p class="fs-state" *ngIf="cargando">Consultando estadísticas reales del gimnasio…</p>
+  <p class="fs-state" *ngIf="error">No se pudieron consultar algunos gráficos. <button type="button" (click)="cargar()">Reintentar</button></p>
+</section>
