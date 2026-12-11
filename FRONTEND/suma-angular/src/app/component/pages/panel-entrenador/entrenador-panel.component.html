@@ -520,10 +520,13 @@
             {{filtroRutinas || filtroEstadoRutinas!=='Todas' ? 'No encontramos rutinas con esos filtros. Cambia el estado o prueba otra búsqueda.' : 'Todavía no has creado rutinas. Usa «Nueva rutina» para comenzar.'}}
           </p>
         </section>
+        <app-vinculo-entrenamiento modo="entrenador" [rutinas]="rutinas"></app-vinculo-entrenamiento>
       </ng-container>
 
       <section *ngIf="seccion==='clases'" class="trainer-card trainer-section trainer-classes-page">
         <div class="trainer-section-head"><div><span>MI AGENDA</span><h2>Clases asignadas</h2><p>Consulta horarios, cupos y reservas antes de pasar asistencia.</p></div><strong class="trainer-count">{{clasesFiltradas.length}} de {{clases.length}} clases</strong></div>
+        <app-agenda-semanal-gym modo="entrenador" [clases]="clases" [reservas]="reservas"
+          [nombreEntrenador]="nombreEntrenador" (verAsistencia)="irAsistenciaClase($event)"></app-agenda-semanal-gym>
         <div class="trainer-list-search" role="search" aria-label="Buscar entre mis clases">
           <label class="trainer-search trainer-list-search-field">
             <span>Buscar clase</span>
