@@ -12,6 +12,52 @@ use Illuminate\Support\Facades\DB;
 
 class ComunicacionAdminController extends Controller
 {
+    public function programadas(\App\Services\NotificacionesProgramadasService $servicio)
+    {
+        if ($error = $this->diagnosticarTabla('notificaciones_programadas')) return $error;
+        // En despliegues que duermen, las consultas activan los avisos cuya hora ya llegó.
+        $servicio->despacharPendientes();
+        return response()->json(DB::table('notificaciones_programadas')
+            ->orderByDesc('created_at')->limit(100)->get());
+    }
+
+    public function crearProgramada(Request $request)
+    {
+        if ($error = $this->diagnosticarTabla('notificaciones_programadas')) return $error;
+        $datos = $request->validate([
+            'id_cliente' => 'nullable|integer|exists:clientes,id_cliente',
+            'titulo' => 'required|string|max:150',
+            'mensaje' => 'required|string|min:2|max:2000',
+            'tipo' => 'nullable|string|max:30',
+            'fecha_programada' => 'required|date|after:now',
+        ]);
+        $destinatarios = Cliente::where('estado', 'Activo')
+            ->when(! empty($datos['id_cliente']), fn($q) => $q->where('id_cliente', $datos['id_cliente']))
+            ->count();
+        if ($destinatarios === 0) return response()->json(['mensaje' => 'No hay socios activos para recibir el aviso.'], 422);
+        $id = DB::table('notificaciones_programadas')->insertGetId([
+            'id_cliente' => $datos['id_cliente'] ?? null,
+            'titulo' => trim($datos['titulo']), 'mensaje' => trim($datos['mensaje']),
+            'tipo' => $datos['tipo'] ?? 'Informacion',
+            'fecha_programada' => \Carbon\Carbon::parse($datos['fecha_programada'])->utc(),
+            'estado' => 'Pendiente', 'destinatarios' => $destinatarios,
+            'created_at' => now(), 'updated_at' => now(),
+        ], 'id_programacion');
+        return response()->json(['mensaje' => 'Notificación programada correctamente.', 'id_programacion' => $id], 201);
+    }
+
+    public function cancelarProgramada(string $id)
+    {
+        if ($error = $this->diagnosticarTabla('notificaciones_programadas')) return $error;
+        $canceladas = DB::table('notificaciones_programadas')
+            ->where('id_programacion', $id)->where('estado', 'Pendiente')
+            ->update(['estado' => 'Cancelada', 'updated_at' => now()]);
+        if ($canceladas === 0) return response()->json([
+            'mensaje' => 'Esta programación no existe o ya no se puede cancelar.',
+        ], 409);
+        return response()->json(['mensaje' => 'Notificación programada cancelada.']);
+    }
+
     public function notificaciones()
     {
         if ($error = $this->diagnosticarTabla('notificaciones_cliente')) return $error;
