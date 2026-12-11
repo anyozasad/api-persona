@@ -188,21 +188,25 @@ try {
       .waitFor({timeout:20000});
     assert.equal(await page.locator('.mg-premium-analytics-grid .mg-premium-card').count(),3,
       'Los tres gráficos del gimnasio deben aparecer después de los KPI.');
-    // Portada editorial: puede ser más alta que la portada compacta anterior.
-    // Conservamos una comprobación funcional: indicadores visibles en el primer pantallazo.
-    const encabezado=await page.locator('.mg-efsrt-hero').boundingBox();
+    // Diseño GymDash de Figma: cabecera compacta, indicadores a primera vista,
+    // después actividad y próximos eventos, y accesos al final. La portada
+    // editorial antigua ya no existe, deliberadamente.
+    const encabezado=await page.locator('.mg-current-topbar').boundingBox();
     const primerKpi=await page.locator('.mg-efsrt-kpis article').first().boundingBox();
+    const feed=await page.locator('.gd-live-feed').boundingBox();
     const viewport=page.viewportSize();
-    assert.ok(encabezado && viewport && encabezado.height<Math.min(450,viewport.height*.52),
-      'La portada premium no debe ocupar más de la mitad de la pantalla.');
+    assert.ok(encabezado && viewport && encabezado.height<120,
+      'La cabecera GymDash debe ser compacta y no ocupar media pantalla.');
     assert.ok(primerKpi && primerKpi.y<viewport.height,
-      'Al abrir Inicio debe verse al menos el comienzo de los indicadores reales.');
-    assert.equal(await page.locator('.mg-admin-hero-ctas>button').count(),2,
-      'Registrar socio y Ver reservas deben quedar visibles y sin duplicar accesos.');
+      'Los cuatro KPI deben comenzar dentro de la primera pantalla.');
+    assert.ok(feed && primerKpi && feed.y > primerKpi.y + primerKpi.height,
+      'Actividad reciente y próximos eventos deben quedar debajo de los KPI.');
+    assert.equal(await page.locator('.gd-live-hero-actions>button').count(),2,
+      'Nuevo socio y Ver pagos siguen accesibles después de las estadísticas.');
     assert.equal(await page.locator('.mg-first-steps-grid .mg-admin-step-photo').count(),3,
       'Socios, membresías y reservas deben mostrar sus fotos locales.');
     await page.waitForFunction(()=>{
-      const img=document.querySelector('.mg-admin-hero-photo');
+      const img=document.querySelector('.mg-first-steps-grid .mg-admin-step-photo');
       return Boolean(img && img.complete && img.naturalWidth>0);
     },null,{timeout:12000});
     await page.screenshot({
