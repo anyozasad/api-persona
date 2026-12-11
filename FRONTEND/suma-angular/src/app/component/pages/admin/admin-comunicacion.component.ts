@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, ElementRef, Input, OnChanges, OnDestroy, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AdminApiService } from './admin-api.service';
 
@@ -118,8 +118,7 @@ import { AdminApiService } from './admin-api.service';
           <p class="gd-notif-data-note" *ngIf="filtroEstado!=='borradores' && filtroEstado!=='programadas'">Los indicadores se calculan a partir de los registros disponibles en el historial. El sistema muestra hasta 100 notificaciones recientes.</p>
         </section>
 
-        <div *ngIf="modalNotificacionAbierto" class="gd-notif-modal-backdrop">
-          <section class="gd-notif-modal" role="dialog" aria-modal="true" aria-labelledby="gd-notif-modal-title">
+        <dialog #notifDialog class="gd-notif-modal" aria-modal="true" aria-labelledby="gd-notif-modal-title" (cancel)="alCancelarNotificacion($event)">
             <header class="gd-notif-modal-header">
               <div><h2 id="gd-notif-modal-title">{{idBorradorEditando!==null ? 'Editar borrador' : 'Crear Notificación'}}</h2><p>Envía un nuevo aviso a los socios del gimnasio</p></div>
               <button type="button" aria-label="Cerrar ventana de notificación" (click)="cerrarModalNotificacion()">×</button>
@@ -157,8 +156,7 @@ import { AdminApiService } from './admin-api.service';
                 <button type="button" class="gd-notif-draft" [disabled]="guardando || (!notificacionForm.titulo.trim() && !notificacionForm.mensaje.trim())" (click)="guardarBorrador()">Guardar Borrador</button>
               </div>
             </form>
-          </section>
-        </div>
+        </dialog>
       </ng-container>
 
       <ng-container *ngIf="modo==='soporte'">
@@ -392,8 +390,10 @@ import { AdminApiService } from './admin-api.service';
     .gd-notif-no-data p {margin:0!important;max-width:470px!important;color:#797d85!important;line-height:1.5!important;font-size:13px!important}
     .gd-notif-no-data button {padding:10px 15px!important;border:0!important;border-radius:6px!important;background:#0c0d20!important;color:#fff!important;font-weight:600!important;cursor:pointer!important}
     .gd-notif-data-note {margin:-12px 0 0!important;color:#9599a2!important;font:400 11px/1.4 Inter,"Segoe UI",Arial,sans-serif!important}
-    .gd-notif-modal-backdrop {position:fixed!important;inset:0!important;z-index:99999!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow-y:auto!important;padding:20px!important;background:rgba(0,0,0,.54)!important}
-    .gd-notif-modal {display:block!important;width:min(550px,100%)!important;max-height:calc(100dvh - 40px)!important;overflow-y:auto!important;padding:24px 27px 26px!important;border:0!important;border-radius:11px!important;background:#fff!important;color:#10121c!important;box-shadow:0 15px 65px rgba(0,0,0,.18)!important;font-family:Inter,"Segoe UI",Arial,sans-serif!important}
+    /* El dialogo nativo entra en el top layer del navegador: no queda recortado por el scroll, transform ni el sidebar del dashboard. */
+    dialog.gd-notif-modal:not([open]) {display:none!important}
+    dialog.gd-notif-modal[open] {display:block!important;position:fixed!important;inset:0!important;margin:auto!important;width:min(550px,calc(100vw - 32px))!important;max-width:calc(100vw - 32px)!important;max-height:calc(100dvh - 40px)!important;overflow-y:auto!important;padding:24px 27px 26px!important;border:0!important;border-radius:11px!important;background:#fff!important;color:#10121c!important;box-shadow:0 15px 65px rgba(0,0,0,.18)!important;font-family:Inter,"Segoe UI",Arial,sans-serif!important;box-sizing:border-box!important;z-index:999999!important}
+    dialog.gd-notif-modal::backdrop {background:rgba(0,0,0,.52)!important}
     .gd-notif-modal-header {display:flex!important;justify-content:space-between!important;align-items:flex-start!important;gap:18px!important;margin-bottom:23px!important}
     .gd-notif-modal-header h2 {margin:0 0 8px!important;color:#11131b!important;font:650 20px/1.25 Inter,"Segoe UI",Arial,sans-serif!important}
     .gd-notif-modal-header p {margin:0!important;color:#898c93!important;font-size:14px!important;line-height:1.4!important}
@@ -414,11 +414,12 @@ import { AdminApiService } from './admin-api.service';
     .gd-notif-modal-actions button:disabled {opacity:.5!important;cursor:not-allowed!important}
     @media(max-width:1050px){.gd-notif-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}}
     @media(max-width:700px){.gd-notifications{gap:16px!important}.gd-notif-stat{min-height:140px!important;padding:16px 8px!important}.gd-notif-top-actions button{font-size:12px!important;padding:9px 11px!important}.gd-notif-filters{grid-template-columns:1fr!important}.gd-notif-entry{padding:18px 16px!important}.gd-notif-entry-meta{gap:8px 14px!important}.gd-notif-tabs button{font-size:12px!important}.gd-notif-modal{padding:20px 17px!important}.gd-notif-stat-grid{gap:11px!important}.gd-notif-stat strong{font-size:23px!important}}
-    @media(max-width:420px){.gd-notif-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.gd-notif-modal-columns{grid-template-columns:1fr!important}.gd-notif-modal-actions{grid-template-columns:1fr!important}.gd-notif-modal-backdrop{padding:10px!important}.gd-notif-modal{max-height:calc(100dvh - 20px)!important}.gd-notif-entry-titles{gap:5px!important}}
+    @media(max-width:420px){.gd-notif-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.gd-notif-modal-columns{grid-template-columns:1fr!important}.gd-notif-modal-actions{grid-template-columns:1fr!important}dialog.gd-notif-modal[open]{max-height:calc(100dvh - 20px)!important}.gd-notif-entry-titles{gap:5px!important}}
 
   `]
 })
 export class AdminComunicacionComponent implements OnInit, OnChanges, OnDestroy {
+  @ViewChild('notifDialog') private notifDialog?: ElementRef<HTMLDialogElement>;
   @Input() modo: 'comunicacion' | 'soporte' = 'comunicacion';
   @Output() atenderRutina = new EventEmitter<any>();
   @Output() atenderPedido = new EventEmitter<any>();
@@ -464,6 +465,7 @@ export class AdminComunicacionComponent implements OnInit, OnChanges, OnDestroy 
 
   ngOnDestroy(): void {
     if (this.autoRefreshId) clearInterval(this.autoRefreshId);
+    if (this.notifDialog?.nativeElement.open) this.notifDialog.nativeElement.close();
   }
 
   ngOnChanges(changes: SimpleChanges): void {
@@ -517,7 +519,7 @@ export class AdminComunicacionComponent implements OnInit, OnChanges, OnDestroy 
       next: r => {
         this.guardando = false;
         this.borrarBorradorEnviado();
-        this.modalNotificacionAbierto = false;
+        this.cerrarModalNotificacion();
         this.filtroEstado = 'todas';
         this.notificacionForm = { id_cliente: null, tipo: 'Informacion', titulo: '', mensaje: '' };
         this.mostrarToast(r?.mensaje || 'Notificación enviada.');
@@ -599,10 +601,19 @@ export class AdminComunicacionComponent implements OnInit, OnChanges, OnDestroy 
     this.notificacionForm = { id_cliente: null, tipo: 'Informacion', titulo: '', mensaje: '' };
     this.error = '';
     this.modalNotificacionAbierto = true;
+    const dialogo = this.notifDialog?.nativeElement;
+    if (dialogo && !dialogo.open) dialogo.showModal();
   }
 
   cerrarModalNotificacion(): void {
     if (this.guardando) return;
+    this.modalNotificacionAbierto = false;
+    this.idBorradorEditando = null;
+    if (this.notifDialog?.nativeElement.open) this.notifDialog.nativeElement.close();
+  }
+
+  alCancelarNotificacion(evento: Event): void {
+    if (this.guardando) { evento.preventDefault(); return; }
     this.modalNotificacionAbierto = false;
     this.idBorradorEditando = null;
   }
