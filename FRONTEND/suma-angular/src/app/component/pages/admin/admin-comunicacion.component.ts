@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, ElementRef, Input, OnChanges, OnDestroy, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { forkJoin } from 'rxjs';
 import { AdminApiService } from './admin-api.service';
 
 @Component({
@@ -108,7 +109,7 @@ import { AdminApiService } from './admin-api.service';
                     <button type="button" (click)="n.esBorrador ? editarBorrador(n) : duplicarNotificacion(n)">
                       {{n.esBorrador ? 'Editar borrador' : 'Duplicar aviso'}}
                     </button>
-                    <button *ngIf="n.esProgramada || n.esBorrador || !n.esGrupo" type="button" class="danger"
+                    <button *ngIf="true" type="button" class="danger"
                             (click)="n.esProgramada ? cancelarProgramada(n) : n.esBorrador ? eliminarBorrador(n) : eliminarNotificacion(n)">
                       {{n.esProgramada ? 'Cancelar programación' : n.esBorrador ? 'Eliminar borrador' : 'Eliminar aviso'}}
                     </button>
@@ -632,16 +633,27 @@ export class AdminComunicacionComponent implements OnInit, OnChanges, OnDestroy 
   }
 
   eliminarNotificacion(n: any): void {
-    if (!n?.id_notificacion || !confirm('¿Eliminar esta notificación del historial?')) return;
-    this.api.eliminarNotificacionCliente(Number(n.id_notificacion)).subscribe({
-      next: r => {
-        this.mostrarToast(r?.mensaje || 'Notificación eliminada.');
+    const ids = Array.isArray(n?.idsNotificaciones) && n.idsNotificaciones.length
+      ? n.idsNotificaciones.map((id: any) => Number(id)).filter((id: number) => id > 0)
+      : [Number(n?.id_notificacion)].filter(id => id > 0);
+    if (!ids.length) return;
+    const aviso = ids.length > 1
+      ? '¿Eliminar los ' + ids.length + ' avisos enviados a los socios de este grupo? Dejarán de aparecer en sus cuentas.'
+      : '¿Eliminar esta notificación del historial? También dejará de mostrarse al socio.';
+    if (!confirm(aviso)) return;
+    forkJoin(ids.map(id => this.api.eliminarNotificacionCliente(id))).subscribe({
+      next: () => {
+        this.menuNotificacionId = null;
+        this.mostrarToast(ids.length === 1 ? 'Notificación eliminada.' : 'Notificaciones del grupo eliminadas.');
         this.cargarNotificaciones();
       },
-      error: e => this.error = this.mensajeError(e)
+      error: e => {
+        this.menuNotificacionId = null;
+        this.error = 'No se pudieron completar todas las eliminaciones. ' + this.mensajeError(e);
+        this.cargarNotificaciones();
+      }
     });
   }
-
 
   get programadasPendientes(): number {
     return this.programadas.filter(p => p.estado === 'Pendiente').length;
@@ -731,14 +743,34 @@ export class AdminComunicacionComponent implements OnInit, OnChanges, OnDestroy 
     return (100 * leidas / this.notificaciones.length).toFixed(1) + '%';
   }
 
+  /** Agrupa cada difusión por título, mensaje, tipo y minuto de envío:
+   * el backend crea un registro por socio y la interfaz muestra un aviso por envío. */
+  get notificacionesAgrupadas(): any[] {
+    const mapa = new Map<string, any>();
+    for (const n of this.notificaciones) {
+      const fechaMinuto = String(n.fecha || n.created_at || '').slice(0, 16);
+      const clave = [n.titulo, n.mensaje, n.tipo, fechaMinuto].map(v => String(v || '')).join('::');
+      const actual = mapa.get(clave);
+      if (actual) {
+        actual.destinatarios++;
+        actual.idsNotificaciones.push(n.id_notificacion);
+        actual.esGrupo = true;
+      } else {
+        const copia = {...n, destinatarios: 1, idsNotificaciones: [n.id_notificacion], esGrupo: false};
+        mapa.set(clave, copia);
+      }
+    }
+    return Array.from(mapa.values());
+  }
+
   get notificacionesFiltradas(): any[] {
     let datos: any[] = this.filtroEstado === 'programadas'
       ? this.programadas.filter(p => p.estado === 'Pendiente').map(p => ({...p, esProgramada: true}))
       : this.filtroEstado === 'borradores'
         ? this.borradores.map(b => ({ ...b, esBorrador: true }))
         : this.filtroEstado === 'todas'
-          ? [...this.programadas.filter(p => p.estado === 'Pendiente').map(p => ({ ...p, esProgramada: true })), ...this.borradores.map(b => ({ ...b, esBorrador: true })), ...this.notificaciones]
-          : this.notificaciones;
+          ? [...this.programadas.filter(p => p.estado === 'Pendiente').map(p => ({ ...p, esProgramada: true })), ...this.borradores.map(b => ({ ...b, esBorrador: true })), ...this.notificacionesAgrupadas]
+          : this.notificacionesAgrupadas;
     if (this.tipoFiltro) datos = datos.filter(n => n.tipo === this.tipoFiltro);
     const texto = this.busquedaNotificacion.trim().toLocaleLowerCase('es-PE');
     if (texto) datos = datos.filter(n => [n.titulo, n.mensaje, n.tipo, this.nombreCliente(n.cliente)]
