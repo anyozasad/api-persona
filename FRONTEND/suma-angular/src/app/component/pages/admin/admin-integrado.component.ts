@@ -115,6 +115,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
         <p class="mg-mantis-dropdown-subtitle">{{auth.usuario?.nombre_usuario || 'Administrador'}} · Administrador</p>
         <button type="button" (click)="irAAccesoRapido('configuracion')">⚙ Ajustes del gimnasio</button>
         <button type="button" (click)="gdAbrirSeguridadCuenta()">🔐 Cambiar contraseña y permisos</button>
+        <button type="button" (click)="gdAbrirHerramientasAvanzadas()">▤ Herramientas y diagnóstico avanzados</button>
         <button type="button" (click)="irAAccesoRapido('auditoria')">▤ Historial de actividad</button>
         <button type="button" (click)="actualizarSegcionActual(); cerrarMenusMantis()">↻ Actualizar pantalla</button>
         <button type="button" [attr.aria-expanded]="gdOtrasAreasAbiertas"
@@ -2806,9 +2807,10 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
                 <button type="button" disabled title="No se permite borrar todos los datos del gimnasio desde esta pantalla.">Eliminar Todos los Datos</button>
               </div>
             </div>
-            <button type="button" class="gd-advanced-expand" [attr.aria-expanded]="gdMostrarHerramientasAvanzadas"
-              (click)="gdMostrarHerramientasAvanzadas=!gdMostrarHerramientasAvanzadas">
-              {{gdMostrarHerramientasAvanzadas?'Ocultar herramientas de diagnóstico':'Ver otras herramientas y reglas operativas'}}
+            <button *ngIf="gdMostrarHerramientasAvanzadas" type="button" class="gd-advanced-expand"
+              aria-label="Ocultar herramientas de diagnóstico"
+              (click)="gdMostrarHerramientasAvanzadas=false">
+              Ocultar herramientas de diagnóstico
             </button>
           </article>
           <details *ngIf="gdConfigTab==='avanzado' && gdMostrarHerramientasAvanzadas" class="config-maintenance" aria-label="Mantenimiento de la base de datos">
@@ -4694,6 +4696,13 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     this.cambiarSegcion('configuracion');
     this.gdConfigTab='seguridad';
     this.gdSeguridadCuentaAbierta=true;
+  }
+  gdAbrirHerramientasAvanzadas():void {
+    this.cerrarMenusMantis();
+    this.cambiarSegcion('configuracion');
+    this.gdConfigTab='avanzado';
+    this.gdMostrarHerramientasAvanzadas=true;
+    this.verificarSistemaConfiguracion();
   }
   gdSeleccionarConfigTab(tab:'general'|'notificaciones'|'seguridad'|'facturacion'|'avanzado'):void {
     this.gdConfigTab=tab;
