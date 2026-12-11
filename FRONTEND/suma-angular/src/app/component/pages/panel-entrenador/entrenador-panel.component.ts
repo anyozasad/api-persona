@@ -22,10 +22,10 @@ interface ConfirmacionEntrenador {
   standalone: true,
   imports: [CommonModule, FormsModule],
   templateUrl: './entrenador-panel.component.html',
-  styleUrls: ['./entrenador-panel.component.css', './entrenador-experience-premium.css', './entrenador-ux-profesional.css', './entrenador-carbon-premium.css', './entrenador-ui-product-finish.css', './entrenador-mobile-topbar.css', './entrenador-identidad-vibrante.css', './entrenador-direccion-arte-premium.css', './entrenador-vigorlook-unificado.css', './entrenador-gymdash-figma-2026.css', './entrenador-gymdash-layout-final.css', './entrenador-gymdash-fidelidad-final.css', './entrenador-gymdash-captura-exacta.css', './entrenador-gymdash-usuarios-cards.css']
+  styleUrls: ['./entrenador-panel.component.css', './entrenador-experience-premium.css', './entrenador-ux-profesional.css', './entrenador-carbon-premium.css', './entrenador-ui-product-finish.css', './entrenador-mobile-topbar.css', './entrenador-identidad-vibrante.css', './entrenador-direccion-arte-premium.css', './entrenador-vigorlook-unificado.css', './entrenador-gymdash-figma-2026.css', './entrenador-gymdash-layout-final.css', './entrenador-gymdash-fidelidad-final.css', './entrenador-gymdash-captura-exacta.css', './entrenador-gymdash-usuarios-cards.css', './entrenador-gymdash-menu-botones.css']
 })
 export class EntrenadorPanelComponent implements OnInit {
-  seccion: 'resumen' | 'clientes' | 'rutinas' | 'clases' | 'reservas' = 'resumen';
+  seccion: 'resumen' | 'clientes' | 'ejercicios' | 'rutinas' | 'estadisticas' | 'notificaciones' | 'configuracion' | 'clases' | 'reservas' = 'resumen';
   /**
    * Ayuda breve por tarea: orienta sin cambiar los datos ni la navegación.
    * La pantalla de rutinas conserva su asistente original de tres etapas.
@@ -119,6 +119,60 @@ export class EntrenadorPanelComponent implements OnInit {
     const hoy = new Date();
     return [hoy.getFullYear(), String(hoy.getMonth() + 1).padStart(2, '0'),
       String(hoy.getDate()).padStart(2, '0')].join('-');
+  }
+
+
+  /** Siete botones de GymDash conectados con las operaciones reales del entrenador. */
+  readonly gdMenuEntrenador: Array<{nombre:string;destino:
+    'resumen'|'clientes'|'ejercicios'|'rutinas'|'estadisticas'|'notificaciones'|'configuracion';ayuda:string;icono:string}> = [
+    {nombre:'Dashboard',destino:'resumen',ayuda:'Actividad del entrenamiento',icono:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'},
+    {nombre:'Usuarios',destino:'clientes',ayuda:'Socios asignados y solicitudes',icono:'M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8a4 4 0 0 0 0 8M17 11a3 3 0 1 0 0-6M19 15a4 4 0 0 1 3 4v1'},
+    {nombre:'Ejercicios',destino:'ejercicios',ayuda:'Ejercicios guardados en las rutinas del entrenador',icono:'M13 2 4 13h7l-1 9 10-12h-7z'},
+    {nombre:'Rutinas',destino:'rutinas',ayuda:'Crear, editar y publicar planes de entrenamiento',icono:'M6.5 6.5 4 9l2.5 2.5m11-5L20 9l-2.5 2.5M4 9l6 6m4-6 6 6M9 18l9-9M6 15l3 3M15 6l3 3'},
+    {nombre:'Estadísticas',destino:'estadisticas',ayuda:'Resultados reales y rutinas publicadas',icono:'M4 20V9m5 11V4m5 16v-8m5 8V7M2 21h20'},
+    {nombre:'Notificaciones',destino:'notificaciones',ayuda:'Solicitudes de rutina pendientes',icono:'M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4'},
+    {nombre:'Configuración',destino:'configuracion',ayuda:'Cuenta del entrenador y herramientas de actualización',icono:'M12 3v2M12 19v2M3 12h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0z'}
+  ];
+  gdMenuCuentaAbierto=false;
+  gdBusquedaEjercicios='';
+  gdRutinaEjercicioSeleccionada=0;
+  get tituloVistaGymdashEntrenador():string {
+    const v:Record<string,string>={
+      resumen:'Dashboard',clientes:'Usuarios',ejercicios:'Biblioteca de Ejercicios',
+      rutinas:'Rutinas',estadisticas:'Estadísticas',notificaciones:'Notificaciones',
+      configuracion:'Configuración',clases:'Horarios de clases',reservas:'Asistencia a clases'
+    };
+    return v[this.seccion]||'Entrenador';
+  }
+  get gdEjerciciosEntrenador():any[] {
+    return this.rutinas.flatMap((r:any)=>
+      (Array.isArray(r.detalles)?r.detalles:[]).map((d:any)=>({
+        ...d,id_rutina:Number(r.id_rutina),nombre_rutina:String(r.nombre_rutina||''),
+        estado_rutina:String(r.estado||''),nombre_socio:this.nombreSocioDeRutina(r)
+      })));
+  }
+  get gdEjerciciosEntrenadorFiltrados():any[] {
+    const q=this.gdBusquedaEjercicios.trim().toLowerCase();
+    return this.gdEjerciciosEntrenador.filter(e=>!q ||
+      [e.ejercicio,e.nombre_rutina,e.zona,e.equipo,e.nombre_socio].map(v=>String(v||''))
+        .join(' ').toLowerCase().includes(q));
+  }
+  gdAbrirEdicionEjercicios():void {
+    const id=Number(this.gdRutinaEjercicioSeleccionada);
+    const rutina=this.rutinas.find(r=>Number(r.id_rutina)===id && r.estado!=='Finalizado');
+    if(!rutina){
+      this.error='Selecciona una rutina activa o en borrador. Las finalizadas conservan su historial.';
+      return;
+    }
+    this.seleccionarRutinaParaEjercicios(rutina);
+  }
+  gdEditarEjercicioDesdeBiblioteca(e:any):void {
+    const rutina=this.rutinas.find(r=>Number(r.id_rutina)===Number(e.id_rutina));
+    if(!rutina || rutina.estado==='Finalizado'){
+      this.error='No se pueden cambiar ejercicios de una rutina finalizada.';
+      return;
+    }
+    this.seleccionarRutinaParaEjercicios(rutina);
   }
 
   get nombreEntrenador(): string { return this.nombre(this.resumen?.entrenador); }
@@ -446,10 +500,14 @@ export class EntrenadorPanelComponent implements OnInit {
     };
   }
 
-  cambiar(seccion: 'resumen' | 'clientes' | 'rutinas' | 'clases' | 'reservas'): void {
+  cambiar(seccion: 'resumen' | 'clientes' | 'ejercicios' | 'rutinas' | 'estadisticas' | 'notificaciones' | 'configuracion' | 'clases' | 'reservas'): void {
     this.seccion = seccion;
     this.confirmacion = null;
     if (seccion === 'reservas') this.filtroClaseId = 0;
+    if (seccion !== 'configuracion') this.gdMenuCuentaAbierto=false;
+    if (seccion === 'ejercicios') {
+      this.gdRutinaEjercicioSeleccionada=Number(this.rutinas.find(r=>r.estado==='Inactivo')?.id_rutina||0);
+    }
     this.error = '';
   }
 
