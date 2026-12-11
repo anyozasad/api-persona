@@ -16,10 +16,10 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
   selector: 'app-admin-integrado',
   standalone: true,
   imports: [CommonModule, FormsModule, ProductosComponent, AdminComunicacionComponent, AdminClienteFichaComponent, AdminGymSuiteComponent, AdminApplicationsComponent, AdminDashboardToolsComponent],
-  styleUrls: ['../mallqui-admin.css', '../ui-readable.css', './styles/admin-live.css', '../crossfit-final.css', './styles/admin-dashboard-polish.css', './styles/admin-dashboard-premium.css', './styles/admin-mantis-interactions.css', './styles/admin-dashboard-refined.css', './styles/admin-mantis-reference.css', './styles/admin-efsrt-validation.css', './styles/admin-mallqui-original-palette.css', './styles/admin-claridad.css', './styles/admin-efsrt-simplificado.css', './styles/admin-navegacion-clara.css', './styles/admin-usabilidad.css', './styles/admin-ux-claridad-final.css', './styles/admin-auditoria-practica.css', './styles/admin-pasos-faciles.css', './styles/admin-experiencia-amigable.css', './styles/admin-carbon-premium.css', './styles/admin-reservas-claras.css', './styles/admin-ui-product-finish.css', './styles/admin-mobile-topbar.css', './styles/admin-identidad-premium-real.css', './styles/admin-diseno-referencia-vigorlook.css', './styles/admin-vigorlook-sistema-unificado.css', './styles/admin-navegacion-interior-editorial.css', './styles/admin-menu-logout-premium-final.css', './styles/admin-notificaciones-vigorlook-premium.css', './styles/admin-cinco-modulos-refinados.css', './styles/admin-gymdash-figma-2026.css', './styles/admin-gymdash-layout-final.css', './styles/admin-gymdash-fidelidad-final.css', './styles/admin-gymdash-captura-exacta.css', './styles/admin-gymdash-usuarios-cards.css'],
+  styleUrls: ['../mallqui-admin.css', '../ui-readable.css', './styles/admin-live.css', '../crossfit-final.css', './styles/admin-dashboard-polish.css', './styles/admin-dashboard-premium.css', './styles/admin-mantis-interactions.css', './styles/admin-dashboard-refined.css', './styles/admin-mantis-reference.css', './styles/admin-efsrt-validation.css', './styles/admin-mallqui-original-palette.css', './styles/admin-claridad.css', './styles/admin-efsrt-simplificado.css', './styles/admin-navegacion-clara.css', './styles/admin-usabilidad.css', './styles/admin-ux-claridad-final.css', './styles/admin-auditoria-practica.css', './styles/admin-pasos-faciles.css', './styles/admin-experiencia-amigable.css', './styles/admin-carbon-premium.css', './styles/admin-reservas-claras.css', './styles/admin-ui-product-finish.css', './styles/admin-mobile-topbar.css', './styles/admin-identidad-premium-real.css', './styles/admin-diseno-referencia-vigorlook.css', './styles/admin-vigorlook-sistema-unificado.css', './styles/admin-navegacion-interior-editorial.css', './styles/admin-menu-logout-premium-final.css', './styles/admin-notificaciones-vigorlook-premium.css', './styles/admin-cinco-modulos-refinados.css', './styles/admin-gymdash-figma-2026.css', './styles/admin-gymdash-layout-final.css', './styles/admin-gymdash-fidelidad-final.css', './styles/admin-gymdash-captura-exacta.css', './styles/admin-gymdash-usuarios-cards.css', './styles/admin-gymdash-menu-botones.css'],
   encapsulation: ViewEncapsulation.None,
   template: `
-  <div id="mallqui-gymdash-reference" class="admin-shell admin-home-redesign mg-admin-studio mg-admin-vigorlook" [class.admin-sidebar-collapsed]="sidebarCerrado" [class.mg-mantis-collapsed]="sidebarCerrado" [class.mg-mantis-dark]="modoDashboard==='oscuro'" [class.mg-mantis-compact]="densidadDashboard==='compacta'" [class.mg-gymdash-home]="seccion==='dashboard'" [class.gd-members-screen]="seccion==='clientes'">
+  <div id="mallqui-gymdash-reference" class="admin-shell admin-home-redesign mg-admin-studio mg-admin-vigorlook" [class.admin-sidebar-collapsed]="sidebarCerrado" [class.mg-mantis-collapsed]="sidebarCerrado" [class.mg-mantis-dark]="modoDashboard==='oscuro'" [class.mg-mantis-compact]="densidadDashboard==='compacta'" [class.mg-gymdash-home]="seccion==='dashboard'" [class.gd-members-screen]="seccion==='clientes'" [class.gd-figma-primary]="gdVistaFigmaPrincipal">
     <header class="mg-current-topbar">
       <div class="mg-mantis-identity">
         <button type="button" class="mg-mantis-icon-button mg-mantis-nav-toggle" (click)="toggleSidebar()"
@@ -115,6 +115,16 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
         <p class="mg-mantis-dropdown-subtitle">{{auth.usuario?.nombre_usuario || 'Administrador'}} · Administrador</p>
         <button type="button" (click)="irAAccesoRapido('configuracion')">⚙ Ajustes del gimnasio</button>
         <button type="button" (click)="irAAccesoRapido('auditoria')">▤ Historial de actividad</button>
+        <button type="button" (click)="actualizarSegcionActual(); cerrarMenusMantis()">↻ Actualizar pantalla</button>
+        <button type="button" [attr.aria-expanded]="gdOtrasAreasAbiertas"
+          (click)="gdOtrasAreasAbiertas=!gdOtrasAreasAbiertas">☷ Otras funciones del gimnasio</button>
+        <div *ngIf="gdOtrasAreasAbiertas" class="gd-other-areas" role="group" aria-label="Módulos anteriores de Mallqui Gym">
+          <div class="gd-other-area-group" *ngFor="let area of areasPanelAdmin">
+            <strong>{{area.nombre}}</strong>
+            <button type="button" *ngFor="let tarea of area.opciones"
+              (click)="gdOtrasAreasAbiertas=false;cambiarSegcion(tarea.id)">{{tarea.nombre}}</button>
+          </div>
+        </div>
         <button type="button" (click)="cerrarMenusMantis(); cerrarSesion()">↪ Cerrar sesión</button>
       </div>
     </header>
@@ -175,20 +185,16 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
         <button type="button" class="gd-sidebar-close" [attr.aria-label]="sidebarCerrado ? 'Mostrar navegación' : 'Contraer navegación'" title="Contraer menú" (click)="toggleSidebar()">×</button>
       </div>
 
-      <nav class="admin-main-nav mg-clear-navigation mg-focus-sidebar" aria-label="Ir a un área del gimnasio">
-        <button type="button" class="mg-focus-nav-button" [class.active]="seccion==='dashboard'"
-          [attr.aria-current]="seccion==='dashboard' ? 'page' : null"
-          (click)="cambiarSegcion('dashboard')">
-          <span class="mg-focus-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></span>
-          <span>Dashboard</span>
-        </button>
-        <button type="button" class="mg-focus-nav-button" *ngFor="let area of areasPanelAdmin"
-          [class.active]="areaActualAdmin?.id===area.id"
-          [attr.aria-current]="areaActualAdmin?.id===area.id ? 'page' : null"
-          [attr.title]="area.ayuda"
-          (click)="abrirAreaPrincipalAdmin(area.id)">
-          <span class="mg-focus-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path [attr.d]="iconoSeccionAdmin[area.id]"/></svg></span>
-          <span>{{area.nombre}}</span>
+      <nav class="admin-main-nav mg-clear-navigation mg-focus-sidebar gd-figma-nav" aria-label="Menú principal GymDash">
+        <button type="button" *ngFor="let item of gdMenuPrincipal" class="mg-focus-nav-button"
+          [class.active]="seccion===item.destino" [attr.aria-current]="seccion===item.destino?'page':null"
+          [attr.title]="item.ayuda" (click)="cambiarSegcion(item.destino)">
+          <span class="mg-focus-nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path [attr.d]="item.icono"/>
+            </svg>
+          </span>
+          <span>{{item.nombre}}</span>
         </button>
       </nav>
 
@@ -1041,6 +1047,140 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
         [modulo]="seccion">
       </app-admin-gym-suite>
 
+
+      <section *ngIf="seccion==='ejercicios-gymdash'" class="gd-fitness-screen gd-exercises-page"
+               aria-label="Biblioteca de ejercicios reales">
+        <div class="gd-fitness-heading">
+          <div><h2>Biblioteca de Ejercicios</h2>
+          <p>Ejercicios registrados en las rutinas de Mallqui Gym. Cada cambio se guarda en el sistema real.</p></div>
+        </div>
+        <div class="gd-fitness-kpis">
+          <article><small>Total Ejercicios</small><strong>{{gdEjercicios.length}}</strong></article>
+          <article><small>Rutinas registradas</small><strong>{{rutinas.length}}</strong></article>
+          <article><small>Con equipo definido</small><strong>{{gdEjerciciosConEquipo}}</strong></article>
+          <article><small>Tipos distintos</small><strong>{{gdTiposEjercicios}}</strong></article>
+        </div>
+        <div class="gd-fitness-actions">
+          <label class="gd-fitness-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg>
+            <input type="search" [(ngModel)]="gdEjerciciosBusqueda"
+               placeholder="Buscar por nombre, categoría o rutina..." aria-label="Buscar ejercicios">
+          </label>
+          <button type="button" class="gd-fitness-new" (click)="gdNuevoEjercicio()">＋ Nuevo Ejercicio</button>
+        </div>
+        <form class="gd-fitness-form" *ngIf="gdEjercicioFormularioAbierto" (ngSubmit)="gdGuardarEjercicio()"
+              aria-label="Formulario del ejercicio">
+          <header><h3>{{gdEjercicioEditandoId?'Editar ejercicio':'Nuevo Ejercicio'}}</h3>
+            <button type="button" (click)="gdEjercicioFormularioAbierto=false">× Cerrar</button>
+          </header>
+          <div class="gd-fitness-fields">
+            <label>Rutina a la que pertenece
+              <select name="gdexrutina" required [(ngModel)]="gdEjercicioForm.id_rutina">
+                <option [ngValue]="0">Seleccionar rutina</option>
+                <option *ngFor="let r of rutinas" [ngValue]="r.id_rutina">{{r.nombre_rutina}} · {{nombreCliente(r.cliente)}}</option>
+              </select>
+            </label>
+            <label>Nombre del ejercicio<input name="gdexnombre" required maxlength="150" [(ngModel)]="gdEjercicioForm.ejercicio"></label>
+            <label>Series<input type="number" min="1" max="20" name="gdexseries" required [(ngModel)]="gdEjercicioForm.series"></label>
+            <label>Repeticiones<input type="number" min="1" max="200" name="gdexreps" required [(ngModel)]="gdEjercicioForm.repeticiones"></label>
+            <label>Descanso (segundos)<input type="number" min="0" max="3600" name="gdexdescanso" [(ngModel)]="gdEjercicioForm.descanso_segundos"></label>
+            <label>Equipo (opcional)<input name="gdexequipo" maxlength="120" [(ngModel)]="gdEjercicioForm.equipo"></label>
+            <label>Zona corporal (opcional)<input name="gdexzona" maxlength="30" [(ngModel)]="gdEjercicioForm.zona"></label>
+            <label>Observaciones<input name="gdexobs" maxlength="500" [(ngModel)]="gdEjercicioForm.observaciones"></label>
+          </div>
+          <footer><button type="button" (click)="gdEjercicioFormularioAbierto=false">Cancelar</button>
+            <button type="submit" class="gd-fitness-new" [disabled]="gdEjercicioGuardando">{{gdEjercicioGuardando?'Guardando…':'Guardar Ejercicio'}}</button></footer>
+        </form>
+        <div class="gd-fitness-grid">
+          <article class="gd-fitness-card" *ngFor="let e of gdEjerciciosVisibles">
+            <header>
+              <div><h3>{{e.ejercicio}}</h3><small>{{e.nombre_rutina}}</small></div>
+              <button type="button" class="gd-fitness-more" [attr.aria-label]="'Opciones del ejercicio '+e.ejercicio"
+                [attr.aria-expanded]="gdEjercicioMenuId===e.id_detalle_rutina"
+                (click)="gdEjercicioMenuId=gdEjercicioMenuId===e.id_detalle_rutina?null:e.id_detalle_rutina">⋯</button>
+            </header>
+            <div class="gd-fitness-tags"><span>{{e.zona || 'Entrenamiento'}}</span><span>{{e.estado_rutina || 'Rutina'}}</span></div>
+            <p>{{e.observaciones || 'Ejercicio de '+e.nombre_socio}}</p>
+            <div class="gd-fitness-meta"><span>{{e.series}} series × {{e.repeticiones}} rep.</span><span>{{e.descanso_segundos??0}} s descanso</span></div>
+            <footer><span>{{e.equipo || 'Sin equipo registrado'}}</span>
+              <button type="button" (click)="gdEditarEjercicio(e)">Editar</button>
+            </footer>
+            <div class="gd-fitness-menu" *ngIf="gdEjercicioMenuId===e.id_detalle_rutina">
+              <button type="button" (click)="gdEditarEjercicio(e)">Editar ejercicio</button>
+              <button type="button" (click)="gdEliminarEjercicio(e)">Eliminar de la rutina</button>
+            </div>
+          </article>
+          <div *ngIf="!gdEjerciciosVisibles.length" class="gd-fitness-empty">
+            <h3>No hay ejercicios que mostrar</h3>
+            <p>{{gdEjerciciosBusqueda?'Prueba otra búsqueda.':'Aún no se han guardado ejercicios en las rutinas.'}}</p>
+            <button type="button" (click)="gdEjerciciosBusqueda=''">Ver todos</button>
+          </div>
+        </div>
+      </section>
+
+      <section *ngIf="seccion==='rutinas-gymdash'" class="gd-fitness-screen gd-routines-page"
+               aria-label="Rutinas reales del gimnasio">
+        <div class="gd-fitness-actions">
+          <label class="gd-fitness-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg>
+            <input type="search" [(ngModel)]="gdRutinasBusqueda"
+               placeholder="Buscar rutinas..." aria-label="Buscar rutinas">
+          </label>
+          <button type="button" class="gd-fitness-new" (click)="gdNuevaRutina()">＋ Nueva Rutina</button>
+        </div>
+        <form *ngIf="gdRutinaFormularioAbierto" class="gd-fitness-form" (ngSubmit)="gdGuardarRutina()"
+              aria-label="Asignar borrador de rutina">
+          <header><h3>Nueva Rutina</h3><button type="button" (click)="gdRutinaFormularioAbierto=false">× Cerrar</button></header>
+          <p>El administrador registra el borrador y lo asigna; el entrenador agrega ejercicios y publica la rutina.</p>
+          <div class="gd-fitness-fields">
+            <label>Socio
+              <select name="gdrsocio" required [(ngModel)]="gdRutinaForm.id_cliente">
+                <option [ngValue]="0">Seleccionar socio</option>
+                <option *ngFor="let c of clientes" [ngValue]="c.id_cliente">{{nombreCliente(c)}}</option>
+              </select>
+            </label>
+            <label>Entrenador
+              <select name="gdrentrenador" required [(ngModel)]="gdRutinaForm.id_entrenador">
+                <option [ngValue]="0">Seleccionar entrenador</option>
+                <option *ngFor="let e of entrenadores" [ngValue]="e.id_entrenador">{{nombreEntrenador(e)}}</option>
+              </select>
+            </label>
+            <label>Nombre de rutina<input name="gdrnombre" required maxlength="150" [(ngModel)]="gdRutinaForm.nombre_rutina"></label>
+            <label>Objetivo<input name="gdrobjetivo" maxlength="150" [(ngModel)]="gdRutinaForm.objetivo"></label>
+            <label>Fecha de inicio<input type="date" name="gdrfecha" required [(ngModel)]="gdRutinaForm.fecha_inicio"></label>
+          </div>
+          <footer><button type="button" (click)="gdRutinaFormularioAbierto=false">Cancelar</button>
+            <button type="submit" class="gd-fitness-new" [disabled]="gdRutinaGuardando">{{gdRutinaGuardando?'Guardando…':'Guardar borrador'}}</button></footer>
+        </form>
+        <div class="gd-fitness-grid">
+          <article class="gd-fitness-card" *ngFor="let r of gdRutinasVisibles">
+            <header><div><h3>{{r.nombre_rutina}}</h3><small>{{nombreCliente(r.cliente)}} · {{r.entrenador?.nombres || 'Entrenador asignado'}}</small></div>
+              <button type="button" class="gd-fitness-more" [attr.aria-label]="'Opciones de rutina '+r.nombre_rutina"
+                [attr.aria-expanded]="gdRutinaMenuId===r.id_rutina"
+                (click)="gdRutinaMenuId=gdRutinaMenuId===r.id_rutina?null:r.id_rutina">⋯</button></header>
+            <div class="gd-fitness-tags"><span>{{r.estado || 'Borrador'}}</span><span>{{r.objetivo || 'Entrenamiento'}}</span></div>
+            <p>{{r.descripcion || 'Rutina asignada al socio para seguimiento del entrenador.'}}</p>
+            <div class="gd-fitness-meta"><span>{{r.detalles?.length || 0}} ejercicios</span><span>{{fechaCortaLegible(r.fecha_inicio)}}</span></div>
+            <footer><span>{{r.estado==='Activo'?'Visible para el socio':'Pendiente de activación'}}</span>
+              <button type="button" (click)="gdAbrirEjerciciosRutina(r)">Ver ejercicios</button></footer>
+            <div class="gd-fitness-menu" *ngIf="gdRutinaMenuId===r.id_rutina">
+              <button type="button" (click)="gdAbrirEjerciciosRutina(r)">Ver ejercicios de esta rutina</button>
+              <button type="button" (click)="gdRutinaMenuId=null;cambiarSegcion('seguimiento')">Seguimiento del socio</button>
+            </div>
+          </article>
+          <div *ngIf="!gdRutinasVisibles.length" class="gd-fitness-empty">
+            <h3>No encontramos rutinas</h3><p>Prueba otro nombre o registra un borrador.</p>
+            <button type="button" (click)="gdRutinasBusqueda=''">Ver todas</button>
+          </div>
+        </div>
+        <div class="gd-fitness-kpis">
+          <article><small>Activas</small><strong>{{gdRutinasActivas}}</strong></article>
+          <article><small>Borradores</small><strong>{{gdRutinasBorradores}}</strong></article>
+          <article><small>Finalizadas</small><strong>{{gdRutinasFinalizadas}}</strong></article>
+          <article><small>Total de rutinas</small><strong>{{rutinas.length}}</strong></article>
+        </div>
+      </section>
+
       <ng-container *ngIf="seccion==='clientes'">
         <section class="clients-v3-shell" *ngIf="!clienteFormularioAbierto">
           <article class="clients-v3-card gd-members-directory">
@@ -1059,7 +1199,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
               Filtros <span *ngIf="clientesEstadoFiltro" class="gd-filter-count">1</span>
             </button>
             <button type="button" class="gd-members-new" aria-label="Agregar Socio" title="Registrar un nuevo socio" (click)="nuevoCliente()">
-              <span aria-hidden="true">＋</span> Nuevo socio
+              <span aria-hidden="true">＋</span> Nuevo Usuario
             </button>
           </div>
           <div id="gd-members-filters" class="gd-members-filter-panel" *ngIf="clientesFiltrosAbiertos">
@@ -3843,6 +3983,17 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   readonly accesosDirectosAdmin=[...this.accesosPrincipalesAdmin];
   /** Navegación por tareas: un área abre su pantalla real sin menús secundarios. */
   /** Íconos lineales uniformes para el menú administrativo (sin caracteres de fuente inconsistentes). */
+  /** Menú visible idéntico a GymDash; todos los destinos usan datos y acciones existentes. */
+  readonly gdMenuPrincipal = [
+    {nombre:'Dashboard',destino:'dashboard',ayuda:'Resumen y actividad real',icono:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'},
+    {nombre:'Usuarios',destino:'clientes',ayuda:'Socios, ficha, filtros y registro',icono:'M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8a4 4 0 0 0 0 8M17 11a3 3 0 1 0 0-6M19 15a4 4 0 0 1 3 4v1'},
+    {nombre:'Ejercicios',destino:'ejercicios-gymdash',ayuda:'Ejercicios registrados en las rutinas reales',icono:'M13 2 4 13h7l-1 9 10-12h-7z'},
+    {nombre:'Rutinas',destino:'rutinas-gymdash',ayuda:'Rutinas publicadas y asignadas por entrenadores',icono:'M6.5 6.5 4 9l2.5 2.5m11-5L20 9l-2.5 2.5M4 9l6 6m4-6 6 6M9 18l9-9M6 15l3 3M15 6l3 3'},
+    {nombre:'Estadísticas',destino:'reportes-admin',ayuda:'Gráficos y reportes con cifras reales',icono:'M4 20V9m5 11V4m5 16v-8m5 8V7M2 21h20'},
+    {nombre:'Notificaciones',destino:'comunicacion',ayuda:'Avisos y mensajes del gimnasio',icono:'M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4'},
+    {nombre:'Configuración',destino:'configuracion',ayuda:'Ajustes del gimnasio y cuenta',icono:'M12 3v2M12 19v2M3 12h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0z'}
+  ];
+
   readonly iconoSeccionAdmin: Record<string,string> = {
     socios:'M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8a4 4 0 0 0 0 8M17 11a3 3 0 1 0 0-6M19 15a4 4 0 0 1 3 4v1',
     entrenamiento:'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4M8 15h3M14 15h3M8 18h3',
@@ -4723,7 +4874,18 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       :this.estadoOperativoDashboard?.database===true?'MySQL conectado · esquema pendiente':'Estado sin verificar';
   }
 
-  get tituloActual(): string { return this.titulos[this.seccion]?.[0] ?? 'Administrador'; }
+  get tituloActual(): string {
+    const nombres:Record<string,string>={
+      clientes:'Usuarios','ejercicios-gymdash':'Biblioteca de Ejercicios',
+      'rutinas-gymdash':'Rutinas','reportes-admin':'Estadísticas',
+      comunicacion:'Notificaciones',configuracion:'Configuración'
+    };
+    return nombres[this.seccion] || this.titulos[this.seccion]?.[0] || 'Administrador';
+  }
+  get gdVistaFigmaPrincipal():boolean{
+    return ['dashboard','clientes','ejercicios-gymdash','rutinas-gymdash','reportes-admin','comunicacion','configuracion'].includes(this.seccion);
+  }
+  gdOtrasAreasAbiertas=false;
   get subtituloActual(): string { return this.titulos[this.seccion]?.[1] ?? ''; }
   get esSegcionSociosSegundaria(): boolean {
     return ['clientes','membresias','asistencias','pagos'].includes(this.seccion);
@@ -4767,7 +4929,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     if(id==='atencion') return 'soporte';
     if(id==='gestion') return 'caja';
     const validas=[
-      'dashboard','aplicaciones','calendario-admin','tareas-admin','tablas-admin','componentes-ui','clientes','membresias','renovaciones','pagos','planes','documentos-socio',
+      'dashboard','ejercicios-gymdash','rutinas-gymdash','aplicaciones','calendario-admin','tareas-admin','tablas-admin','componentes-ui','clientes','membresias','renovaciones','pagos','planes','documentos-socio',
       'clases','reservas','rutinas','seguimiento','progreso-fisico','nutricion','asistencias','reporte-asistencias','entrenador',
       'caja','ventas','historial-ventas','gastos','compras',
       'inventario','productos','categorias','proveedores','kardex','equipos',
@@ -5333,6 +5495,144 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
 
   clientesFiltrosAbiertos = false;
   clienteMenuAbiertoId: number | null = null;
+
+
+  /** Catálogo GymDash derivado exclusivamente de los ejercicios guardados en MySQL. */
+  gdEjerciciosBusqueda='';
+  gdRutinasBusqueda='';
+  gdEjercicioMenuId:number|null=null;
+  gdRutinaMenuId:number|null=null;
+  gdEjercicioFormularioAbierto=false;
+  gdEjercicioEditandoId=0;
+  gdEjercicioGuardando=false;
+  gdEjercicioForm:any=this.gdEjercicioVacio();
+  gdRutinaFormularioAbierto=false;
+  gdRutinaGuardando=false;
+  gdRutinaForm:any=this.gdRutinaVacia();
+
+  private gdEjercicioVacio():any {
+    return {id_rutina:0,ejercicio:'',series:3,repeticiones:12,
+      descanso_segundos:60,peso_recomendado:null,observaciones:'',zona:'',equipo:''};
+  }
+  private gdRutinaVacia():any {
+    return {id_cliente:0,id_entrenador:0,nombre_rutina:'',objetivo:'',
+      descripcion:'',fecha_inicio:this.fechaLocalHoy(),estado:'Inactivo'};
+  }
+  get gdEjercicios():any[] {
+    return (this.rutinas||[]).flatMap((r:any)=>
+      (Array.isArray(r?.detalles)?r.detalles:[]).map((d:any)=>({
+        ...d, id_rutina:Number(r.id_rutina),nombre_rutina:String(r.nombre_rutina||''),
+        nombre_socio:this.nombreCliente(r.cliente),estado_rutina:String(r.estado||'')
+      })));
+  }
+  get gdEjerciciosConEquipo():number {
+    return this.gdEjercicios.filter(e=>String(e.equipo||'').trim()).length;
+  }
+  get gdTiposEjercicios():number {
+    return new Set(this.gdEjercicios.map(e=>String(e.ejercicio||'').trim().toLowerCase())
+      .filter(Boolean)).size;
+  }
+  get gdRutinasActivas():number {
+    return this.rutinas.filter((r:any)=>r.estado==='Activo').length;
+  }
+  get gdRutinasBorradores():number {
+    return this.rutinas.filter((r:any)=>r.estado==='Inactivo').length;
+  }
+  get gdRutinasFinalizadas():number {
+    return this.rutinas.filter((r:any)=>r.estado==='Finalizado').length;
+  }
+  get gdEjerciciosVisibles():any[] {
+    const q=this.gdEjerciciosBusqueda.trim().toLocaleLowerCase('es');
+    return this.gdEjercicios.filter(e=>!q ||
+      [e.ejercicio,e.nombre_rutina,e.zona,e.equipo,e.observaciones,e.nombre_socio]
+        .map(v=>String(v||'')).join(' ').toLocaleLowerCase('es').includes(q));
+  }
+  get gdRutinasVisibles():any[] {
+    const q=this.gdRutinasBusqueda.trim().toLocaleLowerCase('es');
+    return this.rutinas.filter((r:any)=>!q ||
+      [r.nombre_rutina,r.objetivo,r.estado,this.nombreCliente(r.cliente),
+        r.entrenador?.nombres,r.entrenador?.apellidos].map(v=>String(v||''))
+       .join(' ').toLocaleLowerCase('es').includes(q));
+  }
+  gdNuevoEjercicio():void {
+    this.gdEjercicioEditandoId=0;
+    this.gdEjercicioForm=this.gdEjercicioVacio();
+    this.gdEjercicioFormularioAbierto=true;
+    this.gdEjercicioMenuId=null;
+  }
+  gdEditarEjercicio(e:any):void {
+    this.gdEjercicioEditandoId=Number(e.id_detalle_rutina||0);
+    this.gdEjercicioForm={id_rutina:Number(e.id_rutina),
+      ejercicio:String(e.ejercicio||''),series:Number(e.series||3),
+      repeticiones:Number(e.repeticiones||12),
+      descanso_segundos:e.descanso_segundos??60,peso_recomendado:e.peso_recomendado,
+      observaciones:e.observaciones||'',zona:e.zona||'',equipo:e.equipo||''};
+    this.gdEjercicioFormularioAbierto=true;
+    this.gdEjercicioMenuId=null;
+  }
+  gdGuardarEjercicio():void {
+    if(this.gdEjercicioGuardando)return;
+    const d={...this.gdEjercicioForm,id_rutina:Number(this.gdEjercicioForm.id_rutina),
+      ejercicio:String(this.gdEjercicioForm.ejercicio||'').trim(),
+      series:Number(this.gdEjercicioForm.series),
+      repeticiones:Number(this.gdEjercicioForm.repeticiones)};
+    if(!this.rutinas.some((r:any)=>Number(r.id_rutina)===d.id_rutina)
+       ||!d.ejercicio||!(d.series>=1&&d.series<=20)
+       ||!(d.repeticiones>=1&&d.repeticiones<=200)){
+      this.error='Selecciona una rutina y completa ejercicio, series y repeticiones válidas.';
+      return;
+    }
+    this.gdEjercicioGuardando=true;
+    const req=this.gdEjercicioEditandoId
+      ?this.api.actualizarDetalleRutina(this.gdEjercicioEditandoId,d)
+      :this.api.crearDetalleRutina(d);
+    req.subscribe({next:()=>{
+      this.gdEjercicioGuardando=false;
+      this.gdEjercicioFormularioAbierto=false;
+      this.gdEjercicioEditandoId=0;
+      this.cargarRutinas();
+      this.ok('Ejercicio guardado correctamente.');
+    },error:(e:any)=>{
+      this.gdEjercicioGuardando=false;this.mostrarError(e);
+    }});
+  }
+  gdEliminarEjercicio(e:any):void {
+    const id=Number(e.id_detalle_rutina||0);
+    if(!id||!confirm('¿Eliminar este ejercicio de la rutina?'))return;
+    this.api.eliminarDetalleRutina(id).subscribe({
+      next:()=>{this.gdEjercicioMenuId=null;this.cargarRutinas();this.ok('Ejercicio eliminado.');},
+      error:(err:any)=>this.mostrarError(err)
+    });
+  }
+  gdAbrirEjerciciosRutina(r:any):void {
+    this.gdEjerciciosBusqueda=String(r.nombre_rutina||'');
+    this.gdRutinaMenuId=null;
+    this.cambiarSegcion('ejercicios-gymdash');
+  }
+  gdNuevaRutina():void {
+    this.gdRutinaForm=this.gdRutinaVacia();
+    this.gdRutinaFormularioAbierto=true;this.gdRutinaMenuId=null;
+    this.cargarClientes();this.cargarEntrenadores();
+  }
+  gdGuardarRutina():void {
+    if(this.gdRutinaGuardando)return;
+    const d={...this.gdRutinaForm,
+      id_cliente:Number(this.gdRutinaForm.id_cliente),
+      id_entrenador:Number(this.gdRutinaForm.id_entrenador),
+      nombre_rutina:String(this.gdRutinaForm.nombre_rutina||'').trim(),
+      estado:'Inactivo'};
+    if(!this.clientes.some((c:any)=>Number(c.id_cliente)===d.id_cliente)||
+       !this.entrenadores.some((e:any)=>Number(e.id_entrenador)===d.id_entrenador)||
+       !d.nombre_rutina){
+      this.error='Selecciona un socio, un entrenador y un nombre de rutina.';
+      return;
+    }
+    this.gdRutinaGuardando=true;
+    this.api.crearRutina(d).subscribe({next:()=>{
+      this.gdRutinaGuardando=false;this.gdRutinaFormularioAbierto=false;
+      this.cargarRutinas();this.ok('Borrador asignado. El entrenador añadirá los ejercicios y lo activará.');
+    },error:(err:any)=>{this.gdRutinaGuardando=false;this.mostrarError(err);}});
+  }
 
   get clientesFiltrados(): any[] {
     const q=this.clientesBusqueda.trim().toLowerCase();
@@ -6187,6 +6487,14 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       case 'asistencias':
         this.cargarAsistencias();
         this.cargarClientes();
+        break;
+      case 'ejercicios-gymdash':
+        this.cargarRutinas();
+        break;
+      case 'rutinas-gymdash':
+        this.cargarRutinas();
+        this.cargarClientes();
+        this.cargarEntrenadores();
         break;
       case 'rutinas':
         this.cargarRutinas();

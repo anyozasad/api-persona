@@ -1,0 +1,268 @@
+/* GymDash · BOTONES y menú exacto de la referencia; sin alterar Usuario/Login. */
+#mallqui-gymdash-reference#mallqui-gymdash-reference
+>aside.mg-current-sidebar nav.gd-figma-nav{
+  display:flex!important;flex-direction:column!important;
+  padding:17px 16px!important;gap:5px!important;background:#111827!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference
+>aside.mg-current-sidebar nav.gd-figma-nav>button.mg-focus-nav-button{
+  width:100%!important;max-width:none!important;min-width:0!important;
+  height:43px!important;min-height:43px!important;margin:0!important;
+  padding:9px 13px!important;display:flex!important;align-items:center!important;
+  justify-content:flex-start!important;gap:14px!important;text-align:left!important;
+  border:0!important;border-radius:10px!important;background:transparent!important;
+  background-image:none!important;box-shadow:none!important;
+  color:#d4d9e4!important;-webkit-text-fill-color:#d4d9e4!important;
+  font:480 14px/1.35 Inter,"Segoe UI",Arial,sans-serif!important;
+  letter-spacing:0!important;transition:background .15s ease!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference
+>aside.mg-current-sidebar nav.gd-figma-nav>button.mg-focus-nav-button .mg-focus-nav-icon{
+  flex:0 0 22px!important;min-width:22px!important;width:22px!important;height:23px!important;
+  display:grid!important;place-items:center!important;background:transparent!important;color:inherit!important;
+  padding:0!important;margin:0!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference
+>aside.mg-current-sidebar nav.gd-figma-nav>button.mg-focus-nav-button .mg-focus-nav-icon svg{
+  width:21px!important;height:21px!important;stroke:currentColor!important;stroke-width:1.85!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference
+>aside.mg-current-sidebar nav.gd-figma-nav>button.mg-focus-nav-button.active{
+  background:#374151!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+  box-shadow:none!important;font-weight:520!important;border:0!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference
+>aside.mg-current-sidebar nav.gd-figma-nav>button.mg-focus-nav-button:hover:not(.active){
+  background:#273243!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary
+>header.mg-current-topbar{
+  height:74px!important;min-height:74px!important;padding:0 27px!important;
+  display:flex!important;align-items:center!important;
+  background:#fff!important;border-bottom:1px solid #e7e9ef!important;
+  box-shadow:none!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary
+>header.mg-current-topbar .mg-mantis-search-wrap,
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary
+>header.mg-current-topbar .mg-top-greeting>span,
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary
+>header.mg-current-topbar .mg-mantis-top-actions>.mg-mantis-icon-button{
+ display:none!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary
+>header.mg-current-topbar .mg-top-greeting h1{
+ font:600 25px/1.2 Inter,"Segoe UI",Arial,sans-serif!important;
+ color:#111827!important;-webkit-text-fill-color:#111827!important;
+ letter-spacing:-.035em!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary
+>main.mg-current-content .mg-focus-taskbar,
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary
+>main.mg-current-content .mg-role-task-guide,
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary
+>main.mg-current-content .mg-module-shell-head{
+ display:none!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary
+>main.mg-current-content .mg-current-workspace{
+ width:100%!important;max-width:none!important;margin:0!important;
+ background:#f3f4f6!important;padding:26px 25px 42px!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference
+ .mg-mantis-profile-dropdown .gd-other-areas{
+ display:grid!important;gap:2px!important;
+ max-height:270px!important;overflow-y:auto!important;
+ padding:7px 9px!important;margin:4px 0 8px!important;
+ background:#f3f4f6!important;border:1px solid #e6e9ee!important;border-radius:9px!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference
+ .mg-mantis-profile-dropdown .gd-other-areas button{
+ display:block!important;min-height:34px!important;padding:8px 11px!important;
+ border:0!important;border-radius:7px!important;background:transparent!important;
+ font:500 12.5px Inter,"Segoe UI",sans-serif!important;
+ text-align:left!important;color:#1e293b!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference
+ .mg-mantis-profile-dropdown .gd-other-areas button:hover{background:#fff!important}
+/* Ejercicios y Rutinas: tarjetas y menús de tres puntos, igual a GymDash. */
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-fitness-screen{
+ display:flex!important;flex-direction:column!important;gap:23px!important;
+ margin:0!important;width:100%!important;max-width:none!important;
+ color:#131c2b!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-fitness-heading h2{
+ font:620 23px/1.3 Inter,"Segoe UI",sans-serif!important;margin:0 0 5px!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-fitness-heading p{
+ font:440 13px/1.45 Inter,"Segoe UI",sans-serif!important;color:#738092!important;margin:0!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-fitness-kpis{
+ display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:17px!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-fitness-kpis article{
+ display:flex!important;flex-direction:column!important;gap:12px!important;
+ min-height:105px!important;padding:19px!important;border:0!important;border-radius:14px!important;
+ background:#fff!important;box-shadow:0 3px 8px rgba(10,20,40,.08)!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-fitness-kpis article small{color:#637084!important;font-size:13px!important}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-fitness-kpis article strong{font-size:25px!important;color:#111827!important}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-fitness-actions{
+ display:flex!important;align-items:center!important;gap:14px!important;flex-wrap:wrap!important;
+ width:100%!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-fitness-search{
+ display:flex!important;align-items:center!important;gap:9px!important;
+ flex:1 1 250px!important;min-height:42px!important;padding:8px 11px!important;
+ border:1px solid transparent!important;border-radius:9px!important;background:transparent!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-fitness-search:focus-within{
+ border-color:#c4cddc!important;background:#fff!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-fitness-search svg{
+ width:20px!important;height:20px!important;min-width:20px!important;stroke:#8d98a8!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-fitness-search input{
+ width:100%!important;min-width:0!important;height:34px!important;padding:0!important;
+ border:0!important;outline:none!important;box-shadow:none!important;background:transparent!important;
+ color:#182235!important;font:450 14px Inter,"Segoe UI",sans-serif!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-fitness-new{
+ min-height:42px!important;padding:10px 18px!important;display:inline-flex!important;
+ align-items:center!important;justify-content:center!important;gap:7px!important;
+ background:#111827!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+ border:0!important;border-radius:9px!important;box-shadow:none!important;
+ font:600 13px Inter,"Segoe UI",sans-serif!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-fitness-new:hover{background:#2c3447!important}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-fitness-new:disabled{opacity:.55!important;cursor:not-allowed!important}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-fitness-grid{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ gap:23px!important;align-items:stretch!important;width:100%!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-fitness-card{
+ position:relative!important;display:flex!important;flex-direction:column!important;
+ min-width:0!important;min-height:260px!important;padding:23px!important;gap:15px!important;
+ background:#fff!important;border:0!important;border-radius:15px!important;
+ box-shadow:0 4px 9px rgba(15,23,42,.1)!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-fitness-card header{
+ display:flex!important;justify-content:space-between!important;align-items:flex-start!important;
+ gap:12px!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-fitness-card header h3{
+ font:600 16px/1.3 Inter,"Segoe UI",sans-serif!important;margin:0!important;color:#111827!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-fitness-card header small{
+ display:block!important;margin-top:5px!important;color:#8491a1!important;font-size:12px!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-fitness-card p{
+ font:430 12.5px/1.55 Inter,"Segoe UI",sans-serif!important;
+ margin:0!important;color:#707d8d!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-fitness-card .gd-fitness-more{
+ display:grid!important;place-items:center!important;min-width:32px!important;width:32px!important;height:32px!important;
+ padding:0!important;background:transparent!important;border:0!important;border-radius:8px!important;
+ box-shadow:none!important;font-size:23px!important;color:#263343!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-fitness-card .gd-fitness-more:hover{background:#f3f4f6!important}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-fitness-tags{display:flex!important;gap:7px!important;flex-wrap:wrap!important}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-fitness-tags span{
+ padding:5px 9px!important;border-radius:9px!important;background:#e1f8e9!important;
+ color:#136842!important;font-size:11px!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-fitness-tags span+span{background:#f1f3f6!important;color:#566276!important}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-fitness-meta{
+ display:flex!important;flex-wrap:wrap!important;gap:7px!important;justify-content:space-between!important;
+ color:#526173!important;font-size:12px!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-fitness-card footer{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ gap:10px!important;margin-top:auto!important;padding-top:11px!important;
+ border-top:1px solid #edf0f4!important;color:#8692a2!important;font-size:11px!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-fitness-card footer button{
+ background:transparent!important;border:0!important;color:#2c5285!important;
+ padding:5px!important;box-shadow:none!important;font-size:12px!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-fitness-menu{
+ position:absolute!important;z-index:20!important;right:16px!important;top:56px!important;
+ min-width:196px!important;padding:7px!important;display:grid!important;gap:3px!important;
+ border:1px solid #e4e9f0!important;border-radius:9px!important;background:#fff!important;
+ box-shadow:0 12px 27px rgba(16,24,40,.16)!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-fitness-menu button{
+ width:100%!important;min-height:36px!important;text-align:left!important;padding:8px 11px!important;
+ border:0!important;border-radius:6px!important;background:transparent!important;
+ color:#2a3547!important;font-size:12px!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-fitness-menu button:hover{background:#f1f3f7!important}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-fitness-empty{
+ grid-column:1/-1!important;display:flex!important;flex-direction:column!important;
+ align-items:center!important;justify-content:center!important;gap:10px!important;
+ min-height:205px!important;padding:23px!important;background:#fff!important;
+ border-radius:14px!important;text-align:center!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-fitness-empty p{margin:0!important;color:#7c8999!important;font-size:13px!important}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-fitness-empty button{
+ background:#111827!important;color:#fff!important;border:0!important;border-radius:7px!important;
+ padding:9px 13px!important;font-size:12px!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-fitness-form{
+ display:flex!important;flex-direction:column!important;gap:14px!important;
+ padding:23px!important;border:1px solid #e1e7ed!important;border-radius:14px!important;
+ background:#fff!important;box-shadow:0 7px 16px rgba(16,24,40,.07)!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-fitness-form>header,
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-fitness-form>footer{
+ display:flex!important;justify-content:space-between!important;align-items:center!important;
+ gap:14px!important;border:0!important;padding:0!important;background:transparent!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-fitness-form>header h3{font-size:18px!important;margin:0!important}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-fitness-form>header button,
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-fitness-form>footer button:not(.gd-fitness-new){
+ padding:9px 12px!important;background:#fff!important;color:#2c3446!important;
+ border:1px solid #dfe4ea!important;border-radius:8px!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-fitness-form>p{font-size:12px!important;color:#6f7c8e!important}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-fitness-fields{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-fitness-fields label{
+ display:flex!important;flex-direction:column!important;gap:6px!important;
+ color:#384557!important;font-size:12px!important;font-weight:550!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-fitness-fields :is(input,select){
+ min-height:41px!important;min-width:0!important;width:100%!important;
+ padding:8px 10px!important;border:1px solid #dbe0e8!important;
+ border-radius:8px!important;background:#fff!important;color:#1f2937!important;
+ font:450 13px Inter,"Segoe UI",sans-serif!important;box-shadow:none!important;
+}
+@media(max-width:1180px){
+ #mallqui-gymdash-reference#mallqui-gymdash-reference .gd-fitness-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #mallqui-gymdash-reference#mallqui-gymdash-reference .gd-fitness-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:700px){
+ #mallqui-gymdash-reference#mallqui-gymdash-reference .gd-fitness-grid{grid-template-columns:minmax(0,1fr)!important;gap:13px!important}
+ #mallqui-gymdash-reference#mallqui-gymdash-reference .gd-fitness-fields{grid-template-columns:minmax(0,1fr)!important}
+ #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary
+ >main.mg-current-content .mg-current-workspace{padding:16px 12px 45px!important}
+ #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary
+ >header.mg-current-topbar .mg-mantis-nav-toggle{display:inline-grid!important}
+}
+/* En la referencia de Usuarios, las acciones están en los tres puntos.
+   El menú de la tarjeta conserva Editar, Ficha y Desactivar. */
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-members-screen .gd-member-view{
+ display:none!important;
+}
+
+#mallqui-gymdash-reference#mallqui-gymdash-reference
+ .mg-mantis-profile-dropdown .gd-other-areas .gd-other-area-group{
+ display:flex!important;flex-direction:column!important;gap:2px!important;
+ padding:4px 0 9px!important;border-bottom:1px solid #e3e7ed!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference
+ .mg-mantis-profile-dropdown .gd-other-areas .gd-other-area-group strong{
+ padding:7px 10px 4px!important;color:#677588!important;
+ font:650 11px Inter,"Segoe UI",sans-serif!important;text-transform:uppercase!important;
+}
