@@ -8,11 +8,11 @@
     <button *ngIf="!formularioVisible" type="button" class="productos-nuevo-boton"
       (click)="mostrarFormularioNuevo()" aria-controls="mallqui-formulario-producto"
       aria-label="Abrir formulario para agregar producto">＋ Nuevo producto</button>
-    <div class="inventario-status">
+    <div class="inventario-status" [attr.aria-busy]="cargando" role="status">
       <span class="status-dot"></span>
       <div>
-        <b>{{ cargando ? 'Consultando MySQL…' : (error ? 'Revisar conexión' : 'Catálogo en MySQL') }}</b>
-        <small>{{ totalProductos }} {{ totalProductos === 1 ? 'producto registrado' : 'productos registrados' }}</small>
+        <b>{{ cargando ? 'Cargando catálogo…' : (error ? 'Revisar conexión' : 'Catálogo actualizado') }}</b>
+        <small>{{ cargando ? 'Consultando registros reales' : (totalProductos + (totalProductos === 1 ? ' producto registrado' : ' productos registrados')) }}</small>
       </div>
     </div>
   </section>
@@ -22,7 +22,7 @@
       <span class="resumen-icon resumen-blue">▦</span>
       <div>
         <small>PRODUCTOS</small>
-        <strong>{{ totalProductos }}</strong>
+        <strong>{{ cargando ? '—' : totalProductos }}</strong>
         <p>Registrados</p>
       </div>
     </article>
@@ -30,7 +30,7 @@
       <span class="resumen-icon resumen-green">✓</span>
       <div>
         <small>ACTIVOS</small>
-        <strong>{{ productosActivos }}</strong>
+        <strong>{{ cargando ? '—' : productosActivos }}</strong>
         <p>Disponibles para venta</p>
       </div>
     </article>
@@ -38,7 +38,7 @@
       <span class="resumen-icon resumen-orange">!</span>
       <div>
         <small>SIN FOTOGRAFÍA</small>
-        <strong>{{ productosSinFoto }}</strong>
+        <strong>{{ cargando ? '—' : productosSinFoto }}</strong>
         <p>Con imagen pendiente</p>
       </div>
     </article>
@@ -46,7 +46,7 @@
       <span class="resumen-icon resumen-red">S/</span>
       <div>
         <small>CATEGORÍAS</small>
-        <strong>{{ categorias.length }}</strong>
+        <strong>{{ cargando ? '—' : categorias.length }}</strong>
         <p>Categorías disponibles</p>
       </div>
     </article>

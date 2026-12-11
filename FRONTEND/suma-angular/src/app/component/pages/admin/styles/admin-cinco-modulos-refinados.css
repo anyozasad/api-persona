@@ -1,0 +1,1016 @@
+/* MALLQUI GYM · AJUSTES FINALES A LAS 5 PANTALLAS ADMIN
+   Inicio, Socios, Productos, Atención al socio e Historial.
+   Todos los selectores están limitados a la interfaz Admin real.
+   Nunca afectan Login, Usuario ni Entrenador.
+   Colores basados en Vigorloom: bosque, marfil, oro. */
+
+/* 1. INICIO: catálogo visual, fotos reales y cierre de página sin aire excesivo. */
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace section.mg-catalog-preview.mg-efsrt-product-preview {
+  margin:16px 0 18px!important;
+  padding:21px 22px!important;
+  background:#fffefa!important;
+  border:1px solid #e4e1d8!important;
+  border-radius:6px!important;
+  box-shadow:0 6px 22px rgba(22,48,30,.055)!important;
+  box-sizing:border-box!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-catalog-preview.mg-efsrt-product-preview>header {
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  margin:0 0 15px!important;
+  padding:0 0 13px!important;
+  border:0!important;
+  border-bottom:1px solid #eae6dc!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-catalog-preview.mg-efsrt-product-preview>header span {
+  display:block!important;
+  margin:0 0 5px!important;
+  color:#a6864d!important;
+  -webkit-text-fill-color:#a6864d!important;
+  font-size:11px!important;
+  font-weight:850!important;
+  letter-spacing:.115em!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-catalog-preview.mg-efsrt-product-preview>header h2 {
+  margin:0!important;
+  color:#273f31!important;
+  -webkit-text-fill-color:#273f31!important;
+  font-family:Georgia,'Times New Roman',serif!important;
+  font-size:clamp(25px,2.4vw,33px)!important;
+  font-weight:540!important;
+  line-height:1.14!important;
+  letter-spacing:-.045em!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-catalog-preview.mg-efsrt-product-preview>header p{
+  margin:5px 0 0!important;
+  color:#748075!important;
+  font-size:13px!important;
+  line-height:1.5!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-catalog-preview.mg-efsrt-product-preview .mg-catalog-summary {
+  display:flex!important;
+  gap:7px!important;
+  flex-wrap:wrap!important;
+  margin:0 0 13px!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-catalog-preview.mg-efsrt-product-preview .mg-catalog-summary>span {
+  display:inline-flex!important;
+  gap:5px!important;
+  align-items:center!important;
+  padding:6px 10px!important;
+  background:#edf2e9!important;
+  border:1px solid #e0e8dc!important;
+  color:#355342!important;
+  border-radius:4px!important;
+  font-size:11px!important;
+  font-weight:630!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-catalog-preview.mg-efsrt-product-preview .mg-catalog-cards {
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  align-items:stretch!important;
+  gap:12px!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-catalog-preview.mg-efsrt-product-preview article.mg-catalog-product {
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  min-width:0!important;
+  gap:7px!important;
+  min-height:186px!important;
+  height:auto!important;
+  padding:13px 14px!important;
+  border:1px solid #e7e5dc!important;
+  border-radius:5px!important;
+  background:#fcfbf7!important;
+  background-image:none!important;
+  box-shadow:none!important;
+  color:#2b4033!important;
+  transform:none!important;
+  transition:border-color .16s ease,background-color .16s ease!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-catalog-preview.mg-efsrt-product-preview article.mg-catalog-product:hover{
+  background:#f5f7f1!important;
+  border-color:#b6c7b6!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-catalog-product .mg-catalog-product-photo {
+  width:74px!important;
+  height:74px!important;
+  min-width:74px!important;
+  min-height:74px!important;
+  max-width:74px!important;
+  max-height:74px!important;
+  flex:0 0 74px!important;
+  margin:0 0 3px!important;
+  overflow:hidden!important;
+  border:1px solid #e9e6de!important;
+  border-radius:4px!important;
+  background:#fff!important;
+  box-shadow:none!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-catalog-product .mg-catalog-product-photo img{
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+  display:block!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-catalog-product>strong{
+  color:#2a3d31!important;
+  -webkit-text-fill-color:#2a3d31!important;
+  font-size:13.5px!important;
+  line-height:1.38!important;
+  font-weight:760!important;
+  overflow-wrap:anywhere!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-catalog-product>small{
+  color:#788477!important;
+  font-size:12px!important;
+  line-height:1.4!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-catalog-product>b{
+  margin-top:auto!important;
+  padding-top:3px!important;
+  color:#28513a!important;
+  -webkit-text-fill-color:#28513a!important;
+  font-size:15px!important;
+  font-weight:830!important;
+  font-variant-numeric:tabular-nums!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+footer.cf-global-footer{
+  margin:16px 0 5px!important;
+  padding:13px 0 8px!important;
+  border-top:1px solid #e9e5dc!important;
+  color:#929b90!important;
+  font-size:11px!important;
+  text-align:center!important;
+}
+
+/* 2. SOCIOS: recuperar título útil y alinear su botón principal. */
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace .clients-v3-shell{
+  gap:14px!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace .clients-v3-shell>header.clients-v3-hero{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:17px!important;
+  min-height:102px!important;
+  height:auto!important;
+  padding:18px 22px!important;
+  margin:0 0 13px!important;
+  box-sizing:border-box!important;
+  background:#fffefa!important;
+  background-image:none!important;
+  border:1px solid #e6e2d9!important;
+  border-radius:5px!important;
+  box-shadow:0 5px 17px rgba(28,47,30,.055)!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace .clients-v3-hero .clients-v3-hero-copy {
+  position:static!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  justify-content:center!important;
+  flex:1 1 auto!important;
+  min-width:0!important;
+  width:auto!important;
+  max-width:none!important;
+  visibility:visible!important;
+  opacity:1!important;
+  overflow:visible!important;
+  margin:0!important;
+  padding:0!important;
+  color:#2b4637!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace .clients-v3-hero-copy>span{
+  display:block!important;
+  margin:0 0 5px!important;
+  font-size:10.5px!important;
+  font-weight:850!important;
+  letter-spacing:.10em!important;
+  line-height:1.2!important;
+  color:#aa8c53!important;
+  -webkit-text-fill-color:#aa8c53!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace .clients-v3-hero-copy>h2{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#2b4033!important;
+  -webkit-text-fill-color:#2b4033!important;
+  font-family:Georgia,'Times New Roman',serif!important;
+  font-size:clamp(25px,2.5vw,35px)!important;
+  font-weight:530!important;
+  line-height:1.16!important;
+  letter-spacing:-.04em!important;
+  text-align:left!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace .clients-v3-hero-copy>p{
+  display:block!important;
+  margin:0!important;
+  color:#6d7c70!important;
+  -webkit-text-fill-color:#6d7c70!important;
+  font-size:13px!important;
+  line-height:1.45!important;
+  text-align:left!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace .clients-v3-hero>button.clients-v3-new{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex:0 0 auto!important;
+  min-width:155px!important;
+  min-height:45px!important;
+  margin:0!important;
+  padding:10px 15px!important;
+  background:#214a36!important;
+  background-image:none!important;
+  border:1px solid #214a36!important;
+  border-radius:4px!important;
+  color:#fffefa!important;
+  -webkit-text-fill-color:#fffefa!important;
+  box-shadow:none!important;
+  font-family:Inter,'Segoe UI',system-ui,sans-serif!important;
+  font-size:13px!important;
+  font-weight:780!important;
+  white-space:nowrap!important;
+  text-shadow:none!important;
+  transform:none!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace .clients-v3-hero>button.clients-v3-new:hover{
+  background:#37634a!important;
+  border-color:#37634a!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace .clients-v3-card,
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace .clients-v3-stats>article{
+  background:#fffefa!important;
+  border-color:#e5e3d8!important;
+  border-radius:5px!important;
+  box-shadow:0 4px 17px rgba(25,43,27,.05)!important;
+}
+
+/* 3. PRODUCTOS: misma portada editorial, métricas y herramientas sobrias. */
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace app-productos .productos-page{
+  display:block!important;
+  width:100%!important;
+  color:#2c4435!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace app-productos section.inventario-intro{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  flex-wrap:wrap!important;
+  gap:16px!important;
+  padding:22px 23px!important;
+  margin:0 0 15px!important;
+  background:#fffefa!important;
+  background-image:none!important;
+  border:1px solid #e4e2d7!important;
+  border-radius:5px!important;
+  box-shadow:0 5px 18px rgba(24,43,28,.055)!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace app-productos .inventario-intro-copy{
+  display:flex!important;
+  flex-direction:column!important;
+  min-width:min(100%,250px)!important;
+  flex:1 1 400px!important;
+  align-items:flex-start!important;
+  gap:5px!important;
+  text-align:left!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace app-productos :is(.inventario-kicker,.card-kicker){
+  color:#a9874b!important;
+  -webkit-text-fill-color:#a9874b!important;
+  font-size:10px!important;
+  font-weight:840!important;
+  letter-spacing:.11em!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace app-productos .inventario-intro-copy>h2{
+  margin:0!important;
+  color:#294132!important;
+  -webkit-text-fill-color:#294132!important;
+  font-family:Georgia,'Times New Roman',serif!important;
+  font-size:clamp(25px,2.35vw,33px)!important;
+  font-weight:530!important;
+  letter-spacing:-.04em!important;
+  line-height:1.16!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace app-productos .inventario-intro-copy>p{
+  max-width:620px!important;
+  margin:0!important;
+  color:#718072!important;
+  -webkit-text-fill-color:#718072!important;
+  font-size:13px!important;
+  line-height:1.5!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace app-productos button.productos-nuevo-boton{
+  min-height:45px!important;
+  margin:0!important;
+  padding:10px 15px!important;
+  border:1px solid #224a37!important;
+  border-radius:4px!important;
+  color:#fffefa!important;
+  -webkit-text-fill-color:#fffefa!important;
+  background:#224a37!important;
+  background-image:none!important;
+  box-shadow:none!important;
+  font-size:13px!important;
+  font-weight:790!important;
+  text-shadow:none!important;
+  white-space:nowrap!important;
+  transform:none!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace app-productos button.productos-nuevo-boton:hover{
+  background:#35644a!important;
+  border-color:#35644a!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace app-productos .inventario-status{
+  min-width:168px!important;
+  max-width:210px!important;
+  flex:0 1 auto!important;
+  margin:0!important;
+  padding:10px 12px!important;
+  gap:9px!important;
+  background:#f3f6ee!important;
+  border:1px solid #e0e6da!important;
+  border-radius:5px!important;
+  box-shadow:none!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace app-productos .inventario-status b{
+  color:#385945!important;
+  -webkit-text-fill-color:#385945!important;
+  font-size:12px!important;
+  line-height:1.45!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace app-productos .inventario-status small{
+  color:#7a8779!important;
+  font-size:11px!important;
+  line-height:1.38!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace app-productos :is(.resumen-card,.producto-card){
+  background:#fffefa!important;
+  background-image:none!important;
+  border:1px solid #e5e2d9!important;
+  border-radius:5px!important;
+  box-shadow:0 5px 16px rgba(25,46,29,.055)!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace app-productos .inventario-resumen{
+  gap:12px!important;
+  margin-bottom:15px!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace app-productos .resumen-card{
+  min-height:105px!important;
+  padding:15px!important;
+  gap:12px!important;
+  transform:none!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace app-productos .resumen-card :is(strong,b){
+  color:#2c4635!important;
+  -webkit-text-fill-color:#2c4635!important;
+  font-family:Georgia,'Times New Roman',serif!important;
+  font-size:29px!important;
+  font-weight:540!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace app-productos .resumen-card :is(small,p){
+  color:#6b7c6e!important;
+  -webkit-text-fill-color:#6b7c6e!important;
+  line-height:1.4!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace app-productos .list-heading h3 {
+  color:#2d4637!important;
+  -webkit-text-fill-color:#2d4637!important;
+  font-family:Georgia,'Times New Roman',serif!important;
+  font-size:clamp(23px,2.1vw,30px)!important;
+  font-weight:520!important;
+  letter-spacing:-.04em!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace app-productos .buscador-productos{
+  background:#fffefa!important;
+  border:1px solid #dcded5!important;
+  border-radius:4px!important;
+  box-shadow:none!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace app-productos .buscador-productos input{
+  color:#284332!important;
+  -webkit-text-fill-color:#284332!important;
+  min-height:42px!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace app-productos .producto-list-card .tabla-productos thead th{
+  background:#234735!important;
+  color:#fffefa!important;
+  -webkit-text-fill-color:#fffefa!important;
+}
+
+/* 4. ATENCIÓN AL SOCIO: eliminar botón negro/neón y paneles vacíos feos. */
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace app-admin-comunicacion .admin-comm-shell{
+  gap:14px!important;
+  width:100%!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace app-admin-comunicacion .admin-comm-hero.support{
+  display:flex!important;
+  justify-content:space-between!important;
+  align-items:center!important;
+  flex-wrap:wrap!important;
+  gap:15px!important;
+  min-height:109px!important;
+  padding:19px 22px!important;
+  border:1px solid #e4e1d6!important;
+  border-radius:5px!important;
+  background:#fffefa!important;
+  background-image:none!important;
+  box-shadow:0 5px 18px rgba(25,45,27,.05)!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace app-admin-comunicacion .admin-comm-hero.support>div {
+  flex:1 1 300px!important;
+  min-width:0!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace app-admin-comunicacion .admin-comm-hero.support>div>span{
+  display:block!important;
+  margin-bottom:5px!important;
+  color:#a4874d!important;
+  -webkit-text-fill-color:#a4874d!important;
+  font-size:11px!important;
+  font-weight:850!important;
+  letter-spacing:.11em!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace app-admin-comunicacion .admin-comm-hero.support h2{
+  margin:0 0 6px!important;
+  font-family:Georgia,'Times New Roman',serif!important;
+  font-size:clamp(26px,2.6vw,34px)!important;
+  font-weight:535!important;
+  letter-spacing:-.042em!important;
+  line-height:1.15!important;
+  color:#2a4434!important;
+  -webkit-text-fill-color:#2a4434!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace app-admin-comunicacion .admin-comm-hero.support p{
+  margin:0!important;
+  font-size:13px!important;
+  color:#6b7b6e!important;
+  -webkit-text-fill-color:#6b7b6e!important;
+  line-height:1.55!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace app-admin-comunicacion .admin-comm-hero.support>button{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-width:145px!important;
+  min-height:44px!important;
+  padding:10px 16px!important;
+  margin:0!important;
+  background:#224934!important;
+  background-image:none!important;
+  border:1px solid #224934!important;
+  border-radius:4px!important;
+  color:#fffefa!important;
+  -webkit-text-fill-color:#fffefa!important;
+  font-size:14px!important;
+  font-weight:790!important;
+  text-shadow:none!important;
+  box-shadow:none!important;
+  transform:none!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace app-admin-comunicacion .admin-comm-hero.support>button:hover{
+  background:#37634c!important;
+  border-color:#37634c!important;
+  color:#fffefa!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace app-admin-comunicacion .admin-support-kpis{
+  gap:12px!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace app-admin-comunicacion .admin-support-kpis>article,
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace app-admin-comunicacion .admin-comm-card {
+  background:#fffefa!important;
+  border:1px solid #e5e2d7!important;
+  border-radius:5px!important;
+  box-shadow:0 5px 17px rgba(27,45,30,.05)!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace app-admin-comunicacion .admin-support-kpis article strong{
+  font-family:Georgia,'Times New Roman',serif!important;
+  color:#2c4735!important;
+  -webkit-text-fill-color:#2c4735!important;
+  font-size:30px!important;
+  font-weight:540!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace app-admin-comunicacion .admin-comm-card-head h3{
+  font-family:Georgia,'Times New Roman',serif!important;
+  color:#2b4536!important;
+  -webkit-text-fill-color:#2b4536!important;
+  font-size:clamp(21px,2vw,27px)!important;
+  font-weight:550!important;
+  letter-spacing:-.035em!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace app-admin-comunicacion .admin-comm-card-head span{
+  color:#a4874e!important;
+  -webkit-text-fill-color:#a4874e!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace app-admin-comunicacion .admin-support-list>button{
+  background:#fffefa!important;
+  border:1px solid #e4e5db!important;
+  border-radius:4px!important;
+  color:#294231!important;
+  -webkit-text-fill-color:#294231!important;
+  box-shadow:none!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace app-admin-comunicacion .admin-support-list>button.active{
+  background:#eef3e9!important;
+  border:1px solid #cddcc8!important;
+  border-left:3px solid #b9955b!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace app-admin-comunicacion .admin-support-placeholder{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:190px!important;
+  gap:9px!important;
+  padding:24px 15px!important;
+  color:#617267!important;
+  text-align:center!important;
+  background:#fafaf5!important;
+  border:1px dashed #d9e0d3!important;
+  border-radius:5px!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace app-admin-comunicacion .admin-support-placeholder>b{
+  color:#2a4835!important;
+  -webkit-text-fill-color:#2a4835!important;
+  font-family:Georgia,'Times New Roman',serif!important;
+  font-size:21px!important;
+  font-weight:550!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace app-admin-comunicacion .admin-support-placeholder>p{
+  color:#718171!important;
+  -webkit-text-fill-color:#718171!important;
+  font-size:13px!important;
+}
+
+/* 5. HISTORIAL: eliminar de verdad la superposición de filtros. */
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace .audit-page{
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  display:flex!important;
+  flex-direction:column!important;
+  gap:14px!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace .audit-filter-card,
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace .audit-table-card{
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-width:0!important;
+  padding:20px 21px!important;
+  border:1px solid #e2e2d7!important;
+  border-radius:5px!important;
+  background:#fffefa!important;
+  box-shadow:0 5px 19px rgba(27,47,31,.052)!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace .audit-filter-head {
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  flex-wrap:wrap!important;
+  gap:13px!important;
+  padding:0 0 16px!important;
+  margin:0 0 16px!important;
+  border-bottom:1px solid #eae8df!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace :is(.audit-filter-head h3,.audit-table-head h3){
+  color:#2b4133!important;
+  -webkit-text-fill-color:#2b4133!important;
+  font-family:Georgia,'Times New Roman',serif!important;
+  font-size:clamp(23px,2.1vw,29px)!important;
+  font-weight:545!important;
+  letter-spacing:-.04em!important;
+  line-height:1.2!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace .audit-filter-head p,
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace .audit-table-head p{
+  color:#6d7d70!important;
+  -webkit-text-fill-color:#6d7d70!important;
+  font-size:13px!important;
+  line-height:1.5!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace .audit-filters.mg-historial-filtros-simples {
+  display:grid!important;
+  grid-template-columns:minmax(220px,2fr) minmax(135px,1fr) minmax(135px,1fr) minmax(135px,1fr)!important;
+  grid-auto-flow:row!important;
+  gap:16px 13px!important;
+  align-items:start!important;
+  justify-content:stretch!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  height:auto!important;
+  padding:0!important;
+  margin:0!important;
+  overflow:visible!important;
+  box-sizing:border-box!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace .audit-filters.mg-historial-filtros-simples > label,
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace .audit-filters.mg-historial-filtros-simples > label.audit-search-field{
+  position:relative!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  gap:8px!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  height:auto!important;
+  padding:0!important;
+  margin:0!important;
+  border:0!important;
+  background:transparent!important;
+  overflow:visible!important;
+  box-sizing:border-box!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace .audit-filters.mg-historial-filtros-simples > label > span{
+  position:static!important;
+  display:block!important;
+  flex:0 0 auto!important;
+  width:auto!important;
+  height:auto!important;
+  min-height:16px!important;
+  margin:0!important;
+  padding:0!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  transform:none!important;
+  color:#4d6153!important;
+  -webkit-text-fill-color:#4d6153!important;
+  font-family:Inter,'Segoe UI',system-ui,sans-serif!important;
+  font-size:11px!important;
+  line-height:1.3!important;
+  letter-spacing:.06em!important;
+  font-weight:840!important;
+  text-transform:uppercase!important;
+  text-align:left!important;
+  white-space:normal!important;
+  pointer-events:none!important;
+  opacity:1!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace .audit-filters.mg-historial-filtros-simples > label > :is(input,select){
+  position:relative!important;
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  flex:0 0 auto!important;
+  height:46px!important;
+  min-height:46px!important;
+  margin:0!important;
+  padding:11px 13px!important;
+  box-sizing:border-box!important;
+  background:#fffefa!important;
+  border:1px solid #d9dfd5!important;
+  border-radius:4px!important;
+  box-shadow:none!important;
+  outline:none!important;
+  color:#2a4636!important;
+  -webkit-text-fill-color:#2a4636!important;
+  font-family:Inter,'Segoe UI',system-ui,sans-serif!important;
+  font-size:14px!important;
+  font-weight:490!important;
+  line-height:1.3!important;
+  text-align:left!important;
+  transform:none!important;
+  opacity:1!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace .audit-filters.mg-historial-filtros-simples > label > input::placeholder{
+  color:#89968a!important;
+  -webkit-text-fill-color:#89968a!important;
+  font-size:13px!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace .audit-filters.mg-historial-filtros-simples > label > :is(input,select):focus{
+  outline:2px solid #b3945c!important;
+  outline-offset:1px!important;
+  border-color:#ba9b62!important;
+  box-shadow:none!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace .audit-filters.mg-historial-filtros-simples > .audit-filter-actions{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  grid-column:1/-1!important;
+  grid-row:auto!important;
+  gap:10px!important;
+  width:100%!important;
+  min-width:0!important;
+  padding:0!important;
+  margin:0!important;
+  background:transparent!important;
+  box-sizing:border-box!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace .audit-filter-actions > button{
+  min-width:124px!important;
+  min-height:43px!important;
+  padding:10px 16px!important;
+  border-radius:4px!important;
+  box-shadow:none!important;
+  font-family:Inter,'Segoe UI',system-ui,sans-serif!important;
+  font-size:13px!important;
+  font-weight:770!important;
+  transform:none!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace .audit-filter-actions > button.audit-apply{
+  background:#254c39!important;
+  background-image:none!important;
+  border:1px solid #254c39!important;
+  color:#fffefa!important;
+  -webkit-text-fill-color:#fffefa!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace .audit-filter-actions > button.audit-clear{
+  background:#f7f6f0!important;
+  background-image:none!important;
+  border:1px solid #e0dfd4!important;
+  color:#30513e!important;
+  -webkit-text-fill-color:#30513e!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace .audit-filters.mg-historial-filtros-simples>details.mg-historial-filtros-avanzados{
+  grid-column:1/-1!important;
+  grid-row:auto!important;
+  display:block!important;
+  position:relative!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  padding:0!important;
+  margin:0!important;
+  border:1px solid #e2e4db!important;
+  border-radius:5px!important;
+  background:#f7f8f4!important;
+  box-shadow:none!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace .mg-historial-filtros-avanzados>summary{
+  min-height:44px!important;
+  padding:11px 14px!important;
+  background:transparent!important;
+  color:#355241!important;
+  -webkit-text-fill-color:#355241!important;
+  font-size:13px!important;
+  font-weight:700!important;
+  cursor:pointer!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace .mg-historial-filtros-avanzados-campos{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:14px!important;
+  padding:13px 15px!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace .mg-historial-filtros-avanzados-campos>label{
+  position:static!important;
+  display:flex!important;
+  flex-direction:column!important;
+  gap:7px!important;
+  min-width:0!important;
+  margin:0!important;
+  color:#4a6652!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace .mg-historial-filtros-avanzados-campos>label>span {
+  position:static!important;
+  display:block!important;
+  color:#4b6752!important;
+  font-size:11px!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace .mg-historial-filtros-avanzados-campos :is(input,select){
+  width:100%!important;
+  min-width:0!important;
+  min-height:44px!important;
+  background:#fffefa!important;
+  border:1px solid #d8dcd2!important;
+  border-radius:4px!important;
+  box-sizing:border-box!important;
+  color:#2e4937!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace .audit-table-card .audit-table-head{
+  padding:0 0 16px!important;
+  margin:0 0 13px!important;
+  border-bottom:1px solid #ebe8e0!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace .audit-table-card .audit-table thead th{
+  background:#244936!important;
+  border-color:#36634b!important;
+  color:#fffefa!important;
+  -webkit-text-fill-color:#fffefa!important;
+  font-size:11px!important;
+  font-weight:820!important;
+  line-height:1.4!important;
+  letter-spacing:.065em!important;
+  text-transform:uppercase!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace .audit-table-card .audit-table tbody td{
+  background:transparent!important;
+  border-bottom:1px solid #eceae3!important;
+  color:#354a3b!important;
+  font-size:13px!important;
+  line-height:1.45!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace .audit-table-card .audit-detail-btn {
+  min-height:40px!important;
+  padding:8px 14px!important;
+  border:1px solid #dde4d8!important;
+  border-radius:4px!important;
+  background:#f4f7f0!important;
+  color:#2a513b!important;
+  -webkit-text-fill-color:#2a513b!important;
+  font-size:13px!important;
+  font-weight:730!important;
+  box-shadow:none!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace .audit-table-card .audit-detail-btn:hover{
+  background:#e9f0e6!important;
+  border-color:#c5d9c4!important;
+}
+
+@media(max-width:1160px) {
+  .admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+  .mg-current-workspace .audit-filters.mg-historial-filtros-simples{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+  .admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+  .mg-current-workspace .mg-catalog-cards{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+}
+@media(max-width:760px) {
+  .admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+  .mg-current-workspace .clients-v3-shell>header.clients-v3-hero{
+    flex-direction:column!important;
+    align-items:stretch!important;
+    padding:16px!important;
+  }
+  .admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+  .mg-current-workspace .clients-v3-hero>button.clients-v3-new {
+    width:100%!important;
+  }
+  .admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+  .mg-current-workspace app-productos section.inventario-intro{
+    flex-direction:column!important;
+    align-items:stretch!important;
+    padding:17px!important;
+  }
+  .admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+  .mg-current-workspace app-productos .inventario-status {
+    max-width:none!important;
+    width:100%!important;
+  }
+  .admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+  .mg-current-workspace app-productos button.productos-nuevo-boton{
+    width:100%!important;
+  }
+  .admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+  .mg-current-workspace app-productos .inventario-resumen{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+  .admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+  .mg-current-workspace app-admin-comunicacion .admin-comm-hero.support{
+    flex-direction:column!important;
+    align-items:stretch!important;
+    padding:16px!important;
+  }
+  .admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+  .mg-current-workspace app-admin-comunicacion .admin-comm-hero.support>button{
+    width:100%!important;
+  }
+  .admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+  .mg-current-workspace .audit-filter-card,.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+  .mg-current-workspace .audit-table-card{
+    padding:15px!important;
+  }
+  .admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+  .mg-current-workspace .audit-filters.mg-historial-filtros-simples{
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:14px!important;
+  }
+  .admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+  .mg-current-workspace .audit-filters.mg-historial-filtros-simples > .audit-filter-actions{
+    justify-content:stretch!important;
+  }
+  .admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+  .mg-current-workspace .audit-filters.mg-historial-filtros-simples > .audit-filter-actions>button{
+    flex:1 1 120px!important;
+  }
+  .admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+  .mg-current-workspace .mg-historial-filtros-avanzados-campos{
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+}
+@media(max-width:490px) {
+  .admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+  .mg-current-workspace .mg-catalog-cards{
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  .admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+  .mg-current-workspace app-productos .inventario-resumen{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+  .mg-current-workspace :is(.mg-catalog-product,.clients-v3-new,.productos-nuevo-boton,.audit-filter-actions>button){
+    animation:none!important;
+    transition:none!important;
+    transform:none!important;
+  }
+}
