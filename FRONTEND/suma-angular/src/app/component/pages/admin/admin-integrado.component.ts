@@ -2946,9 +2946,6 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
             </article>
           </div>
 
-          <div class="config-secondary-grid"            </article>
-          </div>
-
           <div class="config-secondary-grid" *ngIf="(gdConfigTab==='avanzado' && gdMostrarHerramientasAvanzadas) || gdConfigTab==='notificaciones'">
             <article class="config-card" *ngIf="gdConfigTab==='avanzado'">
               <div class="config-card-head simple">
@@ -3008,9 +3005,6 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
             </article>
           </div>
 
-          <div class="config-secondary-grid"            </article>
-          </div>
-
           <div class="config-secondary-grid" *ngIf="gdConfigTab==='seguridad' || (gdConfigTab==='avanzado' && gdMostrarHerramientasAvanzadas)">
             <article class="config-card gd-settings-card" *ngIf="gdConfigTab==='seguridad'">
               <div class="gd-settings-heading">
@@ -3051,8 +3045,6 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
                 <button type="button" (click)="cambiarSegcion('auditoria')">Historial de actividad</button>
               </div>
             </article>
-
-            <article class="config-card" *ngIf="gdConfigTab==='avanzado'">            </article>
 
             <article class="config-card" *ngIf="gdConfigTab==='avanzado'">
               <div class="config-card-head simple">
