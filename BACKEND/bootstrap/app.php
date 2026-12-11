@@ -31,6 +31,11 @@ return Application::configure(basePath: dirname(__DIR__))
         ProvisionarAdminEntorno::class,
     ])
     ->withMiddleware(function (Middleware $middleware) {
+        // Laravel suele buscar route('login') para visitantes sin token.
+        // Esta API no tiene esa ruta web: usar 401 JSON en /api/* sin redirigir.
+        $middleware->redirectGuestsTo(static function (Request $request) {
+            return $request->is('api/*') ? null : '/login';
+        });
         $middleware->appendToGroup('api', SyncGymSystemMirror::class);
         $middleware->alias([
             'rol' => RolMiddleware::class,
