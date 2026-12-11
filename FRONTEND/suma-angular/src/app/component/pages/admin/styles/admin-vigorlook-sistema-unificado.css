@@ -1,0 +1,340 @@
+
+/* MALLQUI GYM / VIGORLOOK · SISTEMA COMPLETO ADMINISTRATIVO
+   La misma gramática visual en TODO el dashboard: tarjetas, búsquedas,
+   formularios, tablas, acciones, pantallas de módulo, menús y diálogos.
+   Tokens del diseño de referencia compartido: verde bosque, marfil,
+   blanco cálido, dorado, tipografía serif editorial y sans legible.
+   No cambia lógica, rutas, estados ni permisos, evita reglas de error. */
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook {
+  --vg-forest:#1b3c30;
+  --vg-forest-hover:#2e5543;
+  --vg-forest-light:#e8efe8;
+  --vg-gold:#b28a48;
+  --vg-gold-hover:#92723d;
+  --vg-ivory:#f7f5ef;
+  --vg-white:#fffefa;
+  --vg-ink:#28392e;
+  --vg-muted:#707a70;
+  --vg-outline:#e5e1d7;
+  --vg-shadow:0 5px 18px rgba(26,42,30,.055);
+  --vg-serif:Georgia,'Times New Roman',serif;
+  --vg-sans:Inter,'Segoe UI',system-ui,sans-serif;
+  color:var(--vg-ink)!important;
+  font-family:var(--vg-sans)!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook >.mg-current-content {
+  background:linear-gradient(180deg,#f9f7f1,#f5f3ec)!important;
+  color:var(--vg-ink)!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace :is(.mg-business-page,.mg-reservas-ui,.mg-gym-suite,.mg-operations-section) {
+  background:transparent!important;
+  color:var(--vg-ink)!important;
+}
+/* Cabeceras de TODOS los módulos, no solo Inicio. */
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace :is(.management-heading,.mg-business-head,.mg-business-card-head,.mg-efsrt-heading,.mg-module-shell-head,.mg-follow-header,.mg-section-header) {
+  background:transparent!important;
+  border-color:#e8e3d7!important;
+  box-shadow:none!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace :is(.management-heading,.mg-business-head,.mg-business-card-head,.mg-efsrt-heading,.mg-module-shell-head,.mg-follow-header,.mg-section-header)
+:is(h1,h2,h3,h4) {
+  color:#293d32!important;
+  -webkit-text-fill-color:#293d32!important;
+  font-family:var(--vg-serif)!important;
+  font-size:clamp(23px,2.35vw,34px)!important;
+  font-weight:500!important;
+  line-height:1.18!important;
+  letter-spacing:-.038em!important;
+  text-shadow:none!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace :is(.management-heading,.mg-business-head,.mg-efsrt-heading,.mg-module-shell-head)
+:is(p,small,.subtitle) {
+  color:#728075!important;
+  -webkit-text-fill-color:#728075!important;
+  font-family:var(--vg-sans)!important;
+  line-height:1.55!important;
+}
+/* Superficies globales de los módulos: misma densidad y geometría. */
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace :is(
+ .admin-form-card,.admin-list-card,.mg-business-card,.mg-efsrt-panel,
+ .mg-premium-card,.mg-follow-table-card,.clients-v3-card,
+ .mg-maintenance-card,.mg-wizard-screen,.mg-reserva-form-panel,
+ .mg-reservas-lista,.mg-membership-card,.mg-reserva-panel,
+ .mg-diagnostic-card,.mg-receipt-preview,.mg-business-section
+){
+  background:#fffefa!important;
+  background-image:none!important;
+  border:1px solid var(--vg-outline)!important;
+  border-radius:5px!important;
+  box-shadow:var(--vg-shadow)!important;
+  color:#34483b!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace :is(.admin-form-card,.admin-list-card,.mg-business-card,.mg-efsrt-panel,.mg-premium-card,.clients-v3-card)
+:is(h2,h3,h4) {
+  font-family:var(--vg-serif)!important;
+  color:#293e32!important;
+  -webkit-text-fill-color:#293e32!important;
+  letter-spacing:-.03em!important;
+  font-weight:550!important;
+}
+/* Contenedores de tablas con scroll horizontal útil en móvil; sin romper cabeceras. */
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace :is(.management-table-wrap,.mg-table-wrap,.admin-table-wrap,.mg-business-table-wrap,.mg-reservas-table-wrap,.mg-membership-table-wrap) {
+  border:1px solid #e6e1d6!important;
+  background:#fffefa!important;
+  border-radius:5px!important;
+  box-shadow:none!important;
+  overflow-x:auto!important;
+  max-width:100%!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace :is(table.management-table,table.mg-business-table,table.mg-reservas-table,.mg-follow-table-card table,table.admin-data-table){
+  width:100%!important;
+  border-collapse:separate!important;
+  border-spacing:0!important;
+  color:#34473b!important;
+  background:#fffefa!important;
+  font-family:var(--vg-sans)!important;
+  font-size:13.5px!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace :is(table.management-table,table.mg-business-table,table.mg-reservas-table,.mg-follow-table-card table,table.admin-data-table)
+thead th{
+  padding:13px 14px!important;
+  border:0!important;
+  border-bottom:1px solid #365c49!important;
+  background:#234335!important;
+  background-image:none!important;
+  color:#fffdf4!important;
+  -webkit-text-fill-color:#fffdf4!important;
+  font-size:11px!important;
+  letter-spacing:.055em!important;
+  font-weight:820!important;
+  text-transform:uppercase!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace :is(table.management-table,table.mg-business-table,table.mg-reservas-table,.mg-follow-table-card table,table.admin-data-table)
+tbody td{
+  color:#34463a!important;
+  background:transparent!important;
+  border-bottom:1px solid #eae9e1!important;
+  padding:12px 14px!important;
+  line-height:1.5!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace :is(table.management-table,table.mg-business-table,table.mg-reservas-table,.mg-follow-table-card table,table.admin-data-table)
+tbody tr:nth-child(even){background:#fbfaf6!important}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace :is(table.management-table,table.mg-business-table,table.mg-reservas-table,.mg-follow-table-card table,table.admin-data-table)
+tbody tr:hover{background:#f0f4ed!important}
+/* Campos y búsquedas de todos los formularios. No cambiar layout de Angular. */
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace :is(.admin-form-card,.admin-list-card,.mg-business-card,.mg-efsrt-panel,.mg-wizard-screen,.mg-reservas-ui)
+:is(input:not([type="checkbox"]):not([type="radio"]),select,textarea),
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace :is(.mg-membership-search-input,.mg-context-search input,.mg-reserva-search input){
+  min-height:43px!important;
+  color:#274235!important;
+  -webkit-text-fill-color:#274235!important;
+  background:#fffefa!important;
+  border:1px solid #d6dcd2!important;
+  border-radius:4px!important;
+  box-shadow:none!important;
+  font-family:var(--vg-sans)!important;
+  font-size:14px!important;
+  line-height:1.4!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace :is(.admin-form-card,.admin-list-card,.mg-business-card,.mg-efsrt-panel,.mg-wizard-screen,.mg-reservas-ui)
+:is(input,textarea)::placeholder{
+  color:#84928a!important;
+  -webkit-text-fill-color:#84928a!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace :is(label,.mg-reserva-label,.mg-field-label,.admin-form-label){
+  color:#465b4d!important;
+  font-weight:740!important;
+  font-size:13px!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace :is(input,select,textarea):focus-visible{
+  outline:2px solid #b28a48!important;
+  outline-offset:1px!important;
+  border-color:#b28a48!important;
+}
+/* Acciones semánticas: primarias verde bosque, alternativas blanco/crema. */
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace :is(button.admin-primary,button.mg-primary,button.mg-business-primary,button.mg-form-submit,button.mg-reservas-primary,button.mg-reserva-submit,button.mg-wizard-primary,.mg-action-primary) {
+  background:#214535!important;
+  background-image:none!important;
+  color:#fffefa!important;
+  -webkit-text-fill-color:#fffefa!important;
+  border:1px solid #214535!important;
+  border-radius:4px!important;
+  box-shadow:none!important;
+  font-family:var(--vg-sans)!important;
+  font-size:13.5px!important;
+  font-weight:780!important;
+  min-height:43px!important;
+  padding:10px 15px!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace :is(button.admin-primary,button.mg-primary,button.mg-business-primary,button.mg-form-submit,button.mg-reservas-primary,button.mg-reserva-submit,button.mg-wizard-primary,.mg-action-primary):hover:not(:disabled){
+  background:#35604b!important;
+  border-color:#35604b!important;
+  transform:none!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace :is(button.admin-secondary,button.mg-secondary,button.mg-business-secondary,button.mg-reserva-cancel,button.mg-action-secondary,.mg-business-actions button:not(.admin-primary)) {
+  min-height:42px!important;
+  background:#f7f5ef!important;
+  background-image:none!important;
+  border:1px solid #dfdccf!important;
+  border-radius:4px!important;
+  color:#2a4839!important;
+  -webkit-text-fill-color:#2a4839!important;
+  font-size:13px!important;
+  box-shadow:none!important;
+  font-weight:680!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace :is(button.admin-secondary,button.mg-secondary,button.mg-business-secondary,button.mg-reserva-cancel,button.mg-action-secondary):hover:not(:disabled){
+  background:#eee9de!important;
+  border-color:#bfac80!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace :is(button.admin-primary,button.admin-secondary,button.mg-primary,button.mg-secondary):disabled{
+  opacity:.55!important;
+  cursor:not-allowed!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace :is(.mg-operations-segment button,.mg-directory-tabs button,.mg-business-tabs button,.mg-wizard-step button,.admin-tabs button) {
+  border-radius:4px!important;
+  font-size:13px!important;
+  font-weight:700!important;
+}
+/* Todos los grupos conservan cuatro opciones visibles; no introducir 'otras funciones'. */
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace section.mg-role-nav nav.mg-focus-task-tabs{
+  display:grid!important;
+  grid-template-columns:repeat(auto-fit,minmax(135px,1fr))!important;
+  gap:9px!important;
+  width:100%!important;
+  overflow:visible!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace section.mg-role-nav nav.mg-focus-task-tabs>button {
+  background:#305345!important;
+  border:1px solid #587a64!important;
+  border-radius:4px!important;
+  min-height:47px!important;
+  font-weight:730!important;
+  font-size:13px!important;
+  color:#fcfaf5!important;
+  -webkit-text-fill-color:#fcfaf5!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace section.mg-role-nav nav.mg-focus-task-tabs>button.active{
+  background:#fbf9f1!important;
+  border-color:#d1b97c!important;
+  border-left:3px solid #b28a48!important;
+  color:#294739!important;
+  -webkit-text-fill-color:#294739!important;
+}
+/* Menús, avisos, diálogos y confirmaciones con el mismo lenguaje visual. */
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+:is(.mg-mantis-dropdown,.mg-mantis-drawer,.mallqui-logout-dialog,.mg-reserva-action-dialog,.mg-business-dialog,.mg-reserva-modal,.mg-wizard-dialog,.mg-action-modal,.mg-reservas-dialog) {
+  background:#fffefa!important;
+  background-image:none!important;
+  border:1px solid #e3e0d5!important;
+  border-radius:5px!important;
+  color:#2b4033!important;
+  box-shadow:0 18px 55px rgba(11,29,19,.18)!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+:is(.mg-mantis-dropdown,.mg-mantis-drawer,.mallqui-logout-dialog,.mg-reserva-action-dialog,.mg-business-dialog,.mg-reserva-modal,.mg-wizard-dialog,.mg-action-modal,.mg-reservas-dialog)
+:is(h2,h3,strong){
+  color:#2c4637!important;
+  -webkit-text-fill-color:#2c4637!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+:is(.mg-mantis-dropdown,.mg-mantis-drawer,.mallqui-logout-dialog,.mg-reserva-action-dialog,.mg-business-dialog,.mg-reserva-modal,.mg-wizard-dialog,.mg-action-modal,.mg-reservas-dialog)
+:is(h2,h3) {
+  font-family:var(--vg-serif)!important;
+  font-weight:550!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+:is(.mg-mantis-dropdown,.mg-mantis-drawer,.mallqui-logout-dialog,.mg-reserva-action-dialog,.mg-business-dialog,.mg-reserva-modal,.mg-wizard-dialog,.mg-action-modal,.mg-reservas-dialog)
+button:not(.danger):not(.admin-danger):not(.mallqui-logout-accept) {
+  border-radius:4px!important;
+}
+/* La acción destructiva mantiene color de peligro; no ocultar el riesgo. */
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+:is(.mg-mantis-dropdown,.mg-mantis-drawer,.mallqui-logout-dialog)
+button:focus-visible{outline:3px solid #b28a48!important;outline-offset:2px!important}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-mantis-search-results {
+  border:1px solid #e2decf!important;
+  background:#fffefa!important;
+  box-shadow:0 14px 32px rgba(18,33,21,.11)!important;
+  border-radius:4px!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-mantis-search-results button {
+  border-radius:3px!important;
+  color:#2e4a3b!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-mantis-search-results button:hover {
+  background:#eef3e9!important;
+}
+/* Badges neutrales y estados informativos; conservar advertencias y errores. */
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace :is(.mg-follow-status,.mg-reserva-status,.mg-membership-status,.mg-status-pill) {
+  border-radius:4px!important;
+  font-size:11px!important;
+  font-weight:770!important;
+  line-height:1.35!important;
+}
+/* Mobile: una única columna para formularios, controles táctiles cómodos. */
+@media(max-width:1050px) {
+ .admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+ .mg-current-workspace :is(.management-grid,.mg-business-grid) {
+   grid-template-columns:minmax(0,1fr)!important;
+ }
+}
+@media(max-width:760px){
+ .admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+ .mg-current-workspace :is(.admin-form-card,.admin-list-card,.mg-business-card,.mg-efsrt-panel,.mg-premium-card) {
+   padding:clamp(12px,3.7vw,20px)!important;
+ }
+ .admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+ .mg-current-workspace section.mg-role-nav nav.mg-focus-task-tabs{
+   grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ }
+ .admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+ .mg-current-workspace :is(.mg-business-head,.management-heading,.mg-business-card-head) :is(h2,h3){
+   font-size:clamp(22px,6vw,29px)!important;
+ }
+ .admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+ .mg-current-workspace :is(.admin-primary,.admin-secondary,button.mg-primary,button.mg-secondary) {
+   min-height:45px!important;
+   border-radius:4px!important;
+ }
+}
+@media(max-width:360px){
+ .admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+ .mg-current-workspace section.mg-role-nav nav.mg-focus-task-tabs {
+   grid-template-columns:minmax(0,1fr)!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+ .mg-current-workspace button {transition:none!important;animation:none!important;}
+}
