@@ -1137,17 +1137,6 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
             <span aria-hidden="true">＋</span> Nueva Rutina
           </button>
         </div>
-        <div class="gf-mode-switch" role="group" aria-label="Tipo de rutinas">
-          <button type="button" [class.gf-mode-active]="gdRutinasVista==='referencia'"
-                  (click)="gdRutinasVista='referencia';gdRutinasBusqueda=''">
-            Catálogo de referencia
-          </button>
-          <button type="button" [class.gf-mode-active]="gdRutinasVista==='reales'"
-                  (click)="gdRutinasVista='reales';gdRutinasBusqueda='';cargarRutinas()">
-            Rutinas registradas <span>{{rutinas.length}}</span>
-          </button>
-        </div>
-
         <div class="gf-grid gf-template-grid" *ngIf="gdRutinasVista==='referencia'">
           <article class="gf-card gf-template-card" *ngFor="let p of gdRutinasPlantillaVisibles"
                    [class.gf-card-with-video]="p.video_referencia"
@@ -1159,6 +1148,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
                       (click)="gdMenuRutinaEjemploId=gdMenuRutinaEjemploId===p.id_rutina?null:p.id_rutina">⋯</button>
               <div class="gf-card-menu" *ngIf="gdMenuRutinaEjemploId===p.id_rutina">
                 <button type="button" (click)="gdAplicarPlantillaRutina(p)">Crear rutina usando esta plantilla</button>
+                <button type="button" (click)="gdRutinasVista='reales';gdRutinasBusqueda='';gdMenuRutinaEjemploId=null;cargarRutinas()">Ver mis rutinas registradas</button>
               </div>
             </div>
             <p class="gf-description">{{p.descripcion}}</p>
@@ -1202,6 +1192,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
                       (click)="gdRutinaMenuId=gdRutinaMenuId===r.id_rutina?null:r.id_rutina">⋯</button>
               <div class="gf-card-menu" *ngIf="gdRutinaMenuId===r.id_rutina">
                 <button type="button" (click)="gdAbrirEjerciciosRutina(r)">Ver ejercicios de la rutina</button>
+                <button type="button" (click)="gdRutinasVista='referencia';gdRutinasBusqueda='';gdRutinaMenuId=null">Ver catálogo de rutinas</button>
                 <button type="button" (click)="gdRutinaMenuId=null;cambiarSegcion('seguimiento')">Seguimiento del socio</button>
               </div>
             </div>
@@ -1249,7 +1240,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
           <div class="gf-empty" *ngIf="!gdRutinasVisibles.length">
             <strong>No se encontraron rutinas</strong>
             <p>{{gdRutinasBusqueda ? 'Prueba con otro nombre o entrenador.' : 'Registra una nueva rutina para comenzar.'}}</p>
-            <button type="button" (click)="gdRutinasBusqueda=''">Mostrar todas</button>
+            <button type="button" (click)="gdRutinasVista='referencia';gdRutinasBusqueda='';gdRutinaMenuId=null">Ver catálogo de rutinas</button>
           </div>
         </div>
 
@@ -1261,7 +1252,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
         </div>
         <p *ngIf="gdRutinasVista==='referencia'" class="gf-reference-caption">
           Plantillas ilustrativas de Figma: las fechas, los instructores, los números de asignados y los videos de muestra no pertenecen a tu base de datos.
-          Selecciona «Rutinas registradas» para consultar los datos reales.
+          Los registros reales se pueden consultar desde el menú ⋯ de cada tarjeta.
         </p>
         <div class="gf-summary" *ngIf="gdRutinasVista==='reales'" aria-label="Rutinas reales por categoría">
           <article *ngFor="let c of gdResumenRutinasPorCategoria" [class]="'gf-summary-'+c.clase">
