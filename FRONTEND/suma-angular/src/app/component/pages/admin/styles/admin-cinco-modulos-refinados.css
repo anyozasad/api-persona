@@ -1287,3 +1287,58 @@ footer.cf-global-footer{
     transition:none!important;
   }
 }
+
+
+/* MALLQUI GYM | Selección discreta del menú izquierdo · 11/12/2026 */
+/* Evita el bloque crema grande sobre «Inicio» y demás secciones activas. */
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+>aside.mg-current-sidebar nav.admin-main-nav.mg-focus-sidebar
+>button.mg-focus-nav-button:is(.active,[aria-current="page"]){
+  width:calc(100% - 28px)!important;
+  max-width:calc(100% - 28px)!important;
+  min-height:43px!important;
+  height:auto!important;
+  margin:4px auto!important;
+  padding:8px 12px!important;
+  background:rgba(244,241,231,.12)!important;
+  background-image:none!important;
+  border:1px solid rgba(232,229,212,.13)!important;
+  border-left:2px solid #baa36f!important;
+  border-radius:3px!important;
+  box-shadow:none!important;
+  color:#f1f3eb!important;
+  -webkit-text-fill-color:#f1f3eb!important;
+  font-size:14px!important;
+  font-weight:700!important;
+  line-height:1.35!important;
+  transform:none!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+>aside.mg-current-sidebar nav.admin-main-nav.mg-focus-sidebar
+>button.mg-focus-nav-button:is(.active,[aria-current="page"]) > span:last-child{
+  color:#f1f3eb!important;
+  -webkit-text-fill-color:#f1f3eb!important;
+  font-size:14px!important;
+  font-weight:700!important;
+  line-height:1.35!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+>aside.mg-current-sidebar nav.admin-main-nav.mg-focus-sidebar
+>button.mg-focus-nav-button:is(.active,[aria-current="page"]) .mg-focus-nav-icon{
+  color:#e8eee4!important;
+  -webkit-text-fill-color:#e8eee4!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+>aside.mg-current-sidebar nav.admin-main-nav.mg-focus-sidebar
+>button.mg-focus-nav-button:is(.active,[aria-current="page"]) .mg-focus-nav-icon svg{
+  color:#e8eee4!important;
+  stroke:#e8eee4!important;
+}
+@media(hover:hover){
+  .admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+  >aside.mg-current-sidebar nav.admin-main-nav.mg-focus-sidebar
+  >button.mg-focus-nav-button:is(.active,[aria-current="page"]):hover{
+    background:rgba(244,241,231,.17)!important;
+    box-shadow:none!important;
+  }
+}
