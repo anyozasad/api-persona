@@ -106,7 +106,15 @@ import { AdminApiService } from './admin-api.service';
             </article>
           </div>
           <ng-template #avisosVacios>
-            <div class="gd-notif-no-data">
+            <article *ngIf="filtroEstado==='programadas' && programadasConsultadas" class="gd-notif-entry gd-notif-example">
+              <div class="gd-notif-entry-head">
+                <div class="gd-notif-entry-titles"><h3>Mantenimiento Programado</h3><span class="gd-notif-chip reminder">Ejemplo de plantilla</span></div>
+              </div>
+              <p>El gimnasio estará cerrado de 6:00 AM a 8:00 AM por mantenimiento. <strong>Este texto es solo una plantilla, no un aviso real.</strong></p>
+              <div class="gd-notif-entry-meta"><span>✉ Portal del socio</span><span>Sin enviar</span><span>Sin fecha programada</span></div>
+              <button type="button" class="gd-notif-template-btn" (click)="usarPlantillaMantenimiento()">Usar esta plantilla para programar</button>
+            </article>
+            <div class="gd-notif-no-data" *ngIf="filtroEstado!=='programadas' || !programadasConsultadas">
               <strong>{{filtroEstado==='programadas' ? 'No hay envíos programados' : filtroEstado==='borradores' ? 'Todavía no tienes borradores' : 'No hay notificaciones para mostrar'}}</strong>
               <p *ngIf="filtroEstado==='programadas'">Aún no hay avisos programados. Crea uno indicando la fecha y hora de envío.</p>
               <p *ngIf="filtroEstado==='borradores'">Los borradores se guardan en este navegador hasta que decidas enviarlos.</p>
@@ -395,6 +403,8 @@ import { AdminApiService } from './admin-api.service';
     .gd-notif-no-data strong {font-size:17px!important;color:#202330!important}
     .gd-notif-no-data p {margin:0!important;max-width:470px!important;color:#797d85!important;line-height:1.5!important;font-size:13px!important}
     .gd-notif-no-data button {padding:10px 15px!important;border:0!important;border-radius:6px!important;background:#0c0d20!important;color:#fff!important;font-weight:600!important;cursor:pointer!important}
+    .gd-notif-template-btn {align-self:flex-start!important;padding:10px 14px!important;background:#0c0d20!important;border:1px solid #0c0d20!important;border-radius:7px!important;color:#fff!important;font:600 13px Inter,"Segoe UI",sans-serif!important;cursor:pointer!important}
+    .gd-notif-example>p strong {font-weight:650!important;color:#5b6068!important}
     .gd-notif-data-note {margin:-12px 0 0!important;color:#9599a2!important;font:400 11px/1.4 Inter,"Segoe UI",Arial,sans-serif!important}
     /* El dialogo nativo entra en el top layer del navegador: no queda recortado por el scroll, transform ni el sidebar del dashboard. */
     dialog.gd-notif-modal:not([open]) {display:none!important}
@@ -579,6 +589,13 @@ export class AdminComunicacionComponent implements OnInit, OnChanges, OnDestroy 
   abrirProgramacion(): void {
     this.abrirNuevaNotificacion();
     this.programarEnvio = true;
+  }
+
+  usarPlantillaMantenimiento(): void {
+    this.abrirProgramacion();
+    this.notificacionForm.titulo = 'Mantenimiento Programado';
+    this.notificacionForm.mensaje = 'El gimnasio estará cerrado por mantenimiento en el horario que se indique.';
+    this.notificacionForm.tipo = 'Informacion';
   }
 
   crearProgramada(): void {
