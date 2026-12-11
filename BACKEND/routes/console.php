@@ -6,6 +6,13 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Schedule;
 use Symfony\Component\Process\Process;
 
+Artisan::command('notificaciones:despachar', function (\App\Services\NotificacionesProgramadasService $servicio) {
+    $cantidad = $servicio->despacharPendientes();
+    $this->info('Notificaciones programadas despachadas: '.$cantidad);
+})->purpose('Envía avisos programados a los socios activos.');
+
+Schedule::command('notificaciones:despachar')->everyMinute()->withoutOverlapping();
+
 Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
