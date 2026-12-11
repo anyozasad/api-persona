@@ -297,3 +297,46 @@
  .admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
  .mg-dashboard .gd-activity-line time{margin-left:23px!important}
 }
+
+
+/* Orden real de módulos del Dashboard (secuencias de Figma).
+   Los estilos anteriores aplicaban order:1/2 a los KPIs y la agenda,
+   dejando Inventario en order:0 y por eso saltaba encima de los indicadores.
+   El acceso a Productos sigue disponible en la navegación; no duplicarlo
+   en la portada. Este selector NO alcanza otras pantallas. */
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-dashboard.mg-efsrt-dashboard > .gd-live-heading {
+  order:0!important;width:100%!important;max-width:100%!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-dashboard.mg-efsrt-dashboard > .mg-efsrt-kpis {
+  order:1!important;width:100%!important;max-width:100%!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-dashboard.mg-efsrt-dashboard > .gd-live-feed {
+  order:2!important;width:100%!important;max-width:100%!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-dashboard.mg-efsrt-dashboard > .mg-efsrt-data-status {
+  order:3!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-dashboard.mg-efsrt-dashboard > .mg-home-shortcuts {
+  order:4!important;width:100%!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-dashboard.mg-efsrt-dashboard > .mg-efsrt-charts-first {
+  order:5!important;width:100%!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-dashboard.mg-efsrt-dashboard > .mg-efsrt-pulse {
+  order:6!important;width:100%!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-dashboard.mg-efsrt-dashboard > .mg-efsrt-grid {
+  order:7!important;width:100%!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-dashboard.mg-efsrt-dashboard > .mg-catalog-preview {
+  display:none!important;
+}
