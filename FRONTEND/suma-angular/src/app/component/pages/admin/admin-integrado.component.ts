@@ -17,7 +17,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
   selector: 'app-admin-integrado',
   standalone: true,
   imports: [CommonModule, FormsModule, ProductosComponent, AdminComunicacionComponent, AdminClienteFichaComponent, AdminGymSuiteComponent, AdminApplicationsComponent, AdminDashboardToolsComponent, AdminEstadisticasFigmaComponent],
-  styleUrls: ['../mallqui-admin.css', '../ui-readable.css', './styles/admin-live.css', '../crossfit-final.css', './styles/admin-dashboard-polish.css', './styles/admin-dashboard-premium.css', './styles/admin-mantis-interactions.css', './styles/admin-dashboard-refined.css', './styles/admin-mantis-reference.css', './styles/admin-efsrt-validation.css', './styles/admin-mallqui-original-palette.css', './styles/admin-claridad.css', './styles/admin-efsrt-simplificado.css', './styles/admin-navegacion-clara.css', './styles/admin-usabilidad.css', './styles/admin-ux-claridad-final.css', './styles/admin-auditoria-practica.css', './styles/admin-pasos-faciles.css', './styles/admin-experiencia-amigable.css', './styles/admin-carbon-premium.css', './styles/admin-reservas-claras.css', './styles/admin-ui-product-finish.css', './styles/admin-mobile-topbar.css', './styles/admin-identidad-premium-real.css', './styles/admin-diseno-referencia-vigorlook.css', './styles/admin-vigorlook-sistema-unificado.css', './styles/admin-navegacion-interior-editorial.css', './styles/admin-menu-logout-premium-final.css', './styles/admin-notificaciones-vigorlook-premium.css', './styles/admin-cinco-modulos-refinados.css', './styles/admin-gymdash-figma-2026.css', './styles/admin-gymdash-layout-final.css', './styles/admin-gymdash-fidelidad-final.css', './styles/admin-gymdash-captura-exacta.css', './styles/admin-gymdash-usuarios-cards.css', './styles/admin-gymdash-menu-botones.css', './styles/admin-gymdash-config-fiel.css'],
+  styleUrls: ['../mallqui-admin.css', '../ui-readable.css', './styles/admin-live.css', '../crossfit-final.css', './styles/admin-dashboard-polish.css', './styles/admin-dashboard-premium.css', './styles/admin-mantis-interactions.css', './styles/admin-dashboard-refined.css', './styles/admin-mantis-reference.css', './styles/admin-efsrt-validation.css', './styles/admin-mallqui-original-palette.css', './styles/admin-claridad.css', './styles/admin-efsrt-simplificado.css', './styles/admin-navegacion-clara.css', './styles/admin-usabilidad.css', './styles/admin-ux-claridad-final.css', './styles/admin-auditoria-practica.css', './styles/admin-pasos-faciles.css', './styles/admin-experiencia-amigable.css', './styles/admin-carbon-premium.css', './styles/admin-reservas-claras.css', './styles/admin-ui-product-finish.css', './styles/admin-mobile-topbar.css', './styles/admin-identidad-premium-real.css', './styles/admin-diseno-referencia-vigorlook.css', './styles/admin-vigorlook-sistema-unificado.css', './styles/admin-navegacion-interior-editorial.css', './styles/admin-menu-logout-premium-final.css', './styles/admin-notificaciones-vigorlook-premium.css', './styles/admin-cinco-modulos-refinados.css', './styles/admin-gymdash-figma-2026.css', './styles/admin-gymdash-layout-final.css', './styles/admin-gymdash-fidelidad-final.css', './styles/admin-gymdash-captura-exacta.css', './styles/admin-gymdash-usuarios-cards.css', './styles/admin-gymdash-menu-botones.css', './styles/admin-gymdash-config-fiel.css', './styles/admin-rutinas-figma-fiel.css'],
   encapsulation: ViewEncapsulation.None,
   template: `
   <div id="mallqui-gymdash-reference" class="admin-shell admin-home-redesign mg-admin-studio mg-admin-vigorlook" [class.admin-sidebar-collapsed]="sidebarCerrado" [class.mg-mantis-collapsed]="sidebarCerrado" [class.mg-mantis-dark]="modoDashboard==='oscuro'" [class.mg-mantis-compact]="densidadDashboard==='compacta'" [class.mg-gymdash-home]="seccion==='dashboard'" [class.gd-members-screen]="seccion==='clientes'" [class.gd-figma-primary]="gdVistaFigmaPrincipal">
@@ -5833,7 +5833,9 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   }
   private gdRutinaVacia():any {
     return {id_cliente:0,id_entrenador:0,nombre_rutina:'',objetivo:'',
-      descripcion:'',fecha_inicio:this.fechaLocalHoy(),estado:'Inactivo'};
+      descripcion:'',fecha_inicio:this.fechaLocalHoy(),estado:'Inactivo',
+      duracion_min:45,ejercicios_previstos:8,categoria:'Cardio',
+      dificultad:'Principiante',video_url:''};
   }
   get gdEjercicios():any[] {
     return (this.rutinas||[]).flatMap((r:any)=>
@@ -5873,6 +5875,38 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
         r.entrenador?.nombres,r.entrenador?.apellidos].map(v=>String(v||''))
        .join(' ').toLocaleLowerCase('es').includes(q));
   }
+  /** Diseño GymDash: clasificación sólo a partir de datos que constan en una rutina. */
+  gdRutinaCategoria(r:any):string {
+    const base=String(r?.categoria||'').trim();
+    if(['Cardio','Fuerza','Flexibilidad','Funcional','Mixto'].includes(base))return base;
+    const t=[r?.objetivo,r?.nombre_rutina,r?.descripcion].map(x=>String(x||'').toLowerCase()).join(' ');
+    if(/cardio|aer[oó]bico|p[eé]rdida de peso|hiit|correr/.test(t))return 'Cardio';
+    if(/fuerza|muscula|pesas|hipertrofia|masa muscular/.test(t))return 'Fuerza';
+    if(/flexib|yoga|estiramiento|movilidad/.test(t))return 'Flexibilidad';
+    if(/funcional|circuito/.test(t))return 'Funcional';
+    return 'General';
+  }
+  gdColorCategoria(r:any):string {
+    const c=this.gdRutinaCategoria(r);
+    return 'gf-tag gf-category-'+(c==='Cardio'?'cardio':c==='Fuerza'?'fuerza':c==='Flexibilidad'?'flexibilidad':c==='Funcional'?'funcional':'general');
+  }
+  gdColorDificultad(r:any):string {
+    const c=String(r?.dificultad||'');
+    return 'gf-tag gf-level-'+(c==='Principiante'?'beginner':c==='Intermedio'?'intermediate':c==='Avanzado'?'advanced':'unknown');
+  }
+  gdRutinaVideoDirecto(r:any):boolean {
+    const u=String(r?.video_url||'').trim();
+    return /^https?:\\/\\//i.test(u)&&/\\.(mp4|webm|ogg)(?:[?#]|$)/i.test(u);
+  }
+  get gdResumenRutinasPorCategoria():{nombre:string;clase:string;total:number}[] {
+    return [
+      {nombre:'Cardio',clase:'cardio',total:this.rutinas.filter((r:any)=>this.gdRutinaCategoria(r)==='Cardio').length},
+      {nombre:'Fuerza',clase:'fuerza',total:this.rutinas.filter((r:any)=>this.gdRutinaCategoria(r)==='Fuerza').length},
+      {nombre:'Flexibilidad',clase:'flexibilidad',total:this.rutinas.filter((r:any)=>this.gdRutinaCategoria(r)==='Flexibilidad').length},
+      {nombre:'Funcional',clase:'funcional',total:this.rutinas.filter((r:any)=>this.gdRutinaCategoria(r)==='Funcional').length}
+    ];
+  }
+
   gdNuevoEjercicio():void {
     this.gdEjercicioEditandoId=0;
     this.gdEjercicioForm=this.gdEjercicioVacio();
@@ -5961,6 +5995,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     this.cambiarSegcion('ejercicios-gymdash');
   }
   gdNuevaRutina():void {
+    this.error='';
     this.gdRutinaForm=this.gdRutinaVacia();
     this.gdRutinaFormularioAbierto=true;this.gdRutinaMenuId=null;
     this.cargarClientes();this.cargarEntrenadores();
@@ -5971,10 +6006,19 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       id_cliente:Number(this.gdRutinaForm.id_cliente),
       id_entrenador:Number(this.gdRutinaForm.id_entrenador),
       nombre_rutina:String(this.gdRutinaForm.nombre_rutina||'').trim(),
+      descripcion:String(this.gdRutinaForm.descripcion||'').trim(),
+      duracion_min:Number(this.gdRutinaForm.duracion_min),
+      ejercicios_previstos:Number(this.gdRutinaForm.ejercicios_previstos),
+      categoria:String(this.gdRutinaForm.categoria||'Cardio'),
+      dificultad:String(this.gdRutinaForm.dificultad||'Principiante'),
+      video_url:String(this.gdRutinaForm.video_url||'').trim() || null,
+      objetivo:String(this.gdRutinaForm.categoria||'')+' · '+String(this.gdRutinaForm.dificultad||''),
       estado:'Inactivo'};
     if(!this.clientes.some((c:any)=>Number(c.id_cliente)===d.id_cliente)||
        !this.entrenadores.some((e:any)=>Number(e.id_entrenador)===d.id_entrenador)||
-       !d.nombre_rutina||!/^\d{4}-\d{2}-\d{2}$/.test(String(d.fecha_inicio||''))){
+       !d.nombre_rutina||!/^\d{4}-\d{2}-\d{2}$/.test(String(d.fecha_inicio||'')) ||
+       !Number.isInteger(d.duracion_min)||d.duracion_min<1||d.duracion_min>600||
+       !Number.isInteger(d.ejercicios_previstos)||d.ejercicios_previstos<1||d.ejercicios_previstos>30){
       this.error='Selecciona un socio, un entrenador y un nombre de rutina.';
       return;
     }
