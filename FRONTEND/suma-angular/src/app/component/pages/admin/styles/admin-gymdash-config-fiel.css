@@ -551,3 +551,54 @@
     flex:1 1 150px!important;
   }
 }
+
+
+/* 11/12/2026: ajustes dimensionales medidos contra la captura del GymDash.
+   Evitan que el padding heredado del panel desplace el área de configuración. */
+@media(min-width:901px){
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary:has(.gd-figma-config){
+    --mg-sidebar:275px!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary:has(.gd-figma-config)>aside.mg-current-sidebar{
+    box-sizing:border-box!important;width:275px!important;min-width:275px!important;max-width:275px!important;
+    padding:0!important;right:auto!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary:has(.gd-figma-config)>main.mg-current-content{
+    box-sizing:border-box!important;margin-left:275px!important;
+    width:calc(100% - 275px)!important;max-width:calc(100% - 275px)!important;
+    padding:0!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary:has(.gd-figma-config)>main.mg-current-content>.mg-current-workspace{
+    box-sizing:border-box!important;width:100%!important;max-width:none!important;
+    padding:26px 25px 42px!important;margin:0!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary:has(.gd-figma-config)>header.mg-current-topbar{
+    left:275px!important;right:0!important;width:calc(100% - 275px)!important;
+    box-sizing:border-box!important;
+  }
+}
+/* Figma muestra solamente navegación lateral; los datos de cuenta están arriba a la derecha. */
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary:has(.gd-figma-config)>aside.mg-current-sidebar>footer.mg-vigor-admin-footer{
+  display:none!important;visibility:hidden!important;
+}
+/* La zona roja no debe verse lavada: los botones siguen deshabilitados para proteger los datos. */
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary .gd-figma-config .gd-danger-zone{
+  padding:19px 18px 24px!important;background:#fff0f1!important;border:1px solid #f1ced3!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary .gd-figma-config .gd-danger-zone .gd-danger-actions>button{
+  opacity:1!important;filter:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+  background:#d7183c!important;border-color:#d7183c!important;
+  text-shadow:none!important;box-shadow:none!important;
+  cursor:not-allowed!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary .gd-figma-config .gd-advanced-figma{
+  margin-bottom:0!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary .gd-figma-config .gd-advanced-figma .gd-advanced-system{
+  padding-bottom:20px!important;
+}
+@media(max-width:900px){
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary .gd-figma-config .gd-danger-actions>button{
+    opacity:1!important;background:#d7183c!important;
+  }
+}
