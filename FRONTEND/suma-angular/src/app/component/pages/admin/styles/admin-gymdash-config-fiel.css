@@ -861,3 +861,83 @@
  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary .gd-figma-config
  .config-main-grid>.gd-hours-card{padding:17px!important}
 }
+
+
+/* Figma - corrección final de la PARTE INFERIOR de Configuración (11 dic).
+   Pantallas de portátil: las cuatro horas deben quedar dentro de su tarjeta,
+   y Zona de Peligro debe quedar separada del borde inferior sin espacio extra.
+   Solo se ajusta presentación; formularios, permisos y datos no se tocan. */
+@media (min-width: 901px) {
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary .gd-figma-config
+  .config-main-grid {
+    gap:18px!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary .gd-figma-config
+  .config-main-grid>.config-business {
+    padding:17px 24px 15px!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary .gd-figma-config
+  .config-main-grid>.config-business .gd-config-main-heading {
+    margin-bottom:14px!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary .gd-figma-config
+  .config-main-grid>.config-business .gd-config-fields {
+    row-gap:9px!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary .gd-figma-config
+  .config-main-grid>.config-business .gd-config-save-button {
+    margin-top:8px!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary .gd-figma-config
+  .config-main-grid>.gd-hours-card {
+    padding:16px 24px 17px!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary .gd-figma-config
+  .config-main-grid>.gd-hours-card .gd-settings-heading {
+    margin-bottom:12px!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary .gd-figma-config
+  .gd-advanced-figma {
+    padding:20px 24px 18px!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary .gd-figma-config
+  .gd-advanced-figma>.gd-settings-heading {
+    margin-bottom:17px!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary .gd-figma-config
+  .gd-advanced-figma>.gd-advanced-group {
+    padding-bottom:14px!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary .gd-figma-config
+  .gd-advanced-figma>.gd-advanced-group:not(.gd-advanced-system)>button {
+    min-height:37px!important;
+    margin-bottom:8px!important;
+    padding:8px 14px!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary .gd-figma-config
+  .gd-advanced-figma>.gd-advanced-system {
+    padding:13px 0 10px!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary .gd-figma-config
+  .gd-advanced-figma>.gd-advanced-system>div {
+    min-height:34px!important;
+    padding:6px 0!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary .gd-figma-config
+  .gd-advanced-figma>.gd-danger-zone {
+    padding:15px 17px 18px!important;
+    margin:0!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary .gd-figma-config
+  .gd-advanced-figma>.gd-danger-zone>p {
+    margin:9px 0 11px!important;
+  }
+}
+/* Mantener bordes completos y un espacio natural después de la tarjeta final,
+   sin añadir un segundo pie ni un enlace suelto debajo. */
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary .gd-figma-config
+.config-main-grid>.gd-hours-card,
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary .gd-figma-config
+.gd-advanced-figma {
+  overflow:visible!important;
+}
