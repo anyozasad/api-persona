@@ -1516,7 +1516,7 @@ import {
           </section>
 
           <app-agenda-semanal-gym modo="cliente" [clases]="clases" [reservas]="reservas"
-            (reservar)="reservaActivaParaClase($event) ? abrirModulo('reservas') : abrirCalendarioReserva($event)"></app-agenda-semanal-gym>
+            (reservar)="$event.reservado ? abrirModulo('reservas') : abrirCalendarioReserva($event.clase,$event.fecha)"></app-agenda-semanal-gym>
 
           <section class="classes-live-content">
             <header class="classes-live-section-head">
@@ -2719,6 +2719,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   soloClasesAfinObjetivo=false;
   clasePendienteConfirmacion:any=null;
   claseCalendarioReserva:any=null;
+  fechaPreferidaCalendario='';
   fechasDisponiblesCalendario:Array<{fecha:string;cupos_disponibles:number}>=[];
   fechaElegidaCalendario='';
   cargandoCalendarioReserva=false;
@@ -5174,7 +5175,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
       String(r?.fecha_clase||'').slice(0,10)===proxima) || null;
   }
 
-  abrirCalendarioReserva(c:any):void{
+  abrirCalendarioReserva(c:any,fechaPreferida:string=''):void{
     const id=Number(c?.id_clase||0);
     if(!Number.isInteger(id) || id<1){
       this.error='Esta clase todavía no tiene un horario válido registrado.';
@@ -5187,6 +5188,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     this.claseReservaOrigenFoco=document.activeElement instanceof HTMLElement
       ? document.activeElement : null;
     this.claseCalendarioReserva=c;
+    this.fechaPreferidaCalendario=/^\d{4}-\d{2}-\d{2}$/.test(fechaPreferida)?fechaPreferida:'';
     this.cargarDisponibilidadCalendario();
     setTimeout(()=>{
       if(this.claseCalendarioReserva===c){
@@ -5215,6 +5217,12 @@ export class UsuarioComponent implements OnInit, OnDestroy {
             && String(d.fecha)>=hoy && d.disponible && Number(d.cupos_disponibles)>0)
           .map((d:any)=>({fecha:String(d.fecha),cupos_disponibles:Number(d.cupos_disponibles)}))
           .sort((a,b)=>a.fecha.localeCompare(b.fecha));
+        // Preseleccionar solo una fecha que la API confirme disponible
+        // y que esté cubierta por la membresía.
+        if(this.fechaPreferidaCalendario && this.fechaDentroDeMembresia(this.fechaPreferidaCalendario)
+            && this.fechasDisponiblesCalendario.some(d=>d.fecha===this.fechaPreferidaCalendario)){
+          this.fechaElegidaCalendario=this.fechaPreferidaCalendario;
+        }
         this.cargandoCalendarioReserva=false;
       },
       error:()=>{
