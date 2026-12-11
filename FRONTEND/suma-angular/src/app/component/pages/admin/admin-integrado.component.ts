@@ -5522,6 +5522,22 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
         nombre_socio:this.nombreCliente(r.cliente),estado_rutina:String(r.estado||'')
       })));
   }
+  get gdEjerciciosConEquipo():number {
+    return this.gdEjercicios.filter(e=>String(e.equipo||'').trim()).length;
+  }
+  get gdTiposEjercicios():number {
+    return new Set(this.gdEjercicios.map(e=>String(e.ejercicio||'').trim().toLowerCase())
+      .filter(Boolean)).size;
+  }
+  get gdRutinasActivas():number {
+    return this.rutinas.filter((r:any)=>r.estado==='Activo').length;
+  }
+  get gdRutinasBorradores():number {
+    return this.rutinas.filter((r:any)=>r.estado==='Inactivo').length;
+  }
+  get gdRutinasFinalizadas():number {
+    return this.rutinas.filter((r:any)=>r.estado==='Finalizado').length;
+  }
   get gdEjerciciosVisibles():any[] {
     const q=this.gdEjerciciosBusqueda.trim().toLocaleLowerCase('es');
     return this.gdEjercicios.filter(e=>!q ||
