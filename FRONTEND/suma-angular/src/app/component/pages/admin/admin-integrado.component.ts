@@ -177,6 +177,13 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
         </button>
       </nav>
 
+      <footer class="mg-vigor-admin-footer" aria-label="Cuenta del administrador">
+        <span class="mg-vigor-admin-avatar" aria-hidden="true">{{(auth.usuario?.nombre_usuario || 'Admin').slice(0,2).toUpperCase()}}</span>
+        <div class="mg-vigor-admin-account">
+          <strong>{{auth.usuario?.nombre_usuario || 'Administrador'}}</strong>
+          <small>Administrador</small>
+        </div>
+      </footer>
     </aside>
 
     <main class="mg-current-content">
@@ -339,7 +346,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
               </header>
               <div class="mg-vigor-bookings" *ngIf="reservasHoyDashboard().length; else mgVigorNoReservations">
                 <div class="mg-vigor-booking" *ngFor="let reserva of reservasHoyDashboard().slice(0,4)">
-                  <strong>{{reserva.clase?.hora_inicio || '—'}}</strong>
+                  <strong>{{reserva.clase?.hora_inicio ? (''+reserva.clase.hora_inicio).slice(0,5) : '—'}}</strong>
                   <div><b>{{reserva.clase?.nombre || 'Clase reservada'}}</b><small>{{nombreCliente(reserva.cliente) || 'Socio registrado'}}</small></div>
                   <span>Registrada</span>
                 </div>

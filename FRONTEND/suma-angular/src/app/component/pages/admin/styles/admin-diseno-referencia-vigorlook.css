@@ -778,3 +778,135 @@
   font-size:16px!important;
   font-weight:650!important;
 }
+
+
+/* Referencia Myndlab: pie de cuenta siempre al fondo del sidebar.
+   Nombre desde la sesión real del administrador, no del mockup. */
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+>aside.mg-current-sidebar {
+  display:flex!important;
+  flex-direction:column!important;
+  min-height:100vh!important;
+  max-height:100vh!important;
+  overflow:hidden!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+>aside.mg-current-sidebar>nav.admin-main-nav.mg-focus-sidebar {
+  display:flex!important;
+  flex-direction:column!important;
+  flex:1 1 auto!important;
+  min-height:0!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  padding-bottom:12px!important;
+  scrollbar-width:thin;
+  scrollbar-color:#527364 transparent;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+>aside.mg-current-sidebar>footer.mg-vigor-admin-footer {
+  display:flex!important;
+  align-items:center!important;
+  gap:11px!important;
+  flex:0 0 auto!important;
+  margin:auto 15px 17px!important;
+  padding:16px 6px 0!important;
+  min-height:61px!important;
+  border-top:1px solid rgba(232,225,198,.20)!important;
+  color:#f8f8ef!important;
+  background:transparent!important;
+  box-sizing:border-box!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-vigor-admin-avatar {
+  display:grid!important;
+  place-items:center!important;
+  width:38px!important;
+  height:38px!important;
+  flex:0 0 38px!important;
+  padding:0!important;
+  border:1px solid #e2c783!important;
+  border-radius:50%!important;
+  background:#c6a55e!important;
+  color:#1f3d32!important;
+  font-size:12px!important;
+  font-family:Inter,'Segoe UI',Arial,sans-serif!important;
+  font-weight:860!important;
+  letter-spacing:-.02em!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-vigor-admin-account {
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  justify-content:center!important;
+  gap:3px!important;
+  min-width:0!important;
+  overflow:hidden!important;
+  text-align:left!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-vigor-admin-account strong {
+  display:block!important;
+  max-width:100%!important;
+  font-size:13px!important;
+  line-height:1.3!important;
+  font-family:Inter,'Segoe UI',Arial,sans-serif!important;
+  font-weight:760!important;
+  color:#f9f7ee!important;
+  -webkit-text-fill-color:#f9f7ee!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-vigor-admin-account small {
+  display:block!important;
+  font-size:11px!important;
+  line-height:1.35!important;
+  color:#c6d2c5!important;
+  -webkit-text-fill-color:#c6d2c5!important;
+  font-weight:470!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook.mg-mantis-collapsed
+>aside.mg-current-sidebar>footer.mg-vigor-admin-footer {
+  justify-content:center!important;
+  margin-left:6px!important;
+  margin-right:6px!important;
+  padding-left:0!important;
+  padding-right:0!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook.mg-mantis-collapsed
+.mg-vigor-admin-account {
+  display:none!important;
+}
+/* Igualar el ritmo visual de la portada del diseño aprobado:
+   sin una franja vacía grande antes de los indicadores. */
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-efsrt-dashboard .mg-efsrt-hero.mg-vigor-welcome {
+  min-height:112px!important;
+  padding-top:5px!important;
+  padding-bottom:13px!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-efsrt-dashboard .mg-vigor-welcome h2 {
+  font-size:clamp(28px,3vw,44px)!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-vigor-booking>strong {
+  white-space:nowrap!important;
+  font-variant-numeric:tabular-nums!important;
+  font-size:16px!important;
+}
+@media(max-width:700px) {
+  .admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+  .mg-efsrt-dashboard .mg-efsrt-hero.mg-vigor-welcome {
+    min-height:0!important;
+    padding:5px 0 15px!important;
+  }
+  .admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+  .mg-vigor-admin-avatar {
+    flex:0 0 36px!important;
+    width:36px!important;
+    height:36px!important;
+  }
+}
