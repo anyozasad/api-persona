@@ -10,7 +10,7 @@ import { AdminClienteFichaComponent } from './admin-cliente-ficha.component';
 import { AdminGymSuiteComponent } from './admin-gym-suite.component';
 import { AdminApplicationsComponent } from './admin-applications.component';
 import { AdminDashboardToolsComponent } from './admin-dashboard-tools.component';
-import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
+import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 'rxjs';
 
 @Component({
   selector: 'app-admin-integrado',
@@ -5485,6 +5485,11 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
             this.productos=Array.isArray(valor) ? valor : [];
             this.productosCargando=false;
           }
+          // Mostrar actividad y próximas clases conforme llegan las respuestas,
+          // sin bloquear los indicadores mientras terminan otros módulos.
+          if(nombre==='reservas') this.reservas=Array.isArray(valor)?valor:[];
+          if(nombre==='pagos') this.pagos=Array.isArray(valor)?valor:[];
+          if(nombre==='clases') this.clases=Array.isArray(valor)?valor:[];
         }),
         catchError((e:any)=>{
           errores.push(nombre);
@@ -5501,9 +5506,13 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
         })
       );
 
-    forkJoin({
+    // Dar prioridad al resumen. En Render gratuito, trece consultas
+    // simultáneas retrasaban el KPI; cargar primero el único
+    // endpoint imprescindible muestra resultados antes, sin cifras falsas.
+    seguro('dashboard',this.api.dashboard(),null).pipe(
+      switchMap((resumen:any)=>forkJoin({
       estado: seguro('estado del sistema',this.api.estadoOperativo(),{api:false,database:false,operativo:false,faltantes:[]}),
-      dashboard: seguro('dashboard',this.api.dashboard(),null),
+      dashboard: of(resumen),
       clientes: seguro('socios',this.api.clientes(),[]),
       planes: seguro('planes',this.api.membresiasDisponibles(),[]),
       membresias: seguro('membresías',this.api.clienteMembresias(),[]),
@@ -5515,7 +5524,8 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       entrenadores: seguro('entrenador',this.api.entrenadores(),[]),
       clases: seguro('clases',this.api.clases(),[]),
       caja: seguro('caja',this.api.cajaActual(),{caja_abierta:false,caja:null})
-    }).subscribe({
+      }))
+    ).subscribe({
       next:(r:any)=>{
         this.estadoOperativoDashboard=r.estado;
         // Nunca conservar cifras antiguas tras una respuesta fallida del resumen.
