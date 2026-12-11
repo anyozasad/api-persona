@@ -1,0 +1,205 @@
+/* MALLQUI GYM · ENTRENADOR 2026-12-10
+   Dirección de arte: cabina carbón, fotografía del gimnasio y rojo acción.
+   Solo apariencias; sin cambios a filtros, rutinas, asistencia ni servicios. */
+.trainer-page.trainer-page {
+  --trainer-brand:#ff3d60;
+  --trainer-brand-light:#ff8298;
+  --trainer-panel-line:#dbe2e9;
+  background:radial-gradient(900px 620px at 94% -12%,rgba(255,61,96,.095),transparent 71%),#0c1118!important;
+  color:#f8fafc!important;
+}
+/* Navegación: oscuro, activa reconocible pero sin botón redondo. */
+.trainer-page.trainer-page .trainer-sidebar {
+  background:linear-gradient(175deg,#181e28,#111720 70%,#0b1017)!important;
+  border-right:1px solid #3c4552!important;
+}
+.trainer-page.trainer-page .trainer-sidebar .brand img {
+  filter:none!important;border-radius:4px!important;
+}
+.trainer-page.trainer-page .trainer-sidebar .brand b {color:#fff!important}
+.trainer-page.trainer-page .trainer-sidebar .trainer-nav-label {color:#abb5c3!important}
+.trainer-page.trainer-page .trainer-sidebar .trainer-menu button {
+  border-radius:4px!important;min-height:49px!important;
+  color:#cbd3df!important;box-shadow:none!important;
+}
+.trainer-page.trainer-page .trainer-sidebar .trainer-menu button.active {
+  color:#fff!important;
+  background:linear-gradient(95deg,#38313d,#262f3d)!important;
+  border:1px solid #78465a!important;
+  border-left:3px solid #ff3d60!important;
+  box-shadow:none!important;
+}
+.trainer-page.trainer-page .trainer-sidebar .trainer-menu button.active svg {
+  color:#ff93a5!important;
+}
+.trainer-page.trainer-page .trainer-sidebar .trainer-menu button:not(.active):hover {
+  background:#242e3b!important;color:#fff!important;border-color:#3d4b5a!important;
+}
+.trainer-page.trainer-page .trainer-sidebar .trainer-identity-avatar {
+  background:#3a2736!important;color:#fff!important;border:1px solid #c95e77!important;
+}
+/* Título y herramientas claras sobre fondo oscuro. */
+.trainer-page.trainer-page .trainer-topbar {
+  border-bottom:1px solid #364555!important;
+}
+.trainer-page.trainer-page .trainer-topbar .trainer-eyebrow {
+  color:#ff93a8!important;letter-spacing:.15em!important;
+}
+.trainer-page.trainer-page .trainer-topbar h1 {
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  font-weight:900!important;letter-spacing:-.035em!important;
+  font-size:clamp(28px,3.1vw,45px)!important;
+}
+.trainer-page.trainer-page .trainer-topbar p,
+.trainer-page.trainer-page .trainer-topbar .trainer-last-sync {
+  color:#c5d0dc!important;-webkit-text-fill-color:#c5d0dc!important;
+}
+.trainer-page.trainer-page .trainer-topbar .trainer-refresh {
+  background:#283341!important;border:1px solid #596879!important;
+  color:#fff!important;border-radius:4px!important;box-shadow:none!important;
+}
+.trainer-page.trainer-page .trainer-topbar .trainer-refresh:hover:not(:disabled) {
+  background:#394656!important;border-color:#ff7189!important;
+}
+.trainer-page.trainer-page .trainer-topbar .trainer-top-exit {
+  background:#273340!important;color:#fff!important;
+  border:1px solid #637182!important;border-radius:4px!important;
+}
+/* Fotografía local + degradado que mantiene legibles las instrucciones. */
+.trainer-page.trainer-page .trainer-welcome {
+  isolation:isolate!important;
+  border-radius:4px!important;
+  border:1px solid #6d4e5b!important;
+  background:
+    linear-gradient(96deg,rgba(7,11,18,.98) 0%,rgba(9,14,22,.93) 49%,rgba(12,17,26,.73) 100%),
+    url('/assets/mallqui/mallqui-referencia-gym-equipos-4k.webp') center 45% / cover no-repeat!important;
+  box-shadow:0 18px 40px rgba(0,0,0,.22)!important;
+}
+.trainer-page.trainer-page .trainer-welcome .trainer-hero-kicker {
+  color:#ffabb9!important;letter-spacing:.12em!important;
+}
+.trainer-page.trainer-page .trainer-welcome .trainer-live-dot {
+  background:#ff4a69!important;box-shadow:0 0 0 4px rgba(255,74,105,.16)!important;
+}
+.trainer-page.trainer-page .trainer-welcome-copy h2 {
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  font-size:clamp(30px,3.2vw,48px)!important;
+  letter-spacing:-.04em!important;line-height:1.1!important;
+  text-wrap:balance!important;
+}
+.trainer-page.trainer-page .trainer-welcome-copy>p {
+  color:#e5ecf4!important;line-height:1.7!important;
+}
+.trainer-page.trainer-page .trainer-welcome-today {
+  border:1px solid #775362!important;border-radius:4px!important;
+  background:rgba(25,31,43,.94)!important;
+  box-shadow:none!important;
+}
+.trainer-page.trainer-page .trainer-welcome-today .trainer-today-label {
+  color:#ff9aad!important;
+}
+.trainer-page.trainer-page .trainer-welcome-today>strong {
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  font-size:clamp(34px,4vw,57px)!important;
+}
+.trainer-page.trainer-page .trainer-welcome-today button {
+  background:#303847!important;color:#fff!important;
+  border:1px solid #8a6270!important;border-radius:4px!important;
+}
+.trainer-page.trainer-page .trainer-welcome-today button:hover:not(:disabled) {
+  background:#3e4757!important;border-color:#ff859b!important;
+}
+/* Acciones importantes: rojo bien visible, secundarias en pizarra. */
+.trainer-page.trainer-page :is(.trainer-hero-primary,.trainer-primary.trainer-form-submit,.trainer-new-routine) {
+  min-height:46px!important;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  background:linear-gradient(110deg,#ff3d60,#e22e4f)!important;
+  border:1px solid #ff8a9e!important;
+  border-radius:4px!important;
+  box-shadow:0 7px 21px rgba(146,20,56,.18)!important;
+  font-weight:850!important;
+}
+.trainer-page.trainer-page :is(.trainer-hero-primary,.trainer-primary.trainer-form-submit,.trainer-new-routine):hover:not(:disabled) {
+  background:#ff5a75!important;box-shadow:0 9px 26px rgba(146,20,56,.21)!important;
+}
+.trainer-page.trainer-page :is(.trainer-hero-secondary,.trainer-secondary,.trainer-task-return) {
+  border-radius:4px!important;
+}
+.trainer-page.trainer-page .trainer-friendly-shortcuts-grid>button {
+  border:1px solid #4b5a6b!important;border-left:3px solid #ff4d6d!important;
+  border-radius:4px!important;
+  background:linear-gradient(145deg,#273442,#1c2734)!important;
+  box-shadow:0 7px 19px rgba(0,0,0,.12)!important;
+  transition:border-color .18s ease,transform .18s ease!important;
+}
+.trainer-page.trainer-page .trainer-friendly-shortcuts-grid>button .trainer-shortcut-icon {
+  border:1px solid #845366!important;border-radius:4px!important;
+  background:#392c3b!important;color:#ff94a6!important;
+}
+.trainer-page.trainer-page .trainer-friendly-shortcuts-grid>button>span:nth-child(2)>strong {
+  color:#fff!important;
+}
+.trainer-page.trainer-page .trainer-friendly-shortcuts-grid>button>span:nth-child(2)>small {
+  color:#d2dce7!important;
+}
+@media(hover:hover) {
+  .trainer-page.trainer-page .trainer-friendly-shortcuts-grid>button:hover:not(:disabled) {
+    transform:translateY(-2px)!important;border-color:#da6880!important;
+    background:#303f50!important;
+  }
+}
+/* Datos: conservar superficies claras y texto oscuro para lectura cómoda. */
+.trainer-page.trainer-page .trainer-kpis>article {
+  background:#f9fbfe!important;
+  color:#253346!important;
+  border:1px solid #cbd5e0!important;
+  border-top:3px solid #f34b6b!important;
+  border-radius:4px!important;
+  box-shadow:0 6px 20px rgba(0,0,0,.07)!important;
+}
+.trainer-page.trainer-page .trainer-kpis>article .trainer-kpi-symbol {
+  background:#fee8ec!important;border-color:#f7aebc!important;color:#c83152!important;
+}
+.trainer-page.trainer-page .trainer-kpis>article .trainer-kpi-symbol svg {
+  color:#c83152!important;
+}
+.trainer-page.trainer-page .trainer-friendly-shortcuts-intro h2,
+.trainer-page.trainer-page .trainer-workspace-head h2 {
+  letter-spacing:-.03em!important;
+}
+.trainer-page.trainer-page .trainer-friendly-shortcuts-intro h2 {
+  color:#fff!important;
+}
+.trainer-page.trainer-page .trainer-quicktools-label {
+  color:#ff9faf!important;
+}
+.trainer-page.trainer-page .trainer-one-task-guide {
+  border:1px solid #c9d4df!important;
+  border-left:3px solid #ff4567!important;
+  border-radius:4px!important;background:#f7f9fc!important;
+}
+/* Reducir fallos táctiles: controles y foco accesibles. */
+.trainer-page.trainer-page :is(button,input,textarea,select,a):focus-visible {
+  outline:3px solid #ff8da1!important;outline-offset:3px!important;
+}
+.trainer-page.trainer-page button:disabled {cursor:not-allowed!important}
+@media(max-width:700px){
+  .trainer-page.trainer-page .trainer-content {padding:16px 12px 54px!important}
+  .trainer-page.trainer-page .trainer-welcome {
+    background:
+      linear-gradient(100deg,rgba(7,11,18,.96),rgba(9,14,22,.88)),
+      url('/assets/mallqui/mallqui-referencia-gym-equipos-4k.webp') center / cover no-repeat!important;
+  }
+  .trainer-page.trainer-page .trainer-welcome-copy h2 {font-size:clamp(26px,7vw,37px)!important}
+  .trainer-page.trainer-page .trainer-topbar h1 {font-size:clamp(25px,6.5vw,33px)!important}
+  .trainer-page.trainer-page .trainer-topbar .trainer-refresh,
+  .trainer-page.trainer-page .trainer-topbar .trainer-top-exit {min-height:44px!important}
+  .trainer-page.trainer-page .trainer-friendly-shortcuts-grid>button {
+    min-height:60px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .trainer-page.trainer-page .trainer-friendly-shortcuts-grid>button {
+    transition:none!important;transform:none!important;
+  }
+}
