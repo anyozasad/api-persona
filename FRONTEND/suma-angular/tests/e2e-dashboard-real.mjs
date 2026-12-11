@@ -447,28 +447,35 @@ try {
     }
   });
 
-  await paso('El panel presenta seis áreas claras y abre Productos sin duplicar botones',async()=>{
+  // Los siete botones principales son los del Figma. El resto conserva una ruta
+  // accesible por Perfil > Otras funciones del gimnasio.
+  const abrirModuloMallqui=async(nombre)=>{
+    await page.getByRole('button',{name:'Opciones de mi cuenta'}).click();
+    const perfil=page.getByRole('region',{name:'Perfil del administrador'});
+    await perfil.getByRole('button',{name:/Otras funciones del gimnasio/}).click();
+    await perfil.getByRole('group',{name:'Módulos anteriores de Mallqui Gym'})
+      .getByRole('button',{name:nombre,exact:true}).first().click();
+  };
+
+  await paso('Los siete botones GymDash abren funciones reales sin perder Productos',async()=>{
     await page.goto(base+'/admin',{waitUntil:'domcontentloaded'});
     const menu=page.locator('.mg-focus-sidebar');
     await menu.waitFor({timeout:20000});
     assert.equal(await menu.locator('.mg-focus-nav-button').count(),7);
     const nombres=(await menu.locator('.mg-focus-nav-button > span:last-child').allTextContents()).map(x=>x.trim());
-    assert.deepEqual(nombres,['Dashboard','Socios','Clases y reservas','Productos',
-      'Ventas y caja','Atención al socio','Administración']);
-    assert.equal(await menu.locator('.mg-simple-group').count(),0);
-    assert.equal(await menu.getByText('Otras funciones',{exact:true}).count(),0);
-    const productos=menu.getByRole('button',{name:'Productos',exact:true});
-    await productos.click();
+    assert.deepEqual(nombres,['Dashboard','Usuarios','Ejercicios','Rutinas',
+      'Estadísticas','Notificaciones','Configuración']);
+    await menu.getByRole('button',{name:'Ejercicios',exact:true}).click();
+    await page.locator('.gd-exercises-page').waitFor({timeout:15000});
+    await page.waitForURL(url=>url.searchParams.get('modulo')==='ejercicios-gymdash',{timeout:12000});
+    await menu.getByRole('button',{name:'Rutinas',exact:true}).click();
+    await page.locator('.gd-routines-page').waitFor({timeout:15000});
+    await menu.getByRole('button',{name:'Estadísticas',exact:true}).click();
+    await page.waitForURL(url=>url.searchParams.get('modulo')==='reportes-admin',{timeout:15000});
+    await abrirModuloMallqui('Productos');
     await page.locator('.productos-page').waitFor({timeout:20000});
     assert.equal(await page.locator('.mg-current-topbar h1').innerText(),'Productos');
-    assert.equal(await productos.getAttribute('aria-current'),'page');
-    const anterior=await productos.evaluate(el=>({
-      before:getComputedStyle(el,'::before').content,
-      after:getComputedStyle(el,'::after').content
-    }));
-    assert.equal(anterior.before,'none');
-    assert.equal(anterior.after,'none');
-    await page.waitForURL(url=>new URL(url).searchParams.get('modulo')==='productos',{timeout:10000});
+    await page.waitForURL(url=>url.searchParams.get('modulo')==='productos',{timeout:12000});
     await page.reload({waitUntil:'domcontentloaded'});
     await page.locator('.productos-page').waitFor({timeout:20000});
     const refresco=page.waitForResponse(r=>r.url().includes('/api/productos') && r.status()===200,{timeout:20000});
@@ -477,17 +484,15 @@ try {
     await page.screenshot({path:'evidencias-dashboard/13_Menu_areas_directas.png',fullPage:true});
   });
 
-  await paso('Las áreas y tareas conservan sus rutas al navegar y retroceder',async()=>{
+  await paso('El navegador mantiene la ruta de los botones GymDash y de los módulos Mallqui',async()=>{
     await page.goto(base+'/admin',{waitUntil:'domcontentloaded'});
-    const menu=page.locator('.mg-focus-sidebar');
-    await menu.getByRole('button',{name:'Productos',exact:true}).click();
+    await abrirModuloMallqui('Productos');
     await page.waitForURL(url=>url.searchParams.get('modulo')==='productos',{timeout:15000});
-    await menu.getByRole('button',{name:'Socios',exact:true}).click();
+    const menu=page.locator('.mg-focus-sidebar');
+    await menu.getByRole('button',{name:'Usuarios',exact:true}).click();
     await page.waitForURL(url=>url.searchParams.get('modulo')==='clientes',{timeout:15000});
-    const pagos=page.locator('.mg-focus-task-tabs').getByRole('button',{name:'Pagos',exact:true});
-    await pagos.click();
+    await abrirModuloMallqui('Pagos');
     await page.waitForURL(url=>url.searchParams.get('modulo')==='pagos',{timeout:15000});
-    assert.equal(await pagos.getAttribute('aria-current'),'page');
     await page.goBack({waitUntil:'domcontentloaded'});
     await page.waitForURL(url=>url.searchParams.get('modulo')==='clientes',{timeout:15000});
     await page.goBack({waitUntil:'domcontentloaded'});
