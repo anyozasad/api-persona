@@ -34,7 +34,7 @@
             <p><b>Horario:</b> {{hora(evento.clase.hora_inicio)}} – {{hora(evento.clase.hora_fin)}}</p>
             <p *ngIf="evento.clase.cupo_maximo"><b>Cupo por sesión:</b> {{evento.clase.cupo_maximo}}</p>
             <p *ngIf="evento.clase.descripcion">{{evento.clase.descripcion}}</p>
-            <button *ngIf="modo==='cliente'" type="button" (click)="verReserva(evento.clase)">
+            <button *ngIf="modo==='cliente'" type="button" (click)="verReserva(evento.clase,d.fecha,evento.reservado)">
               {{evento.reservado ? 'Ver mis reservas' : 'Elegir fecha y reservar'}}
             </button>
             <button *ngIf="modo==='entrenador'" type="button" (click)="verControl(evento.clase)">
