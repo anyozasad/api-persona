@@ -21,6 +21,7 @@ export class AgendaSemanalGymComponent {
   @Input() modo: 'cliente' | 'entrenador' = 'cliente';
   @Input() clases: any[] = [];
   @Input() reservas: any[] = [];
+  @Input() nombreEntrenador = '';
   @Output() reservar = new EventEmitter<any>();
   @Output() verAsistencia = new EventEmitter<any>();
   desplazamientoSemanas = 0;
@@ -78,7 +79,7 @@ export class AgendaSemanalGymComponent {
   entrenador(c: any): string {
     const e = c?.entrenador;
     const nombre = [e?.nombres, e?.apellidos].filter(Boolean).join(' ').trim();
-    return nombre || 'Por asignar';
+    return nombre || (this.modo === 'entrenador' ? this.nombreEntrenador : '') || 'Por asignar';
   }
 
   verReserva(c: any): void { this.reservar.emit(c); }
