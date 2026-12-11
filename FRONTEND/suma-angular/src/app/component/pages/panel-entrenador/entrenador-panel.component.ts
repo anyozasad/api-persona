@@ -22,7 +22,7 @@ interface ConfirmacionEntrenador {
   standalone: true,
   imports: [CommonModule, FormsModule],
   templateUrl: './entrenador-panel.component.html',
-  styleUrls: ['./entrenador-panel.component.css', './entrenador-experience-premium.css', './entrenador-ux-profesional.css', './entrenador-carbon-premium.css', './entrenador-ui-product-finish.css', './entrenador-mobile-topbar.css', './entrenador-identidad-vibrante.css', './entrenador-direccion-arte-premium.css', './entrenador-vigorlook-unificado.css', './entrenador-gymdash-figma-2026.css', './entrenador-gymdash-layout-final.css', './entrenador-gymdash-fidelidad-final.css', './entrenador-gymdash-captura-exacta.css']
+  styleUrls: ['./entrenador-panel.component.css', './entrenador-experience-premium.css', './entrenador-ux-profesional.css', './entrenador-carbon-premium.css', './entrenador-ui-product-finish.css', './entrenador-mobile-topbar.css', './entrenador-identidad-vibrante.css', './entrenador-direccion-arte-premium.css', './entrenador-vigorlook-unificado.css', './entrenador-gymdash-figma-2026.css', './entrenador-gymdash-layout-final.css', './entrenador-gymdash-fidelidad-final.css', './entrenador-gymdash-captura-exacta.css', './entrenador-gymdash-usuarios-cards.css']
 })
 export class EntrenadorPanelComponent implements OnInit {
   seccion: 'resumen' | 'clientes' | 'rutinas' | 'clases' | 'reservas' = 'resumen';
@@ -80,6 +80,8 @@ export class EntrenadorPanelComponent implements OnInit {
   reservas: any[] = [];
   filtroClientes = '';
   filtroEstadoSocios: 'Todos' | 'Pendientes' = 'Todos';
+  mostrarFiltrosSocios = false;
+  menuSocioActivoId: number | null = null;
   filtroRutinas = '';
   filtroEstadoRutinas: 'Todas' | 'Inactivo' | 'Activo' | 'Finalizado' = 'Todas';
   filtroReservas = 'Todas';
@@ -207,6 +209,23 @@ export class EntrenadorPanelComponent implements OnInit {
       .map(r => Number(r?.id_cliente)).filter(id => id > 0));
     return this.clientes.filter(c => ids.has(Number(c.id_cliente))).length;
   }
+  inicialesSocio(c: any): string {
+    const palabras = this.nombre(c).trim().split(/\s+/).filter(Boolean);
+    if (!palabras.length) return 'MG';
+    return ((palabras[0]?.[0] || '')+(palabras[1]?.[0] || '')).toUpperCase();
+  }
+
+  verRutinasDelSocio(c: any): void {
+    // Usa únicamente el módulo real de Rutinas y no expone datos ajenos.
+    if (!this.clientes.some(x => Number(x.id_cliente)===Number(c?.id_cliente))) {
+      this.error = 'Este socio no está asignado a tu cuenta.';
+      return;
+    }
+    this.filtroRutinas = this.nombre(c);
+    this.filtroEstadoRutinas = 'Todas';
+    this.cambiar('rutinas');
+  }
+
   get clientesFiltrados(): any[] {
     const buscar = this.filtroClientes.trim().toLocaleLowerCase('es');
     return this.clientes.filter(c =>
@@ -217,7 +236,7 @@ export class EntrenadorPanelComponent implements OnInit {
     const buscar = this.filtroRutinas.trim().toLocaleLowerCase('es');
     return this.rutinas.filter(r =>
       (this.filtroEstadoRutinas === 'Todas' || String(r?.estado) === this.filtroEstadoRutinas)
-      && (!buscar || `${r.nombre_rutina || ''} ${this.nombre(r.cliente)} ${r.objetivo || ''}`
+      && (!buscar || `${r.nombre_rutina || ''} ${this.nombreSocioDeRutina(r)} ${r.objetivo || ''}`
         .toLocaleLowerCase('es').includes(buscar)));
   }
   /** Filtra únicamente clases asignadas; sus datos y cupos no cambian. */
