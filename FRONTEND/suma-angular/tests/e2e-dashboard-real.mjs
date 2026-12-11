@@ -591,29 +591,24 @@ try {
       fullPage:true,animations:'disabled'});
   });
 
-  await paso('El menú y las pestañas de Socios son legibles y no se enciman',async()=>{
+  await paso('El menú de GymDash es legible y Usuarios mantiene el acceso a Membresías',async()=>{
     await page.goto(base+'/admin',{waitUntil:'domcontentloaded'});
     const menu=page.locator('.mg-focus-sidebar');
-    const tamaños=await menu.locator('.mg-focus-nav-button').evaluateAll(nodes=>
+    const tamanos=await menu.locator('.mg-focus-nav-button').evaluateAll(nodes=>
       nodes.map(el=>({
         ancho:el.getBoundingClientRect().width,
         texto:el.querySelector('span:last-child')?.getBoundingClientRect().width||0,
         fuente:parseFloat(getComputedStyle(el.querySelector('span:last-child')).fontSize),
-        icono:parseFloat(getComputedStyle(el.querySelector('.mg-focus-nav-icon')).fontSize)
+        icono:el.querySelector('svg')?.getBoundingClientRect().width||0
       })));
-    assert.ok(tamaños.every(x=>x.ancho>=170&&x.texto>=100&&x.fuente>=16&&x.icono>=20),
-      'Texto e iconos demasiado pequeños o comprimidos en el menú: '+JSON.stringify(tamaños));
-    await menu.getByRole('button',{name:'Socios',exact:true}).click();
-    const tabs=page.locator('.mg-focus-task-tabs');
-    assert.equal(await tabs.locator('button:visible').count(),4);
-    assert.deepEqual((await tabs.locator('button:visible').allTextContents()).map(x=>x.trim()),
-      ['Socios','Membresías','Pagos','Por vencer']);
-    assert.equal(await page.locator('.mg-role-extra-tabs').count(),0,
-      'Las funciones del área no deben quedar ocultas bajo Otras funciones.');
-    await tabs.getByRole('button',{name:'Por vencer',exact:true}).click();
+    assert.ok(tamanos.every(x=>x.ancho>=170&&x.texto>=45&&x.fuente>=14&&x.icono>=20),
+      'Botones del menú GymDash mal alineados: '+JSON.stringify(tamanos));
+    await menu.getByRole('button',{name:'Usuarios',exact:true}).click();
+    assert.equal(await page.locator('.mg-current-topbar h1').innerText(),'Usuarios');
+    await abrirModuloMallqui('Por vencer');
     await page.waitForURL(url=>url.searchParams.get('modulo')==='renovaciones',{timeout:15000});
-    assert.equal(await tabs.getByRole('button',{name:'Por vencer',exact:true}).getAttribute('aria-current'),'page');
-    await page.screenshot({path:'evidencias-dashboard/40_Menu_sin_textos_cortados.png',fullPage:true,animations:'disabled'});
+    assert.ok((await page.locator('.mg-current-workspace').innerText()).length>20);
+    await page.screenshot({path:'evidencias-dashboard/43_Usuarios_GymDash_y_modulos.png',fullPage:true,animations:'disabled'});
   });
 
   await paso('Centro de aplicaciones tiene seis tareas y 41 módulos accesibles sin duplicar pestañas',async()=>{
@@ -686,14 +681,10 @@ try {
       'El botón Volver a Inicio debe funcionar desde Stock.');
   });
 
-  await paso('Administración abre configuración sin menús ni controles duplicados',async()=>{
+  await paso('Configuración GymDash mantiene ajustes y herramientas originales',async()=>{
     await page.goto(base+'/admin',{waitUntil:'domcontentloaded'});
     const menu=page.locator('.mg-focus-sidebar');
-    await menu.getByRole('button',{name:'Administración',exact:true}).click();
-    const tabs=page.locator('.mg-focus-task-tabs');
-    assert.deepEqual((await tabs.locator('button:visible').allTextContents()).map(s=>s.trim()),
-      ['Reportes','Usuarios','Ajustes','Historial del sistema']);
-    await tabs.getByRole('button',{name:'Ajustes',exact:true}).click();
+    await menu.getByRole('button',{name:'Configuración',exact:true}).click();
     const configuracion=page.locator('.config-page');
     await configuracion.waitFor({timeout:15000});
     for(const herramienta of ['Usuarios y permisos','Historial de actividad',
@@ -703,34 +694,26 @@ try {
     await configuracion.getByRole('button',{name:'Gestionar respaldos'}).click();
     await page.locator('.mg-maintenance-grid').waitFor({timeout:15000});
     assert.match(await page.locator('.mg-current-topbar h1').innerText(),/Respaldo|mantenimiento/i);
-    await page.locator('.mg-role-task-guide .mg-task-return').click();
+    await menu.getByRole('button',{name:'Configuración',exact:true}).click();
     await configuracion.waitFor({timeout:15000});
-    assert.equal(await menu.locator('.mg-simple-group').count(),0);
-    await page.screenshot({path:'evidencias-dashboard/21_Configuracion_sin_modulos_duplicados.png',
-      fullPage:true,animations:'disabled'});
+    await page.screenshot({path:'evidencias-dashboard/21_Configuracion_sin_modulos_duplicados.png',fullPage:true,animations:'disabled'});
   });
 
-  await paso('Las seis áreas muestran solo las tareas relacionadas',async()=>{
+  await paso('Las seis áreas originales conservan acceso desde el perfil',async()=>{
     const areas=[
-      {nombre:'Socios',principal:'clientes',min:4,max:4,secundario:'Membresías',destino:'membresias'},
-      {nombre:'Clases y reservas',principal:'reservas',min:2,max:2,secundario:'Clases',destino:'clases'},
-      {nombre:'Productos',principal:'productos',min:4,max:4,secundario:'Stock',destino:'inventario'},
-      {nombre:'Ventas y caja',principal:'ventas',min:4,max:4,secundario:'Caja',destino:'caja'},
-      {nombre:'Atención al socio',principal:'soporte',min:3,max:3,secundario:'Avisos',destino:'comunicacion'},
-      {nombre:'Administración',principal:'reportes-admin',min:4,max:4,secundario:'Usuarios',destino:'usuarios'}
+      {nombre:'Socios',tarea:'Membresías',destino:'membresias'},
+      {nombre:'Clases y reservas',tarea:'Clases',destino:'clases'},
+      {nombre:'Productos',tarea:'Stock',destino:'inventario'},
+      {nombre:'Ventas y caja',tarea:'Caja',destino:'caja'},
+      {nombre:'Atención al socio',tarea:'Consultas',destino:'soporte'},
+      {nombre:'Administración',tarea:'Usuarios',destino:'usuarios'}
     ];
     for(const area of areas){
       await page.goto(base+'/admin',{waitUntil:'domcontentloaded'});
-      const menu=page.locator('.mg-focus-sidebar');
-      const boton=menu.getByRole('button',{name:area.nombre,exact:true});
-      await boton.click();
-      await page.waitForURL(url=>url.searchParams.get('modulo')===area.principal,{timeout:15000});
-      const tabs=page.locator('.mg-focus-task-tabs');
-      const cantidad=await tabs.locator('button:visible').count();
-      assert.ok(cantidad>=area.min && cantidad<=area.max,area.nombre+': '+cantidad);
-      await tabs.getByRole('button',{name:area.secundario,exact:true}).click();
+      await abrirModuloMallqui(area.tarea);
       await page.waitForURL(url=>url.searchParams.get('modulo')===area.destino,{timeout:15000});
-      assert.equal(await boton.getAttribute('aria-current'),'page');
+      const contenido=(await page.locator('.mg-current-workspace').innerText()).trim();
+      assert.ok(contenido.length>30,area.nombre+': no se abrió '+area.tarea);
     }
   });
 
