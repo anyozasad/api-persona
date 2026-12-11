@@ -1,0 +1,54 @@
+<section class="mg-agenda-gym" [class.mg-agenda-cliente]="modo==='cliente'"
+         [class.mg-agenda-entrenador]="modo==='entrenador'" aria-label="Calendario semanal de clases">
+  <header class="mg-agenda-head">
+    <div>
+      <span>HORARIOS REALES · MALLQUI GYM</span>
+      <h3>Calendario semanal</h3>
+      <p>Consulta qué clases se realizan cada día. Elige una sesión para conocer sus detalles.</p>
+    </div>
+    <div class="mg-agenda-navigation" aria-label="Cambiar semana">
+      <button type="button" (click)="desplazamientoSemanas=desplazamientoSemanas-1"
+              aria-label="Semana anterior">‹</button>
+      <strong>{{tituloSemana}}</strong>
+      <button type="button" (click)="desplazamientoSemanas=desplazamientoSemanas+1"
+              aria-label="Semana siguiente">›</button>
+      <button type="button" class="mg-agenda-hoy" (click)="desplazamientoSemanas=0"
+              [disabled]="desplazamientoSemanas===0">Esta semana</button>
+    </div>
+  </header>
+  <div class="mg-agenda-dias">
+    <article class="mg-agenda-dia" *ngFor="let d of semana;trackBy:trackByFecha"
+             [class.es-hoy]="d.hoy">
+      <header><span>{{d.dia}}</span><strong>{{d.numero}}</strong></header>
+      <div class="mg-agenda-sesiones" *ngIf="d.sesiones.length;else sinSesiones">
+        <details class="mg-agenda-sesion" *ngFor="let evento of d.sesiones;trackBy:trackByClase">
+          <summary>
+            <small>{{hora(evento.clase.hora_inicio)}}</small>
+            <strong>{{evento.clase.nombre}}</strong>
+            <span *ngIf="evento.reservado" class="mg-agenda-reservado">Reservada</span>
+            <span class="mg-agenda-expande">Ver detalles</span>
+          </summary>
+          <div class="mg-agenda-detalle">
+            <p><b>Entrenador:</b> {{entrenador(evento.clase)}}</p>
+            <p *ngIf="evento.clase.entrenador?.especialidad"><b>Especialidad:</b> {{evento.clase.entrenador.especialidad}}</p>
+            <p><b>Horario:</b> {{hora(evento.clase.hora_inicio)}} – {{hora(evento.clase.hora_fin)}}</p>
+            <p *ngIf="evento.clase.cupo_maximo"><b>Cupo por sesión:</b> {{evento.clase.cupo_maximo}}</p>
+            <p *ngIf="evento.clase.descripcion">{{evento.clase.descripcion}}</p>
+            <button *ngIf="modo==='cliente'" type="button" (click)="verReserva(evento.clase)">
+              {{evento.reservado ? 'Ver mis reservas' : 'Elegir fecha y reservar'}}
+            </button>
+            <button *ngIf="modo==='entrenador'" type="button" (click)="verControl(evento.clase)">
+              Consultar asistencia
+            </button>
+          </div>
+        </details>
+      </div>
+      <ng-template #sinSesiones>
+        <p class="mg-agenda-vacia">Sin clases</p>
+      </ng-template>
+    </article>
+  </div>
+  <p class="mg-agenda-ayuda">
+    Los días y horas provienen de las clases registradas. Las reservas y los cupos definitivos se confirman en el módulo existente.
+  </p>
+</section>
