@@ -1189,9 +1189,10 @@ try {
 
   await paso('Editar socio, guardar cambios y comprobar persistencia después de F5',async()=>{
     await page.goto(base+'/clientes',{waitUntil:'domcontentloaded'});
-    const registro=page.locator('.clients-v3-table tbody tr').filter({hasText:'88776655'}).first();
+    const registro=page.locator('.gd-member-card').filter({hasText:'88776655'}).first();
     await registro.waitFor({timeout:18000});
-    await registro.getByRole('button',{name:'Editar',exact:true}).click();
+    await registro.getByRole('button',{name:/Opciones de/}).click();
+    await registro.getByRole('button',{name:'Editar información'}).click();
     const form=page.locator('.client-editor-workspace form.client-editor-form');
     await form.waitFor({timeout:12000});
     await form.locator('input[name=telefono]').fill('912345678');
@@ -1207,11 +1208,12 @@ try {
       'Laravel debe devolver el teléfono ya guardado en la base.');
 
     await page.reload({waitUntil:'domcontentloaded'});
-    const fila=page.locator('.clients-v3-table tbody tr').filter({hasText:'88776655'}).first();
+    const fila=page.locator('.gd-member-card').filter({hasText:'88776655'}).first();
     await fila.waitFor({timeout:20000});
     assert.match(await fila.innerText(),/912345678/,
       'El socio vuelve a mostrar el teléfono anterior después de F5.');
-    await fila.getByRole('button',{name:'Editar',exact:true}).click();
+    await fila.getByRole('button',{name:/Opciones de/}).click();
+    await fila.getByRole('button',{name:'Editar información'}).click();
     const editado=page.locator('.client-editor-workspace form.client-editor-form');
     await editado.waitFor({timeout:10000});
     assert.equal(await editado.locator('input[name=telefono]').inputValue(),'912345678',
@@ -1485,7 +1487,7 @@ try {
       await coach.locator('.trainer-task-return').click();
       await coach.locator('.trainer-overview').waitFor({timeout:12000});
       await menu.getByRole('button',{name:'Socios',exact:true}).click();
-      const fila=coach.locator('.trainer-table-wrap tbody tr')
+      const fila=coach.locator('.gd-trainer-member-card')
         .filter({hasText:'Cuenta Portal Verificado'}).first();
       await fila.waitFor({timeout:15000});
       await fila.getByRole('button',{name:'Preparar rutina'}).click();
