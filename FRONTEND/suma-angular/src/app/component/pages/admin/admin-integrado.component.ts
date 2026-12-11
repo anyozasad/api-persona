@@ -1067,6 +1067,9 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
                placeholder="Buscar por nombre, categoría o rutina..." aria-label="Buscar ejercicios">
           </label>
           <button type="button" class="gd-fitness-new" (click)="gdNuevoEjercicio()">＋ Nuevo Ejercicio</button>
+          <button type="button" *ngIf="gdEjerciciosRutinaSeleccionadaId"
+            (click)="gdEjerciciosRutinaSeleccionadaId=0;gdEjerciciosBusqueda=''"
+            aria-label="Mostrar ejercicios de todas las rutinas">Ver todas las rutinas</button>
         </div>
         <form class="gd-fitness-form" *ngIf="gdEjercicioFormularioAbierto" (ngSubmit)="gdGuardarEjercicio()"
               aria-label="Formulario del ejercicio">
@@ -1077,7 +1080,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
             <label>Rutina a la que pertenece
               <select name="gdexrutina" required [(ngModel)]="gdEjercicioForm.id_rutina">
                 <option [ngValue]="0">Seleccionar rutina</option>
-                <option *ngFor="let r of rutinas" [ngValue]="r.id_rutina">{{r.nombre_rutina}} · {{nombreCliente(r.cliente)}}</option>
+                <option *ngFor="let r of rutinas" [ngValue]="r.id_rutina" [disabled]="r.estado==='Finalizado'">{{r.nombre_rutina}} · {{nombreCliente(r.cliente)}}{{r.estado==='Finalizado'?' (finalizada)':''}}</option>
               </select>
             </label>
             <label>Nombre del ejercicio<input name="gdexnombre" required maxlength="150" [(ngModel)]="gdEjercicioForm.ejercicio"></label>
@@ -1103,11 +1106,11 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
             <p>{{e.observaciones || 'Ejercicio de '+e.nombre_socio}}</p>
             <div class="gd-fitness-meta"><span>{{e.series}} series × {{e.repeticiones}} rep.</span><span>{{e.descanso_segundos??0}} s descanso</span></div>
             <footer><span>{{e.equipo || 'Sin equipo registrado'}}</span>
-              <button type="button" (click)="gdEditarEjercicio(e)">Editar</button>
+              <button type="button" (click)="gdEditarEjercicio(e)" [disabled]="e.estado_rutina==='Finalizado'" [title]="e.estado_rutina==='Finalizado'?'Ejercicio de una rutina finalizada':'Editar ejercicio'">Editar</button>
             </footer>
             <div class="gd-fitness-menu" *ngIf="gdEjercicioMenuId===e.id_detalle_rutina">
-              <button type="button" (click)="gdEditarEjercicio(e)">Editar ejercicio</button>
-              <button type="button" (click)="gdEliminarEjercicio(e)">Eliminar de la rutina</button>
+              <button type="button" (click)="gdEditarEjercicio(e)" [disabled]="e.estado_rutina==='Finalizado'">Editar ejercicio</button>
+              <button type="button" (click)="gdEliminarEjercicio(e)" [disabled]="e.estado_rutina==='Finalizado'">Eliminar de la rutina</button>
             </div>
           </article>
           <div *ngIf="!gdEjerciciosVisibles.length" class="gd-fitness-empty">
@@ -5512,6 +5515,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
 
   /** Catálogo GymDash derivado exclusivamente de los ejercicios guardados en MySQL. */
   gdEjerciciosBusqueda='';
+  gdEjerciciosRutinaSeleccionadaId=0;
   gdRutinasBusqueda='';
   gdEjercicioMenuId:number|null=null;
   gdRutinaMenuId:number|null=null;
@@ -5556,9 +5560,11 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   }
   get gdEjerciciosVisibles():any[] {
     const q=this.gdEjerciciosBusqueda.trim().toLocaleLowerCase('es');
-    return this.gdEjercicios.filter(e=>!q ||
-      [e.ejercicio,e.nombre_rutina,e.zona,e.equipo,e.observaciones,e.nombre_socio]
-        .map(v=>String(v||'')).join(' ').toLocaleLowerCase('es').includes(q));
+    return this.gdEjercicios.filter(e=>
+      (!this.gdEjerciciosRutinaSeleccionadaId ||
+        Number(e.id_rutina)===this.gdEjerciciosRutinaSeleccionadaId)
+      && (!q || [e.ejercicio,e.nombre_rutina,e.zona,e.equipo,e.observaciones,e.nombre_socio]
+        .map(v=>String(v||'')).join(' ').toLocaleLowerCase('es').includes(q)));
   }
   get gdRutinasVisibles():any[] {
     const q=this.gdRutinasBusqueda.trim().toLocaleLowerCase('es');
@@ -5570,10 +5576,18 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   gdNuevoEjercicio():void {
     this.gdEjercicioEditandoId=0;
     this.gdEjercicioForm=this.gdEjercicioVacio();
+    const seleccionada=this.rutinas.find((r:any)=>
+      Number(r.id_rutina)===this.gdEjerciciosRutinaSeleccionadaId &&
+      r.estado!=='Finalizado');
+    if(seleccionada)this.gdEjercicioForm.id_rutina=Number(seleccionada.id_rutina);
     this.gdEjercicioFormularioAbierto=true;
     this.gdEjercicioMenuId=null;
   }
   gdEditarEjercicio(e:any):void {
+    if(e.estado_rutina==='Finalizado'){
+      this.error='Una rutina finalizada conserva su historial. No es posible editar sus ejercicios.';
+      return;
+    }
     this.gdEjercicioEditandoId=Number(e.id_detalle_rutina||0);
     this.gdEjercicioForm={id_rutina:Number(e.id_rutina),
       ejercicio:String(e.ejercicio||''),series:Number(e.series||3),
@@ -5589,10 +5603,19 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       ejercicio:String(this.gdEjercicioForm.ejercicio||'').trim(),
       series:Number(this.gdEjercicioForm.series),
       repeticiones:Number(this.gdEjercicioForm.repeticiones)};
-    if(!this.rutinas.some((r:any)=>Number(r.id_rutina)===d.id_rutina)
+    const rutina=this.rutinas.find((r:any)=>Number(r.id_rutina)===d.id_rutina);
+    const ejercicioOriginal=this.gdEjercicioEditandoId
+      ?this.gdEjercicios.find((e:any)=>Number(e.id_detalle_rutina)===this.gdEjercicioEditandoId)
+      :null;
+    if(!rutina || rutina.estado==='Finalizado'
+       ||(this.gdEjercicioEditandoId && (!ejercicioOriginal ||
+           Number(ejercicioOriginal.id_rutina)!==d.id_rutina))
        ||!d.ejercicio||!(d.series>=1&&d.series<=20)
-       ||!(d.repeticiones>=1&&d.repeticiones<=200)){
-      this.error='Selecciona una rutina y completa ejercicio, series y repeticiones válidas.';
+       ||!(d.repeticiones>=1&&d.repeticiones<=200)
+       ||!Number.isInteger(d.series)||!Number.isInteger(d.repeticiones)
+       ||!Number.isFinite(Number(d.descanso_segundos??0))
+       ||Number(d.descanso_segundos??0)<0||Number(d.descanso_segundos??0)>3600){
+      this.error='Elige una rutina editable y completa ejercicio, series, repeticiones y descanso válidos. No se pueden modificar rutinas finalizadas.';
       return;
     }
     this.gdEjercicioGuardando=true;
@@ -5611,14 +5634,29 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   }
   gdEliminarEjercicio(e:any):void {
     const id=Number(e.id_detalle_rutina||0);
-    if(!id||!confirm('¿Eliminar este ejercicio de la rutina?'))return;
+    const rutina=this.rutinas.find((r:any)=>Number(r.id_rutina)===Number(e.id_rutina));
+    if(!id||!rutina||rutina.estado==='Finalizado'){
+      this.error='No puedes eliminar ejercicios de una rutina finalizada o que ya no existe.';
+      return;
+    }
+    if(rutina.estado==='Activo' && (rutina.detalles?.length||0)<=1){
+      this.error='Antes de eliminar el último ejercicio, agrega otro o finaliza la rutina.';
+      return;
+    }
+    if(!confirm('¿Eliminar este ejercicio de la rutina?'))return;
     this.api.eliminarDetalleRutina(id).subscribe({
       next:()=>{this.gdEjercicioMenuId=null;this.cargarRutinas();this.ok('Ejercicio eliminado.');},
       error:(err:any)=>this.mostrarError(err)
     });
   }
   gdAbrirEjerciciosRutina(r:any):void {
-    this.gdEjerciciosBusqueda=String(r.nombre_rutina||'');
+    const id=Number(r?.id_rutina||0);
+    if(!this.rutinas.some((x:any)=>Number(x.id_rutina)===id)){
+      this.error='La rutina no está disponible. Actualiza los datos.';
+      return;
+    }
+    this.gdEjerciciosBusqueda='';
+    this.gdEjerciciosRutinaSeleccionadaId=id;
     this.gdRutinaMenuId=null;
     this.cambiarSegcion('ejercicios-gymdash');
   }
@@ -5636,7 +5674,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       estado:'Inactivo'};
     if(!this.clientes.some((c:any)=>Number(c.id_cliente)===d.id_cliente)||
        !this.entrenadores.some((e:any)=>Number(e.id_entrenador)===d.id_entrenador)||
-       !d.nombre_rutina){
+       !d.nombre_rutina||!/^\d{4}-\d{2}-\d{2}$/.test(String(d.fecha_inicio||''))){
       this.error='Selecciona un socio, un entrenador y un nombre de rutina.';
       return;
     }
