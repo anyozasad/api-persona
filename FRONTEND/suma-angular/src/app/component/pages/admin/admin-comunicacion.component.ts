@@ -482,6 +482,78 @@ import { AdminApiService } from './admin-api.service';
     .gd-notif-meta-icon{display:inline-flex!important;gap:6px!important;align-items:center!important}
     .gd-notif-meta-icon svg{width:15px!important;height:15px!important}
     @media(max-width:700px){.gd-notifications{margin-right:0!important}.gd-notif-entry.gd-notif-simple{padding:20px 16px!important;min-height:130px!important}.gd-notif-draft-send{height:36px!important}}
+
+    /* 11-DIC-2026: Figma GymDash - esquinas SUAVES, no tarjetas cuadradas.
+       Limitado al módulo Notificaciones; sin modificar Dashboard general ni Entrenador. */
+    .gd-notifications .gd-notif-stat-grid .gd-notif-stat {
+      border-radius:17px!important;
+      overflow:hidden!important;
+      border:1px solid #f2f3f6!important;
+      box-shadow:0 3px 7px rgba(17,24,39,.08),0 1px 2px rgba(17,24,39,.035)!important;
+      background:#fff!important;
+    }
+    .gd-notifications .gd-notif-stat-icon {
+      border-radius:13px!important;
+    }
+    .gd-notifications .gd-notif-list > .gd-notif-entry,
+    .gd-notifications .gd-notif-list > .gd-notif-entry.gd-notif-simple,
+    .gd-notifications .gd-notif-list > .gd-notif-entry.gd-notif-preview,
+    .gd-notifications .gd-notif-sent-list .gd-notif-entry {
+      border-radius:18px!important;
+      border:1px solid #f4f4f6!important;
+      box-shadow:0 3px 7px rgba(14,20,30,.075),0 1px 2px rgba(14,20,30,.035)!important;
+      overflow:visible!important;
+      background:#fff!important;
+    }
+    .gd-notifications .gd-notif-top-actions .gd-notif-new-button {
+      border-radius:9px!important;
+      padding:10px 17px!important;
+    }
+    .gd-notifications .gd-notif-top-actions .gd-notif-filter-button {
+      border-radius:9px!important;
+      border:1px solid #eef0f4!important;
+      box-shadow:0 1px 3px rgba(14,20,30,.03)!important;
+    }
+    .gd-notifications .gd-notif-tabs {
+      border-radius:24px!important;
+      padding:3px!important;
+      background:#ededf1!important;
+      overflow:hidden!important;
+    }
+    .gd-notifications .gd-notif-tabs button {
+      border-radius:999px!important;
+      min-height:33px!important;
+    }
+    .gd-notifications .gd-notif-tabs button.active {
+      border-radius:999px!important;
+      background:#fff!important;
+      box-shadow:0 1px 4px rgba(10,15,28,.06)!important;
+    }
+    .gd-notifications .gd-notif-no-data {
+      border-radius:18px!important;
+      box-shadow:0 3px 7px rgba(14,20,30,.055)!important;
+    }
+    .gd-notifications .gd-notif-draft-send,
+    .gd-notifications .gd-notif-cancel,
+    .gd-notifications .gd-notif-no-data button {
+      border-radius:9px!important;
+    }
+    .gd-notifications .gd-notif-chip,
+    .gd-notifications .gd-notif-status {
+      border-radius:7px!important;
+    }
+    .gd-notifications .gd-notif-filters {
+      border-radius:13px!important;
+    }
+    dialog.gd-notif-modal[open] {
+      border-radius:13px!important;
+    }
+    dialog.gd-notif-modal[open] .gd-notif-modal-form :is(input,textarea,select) {
+      border-radius:9px!important;
+    }
+    dialog.gd-notif-modal[open] .gd-notif-modal-actions button {
+      border-radius:9px!important;
+    }
     /* El dialogo nativo entra en el top layer del navegador: no queda recortado por el scroll, transform ni el sidebar del dashboard. */
     dialog.gd-notif-modal:not([open]) {display:none!important}
     dialog.gd-notif-modal[open] {display:block!important;position:fixed!important;inset:0!important;margin:auto!important;width:min(550px,calc(100vw - 32px))!important;max-width:calc(100vw - 32px)!important;max-height:calc(100dvh - 40px)!important;overflow-y:auto!important;padding:24px 27px 26px!important;border:0!important;border-radius:11px!important;background:#fff!important;color:#10121c!important;box-shadow:0 15px 65px rgba(0,0,0,.18)!important;font-family:Inter,"Segoe UI",Arial,sans-serif!important;box-sizing:border-box!important;z-index:999999!important}
