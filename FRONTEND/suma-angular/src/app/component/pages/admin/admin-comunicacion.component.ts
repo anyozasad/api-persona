@@ -12,72 +12,152 @@ import { AdminApiService } from './admin-api.service';
       <div *ngIf="error" class="admin-comm-alert error" role="alert">⚠ {{error}}</div>
       <div *ngIf="toast" class="admin-comm-alert ok">{{toast}}</div>
 
+
       <ng-container *ngIf="modo==='comunicacion'">
-        <div class="admin-comm-hero">
-          <div>
-            <span>COMUNICACIÓN CON CLIENTES</span>
-            <h2>Notificaciones</h2>
-            <p>Envía avisos a un cliente específico o a todos los clientes activos desde el panel.</p>
+        <section class="gd-notifications" aria-label="Gestión de notificaciones">
+          <div class="gd-notif-top-actions">
+            <button type="button" class="gd-notif-filter-button" [attr.aria-expanded]="filtrosAbiertos" (click)="filtrosAbiertos=!filtrosAbiertos">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16l-6.5 7.5V19l-3 1v-7.5z"/></svg>
+              Filtros
+            </button>
+            <button type="button" class="gd-notif-new-button" (click)="abrirNuevaNotificacion()">
+              <span aria-hidden="true">＋</span> Nueva Notificación
+            </button>
           </div>
-          <button type="button" (click)="cargarNotificaciones()">↻ Actualizar</button>
-        </div>
 
-        <div class="admin-comm-grid">
-          <article class="admin-comm-card">
-            <div class="admin-comm-card-head">
-              <div><span>NUEVO AVISO</span><h3>Enviar notificación</h3></div>
-              <i>●</i>
+          <div class="gd-notif-filters" *ngIf="filtrosAbiertos">
+            <label>Buscar aviso
+              <input type="search" [(ngModel)]="busquedaNotificacion" placeholder="Título, mensaje o cliente" aria-label="Buscar notificaciones">
+            </label>
+            <label>Tipo
+              <select [(ngModel)]="tipoFiltro" aria-label="Filtrar por tipo de notificación">
+                <option value="">Todos los tipos</option>
+                <option value="Informacion">Información</option>
+                <option value="Membresia">Membresía</option>
+                <option value="Clase">Clase</option>
+                <option value="Pago">Pago</option>
+                <option value="Entrenamiento">Entrenamiento</option>
+                <option value="Soporte">Soporte</option>
+              </select>
+            </label>
+            <button type="button" class="gd-notif-reset-button" (click)="busquedaNotificacion='';tipoFiltro=''">Limpiar filtros</button>
+          </div>
+
+          <div class="gd-notif-stat-grid">
+            <article class="gd-notif-stat">
+              <div class="gd-notif-stat-icon blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7.2 20-3.6-8.8L2 9.6Z"/><path d="M22 2 11.2 13.2"/></svg>
+              </div>
+              <strong>{{enviadasEsteMes}}</strong>
+              <span>Enviadas este mes</span>
+            </article>
+            <article class="gd-notif-stat">
+              <div class="gd-notif-stat-icon mint">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="7.5" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M17 5a3 3 0 0 1 0 6m1 3a5 5 0 0 1 3 5v1"/></svg>
+              </div>
+              <strong>{{tasaDeLectura}}</strong>
+              <span>Tasa de lectura</span>
+            </article>
+            <article class="gd-notif-stat">
+              <div class="gd-notif-stat-icon yellow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 9h18c0-1-3-2-3-9M10 21h4"/></svg>
+              </div>
+              <strong>0</strong>
+              <span>Programadas</span>
+            </article>
+            <article class="gd-notif-stat">
+              <div class="gd-notif-stat-icon purple">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M20 17H8l-5 4V5a2 2 0 0 1 2-2h15a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2Z"/></svg>
+              </div>
+              <strong>{{borradores.length}}</strong>
+              <span>Borradores</span>
+            </article>
+          </div>
+
+          <div class="gd-notif-tabs" role="tablist" aria-label="Estados de notificación">
+            <button type="button" role="tab" [attr.aria-selected]="filtroEstado==='todas'" [class.active]="filtroEstado==='todas'" (click)="filtroEstado='todas';menuNotificacionId=null">Todas</button>
+            <button type="button" role="tab" [attr.aria-selected]="filtroEstado==='enviadas'" [class.active]="filtroEstado==='enviadas'" (click)="filtroEstado='enviadas';menuNotificacionId=null">Enviadas</button>
+            <button type="button" role="tab" [attr.aria-selected]="filtroEstado==='programadas'" [class.active]="filtroEstado==='programadas'" (click)="filtroEstado='programadas';menuNotificacionId=null">Programadas</button>
+            <button type="button" role="tab" [attr.aria-selected]="filtroEstado==='borradores'" [class.active]="filtroEstado==='borradores'" (click)="filtroEstado='borradores';menuNotificacionId=null">Borradores</button>
+          </div>
+
+          <div class="gd-notif-list" *ngIf="notificacionesFiltradas.length; else avisosVacios">
+            <article class="gd-notif-entry" *ngFor="let n of notificacionesFiltradas; trackBy: trackNotificacion">
+              <div class="gd-notif-entry-head">
+                <div class="gd-notif-entry-titles">
+                  <h3>{{n.titulo || 'Sin título'}}</h3>
+                  <span class="gd-notif-chip" [class.reminder]="n.tipo==='Clase' || n.tipo==='Entrenamiento'" [class.alert]="n.tipo==='Pago'" [class.promo]="n.tipo==='Membresia'">{{etiquetaTipo(n.tipo)}}</span>
+                  <span class="gd-notif-status" [class.draft]="n.esBorrador">{{n.esBorrador ? 'borrador' : 'enviada'}}</span>
+                </div>
+                <div class="gd-notif-menu-wrap">
+                  <button class="gd-notif-more" type="button" aria-label="Más acciones de la notificación" [attr.aria-expanded]="menuNotificacionId===idNotificacion(n)" (click)="alternarMenuNotificacion(n)">···</button>
+                  <div *ngIf="menuNotificacionId===idNotificacion(n)" class="gd-notif-popover">
+                    <button type="button" (click)="n.esBorrador ? editarBorrador(n) : duplicarNotificacion(n)">{{n.esBorrador ? 'Editar borrador' : 'Duplicar aviso'}}</button>
+                    <button type="button" class="danger" (click)="n.esBorrador ? eliminarBorrador(n) : eliminarNotificacion(n)">{{n.esBorrador ? 'Eliminar borrador' : 'Eliminar aviso'}}</button>
+                  </div>
+                </div>
+              </div>
+              <p>{{n.mensaje}}</p>
+              <div class="gd-notif-entry-meta">
+                <span>✉ {{n.esBorrador ? 'Sin enviar' : 'Portal del socio'}}</span>
+                <span>♙ {{n.esBorrador ? (n.id_cliente ? 'Un socio' : 'Todos los socios activos') : nombreCliente(n.cliente)}}</span>
+                <span>{{n.esBorrador ? 'Guardado: ' : ''}}{{fecha(n.esBorrador ? n.guardadoEn : n.fecha)}}</span>
+              </div>
+            </article>
+          </div>
+          <ng-template #avisosVacios>
+            <div class="gd-notif-no-data">
+              <strong>{{filtroEstado==='programadas' ? 'No hay envíos programados' : filtroEstado==='borradores' ? 'Todavía no tienes borradores' : 'No hay notificaciones para mostrar'}}</strong>
+              <p *ngIf="filtroEstado==='programadas'">El sistema actual envía los avisos al momento. No permite programar envíos automáticos todavía.</p>
+              <p *ngIf="filtroEstado==='borradores'">Los borradores se guardan en este navegador hasta que decidas enviarlos.</p>
+              <p *ngIf="filtroEstado!=='programadas' && filtroEstado!=='borradores'">{{notificacionesConsultadas ? 'Crea una notificación o modifica los filtros para encontrar avisos.' : 'No se ha cargado el historial. Prueba a actualizar la página.'}}</p>
+              <button type="button" *ngIf="filtroEstado!=='programadas'" (click)="abrirNuevaNotificacion()">＋ Nueva Notificación</button>
             </div>
+          </ng-template>
 
-            <form class="admin-comm-form" (ngSubmit)="enviarNotificacion()">
-              <label>Destinatario
-                <select [(ngModel)]="notificacionForm.id_cliente" name="notif_cliente">
-                  <option [ngValue]="null">Todos los clientes activos</option>
+          <p class="gd-notif-data-note" *ngIf="filtroEstado!=='borradores' && filtroEstado!=='programadas'">Los indicadores se calculan a partir de los registros disponibles en el historial. El sistema muestra hasta 100 notificaciones recientes.</p>
+        </section>
+
+        <div *ngIf="modalNotificacionAbierto" class="gd-notif-modal-backdrop">
+          <section class="gd-notif-modal" role="dialog" aria-modal="true" aria-labelledby="gd-notif-modal-title">
+            <header class="gd-notif-modal-header">
+              <div><h2 id="gd-notif-modal-title">{{idBorradorEditando!==null ? 'Editar borrador' : 'Crear Notificación'}}</h2><p>Envía un nuevo aviso a los socios del gimnasio</p></div>
+              <button type="button" aria-label="Cerrar ventana de notificación" (click)="cerrarModalNotificacion()">×</button>
+            </header>
+            <form class="gd-notif-modal-form" (ngSubmit)="enviarNotificacion()">
+              <label>Título
+                <input name="notif_titulo" [(ngModel)]="notificacionForm.titulo" maxlength="150" required placeholder="Título de la notificación" autocomplete="off">
+              </label>
+              <label>Mensaje
+                <textarea name="notif_mensaje" [(ngModel)]="notificacionForm.mensaje" required minlength="2" maxlength="2000" placeholder="Escribe tu mensaje aquí..."></textarea>
+              </label>
+              <div class="gd-notif-modal-columns">
+                <label>Tipo
+                  <select name="notif_tipo" [(ngModel)]="notificacionForm.tipo">
+                    <option value="Informacion">General</option>
+                    <option value="Clase">Recordatorio de clase</option>
+                    <option value="Membresia">Membresía</option>
+                    <option value="Pago">Pago / Alerta</option>
+                    <option value="Entrenamiento">Entrenamiento</option>
+                  </select>
+                </label>
+                <label>Canal
+                  <select name="notif_canal" [ngModel]="'portal'" disabled aria-label="Canal: portal del socio"><option value="portal">Portal del socio</option></select>
+                </label>
+              </div>
+              <label>Audiencia
+                <select name="notif_cliente" [(ngModel)]="notificacionForm.id_cliente">
+                  <option [ngValue]="null">Todos los usuarios activos</option>
                   <option *ngFor="let c of clientes" [ngValue]="c.id_cliente">{{nombreCliente(c)}} · {{c.dni}}</option>
                 </select>
               </label>
-              <label>Tipo
-                <select [(ngModel)]="notificacionForm.tipo" name="notif_tipo">
-                  <option>Informacion</option>
-                  <option>Membresia</option>
-                  <option>Clase</option>
-                  <option>Pago</option>
-                  <option>Entrenamiento</option>
-                </select>
-              </label>
-              <label>Título
-                <input [(ngModel)]="notificacionForm.titulo" name="notif_titulo" maxlength="150" required placeholder="Ejemplo: horario especial">
-              </label>
-              <label>Mensaje
-                <textarea [(ngModel)]="notificacionForm.mensaje" name="notif_mensaje" minlength="2" maxlength="2000" required placeholder="Escribe el mensaje para el cliente..."></textarea>
-                <small class="admin-comm-field-help">Escribe por lo menos 2 caracteres. El aviso se guardará y aparecerá en la cuenta del socio.</small>
-              </label>
-              <button type="submit" [disabled]="guardando || !notificacionForm.titulo.trim() || notificacionForm.mensaje.trim().length < 2">{{guardando ? 'Enviando...' : 'Enviar notificación'}}</button>
+              <p class="gd-notif-audience-info">Se enviará a: <strong>{{notificacionForm.id_cliente ? '1 socio' : clientes.length + ' socios activos'}}</strong></p>
+              <div class="gd-notif-modal-actions">
+                <button type="submit" class="gd-notif-send" [disabled]="guardando || !notificacionForm.titulo.trim() || notificacionForm.mensaje.trim().length < 2">{{guardando ? 'Enviando...' : '➤  Enviar Ahora'}}</button>
+                <button type="button" class="gd-notif-draft" [disabled]="guardando || (!notificacionForm.titulo.trim() && !notificacionForm.mensaje.trim())" (click)="guardarBorrador()">Guardar Borrador</button>
+              </div>
             </form>
-          </article>
-
-          <article class="admin-comm-card wide">
-            <div class="admin-comm-card-head">
-              <div><span>HISTORIAL</span><h3>Notificaciones enviadas</h3><p>{{notificaciones.length}} registros recientes</p></div>
-            </div>
-
-            <div class="admin-comm-table-wrap">
-              <table class="admin-comm-table">
-                <thead><tr><th>Fecha</th><th>Cliente</th><th>Tipo</th><th>Mensaje</th><th>Estado</th><th></th></tr></thead>
-                <tbody>
-                  <tr *ngFor="let n of notificaciones">
-                    <td>{{fecha(n.fecha)}}</td>
-                    <td><b>{{nombreCliente(n.cliente)}}</b><small>{{n.cliente?.correo || ''}}</small></td>
-                    <td><span class="admin-comm-type">{{n.tipo}}</span></td>
-                    <td><b>{{n.titulo}}</b><small>{{n.mensaje}}</small></td>
-                    <td><span [class.read]="n.leida" class="admin-comm-state">{{n.leida ? 'Leída' : 'Pendiente'}}</span></td>
-                    <td><button type="button" class="admin-comm-delete" (click)="eliminarNotificacion(n)">Eliminar</button></td>
-                  </tr>
-                  <tr *ngIf="!notificaciones.length"><td colspan="6"><div class="admin-comm-empty">{{notificacionesConsultadas ? 'Aún no hay notificaciones enviadas.' : 'No se pudo verificar el historial. Pulsa Actualizar para intentarlo de nuevo.'}}</div></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </article>
+          </section>
         </div>
       </ng-container>
 
@@ -262,6 +342,80 @@ import { AdminApiService } from './admin-api.service';
       .admin-comm-table tbody tr td:nth-child(5)::before{content:'Estado'}
       .admin-comm-table tbody tr td:nth-child(6)::before{content:'Acción'}
     }
+
+    /* Notificaciones GymDash - fidelidad con diseño Figma, sin datos simulados */
+    .gd-notifications {display:flex!important;flex-direction:column!important;gap:24px!important;font-family:Inter,"Segoe UI",Arial,sans-serif!important;color:#151923!important;min-width:0!important}
+    .gd-notif-top-actions {display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;flex-wrap:wrap!important}
+    .gd-notif-top-actions button {display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;padding:10px 16px!important;min-height:39px!important;border-radius:8px!important;font-weight:650!important;font-size:14px!important;cursor:pointer!important;box-shadow:none!important}
+    .gd-notif-top-actions svg {width:18px!important;height:18px!important}
+    .gd-notif-filter-button {background:#fff!important;border:1px solid #e2e5ea!important;color:#191d27!important}
+    .gd-notif-new-button {background:#0c0d20!important;border:1px solid #0c0d20!important;color:#fff!important}
+    .gd-notif-new-button span {font-size:22px!important;line-height:1!important;font-weight:400!important}
+    .gd-notif-filters {display:grid!important;grid-template-columns:minmax(200px,1fr) minmax(160px,250px) auto!important;align-items:end!important;gap:14px!important;padding:18px!important;background:#fff!important;border:1px solid #e8ebf0!important;border-radius:9px!important}
+    .gd-notif-filters label,.gd-notif-modal-form label {display:flex!important;flex-direction:column!important;gap:7px!important;color:#191919!important;font-size:14px!important;font-weight:550!important}
+    .gd-notif-filters input,.gd-notif-filters select {width:100%!important;height:40px!important;background:#f6f6f8!important;border:1px solid #e2e4e9!important;border-radius:6px!important;padding:0 12px!important;color:#151923!important;font:inherit!important}
+    .gd-notif-reset-button {height:40px!important;padding:0 13px!important;border:1px solid #dddfe5!important;border-radius:6px!important;background:#fff!important;color:#252832!important;cursor:pointer!important}
+    .gd-notif-stat-grid {display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:24px!important}
+    .gd-notif-stat {display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:8px!important;min-height:170px!important;padding:20px 12px!important;background:#fff!important;border:1px solid #f0f1f4!important;border-radius:13px!important;box-shadow:0 3px 9px rgba(30,39,57,.08)!important;text-align:center!important}
+    .gd-notif-stat-icon {display:grid!important;place-items:center!important;width:51px!important;height:51px!important;border-radius:12px!important;margin:0 0 8px!important}
+    .gd-notif-stat-icon svg {height:25px!important;width:25px!important}
+    .gd-notif-stat-icon.blue {background:#e4efff!important;color:#126dd8!important}
+    .gd-notif-stat-icon.mint {background:#dcfaeb!important;color:#19a766!important}
+    .gd-notif-stat-icon.yellow {background:#fff9ce!important;color:#c39400!important}
+    .gd-notif-stat-icon.purple {background:#f0e5ff!important;color:#933ed6!important}
+    .gd-notif-stat strong {font-size:25px!important;line-height:1.15!important;font-weight:700!important;color:#161821!important;font-family:Inter,"Segoe UI",Arial,sans-serif!important}
+    .gd-notif-stat>span {font-size:14px!important;line-height:1.35!important;font-weight:400!important;color:#5f646b!important}
+    .gd-notif-tabs {display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:0!important;align-items:center!important;min-height:40px!important;padding:3px!important;background:#ececf0!important;border-radius:12px!important}
+    .gd-notif-tabs button {display:block!important;width:100%!important;min-width:0!important;min-height:35px!important;border:0!important;border-radius:18px!important;background:transparent!important;box-shadow:none!important;color:#191c24!important;font:600 14px Inter,"Segoe UI",Arial,sans-serif!important;cursor:pointer!important}
+    .gd-notif-tabs button.active {background:#fff!important;color:#12141b!important;box-shadow:0 1px 4px rgba(16,20,32,.07)!important}
+    .gd-notif-list {display:flex!important;flex-direction:column!important;gap:16px!important}
+    .gd-notif-entry {position:relative!important;min-width:0!important;display:flex!important;flex-direction:column!important;gap:14px!important;padding:26px 25px!important;background:#fff!important;border:1px solid #f0f1f4!important;border-radius:15px!important;box-shadow:0 3px 8px rgba(30,39,57,.08)!important}
+    .gd-notif-entry-head {display:flex!important;align-items:flex-start!important;justify-content:space-between!important;gap:14px!important}
+    .gd-notif-entry-titles {display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:9px!important;min-width:0!important}
+    .gd-notif-entry h3 {margin:0 2px 0 0!important;font:600 16px/1.3 Inter,"Segoe UI",Arial,sans-serif!important;color:#151923!important}
+    .gd-notif-chip,.gd-notif-status {display:inline-flex!important;align-items:center!important;min-height:24px!important;padding:3px 10px!important;border:0!important;border-radius:6px!important;background:#e8eeff!important;color:#254e9c!important;font-size:12px!important;font-weight:550!important;line-height:1.3!important}
+    .gd-notif-chip.reminder {background:#fff7cd!important;color:#8a7112!important}
+    .gd-notif-chip.alert {background:#fce6e8!important;color:#9a263c!important}
+    .gd-notif-chip.promo {background:#ddf9ec!important;color:#196a49!important}
+    .gd-notif-status {background:#e3faed!important;color:#27724c!important}
+    .gd-notif-status.draft {background:#f0f1f3!important;color:#555b66!important}
+    .gd-notif-entry>p {margin:0!important;font-size:14px!important;line-height:1.65!important;color:#656970!important;overflow-wrap:anywhere!important}
+    .gd-notif-entry-meta {display:flex!important;align-items:center!important;gap:18px!important;flex-wrap:wrap!important;color:#81858b!important;font-size:12px!important;font-weight:450!important}
+    .gd-notif-menu-wrap {position:relative!important;flex:none!important}
+    .gd-notif-more {width:32px!important;height:30px!important;padding:0!important;background:transparent!important;border:0!important;border-radius:6px!important;box-shadow:none!important;font-size:23px!important;line-height:1!important;color:#11131b!important;cursor:pointer!important}
+    .gd-notif-popover {position:absolute!important;right:0!important;top:31px!important;z-index:20!important;display:grid!important;min-width:175px!important;gap:4px!important;padding:7px!important;background:#fff!important;border:1px solid #e5e6eb!important;border-radius:8px!important;box-shadow:0 8px 23px rgba(0,0,0,.13)!important}
+    .gd-notif-popover button {text-align:left!important;min-height:34px!important;padding:6px 10px!important;border:0!important;border-radius:4px!important;background:transparent!important;font:500 13px Inter,"Segoe UI",sans-serif!important;color:#272b33!important;cursor:pointer!important}
+    .gd-notif-popover button:hover {background:#f2f2f5!important}
+    .gd-notif-popover button.danger {color:#a42d39!important}
+    .gd-notif-no-data {display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:12px!important;min-height:180px!important;padding:28px!important;background:#fff!important;border:1px solid #e8ebf0!important;border-radius:12px!important;text-align:center!important}
+    .gd-notif-no-data strong {font-size:17px!important;color:#202330!important}
+    .gd-notif-no-data p {margin:0!important;max-width:470px!important;color:#797d85!important;line-height:1.5!important;font-size:13px!important}
+    .gd-notif-no-data button {padding:10px 15px!important;border:0!important;border-radius:6px!important;background:#0c0d20!important;color:#fff!important;font-weight:600!important;cursor:pointer!important}
+    .gd-notif-data-note {margin:-12px 0 0!important;color:#9599a2!important;font:400 11px/1.4 Inter,"Segoe UI",Arial,sans-serif!important}
+    .gd-notif-modal-backdrop {position:fixed!important;inset:0!important;z-index:99999!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow-y:auto!important;padding:20px!important;background:rgba(0,0,0,.54)!important}
+    .gd-notif-modal {display:block!important;width:min(550px,100%)!important;max-height:calc(100dvh - 40px)!important;overflow-y:auto!important;padding:24px 27px 26px!important;border:0!important;border-radius:11px!important;background:#fff!important;color:#10121c!important;box-shadow:0 15px 65px rgba(0,0,0,.18)!important;font-family:Inter,"Segoe UI",Arial,sans-serif!important}
+    .gd-notif-modal-header {display:flex!important;justify-content:space-between!important;align-items:flex-start!important;gap:18px!important;margin-bottom:23px!important}
+    .gd-notif-modal-header h2 {margin:0 0 8px!important;color:#11131b!important;font:650 20px/1.25 Inter,"Segoe UI",Arial,sans-serif!important}
+    .gd-notif-modal-header p {margin:0!important;color:#898c93!important;font-size:14px!important;line-height:1.4!important}
+    .gd-notif-modal-header button {display:grid!important;place-items:center!important;flex:none!important;width:27px!important;height:27px!important;padding:0!important;border:0!important;background:transparent!important;color:#484b52!important;font-size:25px!important;font-weight:350!important;cursor:pointer!important}
+    .gd-notif-modal-form {display:flex!important;flex-direction:column!important;gap:16px!important}
+    .gd-notif-modal-form input,.gd-notif-modal-form textarea,.gd-notif-modal-form select {width:100%!important;min-height:42px!important;margin:0!important;padding:10px 13px!important;background:#f4f4f6!important;border:1px solid transparent!important;border-radius:7px!important;color:#191b24!important;font:400 14px/1.4 Inter,"Segoe UI",Arial,sans-serif!important;box-shadow:none!important;outline-offset:1px!important}
+    .gd-notif-modal-form input:focus,.gd-notif-modal-form textarea:focus,.gd-notif-modal-form select:focus {outline:2px solid #9ca1ae!important;border-color:#9ca1ae!important}
+    .gd-notif-modal-form textarea {min-height:72px!important;resize:vertical!important}
+    .gd-notif-modal-form select {cursor:pointer!important}
+    .gd-notif-modal-form select:disabled {opacity:.75!important;cursor:not-allowed!important}
+    .gd-notif-modal-columns {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important}
+    .gd-notif-audience-info {margin:0!important;color:#696d76!important;font-size:13px!important;line-height:1.5!important}
+    .gd-notif-audience-info strong {font-weight:700!important;color:#343841!important}
+    .gd-notif-modal-actions {display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important;margin-top:17px!important}
+    .gd-notif-modal-actions button {display:flex!important;align-items:center!important;justify-content:center!important;min-height:42px!important;padding:9px 12px!important;border-radius:7px!important;box-shadow:none!important;font:600 14px Inter,"Segoe UI",Arial,sans-serif!important;cursor:pointer!important}
+    .gd-notif-send {background:#0c0d20!important;border:1px solid #0c0d20!important;color:#fff!important}
+    .gd-notif-draft {background:#fff!important;border:1px solid #e5e5e9!important;color:#20222b!important}
+    .gd-notif-modal-actions button:disabled {opacity:.5!important;cursor:not-allowed!important}
+    @media(max-width:1050px){.gd-notif-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}}
+    @media(max-width:700px){.gd-notifications{gap:16px!important}.gd-notif-stat{min-height:140px!important;padding:16px 8px!important}.gd-notif-top-actions button{font-size:12px!important;padding:9px 11px!important}.gd-notif-filters{grid-template-columns:1fr!important}.gd-notif-entry{padding:18px 16px!important}.gd-notif-entry-meta{gap:8px 14px!important}.gd-notif-tabs button{font-size:12px!important}.gd-notif-modal{padding:20px 17px!important}.gd-notif-stat-grid{gap:11px!important}.gd-notif-stat strong{font-size:23px!important}}
+    @media(max-width:420px){.gd-notif-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.gd-notif-modal-columns{grid-template-columns:1fr!important}.gd-notif-modal-actions{grid-template-columns:1fr!important}.gd-notif-modal-backdrop{padding:10px!important}.gd-notif-modal{max-height:calc(100dvh - 20px)!important}.gd-notif-entry-titles{gap:5px!important}}
+
   `]
 })
 export class AdminComunicacionComponent implements OnInit, OnChanges, OnDestroy {
@@ -272,6 +426,15 @@ export class AdminComunicacionComponent implements OnInit, OnChanges, OnDestroy 
   clientes: any[] = [];
   notificaciones: any[] = [];
   notificacionesConsultadas = false;
+  filtrosAbiertos = false;
+  busquedaNotificacion = '';
+  tipoFiltro = '';
+  filtroEstado: 'todas' | 'enviadas' | 'programadas' | 'borradores' = 'todas';
+  modalNotificacionAbierto = false;
+  menuNotificacionId: string | null = null;
+  borradores: any[] = [];
+  idBorradorEditando: number | null = null;
+  private readonly borradoresStorageKey = 'mallqui-gym-admin-notif-drafts-v1';
   soporte: any[] = [];
   soporteSeleccionado: any = null;
   respuestaSoporte = '';
@@ -290,6 +453,7 @@ export class AdminComunicacionComponent implements OnInit, OnChanges, OnDestroy 
   constructor(private api: AdminApiService) {}
 
   ngOnInit(): void {
+    this.cargarBorradores();
     this.cargarBase();
     this.autoRefreshId = setInterval(() => {
       if (this.guardando) return;
@@ -352,6 +516,9 @@ export class AdminComunicacionComponent implements OnInit, OnChanges, OnDestroy 
     }).subscribe({
       next: r => {
         this.guardando = false;
+        this.borrarBorradorEnviado();
+        this.modalNotificacionAbierto = false;
+        this.filtroEstado = 'todas';
         this.notificacionForm = { id_cliente: null, tipo: 'Informacion', titulo: '', mensaje: '' };
         this.mostrarToast(r?.mensaje || 'Notificación enviada.');
         this.cargarNotificaciones();
@@ -372,6 +539,144 @@ export class AdminComunicacionComponent implements OnInit, OnChanges, OnDestroy 
       },
       error: e => this.error = this.mensajeError(e)
     });
+  }
+
+
+  get enviadasEsteMes(): number {
+    const ahora = new Date();
+    return this.notificaciones.filter(n => {
+      const fecha = new Date(n.fecha);
+      return !Number.isNaN(fecha.getTime()) && fecha.getMonth() === ahora.getMonth() &&
+        fecha.getFullYear() === ahora.getFullYear();
+    }).length;
+  }
+
+  get tasaDeLectura(): string {
+    if (!this.notificacionesConsultadas || !this.notificaciones.length) return '—';
+    const leidas = this.notificaciones.filter(n => Boolean(n.leida)).length;
+    return (100 * leidas / this.notificaciones.length).toFixed(1) + '%';
+  }
+
+  get notificacionesFiltradas(): any[] {
+    let datos: any[] = this.filtroEstado === 'programadas'
+      ? []
+      : this.filtroEstado === 'borradores'
+        ? this.borradores.map(b => ({ ...b, esBorrador: true }))
+        : this.notificaciones;
+    if (this.tipoFiltro) datos = datos.filter(n => n.tipo === this.tipoFiltro);
+    const texto = this.busquedaNotificacion.trim().toLocaleLowerCase('es-PE');
+    if (texto) datos = datos.filter(n => [n.titulo, n.mensaje, n.tipo, this.nombreCliente(n.cliente)]
+      .some(v => String(v || '').toLocaleLowerCase('es-PE').includes(texto)));
+    return datos;
+  }
+
+  etiquetaTipo(tipo: string): string {
+    const etiquetas: Record<string,string> = {
+      Informacion: 'general', Membresia: 'membresía', Clase: 'recordatorio',
+      Pago: 'alerta', Entrenamiento: 'entrenamiento', Soporte: 'soporte'
+    };
+    return etiquetas[tipo] || (tipo || 'general').toLowerCase();
+  }
+
+  idNotificacion(n: any): string {
+    return (n.esBorrador ? 'draft-' : 'sent-') + String(n.esBorrador ? n.id_borrador : n.id_notificacion);
+  }
+
+  trackNotificacion(_index: number, n: any): string {
+    return this.idNotificacion(n);
+  }
+
+  alternarMenuNotificacion(n: any): void {
+    const id = this.idNotificacion(n);
+    this.menuNotificacionId = this.menuNotificacionId === id ? null : id;
+  }
+
+  abrirNuevaNotificacion(): void {
+    this.menuNotificacionId = null;
+    this.idBorradorEditando = null;
+    this.notificacionForm = { id_cliente: null, tipo: 'Informacion', titulo: '', mensaje: '' };
+    this.error = '';
+    this.modalNotificacionAbierto = true;
+  }
+
+  cerrarModalNotificacion(): void {
+    if (this.guardando) return;
+    this.modalNotificacionAbierto = false;
+    this.idBorradorEditando = null;
+  }
+
+  duplicarNotificacion(n: any): void {
+    this.abrirNuevaNotificacion();
+    this.notificacionForm = {
+      id_cliente: n.id_cliente ?? null, tipo: n.tipo || 'Informacion',
+      titulo: n.titulo || '', mensaje: n.mensaje || ''
+    };
+  }
+
+  editarBorrador(n: any): void {
+    this.abrirNuevaNotificacion();
+    this.idBorradorEditando = Number(n.id_borrador);
+    this.notificacionForm = {
+      id_cliente: n.id_cliente ?? null, tipo: n.tipo || 'Informacion',
+      titulo: n.titulo || '', mensaje: n.mensaje || ''
+    };
+  }
+
+  private cargarBorradores(): void {
+    try {
+      const dato = JSON.parse(localStorage.getItem(this.borradoresStorageKey) || '[]');
+      this.borradores = Array.isArray(dato) ? dato : [];
+    } catch {
+      this.borradores = [];
+    }
+  }
+
+  private persistirBorradores(): boolean {
+    try {
+      localStorage.setItem(this.borradoresStorageKey, JSON.stringify(this.borradores));
+      return true;
+    } catch {
+      this.error = 'No se pudo guardar el borrador en este navegador.';
+      return false;
+    }
+  }
+
+  guardarBorrador(): void {
+    const titulo = String(this.notificacionForm.titulo || '').trim();
+    const mensaje = String(this.notificacionForm.mensaje || '').trim();
+    if (!titulo && !mensaje) {
+      this.error = 'Escribe un título o un mensaje para guardar el borrador.';
+      return;
+    }
+    const anterior = [...this.borradores];
+    const borrador = {
+      id_borrador: this.idBorradorEditando ?? Date.now(),
+      id_cliente: this.notificacionForm.id_cliente ?? null,
+      tipo: this.notificacionForm.tipo || 'Informacion',
+      titulo, mensaje, guardadoEn: new Date().toISOString()
+    };
+    this.borradores = this.borradores.filter(b => Number(b.id_borrador) !== Number(borrador.id_borrador));
+    this.borradores.unshift(borrador);
+    if (!this.persistirBorradores()) { this.borradores = anterior; return; }
+    this.cerrarModalNotificacion();
+    this.filtroEstado = 'borradores';
+    this.mostrarToast('Borrador guardado en este navegador.');
+  }
+
+  eliminarBorrador(n: any): void {
+    if (!confirm('¿Eliminar este borrador?')) return;
+    const anterior = [...this.borradores];
+    this.borradores = this.borradores.filter(b => Number(b.id_borrador) !== Number(n.id_borrador));
+    if (!this.persistirBorradores()) this.borradores = anterior;
+    else this.mostrarToast('Borrador eliminado.');
+    this.menuNotificacionId = null;
+  }
+
+  private borrarBorradorEnviado(): void {
+    if (this.idBorradorEditando === null) return;
+    this.borradores = this.borradores.filter(b => Number(b.id_borrador) !== this.idBorradorEditando);
+    this.persistirBorradores();
+    this.idBorradorEditando = null;
   }
 
   cargarSoporte(): void {
