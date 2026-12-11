@@ -27,6 +27,7 @@ use App\Http\Controllers\VentaController;
 use App\Http\Controllers\UsuarioController;
 use App\Http\Controllers\ReporteController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DashboardRapidoController;
 use App\Http\Controllers\PortalClienteController;
 use App\Http\Controllers\PortalEntrenadorController;
 use App\Http\Controllers\ReservaController;
@@ -306,6 +307,7 @@ Route::middleware(['auth:sanctum', 'rol:Administrador', 'auditoria'])->group(fun
 
     Route::apiResource('/usuarios', UsuarioController::class);
     Route::get('/dashboard/resumen', [DashboardController::class, 'resumen']);
+    Route::get('/dashboard/rapido', [DashboardRapidoController::class, 'resumen']);
     Route::get('/admin/verificacion-efsrt', [VerificacionEfsrtController::class, 'index']);
     Route::get('/auditorias', [AuditoriaController::class, 'index']);
 
