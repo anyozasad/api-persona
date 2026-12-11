@@ -159,9 +159,13 @@ try {
     assert.match((await asset.text()).slice(0,180),/<svg /);
     assert.equal(await logo.isVisible(),false,
       'La referencia de Figma utiliza wordmark, no un icono grande en su menú.');
-    // En Inicio la cabecera solo muestra Dashboard y el perfil, como Figma.
-    // La campana permanece funcional en los otros módulos; no se elimina.
-    await page.locator('.mg-focus-nav-button').nth(1).click();
+    // En las siete pantallas Figma sólo aparecen título y perfil.
+    // La campana sigue disponible en los otros módulos sin perderse.
+    await page.getByRole('button',{name:'Opciones de mi cuenta'}).click();
+    const perfil=page.getByRole('region',{name:'Perfil del administrador'});
+    await perfil.getByRole('button',{name:/Otras funciones del gimnasio/}).click();
+    await perfil.getByRole('group',{name:'Módulos anteriores de Mallqui Gym'})
+      .getByRole('button',{name:'Productos',exact:true}).first().click();
     const campana=page.getByRole('button',{name:'Notificaciones y pendientes'});
     await campana.waitFor({state:'visible',timeout:8000});
     assert.equal(await campana.locator('svg.mg-notification-icon').count(),1);
@@ -657,9 +661,9 @@ try {
 
   await paso('Búsqueda sencilla lleva a la pantalla correcta sin abrir submenús',async()=>{
     await page.goto(base+'/admin',{waitUntil:'domcontentloaded'});
-    // El Inicio Figma deja solo título y perfil: la búsqueda se conserva
-    // en todas las pantallas funcionales, como Socios.
-    await page.locator('.mg-focus-sidebar .mg-focus-nav-button').nth(1).click();
+    // La búsqueda global original se conserva en los módulos adicionales,
+    // que siguen accesibles desde el perfil.
+    await abrirModuloMallqui('Productos');
     const buscador=page.getByRole('textbox',{name:'Buscar módulo del panel'});
     await buscador.waitFor({state:'visible',timeout:10000});
     await buscador.fill('inventario');
@@ -1462,19 +1466,23 @@ try {
       await coach.setViewportSize({width:1280,height:800});
 
       const menu=coach.locator('.trainer-menu');
-      for(const destino of ['Socios','Horarios de clases','Asistencia a clases','Rutinas']){
+      const destinos=['Dashboard','Usuarios','Ejercicios','Rutinas',
+        'Estadísticas','Notificaciones','Configuración'];
+      assert.deepEqual((await menu.locator('button').allTextContents()).map(s=>s.trim()),
+        destinos);
+      for(const destino of destinos){
         await menu.getByRole('button',{name:destino,exact:true}).click();
-        await coach.locator('.trainer-content h1').filter({hasText:destino==='Rutinas'?'Rutinas':
-          destino==='Socios'?'Socios disponibles':destino==='Asistencia a clases'?'Asistencia a clases':'Horarios de clases'})
-          .waitFor({timeout:12000});
-        assert.match(await coach.locator('.trainer-task-location').innerText(),/Mi panel/,
-          'El entrenador debe reconocer su ubicación en '+destino);
-        assert.ok(await coach.locator('.trainer-task-return').isVisible(),
-          'Falta el botón Volver a mi panel en '+destino);
+        const titulo=destino==='Ejercicios'?'Biblioteca de Ejercicios':destino;
+        await coach.locator('.trainer-content h1').filter({hasText:titulo}).waitFor({timeout:12000});
+        const elegido=menu.getByRole('button',{name:destino,exact:true});
+        assert.equal(await elegido.getAttribute('aria-current'),'page',
+          'El botón '+destino+' debe mostrar la selección correcta.');
       }
-      await coach.locator('.trainer-task-return').click();
+      await coach.locator('.gd-coach-config').getByRole('button',{name:'Horarios de clases'}).click();
+      await coach.locator('.trainer-content h1').filter({hasText:'Horarios de clases'}).waitFor({timeout:12000});
+      await coach.locator('.trainer-one-task-guide .trainer-task-return').click();
       await coach.locator('.trainer-overview').waitFor({timeout:12000});
-      await menu.getByRole('button',{name:'Socios',exact:true}).click();
+      await menu.getByRole('button',{name:'Usuarios',exact:true}).click();
       const fila=coach.locator('.gd-trainer-member-card')
         .filter({hasText:'Cuenta Portal Verificado'}).first();
       await fila.waitFor({timeout:15000});
