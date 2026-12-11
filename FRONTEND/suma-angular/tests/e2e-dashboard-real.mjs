@@ -453,7 +453,7 @@ try {
     await menu.waitFor({timeout:20000});
     assert.equal(await menu.locator('.mg-focus-nav-button').count(),7);
     const nombres=(await menu.locator('.mg-focus-nav-button > span:last-child').allTextContents()).map(x=>x.trim());
-    assert.deepEqual(nombres,['Inicio','Socios','Clases y reservas','Productos',
+    assert.deepEqual(nombres,['Dashboard','Socios','Clases y reservas','Productos',
       'Ventas y caja','Atención al socio','Administración']);
     assert.equal(await menu.locator('.mg-simple-group').count(),0);
     assert.equal(await menu.getByText('Otras funciones',{exact:true}).count(),0);
@@ -657,7 +657,11 @@ try {
 
   await paso('Búsqueda sencilla lleva a la pantalla correcta sin abrir submenús',async()=>{
     await page.goto(base+'/admin',{waitUntil:'domcontentloaded'});
+    // El Inicio Figma deja solo título y perfil: la búsqueda se conserva
+    // en todas las pantallas funcionales, como Socios.
+    await page.locator('.mg-focus-sidebar .mg-focus-nav-button').nth(1).click();
     const buscador=page.getByRole('textbox',{name:'Buscar módulo del panel'});
+    await buscador.waitFor({state:'visible',timeout:10000});
     await buscador.fill('inventario');
     const resultados=page.locator('.mg-mantis-search-results');
     await resultados.waitFor({timeout:10000});
@@ -673,7 +677,7 @@ try {
     assert.match(await page.locator('.mg-task-location').innerText(),/Inicio.*Productos.*Stock/,
       'El administrador necesita saber en qué área y función está.');
     await page.locator('.mg-role-task-guide .mg-task-return').click();
-    assert.equal(await page.locator('.mg-current-topbar h1').innerText(),'Inicio',
+    assert.equal(await page.locator('.mg-current-topbar h1').innerText(),'Dashboard',
       'El botón Volver a Inicio debe funcionar desde Stock.');
   });
 
@@ -1057,10 +1061,14 @@ try {
       'Inicio debe mostrar tres gráficos alimentados por MySQL.');
     assert.equal(await page.locator('.mg-focus-sidebar .mg-focus-nav-button').count(),7);
     assert.equal(await page.locator('.mg-focus-sidebar .mg-simple-group').count(),0);
-    const inmediatamenteDespues=await inicio.locator('.mg-efsrt-charts-first').evaluate(
-      el=>el.previousElementSibling?.classList.contains('mg-efsrt-kpis')===true);
-    assert.equal(inmediatamenteDespues,true,
-      'Los gráficos deben ir inmediatamente después de los cuatro indicadores.');
+    // En GymDash, Figma coloca Actividad/Próximos Eventos antes de gráficos.
+    const kpiCaja=await inicio.locator('.mg-efsrt-kpis').boundingBox();
+    const eventosCaja=await inicio.locator('.gd-live-feed').boundingBox();
+    const graficosCaja=await inicio.locator('.mg-efsrt-charts-first').boundingBox();
+    assert.ok(kpiCaja && eventosCaja && graficosCaja
+      && eventosCaja.y > kpiCaja.y
+      && graficosCaja.y > eventosCaja.y,
+      'GymDash muestra cuatro KPI, luego actividad/eventos y después los gráficos existentes.');
     await page.screenshot({
       path:'evidencias-dashboard/17_Inicio_EFSRT_Simplificado.png',
       fullPage:true,animations:'disabled'
