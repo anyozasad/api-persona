@@ -243,8 +243,8 @@ import { AdminApiService } from './admin-api.service';
 
           <div class="gd-notif-no-data"
                *ngIf="(filtroEstado==='enviadas' || filtroEstado==='programadas') && !notificacionesFiltradas.length && ((!notificacionesConsultadas && filtroEstado==='enviadas') || (!programadasConsultadas && filtroEstado==='programadas') || !!busquedaNotificacion || !!tipoFiltro)">
-            <strong>{{filtroEstado==='borradores' ? 'Todavía no tienes borradores' : filtroEstado==='programadas' ? 'No hay avisos programados' : 'No hay notificaciones para mostrar'}}</strong>
-            <p>{{filtroEstado==='borradores' ? 'Guarda un borrador desde Nueva Notificación y aparecerá en esta sección.' : 'Los avisos reales aparecerán aquí cuando existan registros. Puedes crear uno nuevo.'}}</p>
+            <strong>{{filtroEstado==='programadas' ? 'No hay avisos programados' : 'No hay notificaciones para mostrar'}}</strong>
+            <p>Los avisos reales aparecerán aquí cuando existan registros. Puedes crear uno nuevo.</p>
             <button type="button" (click)="filtroEstado==='programadas' ? abrirProgramacion() : abrirNuevaNotificacion()">＋ Nueva Notificación</button>
           </div>
         </section>
