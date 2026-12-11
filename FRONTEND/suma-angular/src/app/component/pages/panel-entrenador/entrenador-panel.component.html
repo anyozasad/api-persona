@@ -8,7 +8,7 @@
     <span class="trainer-nav-label">NAVEGACIÓN PRINCIPAL</span>
     <nav class="trainer-menu" aria-label="Mis herramientas">
       <button type="button" [class.active]="seccion==='resumen'" [attr.aria-current]="seccion==='resumen' ? 'page' : null" (click)="cambiar('resumen')">
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg> Inicio
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg> Dashboard
       </button>
       <button type="button" [class.active]="seccion==='clientes'" [attr.aria-current]="seccion==='clientes' ? 'page' : null" (click)="cambiar('clientes')">
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2H3ZM17 9a3 3 0 0 1 0 6M17 17c2.2.2 4 1.7 4 3"/></svg> Socios <span *ngIf="solicitudesRutinaPendientes" class="trainer-nav-count">{{solicitudesRutinaPendientes}}</span>
@@ -51,6 +51,10 @@
             <path d="M14 16l4-4-4-4M8 12h10"/>
           </svg>
         </button>
+        <div class="trainer-gd-account" aria-label="Cuenta de entrenador">
+          <span class="trainer-gd-avatar" aria-hidden="true">{{nombreEntrenador.slice(0,1).toUpperCase()}}</span>
+          <strong>{{nombreEntrenador}}</strong>
+        </div>
       </div>
     </header>
 
