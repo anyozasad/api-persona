@@ -211,30 +211,24 @@
   from {opacity:0;transform:translateY(5px)}
   to   {opacity:1;transform:translateY(0)}
 }
+/* Las tarjetas de resumen y los paneles son estáticos: solo se animan LOS DATOS dentro de los gráficos. */
 :host .fs-stats .fs-kpi,
-:host .fs-stats .fs-panel {
-  animation:fs-rise-in .65s cubic-bezier(.16,1,.3,1) backwards;
-  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease !important;
-  will-change:auto;
+:host .fs-stats .fs-panel,
+:host .fs-stats .fs-kpi:hover,
+:host .fs-stats .fs-panel:hover {
+  animation:none!important;
+  transition:none!important;
+  transform:none!important;
+  will-change:auto!important;
 }
-:host .fs-stats .fs-kpi:nth-child(1) {animation-delay:60ms}
-:host .fs-stats .fs-kpi:nth-child(2) {animation-delay:130ms}
-:host .fs-stats .fs-kpi:nth-child(3) {animation-delay:200ms}
-:host .fs-stats .fs-kpi:nth-child(4) {animation-delay:270ms}
-:host .fs-stats .fs-primary>.fs-panel:nth-child(1) {animation-delay:290ms}
-:host .fs-stats .fs-primary>.fs-panel:nth-child(2) {animation-delay:380ms}
-:host .fs-stats .fs-secondary>.fs-panel:nth-child(1) {animation-delay:440ms}
-:host .fs-stats .fs-secondary>.fs-panel:nth-child(2) {animation-delay:520ms}
-@media(hover:hover) and (pointer:fine) {
-  :host .fs-stats .fs-kpi:hover,
-  :host .fs-stats .fs-panel:hover {
-    transform:translateY(-4px);
-    box-shadow:0 12px 25px rgba(21,29,47,.13)!important;
-    border-color:#e5e9f1!important;
-  }
-}
-:host .fs-stats .fs-kpi strong {
-  animation:fs-rise-in .65s .28s both;
+:host .fs-stats .fs-kpi strong,
+:host .fs-stats .fs-kpi span,
+:host .fs-stats .fs-kpi small,
+:host .fs-stats .fs-kpi .fs-icon,
+:host .fs-stats .fs-kpi .fs-icon svg {
+  animation:none!important;
+  transition:none!important;
+  transform:none!important;
 }
 :host .fs-stats .fs-growth-bar {
   transform-box:fill-box;
