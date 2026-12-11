@@ -16,10 +16,10 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
   selector: 'app-admin-integrado',
   standalone: true,
   imports: [CommonModule, FormsModule, ProductosComponent, AdminComunicacionComponent, AdminClienteFichaComponent, AdminGymSuiteComponent, AdminApplicationsComponent, AdminDashboardToolsComponent],
-  styleUrls: ['../mallqui-admin.css', '../ui-readable.css', './styles/admin-live.css', '../crossfit-final.css', './styles/admin-dashboard-polish.css', './styles/admin-dashboard-premium.css', './styles/admin-mantis-interactions.css', './styles/admin-dashboard-refined.css', './styles/admin-mantis-reference.css', './styles/admin-efsrt-validation.css', './styles/admin-mallqui-original-palette.css', './styles/admin-claridad.css', './styles/admin-efsrt-simplificado.css', './styles/admin-navegacion-clara.css', './styles/admin-usabilidad.css', './styles/admin-ux-claridad-final.css', './styles/admin-auditoria-practica.css', './styles/admin-pasos-faciles.css', './styles/admin-experiencia-amigable.css', './styles/admin-carbon-premium.css', './styles/admin-reservas-claras.css', './styles/admin-ui-product-finish.css', './styles/admin-mobile-topbar.css'],
+  styleUrls: ['../mallqui-admin.css', '../ui-readable.css', './styles/admin-live.css', '../crossfit-final.css', './styles/admin-dashboard-polish.css', './styles/admin-dashboard-premium.css', './styles/admin-mantis-interactions.css', './styles/admin-dashboard-refined.css', './styles/admin-mantis-reference.css', './styles/admin-efsrt-validation.css', './styles/admin-mallqui-original-palette.css', './styles/admin-claridad.css', './styles/admin-efsrt-simplificado.css', './styles/admin-navegacion-clara.css', './styles/admin-usabilidad.css', './styles/admin-ux-claridad-final.css', './styles/admin-auditoria-practica.css', './styles/admin-pasos-faciles.css', './styles/admin-experiencia-amigable.css', './styles/admin-carbon-premium.css', './styles/admin-reservas-claras.css', './styles/admin-ui-product-finish.css', './styles/admin-mobile-topbar.css', './styles/admin-identidad-premium-real.css'],
   encapsulation: ViewEncapsulation.None,
   template: `
-  <div class="admin-shell admin-home-redesign" [class.admin-sidebar-collapsed]="sidebarCerrado" [class.mg-mantis-collapsed]="sidebarCerrado" [class.mg-mantis-dark]="modoDashboard==='oscuro'" [class.mg-mantis-compact]="densidadDashboard==='compacta'">
+  <div class="admin-shell admin-home-redesign mg-admin-studio" [class.admin-sidebar-collapsed]="sidebarCerrado" [class.mg-mantis-collapsed]="sidebarCerrado" [class.mg-mantis-dark]="modoDashboard==='oscuro'" [class.mg-mantis-compact]="densidadDashboard==='compacta'">
     <header class="mg-current-topbar">
       <div class="mg-mantis-identity">
         <button type="button" class="mg-mantis-icon-button mg-mantis-nav-toggle" (click)="toggleSidebar()"
@@ -253,12 +253,21 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
         <section class="mg-dashboard mg-efsrt-dashboard" aria-label="Panel de control de Mallqui Gym">
           <header class="mg-efsrt-hero">
             <div>
-              <span class="mg-efsrt-eyebrow">MALLQUI GYM · ADMINISTRACIÓN</span>
-              <h2>Panel principal</h2>
-              <p>Administra los socios, sus membresías y reservas desde las áreas del menú. Accede a las funciones del gimnasio y consulta los resultados en tiempo real.</p>
+              <span class="mg-efsrt-eyebrow">MALLQUI GYM · CENTRO DE ADMINISTRACIÓN</span>
+              <h2>Tu gimnasio,<br><span>bajo control.</span></h2>
+              <p>Organiza tus socios, membresías, reservas y ventas desde un solo lugar. Cada opción te lleva directamente a la tarea que necesitas realizar.</p>
+              <div class="mg-admin-hero-ctas" aria-label="Acciones importantes del gimnasio">
+                <button type="button" class="mg-admin-cta-main" (click)="abrirNuevoSocioDesdeDashboard()">＋ Registrar socio <span aria-hidden="true">→</span></button>
+                <button type="button" class="mg-admin-cta-alt" (click)="cambiarSegcion('reservas')">Ver reservas <span aria-hidden="true">↗</span></button>
+              </div>
             </div>
             <div class="mg-efsrt-hero-aside" *ngIf="sistemaSincronizado">
               <span class="mg-efsrt-connection">● Sistema conectado</span>
+              <div class="mg-admin-hero-stat" *ngIf="fuenteKpiDisponible('socios')">
+                <small>SOCIOS ACTIVOS</small>
+                <strong>{{dashboard?.clientes?.activos ?? clientesActivos ?? 0}}</strong>
+                <span>Registro actualizado de tu gimnasio</span>
+              </div>
             </div>
           </header>
 
@@ -311,19 +320,22 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
           <section class="mg-first-steps mg-home-shortcuts" aria-label="Accesos rápidos">
             <div class="mg-first-steps-heading">
               <h3>Accesos rápidos</h3>
-              <span class="mg-home-shortcuts-kicker">ÁREAS DE TRABAJO</span>
+              <span class="mg-home-shortcuts-kicker">ELIGE TU SIGUIENTE TAREA</span>
             </div>
             <div class="mg-first-steps-grid">
-              <button type="button" class="mg-first-step" (click)="cambiarSegcion('clientes')" aria-label="Abrir Socios">
-                <span class="mg-first-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-1.5A6.5 6.5 0 0 1 9 12a6.5 6.5 0 0 1 6.5 6.5V20M18 9a3 3 0 0 1 0 6M18 15.5a4 4 0 0 1 3.5 4V20"/></svg></span><span class="mg-first-step-info"><strong>Socios</strong><small>Consultar y registrar</small></span>
+              <button type="button" class="mg-first-step" (click)="cambiarSegcion('clientes')" aria-label="Abrir Socios para registrar y consultar">
+                <span class="mg-admin-step-no" aria-hidden="true">01 / SOCIOS</span>
+                <span class="mg-first-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-1.5A6.5 6.5 0 0 1 9 12a6.5 6.5 0 0 1 6.5 6.5V20M18 9a3 3 0 0 1 0 6M18 15.5a4 4 0 0 1 3.5 4V20"/></svg></span><span class="mg-first-step-info"><strong>Socios</strong><small>Buscar, registrar y consultar</small></span>
                 <span class="mg-first-step-go" aria-hidden="true">→</span>
               </button>
-              <button type="button" class="mg-first-step" (click)="cambiarSegcion('membresias')" aria-label="Abrir Membresías">
-                <span class="mg-first-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M7 15h4M15 15h2"/></svg></span><span class="mg-first-step-info"><strong>Membresías</strong><small>Registro y pagos</small></span>
+              <button type="button" class="mg-first-step" (click)="cambiarSegcion('membresias')" aria-label="Abrir Membresías para consultar vigencia y pagos">
+                <span class="mg-admin-step-no" aria-hidden="true">02 / MEMBRESÍAS</span>
+                <span class="mg-first-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M7 15h4M15 15h2"/></svg></span><span class="mg-first-step-info"><strong>Membresías</strong><small>Vigencia, renovaciones y pagos</small></span>
                 <span class="mg-first-step-go" aria-hidden="true">→</span>
               </button>
-              <button type="button" class="mg-first-step" (click)="cambiarSegcion('reservas')" aria-label="Abrir Reservas">
-                <span class="mg-first-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 15l2.5 2.5L16 12"/></svg></span><span class="mg-first-step-info"><strong>Reservas</strong><small>Clases y horarios</small></span>
+              <button type="button" class="mg-first-step" (click)="cambiarSegcion('reservas')" aria-label="Abrir Reservas para consultar clases y horarios">
+                <span class="mg-admin-step-no" aria-hidden="true">03 / RESERVAS</span>
+                <span class="mg-first-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 15l2.5 2.5L16 12"/></svg></span><span class="mg-first-step-info"><strong>Reservas</strong><small>Horarios, cupos y reservas</small></span>
                 <span class="mg-first-step-go" aria-hidden="true">→</span>
               </button>
             </div>
