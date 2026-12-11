@@ -252,12 +252,14 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
       <ng-container *ngIf="seccion==='dashboard'">
         <section class="mg-dashboard mg-efsrt-dashboard" aria-label="Panel de control de Mallqui Gym">
           <header class="mg-efsrt-hero">
+            <img class="mg-admin-hero-photo" src="/assets/mallqui/mallqui-referencia-gym-equipos-4k.webp"
+                 alt="" aria-hidden="true" fetchpriority="high" decoding="async">
             <div>
               <span class="mg-efsrt-eyebrow">MALLQUI GYM · CENTRO DE ADMINISTRACIÓN</span>
               <h2>Tu gimnasio,<br><span>bajo control.</span></h2>
               <p>Organiza tus socios, membresías, reservas y ventas desde un solo lugar. Cada opción te lleva directamente a la tarea que necesitas realizar.</p>
               <div class="mg-admin-hero-ctas" aria-label="Acciones importantes del gimnasio">
-                <button type="button" class="mg-admin-cta-main" (click)="abrirNuevoSocioDesdeDashboard()">＋ Registrar socio <span aria-hidden="true">→</span></button>
+                <button type="button" class="mg-admin-cta-main" (click)="abrirNuevoSocioDesdeDashboard()">Registrar socio <span aria-hidden="true">→</span></button>
                 <button type="button" class="mg-admin-cta-alt" (click)="cambiarSegcion('reservas')">Ver reservas <span aria-hidden="true">↗</span></button>
               </div>
             </div>
@@ -324,16 +326,19 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
             </div>
             <div class="mg-first-steps-grid">
               <button type="button" class="mg-first-step" (click)="cambiarSegcion('clientes')" aria-label="Abrir Socios para registrar y consultar">
+                <img class="mg-admin-step-photo" src="/assets/mallqui/mallqui-referencia-foto-personas-4k.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
                 <span class="mg-admin-step-no" aria-hidden="true">01 / SOCIOS</span>
                 <span class="mg-first-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-1.5A6.5 6.5 0 0 1 9 12a6.5 6.5 0 0 1 6.5 6.5V20M18 9a3 3 0 0 1 0 6M18 15.5a4 4 0 0 1 3.5 4V20"/></svg></span><span class="mg-first-step-info"><strong>Socios</strong><small>Buscar, registrar y consultar</small></span>
                 <span class="mg-first-step-go" aria-hidden="true">→</span>
               </button>
               <button type="button" class="mg-first-step" (click)="cambiarSegcion('membresias')" aria-label="Abrir Membresías para consultar vigencia y pagos">
+                <img class="mg-admin-step-photo" src="/assets/mallqui/mallqui-hero-interior-4k.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
                 <span class="mg-admin-step-no" aria-hidden="true">02 / MEMBRESÍAS</span>
                 <span class="mg-first-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M7 15h4M15 15h2"/></svg></span><span class="mg-first-step-info"><strong>Membresías</strong><small>Vigencia, renovaciones y pagos</small></span>
                 <span class="mg-first-step-go" aria-hidden="true">→</span>
               </button>
               <button type="button" class="mg-first-step" (click)="cambiarSegcion('reservas')" aria-label="Abrir Reservas para consultar clases y horarios">
+                <img class="mg-admin-step-photo" src="/assets/mallqui/mallqui-foto-real-cardio-4k.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
                 <span class="mg-admin-step-no" aria-hidden="true">03 / RESERVAS</span>
                 <span class="mg-first-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 15l2.5 2.5L16 12"/></svg></span><span class="mg-first-step-info"><strong>Reservas</strong><small>Horarios, cupos y reservas</small></span>
                 <span class="mg-first-step-go" aria-hidden="true">→</span>
