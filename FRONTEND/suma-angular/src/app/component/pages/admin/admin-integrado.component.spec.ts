@@ -83,6 +83,34 @@ describe('AdminIntegradoComponent - pruebas funcionales del dashboard', () => {
 
 
 
+  it('filtra ejercicios por el ID de la rutina, incluso si dos rutinas tienen el mismo nombre', () => {
+    const rutinas = [
+      {id_rutina:41,nombre_rutina:'Fuerza',estado:'Activo',
+        detalles:[{id_detalle_rutina:101,ejercicio:'Sentadilla',series:3,repeticiones:10}]},
+      {id_rutina:42,nombre_rutina:'Fuerza',estado:'Inactivo',
+        detalles:[{id_detalle_rutina:102,ejercicio:'Plancha',series:3,repeticiones:15}]}
+    ];
+    api.rutinas.and.returnValue(of(rutinas));
+    component.rutinas = rutinas;
+    component.gdAbrirEjerciciosRutina(rutinas[1]);
+    expect(component.gdEjerciciosRutinaSeleccionadaId).toBe(42);
+    expect(component.gdEjerciciosVisibles.map(e=>e.id_detalle_rutina)).toEqual([102]);
+    component.gdEjerciciosRutinaSeleccionadaId=0;
+    expect(component.gdEjerciciosVisibles.length).toBe(2);
+  });
+
+  it('protege los ejercicios de rutinas finalizadas contra modificaciones', () => {
+    const rutina = {id_rutina:43,nombre_rutina:'Historial',estado:'Finalizado',
+      detalles:[{id_detalle_rutina:103,id_rutina:43,ejercicio:'Plancha'}]};
+    component.rutinas=[rutina];
+    const ejercicio=component.gdEjercicios[0];
+    component.gdEditarEjercicio(ejercicio);
+    expect(component.gdEjercicioFormularioAbierto).toBeFalse();
+    expect(component.error).toContain('finalizada');
+    component.gdEliminarEjercicio(ejercicio);
+    expect(component.error).toContain('finalizada');
+  });
+
   it('muestra los cuatro indicadores rápidos aunque el resumen completo siga pendiente', () => {
     const respuestaCompleta = new Subject<any>();
     api.dashboard.and.returnValue(respuestaCompleta.asObservable());
