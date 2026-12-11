@@ -13,6 +13,7 @@ use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Database\QueryException;
+use Illuminate\Auth\AuthenticationException;
 use Illuminate\Http\Request;
 
 return Application::configure(basePath: dirname(__DIR__))
@@ -38,6 +39,19 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
+        // Las rutas /api/* no deben buscar una página web llamada "login".
+        // Incluso sin cabecera Accept: application/json, una sesión ausente
+        // se indica como HTTP 401 y nunca como fallo 500 del servidor.
+        $exceptions->render(function (AuthenticationException $e, Request $request) {
+            if (!$request->is('api/*')) {
+                return null;
+            }
+            return response()->json([
+                'codigo' => 'SESION_NO_AUTENTICADA',
+                'mensaje' => 'Inicia sesión para consultar los datos del gimnasio.',
+            ], 401)->header('Cache-Control', 'private, no-store');
+        });
+
         // Respuestas consistentes para errores SQL que afectan a un módulo.
         // No exponer consultas, rutas locales ni contraseñas en la interfaz.
         $exceptions->render(function (QueryException $e, Request $request) {
