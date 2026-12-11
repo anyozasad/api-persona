@@ -101,7 +101,7 @@ import { AdminApiService } from './admin-api.service';
               <div class="gd-notif-entry-meta">
                 <span>✉ {{n.esBorrador ? 'Sin enviar' : 'Portal del socio'}}</span>
                 <span>♙ {{n.esProgramada ? (n.destinatarios + ' destinatarios previstos') : n.esBorrador ? (n.id_cliente ? 'Un socio' : 'Todos los socios activos') : nombreCliente(n.cliente)}}</span>
-                <span>{{n.esProgramada ? 'Programado para: ' : n.esBorrador ? 'Guardado: ' : ''}}{{fecha(n.esProgramada ? n.fecha_programada : n.esBorrador ? n.guardadoEn : n.fecha)}}</span>
+                <span>{{n.esProgramada ? 'Programado para: ' : n.esBorrador ? 'Guardado: ' : ''}}{{n.esProgramada ? fechaProgramacion(n.fecha_programada) : fecha(n.esBorrador ? n.guardadoEn : n.fecha)}}</span>
               </div>
             </article>
           </div>
@@ -863,6 +863,13 @@ export class AdminComunicacionComponent implements OnInit, OnChanges, OnDestroy 
     if (!v) return '-';
     const d = new Date(v);
     return Number.isNaN(d.getTime()) ? String(v) : d.toLocaleString('es-PE');
+  }
+
+  fechaProgramacion(fechaUtc: any): string {
+    if (!fechaUtc) return '-';
+    let iso = String(fechaUtc).trim().replace(' ', 'T');
+    if (!/(Z|[+-][0-9]{2}:[0-9]{2})$/i.test(iso)) iso += 'Z';
+    return this.fecha(iso);
   }
 
   private mostrarToast(mensaje: string): void {
