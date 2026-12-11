@@ -31,7 +31,7 @@ class ReporteController extends Controller
                 ])->count()
                 : 0;
             return [
-                'mes' => ucfirst($mes->locale('es')->translatedFormat('MMM')),
+                'mes' => ucfirst($mes->locale('es')->translatedFormat('M')),
                 'total' => $total,
                 'anio' => $mes->year,
             ];
