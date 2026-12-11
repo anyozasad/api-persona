@@ -5,7 +5,7 @@ import { Router } from '@angular/router';
 import { AuthService } from '../../../auth.service';
 import { GymApiService } from '../../../core/services/gym-api.service';
 
-type TipoConfirmacionEntrenador = 'activar' | 'finalizar' | 'eliminar-ejercicio' | 'asistencia' | 'salir' | 'nueva-rutina' | 'preparar-socio' | 'seleccionar-rutina';
+type TipoConfirmacionEntrenador = 'activar' | 'finalizar' | 'eliminar-ejercicio' | 'asistencia' | 'salir' | 'nueva-rutina' | 'preparar-socio' | 'seleccionar-rutina' | 'editar-ejercicio';
 interface ConfirmacionEntrenador {
   tipo: TipoConfirmacionEntrenador;
   id: number;
@@ -176,12 +176,29 @@ export class EntrenadorPanelComponent implements OnInit {
     this.seleccionarRutinaParaEjercicios(rutina);
   }
   gdEditarEjercicioDesdeBiblioteca(e:any):void {
-    const rutina=this.rutinas.find(r=>Number(r.id_rutina)===Number(e.id_rutina));
-    if(!rutina || rutina.estado==='Finalizado'){
-      this.error='No se pueden cambiar ejercicios de una rutina finalizada.';
+    if (!this.validarGestionRutinas() || this.confirmacion || this.guardandoRutina || this.guardandoEjercicio) return;
+    const id = Number(e?.id_detalle_rutina || 0);
+    const ejercicio = this.gdEjerciciosEntrenador.find(d => Number(d.id_detalle_rutina) === id);
+    const rutina = this.rutinas.find(r => Number(r.id_rutina) === Number(ejercicio?.id_rutina)
+      && Number(r.id_entrenador) === Number(this.resumen?.entrenador?.id_entrenador));
+    if (!ejercicio || !rutina || rutina.estado === 'Finalizado') {
+      this.error = 'Este ejercicio no está disponible para editar. Actualiza las rutinas.';
       return;
     }
-    this.seleccionarRutinaParaEjercicios(rutina);
+    // No sustituir silenciosamente un formulario con cambios pendientes.
+    const cambiosPendientes = this.rutinaEditandoId > 0 || this.detalleEditandoId > 0
+      || !!String(this.rutinaForm.nombre_rutina || '').trim()
+      || !!String(this.detalleForm.ejercicio || '').trim();
+    if (cambiosPendientes) {
+      this.confirmacion = {
+        tipo:'editar-ejercicio', id,
+        titulo:'¿Editar otro ejercicio?',
+        detalle:'Tienes cambios pendientes en un formulario. Al continuar se abrirán los datos guardados del ejercicio seleccionado. Guarda primero si quieres conservar esos cambios.',
+        boton:'Sí, abrir ejercicio'
+      };
+      return;
+    }
+    this.editarEjercicio(ejercicio);
   }
 
   get nombreEntrenador(): string { return this.nombre(this.resumen?.entrenador); }
@@ -746,6 +763,13 @@ export class EntrenadorPanelComponent implements OnInit {
       case 'nueva-rutina': this.abrirRutinasEnBlanco(); break;
       case 'preparar-socio': this.ejecutarPrepararRutinaSocio(solicitud.id); break;
       case 'seleccionar-rutina': this.ejecutarSeleccionarRutinaParaEjercicios(solicitud.id); break;
+      case 'editar-ejercicio': {
+        const ejercicio = this.gdEjerciciosEntrenador.find(d =>
+          Number(d.id_detalle_rutina) === solicitud.id);
+        if (ejercicio) this.editarEjercicio(ejercicio);
+        else this.error = 'El ejercicio cambió o ya no existe. Actualiza las rutinas.';
+        break;
+      }
     }
   }
 
