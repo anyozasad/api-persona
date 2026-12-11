@@ -453,7 +453,7 @@ try {
     await menu.waitFor({timeout:20000});
     assert.equal(await menu.locator('.mg-focus-nav-button').count(),7);
     const nombres=(await menu.locator('.mg-focus-nav-button > span:last-child').allTextContents()).map(x=>x.trim());
-    assert.deepEqual(nombres,['Inicio','Socios','Clases y reservas','Productos',
+    assert.deepEqual(nombres,['Dashboard','Socios','Clases y reservas','Productos',
       'Ventas y caja','Atención al socio','Administración']);
     assert.equal(await menu.locator('.mg-simple-group').count(),0);
     assert.equal(await menu.getByText('Otras funciones',{exact:true}).count(),0);
@@ -673,7 +673,7 @@ try {
     assert.match(await page.locator('.mg-task-location').innerText(),/Inicio.*Productos.*Stock/,
       'El administrador necesita saber en qué área y función está.');
     await page.locator('.mg-role-task-guide .mg-task-return').click();
-    assert.equal(await page.locator('.mg-current-topbar h1').innerText(),'Inicio',
+    assert.equal(await page.locator('.mg-current-topbar h1').innerText(),'Dashboard',
       'El botón Volver a Inicio debe funcionar desde Stock.');
   });
 
