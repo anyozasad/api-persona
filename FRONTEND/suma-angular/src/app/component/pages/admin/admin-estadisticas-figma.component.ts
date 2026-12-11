@@ -1,0 +1,94 @@
+import { CommonModule } from '@angular/common';
+import { HttpClient } from '@angular/common/http';
+import { Component, Input, OnInit } from '@angular/core';
+
+type Punto = { mes?: string; hora?: string; total: number };
+type Sector = { nombre: string; total: number; porcentaje: number; color: string };
+interface EstadisticasReales {
+  usuarios_total: number | null;
+  entrenamientos_mes: number | null;
+  retencion_pct: number | null;
+  crecimiento_mensual: Punto[];
+  distribucion_membresias: {nombre: string; total: number}[];
+  actividad_horas: Punto[];
+  ejercicios_populares: {nombre: string; total: number}[];
+  periodo: string;
+}
+
+@Component({
+  selector: 'app-admin-estadisticas-figma',
+  standalone: true,
+  imports: [CommonModule],
+  templateUrl: './admin-estadisticas-figma.component.html',
+  styleUrls: ['./admin-estadisticas-figma.component.css']
+})
+export class AdminEstadisticasFigmaComponent implements OnInit {
+  @Input() dashboard: any = null;
+  @Input() reporteIngresos: any = null;
+  estadisticas: EstadisticasReales | null = null;
+  cargando = true;
+  error = false;
+  private readonly colores = ['#e7e9ed','#3d83f4','#8654ec','#18a56c','#f59e0b'];
+
+  constructor(private readonly http: HttpClient) {}
+  ngOnInit(): void { this.cargar(); }
+
+  cargar(): void {
+    this.cargando = true;
+    this.error = false;
+    this.http.get<EstadisticasReales>('/api/reportes/estadisticas-figma').subscribe({
+      next: r => { this.estadisticas = r; this.cargando = false; },
+      error: () => { this.error = true; this.cargando = false; }
+    });
+  }
+  get ingresos(): number { return Number(this.reporteIngresos?.total_ingresos ?? this.dashboard?.ingresos?.total_mes ?? 0) || 0; }
+  get variacionIngresos(): number { return Number(this.dashboard?.ingresos?.variacion_mes || 0); }
+  get tieneVariacion(): boolean { return Number(this.dashboard?.ingresos?.mes_anterior || 0) > 0; }
+  get crecimiento(): Punto[] { return Array.isArray(this.estadisticas?.crecimiento_mensual) ? this.estadisticas!.crecimiento_mensual : []; }
+  get crecimientoConDatos(): boolean { return this.crecimiento.some(x => Number(x.total) > 0); }
+  get maxCrecimiento(): number { return Math.max(1,...this.crecimiento.map(x => Number(x.total) || 0)); }
+  get ticksCrecimiento(): number[] { return [1,.75,.5,.25,0].map(x => Math.ceil(this.maxCrecimiento*x)); }
+  alturaBarra(total: number): number { return Math.min(87,Math.max(0,(Number(total)||0)/this.maxCrecimiento*87)); }
+  get sectores(): Sector[] {
+    const datos = this.estadisticas?.distribucion_membresias;
+    if (!Array.isArray(datos)) return [];
+    const total = datos.reduce((n,p) => n + (Number(p.total)||0), 0);
+    if (!total) return [];
+    const grupos = datos.slice(0,4).map(p=>({nombre:String(p.nombre),total:Number(p.total)||0}));
+    if(datos.length>4)grupos.push({nombre:'Otros',total:datos.slice(4).reduce((n,p)=>n+(Number(p.total)||0),0)});
+    return grupos.map((p,i)=>({...p,porcentaje:100*p.total/total,color:this.colores[i%this.colores.length]}));
+  }
+  get totalMembresias(): number { return this.sectores.reduce((n,p)=>n+p.total,0); }
+  get donutFondo(): string {
+    let acc=0;
+    const segmentos = this.sectores.map(s=>{
+      const ini=acc;acc+=s.porcentaje;
+      return s.color+' '+ini.toFixed(2)+'% '+acc.toFixed(2)+'%';
+    });
+    return segmentos.length ? 'conic-gradient('+segmentos.join(',')+')' : '#e7e9ed';
+  }
+  get donutDescripcion(): string {
+    return this.sectores.length ? this.sectores.map(s=>s.nombre+': '+s.total).join(', ') : 'Sin membresías vigentes';
+  }
+  get actividad(): Punto[] { return Array.isArray(this.estadisticas?.actividad_horas) ? this.estadisticas!.actividad_horas : []; }
+  get maxHora(): number { return Math.max(1,...this.actividad.map(x=>Number(x.total)||0)); }
+  get actividadConDatos(): boolean { return this.actividad.some(x=>Number(x.total)>0); }
+  tickHora(p: number): number { return Math.ceil(this.maxHora*p); }
+  get puntosHoras(): {hora:string;x:number;y:number}[] {
+    const a=this.actividad;
+    return a.map((p,i)=>({
+      hora:String(p.hora||''),x:54+(a.length>1?596*i/(a.length-1):0),
+      y:236-208*(Number(p.total)||0)/this.maxHora
+    }));
+  }
+  get lineaHoras(): string {
+    return this.puntosHoras.map((p,i)=>(i?' L ':'M ')+p.x.toFixed(1)+' '+p.y.toFixed(1)).join('');
+  }
+  get ejercicios(): {nombre:string;total:number}[] {
+    return Array.isArray(this.estadisticas?.ejercicios_populares) ? this.estadisticas!.ejercicios_populares : [];
+  }
+  anchoEjercicio(total: number): number {
+    const max=Math.max(1,...this.ejercicios.map(x=>Number(x.total)||0));
+    return Math.min(100,Math.max(0,100*(Number(total)||0)/max));
+  }
+}
