@@ -334,6 +334,7 @@ Route::middleware(['auth:sanctum', 'rol:Administrador', 'auditoria'])->group(fun
     Route::get('/opiniones-clientes', [ComunicacionAdminController::class, 'opiniones']);
     Route::put('/opiniones-clientes/{id}/estado', [ComunicacionAdminController::class, 'cambiarEstadoOpinion']);
 
+    Route::get('/reportes/estadisticas-figma', [ReporteController::class, 'estadisticasFigma']);
     Route::get('/reportes/ingresos', [ReporteController::class, 'ingresos']);
     Route::get('/reportes/vencimientos', [ReporteController::class, 'vencimientos']);
     Route::get('/reportes/asistencias', [ReporteController::class, 'asistencias']);
