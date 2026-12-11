@@ -13,12 +13,15 @@ class Rutina extends Model
 
     protected $fillable = [
         'id_cliente', 'id_entrenador', 'nombre_rutina', 'objetivo', 'descripcion',
-        'fecha_inicio', 'fecha_fin', 'estado'
+        'fecha_inicio', 'fecha_fin', 'estado', 'duracion_min', 'ejercicios_previstos',
+        'categoria', 'dificultad', 'video_url'
     ];
 
     protected $casts = [
         'fecha_inicio' => 'date',
         'fecha_fin' => 'date',
+        'duracion_min' => 'integer',
+        'ejercicios_previstos' => 'integer',
     ];
 
     protected static function booted(): void
