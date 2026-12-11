@@ -442,3 +442,112 @@
     padding-inline:6px!important;
   }
 }
+
+
+/* Secciones fieles a la captura GymDash, manteniendo los datos de Mallqui Gym. */
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-config-tabs{
+  position:sticky!important;top:0!important;z-index:8!important;
+  margin-bottom:32px!important;outline:0!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-settings-card{
+  padding:24px 25px!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-settings-card .gd-settings-heading{
+  margin-bottom:26px!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-settings-card .gd-settings-group > .gd-settings-row{
+  min-height:61px!important;padding:8px 0!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-settings-card .gd-settings-group > .gd-settings-select{
+  margin:15px 0 14px!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-settings-card .gd-settings-group > .gd-settings-select select{
+  min-height:39px!important;padding:8px 13px!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-billing-figma{
+  padding:25px!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-billing-figma .gd-billing-summary{
+  min-height:80px!important;box-sizing:border-box!important;
+  border-radius:10px!important;background:#ebfbf2!important;margin-bottom:21px!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-billing-figma .gd-billing-summary > strong{
+  display:inline-flex!important;align-items:center!important;
+  padding:6px 9px!important;border-radius:7px!important;
+  color:#1b6c42!important;background:#d6fae5!important;
+  font:600 12px/1.3 Inter,"Segoe UI",sans-serif!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-billing-actions > button{
+  border:1px solid #e6e8eb!important;border-radius:8px!important;
+  color:#16212d!important;font:500 14px/1.3 Inter,"Segoe UI",sans-serif!important;
+  background:#fff!important;padding:10px 14px!important;min-height:39px!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-advanced-figma{
+  padding:25px!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-advanced-group > button{
+  min-height:39px!important;margin-bottom:12px!important;padding:9px 17px!important;
+  border-radius:8px!important;background:#fff!important;border:1px solid #e4e5e8!important;
+  box-shadow:none!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-advanced-group > button:disabled{
+  opacity:1!important;color:#202531!important;cursor:not-allowed!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-advanced-system > div{
+  min-height:38px!important;padding:9px 0!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-system-version{
+  background:#f9fafb!important;border:1px solid #e5e7eb!important;
+  border-radius:7px!important;padding:5px 9px!important;color:#111827!important;
+  font:500 12px/1.3 Inter,"Segoe UI",sans-serif!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-advanced-system strong.gd-system-state{
+  border:1px solid #e8e9ee!important;border-radius:8px!important;
+  background:#f5f6f8!important;padding:5px 9px!important;font:500 12px/1.4 Inter,"Segoe UI",sans-serif!important;
+  color:#697382!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-advanced-system strong.gd-system-state.gd-system-good{
+  border-color:#b9efcd!important;background:#dcfce7!important;color:#176b3a!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-danger-zone{
+  margin-top:0!important;border-top:1px solid #e6e8ed!important;
+  padding:24px 18px 17px!important;
+  border:1px solid #f3c5ca!important;border-radius:10px!important;
+  background:#fff0f2!important;box-sizing:border-box!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-danger-zone .gd-danger-title{
+  display:flex!important;flex-direction:row!important;align-items:center!important;
+  gap:9px!important;color:#a31120!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-danger-zone .gd-danger-title > svg{
+  width:19px!important;height:19px!important;stroke:#cf1228!important;
+  background:transparent!important;border:0!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-danger-zone .gd-danger-title > strong{
+  color:#9b1422!important;font:600 16px/1.5 Inter,"Segoe UI",sans-serif!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-danger-zone > p{
+  margin:13px 0 14px!important;color:#b01b2a!important;
+  font:400 14px/1.5 Inter,"Segoe UI",sans-serif!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-danger-actions{
+  display:flex!important;gap:0!important;align-items:center!important;flex-wrap:wrap!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-danger-actions > button{
+  padding:10px 13px!important;min-height:35px!important;
+  border:0!important;border-radius:7px!important;box-shadow:none!important;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  background:#d5193b!important;font:600 13px/1.3 Inter,"Segoe UI",sans-serif!important;
+  opacity:.7!important;cursor:not-allowed!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-advanced-expand{
+  display:block!important;margin:20px 0 0!important;
+}
+@media(max-width:600px){
+  #mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-danger-actions{
+    gap:7px!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-danger-actions > button{
+    flex:1 1 150px!important;
+  }
+}

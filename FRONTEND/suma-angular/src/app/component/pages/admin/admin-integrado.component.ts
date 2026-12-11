@@ -114,6 +114,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
         </div>
         <p class="mg-mantis-dropdown-subtitle">{{auth.usuario?.nombre_usuario || 'Administrador'}} · Administrador</p>
         <button type="button" (click)="irAAccesoRapido('configuracion')">⚙ Ajustes del gimnasio</button>
+        <button type="button" (click)="gdAbrirSeguridadCuenta()">🔐 Cambiar contraseña y permisos</button>
         <button type="button" (click)="irAAccesoRapido('auditoria')">▤ Historial de actividad</button>
         <button type="button" (click)="actualizarSegcionActual(); cerrarMenusMantis()">↻ Actualizar pantalla</button>
         <button type="button" [attr.aria-expanded]="gdOtrasAreasAbiertas"
@@ -2784,15 +2785,26 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
               <button type="button" [disabled]="configAccion==='respaldo'" (click)="crearRespaldoConfiguracion()">
                 {{configAccion==='respaldo'?'Creando respaldo...':'Respaldar Base de Datos'}}
               </button>
-              <button type="button" [disabled]="configAccion==='cache'" (click)="limpiarCacheConfiguracion()">
-                {{configAccion==='cache'?'Limpiando...':'Limpiar Caché'}}
+              <button type="button" disabled title="La eliminación de registros antiguos requiere una política de retención, una copia de seguridad y confirmación del administrador.">
+                Limpiar Datos Antiguos
               </button>
             </div>
             <div class="gd-advanced-group gd-advanced-system">
               <h4>Sistema</h4>
-              <div><span>Versión del Sistema</span><strong>2026 · Angular / Laravel</strong></div>
+              <div><span>Versión del Sistema</span><strong class="gd-system-version">v1.0.0</strong></div>
               <div><span>Último Backup</span><strong>{{ultimoRespaldo?.fecha?fecha(ultimoRespaldo.fecha):'No se ha registrado'}}</strong></div>
-              <div><span>Estado del Sistema</span><strong [class.gd-system-good]="configEstado?.operativo===true">{{estadoConfiguracionTexto}}</strong></div>
+              <div><span>Estado del Sistema</span><strong class="gd-system-state" [class.gd-system-good]="configEstado?.operativo===true">{{configEstado?.operativo===true ? 'Operativo' : 'Por verificar'}}</strong></div>
+            </div>
+            <div class="gd-danger-zone" role="group" aria-label="Zona de peligro: acciones de alto riesgo">
+              <div class="gd-danger-title">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 2 21h20z"/><path d="M12 9v5m0 3v.01"/></svg>
+                <strong>Zona de Peligro</strong>
+              </div>
+              <p>Estas acciones son irreversibles y pueden afectar el funcionamiento del sistema.</p>
+              <div class="gd-danger-actions">
+                <button type="button" disabled title="Restablecer los ajustes requiere confirmación, control de permisos y respaldo previo.">Resetear Configuración</button>
+                <button type="button" disabled title="No se permite borrar todos los datos del gimnasio desde esta pantalla.">Eliminar Todos los Datos</button>
+              </div>
             </div>
             <button type="button" class="gd-advanced-expand" [attr.aria-expanded]="gdMostrarHerramientasAvanzadas"
               (click)="gdMostrarHerramientasAvanzadas=!gdMostrarHerramientasAvanzadas">
@@ -3027,11 +3039,11 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
                   </select>
                 </label>
                 <label class="gd-settings-row gd-settings-unavailable">
-                  <span><b>Acceso API</b><small>Protegido por autenticación y permisos de Laravel</small></span>
-                  <input type="checkbox" checked disabled aria-label="API con acceso protegido por la sesión"><i></i>
+                  <span><b>Acceso API</b><small>Permitir acceso a través de API externa (no habilitado)</small></span>
+                  <input type="checkbox" disabled aria-label="Acceso público mediante API no habilitado"><i></i>
                 </label>
               </div>
-              <details class="gd-security-password">
+              <details *ngIf="gdSeguridadCuentaAbierta" class="gd-security-password" open>
                 <summary>Cambiar mi contraseña</summary>
                 <div class="config-password">
                   <label>Contraseña actual<input type="password" [(ngModel)]="configPassword.actual" name="cfg_pass_actual" autocomplete="current-password"></label>
@@ -3040,7 +3052,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
                   <button type="button" class="config-secondary-button" (click)="cambiarContrasenaConfiguracion()">Actualizar contraseña</button>
                 </div>
               </details>
-              <div class="gd-config-invoice-links gd-security-links">
+              <div *ngIf="gdSeguridadCuentaAbierta" class="gd-config-invoice-links gd-security-links">
                 <button type="button" (click)="cambiarSegcion('usuarios')">Usuarios y permisos</button>
                 <button type="button" (click)="cambiarSegcion('auditoria')">Historial de actividad</button>
               </div>
@@ -3084,8 +3096,8 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
             </div>
             <div class="gd-config-invoice-links gd-billing-actions">
               <button type="button" (click)="cambiarSegcion('membresias')">Membresías</button>
-              <button type="button" (click)="cambiarSegcion('pagos')">Consultar pagos</button>
-              <button type="button" (click)="cambiarSegcion('facturas')">Ver historial</button>
+              <button type="button" (click)="cambiarSegcion('pagos')">Registrar pago</button>
+              <button type="button" (click)="cambiarSegcion('facturas')">Ver Historial</button>
             </div>
             <details class="gd-config-extra">
               <summary>Editar tarifa diaria del gimnasio</summary>
@@ -4675,9 +4687,17 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   gdFinSemanaInicio='';
   gdFinSemanaCierre='';
   gdMostrarHerramientasAvanzadas=false;
+  gdSeguridadCuentaAbierta=false;
   gdExportandoUsuarios=false;
+  gdAbrirSeguridadCuenta():void {
+    this.cerrarMenusMantis();
+    this.cambiarSegcion('configuracion');
+    this.gdConfigTab='seguridad';
+    this.gdSeguridadCuentaAbierta=true;
+  }
   gdSeleccionarConfigTab(tab:'general'|'notificaciones'|'seguridad'|'facturacion'|'avanzado'):void {
     this.gdConfigTab=tab;
+    this.gdSeguridadCuentaAbierta=false;
     if(tab==='facturacion')this.cargarPagos();
     if(tab==='avanzado')this.verificarSistemaConfiguracion();
   }
