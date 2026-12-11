@@ -5895,8 +5895,10 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     return 'gf-tag gf-level-'+(c==='Principiante'?'beginner':c==='Intermedio'?'intermediate':c==='Avanzado'?'advanced':'unknown');
   }
   gdRutinaVideoDirecto(r:any):boolean {
-    const u=String(r?.video_url||'').trim();
-    return /^https?:\\/\\//i.test(u)&&/\\.(mp4|webm|ogg)(?:[?#]|$)/i.test(u);
+    const u=String(r?.video_url||'').trim().toLowerCase();
+    const esHttp=u.startsWith('https://')||u.startsWith('http://');
+    const ruta=u.split(/[?#]/)[0];
+    return esHttp && ['.mp4','.webm','.ogg'].some(ext=>ruta.endsWith(ext));
   }
   get gdResumenRutinasPorCategoria():{nombre:string;clase:string;total:number}[] {
     return [
