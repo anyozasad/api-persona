@@ -308,8 +308,15 @@
 #mallqui-gymdash-reference .gf-routines .gf-template-card.gf-card-with-video {
   min-height:461px!important;
 }
-#mallqui-gymdash-reference .gf-routines .gf-template-card .gf-stats {
+/* Las tarjetas sin video presentan sus datos arriba, dejando el espacio inferior como en Figma. */
+#mallqui-gymdash-reference .gf-routines .gf-template-card.gf-card-with-video .gf-stats {
   margin-top:auto!important;
+}
+#mallqui-gymdash-reference .gf-routines .gf-template-card:not(.gf-card-with-video) .gf-stats {
+  margin:0 0 17px!important;
+}
+#mallqui-gymdash-reference .gf-routines .gf-template-card:not(.gf-card-with-video) .gf-card-footer {
+  margin-bottom:auto!important;
 }
 #mallqui-gymdash-reference .gf-routines .gf-template-card .gf-video-demo {
   height:139px!important;background:linear-gradient(180deg,#343434 0%,#111 70%,#000 100%)!important;
