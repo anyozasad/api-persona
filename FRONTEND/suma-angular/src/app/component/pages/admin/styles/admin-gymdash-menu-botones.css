@@ -255,3 +255,14 @@
 #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-members-screen .gd-member-view{
  display:none!important;
 }
+
+#mallqui-gymdash-reference#mallqui-gymdash-reference
+ .mg-mantis-profile-dropdown .gd-other-areas .gd-other-area-group{
+ display:flex!important;flex-direction:column!important;gap:2px!important;
+ padding:4px 0 9px!important;border-bottom:1px solid #e3e7ed!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference
+ .mg-mantis-profile-dropdown .gd-other-areas .gd-other-area-group strong{
+ padding:7px 10px 4px!important;color:#677588!important;
+ font:650 11px Inter,"Segoe UI",sans-serif!important;text-transform:uppercase!important;
+}
