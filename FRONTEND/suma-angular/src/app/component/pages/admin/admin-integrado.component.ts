@@ -16,7 +16,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
   selector: 'app-admin-integrado',
   standalone: true,
   imports: [CommonModule, FormsModule, ProductosComponent, AdminComunicacionComponent, AdminClienteFichaComponent, AdminGymSuiteComponent, AdminApplicationsComponent, AdminDashboardToolsComponent],
-  styleUrls: ['../mallqui-admin.css', '../ui-readable.css', './styles/admin-live.css', '../crossfit-final.css', './styles/admin-dashboard-polish.css', './styles/admin-dashboard-premium.css', './styles/admin-mantis-interactions.css', './styles/admin-dashboard-refined.css', './styles/admin-mantis-reference.css', './styles/admin-efsrt-validation.css', './styles/admin-mallqui-original-palette.css', './styles/admin-claridad.css', './styles/admin-efsrt-simplificado.css', './styles/admin-navegacion-clara.css', './styles/admin-usabilidad.css', './styles/admin-ux-claridad-final.css', './styles/admin-auditoria-practica.css', './styles/admin-pasos-faciles.css', './styles/admin-experiencia-amigable.css', './styles/admin-carbon-premium.css', './styles/admin-reservas-claras.css', './styles/admin-ui-product-finish.css', './styles/admin-mobile-topbar.css', './styles/admin-identidad-premium-real.css', './styles/admin-diseno-referencia-vigorlook.css', './styles/admin-vigorlook-sistema-unificado.css', './styles/admin-navegacion-interior-editorial.css', './styles/admin-menu-logout-premium-final.css'],
+  styleUrls: ['../mallqui-admin.css', '../ui-readable.css', './styles/admin-live.css', '../crossfit-final.css', './styles/admin-dashboard-polish.css', './styles/admin-dashboard-premium.css', './styles/admin-mantis-interactions.css', './styles/admin-dashboard-refined.css', './styles/admin-mantis-reference.css', './styles/admin-efsrt-validation.css', './styles/admin-mallqui-original-palette.css', './styles/admin-claridad.css', './styles/admin-efsrt-simplificado.css', './styles/admin-navegacion-clara.css', './styles/admin-usabilidad.css', './styles/admin-ux-claridad-final.css', './styles/admin-auditoria-practica.css', './styles/admin-pasos-faciles.css', './styles/admin-experiencia-amigable.css', './styles/admin-carbon-premium.css', './styles/admin-reservas-claras.css', './styles/admin-ui-product-finish.css', './styles/admin-mobile-topbar.css', './styles/admin-identidad-premium-real.css', './styles/admin-diseno-referencia-vigorlook.css', './styles/admin-vigorlook-sistema-unificado.css', './styles/admin-navegacion-interior-editorial.css', './styles/admin-menu-logout-premium-final.css', './styles/admin-notificaciones-vigorlook-premium.css'],
   encapsulation: ViewEncapsulation.None,
   template: `
   <div class="admin-shell admin-home-redesign mg-admin-studio mg-admin-vigorlook" [class.admin-sidebar-collapsed]="sidebarCerrado" [class.mg-mantis-collapsed]="sidebarCerrado" [class.mg-mantis-dark]="modoDashboard==='oscuro'" [class.mg-mantis-compact]="densidadDashboard==='compacta'">
@@ -81,17 +81,27 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
 
       <div *ngIf="avisosAbiertos" class="mg-mantis-dropdown mg-mantis-alerts" role="region" aria-label="Notificaciones">
         <div class="mg-mantis-dropdown-heading">
-          <strong>Notificaciones</strong>
-          <button type="button" (click)="cerrarMenusMantis()" aria-label="Cerrar notificaciones">×</button>
+          <div class="mg-vigor-alert-heading-copy">
+            <span class="mg-vigor-alert-eyebrow">CENTRO DE AVISOS</span>
+            <strong>Notificaciones</strong>
+          </div>
+          <div class="mg-vigor-alert-heading-actions">
+            <span *ngIf="totalAlertasDashboard()>0" class="mg-vigor-alert-total" aria-label="Pendientes">{{totalAlertasDashboard()}}</span>
+            <button type="button" class="mg-vigor-alert-close" (click)="cerrarMenusMantis()" aria-label="Cerrar notificaciones">×</button>
+          </div>
         </div>
-        <p class="mg-mantis-dropdown-subtitle">{{totalAlertasDashboard()}} pendientes registrados</p>
-        <button type="button" *ngFor="let aviso of alertasRapidasDashboard" (click)="irAAccesoRapido(aviso.id)">
-          <span class="mg-mantis-alert-icon">{{aviso.icono}}</span>
-          <span><strong>{{aviso.nombre}}</strong><small>{{aviso.cantidad}} pendientes · Abrir módulo</small></span>
-          <b>›</b>
-        </button>
-        <p *ngIf="!alertasRapidasDashboard.length" class="mg-mantis-no-alerts">Sin pendientes registrados por el sistema.</p>
-        <p class="mg-mantis-dropdown-footer mg-mantis-dropdown-guide">Selecciona un pendiente para abrir directamente su función.</p>
+        <p class="mg-mantis-dropdown-subtitle" *ngIf="alertasRapidasDashboard.length">Revisa tus tareas pendientes del gimnasio.</p>
+        <div *ngIf="alertasRapidasDashboard.length" class="mg-vigor-alert-list">
+          <button type="button" class="mg-vigor-alert-item" *ngFor="let aviso of alertasRapidasDashboard" (click)="irAAccesoRapido(aviso.id)">
+            <span class="mg-mantis-alert-icon" aria-hidden="true">{{aviso.icono}}</span>
+            <span class="mg-vigor-alert-item-copy">
+              <strong>{{aviso.nombre}}</strong>
+              <small>{{aviso.cantidad}} {{aviso.cantidad===1 ? 'pendiente' : 'pendientes'}}</small>
+            </span>
+            <span class="mg-vigor-alert-arrow" aria-hidden="true">›</span>
+          </button>
+        </div>
+        <p *ngIf="!alertasRapidasDashboard.length" class="mg-mantis-no-alerts">No tienes pendientes registrados.</p>
       </div>
 
       <div *ngIf="perfilAbiertoMantis" class="mg-mantis-dropdown mg-mantis-profile-dropdown" role="region" aria-label="Perfil del administrador">
