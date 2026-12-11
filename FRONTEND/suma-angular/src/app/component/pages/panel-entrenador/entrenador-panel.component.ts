@@ -46,6 +46,10 @@ export class EntrenadorPanelComponent implements OnInit {
       'Consulta los cupos y las reservas registradas.',
       'Usa Ver asistencia para controlar quién asistió.'
     ],
+    ejercicios:['Consulta ejercicios vinculados a tus rutinas.','Selecciona una rutina editable para crear o modificar ejercicios.','Guarda y comprueba las series y repeticiones.'],
+    estadisticas:['Consulta los indicadores reales de tus socios.','Revisa la distribución de rutinas por estado.','Abre Rutinas para consultar los detalles.'],
+    notificaciones:['Consulta solicitudes de rutina pendientes.','Abre el socio que necesita atención.','Prepara el plan y publícalo cuando esté completo.'],
+    configuracion:['Consulta tu cuenta de entrenador.','Actualiza los datos o abre Horarios y Asistencias.','Para salir utiliza Cerrar sesión.'],
     reservas: [
       'Busca al socio o filtra la lista por clase.',
       'Comprueba la fecha y el estado de la reserva.',
@@ -57,7 +61,9 @@ export class EntrenadorPanelComponent implements OnInit {
   }
   get tituloAyudaEntrenador(): string {
     const nombres: Record<string,string> = {
-      clientes:'Socios',rutinas:'Rutinas',clases:'Mis clases',reservas:'Asistencia'
+      clientes:'Socios',ejercicios:'Ejercicios',estadisticas:'Estadísticas',
+      notificaciones:'Notificaciones',configuracion:'Configuración',
+      rutinas:'Rutinas',clases:'Mis clases',reservas:'Asistencia'
     };
     return nombres[this.seccion] || 'Mi panel';
   }
@@ -144,7 +150,10 @@ export class EntrenadorPanelComponent implements OnInit {
     };
     return v[this.seccion]||'Entrenador';
   }
-  get gdEjerciciosEntrenador():any[] {
+  get gdSolicitudesPendientesEntrenador():any[] {
+    return this.clientes.filter(c=>Boolean(c?.solicitud_rutina));
+  }
+    get gdEjerciciosEntrenador():any[] {
     return this.rutinas.flatMap((r:any)=>
       (Array.isArray(r.detalles)?r.detalles:[]).map((d:any)=>({
         ...d,id_rutina:Number(r.id_rutina),nombre_rutina:String(r.nombre_rutina||''),
