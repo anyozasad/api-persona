@@ -281,3 +281,61 @@
 @media(max-width:360px) {
   #mallqui-gymdash-reference .gf-routines .gf-form-two {grid-template-columns:1fr!important}
 }
+
+
+/* Selección entre seis ejemplos completos de Figma y los registros verídicos. */
+#mallqui-gymdash-reference .gf-routines .gf-mode-switch {
+  display:flex!important;flex-wrap:wrap!important;align-items:center!important;
+  width:fit-content!important;gap:3px!important;background:#ecedf1!important;
+  margin:-15px 0 21px!important;padding:3px!important;border-radius:11px!important;
+  border:0!important;box-shadow:none!important;
+}
+#mallqui-gymdash-reference .gf-routines .gf-mode-switch button {
+  border:0!important;background:transparent!important;color:#69717e!important;
+  border-radius:8px!important;box-shadow:none!important;padding:7px 13px!important;
+  margin:0!important;cursor:pointer!important;font-weight:500!important;
+  font-size:12px!important;line-height:1.4!important;min-height:32px!important;
+}
+#mallqui-gymdash-reference .gf-routines .gf-mode-switch button.gf-mode-active {
+  background:#fff!important;color:#131822!important;box-shadow:0 1px 4px #0000000d!important;
+}
+#mallqui-gymdash-reference .gf-routines .gf-mode-switch button span {
+  display:inline-block!important;margin-left:5px!important;color:#8a929c!important;
+}
+#mallqui-gymdash-reference .gf-routines .gf-template-card {
+  min-height:306px!important;
+}
+#mallqui-gymdash-reference .gf-routines .gf-template-card.gf-card-with-video {
+  min-height:461px!important;
+}
+#mallqui-gymdash-reference .gf-routines .gf-template-card .gf-stats {
+  margin-top:auto!important;
+}
+#mallqui-gymdash-reference .gf-routines .gf-template-card .gf-video-demo {
+  height:139px!important;background:linear-gradient(180deg,#343434 0%,#111 70%,#000 100%)!important;
+}
+#mallqui-gymdash-reference .gf-routines .gf-template-card .gf-video-demo video {
+  height:100%!important;width:100%!important;
+  object-fit:cover!important;background:transparent!important;
+}
+#mallqui-gymdash-reference .gf-routines .gf-template-card .gf-video-demo .gf-video-label {
+  background:#000!important;color:#fff!important;
+}
+#mallqui-gymdash-reference .gf-routines .gf-reference-caption {
+  text-align:center!important;font-size:11px!important;line-height:1.6!important;
+  color:#858b96!important;margin:15px auto 0!important;max-width:850px!important;
+  padding:0 12px!important;background:transparent!important;
+}
+#mallqui-gymdash-reference .gf-routines .gf-template-card .gf-tags-no-video {
+  margin-top:14px!important;
+}
+@media(max-width:720px) {
+  #mallqui-gymdash-reference .gf-routines .gf-mode-switch {
+    margin:-8px 0 19px!important;max-width:100%!important;
+  }
+  #mallqui-gymdash-reference .gf-routines .gf-mode-switch button {
+    font-size:11px!important;padding:7px 9px!important;
+  }
+  #mallqui-gymdash-reference .gf-routines .gf-template-card {min-height:310px!important}
+  #mallqui-gymdash-reference .gf-routines .gf-template-card.gf-card-with-video {min-height:435px!important}
+}
