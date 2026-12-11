@@ -35,6 +35,7 @@ use App\Http\Controllers\KardexController;
 use App\Http\Controllers\AuditoriaController;
 use App\Http\Controllers\ConfiguracionSistemaController;
 use App\Http\Controllers\ExperienciaClienteController;
+use App\Http\Controllers\VinculoEntrenamientoController;
 use App\Http\Controllers\ComunicacionAdminController;
 use App\Http\Controllers\ClienteFichaController;
 use App\Http\Controllers\GymSystemAdminController;
@@ -226,6 +227,12 @@ Route::middleware(['auth:sanctum', 'rol:Cliente', 'auditoria'])->prefix('mi-cuen
 
     Route::get('/soporte', [ExperienciaClienteController::class, 'soporte']);
     Route::post('/soporte', [ExperienciaClienteController::class, 'crearSoporte']);
+
+    // Avances visibles para el socio y mensajes privados con sus entrenadores.
+    Route::get('/contactos-entrenador', [VinculoEntrenamientoController::class, 'contactosSocio']);
+    Route::get('/avances-entrenamiento', [VinculoEntrenamientoController::class, 'avancesSocio']);
+    Route::get('/mensajes-entrenamiento', [VinculoEntrenamientoController::class, 'mensajesSocio']);
+    Route::post('/mensajes-entrenamiento', [VinculoEntrenamientoController::class, 'enviarMensajeSocio']);
 });
 
 // PORTAL DEL ENTRENADOR: INFORMACION LIMITADA A SU PROPIA OPERACION
@@ -235,6 +242,12 @@ Route::middleware(['auth:sanctum', 'rol:Entrenador', 'auditoria'])->prefix('mi-e
     Route::get('/rutinas', [PortalEntrenadorController::class, 'rutinas']);
     Route::get('/clases', [PortalEntrenadorController::class, 'clases']);
     Route::get('/reservas', [PortalEntrenadorController::class, 'reservas']);
+
+    // Seguimiento por ejercicio y comunicación privada, sin duplicar Atención al socio.
+    Route::get('/avances-entrenamiento/{idCliente}', [VinculoEntrenamientoController::class, 'avancesEntrenador']);
+    Route::post('/avances-entrenamiento', [VinculoEntrenamientoController::class, 'guardarAvance']);
+    Route::get('/mensajes-entrenamiento/{idCliente}', [VinculoEntrenamientoController::class, 'mensajesEntrenador']);
+    Route::post('/mensajes-entrenamiento', [VinculoEntrenamientoController::class, 'enviarMensajeEntrenador']);
 });
 
 // OPERACIÓN DEL GIMNASIO: ADMINISTRADOR O ENTRENADOR
