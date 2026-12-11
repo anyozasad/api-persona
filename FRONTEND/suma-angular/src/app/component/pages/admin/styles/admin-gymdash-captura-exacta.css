@@ -1,0 +1,361 @@
+/* Diseño de pantalla GymDash. Solo panel de Administración.
+   El contenido procede de Mallqui Gym; no se simulan métricas ni clases.
+   Se impone sobre las capas CSS históricas para evitar estilos residuales. */
+#mallqui-gymdash-reference#mallqui-gymdash-reference{
+  --gd-night:#111827;--gd-night-active:#374151;
+  --gd-paper:#f3f4f6;--gd-line:#e8ebef;
+  --gd-blue:#3b82f6;--gd-green:#10c96b;
+  background:var(--gd-paper)!important;color:#121826!important;
+  font-family:Inter,"Segoe UI",Arial,sans-serif!important;
+}
+/* Menú y cabecera: el diseño debe verse idéntico en todas las áreas administrativas. */
+#mallqui-gymdash-reference#mallqui-gymdash-reference>aside.mg-current-sidebar{
+  width:275px!important;max-width:275px!important;min-width:275px!important;
+  background:#111827!important;border-right:0!important;
+  box-shadow:none!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference>aside.mg-current-sidebar
+ .mg-brand{
+  height:73px!important;min-height:73px!important;
+  padding:0 17px!important;display:flex!important;
+  align-items:center!important;gap:0!important;justify-content:space-between!important;
+  border-bottom:1px solid #303948!important;
+  background:#111827!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference>aside.mg-current-sidebar
+ .mg-brand>.mg-brand-logo{display:none!important}
+#mallqui-gymdash-reference#mallqui-gymdash-reference>aside.mg-current-sidebar
+ .gd-plain-brand{
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  font:680 18px/1.2 Inter,"Segoe UI",Arial,sans-serif!important;
+  letter-spacing:-.045em!important;display:block!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference>aside.mg-current-sidebar
+ .gd-sidebar-close{
+  display:grid!important;place-items:center!important;flex:0 0 31px!important;
+  width:31px!important;height:34px!important;padding:0!important;
+  border:0!important;border-radius:6px!important;box-shadow:none!important;
+  background:transparent!important;color:#e7edf7!important;
+  font-size:24px!important;line-height:1!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference>aside.mg-current-sidebar
+ .gd-sidebar-close:hover{background:#273245!important}
+#mallqui-gymdash-reference#mallqui-gymdash-reference>aside.mg-current-sidebar
+ nav.admin-main-nav.mg-focus-sidebar{
+  display:flex!important;flex-direction:column!important;
+  gap:5px!important;margin:0!important;padding:17px 16px 0!important;
+  background:#111827!important;overflow-y:auto!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference>aside.mg-current-sidebar
+ nav.admin-main-nav.mg-focus-sidebar>button.mg-focus-nav-button{
+  width:100%!important;max-width:none!important;height:43px!important;
+  min-height:43px!important;margin:0!important;padding:10px 13px!important;
+  display:flex!important;gap:14px!important;align-items:center!important;
+  background:transparent!important;border:0!important;border-radius:10px!important;
+  box-shadow:none!important;outline-offset:2px!important;
+  color:#d4d9e4!important;-webkit-text-fill-color:#d4d9e4!important;
+  font:480 14px/1.3 Inter,"Segoe UI",sans-serif!important;
+  letter-spacing:0!important;text-align:left!important;
+  transform:none!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference>aside.mg-current-sidebar
+ nav.admin-main-nav.mg-focus-sidebar>button.mg-focus-nav-button.active,
+#mallqui-gymdash-reference#mallqui-gymdash-reference>aside.mg-current-sidebar
+ nav.admin-main-nav.mg-focus-sidebar>button.mg-focus-nav-button[aria-current="page"]{
+  background:#374151!important;border:0!important;color:#fff!important;
+  -webkit-text-fill-color:#fff!important;font-weight:520!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference>aside.mg-current-sidebar
+ nav.admin-main-nav.mg-focus-sidebar>button.mg-focus-nav-button:hover:not(.active){
+  background:#273243!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference>aside.mg-current-sidebar
+ nav.admin-main-nav.mg-focus-sidebar>button.mg-focus-nav-button .mg-focus-nav-icon{
+  width:22px!important;height:23px!important;min-width:22px!important;
+  display:grid!important;place-items:center!important;
+  color:inherit!important;background:transparent!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference>aside.mg-current-sidebar
+ nav.admin-main-nav.mg-focus-sidebar>button.mg-focus-nav-button svg{
+  width:21px!important;height:21px!important;color:inherit!important;
+  stroke:currentColor!important;stroke-width:1.85!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home
+>aside.mg-current-sidebar footer.mg-vigor-admin-footer{display:none!important}
+/* Sólo el inicio replica el encabezado mínimo: Dashboard izquierda, perfil derecha. */
+#mallqui-gymdash-reference#mallqui-gymdash-reference
+>header.mg-current-topbar{
+  height:74px!important;min-height:74px!important;
+  background:#fff!important;box-shadow:none!important;
+  border-bottom:1px solid #e7e9ef!important;
+  padding:0 27px!important;display:flex!important;align-items:center!important;
+  gap:16px!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference
+>header.mg-current-topbar .mg-top-greeting h1{
+  font:600 25px/1.2 Inter,"Segoe UI",Arial,sans-serif!important;
+  color:#111827!important;-webkit-text-fill-color:#111827!important;
+  letter-spacing:-.035em!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home
+>header.mg-current-topbar .mg-mantis-search-wrap,
+#mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home
+>header.mg-current-topbar .mg-mantis-nav-toggle,
+#mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home
+>header.mg-current-topbar .mg-mantis-top-actions>.mg-mantis-icon-button,
+#mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home
+>header.mg-current-topbar .mg-top-greeting>span{display:none!important}
+#mallqui-gymdash-reference#mallqui-gymdash-reference
+>header.mg-current-topbar .mg-mantis-top-actions{
+  margin-left:auto!important;display:flex!important;align-items:center!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference
+>header.mg-current-topbar .mg-mantis-profile-button{
+  display:inline-flex!important;flex-direction:row!important;
+  align-items:center!important;gap:10px!important;
+  min-width:0!important;width:auto!important;height:48px!important;
+  padding:5px 8px!important;border:0!important;border-radius:9px!important;
+  box-shadow:none!important;background:transparent!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference
+>header.mg-current-topbar .mg-mantis-profile-button>svg{display:none!important}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-user-avatar{
+  background:#f1f2f5!important;color:#556477!important;
+  width:36px!important;height:36px!important;min-width:36px!important;
+  border-radius:50%!important;display:grid!important;place-items:center!important;
+  font:500 13px/1 Inter,"Segoe UI",sans-serif!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-account-label{
+  font:520 14px Inter,"Segoe UI",Arial,sans-serif!important;
+  white-space:nowrap!important;color:#293449!important;
+  -webkit-text-fill-color:#293449!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-account-chevron{
+  font-size:16px!important;color:#526174!important;
+}
+/* Se usan los 275 px del menú de la referencia también para colocar el contenido. */
+@media(min-width:901px){
+ #mallqui-gymdash-reference#mallqui-gymdash-reference:not(.admin-sidebar-collapsed)
+ >main.mg-current-content{margin-left:0!important}
+}
+/* Bloques del inicio. Los datos provienen de MySQL, no del ejemplo de Figma. */
+#mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home
+>main.mg-current-content .mg-current-workspace{
+  padding:26px 25px 38px!important;background:#f3f4f6!important;
+  max-width:none!important;margin:0!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home
+ .mg-dashboard.mg-efsrt-dashboard{
+  display:flex!important;flex-direction:column!important;
+  gap:24px!important;padding:0!important;margin:0!important;
+  background:transparent!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home
+ .mg-dashboard.mg-efsrt-dashboard>.mg-efsrt-kpis{
+  order:0!important;display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:24px!important;margin:0!important;padding:0!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home
+ .mg-dashboard .mg-efsrt-kpis>article{
+  min-height:153px!important;height:153px!important;
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+  padding:25px 25px 20px!important;gap:0!important;position:relative!important;
+  border:0!important;border-radius:16px!important;background:#fff!important;
+  box-shadow:0 3px 6px rgba(10,20,35,.13)!important;
+  overflow:hidden!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home
+ .mg-dashboard .mg-efsrt-kpis>article>span:first-child{
+  font:430 14px/1.35 Inter,"Segoe UI",sans-serif!important;
+  color:#4d5a69!important;-webkit-text-fill-color:#4d5a69!important;
+  margin:0 45px 11px 0!important;
+  max-width:calc(100% - 40px)!important;
+  text-transform:none!important;letter-spacing:0!important;padding:0!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home
+ .mg-dashboard .mg-efsrt-kpis>article>strong{
+  font:650 25px/1.1 Inter,"Segoe UI",Arial,sans-serif!important;
+  letter-spacing:-.035em!important;color:#111827!important;
+  -webkit-text-fill-color:#111827!important;margin:0 0 10px!important;
+  max-width:100%!important;overflow:hidden!important;text-overflow:ellipsis!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home
+ .mg-dashboard .mg-efsrt-kpis>article>small{
+  display:inline-flex!important;align-items:center!important;
+  background:#ddfbea!important;border:0!important;border-radius:15px!important;
+  color:#087847!important;-webkit-text-fill-color:#087847!important;
+  font:450 11px/1.15 Inter,"Segoe UI",sans-serif!important;
+  width:max-content!important;max-width:100%!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+  padding:6px 9px!important;margin:0!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home
+ .mg-dashboard .mg-efsrt-kpis>article .gd-kpi-icon{
+  display:grid!important;place-items:center!important;position:absolute!important;
+  right:25px!important;top:48px!important;
+  width:52px!important;height:52px!important;
+  border:0!important;border-radius:13px!important;
+  background:#f5f6f8!important;box-shadow:none!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home
+ .mg-dashboard .mg-efsrt-kpis>article .gd-kpi-icon svg{
+  width:25px!important;height:25px!important;stroke:#505b69!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home
+ .mg-dashboard.mg-efsrt-dashboard>.gd-live-feed{
+  order:1!important;display:grid!important;
+  grid-template-columns:minmax(0,2.07fr) minmax(0,1fr)!important;
+  gap:24px!important;width:100%!important;margin:0!important;
+  align-items:start!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home
+ .mg-dashboard .gd-feed-card{
+  background:#fff!important;box-shadow:0 3px 6px rgba(10,20,35,.12)!important;
+  border:0!important;border-radius:14px!important;
+  padding:27px 25px 20px!important;min-height:319px!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home
+ .mg-dashboard .gd-activity-card{min-height:397px!important}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home
+ .mg-dashboard .gd-feed-card>header{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  padding:0 0 21px!important;margin:0!important;border:0!important;background:transparent!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home
+ .mg-dashboard .gd-feed-card>header h3{
+  font:550 18px/1.35 Inter,"Segoe UI",sans-serif!important;
+  color:#111827!important;-webkit-text-fill-color:#111827!important;
+  text-transform:none!important;letter-spacing:0!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home
+ .mg-dashboard .gd-feed-card>header button,
+#mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home
+ .mg-dashboard .gd-feed-card>.gd-feed-footer,
+#mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home
+ .mg-dashboard .gd-feed-card>.gd-upcoming-footer{
+  display:none!important; /* Los enlaces siguen en el menú y en los botones de las filas */
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home
+ .mg-dashboard .gd-activity-stream{
+  display:flex!important;flex-direction:column!important;gap:0!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home
+ .mg-dashboard .gd-activity-line{
+  display:flex!important;align-items:center!important;gap:14px!important;
+  min-height:82px!important;width:100%!important;padding:14px 0!important;
+  background:transparent!important;border:0!important;
+  border-bottom:1px solid #eef0f3!important;box-shadow:none!important;
+  text-align:left!important;border-radius:0!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home
+ .mg-dashboard .gd-activity-dot{
+  flex:0 0 12px!important;min-width:12px!important;width:12px!important;height:12px!important;
+  border-radius:50%!important;background:#10c86e!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home
+ .mg-dashboard .gd-activity-dot.gd-booked{background:#2e8cf8!important}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home
+ .mg-dashboard .gd-activity-main{
+  display:flex!important;flex-direction:column!important;gap:5px!important;
+  flex:1 1 auto!important;min-width:0!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home
+ .mg-dashboard .gd-activity-main strong{
+  font:600 13.5px/1.25 Inter,"Segoe UI",sans-serif!important;
+  color:#111827!important;-webkit-text-fill-color:#111827!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home
+ .mg-dashboard .gd-activity-main small{
+  font:400 12.5px/1.4 Inter,"Segoe UI",sans-serif!important;
+  color:#687381!important;-webkit-text-fill-color:#687381!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home
+ .mg-dashboard .gd-activity-line>time{
+  flex:0 0 auto!important;align-self:center!important;
+  margin-left:auto!important;color:#828d9b!important;
+  font:400 11px/1.3 Inter,"Segoe UI",sans-serif!important;
+  white-space:nowrap!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home
+ .mg-dashboard .gd-upcoming-list{display:grid!important;gap:11px!important}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home
+ .mg-dashboard .gd-upcoming-item{
+  display:flex!important;align-items:center!important;
+  min-height:72px!important;width:100%!important;
+  padding:12px 14px!important;gap:4px!important;
+  border:0!important;border-radius:7px!important;
+  background:#f8f9fb!important;box-shadow:none!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home
+ .mg-dashboard .gd-upcoming-item .gd-event-date,
+#mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home
+ .mg-dashboard .gd-upcoming-item .gd-event-arrow{display:none!important}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home
+ .mg-dashboard .gd-event-info{
+  flex:1 1 auto!important;display:flex!important;flex-direction:column!important;
+  gap:3px!important;min-width:0!important;text-align:left!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home
+ .mg-dashboard .gd-event-info strong{
+  font:590 13px/1.3 Inter,"Segoe UI",sans-serif!important;
+  color:#152033!important;-webkit-text-fill-color:#152033!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home
+ .mg-dashboard .gd-event-info :is(small,time){
+  font:400 11.5px/1.25 Inter,"Segoe UI",sans-serif!important;
+  color:#687381!important;-webkit-text-fill-color:#687381!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home
+ .mg-dashboard.mg-efsrt-dashboard>.gd-live-heading{
+  order:2!important;margin:0!important;padding:0!important;
+  width:100%!important;max-width:none!important;
+}
+/* Pantallas medianas y móvil: sin desbordamientos, ni botones perdidos. */
+@media(max-width:1150px){
+ #mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home
+ .mg-dashboard .mg-efsrt-kpis{gap:12px!important}
+ #mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home
+ .mg-dashboard .mg-efsrt-kpis>article{padding:18px!important}
+ #mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home
+ .mg-dashboard .mg-efsrt-kpis>article .gd-kpi-icon{top:48px!important;right:15px!important}
+ #mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home
+ .mg-dashboard .gd-live-feed{gap:12px!important}
+}
+@media(max-width:900px){
+ #mallqui-gymdash-reference#mallqui-gymdash-reference>aside.mg-current-sidebar{
+   width:auto!important;min-width:0!important;max-width:none!important;
+ }
+ #mallqui-gymdash-reference#mallqui-gymdash-reference
+ >header.mg-current-topbar .mg-mantis-nav-toggle{display:inline-grid!important}
+ #mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home
+ .mg-dashboard .mg-efsrt-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home
+ .mg-dashboard .gd-live-feed{grid-template-columns:minmax(0,1fr)!important}
+}
+@media(max-width:600px){
+ #mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home
+ >main.mg-current-content .mg-current-workspace{padding:16px 12px 80px!important}
+ #mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home
+ .mg-dashboard .mg-efsrt-kpis{gap:9px!important}
+ #mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home
+ .mg-dashboard .mg-efsrt-kpis>article{
+   min-height:138px!important;height:138px!important;padding:14px!important;border-radius:11px!important
+ }
+ #mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home
+ .mg-dashboard .mg-efsrt-kpis>article>span:first-child{font-size:11px!important}
+ #mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home
+ .mg-dashboard .mg-efsrt-kpis>article>strong{font-size:21px!important}
+ #mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home
+ .mg-dashboard .mg-efsrt-kpis>article .gd-kpi-icon{right:11px!important;top:43px!important;width:31px!important;height:31px!important}
+ #mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home
+ .mg-dashboard .mg-efsrt-kpis>article .gd-kpi-icon svg{width:18px!important;height:18px!important}
+ #mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home
+ .mg-dashboard .gd-feed-card{padding:18px 16px!important}
+ #mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home
+ .mg-dashboard .gd-activity-line{gap:9px!important}
+ #mallqui-gymdash-reference#mallqui-gymdash-reference
+ >header.mg-current-topbar{padding:0 12px!important}
+ #mallqui-gymdash-reference#mallqui-gymdash-reference
+ .gd-account-label,#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-account-chevron{display:none!important}
+}
