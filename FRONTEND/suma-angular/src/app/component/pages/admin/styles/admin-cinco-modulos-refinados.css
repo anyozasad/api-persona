@@ -1128,8 +1128,8 @@ footer.cf-global-footer{
 /* Sidebar izquierda: fondo oscuro completo y continuo, incl. marca, nav y pie. */
 .admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
 >aside.mg-current-sidebar{
-  background-color:#10231b!important;
-  background-image:linear-gradient(180deg,#18362a 0%,#11281f 46%,#0e1e17 100%)!important;
+  background-color:#0c1d15!important;
+  background-image:linear-gradient(180deg,#152b21 0%,#0c2119 46%,#081911 100%)!important;
   border-right:1px solid #2d4d3d!important;
   box-shadow:2px 0 16px rgba(5,20,12,.12)!important;
   color:#edf4ed!important;
@@ -1172,12 +1172,12 @@ footer.cf-global-footer{
 .admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
 >header.mg-current-topbar .mg-mantis-dropdown.mg-mantis-profile-dropdown{
   box-sizing:border-box!important;
-  background:#e9ede7!important;
-  background-color:#e9ede7!important;
-  background-image:linear-gradient(180deg,#f1f3ed 0%,#e5eae2 100%)!important;
+  background:#f8f6f0!important;
+  background-color:#f8f6f0!important;
+  background-image:linear-gradient(180deg,#fffefa 0%,#f5f3ec 100%)!important;
   color:#26382f!important;
   -webkit-text-fill-color:#26382f!important;
-  border:1px solid #d0d9cf!important;
+  border:1px solid #e5e1d7!important;
   border-radius:5px!important;
   padding:15px!important;
   box-shadow:0 18px 42px rgba(9,25,17,.18)!important;
@@ -1210,15 +1210,15 @@ footer.cf-global-footer{
   min-height:32px!important;
   min-width:32px!important;
   padding:0!important;
-  background:#d8dfd6!important;
-  border:1px solid #c5d0c4!important;
+  background:#ece9e1!important;
+  border:1px solid #dad6c9!important;
   border-radius:4px!important;
   color:#2e4838!important;
   -webkit-text-fill-color:#2e4838!important;
 }
 .admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
 >header.mg-current-topbar .mg-mantis-profile-dropdown .mg-mantis-dropdown-heading button:hover{
-  background:#c7d6c9!important;
+  background:#e3e0d7!important;
 }
 .admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
 >header.mg-current-topbar .mg-mantis-profile-dropdown .mg-mantis-dropdown-subtitle{
@@ -1250,7 +1250,7 @@ footer.cf-global-footer{
 }
 .admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
 >header.mg-current-topbar .mg-mantis-dropdown.mg-mantis-profile-dropdown > button:hover{
-  background:#d5dfd4!important;
+  background:#ebe8df!important;
   border-color:#bfcfc0!important;
   color:#183629!important;
   -webkit-text-fill-color:#183629!important;
