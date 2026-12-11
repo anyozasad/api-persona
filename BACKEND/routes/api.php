@@ -321,6 +321,9 @@ Route::middleware(['auth:sanctum', 'rol:Administrador', 'auditoria'])->group(fun
         ->middleware('throttle:2,10');
     Route::post('/configuracion/limpiar-cache', [ConfiguracionSistemaController::class, 'limpiarCache']);
 
+    Route::get('/notificaciones-programadas', [ComunicacionAdminController::class, 'programadas']);
+    Route::post('/notificaciones-programadas', [ComunicacionAdminController::class, 'crearProgramada']);
+    Route::delete('/notificaciones-programadas/{id}', [ComunicacionAdminController::class, 'cancelarProgramada']);
     Route::get('/notificaciones-clientes', [ComunicacionAdminController::class, 'notificaciones']);
     Route::post('/notificaciones-clientes', [ComunicacionAdminController::class, 'enviarNotificacion']);
     Route::delete('/notificaciones-clientes/{id}', [ComunicacionAdminController::class, 'eliminarNotificacion']);
