@@ -1120,84 +1120,119 @@ footer.cf-global-footer{
 }
 
 
-/* MALLQUI GYM · 11/12/2026 · PERFIL ADMIN VERDE BOSQUE OSCURO
-   Ajusta exclusivamente la ventana «Mi cuenta», sin cambiar sus acciones.
-   Selector de alta especificidad frente a estilos anteriores. */
+/* MALLQUI GYM · PERFIL ADMIN EDITORIAL OSCURO DEFINITIVO
+   Solo estiliza «Mi cuenta»; no altera los manejadores Angular,
+   rutas, datos, diálogos de sesión ni las vistas de otros roles. */
+.admin-shell.mg-admin-vigorlook .mg-mantis-profile-dropdown,
 .admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
->header.mg-current-topbar .mg-mantis-dropdown.mg-mantis-profile-dropdown{
-  background:#172821!important;
-  background-image:linear-gradient(155deg,#203a2e 0%,#172821 85%)!important;
-  color:#edf3ee!important;
-  border:1px solid #365245!important;
-  border-radius:6px!important;
+>header.mg-current-topbar .mg-mantis-dropdown.mg-mantis-profile-dropdown {
+  box-sizing:border-box!important;
+  background:#0e1e17!important;
+  background-color:#0e1e17!important;
+  background-image:linear-gradient(160deg,#18362a 0%,#0e1e17 78%)!important;
+  border:1px solid #315344!important;
+  border-radius:5px!important;
+  box-shadow:0 22px 56px rgba(0,0,0,.4)!important;
+  color:#f5f8f4!important;
+  -webkit-text-fill-color:#f5f8f4!important;
   padding:15px!important;
-  box-shadow:0 18px 42px rgba(9,20,14,.34)!important;
+  overflow-x:hidden!important;
 }
-.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
->header.mg-current-topbar .mg-mantis-profile-dropdown .mg-mantis-dropdown-heading{
+.admin-shell.mg-admin-vigorlook .mg-mantis-profile-dropdown .mg-mantis-dropdown-heading {
+  display:flex!important;
+  align-items:center!important;
+  gap:12px!important;
+  justify-content:space-between!important;
+  padding:7px 8px 13px!important;
+  margin:0 0 8px!important;
+  border-bottom:1px solid rgba(230,240,231,.17)!important;
   background:transparent!important;
-  border-bottom:1px solid rgba(235,243,236,.16)!important;
-  padding:7px 8px 12px!important;
-  margin-bottom:8px!important;
+  box-shadow:none!important;
 }
-.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
->header.mg-current-topbar .mg-mantis-profile-dropdown .mg-mantis-dropdown-heading strong{
-  color:#ffffff!important;
-  -webkit-text-fill-color:#ffffff!important;
-  font-weight:750!important;
+.admin-shell.mg-admin-vigorlook .mg-mantis-profile-dropdown .mg-mantis-dropdown-heading strong {
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  font-family:Inter,'Segoe UI',Arial,sans-serif!important;
+  font-size:17px!important;
+  font-weight:780!important;
+  letter-spacing:-.02em!important;
 }
-.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
->header.mg-current-topbar .mg-mantis-profile-dropdown .mg-mantis-dropdown-heading button{
-  background:#2b4638!important;
-  color:#f5f7f4!important;
-  border:1px solid #3e5b4d!important;
+.admin-shell.mg-admin-vigorlook .mg-mantis-profile-dropdown .mg-mantis-dropdown-heading button {
+  flex:0 0 31px!important;
+  width:31px!important;
+  height:31px!important;
+  min-height:31px!important;
+  min-width:31px!important;
+  padding:0!important;
   border-radius:4px!important;
+  border:1px solid rgba(215,237,216,.23)!important;
+  background:#29483a!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
 }
-.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
->header.mg-current-topbar .mg-mantis-profile-dropdown .mg-mantis-dropdown-heading button:hover{
-  background:#3a5949!important;
+.admin-shell.mg-admin-vigorlook .mg-mantis-profile-dropdown .mg-mantis-dropdown-heading button:hover {
+  background:#3b614e!important;
 }
-.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
->header.mg-current-topbar .mg-mantis-profile-dropdown .mg-mantis-dropdown-subtitle{
-  color:#c1d0c5!important;
-  -webkit-text-fill-color:#c1d0c5!important;
-  padding:4px 8px 8px!important;
+.admin-shell.mg-admin-vigorlook .mg-mantis-profile-dropdown .mg-mantis-dropdown-subtitle {
+  display:block!important;
+  padding:2px 8px 12px!important;
+  margin:0 0 3px!important;
+  color:#c1d2c5!important;
+  -webkit-text-fill-color:#c1d2c5!important;
+  font-size:12px!important;
+  line-height:1.5!important;
 }
-.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
->header.mg-current-topbar .mg-mantis-dropdown.mg-mantis-profile-dropdown>button{
-  background:transparent!important;
-  color:#e9f0e9!important;
-  -webkit-text-fill-color:#e9f0e9!important;
+.admin-shell.mg-admin-vigorlook .mg-mantis-dropdown.mg-mantis-profile-dropdown>button {
+  display:flex!important;
+  align-items:center!important;
+  width:100%!important;
   min-height:46px!important;
+  gap:10px!important;
   padding:11px 12px!important;
+  margin:0 0 3px!important;
   border:1px solid transparent!important;
   border-radius:4px!important;
-  font-size:13px!important;
-  font-weight:580!important;
-  transition:background-color .16s ease,border-color .16s ease!important;
+  background:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+  color:#ebf3eb!important;
+  -webkit-text-fill-color:#ebf3eb!important;
+  font:600 13px/1.5 Inter,'Segoe UI',Arial,sans-serif!important;
+  text-align:left!important;
+  cursor:pointer!important;
+  transition:background-color .18s ease,border-color .18s ease!important;
 }
-.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
->header.mg-current-topbar .mg-mantis-dropdown.mg-mantis-profile-dropdown>button:hover{
-  background:#2a4638!important;
-  border-color:#416452!important;
+.admin-shell.mg-admin-vigorlook .mg-mantis-dropdown.mg-mantis-profile-dropdown>button:hover {
+  background:#254537!important;
+  border-color:#426855!important;
   color:#fff!important;
   -webkit-text-fill-color:#fff!important;
 }
-.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
->header.mg-current-topbar .mg-mantis-dropdown.mg-mantis-profile-dropdown>button:last-child{
-  border-top:1px solid rgba(235,243,236,.16)!important;
-  margin-top:5px!important;
-  color:#f3caca!important;
-  -webkit-text-fill-color:#f3caca!important;
+.admin-shell.mg-admin-vigorlook .mg-mantis-dropdown.mg-mantis-profile-dropdown>button:last-child {
+  margin:7px 0 0!important;
+  padding-top:13px!important;
+  border-top:1px solid rgba(230,240,231,.18)!important;
+  color:#f0c7c7!important;
+  -webkit-text-fill-color:#f0c7c7!important;
 }
-.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
->header.mg-current-topbar .mg-mantis-dropdown.mg-mantis-profile-dropdown>button:last-child:hover{
-  background:#492e2e!important;
+.admin-shell.mg-admin-vigorlook .mg-mantis-dropdown.mg-mantis-profile-dropdown>button:last-child:hover {
+  background:#492e30!important;
+  border-color:#6c4446!important;
   color:#fff!important;
   -webkit-text-fill-color:#fff!important;
 }
-.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
->header.mg-current-topbar .mg-mantis-dropdown.mg-mantis-profile-dropdown :focus-visible{
-  outline:2px solid #c5d5c7!important;
+.admin-shell.mg-admin-vigorlook .mg-mantis-profile-dropdown :is(button,a):focus-visible {
+  outline:2px solid #dfebd9!important;
   outline-offset:2px!important;
+}
+@media(max-width:480px) {
+  .admin-shell.mg-admin-vigorlook .mg-mantis-dropdown.mg-mantis-profile-dropdown {
+    width:min(350px,calc(100vw - 16px))!important;
+    max-width:calc(100vw - 16px)!important;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .admin-shell.mg-admin-vigorlook .mg-mantis-profile-dropdown button {
+    transition:none!important;
+  }
 }
