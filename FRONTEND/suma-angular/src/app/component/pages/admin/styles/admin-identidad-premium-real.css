@@ -1,0 +1,628 @@
+
+/* MALLQUI GYM · ADMIN STUDIO / 2026
+   Rediseño real de /admin. Utiliza selectores existentes del componente Angular.
+   Conserva API, datos MySQL, permisos, acciones, navegación y estados de error.
+   Fotografías optimizadas existentes en public/assets/mallqui. */
+.admin-shell.admin-home-redesign.mg-admin-studio {
+  --mg-studio-ink:#08101b;
+  --mg-studio-panel:#121e2e;
+  --mg-studio-red:#f33559;
+  --mg-studio-rose:#ff7e94;
+  --mg-studio-muted:#607184;
+  --mg-studio-paper:#f2f5f9;
+  font-family:Inter,'Segoe UI',system-ui,sans-serif!important;
+  background:#edf2f7!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio > .mg-current-sidebar {
+  background:linear-gradient(180deg,#0d1522 0%,#111928 51%,#080e19 100%)!important;
+  background-image:linear-gradient(180deg,#0d1522 0%,#111928 51%,#080e19 100%)!important;
+  border-right:1px solid #334054!important;
+  box-shadow:12px 0 36px rgba(9,15,27,.13)!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-brand {
+  border-bottom:1px solid #465267!important;
+  padding-bottom:22px!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-brand-logo {
+  filter:none!important;
+  border:1px solid #b44a68!important;
+  border-radius:3px!important;
+  background:#fff!important;
+  padding:4px!important;
+  box-shadow:0 0 0 3px rgba(244,46,88,.08)!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-brand strong {
+  color:#fff!important;font-weight:900!important;letter-spacing:-.025em!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-brand b {
+  color:#ff6e8b!important;font-weight:900!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-focus-sidebar .mg-focus-nav-button {
+  min-height:52px!important;
+  background:transparent!important;
+  color:#cdd6e3!important;
+  border:1px solid transparent!important;
+  border-radius:4px!important;
+  box-shadow:none!important;
+  font-weight:760!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-focus-sidebar .mg-focus-nav-button:hover:not(.active) {
+  background:#1f2d40!important;
+  border-color:#46556a!important;
+  color:#fff!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-focus-sidebar .mg-focus-nav-button.active {
+  background:linear-gradient(90deg,rgba(241,48,86,.26) 0%,rgba(45,38,57,.82) 65%,rgba(34,37,51,.65))!important;
+  border:1px solid #8d4f68!important;
+  border-left:4px solid #ff4064!important;
+  color:#fff!important;
+  font-weight:870!important;
+  border-radius:4px!important;
+  box-shadow:0 6px 18px rgba(0,0,0,.15)!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-focus-sidebar .mg-focus-nav-button.active .mg-focus-nav-icon {
+  color:#ff9ab0!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-focus-nav-icon {
+  color:#e0e5ef!important;
+}
+/* Encabezado de toda la aplicación: legible y contrastado. */
+.admin-shell.admin-home-redesign.mg-admin-studio > .mg-current-topbar {
+  background:linear-gradient(93deg,#172337,#111927 70%,#211826)!important;
+  background-image:linear-gradient(93deg,#172337,#111927 70%,#211826)!important;
+  border-bottom:2px solid #df3556!important;
+  box-shadow:0 7px 24px rgba(8,17,28,.18)!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-top-greeting h1 {
+  color:#fff!important;
+  font-size:clamp(22px,2.3vw,33px)!important;
+  font-weight:930!important;
+  letter-spacing:-.045em!important;
+  -webkit-text-fill-color:#fff!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-top-greeting span {
+  color:#bcc7d5!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .admin-wix-search {
+  border:1px solid #657185!important;
+  background:#263247!important;
+  border-radius:4px!important;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.13)!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .admin-wix-search:focus-within {
+  border-color:#ff7490!important;
+  box-shadow:0 0 0 3px rgba(242,54,91,.16)!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .admin-wix-search input{
+  background:transparent!important;
+  border:0!important;color:#fff!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .admin-wix-search input::placeholder{
+  color:#ced6e2!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .admin-wix-search :is(span,kbd){
+  color:#f5d5de!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-mantis-top-actions :is(.mg-mantis-icon-button,.mg-mantis-profile-button) {
+  background:#263245!important;
+  border:1px solid #69778a!important;
+  color:#f7f9fc!important;
+  border-radius:4px!important;
+  box-shadow:none!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-mantis-top-actions :is(.mg-mantis-icon-button,.mg-mantis-profile-button):hover:not(:disabled){
+  background:#453346!important;
+  border-color:#f17790!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-mantis-bell i {
+  background:#ff4669!important;border-color:#0f1826!important;
+}
+/* Superficie general ligeramente azulada: evita el gris apagado. */
+.admin-shell.admin-home-redesign.mg-admin-studio > .mg-current-content {
+  background:
+    radial-gradient(760px 360px at 93% 0%,rgba(244,48,84,.09),transparent 72%),
+    linear-gradient(180deg,#e9eff6 0%,#f6f8fb 430px,#eef3f8 100%)!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-current-workspace {
+  max-width:1530px!important;
+}
+/* HERO DE /ADMIN: tipografía editorial y fotografía de instalaciones reales. */
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-efsrt-dashboard .mg-efsrt-hero {
+  position:relative!important;
+  isolation:isolate!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:25px!important;
+  min-height:252px!important;
+  overflow:hidden!important;
+  padding:34px clamp(24px,3.4vw,55px)!important;
+  background:
+    radial-gradient(550px 420px at 98% -10%,rgba(236,45,82,.27),transparent 71%),
+    linear-gradient(93deg,rgba(4,8,16,.98) 0%,rgba(9,14,24,.95) 35%,rgba(12,19,30,.77) 64%,rgba(9,13,22,.34) 100%),
+    url('/assets/mallqui/mallqui-referencia-gym-equipos-4k.webp') center 48%/cover no-repeat!important;
+  background-image:
+    radial-gradient(550px 420px at 98% -10%,rgba(236,45,82,.27),transparent 71%),
+    linear-gradient(93deg,rgba(4,8,16,.98) 0%,rgba(9,14,24,.95) 35%,rgba(12,19,30,.77) 64%,rgba(9,13,22,.34) 100%),
+    url('/assets/mallqui/mallqui-referencia-gym-equipos-4k.webp')!important;
+  background-size:auto,auto,cover!important;
+  background-position:center,center,center 48%!important;
+  border:1px solid #4a2d40!important;
+  border-left:5px solid #ff4166!important;
+  border-radius:4px!important;
+  box-shadow:0 19px 47px rgba(13,20,34,.21)!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-efsrt-dashboard .mg-efsrt-hero::before {
+  content:""!important;position:absolute!important;inset:0!important;
+  opacity:.4!important;pointer-events:none!important;
+  background:linear-gradient(125deg,rgba(255,52,91,.035) 1px,transparent 1px) 0 0/26px 26px!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-efsrt-dashboard .mg-efsrt-hero>div:first-child{
+  position:relative!important;z-index:2!important;
+  max-width:740px!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-efsrt-hero .mg-efsrt-eyebrow{
+  display:inline-block!important;
+  width:max-content!important;max-width:100%!important;
+  color:#ff93ab!important;
+  -webkit-text-fill-color:#ff93ab!important;
+  font-size:11px!important;
+  font-weight:920!important;
+  letter-spacing:.17em!important;
+  padding-bottom:9px!important;
+  border-bottom:2px solid #ed4264!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-efsrt-hero h2 {
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  font-size:clamp(37px,4.2vw,65px)!important;
+  line-height:1.05!important;
+  letter-spacing:-.056em!important;
+  font-weight:950!important;
+  margin:15px 0 13px!important;
+  max-width:700px!important;
+  text-shadow:0 4px 20px rgba(0,0,0,.3)!important;
+  text-wrap:balance!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-efsrt-hero h2 span {
+  color:#ff6482!important;-webkit-text-fill-color:#ff6482!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-efsrt-hero p {
+  color:#e3eaf3!important;-webkit-text-fill-color:#e3eaf3!important;
+  max-width:660px!important;font-size:clamp(13px,1.03vw,16px)!important;
+  line-height:1.7!important;margin:0!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-admin-hero-ctas{
+  display:flex!important;align-items:center!important;flex-wrap:wrap!important;
+  gap:10px!important;margin-top:24px!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-admin-hero-ctas button {
+  min-height:46px!important;
+  padding:11px 17px!important;
+  border-radius:3px!important;
+  font-size:12.5px!important;
+  font-weight:860!important;
+  cursor:pointer!important;
+  transition:border-color .18s ease,background .18s ease!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-admin-hero-ctas .mg-admin-cta-main {
+  color:#fff!important;
+  border:1px solid #ff7e98!important;
+  background:linear-gradient(110deg,#fc3c62,#ce2045)!important;
+  box-shadow:0 12px 23px rgba(216,35,70,.27)!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-admin-hero-ctas .mg-admin-cta-main:hover {
+  background:#ff5373!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-admin-hero-ctas .mg-admin-cta-alt {
+  color:#fff!important;
+  border:1px solid #b3b9c6!important;
+  background:rgba(17,27,40,.84)!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-admin-hero-ctas .mg-admin-cta-alt:hover {
+  border-color:#ff94a9!important;
+  background:#2d3242!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-efsrt-hero .mg-efsrt-hero-aside {
+  align-self:stretch!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:center!important;
+  align-items:flex-start!important;
+  min-width:180px!important;max-width:225px!important;
+  background:rgba(16,24,37,.78)!important;
+  border:1px solid #86526a!important;
+  border-top:3px solid #ff4d6d!important;
+  padding:20px!important;
+  border-radius:4px!important;
+  backdrop-filter:blur(7px)!important;
+  box-shadow:0 8px 27px rgba(0,0,0,.24)!important;
+  z-index:2!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-efsrt-hero .mg-efsrt-connection {
+  color:#ffe1e9!important;
+  font-size:12px!important;
+  font-weight:830!important;
+  border:0!important;
+  background:transparent!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-admin-hero-stat small{
+  color:#ffc2d0!important;
+  font-size:10px!important;
+  letter-spacing:.13em!important;
+  font-weight:850!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-admin-hero-stat strong{
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  display:block!important;font-size:57px!important;
+  line-height:1.1!important;font-weight:930!important;
+  letter-spacing:-.065em!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-admin-hero-stat>span {
+  color:#cbd6e3!important;font-size:11px!important;line-height:1.5!important;
+}
+/* Atajos visuales: conservar handlers originales, reemplazar cajas apagadas. */
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-efsrt-dashboard .mg-first-steps.mg-home-shortcuts{
+  padding:23px 24px 27px!important;
+  margin:19px 0 20px!important;
+  border:1px solid #cbd5e1!important;
+  border-radius:4px!important;
+  background:linear-gradient(125deg,#fefeff,#f2f5fa)!important;
+  box-shadow:0 8px 25px rgba(18,32,51,.07)!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-first-steps-heading {
+  display:flex!important;
+  align-items:end!important;
+  justify-content:space-between!important;
+  gap:18px!important;
+  margin-bottom:16px!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-first-steps-heading h3 {
+  color:#102035!important;font-size:clamp(21px,2vw,29px)!important;
+  font-weight:950!important;letter-spacing:-.045em!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-first-steps-heading .mg-home-shortcuts-kicker {
+  color:#be3152!important;
+  font-weight:920!important;
+  letter-spacing:.12em!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-first-steps-grid {
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:14px!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-home-shortcuts .mg-first-steps-grid>button.mg-first-step {
+  position:relative!important;
+  isolation:isolate!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  justify-content:flex-end!important;
+  gap:14px!important;
+  min-width:0!important;
+  min-height:195px!important;
+  padding:19px 20px!important;
+  text-align:left!important;
+  border:1px solid #617083!important;
+  border-bottom:4px solid #f84769!important;
+  border-radius:4px!important;
+  background:#0e1826!important;
+  background-image:none!important;
+  color:#fff!important;
+  overflow:hidden!important;
+  box-shadow:0 10px 24px rgba(18,27,44,.14)!important;
+  transition:border-color .2s ease,box-shadow .2s ease!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-home-shortcuts .mg-first-step::before {
+  content:""!important;position:absolute!important;inset:0!important;
+  z-index:-2!important;
+  background-size:cover!important;
+  background-position:center!important;
+  filter:saturate(.95) contrast(1.07)!important;
+  transform:scale(1)!important;
+  transition:transform .3s ease!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-home-shortcuts .mg-first-step:nth-child(1)::before{
+  background-image:url('/assets/mallqui/mallqui-referencia-foto-personas-4k.webp')!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-home-shortcuts .mg-first-step:nth-child(2)::before{
+  background-image:url('/assets/mallqui/mallqui-hero-interior-4k.webp')!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-home-shortcuts .mg-first-step:nth-child(3)::before{
+  background-image:url('/assets/mallqui/mallqui-foto-real-cardio-4k.webp')!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-home-shortcuts .mg-first-step::after {
+  content:""!important;position:absolute!important;inset:0!important;
+  z-index:-1!important;
+  background:linear-gradient(180deg,rgba(4,8,15,.12) 1%,rgba(5,9,17,.69) 40%,rgba(4,8,15,.97) 100%)!important;
+  pointer-events:none!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-first-step .mg-admin-step-no {
+  display:inline-block!important;
+  margin-bottom:auto!important;
+  color:#ff9fb1!important;
+  font-size:10px!important;
+  font-weight:900!important;
+  letter-spacing:.18em!important;
+  line-height:1.3!important;
+  z-index:2!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-home-shortcuts .mg-first-step .mg-first-step-icon{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  min-width:38px!important;width:38px!important;height:38px!important;
+  border:1px solid #d7768f!important;
+  border-radius:4px!important;
+  color:#ffd0db!important;
+  background:rgba(39,26,44,.87)!important;
+  z-index:2!important;
+  margin:0!important;
+  box-shadow:none!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-home-shortcuts .mg-first-step .mg-first-step-info {
+  display:flex!important;flex-direction:column!important;gap:5px!important;
+  position:relative!important;z-index:2!important;
+  min-width:0!important;padding:0!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-home-shortcuts .mg-first-step strong{
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  font-size:clamp(23px,2vw,31px)!important;
+  line-height:1.08!important;letter-spacing:-.04em!important;
+  font-weight:920!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-home-shortcuts .mg-first-step small{
+  color:#dfe8f2!important;-webkit-text-fill-color:#dfe8f2!important;
+  font-size:12px!important;
+  line-height:1.45!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-home-shortcuts .mg-first-step .mg-first-step-go{
+  position:absolute!important;
+  right:17px!important;bottom:17px!important;
+  display:grid!important;place-items:center!important;
+  min-width:30px!important;width:30px!important;height:30px!important;
+  border:1px solid #ff98aa!important;
+  border-radius:4px!important;
+  background:#e93459!important;
+  color:#fff!important;
+  font-size:20px!important;
+  box-shadow:none!important;
+  z-index:2!important;
+}
+@media(hover:hover){
+  .admin-shell.admin-home-redesign.mg-admin-studio .mg-home-shortcuts .mg-first-step:hover:not(:disabled){
+    background:#0e1826!important;
+    border-color:#ffa0b1!important;
+    border-bottom-color:#ff5978!important;
+    box-shadow:0 18px 36px rgba(13,24,39,.24)!important;
+    transform:none!important;
+  }
+  .admin-shell.admin-home-redesign.mg-admin-studio .mg-home-shortcuts .mg-first-step:hover:not(:disabled)::before{
+    transform:scale(1.055)!important;
+  }
+}
+/* Datos reales: tarjetas con diferenciación visual, sin inventar cifras. */
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-efsrt-dashboard .mg-efsrt-kpis {
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:14px!important;margin-bottom:21px!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-efsrt-dashboard .mg-efsrt-kpis>article {
+  min-width:0!important;
+  min-height:155px!important;
+  padding:20px 22px!important;
+  border:1px solid #cbd5e0!important;
+  border-top:4px solid #ee395b!important;
+  border-radius:4px!important;
+  background:#fff!important;
+  box-shadow:0 9px 24px rgba(13,31,46,.065)!important;
+  overflow:hidden!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-efsrt-kpis>article::before{
+  content:""!important;position:absolute!important;
+  top:0!important;left:0!important;right:0!important;
+  height:4px!important;background:#f33f63!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-efsrt-kpis>article::after{
+  content:""!important;position:absolute!important;
+  top:auto!important;bottom:-64px!important;right:-46px!important;
+  height:165px!important;width:165px!important;
+  border:24px solid rgba(236,51,88,.06)!important;
+  border-radius:50%!important;
+  pointer-events:none!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-efsrt-kpis>article:nth-child(1),
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-efsrt-kpis>article:nth-child(4) {
+  background:linear-gradient(125deg,#162235,#0c1523)!important;
+  border:1px solid #3a4a60!important;
+  border-top:4px solid #ff456b!important;
+  box-shadow:0 12px 31px rgba(5,14,28,.16)!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-efsrt-kpis>article :is(span,small) {
+  color:#607083!important;
+  -webkit-text-fill-color:#607083!important;
+  font-size:12px!important;
+  line-height:1.4!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-efsrt-kpis>article>span {
+  font-weight:800!important;font-size:13px!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-efsrt-kpis>article>strong {
+  color:#101b2b!important;
+  -webkit-text-fill-color:#101b2b!important;
+  font-size:clamp(29px,2.9vw,46px)!important;
+  line-height:1.2!important;
+  letter-spacing:-.055em!important;
+  font-weight:950!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-efsrt-kpis>article:is(:nth-child(1),:nth-child(4)) :is(span,small){
+  color:#cbd6e3!important;-webkit-text-fill-color:#cbd6e3!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-efsrt-kpis>article:is(:nth-child(1),:nth-child(4))>strong{
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-efsrt-kpis>article:nth-child(4)>strong{
+  color:#ff96aa!important;-webkit-text-fill-color:#ff96aa!important;
+  font-size:clamp(26px,2.4vw,39px)!important;
+}
+/* Analítica: jerarquía, bordes rectos, gráficas con acento rojo. */
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-efsrt-charts-first .mg-premium-analytics{
+  border:1px solid #dae3ed!important;
+  border-radius:4px!important;
+  background:#fff!important;
+  padding:22px!important;
+  box-shadow:0 9px 24px rgba(9,26,43,.06)!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-efsrt-charts-first .mg-premium-analytics-head{
+  position:relative!important;
+  border-bottom:1px solid #dee5ef!important;
+  padding:0 0 17px 14px!important;
+  margin-bottom:18px!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-efsrt-charts-first .mg-premium-analytics-head::before{
+  content:""!important;position:absolute!important;
+  left:0!important;top:0!important;bottom:17px!important;
+  width:4px!important;background:#f13c5f!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-efsrt-charts-first .mg-premium-analytics-head span{
+  color:#ce2c50!important;font-weight:900!important;
+  letter-spacing:.12em!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-efsrt-charts-first .mg-premium-analytics-head h2{
+  color:#132235!important;
+  -webkit-text-fill-color:#132235!important;
+  font-size:clamp(25px,2.8vw,37px)!important;
+  font-weight:950!important;
+  line-height:1.12!important;
+  letter-spacing:-.045em!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-efsrt-charts-first .mg-premium-analytics-head p{
+  color:#52647a!important;
+  line-height:1.6!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-efsrt-charts-first .mg-premium-card {
+  border-radius:4px!important;
+  border:1px solid #d9e3ed!important;
+  background:#fff!important;
+  box-shadow:0 7px 18px rgba(12,27,48,.05)!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-efsrt-charts-first .mg-premium-card header{
+  border-bottom:1px solid #dce5ef!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-efsrt-charts-first .mg-premium-card header span{
+  color:#ce3153!important;
+  font-weight:850!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-efsrt-charts-first .mg-revenue-overview strong {
+  color:#1a2637!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio #mgRealRevenueFill stop{
+  stop-color:#f34a70!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-revenue-line{
+  stroke:#ed3b61!important;
+  stroke-width:3.3!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-revenue-dot{
+  fill:#ffe4ec!important;stroke:#eb3156!important;
+  stroke-width:3!important;
+}
+/* Otros módulos: acento de marca sólo en elementos interactivos de alto nivel.
+   No cambiamos la semántica de alerta/error/confirmación. */
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-current-workspace :is(
+  .mg-business-card,.mg-premium-card,.mg-efsrt-panel,
+  .admin-form-card,.admin-list-card,.clients-v3-card,.mg-follow-table-card
+) {
+  border-radius:4px!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio .mg-current-workspace :is(
+  .management-heading,.mg-business-card-head,.mg-efsrt-heading
+) h2{
+  color:#192a3e!important;
+  letter-spacing:-.035em!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio :is(button,input,textarea,select,a):focus-visible{
+  outline:3px solid #e93b5e!important;
+  outline-offset:3px!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio button:disabled{cursor:not-allowed!important}
+@media(max-width:1100px){
+  .admin-shell.admin-home-redesign.mg-admin-studio .mg-efsrt-dashboard .mg-efsrt-kpis{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+  .admin-shell.admin-home-redesign.mg-admin-studio .mg-efsrt-hero{
+    min-height:230px!important;
+  }
+  .admin-shell.admin-home-redesign.mg-admin-studio .mg-first-steps-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+}
+@media(max-width:700px){
+  /* No alterar la disposición móvil original de menú y buscador. */
+  .admin-shell.admin-home-redesign.mg-admin-studio .mg-current-topbar{
+    background:#151f2e!important;
+  }
+  .admin-shell.admin-home-redesign.mg-admin-studio .mg-efsrt-dashboard .mg-efsrt-hero{
+    min-height:0!important;
+    padding:25px 18px!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    background:
+      linear-gradient(95deg,rgba(4,9,17,.97),rgba(10,17,27,.80)),
+      url('/assets/mallqui/mallqui-referencia-gym-equipos-4k.webp') center/cover no-repeat!important;
+  }
+  .admin-shell.admin-home-redesign.mg-admin-studio .mg-efsrt-hero h2{
+    font-size:clamp(32px,8.9vw,44px)!important;
+  }
+  .admin-shell.admin-home-redesign.mg-admin-studio .mg-admin-hero-ctas{
+    flex-direction:column!important;align-items:stretch!important;
+  }
+  .admin-shell.admin-home-redesign.mg-admin-studio .mg-admin-hero-ctas button{
+    width:100%!important;min-height:48px!important;
+  }
+  .admin-shell.admin-home-redesign.mg-admin-studio .mg-efsrt-hero .mg-efsrt-hero-aside{
+    max-width:100%!important;width:100%!important;
+    min-height:0!important;
+  }
+  .admin-shell.admin-home-redesign.mg-admin-studio .mg-efsrt-dashboard .mg-first-steps.mg-home-shortcuts{
+    padding:18px 14px!important;
+  }
+  .admin-shell.admin-home-redesign.mg-admin-studio .mg-first-steps-heading{
+    align-items:flex-start!important;
+    flex-direction:column!important;
+    gap:5px!important;
+  }
+  .admin-shell.admin-home-redesign.mg-admin-studio .mg-first-steps-grid{
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  .admin-shell.admin-home-redesign.mg-admin-studio .mg-home-shortcuts .mg-first-steps-grid>button.mg-first-step{
+    min-height:181px!important;
+  }
+  .admin-shell.admin-home-redesign.mg-admin-studio .mg-efsrt-dashboard .mg-efsrt-kpis{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:9px!important;
+  }
+  .admin-shell.admin-home-redesign.mg-admin-studio .mg-efsrt-dashboard .mg-efsrt-kpis>article{
+    min-height:130px!important;
+    padding:14px!important;
+  }
+  .admin-shell.admin-home-redesign.mg-admin-studio .mg-efsrt-kpis>article>strong{
+    font-size:clamp(24px,7vw,34px)!important;
+  }
+  .admin-shell.admin-home-redesign.mg-admin-studio .mg-efsrt-kpis>article:nth-child(4)>strong{
+    font-size:clamp(21px,5.2vw,29px)!important;
+  }
+  .admin-shell.admin-home-redesign.mg-admin-studio .mg-efsrt-charts-first .mg-premium-analytics{
+    padding:15px!important;
+  }
+}
+@media(max-width:390px){
+  .admin-shell.admin-home-redesign.mg-admin-studio .mg-efsrt-dashboard .mg-efsrt-kpis{
+    grid-template-columns:1fr!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .admin-shell.admin-home-redesign.mg-admin-studio .mg-home-shortcuts .mg-first-step,
+  .admin-shell.admin-home-redesign.mg-admin-studio .mg-home-shortcuts .mg-first-step::before,
+  .admin-shell.admin-home-redesign.mg-admin-studio .mg-admin-hero-ctas button{
+    transition:none!important;
+    transform:none!important;
+  }
+}
