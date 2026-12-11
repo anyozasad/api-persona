@@ -203,3 +203,58 @@
     transition:none!important;transform:none!important;
   }
 }
+
+
+/* Prioridad frente a hojas antiguas que repetían .trainer-page cinco veces.
+   Permite ver el rojo de marca también en el botón principal y accesos. */
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+:is(.trainer-hero-primary,.trainer-primary.trainer-form-submit,.trainer-new-routine){
+  background:linear-gradient(110deg,#ff3d60,#e22e4f)!important;
+  background-image:linear-gradient(110deg,#ff3d60,#e22e4f)!important;
+  color:#fff!important;
+  border:1px solid #ff8298!important;
+  box-shadow:0 7px 21px rgba(146,20,56,.16)!important;
+  border-radius:4px!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+:is(.trainer-hero-primary,.trainer-primary.trainer-form-submit,.trainer-new-routine):hover:not(:disabled){
+  background:#ff5572!important;background-image:none!important;
+  border-color:#ff9cae!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-hero-primary :is(span,svg){
+  color:#fff!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-friendly-shortcuts-grid>button {
+  background:linear-gradient(145deg,#273442,#1c2734)!important;
+  background-image:linear-gradient(145deg,#273442,#1c2734)!important;
+  border:1px solid #556477!important;
+  border-left:3px solid #ff4d6d!important;
+  border-radius:4px!important;
+  box-shadow:0 7px 19px rgba(0,0,0,.12)!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-friendly-shortcuts-grid>button:hover:not(:disabled){
+  background:#303f50!important;border-color:#da6880!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-kpis>article {
+  background:#f9fbfe!important;background-image:none!important;
+  border:1px solid #cbd5e0!important;border-top:3px solid #f34b6b!important;
+  border-radius:4px!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-kpis>article .trainer-kpi-symbol,
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-kpis>article .trainer-kpi-symbol svg{
+  color:#c83152!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-topbar h1{
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-topbar :is(p,.trainer-eyebrow,.trainer-last-sync){
+  color:#cbd5e2!important;-webkit-text-fill-color:#cbd5e2!important;
+}
