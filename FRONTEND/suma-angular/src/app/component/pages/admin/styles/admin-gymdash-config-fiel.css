@@ -941,3 +941,26 @@
 .gd-advanced-figma {
   overflow:visible!important;
 }
+
+
+/* Corrección de corte inferior (capturas 14:25).
+   El panel tenía padding-bottom:0 en la zona desplazable y la última
+   tarjeta quedaba pegada a la barra inferior. Reserva área de scroll
+   real para que aparezcan los cuatro campos y el borde final de la
+   Zona de Peligro al llegar al final de la página. */
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary:has(.gd-figma-config)
+>main.mg-current-content>.mg-current-workspace {
+  padding-bottom:56px!important;
+  scroll-padding-bottom:56px!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary
+.gd-figma-config {
+  padding-bottom:0!important;
+  overflow:visible!important;
+}
+@media (max-width:900px) {
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary:has(.gd-figma-config)
+  >main.mg-current-content>.mg-current-workspace {
+    padding-bottom:68px!important;
+  }
+}
