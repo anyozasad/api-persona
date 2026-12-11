@@ -231,7 +231,7 @@ import { AdminApiService } from './admin-api.service';
 
           <!-- La referencia Figma contiene datos ficticios. Estas vistas previas son solo visuales;
                no generan notificaciones, no cambian contadores ni simulan registros reales. -->
-          <div class="gd-notif-list" *ngIf="!notificacionesFiltradas.length && filtroEstado==='programadas' && programadasConsultadas && !busquedaNotificacion && !tipoFiltro">
+          <div class="gd-notif-list" *ngIf="filtroEstado==='programadas' && !notificacionesFiltradas.length && programadasConsultadas && !busquedaNotificacion && !tipoFiltro">
             <p class="gd-notif-preview-note">Vista previa del diseño · No hay avisos programados reales</p>
             <article class="gd-notif-entry gd-notif-simple gd-notif-preview">
               <div class="gd-notif-entry-head"><div class="gd-notif-entry-titles"><h3>Mantenimiento Programado</h3></div></div>
@@ -240,7 +240,7 @@ import { AdminApiService } from './admin-api.service';
             </article>
           </div>
 
-          <div class="gd-notif-list gd-notif-sent-list" *ngIf="!notificacionesFiltradas.length && filtroEstado==='enviadas' && notificacionesConsultadas && !busquedaNotificacion && !tipoFiltro">
+          <div class="gd-notif-list gd-notif-sent-list" *ngIf="filtroEstado==='enviadas' && !notificacionesFiltradas.length && notificacionesConsultadas && !busquedaNotificacion && !tipoFiltro">
             <p class="gd-notif-preview-note">Vista previa del diseño · Estos ejemplos no han sido enviados</p>
             <article class="gd-notif-entry gd-notif-simple gd-notif-preview">
               <div class="gd-notif-entry-head"><h3>Recordatorio de Clase</h3></div>
@@ -825,7 +825,7 @@ export class AdminComunicacionComponent implements OnInit, OnChanges, OnDestroy 
   }
 
   get programadasPendientes(): number {
-    return this.programadas.filter(p => p.estado === 'Pendiente').length;
+    return this.programadas.filter(p => p && p.estado === 'Pendiente').length;
   }
 
   cargarProgramadas(): void {
@@ -917,6 +917,7 @@ export class AdminComunicacionComponent implements OnInit, OnChanges, OnDestroy 
   get notificacionesAgrupadas(): any[] {
     const mapa = new Map<string, any>();
     for (const n of this.notificaciones) {
+      if (!n || typeof n !== 'object') continue;
       const fechaMinuto = String(n.fecha || n.created_at || '').slice(0, 16);
       const clave = [n.titulo, n.mensaje, n.tipo, fechaMinuto].map(v => String(v || '')).join('::');
       const actual = mapa.get(clave);
@@ -934,11 +935,11 @@ export class AdminComunicacionComponent implements OnInit, OnChanges, OnDestroy 
 
   get notificacionesFiltradas(): any[] {
     let datos: any[] = this.filtroEstado === 'programadas'
-      ? this.programadas.filter(p => p.estado === 'Pendiente').map(p => ({...p, esProgramada: true}))
+      ? this.programadas.filter(p => p && p.estado === 'Pendiente').map(p => ({...p, esProgramada: true}))
       : this.filtroEstado === 'borradores'
         ? this.borradores.map(b => ({ ...b, esBorrador: true }))
         : this.filtroEstado === 'todas'
-          ? [...this.programadas.filter(p => p.estado === 'Pendiente').map(p => ({ ...p, esProgramada: true })), ...this.borradores.map(b => ({ ...b, esBorrador: true })), ...this.notificacionesAgrupadas]
+          ? [...this.programadas.filter(p => p && p.estado === 'Pendiente').map(p => ({ ...p, esProgramada: true })), ...this.borradores.map(b => ({ ...b, esBorrador: true })), ...this.notificacionesAgrupadas]
           : this.notificacionesAgrupadas;
     if (this.tipoFiltro) datos = datos.filter(n => n.tipo === this.tipoFiltro);
     const texto = this.busquedaNotificacion.trim().toLocaleLowerCase('es-PE');
