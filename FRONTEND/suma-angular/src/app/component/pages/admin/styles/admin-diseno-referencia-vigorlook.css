@@ -58,8 +58,8 @@
   color:#e6ebe3!important;
   -webkit-text-fill-color:#e6ebe3!important;
   box-shadow:none!important;
-  font-size:14px!important;
-  font-weight:600!important;
+  font-size:16px!important;
+  font-weight:650!important;
   letter-spacing:0!important;
   transition:background-color .15s ease,color .15s ease!important;
 }
@@ -765,4 +765,16 @@
 @media(prefers-reduced-motion:reduce){
   .admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
   .mg-current-workspace button{transition:none!important;transform:none!important;}
+}
+
+/* Mejorar legibilidad real en navegación; test Playwright 1440×900. */
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-sidebar nav.mg-focus-sidebar>button.mg-focus-nav-button {
+  font-size:16px!important;
+  line-height:1.38!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-sidebar nav.mg-focus-sidebar>button.mg-focus-nav-button>span:last-child {
+  font-size:16px!important;
+  font-weight:650!important;
 }
