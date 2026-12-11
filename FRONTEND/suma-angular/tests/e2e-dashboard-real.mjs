@@ -1037,10 +1037,9 @@ try {
     await page.goto(base+'/admin',{waitUntil:'domcontentloaded'});
     const inicio=page.locator('.mg-efsrt-dashboard');
     await inicio.waitFor({timeout:15000});
-    await page.waitForFunction(()=>{
-      const conexion=document.querySelector('.mg-efsrt-connection');
-      return Boolean(conexion && !conexion.textContent?.includes('Comprobando conexión'));
-    },null,{timeout:25000});
+    // GymDash consulta indicadores sin la antigua banda "Comprobando conexión".
+    // Su existencia y el estado de cada dato se comprueban por las tarjetas reales.
+    await inicio.locator('.mg-efsrt-kpis article').first().waitFor({state:'visible',timeout:25000});
     assert.equal(await inicio.locator('.mg-efsrt-actions>button').count(),0,
       'El inicio no debe duplicar los accesos del menú lateral.');
     assert.equal(await inicio.locator('.mg-efsrt-kpis article').count(),4,
