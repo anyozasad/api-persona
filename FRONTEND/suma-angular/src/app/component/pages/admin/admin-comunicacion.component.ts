@@ -645,7 +645,7 @@ export class AdminComunicacionComponent implements OnInit, OnChanges, OnDestroy 
       ? '¿Eliminar los ' + ids.length + ' avisos enviados a los socios de este grupo? Dejarán de aparecer en sus cuentas.'
       : '¿Eliminar esta notificación del historial? También dejará de mostrarse al socio.';
     if (!confirm(aviso)) return;
-    forkJoin(ids.map(id => this.api.eliminarNotificacionCliente(id))).subscribe({
+    forkJoin(ids.map((id: number) => this.api.eliminarNotificacionCliente(id))).subscribe({
       next: () => {
         this.menuNotificacionId = null;
         this.mostrarToast(ids.length === 1 ? 'Notificación eliminada.' : 'Notificaciones del grupo eliminadas.');
