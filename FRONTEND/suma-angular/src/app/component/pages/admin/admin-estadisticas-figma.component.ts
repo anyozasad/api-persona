@@ -133,6 +133,8 @@ export class AdminEstadisticasFigmaComponent implements OnInit {
     return this.sectorActivo === null ? null : (this.sectores[this.sectorActivo] || null);
   }
 
+  porIndice(indice: number, _item: unknown): number { return indice; }
+
   seleccionarBarra(i: number | null): void { this.barraActiva = i; }
   alternarBarra(i: number): void { this.barraActiva = this.barraActiva === i ? null : i; }
   seleccionarSector(i: number | null): void { this.sectorActivo = i; }
