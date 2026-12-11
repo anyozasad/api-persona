@@ -1044,6 +1044,140 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
         [modulo]="seccion">
       </app-admin-gym-suite>
 
+
+      <section *ngIf="seccion==='ejercicios-gymdash'" class="gd-fitness-screen gd-exercises-page"
+               aria-label="Biblioteca de ejercicios reales">
+        <div class="gd-fitness-heading">
+          <div><h2>Biblioteca de Ejercicios</h2>
+          <p>Ejercicios registrados en las rutinas de Mallqui Gym. Cada cambio se guarda en el sistema real.</p></div>
+        </div>
+        <div class="gd-fitness-kpis">
+          <article><small>Total Ejercicios</small><strong>{{gdEjercicios.length}}</strong></article>
+          <article><small>Rutinas registradas</small><strong>{{rutinas.length}}</strong></article>
+          <article><small>Con equipo definido</small><strong>{{gdEjerciciosConEquipo}}</strong></article>
+          <article><small>Tipos distintos</small><strong>{{gdTiposEjercicios}}</strong></article>
+        </div>
+        <div class="gd-fitness-actions">
+          <label class="gd-fitness-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg>
+            <input type="search" [(ngModel)]="gdEjerciciosBusqueda"
+               placeholder="Buscar por nombre, categoría o rutina..." aria-label="Buscar ejercicios">
+          </label>
+          <button type="button" class="gd-fitness-new" (click)="gdNuevoEjercicio()">＋ Nuevo Ejercicio</button>
+        </div>
+        <form class="gd-fitness-form" *ngIf="gdEjercicioFormularioAbierto" (ngSubmit)="gdGuardarEjercicio()"
+              aria-label="Formulario del ejercicio">
+          <header><h3>{{gdEjercicioEditandoId?'Editar ejercicio':'Nuevo Ejercicio'}}</h3>
+            <button type="button" (click)="gdEjercicioFormularioAbierto=false">× Cerrar</button>
+          </header>
+          <div class="gd-fitness-fields">
+            <label>Rutina a la que pertenece
+              <select name="gdexrutina" required [(ngModel)]="gdEjercicioForm.id_rutina">
+                <option [ngValue]="0">Seleccionar rutina</option>
+                <option *ngFor="let r of rutinas" [ngValue]="r.id_rutina">{{r.nombre_rutina}} · {{nombreCliente(r.cliente)}}</option>
+              </select>
+            </label>
+            <label>Nombre del ejercicio<input name="gdexnombre" required maxlength="150" [(ngModel)]="gdEjercicioForm.ejercicio"></label>
+            <label>Series<input type="number" min="1" max="20" name="gdexseries" required [(ngModel)]="gdEjercicioForm.series"></label>
+            <label>Repeticiones<input type="number" min="1" max="200" name="gdexreps" required [(ngModel)]="gdEjercicioForm.repeticiones"></label>
+            <label>Descanso (segundos)<input type="number" min="0" max="3600" name="gdexdescanso" [(ngModel)]="gdEjercicioForm.descanso_segundos"></label>
+            <label>Equipo (opcional)<input name="gdexequipo" maxlength="120" [(ngModel)]="gdEjercicioForm.equipo"></label>
+            <label>Zona corporal (opcional)<input name="gdexzona" maxlength="30" [(ngModel)]="gdEjercicioForm.zona"></label>
+            <label>Observaciones<input name="gdexobs" maxlength="500" [(ngModel)]="gdEjercicioForm.observaciones"></label>
+          </div>
+          <footer><button type="button" (click)="gdEjercicioFormularioAbierto=false">Cancelar</button>
+            <button type="submit" class="gd-fitness-new" [disabled]="gdEjercicioGuardando">{{gdEjercicioGuardando?'Guardando…':'Guardar Ejercicio'}}</button></footer>
+        </form>
+        <div class="gd-fitness-grid">
+          <article class="gd-fitness-card" *ngFor="let e of gdEjerciciosVisibles">
+            <header>
+              <div><h3>{{e.ejercicio}}</h3><small>{{e.nombre_rutina}}</small></div>
+              <button type="button" class="gd-fitness-more" [attr.aria-label]="'Opciones del ejercicio '+e.ejercicio"
+                [attr.aria-expanded]="gdEjercicioMenuId===e.id_detalle_rutina"
+                (click)="gdEjercicioMenuId=gdEjercicioMenuId===e.id_detalle_rutina?null:e.id_detalle_rutina">⋯</button>
+            </header>
+            <div class="gd-fitness-tags"><span>{{e.zona || 'Entrenamiento'}}</span><span>{{e.estado_rutina || 'Rutina'}}</span></div>
+            <p>{{e.observaciones || 'Ejercicio de '+e.nombre_socio}}</p>
+            <div class="gd-fitness-meta"><span>{{e.series}} series × {{e.repeticiones}} rep.</span><span>{{e.descanso_segundos??0}} s descanso</span></div>
+            <footer><span>{{e.equipo || 'Sin equipo registrado'}}</span>
+              <button type="button" (click)="gdEditarEjercicio(e)">Editar</button>
+            </footer>
+            <div class="gd-fitness-menu" *ngIf="gdEjercicioMenuId===e.id_detalle_rutina">
+              <button type="button" (click)="gdEditarEjercicio(e)">Editar ejercicio</button>
+              <button type="button" (click)="gdEliminarEjercicio(e)">Eliminar de la rutina</button>
+            </div>
+          </article>
+          <div *ngIf="!gdEjerciciosVisibles.length" class="gd-fitness-empty">
+            <h3>No hay ejercicios que mostrar</h3>
+            <p>{{gdEjerciciosBusqueda?'Prueba otra búsqueda.':'Aún no se han guardado ejercicios en las rutinas.'}}</p>
+            <button type="button" (click)="gdEjerciciosBusqueda=''">Ver todos</button>
+          </div>
+        </div>
+      </section>
+
+      <section *ngIf="seccion==='rutinas-gymdash'" class="gd-fitness-screen gd-routines-page"
+               aria-label="Rutinas reales del gimnasio">
+        <div class="gd-fitness-actions">
+          <label class="gd-fitness-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg>
+            <input type="search" [(ngModel)]="gdRutinasBusqueda"
+               placeholder="Buscar rutinas..." aria-label="Buscar rutinas">
+          </label>
+          <button type="button" class="gd-fitness-new" (click)="gdNuevaRutina()">＋ Nueva Rutina</button>
+        </div>
+        <form *ngIf="gdRutinaFormularioAbierto" class="gd-fitness-form" (ngSubmit)="gdGuardarRutina()"
+              aria-label="Asignar borrador de rutina">
+          <header><h3>Nueva Rutina</h3><button type="button" (click)="gdRutinaFormularioAbierto=false">× Cerrar</button></header>
+          <p>El administrador registra el borrador y lo asigna; el entrenador agrega ejercicios y publica la rutina.</p>
+          <div class="gd-fitness-fields">
+            <label>Socio
+              <select name="gdrsocio" required [(ngModel)]="gdRutinaForm.id_cliente">
+                <option [ngValue]="0">Seleccionar socio</option>
+                <option *ngFor="let c of clientes" [ngValue]="c.id_cliente">{{nombreCliente(c)}}</option>
+              </select>
+            </label>
+            <label>Entrenador
+              <select name="gdrentrenador" required [(ngModel)]="gdRutinaForm.id_entrenador">
+                <option [ngValue]="0">Seleccionar entrenador</option>
+                <option *ngFor="let e of entrenadores" [ngValue]="e.id_entrenador">{{nombreEntrenador(e)}}</option>
+              </select>
+            </label>
+            <label>Nombre de rutina<input name="gdrnombre" required maxlength="150" [(ngModel)]="gdRutinaForm.nombre_rutina"></label>
+            <label>Objetivo<input name="gdrobjetivo" maxlength="150" [(ngModel)]="gdRutinaForm.objetivo"></label>
+            <label>Fecha de inicio<input type="date" name="gdrfecha" required [(ngModel)]="gdRutinaForm.fecha_inicio"></label>
+          </div>
+          <footer><button type="button" (click)="gdRutinaFormularioAbierto=false">Cancelar</button>
+            <button type="submit" class="gd-fitness-new" [disabled]="gdRutinaGuardando">{{gdRutinaGuardando?'Guardando…':'Guardar borrador'}}</button></footer>
+        </form>
+        <div class="gd-fitness-grid">
+          <article class="gd-fitness-card" *ngFor="let r of gdRutinasVisibles">
+            <header><div><h3>{{r.nombre_rutina}}</h3><small>{{nombreCliente(r.cliente)}} · {{r.entrenador?.nombres || 'Entrenador asignado'}}</small></div>
+              <button type="button" class="gd-fitness-more" [attr.aria-label]="'Opciones de rutina '+r.nombre_rutina"
+                [attr.aria-expanded]="gdRutinaMenuId===r.id_rutina"
+                (click)="gdRutinaMenuId=gdRutinaMenuId===r.id_rutina?null:r.id_rutina">⋯</button></header>
+            <div class="gd-fitness-tags"><span>{{r.estado || 'Borrador'}}</span><span>{{r.objetivo || 'Entrenamiento'}}</span></div>
+            <p>{{r.descripcion || 'Rutina asignada al socio para seguimiento del entrenador.'}}</p>
+            <div class="gd-fitness-meta"><span>{{r.detalles?.length || 0}} ejercicios</span><span>{{fechaCortaLegible(r.fecha_inicio)}}</span></div>
+            <footer><span>{{r.estado==='Activo'?'Visible para el socio':'Pendiente de activación'}}</span>
+              <button type="button" (click)="gdAbrirEjerciciosRutina(r)">Ver ejercicios</button></footer>
+            <div class="gd-fitness-menu" *ngIf="gdRutinaMenuId===r.id_rutina">
+              <button type="button" (click)="gdAbrirEjerciciosRutina(r)">Ver ejercicios de esta rutina</button>
+              <button type="button" (click)="gdRutinaMenuId=null;cambiarSegcion('seguimiento')">Seguimiento del socio</button>
+            </div>
+          </article>
+          <div *ngIf="!gdRutinasVisibles.length" class="gd-fitness-empty">
+            <h3>No encontramos rutinas</h3><p>Prueba otro nombre o registra un borrador.</p>
+            <button type="button" (click)="gdRutinasBusqueda=''">Ver todas</button>
+          </div>
+        </div>
+        <div class="gd-fitness-kpis">
+          <article><small>Activas</small><strong>{{gdRutinasActivas}}</strong></article>
+          <article><small>Borradores</small><strong>{{gdRutinasBorradores}}</strong></article>
+          <article><small>Finalizadas</small><strong>{{gdRutinasFinalizadas}}</strong></article>
+          <article><small>Total de rutinas</small><strong>{{rutinas.length}}</strong></article>
+        </div>
+      </section>
+
       <ng-container *ngIf="seccion==='clientes'">
         <section class="clients-v3-shell" *ngIf="!clienteFormularioAbierto">
           <article class="clients-v3-card gd-members-directory">
