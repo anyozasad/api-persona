@@ -5359,6 +5359,128 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   clientesFiltrosAbiertos = false;
   clienteMenuAbiertoId: number | null = null;
 
+
+  /** Catálogo GymDash derivado exclusivamente de los ejercicios guardados en MySQL. */
+  gdEjerciciosBusqueda='';
+  gdRutinasBusqueda='';
+  gdEjercicioMenuId:number|null=null;
+  gdRutinaMenuId:number|null=null;
+  gdEjercicioFormularioAbierto=false;
+  gdEjercicioEditandoId=0;
+  gdEjercicioGuardando=false;
+  gdEjercicioForm:any=this.gdEjercicioVacio();
+  gdRutinaFormularioAbierto=false;
+  gdRutinaGuardando=false;
+  gdRutinaForm:any=this.gdRutinaVacia();
+
+  private gdEjercicioVacio():any {
+    return {id_rutina:0,ejercicio:'',series:3,repeticiones:12,
+      descanso_segundos:60,peso_recomendado:null,observaciones:'',zona:'',equipo:''};
+  }
+  private gdRutinaVacia():any {
+    return {id_cliente:0,id_entrenador:0,nombre_rutina:'',objetivo:'',
+      descripcion:'',fecha_inicio:this.fechaLocalHoy(),estado:'Inactivo'};
+  }
+  get gdEjercicios():any[] {
+    return (this.rutinas||[]).flatMap((r:any)=>
+      (Array.isArray(r?.detalles)?r.detalles:[]).map((d:any)=>({
+        ...d, id_rutina:Number(r.id_rutina),nombre_rutina:String(r.nombre_rutina||''),
+        nombre_socio:this.nombreCliente(r.cliente),estado_rutina:String(r.estado||'')
+      })));
+  }
+  get gdEjerciciosVisibles():any[] {
+    const q=this.gdEjerciciosBusqueda.trim().toLocaleLowerCase('es');
+    return this.gdEjercicios.filter(e=>!q ||
+      [e.ejercicio,e.nombre_rutina,e.zona,e.equipo,e.observaciones,e.nombre_socio]
+        .map(v=>String(v||'')).join(' ').toLocaleLowerCase('es').includes(q));
+  }
+  get gdRutinasVisibles():any[] {
+    const q=this.gdRutinasBusqueda.trim().toLocaleLowerCase('es');
+    return this.rutinas.filter((r:any)=>!q ||
+      [r.nombre_rutina,r.objetivo,r.estado,this.nombreCliente(r.cliente),
+        r.entrenador?.nombres,r.entrenador?.apellidos].map(v=>String(v||''))
+       .join(' ').toLocaleLowerCase('es').includes(q));
+  }
+  gdNuevoEjercicio():void {
+    this.gdEjercicioEditandoId=0;
+    this.gdEjercicioForm=this.gdEjercicioVacio();
+    this.gdEjercicioFormularioAbierto=true;
+    this.gdEjercicioMenuId=null;
+  }
+  gdEditarEjercicio(e:any):void {
+    this.gdEjercicioEditandoId=Number(e.id_detalle_rutina||0);
+    this.gdEjercicioForm={id_rutina:Number(e.id_rutina),
+      ejercicio:String(e.ejercicio||''),series:Number(e.series||3),
+      repeticiones:Number(e.repeticiones||12),
+      descanso_segundos:e.descanso_segundos??60,peso_recomendado:e.peso_recomendado,
+      observaciones:e.observaciones||'',zona:e.zona||'',equipo:e.equipo||''};
+    this.gdEjercicioFormularioAbierto=true;
+    this.gdEjercicioMenuId=null;
+  }
+  gdGuardarEjercicio():void {
+    if(this.gdEjercicioGuardando)return;
+    const d={...this.gdEjercicioForm,id_rutina:Number(this.gdEjercicioForm.id_rutina),
+      ejercicio:String(this.gdEjercicioForm.ejercicio||'').trim(),
+      series:Number(this.gdEjercicioForm.series),
+      repeticiones:Number(this.gdEjercicioForm.repeticiones)};
+    if(!this.rutinas.some((r:any)=>Number(r.id_rutina)===d.id_rutina)
+       ||!d.ejercicio||!(d.series>=1&&d.series<=20)
+       ||!(d.repeticiones>=1&&d.repeticiones<=200)){
+      this.error='Selecciona una rutina y completa ejercicio, series y repeticiones válidas.';
+      return;
+    }
+    this.gdEjercicioGuardando=true;
+    const req=this.gdEjercicioEditandoId
+      ?this.api.actualizarDetalleRutina(this.gdEjercicioEditandoId,d)
+      :this.api.crearDetalleRutina(d);
+    req.subscribe({next:()=>{
+      this.gdEjercicioGuardando=false;
+      this.gdEjercicioFormularioAbierto=false;
+      this.gdEjercicioEditandoId=0;
+      this.cargarRutinas();
+      this.ok('Ejercicio guardado correctamente.');
+    },error:(e:any)=>{
+      this.gdEjercicioGuardando=false;this.mostrarError(e);
+    }});
+  }
+  gdEliminarEjercicio(e:any):void {
+    const id=Number(e.id_detalle_rutina||0);
+    if(!id||!confirm('¿Eliminar este ejercicio de la rutina?'))return;
+    this.api.eliminarDetalleRutina(id).subscribe({
+      next:()=>{this.gdEjercicioMenuId=null;this.cargarRutinas();this.ok('Ejercicio eliminado.');},
+      error:(err:any)=>this.mostrarError(err)
+    });
+  }
+  gdAbrirEjerciciosRutina(r:any):void {
+    this.gdEjerciciosBusqueda=String(r.nombre_rutina||'');
+    this.gdRutinaMenuId=null;
+    this.cambiarSegcion('ejercicios-gymdash');
+  }
+  gdNuevaRutina():void {
+    this.gdRutinaForm=this.gdRutinaVacia();
+    this.gdRutinaFormularioAbierto=true;this.gdRutinaMenuId=null;
+    this.cargarClientes();this.cargarEntrenadores();
+  }
+  gdGuardarRutina():void {
+    if(this.gdRutinaGuardando)return;
+    const d={...this.gdRutinaForm,
+      id_cliente:Number(this.gdRutinaForm.id_cliente),
+      id_entrenador:Number(this.gdRutinaForm.id_entrenador),
+      nombre_rutina:String(this.gdRutinaForm.nombre_rutina||'').trim(),
+      estado:'Inactivo'};
+    if(!this.clientes.some((c:any)=>Number(c.id_cliente)===d.id_cliente)||
+       !this.entrenadores.some((e:any)=>Number(e.id_entrenador)===d.id_entrenador)||
+       !d.nombre_rutina){
+      this.error='Selecciona un socio, un entrenador y un nombre de rutina.';
+      return;
+    }
+    this.gdRutinaGuardando=true;
+    this.api.crearRutina(d).subscribe({next:()=>{
+      this.gdRutinaGuardando=false;this.gdRutinaFormularioAbierto=false;
+      this.cargarRutinas();this.ok('Borrador asignado. El entrenador añadirá los ejercicios y lo activará.');
+    },error:(err:any)=>{this.gdRutinaGuardando=false;this.mostrarError(err);}});
+  }
+
   get clientesFiltrados(): any[] {
     const q=this.clientesBusqueda.trim().toLowerCase();
     return this.clientes.filter((c:any)=>{
@@ -6212,6 +6334,14 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       case 'asistencias':
         this.cargarAsistencias();
         this.cargarClientes();
+        break;
+      case 'ejercicios-gymdash':
+        this.cargarRutinas();
+        break;
+      case 'rutinas-gymdash':
+        this.cargarRutinas();
+        this.cargarClientes();
+        this.cargarEntrenadores();
         break;
       case 'rutinas':
         this.cargarRutinas();
