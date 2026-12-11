@@ -46,9 +46,53 @@ export class AdminEstadisticasFigmaComponent implements OnInit {
   get tieneVariacion(): boolean { return Number(this.dashboard?.ingresos?.mes_anterior || 0) > 0; }
   get crecimiento(): Punto[] { return Array.isArray(this.estadisticas?.crecimiento_mensual) ? this.estadisticas!.crecimiento_mensual : []; }
   get crecimientoConDatos(): boolean { return this.crecimiento.some(x => Number(x.total) > 0); }
-  get maxCrecimiento(): number { return Math.max(1,...this.crecimiento.map(x => Number(x.total) || 0)); }
-  get ticksCrecimiento(): number[] { return [1,.75,.5,.25,0].map(x => Math.ceil(this.maxCrecimiento*x)); }
-  alturaBarra(total: number): number { return Math.min(87,Math.max(0,(Number(total)||0)/this.maxCrecimiento*87)); }
+  get maxCrecimiento(): number { return Math.max(0,...this.crecimiento.map(x => Number(x.total) || 0)); }
+
+  // El eje se divide en cuatro intervalos legibles, sin etiquetas repetidas
+  // como 3, 3, 2, 1, 0 cuando la muestra es pequeña.
+  private pasoEscala(maximo: number): number {
+    const buscado = Math.max(1, maximo / 4);
+    const magnitud = Math.pow(10, Math.floor(Math.log10(buscado)));
+    const proporcion = buscado / magnitud;
+    const factor = proporcion <= 1 ? 1 : proporcion <= 2 ? 2 : proporcion <= 5 ? 5 : 10;
+    return factor * magnitud;
+  }
+
+  get escalaCrecimiento(): number { return this.pasoEscala(this.maxCrecimiento) * 4; }
+  get ticksCrecimiento(): number[] {
+    const paso = this.pasoEscala(this.maxCrecimiento);
+    return [4, 3, 2, 1, 0].map(n => n * paso);
+  }
+
+  etiquetaMes(mes?: string): string {
+    // Compatible con abreviaturas y textos antiguos, sin mostrar meses largos
+    // ni repetir el nombre dentro de una misma etiqueta.
+    const valor = String(mes || '').normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+    const etiquetas: [string, string][] = [
+      ['ene', 'Ene'], ['feb', 'Feb'], ['mar', 'Mar'], ['abr', 'Abr'],
+      ['may', 'May'], ['jun', 'Jun'], ['jul', 'Jul'], ['ago', 'Ago'],
+      ['sep', 'Sep'], ['set', 'Sep'], ['oct', 'Oct'], ['nov', 'Nov'],
+      ['dic', 'Dic']
+    ];
+    const entrada = etiquetas.find(([clave]) => valor.startsWith(clave));
+    return entrada ? entrada[1] : (valor.slice(0, 3) || '—');
+  }
+
+  get barrasCrecimiento(): { x:number; y:number; altura:number; mes:string; total:number }[] {
+    const limite = this.escalaCrecimiento;
+    return this.crecimiento.slice(0, 6).map((p, i) => {
+      const total = Math.max(0, Number(p.total) || 0);
+      const altura = Math.min(240, 240 * total / limite);
+      return {
+        x: 86 + i * 86,
+        y: 278 - altura,
+        altura,
+        mes: this.etiquetaMes(p.mes),
+        total
+      };
+    });
+  }
   get sectores(): Sector[] {
     const datos = this.estadisticas?.distribucion_membresias;
     if (!Array.isArray(datos)) return [];
@@ -71,9 +115,12 @@ export class AdminEstadisticasFigmaComponent implements OnInit {
     return this.sectores.length ? this.sectores.map(s=>s.nombre+': '+s.total).join(', ') : 'Sin membresías vigentes';
   }
   get actividad(): Punto[] { return Array.isArray(this.estadisticas?.actividad_horas) ? this.estadisticas!.actividad_horas : []; }
-  get maxHora(): number { return Math.max(1,...this.actividad.map(x=>Number(x.total)||0)); }
+  get maxHora(): number {
+    const pico = Math.max(0, ...this.actividad.map(x => Number(x.total) || 0));
+    return this.pasoEscala(pico) * 4;
+  }
   get actividadConDatos(): boolean { return this.actividad.some(x=>Number(x.total)>0); }
-  tickHora(p: number): number { return Math.ceil(this.maxHora*p); }
+  tickHora(p: number): number { return Math.round(this.maxHora * p); }
   get puntosHoras(): {hora:string;x:number;y:number}[] {
     const a=this.actividad;
     return a.map((p,i)=>({
