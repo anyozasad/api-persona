@@ -240,6 +240,9 @@ try {
       'Nuevo socio y Ver pagos siguen accesibles después de las estadísticas.');
     assert.equal(await page.locator('.mg-first-steps-grid .mg-admin-step-photo').count(),3,
       'Socios, membresías y reservas deben mostrar sus fotos locales.');
+    // Las fotografías están debajo del panel GymDash y usan loading="lazy":
+    // desplazarse hasta la primera tarjeta antes de verificar que se descargó.
+    await page.locator('.mg-first-steps-grid .mg-admin-step-photo').first().scrollIntoViewIfNeeded();
     await page.waitForFunction(()=>{
       const img=document.querySelector('.mg-first-steps-grid .mg-admin-step-photo');
       return Boolean(img && img.complete && img.naturalWidth>0);
