@@ -644,12 +644,24 @@ import {
           </section>
 
           <section class="mg-home-shortcuts" *ngIf="portalCargado" aria-label="Accesos rápidos de mi cuenta">
-            <div class="mg-home-shortcuts-title"><span>ACCESOS RÁPIDOS</span><h2>¿Qué deseas hacer?</h2><p>Elige una opción. Cada pantalla tiene una tarea clara.</p></div>
-            <div class="mg-home-shortcuts-grid">
-              <button type="button" (click)="abrirModulo('rutinas')"><span class="mg-shortcut-icon">🏋</span><b>Mis rutinas</b><small>Consultar o solicitar al entrenador</small><em>→</em></button>
-              <button type="button" (click)="abrirModulo('clases')"><span class="mg-shortcut-icon">▣</span><b>Clases</b><small>Reservar y consultar horarios</small><em>→</em></button>
-              <button type="button" (click)="abrirModulo('pagos')"><span class="mg-shortcut-icon">▤</span><b>Membresía</b><small>Consultar vigencia y pagos</small><em>→</em></button>
-              <button type="button" (click)="abrirModulo('productos')"><span class="mg-shortcut-icon">▧</span><b>Productos</b><small>Pedir suplementos y accesorios</small><em>→</em></button>
+            <div class="mg-home-shortcuts-title"><span>EXPLORA TU ESPACIO</span><h2>Todo tu entrenamiento, en un lugar.</h2><p>Cuatro accesos directos. Elige tu tarea y sabrás exactamente dónde estás.</p></div>
+            <div class="mg-home-shortcuts-grid mg-feature-collection">
+              <button type="button" class="mg-feature-tile mg-feature-routines" (click)="abrirModulo('rutinas')" aria-label="Abrir Mis rutinas: consultar tus ejercicios o solicitar una rutina al entrenador">
+                <img class="mg-feature-photo" src="assets/mallqui/mallqui-referencia-foto-personas-4k.webp" alt="" loading="lazy" decoding="async">
+                <span class="mg-feature-body"><span class="mg-feature-kicker">01 <span aria-hidden="true">/</span> TU ENTRENAMIENTO</span><strong>Mis rutinas</strong><small>Consulta tus ejercicios o solicita una rutina a tu entrenador.</small><span class="mg-feature-cta">Abrir rutinas <i aria-hidden="true">→</i></span></span>
+              </button>
+              <button type="button" class="mg-feature-tile mg-feature-classes" (click)="abrirModulo('clases')" aria-label="Ver Clases: consultar horarios y reservar">
+                <img class="mg-feature-photo" src="assets/mallqui/mallqui-foto-real-cardio-4k.webp" alt="" loading="lazy" decoding="async">
+                <span class="mg-feature-body"><span class="mg-feature-kicker">02 <span aria-hidden="true">/</span> TUS HORARIOS</span><strong>Clases</strong><small>Elige un horario, revisa cupos y reserva tu sesión.</small><span class="mg-feature-cta">Ver horarios <i aria-hidden="true">→</i></span></span>
+              </button>
+              <button type="button" class="mg-feature-tile mg-feature-membership" (click)="abrirModulo('pagos')" aria-label="Abrir Membresía: ver vigencia y pagos">
+                <img class="mg-feature-photo" src="assets/mallqui/mallqui-hero-interior-4k.webp" alt="" loading="lazy" decoding="async">
+                <span class="mg-feature-body"><span class="mg-feature-kicker">03 <span aria-hidden="true">/</span> TU CUENTA</span><strong>Membresía</strong><small>Consulta cuándo vence y revisa tus pagos registrados.</small><span class="mg-feature-cta">Ver membresía <i aria-hidden="true">→</i></span></span>
+              </button>
+              <button type="button" class="mg-feature-tile mg-feature-products" (click)="abrirModulo('productos')" aria-label="Abrir Productos: ver catálogo y realizar pedido">
+                <img class="mg-feature-photo" src="assets/mallqui/mallqui-referencia-gym-equipos-4k.webp" alt="" loading="lazy" decoding="async">
+                <span class="mg-feature-body"><span class="mg-feature-kicker">04 <span aria-hidden="true">/</span> COMPLEMENTOS</span><strong>Productos</strong><small>Explora el catálogo y solicita productos del gimnasio.</small><span class="mg-feature-cta">Ver productos <i aria-hidden="true">→</i></span></span>
+              </button>
             </div>
             <button type="button" class="mg-home-extra-link" (click)="abrirModulo('bienestar')">Ver consejos de bienestar <span aria-hidden="true">→</span></button>
           </section>
