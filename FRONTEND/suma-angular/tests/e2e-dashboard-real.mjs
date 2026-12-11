@@ -177,6 +177,32 @@ try {
     await page.locator('.mg-efsrt-kpis').waitFor({timeout:25000});
     assert.equal(await page.locator('.mg-efsrt-kpis article').count(),4,
       'El inicio debe conservar cuatro indicadores reales.');
+    const gymdash=await page.evaluate(()=>{
+      const sel=s=>document.querySelector(s);
+      const box=s=>sel(s)?.getBoundingClientRect();
+      const metricas=[...document.querySelectorAll('.mg-efsrt-kpis>article')].map(el=>el.getBoundingClientRect());
+      return {
+        sidebar:box('#mallqui-gymdash-reference>aside.mg-current-sidebar')?.width,
+        topbar:box('#mallqui-gymdash-reference>header.mg-current-topbar')?.height,
+        metrics:metricas.map(b=>({x:b.x,y:b.y,height:b.height})),
+        feed:box('.gd-live-feed')?.y,
+        left:box('.gd-activity-card')?.width,
+        right:box('.gd-upcoming-card')?.width,
+      };
+    });
+    if((page.viewportSize()?.width||0)>1000){
+      assert.ok(Math.abs((gymdash.sidebar||0)-275)<5,
+        'El sidebar debe medir 275px como GymDash.');
+      assert.ok(Math.abs((gymdash.topbar||0)-74)<6,
+        'La cabecera debe ser compacta y de 74px.');
+      assert.ok(gymdash.metrics.every(x=>Math.abs(x.height-153)<7),
+        'Los 4 KPI deben tener la misma altura que la referencia.');
+      assert.ok(gymdash.metrics.every(x=>Math.abs(x.y-gymdash.metrics[0].y)<4),
+        'Los 4 indicadores deben compartir la misma fila.');
+      assert.ok(gymdash.left > gymdash.right*1.6,
+        'Actividad Reciente debe ser claramente más ancha que Próximos Eventos.');
+    }
+
     assert.equal(await page.locator('.mg-efsrt-actions button').count(),0,
       'Los accesos rápidos no deben duplicar el menú lateral.');
     assert.equal(await page.locator('.mg-efsrt-work').count(),0,
