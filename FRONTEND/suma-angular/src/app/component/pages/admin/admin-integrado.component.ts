@@ -1249,6 +1249,10 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
                    [attr.aria-label]="'Acciones disponibles para '+nombreCliente(c)">
                 <button type="button" (click)="clienteMenuAbiertoId=null;abrirFichaCliente(c.id_cliente)">Ver ficha del socio</button>
                 <button type="button" (click)="clienteMenuAbiertoId=null;editarCliente(c)">Editar información</button>
+                <button type="button" (click)="clienteMenuAbiertoId=null;abrirMembresiaDeSocio(c)">
+                  {{c.estado==='Activo' ? 'Consultar o renovar membresía' : 'Consultar membresías'}}
+                </button>
+                <button type="button" (click)="clienteMenuAbiertoId=null;abrirReservasDeSocio(c)">Ver reservas del socio</button>
                 <button type="button" *ngIf="c.estado==='Activo'"
                         (click)="clienteMenuAbiertoId=null;desactivarCliente(c.id_cliente)">Desactivar socio</button>
                 <button type="button" *ngIf="c.estado!=='Activo'"
@@ -7135,6 +7139,28 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   }
 
   abrirFichaCliente(id:number){this.clienteFichaId=id;}
+
+  /**
+   * Enlaza cada tarjeta GymDash con los módulos existentes; no inventa
+   * otra ficha, pago o membresía. El paso de comprobación consulta MySQL.
+   */
+  abrirMembresiaDeSocio(c:any): void {
+    const id=Number(c?.id_cliente||0);
+    if(!id) { this.error='No se pudo identificar al socio seleccionado.'; return; }
+    this.clienteMenuAbiertoId=null;
+    this.cambiarSegcion('membresias');
+    this.membresiaForm={...this.membresiaForm,id_cliente:id,id_membresia:0};
+    this.consultarEstadoMembresiaSocio();
+  }
+
+  /** Abre las reservas reales ya existentes y filtra por el ID del socio. */
+  abrirReservasDeSocio(c:any): void {
+    const id=Number(c?.id_cliente||0);
+    if(!id) { this.error='No se pudo identificar al socio seleccionado.'; return; }
+    this.clienteMenuAbiertoId=null;
+    this.cambiarSegcion('reservas');
+    this.reservasBusqueda=String(id);
+  }
 
   editarCliente(c:any){
     this.clienteEditandoId=c.id_cliente;
