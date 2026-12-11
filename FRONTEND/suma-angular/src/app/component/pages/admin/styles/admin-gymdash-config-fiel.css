@@ -943,24 +943,27 @@
 }
 
 
-/* Corrección de corte inferior (capturas 14:25).
-   El panel tenía padding-bottom:0 en la zona desplazable y la última
-   tarjeta quedaba pegada a la barra inferior. Reserva área de scroll
-   real para que aparezcan los cuatro campos y el borde final de la
-   Zona de Peligro al llegar al final de la página. */
-#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary:has(.gd-figma-config)
->main.mg-current-content>.mg-current-workspace {
-  padding-bottom:56px!important;
-  scroll-padding-bottom:56px!important;
+/* La reserva inferior es un elemento REAL del flujo, no padding de un
+   contenedor con múltiples reglas de scroll anteriores. Evita que
+   Horarios de Funcionamiento y Zona de Peligro terminen cortados. */
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary .gd-figma-config
+>.gd-config-bottom-scroll-space {
+  display:block!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  height:72px!important;
+  min-height:72px!important;
+  flex:0 0 72px!important;
+  grid-column:1/-1!important;
+  background:transparent!important;
+  pointer-events:none!important;
+  border:0!important;
+  padding:0!important;
+  margin:0!important;
 }
-#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary
-.gd-figma-config {
-  padding-bottom:0!important;
-  overflow:visible!important;
-}
-@media (max-width:900px) {
-  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary:has(.gd-figma-config)
-  >main.mg-current-content>.mg-current-workspace {
-    padding-bottom:68px!important;
-  }
+@media(max-width:900px){
+ #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary .gd-figma-config
+ >.gd-config-bottom-scroll-space{
+   height:88px!important;min-height:88px!important;flex-basis:88px!important;
+ }
 }

@@ -3143,6 +3143,9 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
             <button type="button" (click)="guardarConfiguracion()" [disabled]="configGuardando || !configDisponible">{{configGuardando ? 'Guardando...' : 'Guardar configuración en MySQL'}}</button>
           </div>
           </ng-container>
+          <!-- Parte real del contenido desplazable: evita que el borde inferior
+               de Horarios y Zona de Peligro quede detrás del límite visible. -->
+          <div class="gd-config-bottom-scroll-space" aria-hidden="true"></div>
         </section>
       </ng-container>
       <ng-container *ngIf="seccion==='opiniones'">
