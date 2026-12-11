@@ -33,7 +33,7 @@
     <header class="trainer-topbar">
       <div>
         <span class="trainer-eyebrow">MALLQUI GYM <span aria-hidden="true">/</span> ENTRENADOR</span>
-        <h1>{{seccion==='resumen' ? 'Mi panel' : seccion==='clientes' ? 'Socios disponibles' : seccion==='rutinas' ? 'Rutinas' : seccion==='clases' ? 'Horarios de clases' : 'Asistencia a clases'}}</h1>
+        <h1>{{seccion==='resumen' ? 'Dashboard' : seccion==='clientes' ? 'Socios disponibles' : seccion==='rutinas' ? 'Rutinas' : seccion==='clases' ? 'Horarios de clases' : 'Asistencia a clases'}}</h1>
         <p>{{nombreEntrenador}} <span aria-hidden="true">·</span> Tú preparas rutinas, explicas ejercicios y registras quién asistió a tus clases.</p>
       </div>
       <div class="trainer-toolbar">
@@ -164,6 +164,50 @@
             <strong>{{resumen?.reservas_hoy ?? '—'}}</strong><small>Reservas correspondientes a hoy</small><span class="trainer-kpi-rule" aria-hidden="true"></span>
           </article>
         </div>
+
+        <section class="trainer-gd-feed" aria-label="Actividad reciente y próximas clases del entrenador">
+          <article class="trainer-gd-card trainer-gd-activity">
+            <header>
+              <div><h2>Actividad reciente</h2><p>Rutinas y planes registrados con tus socios.</p></div>
+              <button type="button" (click)="cambiar('rutinas')">Ver todas →</button>
+            </header>
+            <div class="trainer-gd-items" *ngIf="rutinasSeguimiento.length;else trainerGdSinActividad">
+              <button type="button" class="trainer-gd-activity-row" *ngFor="let rutina of rutinasSeguimiento.slice(0,5)"
+                      (click)="verRutinaDesdeInicio(rutina)">
+                <span class="trainer-gd-dot" [class.terminada]="rutina.estado==='Finalizado'"
+                      [class.borrador]="rutina.estado==='Inactivo'" aria-hidden="true"></span>
+                <span class="trainer-gd-description">
+                  <strong>{{nombreSocioDeRutina(rutina)}}</strong>
+                  <small>{{rutina.nombre_rutina}} · {{rutina.detalles?.length || 0}} ejercicios</small>
+                </span>
+                <span class="trainer-gd-state">{{rutina.estado==='Activo' ? 'Activa' : (rutina.estado==='Finalizado' ? 'Finalizada' : 'Borrador')}}</span>
+              </button>
+            </div>
+            <ng-template #trainerGdSinActividad>
+              <p class="trainer-gd-empty">Todavía no hay rutinas registradas. Utiliza «Preparar rutina» para comenzar.</p>
+            </ng-template>
+            <footer><button type="button" (click)="abrirTrabajoDeRutinas()" [disabled]="gestionRutinasBloqueada">Preparar rutina →</button></footer>
+          </article>
+          <article class="trainer-gd-card trainer-gd-upcoming">
+            <header><div><h2>Próximos eventos</h2><p>Clases asignadas en tu agenda.</p></div>
+              <button type="button" (click)="cambiar('clases')">Ver clases →</button>
+            </header>
+            <div class="trainer-gd-event-list" *ngIf="proximasClases.length;else trainerGdSinClases">
+              <button type="button" class="trainer-gd-event" *ngFor="let clase of proximasClases.slice(0,4)"
+                      (click)="irAsistenciaClase(clase)" [disabled]="erroresModulos.includes('clases') || erroresModulos.includes('reservas')">
+                <span class="trainer-gd-event-date"><strong>{{fechaCorta(clase.fechaProxima)}}</strong></span>
+                <span class="trainer-gd-description">
+                  <strong>{{clase.nombre}}</strong><small>{{horaCorta(clase.hora_inicio)}} – {{horaCorta(clase.hora_fin)}} · {{clase.reservas_activas || 0}} reservas</small>
+                </span>
+                <span class="trainer-gd-event-arrow" aria-hidden="true">›</span>
+              </button>
+            </div>
+            <ng-template #trainerGdSinClases>
+              <p class="trainer-gd-empty">No tienes clases próximas asignadas. Puedes consultar tus horarios registrados.</p>
+            </ng-template>
+            <footer><button type="button" (click)="cambiar('reservas')">Controlar asistencia →</button></footer>
+          </article>
+        </section>
 
         <div class="trainer-workspace-head">
           <div><span>SEGUIMIENTO DEL ENTRENAMIENTO</span><h2>Planes de tus socios</h2></div>
