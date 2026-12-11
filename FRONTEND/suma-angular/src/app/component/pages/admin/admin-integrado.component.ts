@@ -2777,6 +2777,13 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
             <div class="gd-settings-heading">
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>
               <h3>Configuración Avanzada</h3>
+              <button type="button" class="gd-advanced-expand gd-advanced-heading-more"
+                [attr.aria-expanded]="gdMostrarHerramientasAvanzadas"
+                [attr.aria-label]="gdMostrarHerramientasAvanzadas ? 'Ocultar herramientas adicionales' : 'Mostrar herramientas adicionales'"
+                [title]="gdMostrarHerramientasAvanzadas ? 'Ocultar herramientas adicionales' : 'Mostrar herramientas adicionales'"
+                (click)="gdMostrarHerramientasAvanzadas=!gdMostrarHerramientasAvanzadas">
+                <span aria-hidden="true">•••</span>
+              </button>
             </div>
             <div class="gd-advanced-group">
               <h4>Base de Datos</h4>
@@ -2807,11 +2814,6 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
                 <button type="button" disabled title="No se permite borrar todos los datos del gimnasio desde esta pantalla.">Eliminar Todos los Datos</button>
               </div>
             </div>
-            <button type="button" class="gd-advanced-expand"
-              [attr.aria-expanded]="gdMostrarHerramientasAvanzadas"
-              (click)="gdMostrarHerramientasAvanzadas=!gdMostrarHerramientasAvanzadas">
-              {{gdMostrarHerramientasAvanzadas ? 'Ocultar datos y herramientas adicionales' : 'Ver datos y herramientas adicionales'}}
-            </button>
           </article>
           <details *ngIf="gdConfigTab==='avanzado' && gdMostrarHerramientasAvanzadas" class="config-maintenance" aria-label="Mantenimiento de la base de datos">
             <summary class="config-maintenance-summary">

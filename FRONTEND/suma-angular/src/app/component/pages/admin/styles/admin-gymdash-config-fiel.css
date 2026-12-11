@@ -778,3 +778,86 @@
  color:#fff!important;-webkit-text-fill-color:#fff!important;
  font:600 14px/1.3 Inter,"Segoe UI",Arial,sans-serif!important;
 }
+
+
+/* 11/12 · Corrección basada en marcas rojas de comparación con Figma:
+   - Horarios justo debajo del formulario, sin altura/padding sobrante.
+   - Zona de peligro termina la tarjeta; los ajustes se abren desde el
+     control accesible de tres puntos junto a "Configuración Avanzada". */
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary .gd-figma-config
+.config-main-grid{gap:20px!important}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary .gd-figma-config
+.config-main-grid>.config-business{
+  padding:20px 24px 18px!important;
+  margin:0!important;min-height:0!important;height:auto!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary .gd-figma-config
+.config-business .gd-config-main-heading{
+  margin-bottom:19px!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary .gd-figma-config
+.config-business .gd-config-fields{
+  row-gap:12px!important;column-gap:18px!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary .gd-figma-config
+.config-business .gd-config-fields>label{
+  gap:4px!important;line-height:1.35!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary .gd-figma-config
+.config-business .gd-config-fields input{
+  min-height:38px!important;height:38px!important;
+  padding:8px 12px!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary .gd-figma-config
+.config-business .gd-config-fields textarea{
+  min-height:66px!important;height:66px!important;max-height:66px!important;
+  padding:9px 12px!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary .gd-figma-config
+.config-business .gd-config-save-button{
+  margin-top:11px!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary .gd-figma-config
+.config-main-grid>.gd-hours-card{
+  padding:20px 24px!important;
+  margin:0!important;min-height:0!important;height:auto!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary .gd-figma-config
+.gd-hours-card .gd-settings-heading{
+  margin-bottom:17px!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary .gd-figma-config
+.gd-advanced-figma{
+  padding-bottom:20px!important;
+  margin-bottom:0!important;
+  min-height:0!important;height:auto!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary .gd-figma-config
+.gd-advanced-figma .gd-settings-heading{
+  justify-content:flex-start!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary .gd-figma-config
+.gd-advanced-figma .gd-advanced-heading-more{
+  display:inline-grid!important;place-items:center!important;
+  margin:0 0 0 auto!important;padding:0!important;
+  width:32px!important;height:30px!important;min-height:30px!important;
+  border:1px solid #e6e9ef!important;border-radius:7px!important;
+  background:#fff!important;text-decoration:none!important;
+  color:#4b5563!important;box-shadow:none!important;
+  font:700 14px/1 Inter,"Segoe UI",sans-serif!important;
+  cursor:pointer!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary .gd-figma-config
+.gd-advanced-figma .gd-advanced-heading-more[aria-expanded="true"]{
+  background:#f3f4f6!important;color:#111827!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary .gd-figma-config
+.gd-advanced-figma .gd-danger-zone{
+  margin-bottom:0!important;
+}
+@media(max-width:600px){
+ #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary .gd-figma-config
+ .config-main-grid>.config-business,
+ #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary .gd-figma-config
+ .config-main-grid>.gd-hours-card{padding:17px!important}
+}
