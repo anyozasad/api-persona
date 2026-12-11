@@ -125,7 +125,7 @@ import { AdminApiService } from './admin-api.service';
             </header>
             <form class="gd-notif-modal-form" (ngSubmit)="enviarNotificacion()">
               <label>Título
-                <input name="notif_titulo" [(ngModel)]="notificacionForm.titulo" maxlength="150" required placeholder="Título de la notificación" autocomplete="off">
+                <input name="notif_titulo" [(ngModel)]="notificacionForm.titulo" maxlength="150" required autofocus placeholder="Título de la notificación" autocomplete="off">
               </label>
               <label>Mensaje
                 <textarea name="notif_mensaje" [(ngModel)]="notificacionForm.mensaje" required minlength="2" maxlength="2000" placeholder="Escribe tu mensaje aquí..."></textarea>
@@ -412,6 +412,9 @@ import { AdminApiService } from './admin-api.service';
     .gd-notif-send {background:#0c0d20!important;border:1px solid #0c0d20!important;color:#fff!important}
     .gd-notif-draft {background:#fff!important;border:1px solid #e5e5e9!important;color:#20222b!important}
     .gd-notif-modal-actions button:disabled {opacity:.5!important;cursor:not-allowed!important}
+    dialog.gd-notif-modal[open] .gd-notif-modal-form :is(input,textarea,select) {background:#f4f4f6!important;border:1px solid transparent!important;color:#191b24!important;box-shadow:none!important}
+    dialog.gd-notif-modal[open] .gd-notif-modal-form :is(input,textarea,select):focus {border-color:#9ca1ae!important;outline:2px solid #a7abb3!important}
+    dialog.gd-notif-modal[open] button.gd-notif-send:disabled {background:#0c0d20!important;color:#fff!important;opacity:1!important;border-color:#0c0d20!important}
     @media(max-width:1050px){.gd-notif-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}}
     @media(max-width:700px){.gd-notifications{gap:16px!important}.gd-notif-stat{min-height:140px!important;padding:16px 8px!important}.gd-notif-top-actions button{font-size:12px!important;padding:9px 11px!important}.gd-notif-filters{grid-template-columns:1fr!important}.gd-notif-entry{padding:18px 16px!important}.gd-notif-entry-meta{gap:8px 14px!important}.gd-notif-tabs button{font-size:12px!important}.gd-notif-modal{padding:20px 17px!important}.gd-notif-stat-grid{gap:11px!important}.gd-notif-stat strong{font-size:23px!important}}
     @media(max-width:420px){.gd-notif-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.gd-notif-modal-columns{grid-template-columns:1fr!important}.gd-notif-modal-actions{grid-template-columns:1fr!important}dialog.gd-notif-modal[open]{max-height:calc(100dvh - 20px)!important}.gd-notif-entry-titles{gap:5px!important}}
