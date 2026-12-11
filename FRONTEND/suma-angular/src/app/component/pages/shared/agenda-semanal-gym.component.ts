@@ -82,7 +82,7 @@ export class AgendaSemanalGymComponent {
     return nombre || (this.modo === 'entrenador' ? this.nombreEntrenador : '') || 'Por asignar';
   }
 
-  verReserva(c: any): void { this.reservar.emit(c); }
+  verReserva(c: any, fecha: string, reservado: boolean): void { this.reservar.emit({ clase: c, fecha, reservado }); }
   verControl(c: any): void { this.verAsistencia.emit(c); }
   trackByFecha(_: number, d: DiaAgenda): string { return d.fecha; }
   trackByClase(_: number, a: { clase: any }): number { return Number(a.clase?.id_clase || 0); }
