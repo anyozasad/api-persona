@@ -1131,14 +1131,66 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
               <circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5.5 5.5"/>
             </svg>
             <input type="search" [(ngModel)]="gdRutinasBusqueda" placeholder="Buscar rutinas..."
-                   aria-label="Buscar por nombre, objetivo, entrenador o socio">
+                   aria-label="Buscar rutinas por nombre, categoría o entrenador">
           </label>
           <button type="button" class="gf-new" (click)="gdNuevaRutina()">
             <span aria-hidden="true">＋</span> Nueva Rutina
           </button>
         </div>
+        <div class="gf-mode-switch" role="group" aria-label="Tipo de rutinas">
+          <button type="button" [class.gf-mode-active]="gdRutinasVista==='referencia'"
+                  (click)="gdRutinasVista='referencia';gdRutinasBusqueda=''">
+            Catálogo de referencia
+          </button>
+          <button type="button" [class.gf-mode-active]="gdRutinasVista==='reales'"
+                  (click)="gdRutinasVista='reales';gdRutinasBusqueda='';cargarRutinas()">
+            Rutinas registradas <span>{{rutinas.length}}</span>
+          </button>
+        </div>
 
-        <div class="gf-grid">
+        <div class="gf-grid gf-template-grid" *ngIf="gdRutinasVista==='referencia'">
+          <article class="gf-card gf-template-card" *ngFor="let p of gdRutinasPlantillaVisibles"
+                   [class.gf-card-with-video]="p.video_referencia"
+                   [attr.aria-label]="'Plantilla de referencia '+p.nombre_rutina">
+            <div class="gf-card-head">
+              <h3>{{p.nombre_rutina}}</h3>
+              <button type="button" class="gf-more" [attr.aria-label]="'Opciones de '+p.nombre_rutina"
+                      [attr.aria-expanded]="gdMenuRutinaEjemploId===p.id_rutina"
+                      (click)="gdMenuRutinaEjemploId=gdMenuRutinaEjemploId===p.id_rutina?null:p.id_rutina">⋯</button>
+              <div class="gf-card-menu" *ngIf="gdMenuRutinaEjemploId===p.id_rutina">
+                <button type="button" (click)="gdAplicarPlantillaRutina(p)">Crear rutina usando esta plantilla</button>
+              </div>
+            </div>
+            <p class="gf-description">{{p.descripcion}}</p>
+            <div class="gf-video gf-video-demo" *ngIf="p.video_referencia"
+                 title="El diseño de referencia no incluye el archivo del video. Se habilita con un enlace real.">
+              <video controls playsinline preload="none"
+                     [attr.aria-label]="'Vista previa del reproductor para '+p.nombre_rutina+'; sin archivo de video'"></video>
+              <span class="gf-video-label">▣ Tutorial</span>
+            </div>
+            <div class="gf-tags" [class.gf-tags-no-video]="!p.video_referencia">
+              <span [class]="gdColorCategoria(p)">{{p.categoria}}</span>
+              <span [class]="gdColorDificultad(p)">{{p.dificultad}}</span>
+              <span class="gf-tag-video" *ngIf="p.video_referencia">▣ Con video</span>
+            </div>
+            <div class="gf-stats">
+              <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="8.3"/><path d="M12 7v5l3.3 2"/></svg>
+                <strong>{{p.duracion_min}}min</strong><small>Duración</small></div>
+              <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m7 4 3 3-3 3-3-3zm10 10 3 3-3 3-3-3zM9 15l6-6M12 19l7-7M5 12l7-7"/></svg>
+                <strong>{{p.ejercicios_previstos}}</strong><small>Ejercicios</small></div>
+              <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="9" cy="7" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m2-13a3 3 0 0 1 0 6m1 2a5 5 0 0 1 3 5v2"/></svg>
+                <strong>{{p.asignados_ejemplo}}</strong><small>Asignados</small></div>
+            </div>
+            <footer class="gf-card-footer"><span>Por {{p.entrenador_ejemplo}}</span><time>{{p.fecha_ejemplo}}</time></footer>
+          </article>
+          <div class="gf-empty" *ngIf="!gdRutinasPlantillaVisibles.length">
+            <strong>No encontramos rutinas de referencia</strong>
+            <p>Prueba con otro nombre, categoría o entrenador.</p>
+            <button type="button" (click)="gdRutinasBusqueda=''">Mostrar todas</button>
+          </div>
+        </div>
+
+        <div class="gf-grid" *ngIf="gdRutinasVista==='reales'">
           <article class="gf-card" *ngFor="let r of gdRutinasVisibles"
                    [class.gf-card-with-video]="gdRutinaVideoDirecto(r)"
                    [attr.aria-label]="'Rutina ' + r.nombre_rutina">
@@ -1186,7 +1238,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
               </div>
             </div>
             <footer class="gf-card-footer">
-              <span>Por {{nombreEntrenador(r.entrenador) || 'Entrenador por definir'}}</span>
+              <span>Por {{nombreEntrenador(r.entrenador)}}</span>
               <time>{{fechaCortaLegible(r.fecha_inicio)}}</time>
             </footer>
             <button type="button" class="gf-view-exercises" (click)="gdAbrirEjerciciosRutina(r)">
@@ -1201,7 +1253,17 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
           </div>
         </div>
 
-        <div class="gf-summary" aria-label="Rutinas por categoría">
+        <div class="gf-summary" *ngIf="gdRutinasVista==='referencia'" aria-label="Cantidades ilustrativas de la referencia Figma">
+          <article class="gf-summary-cardio"><strong>45</strong><span>Cardio</span></article>
+          <article class="gf-summary-fuerza"><strong>38</strong><span>Fuerza</span></article>
+          <article class="gf-summary-flexibilidad"><strong>29</strong><span>Flexibilidad</span></article>
+          <article class="gf-summary-funcional"><strong>44</strong><span>Funcional</span></article>
+        </div>
+        <p *ngIf="gdRutinasVista==='referencia'" class="gf-reference-caption">
+          Plantillas ilustrativas de Figma: las fechas, los instructores, los números de asignados y los videos de muestra no pertenecen a tu base de datos.
+          Selecciona «Rutinas registradas» para consultar los datos reales.
+        </p>
+        <div class="gf-summary" *ngIf="gdRutinasVista==='reales'" aria-label="Rutinas reales por categoría">
           <article *ngFor="let c of gdResumenRutinasPorCategoria" [class]="'gf-summary-'+c.clase">
             <strong>{{c.total}}</strong><span>{{c.nombre}}</span>
           </article>
@@ -5817,6 +5879,37 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   gdEjerciciosBusqueda='';
   gdEjerciciosRutinaSeleccionadaId=0;
   gdRutinasBusqueda='';
+
+  /** Plantillas de la captura Figma; NO son inscripciones ni asignaciones reales del gimnasio. */
+  gdRutinasVista:'referencia'|'reales'='referencia';
+  gdRutinasPlantillaFigma:any[]=[
+    {id_rutina:-1,nombre_rutina:'Cardio Intenso',
+     descripcion:'Rutina de cardio de alta intensidad para quemar grasa',
+     categoria:'Cardio',dificultad:'Intermedio',duracion_min:45,ejercicios_previstos:8,
+     asignados_ejemplo:156,entrenador_ejemplo:'Entrenador Juan',fecha_ejemplo:'15 Sep 2024',video_referencia:true},
+    {id_rutina:-2,nombre_rutina:'Fuerza Total',
+     descripcion:'Entrenamiento completo de fuerza para todo el cuerpo',
+     categoria:'Fuerza',dificultad:'Avanzado',duracion_min:60,ejercicios_previstos:12,
+     asignados_ejemplo:89,entrenador_ejemplo:'Entrenadora María',fecha_ejemplo:'10 Sep 2024',video_referencia:true},
+    {id_rutina:-3,nombre_rutina:'Yoga Matutino',
+     descripcion:'Sesión relajante de yoga para comenzar el día',
+     categoria:'Flexibilidad',dificultad:'Principiante',duracion_min:30,ejercicios_previstos:6,
+     asignados_ejemplo:234,entrenador_ejemplo:'Instructora Ana',fecha_ejemplo:'05 Sep 2024',video_referencia:false},
+    {id_rutina:-4,nombre_rutina:'Funcional Básico',
+     descripcion:'Ejercicios funcionales para mejorar la movilidad',
+     categoria:'Funcional',dificultad:'Principiante',duracion_min:40,ejercicios_previstos:10,
+     asignados_ejemplo:178,entrenador_ejemplo:'Entrenador Carlos',fecha_ejemplo:'01 Sep 2024',video_referencia:false},
+    {id_rutina:-5,nombre_rutina:'HIIT Extremo',
+     descripcion:'Entrenamiento de intervalos de alta intensidad',
+     categoria:'Cardio',dificultad:'Avanzado',duracion_min:25,ejercicios_previstos:6,
+     asignados_ejemplo:67,entrenador_ejemplo:'Entrenador Pedro',fecha_ejemplo:'28 Ago 2024',video_referencia:false},
+    {id_rutina:-6,nombre_rutina:'Fuerza Brazos',
+     descripcion:'Rutina específica para desarrollo de brazos y hombros',
+     categoria:'Fuerza',dificultad:'Intermedio',duracion_min:35,ejercicios_previstos:9,
+     asignados_ejemplo:123,entrenador_ejemplo:'Entrenadora Laura',fecha_ejemplo:'25 Ago 2024',video_referencia:false}
+  ];
+  gdMenuRutinaEjemploId:number|null=null;
+
   gdEjercicioMenuId:number|null=null;
   gdRutinaMenuId:number|null=null;
   gdEjercicioFormularioAbierto=false;
@@ -5867,6 +5960,23 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
         Number(e.id_rutina)===this.gdEjerciciosRutinaSeleccionadaId)
       && (!q || [e.ejercicio,e.nombre_rutina,e.zona,e.equipo,e.observaciones,e.nombre_socio]
         .map(v=>String(v||'')).join(' ').toLocaleLowerCase('es').includes(q)));
+  }
+  get gdRutinasPlantillaVisibles():any[] {
+    const q=this.gdRutinasBusqueda.trim().toLocaleLowerCase('es');
+    return this.gdRutinasPlantillaFigma.filter((r:any)=>!q ||
+      [r.nombre_rutina,r.descripcion,r.categoria,r.dificultad,r.entrenador_ejemplo]
+        .map(v=>String(v||'')).join(' ').toLocaleLowerCase('es').includes(q));
+  }
+  gdAplicarPlantillaRutina(p:any):void {
+    this.gdMenuRutinaEjemploId=null;
+    this.gdNuevaRutina();
+    this.gdRutinaForm={
+      ...this.gdRutinaForm,nombre_rutina:String(p.nombre_rutina||''),
+      descripcion:String(p.descripcion||''),duracion_min:Number(p.duracion_min||45),
+      ejercicios_previstos:Number(p.ejercicios_previstos||8),
+      categoria:String(p.categoria||'Cardio'),dificultad:String(p.dificultad||'Principiante'),
+      video_url:''
+    };
   }
   get gdRutinasVisibles():any[] {
     const q=this.gdRutinasBusqueda.trim().toLocaleLowerCase('es');
