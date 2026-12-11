@@ -145,26 +145,31 @@ try {
     }
   });
 
-  await paso('El logo es el archivo real del gimnasio y la campana abre sus notificaciones',async()=>{
+  await paso('GymDash respeta su captura, mantiene el logo oficial y las notificaciones',async()=>{
     await page.goto(base+'/admin',{waitUntil:'domcontentloaded'});
+    const titulo=page.locator('.mg-current-sidebar .gd-plain-brand');
+    await titulo.waitFor({timeout:15000});
+    assert.equal((await titulo.innerText()).trim(),'GymDash',
+      'La portada debe mostrar la marca textual sencilla de la referencia.');
     const logo=page.locator('.mg-current-sidebar .mg-brand-logo');
-    await logo.waitFor({timeout:15000});
-    assert.equal(await logo.getAttribute('src'),'/assets/mallqui-logo.svg',
-      'La identidad del gimnasio no debe ser una letra M provisional.');
+    await logo.waitFor({state:'attached',timeout:15000});
+    assert.equal(await logo.getAttribute('src'),'/assets/mallqui-logo.svg');
     const asset=await context.request.get(base+'/assets/mallqui-logo.svg');
-    assert.equal(asset.status(),200,'El logo oficial debe existir localmente sin depender de internet.');
+    assert.equal(asset.status(),200,'El logotipo real debe continuar disponible para el sistema.');
     assert.match((await asset.text()).slice(0,180),/<svg /);
-    const cargado=await logo.evaluate(img=>img.complete && img.naturalWidth>0);
-    assert.ok(cargado,'El logo del gimnasio debe mostrarse correctamente.');
+    assert.equal(await logo.isVisible(),false,
+      'La referencia de Figma utiliza wordmark, no un icono grande en su menú.');
+    // En Inicio la cabecera solo muestra Dashboard y el perfil, como Figma.
+    // La campana permanece funcional en los otros módulos; no se elimina.
+    await page.locator('.mg-focus-nav-button').nth(1).click();
     const campana=page.getByRole('button',{name:'Notificaciones y pendientes'});
-    assert.equal(await campana.locator('svg.mg-notification-icon').count(),1,
-      'Notificaciones debe tener una campana SVG, no un símbolo extraño.');
+    await campana.waitFor({state:'visible',timeout:8000});
+    assert.equal(await campana.locator('svg.mg-notification-icon').count(),1);
     await campana.click();
     await page.getByRole('region',{name:'Notificaciones'}).waitFor({timeout:8000});
     assert.equal(await campana.getAttribute('aria-expanded'),'true');
     await campana.click();
-    assert.equal(await page.getByRole('region',{name:'Notificaciones'}).count(),0,
-      'La campana debe cerrar también el panel al pulsarla de nuevo.');
+    assert.equal(await page.getByRole('region',{name:'Notificaciones'}).count(),0);
   });
 
   await paso('Panel inicia con indicadores y gráficos sin controles duplicados',async()=>{
