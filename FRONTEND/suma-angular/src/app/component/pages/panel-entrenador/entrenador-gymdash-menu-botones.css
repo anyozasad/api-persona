@@ -116,3 +116,19 @@
  #mallqui-gymdash-coach#mallqui-gymdash-coach.gd-trainer-primary .gd-routine-current-selection{flex-direction:column!important;align-items:flex-start!important}
  #mallqui-gymdash-coach#mallqui-gymdash-coach.gd-trainer-primary .trainer-topbar .trainer-gd-account strong{max-width:115px!important}
 }
+
+/* Rejilla Figma w-64 (256px), idéntica a la del Dashboard administrativo. */
+@media(min-width:981px){
+  #mallqui-gymdash-coach#mallqui-gymdash-coach.gd-trainer-primary{
+    grid-template-columns:256px minmax(0,1fr)!important;
+  }
+  #mallqui-gymdash-coach#mallqui-gymdash-coach.gd-trainer-primary .trainer-sidebar{
+    box-sizing:border-box!important;position:fixed!important;
+    left:0!important;top:0!important;width:256px!important;
+    min-width:256px!important;max-width:256px!important;
+  }
+  #mallqui-gymdash-coach#mallqui-gymdash-coach.gd-trainer-primary .trainer-content{
+    grid-column:2!important;margin:0!important;width:100%!important;
+    min-width:0!important;max-width:none!important;
+  }
+}

@@ -623,3 +623,28 @@
 >aside.mg-current-sidebar nav.gd-figma-nav>button:focus-visible{
   outline:2px solid #93a4bb!important;outline-offset:2px!important;
 }
+
+/* Figma usa sidebar w-64 = 256 CSS px; antes se usaban 275 y por eso
+   toda la pantalla aparecía 20px desplazada en las capturas. */
+@media(min-width:901px){
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary:not(.admin-sidebar-collapsed){
+    --mg-sidebar:256px!important;
+    grid-template-columns:256px minmax(0,1fr)!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary:not(.admin-sidebar-collapsed)
+  >aside.mg-current-sidebar{
+    box-sizing:border-box!important;position:fixed!important;
+    width:256px!important;max-width:256px!important;min-width:256px!important;
+    padding:0!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary:not(.admin-sidebar-collapsed)
+  >header.mg-current-topbar{
+    left:256px!important;right:0!important;
+    width:calc(100% - 256px)!important;max-width:calc(100% - 256px)!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary:not(.admin-sidebar-collapsed)
+  >main.mg-current-content{
+    grid-column:2!important;width:100%!important;max-width:100%!important;
+    margin-left:0!important;padding:0!important;min-width:0!important;
+  }
+}
