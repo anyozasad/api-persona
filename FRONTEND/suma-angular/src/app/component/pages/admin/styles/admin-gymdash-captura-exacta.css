@@ -359,3 +359,12 @@
  #mallqui-gymdash-reference#mallqui-gymdash-reference
  .gd-account-label,#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-account-chevron{display:none!important}
 }
+
+/* Al contraer el menú vuelve a aparecer el botón para expandirlo. */
+#mallqui-gymdash-reference#mallqui-gymdash-reference.admin-sidebar-collapsed
+>header.mg-current-topbar .mg-mantis-nav-toggle{
+ display:inline-grid!important;place-items:center!important;
+ width:36px!important;min-width:36px!important;height:36px!important;
+ background:#f4f5f7!important;color:#111827!important;
+ border-radius:7px!important;
+}
