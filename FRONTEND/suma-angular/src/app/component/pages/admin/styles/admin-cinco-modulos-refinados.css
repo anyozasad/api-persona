@@ -1118,3 +1118,86 @@ footer.cf-global-footer{
    min-width:0!important;
  }
 }
+
+
+/* MALLQUI GYM · 11/12/2026 · PERFIL ADMIN VERDE BOSQUE OSCURO
+   Ajusta exclusivamente la ventana «Mi cuenta», sin cambiar sus acciones.
+   Selector de alta especificidad frente a estilos anteriores. */
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+>header.mg-current-topbar .mg-mantis-dropdown.mg-mantis-profile-dropdown{
+  background:#172821!important;
+  background-image:linear-gradient(155deg,#203a2e 0%,#172821 85%)!important;
+  color:#edf3ee!important;
+  border:1px solid #365245!important;
+  border-radius:6px!important;
+  padding:15px!important;
+  box-shadow:0 18px 42px rgba(9,20,14,.34)!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+>header.mg-current-topbar .mg-mantis-profile-dropdown .mg-mantis-dropdown-heading{
+  background:transparent!important;
+  border-bottom:1px solid rgba(235,243,236,.16)!important;
+  padding:7px 8px 12px!important;
+  margin-bottom:8px!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+>header.mg-current-topbar .mg-mantis-profile-dropdown .mg-mantis-dropdown-heading strong{
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+  font-weight:750!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+>header.mg-current-topbar .mg-mantis-profile-dropdown .mg-mantis-dropdown-heading button{
+  background:#2b4638!important;
+  color:#f5f7f4!important;
+  border:1px solid #3e5b4d!important;
+  border-radius:4px!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+>header.mg-current-topbar .mg-mantis-profile-dropdown .mg-mantis-dropdown-heading button:hover{
+  background:#3a5949!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+>header.mg-current-topbar .mg-mantis-profile-dropdown .mg-mantis-dropdown-subtitle{
+  color:#c1d0c5!important;
+  -webkit-text-fill-color:#c1d0c5!important;
+  padding:4px 8px 8px!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+>header.mg-current-topbar .mg-mantis-dropdown.mg-mantis-profile-dropdown>button{
+  background:transparent!important;
+  color:#e9f0e9!important;
+  -webkit-text-fill-color:#e9f0e9!important;
+  min-height:46px!important;
+  padding:11px 12px!important;
+  border:1px solid transparent!important;
+  border-radius:4px!important;
+  font-size:13px!important;
+  font-weight:580!important;
+  transition:background-color .16s ease,border-color .16s ease!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+>header.mg-current-topbar .mg-mantis-dropdown.mg-mantis-profile-dropdown>button:hover{
+  background:#2a4638!important;
+  border-color:#416452!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+>header.mg-current-topbar .mg-mantis-dropdown.mg-mantis-profile-dropdown>button:last-child{
+  border-top:1px solid rgba(235,243,236,.16)!important;
+  margin-top:5px!important;
+  color:#f3caca!important;
+  -webkit-text-fill-color:#f3caca!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+>header.mg-current-topbar .mg-mantis-dropdown.mg-mantis-profile-dropdown>button:last-child:hover{
+  background:#492e2e!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+>header.mg-current-topbar .mg-mantis-dropdown.mg-mantis-profile-dropdown :focus-visible{
+  outline:2px solid #c5d5c7!important;
+  outline-offset:2px!important;
+}
