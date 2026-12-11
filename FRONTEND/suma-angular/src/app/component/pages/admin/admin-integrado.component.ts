@@ -2928,9 +2928,9 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
                 <fieldset class="gd-hours-period">
                   <legend>Sábados y Domingos</legend>
                   <div class="gd-hours-fields">
-                    <label><span>Desde</span><input type="time" [(ngModel)]="gdFinSemanaInicio" name="cfg_finde_inicio" [disabled]="!configDisponible" aria-label="Horario común del fin de semana, inicio"></label>
+                    <label><span>Desde</span><input type="text" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="08:00" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" [(ngModel)]="gdFinSemanaInicio" name="cfg_finde_inicio" [disabled]="!configDisponible" aria-label="Hora de apertura el fin de semana; 08:00 solo es un ejemplo" title="Si está vacío, 08:00 es ejemplo y no horario guardado"></label>
                     <span aria-hidden="true">–</span>
-                    <label><span>Hasta</span><input type="time" [(ngModel)]="gdFinSemanaCierre" name="cfg_finde_cierre" [disabled]="!configDisponible" aria-label="Horario común del fin de semana, cierre"></label>
+                    <label><span>Hasta</span><input type="text" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="20:00" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" [(ngModel)]="gdFinSemanaCierre" name="cfg_finde_cierre" [disabled]="!configDisponible" aria-label="Hora de cierre el fin de semana; 20:00 solo es un ejemplo" title="Si está vacío, 20:00 es ejemplo y no horario guardado"></label>
                   </div>
                 </fieldset>
               </div>
@@ -4737,9 +4737,12 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     const actual=String(this.configuracionForm.horario_detalle||'')
       .replace(/(?:^|\s*\|\s*)Sábados y domingos: \d{2}:\d{2}-\d{2}:\d{2}(?=\s*\||$)/g,'')
       .replace(/\s*\|\s*\|/g,' | ').replace(/^\s*\|\s*|\s*\|\s*$/g,'').trim();
-    const inicio=this.gdFinSemanaInicio,final=this.gdFinSemanaCierre;
-    if(Boolean(inicio)!==Boolean(final)||Boolean(inicio && final && final<=inicio)){
-      this.error='Completa correctamente ambos horarios del fin de semana; la salida debe ser posterior a la entrada.';
+    const inicio=String(this.gdFinSemanaInicio||'').trim();
+    const final=String(this.gdFinSemanaCierre||'').trim();
+    const horaValida=(v:string):boolean=>/^([01][0-9]|2[0-3]):[0-5][0-9]$/.test(v);
+    if(Boolean(inicio)!==Boolean(final)
+      ||Boolean(inicio && final && (!horaValida(inicio)||!horaValida(final)||final<=inicio))){
+      this.error='El horario de fin de semana debe tener dos horas válidas (HH:mm) y el cierre posterior a la apertura.';
       return null;
     }
     return inicio&&final?[actual,'Sábados y domingos: '+inicio+'-'+final].filter(Boolean).join(' | '):actual;

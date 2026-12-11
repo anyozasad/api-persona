@@ -847,6 +847,19 @@ describe('AdminIntegradoComponent - pruebas funcionales del dashboard', () => {
     expect(component.configEstado.faltantes.length).toBe(2);
   });
 
+  it('Configuración nunca guarda los ejemplos de horas si el fin de semana está vacío', () => {
+    component.configuracionForm.horario_detalle='Horario personalizado';
+    component.gdFinSemanaInicio='';
+    component.gdFinSemanaCierre='';
+    expect((component as any).gdDetalleConFinSemana()).toBe('Horario personalizado');
+    component.gdFinSemanaInicio='08:00';
+    component.gdFinSemanaCierre='20:00';
+    expect((component as any).gdDetalleConFinSemana()).toContain('Sábados y domingos: 08:00-20:00');
+    component.gdFinSemanaInicio='28:00';
+    expect((component as any).gdDetalleConFinSemana()).toBeNull();
+    expect(component.error).toContain('válidas');
+  });
+
   it('Configuración rechaza horarios falsos y RUC inválido antes de guardar', () => {
     component.configDisponible=true;
     component.configuracionForm={
