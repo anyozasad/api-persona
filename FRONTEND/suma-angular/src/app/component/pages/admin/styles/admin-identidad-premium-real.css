@@ -775,7 +775,7 @@
   overflow:visible!important;
 }
 .admin-shell.admin-home-redesign.mg-admin-studio
-.mg-current-workspace section.mg-role-nav nav.mg-focus-task-tabs.mg-task-tabs-visible {
+.mg-current-workspace section.mg-role-nav nav.mg-focus-task-tabs {
   display:grid!important;
   grid-template-columns:repeat(auto-fit,minmax(140px,1fr))!important;
   align-items:stretch!important;
@@ -794,7 +794,7 @@
   overflow:visible!important;
 }
 .admin-shell.admin-home-redesign.mg-admin-studio
-.mg-current-workspace section.mg-role-nav nav.mg-focus-task-tabs.mg-task-tabs-visible>button {
+.mg-current-workspace section.mg-role-nav nav.mg-focus-task-tabs>button {
   display:flex!important;
   align-items:center!important;
   justify-content:center!important;
@@ -822,7 +822,7 @@
   transition:background-color .15s ease,border-color .15s ease!important;
 }
 .admin-shell.admin-home-redesign.mg-admin-studio
-.mg-current-workspace section.mg-role-nav nav.mg-focus-task-tabs.mg-task-tabs-visible>button:hover:not(.active) {
+.mg-current-workspace section.mg-role-nav nav.mg-focus-task-tabs>button:hover:not(.active) {
   border-color:#df7591!important;
   background:#344159!important;
   color:#fff!important;
@@ -830,7 +830,7 @@
   transform:none!important;
 }
 .admin-shell.admin-home-redesign.mg-admin-studio
-.mg-current-workspace section.mg-role-nav nav.mg-focus-task-tabs.mg-task-tabs-visible>button.active {
+.mg-current-workspace section.mg-role-nav nav.mg-focus-task-tabs>button.active {
   border:1px solid #ff809b!important;
   border-left:4px solid #ffc1d0!important;
   background:linear-gradient(105deg,#f03e61,#bc2347)!important;
@@ -841,13 +841,13 @@
   transform:none!important;
 }
 .admin-shell.admin-home-redesign.mg-admin-studio
-.mg-current-workspace section.mg-role-nav nav.mg-focus-task-tabs.mg-task-tabs-visible>button:focus-visible {
+.mg-current-workspace section.mg-role-nav nav.mg-focus-task-tabs>button:focus-visible {
   outline:3px solid #ff9eb3!important;
   outline-offset:2px!important;
 }
 @media(max-width:760px){
   .admin-shell.admin-home-redesign.mg-admin-studio
-  .mg-current-workspace section.mg-role-nav nav.mg-focus-task-tabs.mg-task-tabs-visible {
+  .mg-current-workspace section.mg-role-nav nav.mg-focus-task-tabs {
     grid-template-columns:repeat(2,minmax(0,1fr))!important;
     gap:8px!important;
   }
@@ -856,7 +856,7 @@
     padding:10px!important;
   }
   .admin-shell.admin-home-redesign.mg-admin-studio
-  .mg-current-workspace section.mg-role-nav nav.mg-focus-task-tabs.mg-task-tabs-visible>button {
+  .mg-current-workspace section.mg-role-nav nav.mg-focus-task-tabs>button {
     min-height:48px!important;
     padding:10px 9px!important;
     font-size:13px!important;
@@ -864,13 +864,13 @@
 }
 @media(max-width:330px){
   .admin-shell.admin-home-redesign.mg-admin-studio
-  .mg-current-workspace section.mg-role-nav nav.mg-focus-task-tabs.mg-task-tabs-visible {
+  .mg-current-workspace section.mg-role-nav nav.mg-focus-task-tabs {
     grid-template-columns:minmax(0,1fr)!important;
   }
 }
 @media(prefers-reduced-motion:reduce){
   .admin-shell.admin-home-redesign.mg-admin-studio
-  .mg-current-workspace section.mg-role-nav nav.mg-focus-task-tabs.mg-task-tabs-visible>button {
+  .mg-current-workspace section.mg-role-nav nav.mg-focus-task-tabs>button {
     transition:none!important;
   }
 }
