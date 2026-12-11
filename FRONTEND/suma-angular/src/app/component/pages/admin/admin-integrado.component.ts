@@ -1284,102 +1284,99 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
       </section>
 
       <ng-container *ngIf="seccion==='clientes'">
-        <section class="clients-v3-shell" *ngIf="!clienteFormularioAbierto">
-          <article class="clients-v3-card gd-members-directory">
-          <div class="gd-members-toolbar" role="search" aria-label="Buscar y filtrar socios">
-            <label class="gd-members-search">
-              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
-              <input type="search" [(ngModel)]="clientesBusqueda"
-                     (ngModelChange)="clientesPagina=1"
-                     placeholder="Buscar usuarios..." aria-label="Buscar socios por nombre, DNI, correo o teléfono">
+        <section class="gu-users" *ngIf="!clienteFormularioAbierto" aria-label="Usuarios de Mallqui Gym">
+          <div class="gu-toolbar" role="search" aria-label="Buscar usuarios">
+            <label class="gu-search">
+              <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true">
+                <circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>
+              </svg>
+              <input type="search" [(ngModel)]="clientesBusqueda" (ngModelChange)="clientesPagina=1"
+                     placeholder="Buscar usuarios..." aria-label="Buscar por nombre, DNI, correo o teléfono">
             </label>
-            <button type="button" class="gd-members-filter-btn"
-                    [attr.aria-expanded]="clientesFiltrosAbiertos"
-                    aria-controls="gd-members-filters"
-                    (click)="clientesFiltrosAbiertos=!clientesFiltrosAbiertos">
-              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16l-6.5 7v6l-3 2v-8L4 5Z"/></svg>
-              Filtros <span *ngIf="clientesEstadoFiltro" class="gd-filter-count">1</span>
-            </button>
-            <button type="button" class="gd-members-new" aria-label="Agregar Socio" title="Registrar un nuevo socio" (click)="nuevoCliente()">
+            <button type="button" class="gu-new" (click)="nuevoCliente()">
               <span aria-hidden="true">＋</span> Nuevo Usuario
             </button>
           </div>
-          <div id="gd-members-filters" class="gd-members-filter-panel" *ngIf="clientesFiltrosAbiertos">
-            <label>Estado del socio
-              <select [(ngModel)]="clientesEstadoFiltro" (ngModelChange)="clientesPagina=1"
-                      aria-label="Filtrar socios por estado">
-                <option value="">Todos los estados</option>
-                <option value="Activo">Activos</option>
-                <option value="Inactivo">Inactivos</option>
-              </select>
-            </label>
-            <button type="button" (click)="clientesEstadoFiltro='';clientesBusqueda='';clientesPagina=1">Limpiar filtros</button>
-            <span>{{clientesFiltrados.length}} socios encontrados</span>
-          </div>
-          <div class="gd-members-grid" aria-label="Tarjetas de socios registrados">
-            <article class="gd-member-card" *ngFor="let c of clientesPaginados">
-              <header class="gd-member-card-head">
-                <span class="gd-member-avatar" aria-hidden="true">{{inicialesCliente(c)}}</span>
-                <div class="gd-member-identity">
-                  <h2>{{nombreCliente(c)}}</h2>
-                  <small>Socio #{{c.id_cliente}}</small>
+
+          <div class="gu-cards">
+            <article class="gu-card" *ngFor="let c of clientesPaginados"
+                     [attr.aria-label]="'Usuario '+nombreCliente(c)">
+              <div class="gu-card-top">
+                <span class="gu-avatar" aria-hidden="true">{{inicialesCliente(c)}}</span>
+                <div class="gu-card-heading">
+                  <h3>{{nombreCliente(c)}}</h3>
+                  <p>Miembro desde {{guFechaMiembro(c)}}</p>
                 </div>
-                <button type="button" class="gd-member-menu-button"
-                        [attr.aria-label]="'Opciones de '+nombreCliente(c)"
-                        [attr.aria-expanded]="clienteMenuAbiertoId===c.id_cliente"
-                        (click)="clienteMenuAbiertoId=clienteMenuAbiertoId===c.id_cliente?null:c.id_cliente">⋯</button>
-              </header>
-              <div class="gd-member-details">
+                <button type="button" class="gu-menu-trigger"
+                  [attr.aria-label]="'Opciones de '+nombreCliente(c)"
+                  [attr.aria-expanded]="clienteMenuAbiertoId===c.id_cliente"
+                  (click)="clienteMenuAbiertoId=clienteMenuAbiertoId===c.id_cliente?null:c.id_cliente">⋯</button>
+                <div class="gu-popover" *ngIf="clienteMenuAbiertoId===c.id_cliente"
+                     (keydown.escape)="clienteMenuAbiertoId=null">
+                  <button type="button" (click)="clienteMenuAbiertoId=null;abrirFichaCliente(c.id_cliente)">Ver ficha</button>
+                  <button type="button" (click)="clienteMenuAbiertoId=null;editarCliente(c)">Editar usuario</button>
+                  <button type="button" (click)="clienteMenuAbiertoId=null;abrirMembresiaDeSocio(c)">Gestionar membresía</button>
+                  <button type="button" (click)="clienteMenuAbiertoId=null;abrirReservasDeSocio(c)">Ver reservas</button>
+                  <button type="button" *ngIf="c.estado==='Activo'"
+                    (click)="clienteMenuAbiertoId=null;desactivarCliente(c.id_cliente)">Desactivar usuario</button>
+                  <button type="button" *ngIf="c.estado!=='Activo'"
+                    (click)="clienteMenuAbiertoId=null;editarCliente(c)">Cambiar estado</button>
+                </div>
+              </div>
+              <div class="gu-contact">
                 <p>
-                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/></svg>
+                  <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/>
+                  </svg>
                   <span>{{c.correo || 'Correo no registrado'}}</span>
                 </p>
                 <p>
-                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8.2 3.5h2l1.2 4-2.1 1.6a15 15 0 0 0 5.4 5.4l1.6-2.1 4 1.2v2a3.3 3.3 0 0 1-3.6 3.3A17 17 0 0 1 5 6.8 3.3 3.3 0 0 1 8.2 3.5Z"/></svg>
+                  <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true">
+                    <path d="M8 4 5.5 4.7c-1 .3-1.8 1.4-1.5 2.5a17 17 0 0 0 12.8 12.8c1.1.3 2.2-.5 2.5-1.5L20 16l-4.5-2-2.3 2a13 13 0 0 1-5.1-5.1l2-2.3L8 4Z"/>
+                  </svg>
                   <span>{{c.telefono || 'Teléfono no registrado'}}</span>
                 </p>
               </div>
-              <div class="gd-member-card-bottom">
-                <div class="gd-member-tags">
-                  <span class="gd-member-status" [class.is-inactive]="c.estado!=='Activo'">{{c.estado || 'Sin estado'}}</span>
-                  <span class="gd-member-id">DNI: {{c.dni || 'Sin registrar'}}</span>
-                </div>
-                <button type="button" class="gd-member-view" (click)="clienteMenuAbiertoId=null;abrirFichaCliente(c.id_cliente)">Ver ficha</button>
+              <div class="gu-tags">
+                <span class="gu-status"
+                      [class.gu-active]="c.estado==='Activo'"
+                      [class.gu-inactive]="c.estado==='Inactivo'"
+                      [class.gu-suspended]="guUsuarioSuspendido(c)">
+                  {{c.estado || 'Sin estado'}}
+                </span>
+                <span class="gu-membership" *ngIf="guMembresiaSocio(c) as plan"
+                      [class.gu-premium]="guTipoMembresia(plan)==='premium'"
+                      [class.gu-vip]="guTipoMembresia(plan)==='vip'">
+                  {{plan}}
+                </span>
+                <span class="gu-membership" *ngIf="!guMembresiaSocio(c)">Sin membresía</span>
               </div>
-              <div class="gd-member-actions-menu" *ngIf="clienteMenuAbiertoId===c.id_cliente"
-                   (keydown.escape)="clienteMenuAbiertoId=null"
-                   [attr.aria-label]="'Acciones disponibles para '+nombreCliente(c)">
-                <button type="button" (click)="clienteMenuAbiertoId=null;abrirFichaCliente(c.id_cliente)">Ver ficha del socio</button>
-                <button type="button" (click)="clienteMenuAbiertoId=null;editarCliente(c)">Editar información</button>
-                <button type="button" (click)="clienteMenuAbiertoId=null;abrirMembresiaDeSocio(c)">
-                  {{c.estado==='Activo' ? 'Consultar o renovar membresía' : 'Consultar membresías'}}
-                </button>
-                <button type="button" (click)="clienteMenuAbiertoId=null;abrirReservasDeSocio(c)">Ver reservas del socio</button>
-                <button type="button" *ngIf="c.estado==='Activo'"
-                        (click)="clienteMenuAbiertoId=null;desactivarCliente(c.id_cliente)">Desactivar socio</button>
-                <button type="button" *ngIf="c.estado!=='Activo'"
-                        (click)="clienteMenuAbiertoId=null;editarCliente(c)">Modificar estado</button>
-              </div>
+              <p class="gu-last-activity">{{guUltimaActividad(c)}}</p>
             </article>
-            <div class="gd-members-empty" *ngIf="!clientesPaginados.length">
-              <strong>No encontramos socios</strong>
-              <p>Cambia la búsqueda o el filtro, o registra un socio nuevo.</p>
-              <button type="button" (click)="clientesBusqueda='';clientesEstadoFiltro='';clientesPagina=1">Restablecer búsqueda</button>
+            <div class="gu-empty" *ngIf="!clientesPaginados.length">
+              <strong>No se encontraron usuarios</strong>
+              <p>{{clientesBusqueda ? 'Prueba otro nombre, correo o DNI.' : 'Registra tu primer usuario para empezar.'}}</p>
+              <button type="button" (click)="clientesBusqueda='';clientesPagina=1">Mostrar todos</button>
             </div>
           </div>
 
-          <footer class="clients-v3-footer">
-              <span>Mostrando {{clientesPaginados.length}} de {{clientesFiltrados.length}} socios</span>
-              <div *ngIf="clientesPaginasTotal>1">
-                <button type="button" [disabled]="clientesPagina<=1" (click)="clientesPagina=clientesPagina-1">←</button>
-                <b>{{clientesPagina}} / {{clientesPaginasTotal}}</b>
-                <button type="button" [disabled]="clientesPagina>=clientesPaginasTotal" (click)="clientesPagina=clientesPagina+1">→</button>
-              </div>
-            </footer>
-          </article>
+          <div class="gu-summary" aria-label="Resumen de usuarios registrados">
+            <div class="gu-summary-card gu-summary-total"><strong>{{clientes.length}}</strong><span>Total Usuarios</span></div>
+            <div class="gu-summary-card gu-summary-active"><strong>{{clientesActivos}}</strong><span>Activos</span></div>
+            <div class="gu-summary-card gu-summary-inactive"><strong>{{guUsuariosInactivos}}</strong><span>Inactivos</span></div>
+            <div class="gu-summary-card gu-summary-suspended"><strong>{{guUsuariosSuspendidos}}</strong><span>Suspendidos</span></div>
+          </div>
+          <nav class="gu-pagination" aria-label="Navegar entre usuarios" *ngIf="clientesPaginasTotal>1">
+            <span>Mostrando {{clientesPaginados.length}} de {{clientesFiltrados.length}} usuarios</span>
+            <div>
+              <button type="button" [disabled]="clientesPagina<=1" (click)="clientesPagina=clientesPagina-1">Anterior</button>
+              <span>Página {{clientesPagina}} de {{clientesPaginasTotal}}</span>
+              <button type="button" [disabled]="clientesPagina>=clientesPaginasTotal" (click)="clientesPagina=clientesPagina+1">Siguiente</button>
+            </div>
+          </nav>
         </section>
 
-        <section *ngIf="clienteFormularioAbierto" class="client-editor-workspace" aria-label="Formulario de registro de socio">
+        <section *ngIf="clienteFormularioAbierto && !!clienteEditandoId" class="client-editor-workspace" aria-label="Formulario de registro de socio">
           <div class="client-editor-panel">
             <header class="client-editor-head">
               <div>
@@ -1490,6 +1487,85 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
             </form>
           </div>
         </section>
+
+        <div *ngIf="clienteFormularioAbierto && !clienteEditandoId" class="gu-modal-overlay"
+             (keydown.escape)="cerrarFormularioCliente()">
+          <form class="gu-modal" role="dialog" aria-modal="true" aria-labelledby="gu-title"
+                autocomplete="off" (ngSubmit)="guardarCliente()" #guNewForm="ngForm">
+            <header class="gu-modal-heading">
+              <div><h2 id="gu-title">Crear Nuevo Usuario</h2><p>Agrega un nuevo miembro al gimnasio</p></div>
+              <button type="button" class="gu-close" (click)="cerrarFormularioCliente()" aria-label="Cerrar">×</button>
+            </header>
+            <div class="gu-modal-content">
+              <label class="gu-field">Nombre Completo
+                <input name="guNombreCompleto" [(ngModel)]="guNombreCompleto"
+                       (ngModelChange)="guActualizarNombreCompleto()" required
+                       placeholder="Ej: Juan Pérez" maxlength="200" autofocus>
+              </label>
+              <label class="gu-field">Email
+                <input name="guCorreo" type="email" [(ngModel)]="clienteForm.correo"
+                       [required]="clienteForm.crear_acceso" maxlength="150"
+                       placeholder="juan.perez@email.com" autocomplete="off">
+              </label>
+              <label class="gu-field">Teléfono
+                <input name="guTelefono" [(ngModel)]="clienteForm.telefono"
+                       maxlength="25" inputmode="tel" placeholder="Ej: 999 123 456">
+              </label>
+              <label class="gu-field">Tipo de Membresía
+                <select name="guMembresia" [(ngModel)]="guPlanElegidoId">
+                  <option [ngValue]="0">Seleccionar al terminar el registro</option>
+                  <option *ngFor="let p of planesOfertaPrincipal" [ngValue]="p.id_membresia">
+                    {{p.nombre}}
+                  </option>
+                </select>
+              </label>
+              <small class="gu-help">La membresía elegida se confirmará y pagará en el siguiente paso. No se realiza un cobro aquí.</small>
+              <div class="gu-required">
+                <label class="gu-field">DNI <span class="gu-required-star">*</span>
+                  <input name="guDni" [(ngModel)]="clienteForm.dni" required minlength="8"
+                         maxlength="8" inputmode="numeric" pattern="[0-9]{8}"
+                         placeholder="8 dígitos" autocomplete="off">
+                </label>
+                <div class="gu-name-parts">
+                  <label class="gu-field">Nombres <span class="gu-required-star">*</span>
+                    <input name="guNombres" [(ngModel)]="clienteForm.nombres" required maxlength="100"
+                           placeholder="Nombres" autocomplete="off">
+                  </label>
+                  <label class="gu-field">Apellidos <span class="gu-required-star">*</span>
+                    <input name="guApellidos" [(ngModel)]="clienteForm.apellidos" required maxlength="100"
+                           placeholder="Apellidos" autocomplete="off">
+                  </label>
+                </div>
+                <small class="gu-help">Confirma los nombres y apellidos antes de crear el usuario.</small>
+              </div>
+              <label class="gu-access-toggle">
+                <input type="checkbox" name="guCrearAcceso" [(ngModel)]="clienteForm.crear_acceso">
+                <span>Crear acceso para ingresar al sistema</span>
+              </label>
+              <div class="gu-name-parts" *ngIf="clienteForm.crear_acceso">
+                <label class="gu-field">Usuario de acceso
+                  <input name="guUsuario" [(ngModel)]="clienteForm.nombre_usuario"
+                         required maxlength="80" autocomplete="off" placeholder="Nombre de usuario">
+                </label>
+                <label class="gu-field">Contraseña temporal
+                  <input name="guClave" type="password" [(ngModel)]="clienteForm.contrasena"
+                         required minlength="8" maxlength="100" autocomplete="new-password"
+                         placeholder="Mínimo 8 caracteres">
+                </label>
+              </div>
+              <div *ngIf="clienteRegistroError" class="gu-error" role="alert">
+                {{clienteRegistroError}}
+              </div>
+              <p class="gu-help" *ngIf="guNewForm.invalid">Completa los campos obligatorios para crear el usuario.</p>
+            </div>
+            <footer class="gu-modal-footer">
+              <button type="submit" class="gu-create" [disabled]="guNewForm.invalid || guardandoCliente">
+                {{guardandoCliente ? 'Guardando...' : 'Crear Usuario'}}
+              </button>
+              <button type="button" class="gu-cancel" (click)="cerrarFormularioCliente()">Cancelar</button>
+            </footer>
+          </form>
+        </div>
       </ng-container>
 
       <ng-container *ngIf="seccion==='membresias'">
