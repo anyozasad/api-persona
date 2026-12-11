@@ -5923,7 +5923,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       destino: 'pagos'
     }));
     const reservas = (Array.isArray(this.reservas) ? this.reservas : []).map((r:any) => ({
-      fecha: String(r?.created_at || r?.fecha_reserva || r?.fecha_clase || ''),
+      fecha: String(r?.created_at || r?.fecha_reserva || ''),
       titulo: String(r?.estado || '').toLowerCase() === 'cancelada' ? 'Reserva cancelada' : 'Reserva de clase',
       descripcion: [this.nombreCliente(r?.cliente),r?.clase?.nombre].filter(Boolean).join(' · ') || 'Reserva del gimnasio',
       tipo: 'reserva',
@@ -5944,7 +5944,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     const reservas = (Array.isArray(this.reservas) ? this.reservas : [])
       .filter((r:any) => String(r?.estado || '').toLowerCase()!=='cancelada')
       .map((r:any) => ({
-        fecha: String(r?.fecha_clase || '').slice(0,10)+'T'+String(r?.clase?.hora_inicio || '08:00').slice(0,5)+':00',
+        fecha: String(r?.fecha_clase || '').slice(0,10)+'T'+String(r?.clase?.hora_inicio || '').slice(0,5)+':00',
         titulo: String(r?.clase?.nombre || 'Clase reservada'),
         descripcion: this.nombreCliente(r?.cliente) || 'Socio con reserva',
         destino: 'reservas'
@@ -5968,7 +5968,8 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
         const diaClase = String(clase?.dia_semana || '').normalize('NFD')
           .replace(/[\u0300-\u036f]/g,'').toLowerCase();
         if (!diaClase.includes(clave)) continue;
-        const hora = String(clase?.hora_inicio || '00:00').slice(0,5);
+        const hora = String(clase?.hora_inicio || '').slice(0,5);
+        if (!/^\d{2}:\d{2}$/.test(hora)) continue;
         eventos.push({
           fecha: [dia.getFullYear(),String(dia.getMonth()+1).padStart(2,'0'),String(dia.getDate()).padStart(2,'0')].join('-')+'T'+hora+':00',
           titulo: String(clase?.nombre || 'Clase programada'),
