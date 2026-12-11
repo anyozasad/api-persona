@@ -54,7 +54,7 @@
             <text class="fs-month-label" [attr.x]="b.x + 30"
                   y="305" text-anchor="middle">{{b.mes}}</text>
             <g *ngIf="barraActiva===i" class="fs-svg-tooltip"
-               [attr.transform]="'translate(' + (b.x+30) + ',' + Math.max(22,b.y-29) + ')'">
+               [attr.transform]="'translate(' + (b.x+30) + ',' + (b.y > 51 ? b.y-29 : 22) + ')'">
               <rect x="-70" y="-23" width="140" height="29" rx="8"/>
               <text x="0" y="-4" text-anchor="middle">{{b.mes}} · {{b.total}} usuarios</text>
             </g>
