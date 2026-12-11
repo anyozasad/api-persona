@@ -81,49 +81,102 @@ import { AdminApiService } from './admin-api.service';
             <button type="button" role="tab" [attr.aria-selected]="filtroEstado==='borradores'" [class.active]="filtroEstado==='borradores'" (click)="filtroEstado='borradores';menuNotificacionId=null">Borradores</button>
           </div>
 
-          <div class="gd-notif-list" *ngIf="notificacionesFiltradas.length; else avisosVacios">
-            <article class="gd-notif-entry" *ngFor="let n of notificacionesFiltradas; trackBy: trackNotificacion">
+          <div class="gd-notif-list" *ngIf="notificacionesFiltradas.length">
+            <article class="gd-notif-entry" [class.gd-notif-simple]="filtroEstado!=='todas'"
+                     *ngFor="let n of notificacionesFiltradas; trackBy: trackNotificacion">
               <div class="gd-notif-entry-head">
                 <div class="gd-notif-entry-titles">
                   <h3>{{n.titulo || 'Sin título'}}</h3>
-                  <span class="gd-notif-chip" [class.reminder]="n.tipo==='Clase' || n.tipo==='Entrenamiento'" [class.alert]="n.tipo==='Pago'" [class.promo]="n.tipo==='Membresia'">{{etiquetaTipo(n.tipo)}}</span>
-                  <span class="gd-notif-status" [class.draft]="n.esBorrador" [class.scheduled]="n.esProgramada">{{n.esBorrador ? 'borrador' : n.esProgramada ? 'programada' : 'enviada'}}</span>
+                  <ng-container *ngIf="filtroEstado==='todas'">
+                    <span class="gd-notif-chip" [class.reminder]="n.tipo==='Clase' || n.tipo==='Entrenamiento'"
+                      [class.alert]="n.tipo==='Pago'" [class.promo]="n.tipo==='Membresia'">{{etiquetaTipo(n.tipo)}}</span>
+                    <span class="gd-notif-status" [class.draft]="n.esBorrador" [class.scheduled]="n.esProgramada">
+                      {{n.esBorrador ? 'draft' : n.esProgramada ? 'scheduled' : 'sent'}}
+                    </span>
+                  </ng-container>
                 </div>
-                <div class="gd-notif-menu-wrap">
-                  <button class="gd-notif-more" type="button" aria-label="Más acciones de la notificación" [attr.aria-expanded]="menuNotificacionId===idNotificacion(n)" (click)="alternarMenuNotificacion(n)">···</button>
+                <button *ngIf="filtroEstado==='borradores' && n.esBorrador" type="button"
+                        class="gd-notif-draft-send" (click)="editarBorrador(n)"
+                        [attr.aria-label]="'Revisar y enviar borrador: ' + n.titulo">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4Z"/></svg>
+                  Enviar
+                </button>
+                <div class="gd-notif-menu-wrap" *ngIf="filtroEstado==='todas'">
+                  <button class="gd-notif-more" type="button" aria-label="Más acciones de la notificación"
+                     [attr.aria-expanded]="menuNotificacionId===idNotificacion(n)" (click)="alternarMenuNotificacion(n)">···</button>
                   <div *ngIf="menuNotificacionId===idNotificacion(n)" class="gd-notif-popover">
-                    <button type="button" (click)="n.esBorrador ? editarBorrador(n) : duplicarNotificacion(n)">{{n.esBorrador ? 'Editar borrador' : 'Duplicar aviso'}}</button>
-                    <button type="button" class="danger" (click)="n.esProgramada ? cancelarProgramada(n) : n.esBorrador ? eliminarBorrador(n) : eliminarNotificacion(n)">{{n.esProgramada ? 'Cancelar programación' : n.esBorrador ? 'Eliminar borrador' : 'Eliminar aviso'}}</button>
+                    <button type="button" (click)="n.esBorrador ? editarBorrador(n) : duplicarNotificacion(n)">
+                      {{n.esBorrador ? 'Editar borrador' : 'Duplicar aviso'}}
+                    </button>
+                    <button *ngIf="n.esProgramada || n.esBorrador || !n.esGrupo" type="button" class="danger"
+                            (click)="n.esProgramada ? cancelarProgramada(n) : n.esBorrador ? eliminarBorrador(n) : eliminarNotificacion(n)">
+                      {{n.esProgramada ? 'Cancelar programación' : n.esBorrador ? 'Eliminar borrador' : 'Eliminar aviso'}}
+                    </button>
                   </div>
                 </div>
+                <button *ngIf="filtroEstado==='programadas' && n.esProgramada"
+                        class="gd-notif-cancel" type="button" (click)="cancelarProgramada(n)">Cancelar</button>
               </div>
               <p>{{n.mensaje}}</p>
-              <div class="gd-notif-entry-meta">
-                <span>✉ {{n.esBorrador ? 'Sin enviar' : 'Portal del socio'}}</span>
-                <span>♙ {{n.esProgramada ? (n.destinatarios + ' destinatarios previstos') : n.esBorrador ? (n.id_cliente ? 'Un socio' : 'Todos los socios activos') : nombreCliente(n.cliente)}}</span>
-                <span>{{n.esProgramada ? 'Programado para: ' : n.esBorrador ? 'Guardado: ' : ''}}{{n.esProgramada ? fechaProgramacion(n.fecha_programada) : fecha(n.esBorrador ? n.guardadoEn : n.fecha)}}</span>
+              <div class="gd-notif-entry-meta" *ngIf="filtroEstado==='borradores'">
+                <span>Borrador</span>
+              </div>
+              <div class="gd-notif-entry-meta" *ngIf="filtroEstado==='programadas'">
+                <span>{{n.destinatarios}} destinatario{{n.destinatarios===1 ? '' : 's'}}</span>
+                <span>Programado para {{fechaProgramacion(n.fecha_programada)}}</span>
+              </div>
+              <div class="gd-notif-entry-meta" *ngIf="filtroEstado==='enviadas'">
+                <span>{{n.destinatarios}} destinatario{{n.destinatarios===1 ? '' : 's'}}</span>
+                <span>{{fechaRelativaNotificacion(n.fecha)}}</span>
+              </div>
+              <div class="gd-notif-entry-meta" *ngIf="filtroEstado==='todas'">
+                <span class="gd-notif-meta-icon"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="m3 7 9 7 9-7"/></svg>
+                  {{n.esBorrador ? 'Sin enviar' : 'Portal del socio'}}
+                </span>
+                <span class="gd-notif-meta-icon"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>
+                  {{n.esProgramada ? (n.destinatarios + ' destinatarios') : n.esBorrador ? (n.id_cliente ? '1 destinatario' : 'Sin destinatarios asignados') : (n.destinatarios + ' destinatarios')}}
+                </span>
+                <span>{{n.esProgramada ? 'Programado para ' + fechaProgramacion(n.fecha_programada) : n.esBorrador ? 'Borrador' : fechaRelativaNotificacion(n.fecha)}}</span>
               </div>
             </article>
           </div>
-          <ng-template #avisosVacios>
-            <article *ngIf="filtroEstado==='programadas' && programadasConsultadas" class="gd-notif-entry gd-notif-example">
-              <div class="gd-notif-entry-head">
-                <div class="gd-notif-entry-titles"><h3>Mantenimiento Programado</h3><span class="gd-notif-chip reminder">Ejemplo de plantilla</span></div>
-              </div>
-              <p>El gimnasio estará cerrado de 6:00 AM a 8:00 AM por mantenimiento. <strong>Este texto es solo una plantilla, no un aviso real.</strong></p>
-              <div class="gd-notif-entry-meta"><span>✉ Portal del socio</span><span>Sin enviar</span><span>Sin fecha programada</span></div>
-              <button type="button" class="gd-notif-template-btn" (click)="usarPlantillaMantenimiento()">Usar esta plantilla para programar</button>
-            </article>
-            <div class="gd-notif-no-data" *ngIf="filtroEstado!=='programadas' || !programadasConsultadas">
-              <strong>{{filtroEstado==='programadas' ? 'No hay envíos programados' : filtroEstado==='borradores' ? 'Todavía no tienes borradores' : 'No hay notificaciones para mostrar'}}</strong>
-              <p *ngIf="filtroEstado==='programadas'">Aún no hay avisos programados. Crea uno indicando la fecha y hora de envío.</p>
-              <p *ngIf="filtroEstado==='borradores'">Los borradores se guardan en este navegador hasta que decidas enviarlos.</p>
-              <p *ngIf="filtroEstado!=='programadas' && filtroEstado!=='borradores'">{{notificacionesConsultadas ? 'Crea una notificación o modifica los filtros para encontrar avisos.' : 'No se ha cargado el historial. Prueba a actualizar la página.'}}</p>
-              <button type="button" (click)="filtroEstado==='programadas' ? abrirProgramacion() : abrirNuevaNotificacion()">{{filtroEstado==='programadas' ? '＋ Programar aviso' : '＋ Nueva Notificación'}}</button>
-            </div>
-          </ng-template>
 
-          <p class="gd-notif-data-note" *ngIf="filtroEstado!=='borradores' && filtroEstado!=='programadas'">Los indicadores se calculan a partir de los registros disponibles en el historial. El sistema muestra hasta 100 notificaciones recientes.</p>
+          <!-- La referencia Figma contiene datos ficticios. Estas vistas previas son solo visuales;
+               no generan notificaciones, no cambian contadores ni simulan registros reales. -->
+          <div class="gd-notif-list" *ngIf="!notificacionesFiltradas.length && filtroEstado==='programadas' && programadasConsultadas && !busquedaNotificacion && !tipoFiltro">
+            <p class="gd-notif-preview-note">Vista previa del diseño · No hay avisos programados reales</p>
+            <article class="gd-notif-entry gd-notif-simple gd-notif-preview">
+              <div class="gd-notif-entry-head"><div class="gd-notif-entry-titles"><h3>Mantenimiento Programado</h3></div></div>
+              <p>El gimnasio estará cerrado de 6:00 AM a 8:00 AM por mantenimiento.</p>
+              <div class="gd-notif-entry-meta"><span>Sin destinatarios</span><span>Sin programación activa</span></div>
+            </article>
+          </div>
+
+          <div class="gd-notif-list" *ngIf="!notificacionesFiltradas.length && filtroEstado==='enviadas' && notificacionesConsultadas && !busquedaNotificacion && !tipoFiltro">
+            <p class="gd-notif-preview-note">Vista previa del diseño · Estos ejemplos no han sido enviados</p>
+            <article class="gd-notif-entry gd-notif-simple gd-notif-preview">
+              <div class="gd-notif-entry-head"><h3>Recordatorio de Clase</h3></div>
+              <p>Tu clase comienza en 30 minutos. ¡No olvides tu material de entrenamiento!</p>
+              <div class="gd-notif-entry-meta"><span>Sin destinatarios</span><span>Ejemplo sin enviar</span></div>
+            </article>
+            <article class="gd-notif-entry gd-notif-simple gd-notif-preview">
+              <div class="gd-notif-entry-head"><h3>Promoción Especial</h3></div>
+              <p>Conoce las novedades y promociones disponibles para socios de Mallqui Gym.</p>
+              <div class="gd-notif-entry-meta"><span>Sin destinatarios</span><span>Ejemplo sin enviar</span></div>
+            </article>
+            <article class="gd-notif-entry gd-notif-simple gd-notif-preview">
+              <div class="gd-notif-entry-head"><h3>Pago de Membresía</h3></div>
+              <p>Recuerda verificar la fecha de vencimiento de tu membresía.</p>
+              <div class="gd-notif-entry-meta"><span>Sin destinatarios</span><span>Ejemplo sin enviar</span></div>
+            </article>
+          </div>
+
+          <div class="gd-notif-no-data"
+               *ngIf="!notificacionesFiltradas.length && (filtroEstado==='borradores' || !notificacionesConsultadas && filtroEstado==='enviadas' || !programadasConsultadas && filtroEstado==='programadas' || filtroEstado==='todas' || !!busquedaNotificacion || !!tipoFiltro)">
+            <strong>{{filtroEstado==='borradores' ? 'Todavía no tienes borradores' : filtroEstado==='programadas' ? 'No hay avisos programados' : 'No hay notificaciones para mostrar'}}</strong>
+            <p>{{filtroEstado==='borradores' ? 'Guarda un borrador desde Nueva Notificación y aparecerá en esta sección.' : 'Los avisos reales aparecerán aquí cuando existan registros. Puedes crear uno nuevo.'}}</p>
+            <button type="button" (click)="filtroEstado==='programadas' ? abrirProgramacion() : abrirNuevaNotificacion()">＋ Nueva Notificación</button>
+          </div>
         </section>
 
         <dialog #notifDialog class="gd-notif-modal" aria-modal="true" aria-labelledby="gd-notif-modal-title" (cancel)="alCancelarNotificacion($event)">
@@ -406,6 +459,24 @@ import { AdminApiService } from './admin-api.service';
     .gd-notif-template-btn {align-self:flex-start!important;padding:10px 14px!important;background:#0c0d20!important;border:1px solid #0c0d20!important;border-radius:7px!important;color:#fff!important;font:600 13px Inter,"Segoe UI",sans-serif!important;cursor:pointer!important}
     .gd-notif-example>p strong {font-weight:650!important;color:#5b6068!important}
     .gd-notif-data-note {margin:-12px 0 0!important;color:#9599a2!important;font:400 11px/1.4 Inter,"Segoe UI",Arial,sans-serif!important}
+
+    /* Vista de tarjetas compactas: Figma / Enviadas, Programadas y Borradores */
+    .gd-notifications{margin-right:-14px!important}
+    .gd-notif-stat{min-height:166px!important}
+    .gd-notif-stat-grid{gap:24px!important}
+    .gd-notif-tabs button.active{border-radius:999px!important}
+    .gd-notif-entry.gd-notif-simple{min-height:140px!important;gap:14px!important;padding:27px 25px 24px!important}
+    .gd-notif-entry.gd-notif-simple .gd-notif-entry-titles{gap:0!important}
+    .gd-notif-entry.gd-notif-simple .gd-notif-entry-meta{gap:18px!important}
+    .gd-notif-entry.gd-notif-simple .gd-notif-entry-head{align-items:center!important}
+    .gd-notif-entry.gd-notif-simple>p{font-size:14px!important;line-height:1.5!important}
+    .gd-notif-preview-note{margin:0 0 -5px!important;color:#727783!important;font:450 12px Inter,"Segoe UI",Arial,sans-serif!important}
+    .gd-notif-draft-send{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;flex:none!important;min-width:92px!important;height:35px!important;padding:6px 11px!important;background:#0c0d20!important;border:0!important;border-radius:8px!important;color:#fff!important;font:600 13px Inter,"Segoe UI",Arial,sans-serif!important;cursor:pointer!important}
+    .gd-notif-draft-send svg{width:18px!important;height:18px!important;flex:none!important}
+    .gd-notif-cancel{padding:7px 12px!important;min-height:32px!important;border:1px solid #ebebf0!important;border-radius:7px!important;background:#fff!important;color:#444b57!important;font:500 12px Inter,"Segoe UI",sans-serif!important;cursor:pointer!important}
+    .gd-notif-meta-icon{display:inline-flex!important;gap:6px!important;align-items:center!important}
+    .gd-notif-meta-icon svg{width:15px!important;height:15px!important}
+    @media(max-width:700px){.gd-notifications{margin-right:0!important}.gd-notif-entry.gd-notif-simple{padding:20px 16px!important;min-height:130px!important}.gd-notif-draft-send{height:36px!important}}
     /* El dialogo nativo entra en el top layer del navegador: no queda recortado por el scroll, transform ni el sidebar del dashboard. */
     dialog.gd-notif-modal:not([open]) {display:none!important}
     dialog.gd-notif-modal[open] {display:block!important;position:fixed!important;inset:0!important;margin:auto!important;width:min(550px,calc(100vw - 32px))!important;max-width:calc(100vw - 32px)!important;max-height:calc(100dvh - 40px)!important;overflow-y:auto!important;padding:24px 27px 26px!important;border:0!important;border-radius:11px!important;background:#fff!important;color:#10121c!important;box-shadow:0 15px 65px rgba(0,0,0,.18)!important;font-family:Inter,"Segoe UI",Arial,sans-serif!important;box-sizing:border-box!important;z-index:999999!important}
@@ -880,6 +951,19 @@ export class AdminComunicacionComponent implements OnInit, OnChanges, OnDestroy 
     if (!v) return '-';
     const d = new Date(v);
     return Number.isNaN(d.getTime()) ? String(v) : d.toLocaleString('es-PE');
+  }
+
+  fechaRelativaNotificacion(valor: any): string {
+    const fecha = new Date(valor);
+    if (!valor || Number.isNaN(fecha.getTime())) return this.fecha(valor);
+    const minutos = Math.max(0, Math.floor((Date.now() - fecha.getTime()) / 60000));
+    if (minutos < 1) return 'Hace un momento';
+    if (minutos < 60) return 'Hace ' + minutos + (minutos === 1 ? ' minuto' : ' minutos');
+    const horas = Math.floor(minutos / 60);
+    if (horas < 24) return 'Hace ' + horas + (horas === 1 ? ' hora' : ' horas');
+    const dias = Math.floor(horas / 24);
+    if (dias < 30) return 'Hace ' + dias + (dias === 1 ? ' día' : ' días');
+    return this.fecha(valor);
   }
 
   fechaProgramacion(fechaUtc: any): string {
