@@ -565,10 +565,11 @@ try {
       'Texto e iconos demasiado pequeños o comprimidos en el menú: '+JSON.stringify(tamaños));
     await menu.getByRole('button',{name:'Socios',exact:true}).click();
     const tabs=page.locator('.mg-focus-task-tabs');
-    assert.equal(await tabs.locator('button:visible').count(),3);
+    assert.equal(await tabs.locator('button:visible').count(),4);
     assert.deepEqual((await tabs.locator('button:visible').allTextContents()).map(x=>x.trim()),
-      ['Socios','Membresías','Pagos']);
-    await tabs.locator('.mg-role-extra-tabs summary').click();
+      ['Socios','Membresías','Pagos','Por vencer']);
+    assert.equal(await page.locator('.mg-role-extra-tabs').count(),0,
+      'Las funciones del área no deben quedar ocultas bajo Otras funciones.');
     await tabs.getByRole('button',{name:'Por vencer',exact:true}).click();
     await page.waitForURL(url=>url.searchParams.get('modulo')==='renovaciones',{timeout:15000});
     assert.equal(await tabs.getByRole('button',{name:'Por vencer',exact:true}).getAttribute('aria-current'),'page');
@@ -647,7 +648,7 @@ try {
     await menu.getByRole('button',{name:'Administración',exact:true}).click();
     const tabs=page.locator('.mg-focus-task-tabs');
     assert.deepEqual((await tabs.locator('button:visible').allTextContents()).map(s=>s.trim()),
-      ['Reportes','Usuarios','Ajustes']);
+      ['Reportes','Usuarios','Ajustes','Historial del sistema']);
     await tabs.getByRole('button',{name:'Ajustes',exact:true}).click();
     const configuracion=page.locator('.config-page');
     await configuracion.waitFor({timeout:15000});
@@ -667,12 +668,12 @@ try {
 
   await paso('Las seis áreas muestran solo las tareas relacionadas',async()=>{
     const areas=[
-      {nombre:'Socios',principal:'clientes',min:3,max:3,secundario:'Membresías',destino:'membresias'},
+      {nombre:'Socios',principal:'clientes',min:4,max:4,secundario:'Membresías',destino:'membresias'},
       {nombre:'Clases y reservas',principal:'reservas',min:2,max:2,secundario:'Clases',destino:'clases'},
-      {nombre:'Productos',principal:'productos',min:3,max:3,secundario:'Stock',destino:'inventario'},
+      {nombre:'Productos',principal:'productos',min:4,max:4,secundario:'Stock',destino:'inventario'},
       {nombre:'Ventas y caja',principal:'ventas',min:4,max:4,secundario:'Caja',destino:'caja'},
       {nombre:'Atención al socio',principal:'soporte',min:3,max:3,secundario:'Avisos',destino:'comunicacion'},
-      {nombre:'Administración',principal:'reportes-admin',min:3,max:3,secundario:'Usuarios',destino:'usuarios'}
+      {nombre:'Administración',principal:'reportes-admin',min:4,max:4,secundario:'Usuarios',destino:'usuarios'}
     ];
     for(const area of areas){
       await page.goto(base+'/admin',{waitUntil:'domcontentloaded'});
