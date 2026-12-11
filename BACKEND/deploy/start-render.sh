@@ -30,6 +30,9 @@ if [ -n "${DB_HOST:-}" ] && [ -n "${DB_USERNAME:-}" ] && [ -n "${DB_PASSWORD:-}"
     echo "[Mallqui Gym] Verificando tabla de avisos programados."
     php artisan migrate --path=database/migrations/2026_12_11_194900_create_notificaciones_programadas_table.php --force --no-interaction \
         || echo "[Mallqui Gym] No se pudo verificar la tabla de avisos programados; revisar permisos y base." >&2
+    # Añadir columnas opcionales sin reemplazar ni borrar rutinas antiguas.
+    php artisan migrate --path=database/migrations/2026_12_11_213900_add_presentacion_rutinas_gymdash.php --force --no-interaction \\
+        || echo "[Mallqui Gym] Los nuevos metadatos de rutinas no se pudieron migrar." >&2
     # Procesador de avisos programados mientras la instancia esté activa.
     php artisan schedule:work > storage/logs/notificaciones-scheduler.log 2>&1 &
 fi
