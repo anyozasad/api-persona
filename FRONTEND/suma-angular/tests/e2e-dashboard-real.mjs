@@ -657,7 +657,11 @@ try {
 
   await paso('Búsqueda sencilla lleva a la pantalla correcta sin abrir submenús',async()=>{
     await page.goto(base+'/admin',{waitUntil:'domcontentloaded'});
+    // El Inicio Figma deja solo título y perfil: la búsqueda se conserva
+    // en todas las pantallas funcionales, como Socios.
+    await page.locator('.mg-focus-sidebar .mg-focus-nav-button').nth(1).click();
     const buscador=page.getByRole('textbox',{name:'Buscar módulo del panel'});
+    await buscador.waitFor({state:'visible',timeout:10000});
     await buscador.fill('inventario');
     const resultados=page.locator('.mg-mantis-search-results');
     await resultados.waitFor({timeout:10000});
@@ -1057,10 +1061,14 @@ try {
       'Inicio debe mostrar tres gráficos alimentados por MySQL.');
     assert.equal(await page.locator('.mg-focus-sidebar .mg-focus-nav-button').count(),7);
     assert.equal(await page.locator('.mg-focus-sidebar .mg-simple-group').count(),0);
-    const inmediatamenteDespues=await inicio.locator('.mg-efsrt-charts-first').evaluate(
-      el=>el.previousElementSibling?.classList.contains('mg-efsrt-kpis')===true);
-    assert.equal(inmediatamenteDespues,true,
-      'Los gráficos deben ir inmediatamente después de los cuatro indicadores.');
+    // En GymDash, Figma coloca Actividad/Próximos Eventos antes de gráficos.
+    const kpiCaja=await inicio.locator('.mg-efsrt-kpis').boundingBox();
+    const eventosCaja=await inicio.locator('.gd-live-feed').boundingBox();
+    const graficosCaja=await inicio.locator('.mg-efsrt-charts-first').boundingBox();
+    assert.ok(kpiCaja && eventosCaja && graficosCaja
+      && eventosCaja.y > kpiCaja.y
+      && graficosCaja.y > eventosCaja.y,
+      'GymDash muestra cuatro KPI, luego actividad/eventos y después los gráficos existentes.');
     await page.screenshot({
       path:'evidencias-dashboard/17_Inicio_EFSRT_Simplificado.png',
       fullPage:true,animations:'disabled'
