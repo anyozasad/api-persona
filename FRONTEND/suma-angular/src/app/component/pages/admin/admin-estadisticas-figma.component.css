@@ -63,3 +63,72 @@
 :host .fs-stats .fs-icon {border-radius:12px!important}
 :host .fs-stats .fs-track, :host .fs-stats .fs-track i {border-radius:99px!important}
 :host .fs-stats .fs-donut, :host .fs-stats .fs-donut-hole {border-radius:50%!important}
+
+/* AJUSTE FIEL DE ESTADÍSTICAS · 11/DIC/2026 */
+/* Tamaños medidos de las capturas: 4 KPIs, gráficos 1:1, segunda fila 2:1.
+   Estos selectores no afectan a Usuario, Entrenador ni a otros módulos. */
+:host .fs-stats { gap:25px!important; }
+:host .fs-stats .fs-kpis { gap:24px!important; grid-template-columns:repeat(4,minmax(0,1fr))!important; }
+:host .fs-stats .fs-kpi {
+  min-height:134px!important;height:134px!important;box-sizing:border-box!important;
+  padding:24px!important;border-radius:17px!important;
+  box-shadow:0 3px 7px rgba(18,28,44,.10)!important;
+  align-items:center!important;
+}
+:host .fs-stats .fs-kpi strong {font-size:25px!important;font-weight:650!important;letter-spacing:-.025em!important}
+:host .fs-stats .fs-kpi span {font-size:14px!important}
+:host .fs-stats .fs-icon {width:52px!important;height:52px!important;flex:0 0 52px!important;border-radius:12px!important}
+:host .fs-stats .fs-primary {grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:24px!important;align-items:stretch!important}
+:host .fs-stats .fs-secondary {grid-template-columns:minmax(0,2fr) minmax(280px,1fr)!important;gap:24px!important;align-items:stretch!important}
+:host .fs-stats .fs-panel {
+  padding:30px 25px 25px!important;border-radius:17px!important;
+  box-shadow:0 3px 7px rgba(18,28,44,.10)!important;
+}
+:host .fs-stats .fs-primary>.fs-panel {min-height:468px!important;box-sizing:border-box!important}
+:host .fs-stats .fs-secondary>.fs-panel {min-height:433px!important;box-sizing:border-box!important}
+:host .fs-stats .fs-panel header {background:transparent!important;box-shadow:none!important;padding:0!important;margin:0!important;border:0!important;min-height:25px!important}
+:host .fs-stats .fs-panel header h3 {font-size:19px!important;font-weight:600!important;line-height:25px!important;letter-spacing:-.025em!important;color:#171b23!important}
+:host .fs-stats .fs-panel header small {
+  position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;
+  clip-path:inset(50%)!important;white-space:nowrap!important;
+}
+:host .fs-stats .fs-growth {margin-top:34px!important;height:323px!important;grid-template-columns:65px minmax(0,1fr)!important}
+:host .fs-stats .fs-ticks {height:285px!important;font-size:14px!important;padding-right:10px!important;color:#7c818c!important}
+:host .fs-stats .fs-bars-space,:host .fs-stats .fs-bars,:host .fs-stats .fs-bar-group {height:323px!important}
+:host .fs-stats .fs-lines {height:285px!important}
+:host .fs-stats .fs-bar-group {padding-bottom:38px!important}
+:host .fs-stats .fs-bar-group:after {bottom:38px!important}
+:host .fs-stats .fs-bar-group span {bottom:8px!important;font-size:14px!important}
+:host .fs-stats .fs-bar {border-radius:4px 4px 0 0!important;max-width:68px!important;width:84%!important;background:#3b82f6!important}
+:host .fs-stats .fs-donut-box {min-height:370px!important;height:370px!important}
+:host .fs-stats .fs-donut {width:220px!important;max-width:74%!important;aspect-ratio:1!important;border-radius:50%!important}
+:host .fs-stats .fs-donut-hole {width:59%!important;border-radius:50%!important}
+:host .fs-stats .fs-donut-hole strong,:host .fs-stats .fs-donut-hole small {display:none!important}
+:host .fs-stats .fs-legend {gap:15px!important;margin-top:3px!important}
+:host .fs-stats .fs-legend span {font-size:12px!important}
+:host .fs-stats .fs-line-graph {margin-top:16px!important;max-height:none!important;height:auto!important;display:block!important}
+:host .fs-stats .fs-exercises {margin-top:35px!important;gap:24px!important}
+:host .fs-stats .fs-exercise>div {margin-bottom:9px!important}
+:host .fs-stats .fs-track {height:8px!important;border-radius:99px!important}
+:host .fs-stats .fs-track i {border-radius:99px!important;background:#2478f4!important}
+@media(max-width:1240px) {
+  :host .fs-stats .fs-kpis {gap:14px!important}
+  :host .fs-stats .fs-primary,:host .fs-stats .fs-secondary {gap:16px!important}
+  :host .fs-stats .fs-kpi {padding:17px!important}
+}
+@media(max-width:980px) {
+  :host .fs-stats .fs-kpis {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  :host .fs-stats .fs-primary,:host .fs-stats .fs-secondary {grid-template-columns:1fr!important}
+  :host .fs-stats .fs-panel {padding:24px 20px!important}
+}
+@media(max-width:550px) {
+  :host .fs-stats {gap:16px!important}
+  :host .fs-stats .fs-kpis {gap:10px!important}
+  :host .fs-stats .fs-kpi {height:112px!important;min-height:112px!important;padding:12px!important}
+  :host .fs-stats .fs-kpi span {font-size:12px!important}
+  :host .fs-stats .fs-kpi strong {font-size:20px!important}
+  :host .fs-stats .fs-icon {width:36px!important;height:36px!important;flex:0 0 36px!important}
+  :host .fs-stats .fs-panel {padding:20px 14px!important}
+  :host .fs-stats .fs-growth {grid-template-columns:40px minmax(0,1fr)!important}
+  :host .fs-stats .fs-panel header h3 {font-size:17px!important}
+}
