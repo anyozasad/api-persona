@@ -2598,83 +2598,11 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
       </ng-container>
 
       <ng-container *ngIf="seccion==='reportes-admin'">
+        <!-- Vista de Estadísticas como Figma: solamente los indicadores y gráficos. -->
         <app-admin-estadisticas-figma
           [dashboard]="dashboard"
           [reporteIngresos]="reporteIngresos">
         </app-admin-estadisticas-figma>
-        <div class="fs-report-details-toggle" style="display:flex;justify-content:flex-end;margin:20px 0 0">
-          <button type="button" (click)="estadisticasDetalleAbierto=!estadisticasDetalleAbierto"
-                  [attr.aria-expanded]="estadisticasDetalleAbierto"
-                  style="display:inline-flex;align-items:center;gap:9px;border-radius:9px!important;background:#fff;color:#232934;border:1px solid #e2e5eb;padding:11px 18px;cursor:pointer;font-size:13px;font-weight:600">
-            {{estadisticasDetalleAbierto ? 'Ocultar reportes detallados' : 'Ver reportes detallados y exportar CSV'}}
-          </button>
-        </div>
-        <div *ngIf="estadisticasDetalleAbierto" class="fs-report-details" style="margin-top:20px">
-
-        <section class="report-grid">
-          <article><span>👥</span><p>Clientes registrados</p><h2>{{dashboard?.clientes?.total ?? clientes.length}}</h2></article>
-          <article><span>✦</span><p>Membresías activas</p><h2>{{dashboard?.membresias?.activas ?? 0}}</h2></article>
-          <article><span>💵</span><p>Ingresos del mes</p><h2>S/ {{reporteIngresos?.total_ingresos ?? dashboard?.ingresos?.total_mes ?? 0 | number:'1.2-2'}}</h2></article>
-          <article><span>▣</span><p>Asistencias del periodo</p><h2>{{reporteAsistencias?.total ?? 0}}</h2></article>
-          <article><span>!</span><p>Membresías por vencer</p><h2>{{reporteVencimientos.length || dashboard?.membresias?.por_vencer_7_dias || 0}}</h2></article>
-        </section>
-        <article class="report-panel">
-          <div class="management-heading">
-            <div><h2>Datos reales para reportes</h2><p>Resumen de ingresos y actividades del gimnasio.</p></div>
-            <div class="report-actions">
-              <button class="admin-primary" type="button" (click)="exportarReporteCsv()">Exportar CSV</button>
-            </div>
-          </div>
-          <div class="table-wrap">
-            <table class="management-table">
-              <tbody>
-                <tr><th>Membresías</th><td>S/ {{reporteIngresos?.membresias ?? 0 | number:'1.2-2'}}</td></tr>
-                <tr><th>Ventas productos</th><td>S/ {{reporteIngresos?.ventas_productos ?? 0 | number:'1.2-2'}}</td></tr>
-                <tr><th>Total ingresos</th><td>S/ {{reporteIngresos?.total_ingresos ?? 0 | number:'1.2-2'}}</td></tr>
-                <tr><th>Asistencias</th><td>{{reporteAsistencias?.total ?? 0}}</td></tr>
-                <tr><th>Vencimientos próximos</th><td>{{reporteVencimientos.length || dashboard?.membresias?.por_vencer_7_dias || 0}}</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </article>
-              <section class="mg-advanced-tools-shell">
-                <div class="mg-advanced-tools-head">
-                  <div>
-                    <small>DATOS OPERATIVOS</small>
-                    <h3>Análisis avanzado</h3>
-                    <p>Consulta y exporta datos cuando necesites un reporte más completo.</p>
-                  </div>
-                  <button type="button" class="admin-secondary"
-                    [attr.aria-expanded]="herramientasAvanzadasAbiertas"
-                    (click)="herramientasAvanzadasAbiertas=!herramientasAvanzadasAbiertas">
-                    {{herramientasAvanzadasAbiertas ? 'Cerrar detalle' : 'Abrir detalle'}}
-                  </button>
-                </div>
-                <app-admin-dashboard-tools
-                  *ngIf="herramientasAvanzadasAbiertas"
-                  [dashboard]="dashboard"
-                  (irSeccion)="cambiarSeccion($event)">
-                </app-admin-dashboard-tools>
-              </section>
-        <article class="report-panel">
-          <div class="management-heading"><div><h2>Próximos vencimientos</h2><p>Socios que requieren seguimiento para renovar su membresía.</p></div><button type="button" class="admin-secondary" (click)="cambiarSegcion('membresias')">Ver membresías</button></div>
-          <div class="table-wrap">
-            <table class="management-table">
-              <thead><tr><th>Socio</th><th>Plan</th><th>Fecha fin</th><th>Días restantes</th></tr></thead>
-              <tbody>
-                <tr *ngFor="let v of (reporteVencimientos.length ? reporteVencimientos : (dashboard?.membresias?.detalle_por_vencer || [])).slice(0,20)">
-                  <td><b>{{nombreCliente(v.cliente)}}</b></td>
-                  <td>{{v.membresia?.nombre || v.plan || v.nombre_membresia || '-'}}</td>
-                  <td>{{v.fecha_fin || '-'}}</td>
-                  <td>{{v.dias_restantes ?? '-'}}</td>
-                </tr>
-                <tr *ngIf="!(reporteVencimientos.length ? reporteVencimientos : (dashboard?.membresias?.detalle_por_vencer || [])).length"><td colspan="4">No hay membresías próximas a vencer.</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </article>
-
-        </div>
       </ng-container>
       <ng-container *ngIf="seccion==='auditoria'">
         <section class="audit-page">
