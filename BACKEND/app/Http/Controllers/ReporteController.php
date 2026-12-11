@@ -12,6 +12,129 @@ use Illuminate\Support\Facades\DB;
 
 class ReporteController extends Controller
 {
+    /**
+     * Gráficos de Estadísticas: consultas reales sobre el gimnasio.
+     * No se insertan cifras demostrativas ni se fabrican porcentajes.
+     */
+    public function estadisticasFigma()
+    {
+        $schema = DB::getSchemaBuilder();
+        $hoy = now();
+        $inicio = $hoy->copy()->startOfMonth();
+        $fin = $hoy->copy()->endOfMonth();
+
+        $crecimiento = collect(range(5, 0))->map(function ($retroceso) use ($schema, $hoy) {
+            $mes = $hoy->copy()->subMonthsNoOverflow($retroceso);
+            $total = $schema->hasTable('clientes') && $schema->hasColumn('clientes', 'fecha_registro')
+                ? (int) DB::table('clientes')->whereBetween('fecha_registro', [
+                    $mes->copy()->startOfMonth(), $mes->copy()->endOfMonth()
+                ])->count()
+                : 0;
+            return [
+                'mes' => ucfirst($mes->locale('es')->translatedFormat('MMM')),
+                'total' => $total,
+                'anio' => $mes->year,
+            ];
+        })->values()->all();
+
+        $usuarios = $schema->hasTable('clientes')
+            ? (int) DB::table('clientes')->count() : null;
+
+        $sesiones = $schema->hasTable('sesiones_entrenamiento_casa')
+            && $schema->hasColumn('sesiones_entrenamiento_casa', 'fecha')
+            ? (int) DB::table('sesiones_entrenamiento_casa')
+                ->whereBetween('fecha', [$inicio, $fin])
+                ->where('estado', 'Completada')
+                ->count()
+            : null;
+
+        $distribucion = [];
+        $retencion = null;
+        if ($schema->hasTable('cliente_membresia')
+            && $schema->hasColumn('cliente_membresia', 'id_cliente')) {
+            if ($schema->hasTable('membresias')
+                && $schema->hasColumn('cliente_membresia', 'id_membresia')) {
+                $distribucion = DB::table('cliente_membresia as cm')
+                    ->join('membresias as m', 'm.id_membresia', '=', 'cm.id_membresia')
+                    ->where('cm.estado', 'Activo')
+                    ->whereDate('cm.fecha_fin', '>=', $hoy->toDateString())
+                    ->selectRaw('m.nombre as nombre, COUNT(*) as total')
+                    ->groupBy('m.id_membresia', 'm.nombre')
+                    ->orderByDesc('total')
+                    ->get()->map(fn ($r) => [
+                        'nombre' => $r->nombre, 'total' => (int) $r->total
+                    ])->values()->all();
+            }
+
+            if ($schema->hasColumn('cliente_membresia', 'fecha_fin')
+                && $schema->hasColumn('cliente_membresia', 'fecha_inicio')) {
+                $terminadas = DB::table('cliente_membresia')
+                    ->whereBetween('fecha_fin', [
+                        $hoy->copy()->subDays(30)->toDateString(), $hoy->toDateString()
+                    ])->whereNotNull('id_cliente')
+                    ->select('id_cliente', 'fecha_fin')->get()
+                    ->groupBy('id_cliente');
+                if ($terminadas->count() > 0) {
+                    $renovaron = 0;
+                    foreach ($terminadas as $idCliente => $membresiasVencidas) {
+                        $primera = $membresiasVencidas->sortBy('fecha_fin')->first();
+                        $renovo = DB::table('cliente_membresia')
+                            ->where('id_cliente', $idCliente)
+                            ->whereDate('fecha_inicio', '>', $primera->fecha_fin)
+                            ->exists();
+                        if ($renovo) $renovaron++;
+                    }
+                    $retencion = round(100 * $renovaron / $terminadas->count(), 1);
+                }
+            }
+        }
+
+        $horasContadas = collect();
+        if ($schema->hasTable('asistencias')
+            && $schema->hasColumn('asistencias', 'fecha_hora_entrada')) {
+            $horasContadas = DB::table('asistencias')
+                ->selectRaw('HOUR(fecha_hora_entrada) as hora, COUNT(*) as total')
+                ->whereBetween('fecha_hora_entrada', [$inicio, $fin])
+                ->groupByRaw('HOUR(fecha_hora_entrada)')
+                ->pluck('total', 'hora');
+        }
+
+        $horarios = collect(range(6, 22, 2))->map(fn ($h) => [
+            'hora' => sprintf('%02d:00', $h),
+            'total' => (int) ($horasContadas[$h] ?? 0)
+                + (int) ($horasContadas[$h + 1] ?? 0),
+        ])->values()->all();
+
+        $ejercicios = [];
+        if ($schema->hasTable('detalle_rutina')
+            && $schema->hasColumn('detalle_rutina', 'ejercicio')) {
+            $ejercicios = DB::table('detalle_rutina')
+                ->whereNotNull('ejercicio')->where('ejercicio', '<>', '')
+                ->selectRaw('ejercicio as nombre, COUNT(*) as total')
+                ->groupBy('ejercicio')
+                ->orderByDesc('total')->limit(6)->get()
+                ->map(fn ($r) => ['nombre' => $r->nombre, 'total' => (int) $r->total])
+                ->values()->all();
+        }
+
+        return response()->json([
+            'usuarios_total' => $usuarios,
+            'entrenamientos_mes' => $sesiones,
+            'retencion_pct' => $retencion,
+            'crecimiento_mensual' => $crecimiento,
+            'distribucion_membresias' => $distribucion,
+            'actividad_horas' => $horarios,
+            'ejercicios_populares' => $ejercicios,
+            'periodo' => $hoy->locale('es')->translatedFormat('F Y'),
+            'criterios' => [
+                'entrenamientos' => 'Sesiones completadas y registradas en el portal',
+                'retencion' => 'Renovaciones tras vencimientos en los últimos 30 días',
+                'ejercicios' => 'Frecuencia de aparición en las rutinas asignadas',
+                'actividad' => 'Entradas registradas durante el mes',
+            ],
+        ]);
+    }
+
     public function clientesMembresias()
     {
         return response()->json(DB::table('vista_clientes_membresias')->get());
