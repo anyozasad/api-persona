@@ -81,3 +81,38 @@
  #mallqui-gymdash-coach#mallqui-gymdash-coach .gd-coach-special-search{flex:1 1 180px!important}
  #mallqui-gymdash-coach#mallqui-gymdash-coach .gd-coach-special-kpis{gap:9px!important}
 }
+
+/* Entrenador y Dashboard: misma paleta Figma sin tocar Portal Usuario. */
+#mallqui-gymdash-coach#mallqui-gymdash-coach.gd-trainer-primary{
+  --gd-ink:#111827;--gd-paper:#f3f4f6;--gd-active:#374151;
+  background:#f3f4f6!important;color:#111827!important;
+}
+#mallqui-gymdash-coach#mallqui-gymdash-coach.gd-trainer-primary .trainer-sidebar{
+  background:#111827!important;
+}
+#mallqui-gymdash-coach#mallqui-gymdash-coach.gd-trainer-primary .trainer-sidebar .trainer-menu button.active{
+  background:#374151!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+#mallqui-gymdash-coach#mallqui-gymdash-coach.gd-trainer-primary .trainer-content{background:#f3f4f6!important;min-width:0!important;overflow-x:clip!important}
+#mallqui-gymdash-coach#mallqui-gymdash-coach.gd-trainer-primary .trainer-topbar{background:#fff!important;border-bottom:1px solid #e7e9ef!important}
+#mallqui-gymdash-coach#mallqui-gymdash-coach.gd-trainer-primary .trainer-topbar .trainer-gd-account strong{
+  max-width:200px!important;min-width:0!important;overflow:hidden!important;
+  text-overflow:ellipsis!important;white-space:nowrap!important;color:#182433!important;
+}
+#mallqui-gymdash-coach#mallqui-gymdash-coach.gd-trainer-primary :is(.trainer-gd-card,.gd-coach-exercise-card,.gd-coach-config-grid>article){
+  background:#fff!important;border-color:#e9ecf1!important;color:#111827!important;
+}
+#mallqui-gymdash-coach#mallqui-gymdash-coach.gd-trainer-primary .gd-routine-current-selection{
+  display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;
+  gap:14px!important;padding:13px 15px!important;margin:12px 0 17px!important;
+  border:1px solid #e6e9ee!important;border-radius:9px!important;background:#f8f9fb!important;
+  color:#455369!important;font:500 13px/1.4 Inter,"Segoe UI",sans-serif!important;
+}
+#mallqui-gymdash-coach#mallqui-gymdash-coach.gd-trainer-primary .gd-routine-current-selection>button{
+  padding:9px 13px!important;border:1px solid #dce1e9!important;border-radius:8px!important;
+  background:#fff!important;color:#1e293b!important;font:600 12px Inter,"Segoe UI",sans-serif!important;
+}
+@media(max-width:600px){
+ #mallqui-gymdash-coach#mallqui-gymdash-coach.gd-trainer-primary .gd-routine-current-selection{flex-direction:column!important;align-items:flex-start!important}
+ #mallqui-gymdash-coach#mallqui-gymdash-coach.gd-trainer-primary .trainer-topbar .trainer-gd-account strong{max-width:115px!important}
+}

@@ -10,7 +10,7 @@
     <nav class="trainer-menu gd-trainer-figma-nav" aria-label="Menú principal GymDash del entrenador">
       <button type="button" *ngFor="let item of gdMenuEntrenador"
               [class.active]="seccion===item.destino" [attr.aria-current]="seccion===item.destino?'page':null"
-              [attr.title]="item.ayuda" (click)="cambiar(item.destino)">
+              [attr.title]="item.ayuda" (click)="gdAbrirSeccionMenu(item.destino)">
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
           stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <path [attr.d]="item.icono"/>
@@ -48,7 +48,7 @@
           </svg>
         </button>
         <button type="button" class="trainer-gd-account" aria-label="Opciones de mi cuenta" [attr.aria-expanded]="gdMenuCuentaAbierto" (click)="gdMenuCuentaAbierto=!gdMenuCuentaAbierto">
-          <span class="trainer-gd-avatar" aria-hidden="true">{{nombreEntrenador.slice(0,1).toUpperCase()}}</span>
+          <span class="trainer-gd-avatar" aria-hidden="true">{{gdInicialesEntrenador}}</span>
           <strong>{{nombreEntrenador}}</strong>
           <span aria-hidden="true">⌄</span>
         </button>
@@ -642,18 +642,22 @@
           </div>
           <div class="trainer-directory-toolbar trainer-routine-toolbar">
             <div class="trainer-directory-tabs trainer-routine-tabs" role="group" aria-label="Filtrar rutinas por estado">
-              <button type="button" [class.active]="filtroEstadoRutinas==='Todas'" [attr.aria-pressed]="filtroEstadoRutinas==='Todas'" (click)="filtroEstadoRutinas='Todas'">Todas</button>
-              <button type="button" [class.active]="filtroEstadoRutinas==='Inactivo'" [attr.aria-pressed]="filtroEstadoRutinas==='Inactivo'" (click)="filtroEstadoRutinas='Inactivo'">Borradores</button>
-              <button type="button" [class.active]="filtroEstadoRutinas==='Activo'" [attr.aria-pressed]="filtroEstadoRutinas==='Activo'" (click)="filtroEstadoRutinas='Activo'">Activas</button>
-              <button type="button" [class.active]="filtroEstadoRutinas==='Finalizado'" [attr.aria-pressed]="filtroEstadoRutinas==='Finalizado'" (click)="filtroEstadoRutinas='Finalizado'">Finalizadas</button>
+              <button type="button" [class.active]="filtroEstadoRutinas==='Todas'" [attr.aria-pressed]="filtroEstadoRutinas==='Todas'" (click)="gdCambiarEstadoRutinas('Todas')">Todas</button>
+              <button type="button" [class.active]="filtroEstadoRutinas==='Inactivo'" [attr.aria-pressed]="filtroEstadoRutinas==='Inactivo'" (click)="gdCambiarEstadoRutinas('Inactivo')">Borradores</button>
+              <button type="button" [class.active]="filtroEstadoRutinas==='Activo'" [attr.aria-pressed]="filtroEstadoRutinas==='Activo'" (click)="gdCambiarEstadoRutinas('Activo')">Activas</button>
+              <button type="button" [class.active]="filtroEstadoRutinas==='Finalizado'" [attr.aria-pressed]="filtroEstadoRutinas==='Finalizado'" (click)="gdCambiarEstadoRutinas('Finalizado')">Finalizadas</button>
             </div>
             <label class="trainer-search trainer-directory-search">
               <span>Buscar rutina</span>
               <span class="trainer-search-box">
                 <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
-                <input type="search" [(ngModel)]="filtroRutinas" placeholder="Nombre, objetivo o socio">
+                <input type="search" [(ngModel)]="filtroRutinas" (ngModelChange)="gdRutinaDesdeInicioId=0" placeholder="Nombre, objetivo o socio" aria-label="Buscar rutinas">
               </span>
             </label>
+          </div>
+          <div *ngIf="gdRutinaDesdeInicioId" class="gd-routine-current-selection" role="status">
+            <span>Rutina seleccionada desde Dashboard.</span>
+            <button type="button" (click)="gdAbrirSeccionMenu('rutinas')">Ver todas las rutinas</button>
           </div>
           <div class="trainer-routines">
             <article *ngFor="let r of rutinasFiltradas" class="trainer-routine">
@@ -687,7 +691,7 @@
             </article>
           </div>
           <p *ngIf="!rutinasFiltradas.length && !erroresModulos.includes('rutinas')" class="trainer-empty">
-            {{filtroRutinas || filtroEstadoRutinas!=='Todas' ? 'No encontramos rutinas con esos filtros. Cambia el estado o prueba otra búsqueda.' : 'Todavía no has creado rutinas. Usa «Nueva rutina» para comenzar.'}}
+            {{filtroRutinas || filtroEstadoRutinas!=='Todas' || gdRutinaDesdeInicioId ? 'No encontramos rutinas con esos filtros. Prueba Ver todas las rutinas.' : 'Todavía no has creado rutinas. Usa «Nueva rutina» para comenzar.'}}
           </p>
         </section>
       </ng-container>

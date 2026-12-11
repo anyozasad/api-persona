@@ -89,6 +89,7 @@ export class EntrenadorPanelComponent implements OnInit {
   mostrarFiltrosSocios = false;
   menuSocioActivoId: number | null = null;
   filtroRutinas = '';
+  gdRutinaDesdeInicioId = 0;
   filtroEstadoRutinas: 'Todas' | 'Inactivo' | 'Activo' | 'Finalizado' = 'Todas';
   filtroReservas = 'Todas';
   busquedaClases = '';
@@ -202,6 +203,11 @@ export class EntrenadorPanelComponent implements OnInit {
   }
 
   get nombreEntrenador(): string { return this.nombre(this.resumen?.entrenador); }
+  get gdInicialesEntrenador():string {
+    const partes=this.nombreEntrenador.trim().split(/\s+/).filter(Boolean);
+    return (partes.length>1?partes.slice(0,2).map(p=>p.charAt(0)).join('')
+      :String(partes[0]||'MG').slice(0,2)).toUpperCase();
+  }
   get fechaDeHoy(): string {
     return new Intl.DateTimeFormat('es-PE', {
       weekday: 'long', day: '2-digit', month: 'long', year: 'numeric'
@@ -247,6 +253,7 @@ export class EntrenadorPanelComponent implements OnInit {
   filtrarRutinasDesdeResumen(estado: 'Activo' | 'Inactivo' | 'Finalizado'): void {
     if (this.erroresModulos.includes('rutinas')) return;
     this.filtroRutinas = '';
+    this.gdRutinaDesdeInicioId = 0;
     this.cambiar('rutinas');
     this.filtroEstadoRutinas = estado;
   }
@@ -271,13 +278,21 @@ export class EntrenadorPanelComponent implements OnInit {
     }
   }
   verRutinaDesdeInicio(r: any): void {
-    // Usa los mismos permisos y formularios del módulo Rutinas; no duplica operaciones.
-    if (r?.estado === 'Inactivo') {
-      this.seleccionarRutinaParaEjercicios(r);
+    const id=Number(r?.id_rutina || 0);
+    const propia=this.rutinas.find(x=>Number(x.id_rutina)===id
+      && Number(x.id_entrenador)===Number(this.resumen?.entrenador?.id_entrenador));
+    if(!propia){
+      this.error='No encontramos esa rutina entre tus registros. Actualiza el panel.';
       return;
     }
-    this.filtroRutinas = String(r?.nombre_rutina || '');
-    this.filtroEstadoRutinas = 'Todas';
+    if(propia.estado==='Inactivo'){
+      this.gdRutinaDesdeInicioId=0;
+      this.seleccionarRutinaParaEjercicios(propia);
+      return;
+    }
+    this.filtroRutinas='';
+    this.filtroEstadoRutinas='Todas';
+    this.gdRutinaDesdeInicioId=id;
     this.cambiar('rutinas');
   }
   get mostrarEstadoTranquilo(): boolean {
@@ -301,6 +316,7 @@ export class EntrenadorPanelComponent implements OnInit {
       this.error = 'Este socio no está asignado a tu cuenta.';
       return;
     }
+    this.gdRutinaDesdeInicioId = 0;
     this.filtroRutinas = this.nombre(c);
     this.filtroEstadoRutinas = 'Todas';
     this.cambiar('rutinas');
@@ -315,7 +331,8 @@ export class EntrenadorPanelComponent implements OnInit {
   get rutinasFiltradas(): any[] {
     const buscar = this.filtroRutinas.trim().toLocaleLowerCase('es');
     return this.rutinas.filter(r =>
-      (this.filtroEstadoRutinas === 'Todas' || String(r?.estado) === this.filtroEstadoRutinas)
+      (!this.gdRutinaDesdeInicioId || Number(r.id_rutina) === this.gdRutinaDesdeInicioId)
+      && (this.filtroEstadoRutinas === 'Todas' || String(r?.estado) === this.filtroEstadoRutinas)
       && (!buscar || `${r.nombre_rutina || ''} ${this.nombreSocioDeRutina(r)} ${r.objetivo || ''}`
         .toLocaleLowerCase('es').includes(buscar)));
   }
@@ -526,11 +543,23 @@ export class EntrenadorPanelComponent implements OnInit {
     };
   }
 
+  gdAbrirSeccionMenu(seccion: EntrenadorPanelComponent['seccion']): void {
+    if(seccion==='rutinas'){
+      this.gdRutinaDesdeInicioId=0;
+      this.filtroRutinas='';
+      this.filtroEstadoRutinas='Todas';
+    }
+    this.cambiar(seccion);
+  }
+  gdCambiarEstadoRutinas(estado: 'Todas'|'Inactivo'|'Activo'|'Finalizado'):void {
+    this.gdRutinaDesdeInicioId=0;
+    this.filtroEstadoRutinas=estado;
+  }
   cambiar(seccion: 'resumen' | 'clientes' | 'ejercicios' | 'rutinas' | 'estadisticas' | 'notificaciones' | 'configuracion' | 'clases' | 'reservas'): void {
     this.seccion = seccion;
     this.confirmacion = null;
     if (seccion === 'reservas') this.filtroClaseId = 0;
-    if (seccion !== 'configuracion') this.gdMenuCuentaAbierto=false;
+    this.gdMenuCuentaAbierto=false;
     if (seccion === 'ejercicios') {
       this.gdRutinaEjercicioSeleccionada=Number(this.rutinas.find(r=>r.estado==='Inactivo')?.id_rutina||0);
     }

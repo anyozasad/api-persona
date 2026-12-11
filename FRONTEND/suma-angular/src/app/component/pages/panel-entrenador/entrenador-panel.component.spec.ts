@@ -33,6 +33,22 @@ describe('Portal Entrenador - funcionalidad real y acceso seguro', () => {
   });
 
 
+  it('abre una rutina exacta, sin mezclar otras con el mismo nombre', () => {
+    component.rutinas.push({...component.rutinas[0],id_rutina:22});
+    component.verRutinaDesdeInicio(component.rutinas[0]);
+    expect(component.seccion).toBe('rutinas');
+    expect(component.rutinasFiltradas.map((r:any)=>r.id_rutina)).toEqual([21]);
+    component.gdAbrirSeccionMenu('rutinas');
+    expect(component.rutinasFiltradas.length).toBe(2);
+  });
+
+  it('no abre una rutina ajena al entrenador', () => {
+    component.rutinas.push({...component.rutinas[0],id_rutina:90,id_entrenador:999});
+    component.verRutinaDesdeInicio(component.rutinas[1]);
+    expect(component.seccion).toBe('resumen');
+    expect(component.error).toContain('No encontramos esa rutina');
+  });
+
   it('edita desde la biblioteca el ejercicio guardado, no solo abre su rutina', () => {
     const ejercicio = { id_detalle_rutina: 77, id_rutina: 21,
       ejercicio: 'Sentadilla', series: 4, repeticiones: 10, descanso_segundos: 90 };
