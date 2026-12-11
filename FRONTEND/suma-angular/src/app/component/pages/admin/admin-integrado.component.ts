@@ -10,12 +10,13 @@ import { AdminClienteFichaComponent } from './admin-cliente-ficha.component';
 import { AdminGymSuiteComponent } from './admin-gym-suite.component';
 import { AdminApplicationsComponent } from './admin-applications.component';
 import { AdminDashboardToolsComponent } from './admin-dashboard-tools.component';
+import { AdminEstadisticasFigmaComponent } from './admin-estadisticas-figma.component';
 import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 'rxjs';
 
 @Component({
   selector: 'app-admin-integrado',
   standalone: true,
-  imports: [CommonModule, FormsModule, ProductosComponent, AdminComunicacionComponent, AdminClienteFichaComponent, AdminGymSuiteComponent, AdminApplicationsComponent, AdminDashboardToolsComponent],
+  imports: [CommonModule, FormsModule, ProductosComponent, AdminComunicacionComponent, AdminClienteFichaComponent, AdminGymSuiteComponent, AdminApplicationsComponent, AdminDashboardToolsComponent, AdminEstadisticasFigmaComponent],
   styleUrls: ['../mallqui-admin.css', '../ui-readable.css', './styles/admin-live.css', '../crossfit-final.css', './styles/admin-dashboard-polish.css', './styles/admin-dashboard-premium.css', './styles/admin-mantis-interactions.css', './styles/admin-dashboard-refined.css', './styles/admin-mantis-reference.css', './styles/admin-efsrt-validation.css', './styles/admin-mallqui-original-palette.css', './styles/admin-claridad.css', './styles/admin-efsrt-simplificado.css', './styles/admin-navegacion-clara.css', './styles/admin-usabilidad.css', './styles/admin-ux-claridad-final.css', './styles/admin-auditoria-practica.css', './styles/admin-pasos-faciles.css', './styles/admin-experiencia-amigable.css', './styles/admin-carbon-premium.css', './styles/admin-reservas-claras.css', './styles/admin-ui-product-finish.css', './styles/admin-mobile-topbar.css', './styles/admin-identidad-premium-real.css', './styles/admin-diseno-referencia-vigorlook.css', './styles/admin-vigorlook-sistema-unificado.css', './styles/admin-navegacion-interior-editorial.css', './styles/admin-menu-logout-premium-final.css', './styles/admin-notificaciones-vigorlook-premium.css', './styles/admin-cinco-modulos-refinados.css', './styles/admin-gymdash-figma-2026.css', './styles/admin-gymdash-layout-final.css', './styles/admin-gymdash-fidelidad-final.css', './styles/admin-gymdash-captura-exacta.css', './styles/admin-gymdash-usuarios-cards.css', './styles/admin-gymdash-menu-botones.css', './styles/admin-gymdash-config-fiel.css'],
   encapsulation: ViewEncapsulation.None,
   template: `
@@ -2597,6 +2598,19 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
       </ng-container>
 
       <ng-container *ngIf="seccion==='reportes-admin'">
+        <app-admin-estadisticas-figma
+          [dashboard]="dashboard"
+          [reporteIngresos]="reporteIngresos">
+        </app-admin-estadisticas-figma>
+        <div class="fs-report-details-toggle" style="display:flex;justify-content:flex-end;margin:20px 0 0">
+          <button type="button" (click)="estadisticasDetalleAbierto=!estadisticasDetalleAbierto"
+                  [attr.aria-expanded]="estadisticasDetalleAbierto"
+                  style="display:inline-flex;align-items:center;gap:9px;border-radius:9px!important;background:#fff;color:#232934;border:1px solid #e2e5eb;padding:11px 18px;cursor:pointer;font-size:13px;font-weight:600">
+            {{estadisticasDetalleAbierto ? 'Ocultar reportes detallados' : 'Ver reportes detallados y exportar CSV'}}
+          </button>
+        </div>
+        <div *ngIf="estadisticasDetalleAbierto" class="fs-report-details" style="margin-top:20px">
+
         <section class="report-grid">
           <article><span>👥</span><p>Clientes registrados</p><h2>{{dashboard?.clientes?.total ?? clientes.length}}</h2></article>
           <article><span>✦</span><p>Membresías activas</p><h2>{{dashboard?.membresias?.activas ?? 0}}</h2></article>
@@ -2659,6 +2673,8 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
             </table>
           </div>
         </article>
+
+        </div>
       </ng-container>
       <ng-container *ngIf="seccion==='auditoria'">
         <section class="audit-page">
@@ -3773,6 +3789,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   productosCargando = false;
   productosError = '';
   herramientasAvanzadasAbiertas = false;
+  estadisticasDetalleAbierto = false;
   reporteIngresos: any = null;
   reporteAsistencias: any = null;
   reporteVencimientos: any[] = [];
