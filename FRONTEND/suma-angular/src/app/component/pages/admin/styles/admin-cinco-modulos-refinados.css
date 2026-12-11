@@ -1014,3 +1014,107 @@ footer.cf-global-footer{
     transform:none!important;
   }
 }
+
+
+/* 11-12-2026 · Ajuste cromático solicitado desde la referencia Vigorloom.
+   Ámbito EXCLUSIVO: dashboard administrativo. No modifica login, usuario,
+   entrenador, rutas, acciones, permisos ni datos. */
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook{
+  --vg-forest:#1d3b31;
+  --vg-forest-hover:#284c3e;
+  --vg-ivory:#f2f0ea;
+  --vg-white:#ffffff;
+  --vg-ink:#28382f;
+  --vg-muted:#717970;
+  --vg-outline:#e3e0d7;
+  --vg-shadow:0 6px 20px rgba(29,47,37,.065);
+  background:#f2f0ea!important;
+  color:#28382f!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook >aside.mg-current-sidebar{
+  background:#1d3b31!important;
+  background-image:linear-gradient(180deg,#214438 0%,#1d3b31 55%,#16332a 100%)!important;
+  border-color:#315246!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook >.mg-current-content,
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook .mg-current-workspace{
+  background:#f2f0ea!important;
+  background-image:none!important;
+  color:#28382f!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook .mg-current-topbar{
+  background:#f5f3ed!important;
+  background-image:none!important;
+  border-bottom:1px solid #e2ded3!important;
+  box-shadow:none!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace :is(.mg-efsrt-kpis article,.mg-efsrt-dashboard article,.admin-dashboard-grid article,.admin-kpis article,.admin-form-card,.admin-list-card,.mg-business-card,.mg-efsrt-panel,.mg-premium-card){
+  background:#fff!important;
+  background-image:none!important;
+  border:1px solid #e6e2d9!important;
+  border-radius:5px!important;
+  box-shadow:0 5px 18px rgba(26,46,34,.06)!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace :is(.mg-efsrt-kpis article,.mg-efsrt-dashboard article,.admin-dashboard-grid article,.admin-kpis article):hover{
+  box-shadow:0 9px 24px rgba(26,46,34,.095)!important;
+  border-color:#d8d4c9!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace :is(h1,h2,h3){
+  text-shadow:none!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace :is(.mg-vigor-welcome h2,.mg-efsrt-hero h2,.mg-efsrt-dashboard h2,.mg-business-head h2,.management-heading h2){
+  color:#28382f!important;
+  -webkit-text-fill-color:#28382f!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace :is(button,.admin-primary,.admin-secondary,input,select,textarea){
+  border-radius:4px!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace :is(button,.admin-primary,.admin-secondary):hover{
+  filter:none!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace :is(input,select,textarea){
+  background-color:#fff!important;
+  color:#28382f!important;
+  border-color:#dcded7!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace :is(input,select,textarea):focus-visible{
+  outline:2px solid #6a907e!important;
+  outline-offset:1px!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace :is(.table-wrap,.management-table,.mg-business-table){
+  border-color:#e6e2d9!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace :is(.management-table,.mg-business-table) thead{
+  background:#f4f3ee!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-current-workspace :is(.management-table,.mg-business-table) tbody tr:hover{
+  background:#f8f7f3!important;
+}
+.admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+.mg-mantis-search-wrap input{
+  background:#fff!important;
+  color:#28382f!important;
+}
+@media(max-width:760px){
+ .admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+ .mg-current-workspace{
+   min-width:0!important;
+   max-width:100%!important;
+   overflow-x:clip!important;
+ }
+ .admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
+ .mg-current-workspace :is(.mg-efsrt-kpis,.admin-kpis,.admin-dashboard-grid){
+   min-width:0!important;
+ }
+}
