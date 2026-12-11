@@ -17,7 +17,7 @@ class NotificacionesProgramadasService
 
         $ids = DB::table('notificaciones_programadas')
             ->where('estado', 'Pendiente')
-            ->where('fecha_programada', '<=', now())
+            ->where('fecha_programada', '<=', \Carbon\Carbon::now('UTC')->format('Y-m-d H:i:s'))
             ->orderBy('fecha_programada')
             ->limit($limite)
             ->pluck('id_programacion');
