@@ -16,10 +16,10 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
   selector: 'app-admin-integrado',
   standalone: true,
   imports: [CommonModule, FormsModule, ProductosComponent, AdminComunicacionComponent, AdminClienteFichaComponent, AdminGymSuiteComponent, AdminApplicationsComponent, AdminDashboardToolsComponent],
-  styleUrls: ['../mallqui-admin.css', '../ui-readable.css', './styles/admin-live.css', '../crossfit-final.css', './styles/admin-dashboard-polish.css', './styles/admin-dashboard-premium.css', './styles/admin-mantis-interactions.css', './styles/admin-dashboard-refined.css', './styles/admin-mantis-reference.css', './styles/admin-efsrt-validation.css', './styles/admin-mallqui-original-palette.css', './styles/admin-claridad.css', './styles/admin-efsrt-simplificado.css', './styles/admin-navegacion-clara.css', './styles/admin-usabilidad.css', './styles/admin-ux-claridad-final.css', './styles/admin-auditoria-practica.css', './styles/admin-pasos-faciles.css', './styles/admin-experiencia-amigable.css', './styles/admin-carbon-premium.css', './styles/admin-reservas-claras.css', './styles/admin-ui-product-finish.css', './styles/admin-mobile-topbar.css', './styles/admin-identidad-premium-real.css', './styles/admin-diseno-referencia-vigorlook.css', './styles/admin-vigorlook-sistema-unificado.css', './styles/admin-navegacion-interior-editorial.css', './styles/admin-menu-logout-premium-final.css', './styles/admin-notificaciones-vigorlook-premium.css', './styles/admin-cinco-modulos-refinados.css', './styles/admin-gymdash-figma-2026.css', './styles/admin-gymdash-layout-final.css', './styles/admin-gymdash-fidelidad-final.css', './styles/admin-gymdash-captura-exacta.css'],
+  styleUrls: ['../mallqui-admin.css', '../ui-readable.css', './styles/admin-live.css', '../crossfit-final.css', './styles/admin-dashboard-polish.css', './styles/admin-dashboard-premium.css', './styles/admin-mantis-interactions.css', './styles/admin-dashboard-refined.css', './styles/admin-mantis-reference.css', './styles/admin-efsrt-validation.css', './styles/admin-mallqui-original-palette.css', './styles/admin-claridad.css', './styles/admin-efsrt-simplificado.css', './styles/admin-navegacion-clara.css', './styles/admin-usabilidad.css', './styles/admin-ux-claridad-final.css', './styles/admin-auditoria-practica.css', './styles/admin-pasos-faciles.css', './styles/admin-experiencia-amigable.css', './styles/admin-carbon-premium.css', './styles/admin-reservas-claras.css', './styles/admin-ui-product-finish.css', './styles/admin-mobile-topbar.css', './styles/admin-identidad-premium-real.css', './styles/admin-diseno-referencia-vigorlook.css', './styles/admin-vigorlook-sistema-unificado.css', './styles/admin-navegacion-interior-editorial.css', './styles/admin-menu-logout-premium-final.css', './styles/admin-notificaciones-vigorlook-premium.css', './styles/admin-cinco-modulos-refinados.css', './styles/admin-gymdash-figma-2026.css', './styles/admin-gymdash-layout-final.css', './styles/admin-gymdash-fidelidad-final.css', './styles/admin-gymdash-captura-exacta.css', './styles/admin-gymdash-usuarios-cards.css'],
   encapsulation: ViewEncapsulation.None,
   template: `
-  <div id="mallqui-gymdash-reference" class="admin-shell admin-home-redesign mg-admin-studio mg-admin-vigorlook" [class.admin-sidebar-collapsed]="sidebarCerrado" [class.mg-mantis-collapsed]="sidebarCerrado" [class.mg-mantis-dark]="modoDashboard==='oscuro'" [class.mg-mantis-compact]="densidadDashboard==='compacta'" [class.mg-gymdash-home]="seccion==='dashboard'">
+  <div id="mallqui-gymdash-reference" class="admin-shell admin-home-redesign mg-admin-studio mg-admin-vigorlook" [class.admin-sidebar-collapsed]="sidebarCerrado" [class.mg-mantis-collapsed]="sidebarCerrado" [class.mg-mantis-dark]="modoDashboard==='oscuro'" [class.mg-mantis-compact]="densidadDashboard==='compacta'" [class.mg-gymdash-home]="seccion==='dashboard'" [class.gd-members-screen]="seccion==='clientes'">
     <header class="mg-current-topbar">
       <div class="mg-mantis-identity">
         <button type="button" class="mg-mantis-icon-button mg-mantis-nav-toggle" (click)="toggleSidebar()"
@@ -1043,113 +1043,85 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
 
       <ng-container *ngIf="seccion==='clientes'">
         <section class="clients-v3-shell" *ngIf="!clienteFormularioAbierto">
-          <header class="clients-v3-hero">
-            <div class="clients-v3-hero-copy">
-              <span>GESTIÓN DE SOCIOS</span>
-              <h2>Directorio de socios</h2>
-              <p>Consulta, registra y administra las personas inscritas en Mallqui Gym.</p>
-            </div>
-            <button type="button" class="clients-v3-new" (click)="nuevoCliente()">
-              <span aria-hidden="true">＋</span>
-              Registrar socio
+          <div class="gd-members-toolbar" role="search" aria-label="Buscar y filtrar socios">
+            <label class="gd-members-search">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+              <input type="search" [(ngModel)]="clientesBusqueda"
+                     (ngModelChange)="clientesPagina=1"
+                     placeholder="Buscar usuarios..." aria-label="Buscar socios por nombre, DNI, correo o teléfono">
+            </label>
+            <button type="button" class="gd-members-filter-btn"
+                    [attr.aria-expanded]="clientesFiltrosAbiertos"
+                    aria-controls="gd-members-filters"
+                    (click)="clientesFiltrosAbiertos=!clientesFiltrosAbiertos">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16l-6.5 7v6l-3 2v-8L4 5Z"/></svg>
+              Filtros <span *ngIf="clientesEstadoFiltro" class="gd-filter-count">1</span>
             </button>
-          </header>
-
-          <section class="clients-v3-stats">
-            <article>
-              <span class="clients-v3-stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.5"/><path d="M3 20v-1.5a6 6 0 0 1 12 0V20M18 11a3 3 0 0 1 0 6M18 17a4 4 0 0 1 3 3"/></svg></span>
-              <div><small>TOTAL DE SOCIOS</small><b>{{clientes.length}}</b><p>registros en el sistema</p></div>
-            </article>
-            <article>
-              <span class="clients-v3-stat-icon success" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 5 5L20 7"/></svg></span>
-              <div><small>SOCIOS ACTIVOS</small><b>{{clientesActivos}}</b><p>pueden usar el servicio</p></div>
-            </article>
-            <article>
-              <span class="clients-v3-stat-icon muted" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg></span>
-              <div><small>SOCIOS INACTIVOS</small><b>{{clientesInactivos}}</b><p>historial conservado</p></div>
-            </article>
-          </section>
-
-          <article class="clients-v3-card">
-            <div class="clients-v3-toolbar">
-              <div class="clients-v3-search">
-                <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></span>
-                <input
-                  [(ngModel)]="clientesBusqueda"
-                  (ngModelChange)="clientesPagina=1"
-                  placeholder="Buscar socio por DNI, nombre o correo" aria-label="Buscar socios por nombre, DNI o correo">
-              </div>
-
-              <select
-                class="clients-v3-filter"
-                [(ngModel)]="clientesEstadoFiltro"
-                (ngModelChange)="clientesPagina=1">
+            <button type="button" class="gd-members-new" (click)="nuevoCliente()">
+              <span aria-hidden="true">＋</span> Nuevo socio
+            </button>
+          </div>
+          <div id="gd-members-filters" class="gd-members-filter-panel" *ngIf="clientesFiltrosAbiertos">
+            <label>Estado del socio
+              <select [(ngModel)]="clientesEstadoFiltro" (ngModelChange)="clientesPagina=1"
+                      aria-label="Filtrar socios por estado">
                 <option value="">Todos los estados</option>
-                <option value="Activo">Solo activos</option>
-                <option value="Inactivo">Solo inactivos</option>
+                <option value="Activo">Activos</option>
+                <option value="Inactivo">Inactivos</option>
               </select>
-
-
+            </label>
+            <button type="button" (click)="clientesEstadoFiltro='';clientesBusqueda='';clientesPagina=1">Limpiar filtros</button>
+            <span>{{clientesFiltrados.length}} socios encontrados</span>
+          </div>
+          <div class="gd-members-grid" aria-label="Tarjetas de socios registrados">
+            <article class="gd-member-card" *ngFor="let c of clientesPaginados">
+              <header class="gd-member-card-head">
+                <span class="gd-member-avatar" aria-hidden="true">{{inicialesCliente(c)}}</span>
+                <div class="gd-member-identity">
+                  <h2>{{nombreCliente(c)}}</h2>
+                  <small>Socio #{{c.id_cliente}}</small>
+                </div>
+                <button type="button" class="gd-member-menu-button"
+                        [attr.aria-label]="'Opciones de '+nombreCliente(c)"
+                        [attr.aria-expanded]="clienteMenuAbiertoId===c.id_cliente"
+                        (click)="clienteMenuAbiertoId=clienteMenuAbiertoId===c.id_cliente?null:c.id_cliente">⋯</button>
+              </header>
+              <div class="gd-member-details">
+                <p>
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/></svg>
+                  <span>{{c.correo || 'Correo no registrado'}}</span>
+                </p>
+                <p>
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8.2 3.5h2l1.2 4-2.1 1.6a15 15 0 0 0 5.4 5.4l1.6-2.1 4 1.2v2a3.3 3.3 0 0 1-3.6 3.3A17 17 0 0 1 5 6.8 3.3 3.3 0 0 1 8.2 3.5Z"/></svg>
+                  <span>{{c.telefono || 'Teléfono no registrado'}}</span>
+                </p>
+              </div>
+              <div class="gd-member-card-bottom">
+                <div class="gd-member-tags">
+                  <span class="gd-member-status" [class.is-inactive]="c.estado!=='Activo'">{{c.estado || 'Sin estado'}}</span>
+                  <span class="gd-member-id">DNI: {{c.dni || 'Sin registrar'}}</span>
+                </div>
+                <button type="button" class="gd-member-view" (click)="clienteMenuAbiertoId=null;abrirFichaCliente(c.id_cliente)">Ver ficha</button>
+              </div>
+              <div class="gd-member-actions-menu" *ngIf="clienteMenuAbiertoId===c.id_cliente"
+                   (keydown.escape)="clienteMenuAbiertoId=null"
+                   [attr.aria-label]="'Acciones disponibles para '+nombreCliente(c)">
+                <button type="button" (click)="clienteMenuAbiertoId=null;abrirFichaCliente(c.id_cliente)">Ver ficha del socio</button>
+                <button type="button" (click)="clienteMenuAbiertoId=null;editarCliente(c)">Editar información</button>
+                <button type="button" *ngIf="c.estado==='Activo'"
+                        (click)="clienteMenuAbiertoId=null;desactivarCliente(c.id_cliente)">Desactivar socio</button>
+                <button type="button" *ngIf="c.estado!=='Activo'"
+                        (click)="clienteMenuAbiertoId=null;editarCliente(c)">Modificar estado</button>
+              </div>
+            </article>
+            <div class="gd-members-empty" *ngIf="!clientesPaginados.length">
+              <strong>No encontramos socios</strong>
+              <p>Cambia la búsqueda o el filtro, o registra un socio nuevo.</p>
+              <button type="button" (click)="clientesBusqueda='';clientesEstadoFiltro='';clientesPagina=1">Restablecer búsqueda</button>
             </div>
+          </div>
 
-            <div class="clients-v3-table-wrap">
-              <table class="clients-v3-table">
-                <thead>
-                  <tr>
-                    <th>SOCIO</th>
-                    <th>DNI</th>
-                    <th>CONTACTO</th>
-                    <th>ESTADO</th>
-                    <th>ACCIONES</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr *ngFor="let c of clientesPaginados">
-                    <td>
-                      <div class="clients-v3-person">
-                        <span>{{inicialesCliente(c)}}</span>
-                        <div>
-                          <b>{{nombreCliente(c)}}</b>
-                          <small>Socio #{{c.id_cliente}}</small>
-                        </div>
-                      </div>
-                    </td>
-                    <td><span class="clients-v3-dni">{{c.dni || 'Sin DNI'}}</span></td>
-                    <td>
-                      <div class="clients-v3-contact">
-                        <b>{{c.correo || 'Sin correo'}}</b>
-                        <small>{{c.telefono || 'Sin teléfono'}}</small>
-                      </div>
-                    </td>
-                    <td>
-                      <span class="clients-v3-status" [class.inactive]="c.estado!=='Activo'">
-                        <i></i>{{c.estado}}
-                      </span>
-                    </td>
-                    <td>
-                      <div class="clients-v3-actions">
-                        <button type="button" class="view" (click)="abrirFichaCliente(c.id_cliente)">Ver ficha</button>
-                        <button type="button" class="edit" [attr.aria-label]="'Editar datos del socio '+nombreCliente(c)" title="Modificar datos del socio" (click)="editarCliente(c)">Editar</button>
-                        <button *ngIf="c.estado==='Activo'" type="button" class="danger" [attr.aria-label]="'Desactivar socio '+nombreCliente(c)" title="Desactivar al socio, conservando su historial" (click)="desactivarCliente(c.id_cliente)">Desactivar</button>
-                      </div>
-                    </td>
-                  </tr>
-
-                  <tr *ngIf="!clientesPaginados.length">
-                    <td colspan="5">
-                      <div class="clients-v3-empty">
-                        <span>⌕</span>
-                        <b>No encontramos socios</b>
-                        <p>Prueba otra búsqueda o registra un nuevo miembro.</p>
-                        <button type="button" (click)="nuevoCliente()">＋ Registrar socio</button>
-                      </div>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <footer class="clients-v3-footer">
+          <footer class="clients-v3-footer">
               <span>Mostrando {{clientesPaginados.length}} de {{clientesFiltrados.length}} socios</span>
               <div *ngIf="clientesPaginasTotal>1">
                 <button type="button" [disabled]="clientesPagina<=1" (click)="clientesPagina=clientesPagina-1">←</button>
@@ -5357,6 +5329,9 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     const apellidos=String(c?.apellidos||'').trim();
     return ((nombres.charAt(0)||'C')+(apellidos.charAt(0)||'')).toUpperCase();
   }
+
+  clientesFiltrosAbiertos = false;
+  clienteMenuAbiertoId: number | null = null;
 
   get clientesFiltrados(): any[] {
     const q=this.clientesBusqueda.trim().toLowerCase();
