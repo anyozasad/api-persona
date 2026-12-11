@@ -814,6 +814,25 @@ describe('AdminIntegradoComponent - pruebas funcionales del dashboard', () => {
     expect(component.error).toContain('Laravel devolvió un error 503');
   });
 
+  it('al navegar General y Avanzado conserva horarios reales y no habilita datos demo', () => {
+    component.configDisponible=true;
+    component.configuracionForm={
+      ...component.configuracionForm,nombre_gimnasio:'Mallqui Gym',
+      hora_apertura:'06:00',hora_cierre:'21:30',
+      frase_publicitaria:'Descripción del gimnasio desde MySQL',
+      horario_detalle:'Horario personalizado'
+    };
+    component.gdSeleccionarConfigTab('avanzado');
+    expect(component.configuracionForm.hora_cierre).toBe('21:30');
+    expect(component.gdConfigTab).toBe('avanzado');
+    component.gdMostrarHerramientasAvanzadas=true;
+    component.gdSeleccionarConfigTab('general');
+    expect(component.configuracionForm.frase_publicitaria).toContain('MySQL');
+    expect(component.configuracionForm.horario_detalle).toBe('Horario personalizado');
+    expect(component.gdConfigTab).toBe('general');
+    expect(api.guardarConfiguracion).not.toHaveBeenCalled();
+  });
+
   it('Configuración carga datos de MySQL y diferencia conexión de esquema', () => {
     api.estadoOperativo.and.returnValue(of({
       api:true,database:true,operativo:false,faltantes:['reservas','clases']

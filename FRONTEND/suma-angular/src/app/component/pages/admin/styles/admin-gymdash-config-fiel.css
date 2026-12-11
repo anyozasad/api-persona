@@ -557,10 +557,11 @@
    Evitan que el padding heredado del panel desplace el área de configuración. */
 @media(min-width:901px){
   #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary:has(.gd-figma-config){
-    --mg-sidebar:275px!important;
+    --mg-sidebar:256px!important;
+    grid-template-columns:256px minmax(0,1fr)!important;
   }
   #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary:has(.gd-figma-config)>aside.mg-current-sidebar{
-    box-sizing:border-box!important;width:275px!important;min-width:275px!important;max-width:275px!important;
+    box-sizing:border-box!important;width:256px!important;min-width:256px!important;max-width:256px!important;
     padding:0!important;right:auto!important;
   }
   #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary:has(.gd-figma-config)>main.mg-current-content{
@@ -573,7 +574,7 @@
     padding:26px 25px 42px!important;margin:0!important;
   }
   #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary:has(.gd-figma-config)>header.mg-current-topbar{
-    left:275px!important;right:0!important;width:calc(100% - 275px)!important;
+    left:256px!important;right:0!important;width:calc(100% - 256px)!important;
     box-sizing:border-box!important;
   }
 }
@@ -647,4 +648,66 @@
     grid-column:2!important;width:100%!important;max-width:100%!important;
     margin-left:0!important;padding:0!important;min-width:0!important;
   }
+}
+
+/* 11/12 · General = referencia Figma, extras disponibles en Avanzado.
+   No se reemplazan horarios ni datos reales por valores de la maqueta. */
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary .gd-figma-config
+.gd-config-tabs{position:static!important;top:auto!important;}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary
+.gd-figma-config .gd-config-main-heading svg.gd-config-building{
+  display:block!important;flex:0 0 22px!important;
+  width:22px!important;height:22px!important;stroke:#111827!important;
+  color:#111827!important;background:transparent!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary .gd-figma-config
+.config-main-grid{
+  display:flex!important;flex-direction:column!important;gap:24px!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary .gd-figma-config
+.config-main-grid>.config-business{
+  padding:24px!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary .gd-figma-config
+.config-main-grid>.gd-hours-card{
+  margin-bottom:0!important;padding:24px!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary .gd-figma-config
+.gd-config-fields label{
+  font:500 14px/1.35 Inter,"Segoe UI",Arial,sans-serif!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary .gd-figma-config
+.gd-config-additional{
+  margin-top:24px!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary .gd-figma-config
+.gd-config-additional-note{
+  color:#657284!important;font:400 13px/1.6 Inter,"Segoe UI",Arial,sans-serif!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary .gd-figma-config
+.gd-config-additional .gd-config-extra{
+  margin-top:16px!important;border-top:0!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary .gd-figma-config
+.gd-config-additional .gd-hours-extras{
+  margin-top:12px!important;padding:17px 0!important;
+}
+@media(min-width:901px){
+ #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary:has(.gd-figma-config):not(.admin-sidebar-collapsed){
+   --mg-sidebar:256px!important;grid-template-columns:256px minmax(0,1fr)!important;
+ }
+ #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary:has(.gd-figma-config):not(.admin-sidebar-collapsed)>aside.mg-current-sidebar{
+   width:256px!important;min-width:256px!important;max-width:256px!important;
+ }
+ #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary:has(.gd-figma-config):not(.admin-sidebar-collapsed)>header.mg-current-topbar{
+   left:256px!important;width:calc(100% - 256px)!important;
+ }
+ #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary:has(.gd-figma-config):not(.admin-sidebar-collapsed)>main.mg-current-content>.mg-current-workspace{
+   padding:24px 24px 0!important;
+ }
+}
+@media(max-width:800px){
+ #mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-config-additional .gd-config-fields{
+   grid-template-columns:1fr!important;
+ }
 }

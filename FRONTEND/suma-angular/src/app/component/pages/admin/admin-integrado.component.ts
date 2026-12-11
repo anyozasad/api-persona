@@ -2807,10 +2807,10 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
                 <button type="button" disabled title="No se permite borrar todos los datos del gimnasio desde esta pantalla.">Eliminar Todos los Datos</button>
               </div>
             </div>
-            <button *ngIf="gdMostrarHerramientasAvanzadas" type="button" class="gd-advanced-expand"
-              aria-label="Ocultar herramientas de diagnóstico"
-              (click)="gdMostrarHerramientasAvanzadas=false">
-              Ocultar herramientas de diagnóstico
+            <button type="button" class="gd-advanced-expand"
+              [attr.aria-expanded]="gdMostrarHerramientasAvanzadas"
+              (click)="gdMostrarHerramientasAvanzadas=!gdMostrarHerramientasAvanzadas">
+              {{gdMostrarHerramientasAvanzadas ? 'Ocultar datos y herramientas adicionales' : 'Ver datos y herramientas adicionales'}}
             </button>
           </article>
           <details *ngIf="gdConfigTab==='avanzado' && gdMostrarHerramientasAvanzadas" class="config-maintenance" aria-label="Mantenimiento de la base de datos">
@@ -2884,7 +2884,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
           <div class="config-main-grid" *ngIf="gdConfigTab==='general'">
             <article class="config-card config-business">
               <div class="config-card-head gd-config-main-heading">
-                <span class="gd-config-heading-symbol" aria-hidden="true">▦</span>
+                <svg class="gd-config-heading-symbol gd-config-building" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="1"/><path d="M9 6h2M15 6h.1M9 10h2M15 10h.1M9 14h2M15 14h.1M10 22v-4h4v4"/></svg>
                 <h3>Información del Gimnasio</h3>
               </div>
 
@@ -2898,25 +2898,16 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
                 <label class="span-2">Dirección
                   <input [(ngModel)]="configuracionForm.direccion" name="cfg_direccion" maxlength="255" [disabled]="!configDisponible">
                 </label>
-                <label>Correo electrónico
+                <label>Email
                   <input type="email" [(ngModel)]="configuracionForm.correo" name="cfg_correo" maxlength="150" placeholder="Correo del gimnasio" [disabled]="!configDisponible">
                 </label>
-                <label>Sitio web
+                <label>Sitio Web
                   <input readonly value="mallqui-gym-gymdash-frontend.onrender.com" aria-label="Sitio web del sistema, solo lectura" title="El dominio se configura en Render, no en MySQL">
                 </label>
                 <label class="span-2">Descripción
                   <textarea [(ngModel)]="configuracionForm.frase_publicitaria" name="cfg_frase" rows="3" maxlength="255" [disabled]="!configDisponible"></textarea>
                 </label>
               </div>
-              <details class="gd-config-extra">
-                <summary>Otros datos del gimnasio</summary>
-                <div class="config-form-grid gd-config-fields">
-                  <label>RUC (opcional)<input [(ngModel)]="configuracionForm.ruc" name="cfg_ruc" maxlength="11" inputmode="numeric" placeholder="11 dígitos" [disabled]="!configDisponible"></label>
-                  <label>Referencia del local<input [(ngModel)]="configuracionForm.referencia" name="cfg_referencia" maxlength="255" [disabled]="!configDisponible"></label>
-                  <label>Tarifa diaria (S/)<input type="number" min="0" step="0.50" [(ngModel)]="configuracionForm.tarifa_diaria" name="cfg_tarifa_diaria" [disabled]="!configDisponible"></label>
-                  <label class="span-2">Información de productos<textarea [(ngModel)]="configuracionForm.mensaje_productos" name="cfg_productos" rows="3" [disabled]="!configDisponible"></textarea></label>
-                </div>
-              </details>
               <button type="button" class="gd-config-save-button" (click)="guardarConfiguracion()" [disabled]="configGuardando || !configDisponible">▣ {{configGuardando ? 'Guardando...' : 'Guardar Cambios'}}</button>
             </article>
 
@@ -2943,7 +2934,27 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
                   </div>
                 </fieldset>
               </div>
-              <details class="gd-hours-extras">
+            </article>
+          </div>
+
+          <article *ngIf="gdConfigTab==='avanzado' && gdMostrarHerramientasAvanzadas"
+                   class="config-card gd-config-additional" aria-label="Opciones adicionales del gimnasio">
+            <div class="gd-settings-heading">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="2" fill="white"/><circle cx="16" cy="12" r="2" fill="white"/></svg>
+              <h3>Datos y horarios adicionales</h3>
+            </div>
+            <p class="gd-config-additional-note">Estos ajustes conservan sus valores de Mallqui Gym. La pestaña General muestra solo los campos de la referencia.</p>
+              <details class="gd-config-extra" open>
+                <summary>Otros datos del gimnasio</summary>
+                <div class="config-form-grid gd-config-fields">
+                  <label>RUC (opcional)<input [(ngModel)]="configuracionForm.ruc" name="cfg_ruc" maxlength="11" inputmode="numeric" placeholder="11 dígitos" [disabled]="!configDisponible"></label>
+                  <label>Referencia del local<input [(ngModel)]="configuracionForm.referencia" name="cfg_referencia" maxlength="255" [disabled]="!configDisponible"></label>
+                  <label>Tarifa diaria (S/)<input type="number" min="0" step="0.50" [(ngModel)]="configuracionForm.tarifa_diaria" name="cfg_tarifa_diaria" [disabled]="!configDisponible"></label>
+                  <label class="span-2">Información de productos<textarea [(ngModel)]="configuracionForm.mensaje_productos" name="cfg_productos" rows="3" [disabled]="!configDisponible"></textarea></label>
+                </div>
+              </details>
+
+              <details class="gd-hours-extras" open>
                 <summary>Horario por día, descansos y excepciones</summary>
                 <p>Si sábado y domingo tienen horarios diferentes, consérvalos aquí. El horario común de fin de semana es opcional.</p>
                 <div class="config-days">
@@ -2957,9 +2968,10 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
                   <textarea [(ngModel)]="configuracionForm.horario_detalle" name="cfg_horario_detalle" rows="5" [disabled]="!configDisponible"></textarea>
                 </label>
               </details>
-            </article>
-          </div>
 
+            <button type="button" class="gd-config-save-button" (click)="guardarConfiguracion()"
+              [disabled]="configGuardando || !configDisponible">{{configGuardando ? 'Guardando...' : 'Guardar datos adicionales'}}</button>
+          </article>
           <div class="config-secondary-grid" *ngIf="(gdConfigTab==='avanzado' && gdMostrarHerramientasAvanzadas) || gdConfigTab==='notificaciones'">
             <article class="config-card" *ngIf="gdConfigTab==='avanzado'">
               <div class="config-card-head simple">
