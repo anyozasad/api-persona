@@ -202,7 +202,7 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
         </button>
       </div>
       <section class="mg-focus-taskbar mg-compact-modules mg-role-nav" *ngIf="areaActualAdmin as area" [attr.aria-label]="'Módulos de '+area.nombre">
-        <nav class="mg-focus-task-tabs mg-task-tabs-visible" [attr.aria-label]="'Elegir tarea en '+area.nombre">
+        <nav class="mg-focus-task-tabs" [attr.aria-label]="'Elegir tarea en '+area.nombre">
           <button type="button" *ngFor="let tarea of area.opciones"
             [class.active]="seccion===tarea.id"
             [attr.aria-current]="seccion===tarea.id ? 'page' : null"
