@@ -28,15 +28,24 @@
   <div class="fs-primary">
     <article class="fs-panel">
       <header><h3>Crecimiento Mensual</h3><small>Usuarios nuevos</small></header>
-      <div class="fs-growth" role="img" aria-label="Altas de socios durante los últimos seis meses">
-        <div class="fs-ticks"><span *ngFor="let tick of ticksCrecimiento">{{tick}}</span></div>
-        <div class="fs-bars-space">
-          <div class="fs-lines"><i></i><i></i><i></i><i></i><i></i></div>
-          <div class="fs-bars"><div class="fs-bar-group" *ngFor="let p of crecimiento">
-            <div class="fs-bar" [style.height.%]="alturaBarra(p.total)" [attr.title]="p.total + ' usuarios nuevos'"></div>
-            <span>{{p.mes}}</span>
-          </div></div>
-        </div>
+      <div class="fs-growth-svg-wrap">
+        <svg class="fs-growth-svg" viewBox="0 0 620 320" preserveAspectRatio="xMidYMid meet"
+             role="img" aria-label="Crecimiento de usuarios registrados durante los últimos seis meses">
+          <g class="fs-growth-grid" *ngFor="let tick of ticksCrecimiento; let i=index">
+            <line x1="72" x2="600" [attr.y1]="38 + i * 60" [attr.y2]="38 + i * 60"/>
+            <text x="59" [attr.y]="43 + i * 60" text-anchor="end">{{tick}}</text>
+          </g>
+          <line x1="72" y1="38" x2="72" y2="278" stroke="#bdc1c9" stroke-width="1"/>
+          <line x1="72" y1="278" x2="600" y2="278" stroke="#bdc1c9" stroke-width="1"/>
+          <g *ngFor="let b of barrasCrecimiento">
+            <rect class="fs-growth-bar"
+                  [attr.x]="b.x" [attr.y]="b.y"
+                  [attr.width]="60" [attr.height]="b.altura" rx="5"
+                  [attr.aria-label]="b.total + ' usuarios registrados en ' + b.mes"/>
+            <text class="fs-month-label" [attr.x]="b.x + 30"
+                  y="305" text-anchor="middle">{{b.mes}}</text>
+          </g>
+        </svg>
       </div>
       <p class="fs-empty" *ngIf="!crecimientoConDatos">No hay nuevas inscripciones registradas durante estos meses.</p>
     </article>
@@ -68,7 +77,10 @@
         </g>
         <line x1="54" y1="236" x2="650" y2="236" stroke="#a9adb5" stroke-width="1"/>
         <line x1="54" y1="28" x2="54" y2="236" stroke="#a9adb5" stroke-width="1"/>
-        <path *ngIf="actividadConDatos" [attr.d]="lineaHoras" stroke="#397ef1" fill="none" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+        <path *ngIf="actividad.length" [attr.d]="lineaHoras" stroke="#397ef1" fill="none"
+              [attr.stroke-width]="actividadConDatos ? 2.7 : 1.6"
+              [attr.opacity]="actividadConDatos ? 1 : 0.6"
+              stroke-linejoin="round" stroke-linecap="round"/>
         <g *ngFor="let p of puntosHoras">
           <circle *ngIf="actividadConDatos" [attr.cx]="p.x" [attr.cy]="p.y" r="4.3" fill="#397ef1"/>
           <text class="fs-hour-label" [attr.x]="p.x" y="263" text-anchor="middle">{{p.hora}}</text>
