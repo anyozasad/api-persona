@@ -1196,7 +1196,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
               Filtros <span *ngIf="clientesEstadoFiltro" class="gd-filter-count">1</span>
             </button>
             <button type="button" class="gd-members-new" aria-label="Agregar Socio" title="Registrar un nuevo socio" (click)="nuevoCliente()">
-              <span aria-hidden="true">＋</span> Nuevo socio
+              <span aria-hidden="true">＋</span> Nuevo Usuario
             </button>
           </div>
           <div id="gd-members-filters" class="gd-members-filter-panel" *ngIf="clientesFiltrosAbiertos">
