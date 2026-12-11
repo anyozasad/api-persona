@@ -145,26 +145,31 @@ try {
     }
   });
 
-  await paso('El logo es el archivo real del gimnasio y la campana abre sus notificaciones',async()=>{
+  await paso('GymDash respeta su captura, mantiene el logo oficial y las notificaciones',async()=>{
     await page.goto(base+'/admin',{waitUntil:'domcontentloaded'});
+    const titulo=page.locator('.mg-current-sidebar .gd-plain-brand');
+    await titulo.waitFor({timeout:15000});
+    assert.equal((await titulo.innerText()).trim(),'GymDash',
+      'La portada debe mostrar la marca textual sencilla de la referencia.');
     const logo=page.locator('.mg-current-sidebar .mg-brand-logo');
-    await logo.waitFor({timeout:15000});
-    assert.equal(await logo.getAttribute('src'),'/assets/mallqui-logo.svg',
-      'La identidad del gimnasio no debe ser una letra M provisional.');
+    await logo.waitFor({state:'attached',timeout:15000});
+    assert.equal(await logo.getAttribute('src'),'/assets/mallqui-logo.svg');
     const asset=await context.request.get(base+'/assets/mallqui-logo.svg');
-    assert.equal(asset.status(),200,'El logo oficial debe existir localmente sin depender de internet.');
+    assert.equal(asset.status(),200,'El logotipo real debe continuar disponible para el sistema.');
     assert.match((await asset.text()).slice(0,180),/<svg /);
-    const cargado=await logo.evaluate(img=>img.complete && img.naturalWidth>0);
-    assert.ok(cargado,'El logo del gimnasio debe mostrarse correctamente.');
+    assert.equal(await logo.isVisible(),false,
+      'La referencia de Figma utiliza wordmark, no un icono grande en su menú.');
+    // En Inicio la cabecera solo muestra Dashboard y el perfil, como Figma.
+    // La campana permanece funcional en los otros módulos; no se elimina.
+    await page.locator('.mg-focus-nav-button').nth(1).click();
     const campana=page.getByRole('button',{name:'Notificaciones y pendientes'});
-    assert.equal(await campana.locator('svg.mg-notification-icon').count(),1,
-      'Notificaciones debe tener una campana SVG, no un símbolo extraño.');
+    await campana.waitFor({state:'visible',timeout:8000});
+    assert.equal(await campana.locator('svg.mg-notification-icon').count(),1);
     await campana.click();
     await page.getByRole('region',{name:'Notificaciones'}).waitFor({timeout:8000});
     assert.equal(await campana.getAttribute('aria-expanded'),'true');
     await campana.click();
-    assert.equal(await page.getByRole('region',{name:'Notificaciones'}).count(),0,
-      'La campana debe cerrar también el panel al pulsarla de nuevo.');
+    assert.equal(await page.getByRole('region',{name:'Notificaciones'}).count(),0);
   });
 
   await paso('Panel inicia con indicadores y gráficos sin controles duplicados',async()=>{
@@ -172,6 +177,32 @@ try {
     await page.locator('.mg-efsrt-kpis').waitFor({timeout:25000});
     assert.equal(await page.locator('.mg-efsrt-kpis article').count(),4,
       'El inicio debe conservar cuatro indicadores reales.');
+    const gymdash=await page.evaluate(()=>{
+      const sel=s=>document.querySelector(s);
+      const box=s=>sel(s)?.getBoundingClientRect();
+      const metricas=[...document.querySelectorAll('.mg-efsrt-kpis>article')].map(el=>el.getBoundingClientRect());
+      return {
+        sidebar:box('#mallqui-gymdash-reference>aside.mg-current-sidebar')?.width,
+        topbar:box('#mallqui-gymdash-reference>header.mg-current-topbar')?.height,
+        metrics:metricas.map(b=>({x:b.x,y:b.y,height:b.height})),
+        feed:box('.gd-live-feed')?.y,
+        left:box('.gd-activity-card')?.width,
+        right:box('.gd-upcoming-card')?.width,
+      };
+    });
+    if((page.viewportSize()?.width||0)>1000){
+      assert.ok(Math.abs((gymdash.sidebar||0)-275)<5,
+        'El sidebar debe medir 275px como GymDash.');
+      assert.ok(Math.abs((gymdash.topbar||0)-74)<6,
+        'La cabecera debe ser compacta y de 74px.');
+      assert.ok(gymdash.metrics.every(x=>Math.abs(x.height-153)<7),
+        'Los 4 KPI deben tener la misma altura que la referencia.');
+      assert.ok(gymdash.metrics.every(x=>Math.abs(x.y-gymdash.metrics[0].y)<4),
+        'Los 4 indicadores deben compartir la misma fila.');
+      assert.ok(gymdash.left > gymdash.right*1.6,
+        'Actividad Reciente debe ser claramente más ancha que Próximos Eventos.');
+    }
+
     assert.equal(await page.locator('.mg-efsrt-actions button').count(),0,
       'Los accesos rápidos no deben duplicar el menú lateral.');
     assert.equal(await page.locator('.mg-efsrt-work').count(),0,
