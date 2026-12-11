@@ -202,21 +202,12 @@ import { catchError, forkJoin, of, Subscription, tap, timeout } from 'rxjs';
         </button>
       </div>
       <section class="mg-focus-taskbar mg-compact-modules mg-role-nav" *ngIf="areaActualAdmin as area" [attr.aria-label]="'Módulos de '+area.nombre">
-        <nav class="mg-focus-task-tabs" [attr.aria-label]="'Elegir tarea en '+area.nombre">
-          <button type="button" *ngFor="let tarea of area.opciones.slice(0, area.id==='ventas' ? 4 : 3)"
+        <nav class="mg-focus-task-tabs mg-task-tabs-visible" [attr.aria-label]="'Elegir tarea en '+area.nombre">
+          <button type="button" *ngFor="let tarea of area.opciones"
             [class.active]="seccion===tarea.id"
             [attr.aria-current]="seccion===tarea.id ? 'page' : null"
             [attr.title]="tarea.nombre + ': ' + (guiasTareasAdmin[tarea.id] || area.ayuda)"
             (click)="cambiarSegcion(tarea.id)">{{tarea.nombre}}</button>
-          <details *ngIf="area.opciones.length > (area.id==='ventas' ? 4 : 3)" class="mg-role-extra-tabs"
-              [open]="area.opciones[area.id==='ventas' ? 4 : 3].id===seccion">
-            <summary>Otras funciones</summary>
-            <div class="mg-role-extra-list">
-              <button type="button" *ngFor="let tarea of area.opciones.slice(area.id==='ventas' ? 4 : 3)"
-                [class.active]="seccion===tarea.id" [attr.aria-current]="seccion===tarea.id ? 'page' : null"
-                (click)="cambiarSegcion(tarea.id)">{{tarea.nombre}}</button>
-            </div>
-          </details>
         </nav>
       </section>
       <section class="mg-role-task-guide" *ngIf="seccion!=='dashboard'" aria-label="Para qué sirve esta pantalla">
