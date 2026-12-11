@@ -323,23 +323,23 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
           <section class="mg-efsrt-kpis" aria-label="Indicadores obtenidos de MySQL">
             <article>
               <span>Socios activos</span><span class="gd-kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M17 9a3 3 0 0 1 0 6M17 17a4 4 0 0 1 4 3"/></svg></span>
-              <strong>{{fuenteKpiDisponible('socios') ? (dashboard?.clientes?.activos ?? clientesActivos ?? 0) : '—'}}</strong>
-              <small>{{dashboardCargando ? 'Cargando información...' : (fuenteKpiDisponible('socios') ? 'Miembros registrados' : 'Datos de socios no disponibles')}}</small>
+              <strong>{{indicadoresRapidos?.clientes?.activos ?? (fuenteKpiDisponible('socios') ? (dashboard?.clientes?.activos ?? clientesActivos ?? 0) : '—')}}</strong>
+              <small>{{indicadoresRapidos?.clientes ? 'Miembros registrados' : (dashboardCargando ? 'Consultando socios...' : (fuenteKpiDisponible('socios') ? 'Miembros registrados' : 'Datos de socios no disponibles'))}}</small>
             </article>
             <article>
               <span>Reservas de hoy</span><span class="gd-kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M7 2v5M17 2v5M3 9h18M8 14l3 3 5-5"/></svg></span>
-              <strong>{{fuenteKpiDisponible('reservas') ? (dashboard?.reservas?.hoy ?? reservasHoyDashboard().length) : '—'}}</strong>
-              <small>{{dashboardCargando ? 'Cargando información...' : (fuenteKpiDisponible('reservas') ? 'Sesiones programadas' : 'Falta habilitar las reservas en MySQL')}}</small>
+              <strong>{{indicadoresRapidos?.reservas?.hoy ?? (fuenteKpiDisponible('reservas') ? (dashboard?.reservas?.hoy ?? reservasHoyDashboard().length) : '—')}}</strong>
+              <small>{{indicadoresRapidos?.reservas ? 'Sesiones programadas' : (dashboardCargando ? 'Consultando reservas...' : (fuenteKpiDisponible('reservas') ? 'Sesiones programadas' : 'Falta habilitar las reservas en MySQL'))}}</small>
             </article>
             <article>
               <span>Membresías por vencer</span><span class="gd-kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>
-              <strong>{{dashboardCargando ? '—' : (dashboard?.membresias ? totalMembresiasPorVencerDashboard : '—')}}</strong>
-              <small>{{dashboardCargando ? 'Cargando información...' : (dashboard?.membresias ? 'Próximos 7 días' : 'Información no disponible')}}</small>
+              <strong>{{indicadoresRapidos?.membresias?.por_vencer_7_dias ?? (dashboardCargando ? '—' : (dashboard?.membresias ? totalMembresiasPorVencerDashboard : '—'))}}</strong>
+              <small>{{indicadoresRapidos?.membresias ? 'Próximos 7 días' : (dashboardCargando ? 'Consultando membresías...' : (dashboard?.membresias ? 'Próximos 7 días' : 'Información no disponible'))}}</small>
             </article>
             <article>
               <span>Ingresos del mes</span><span class="gd-kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 15h3M14 15h4"/></svg></span>
-              <strong>{{fuenteKpiDisponible('ingresos') ? 'S/ ' + ((dashboard?.ingresos?.total_mes ?? 0) | number:'1.2-2') : '—'}}</strong>
-              <small>{{dashboardCargando ? 'Cargando información...' : (fuenteKpiDisponible('ingresos') ? 'Pagos y ventas' : 'Faltan tablas de pagos y ventas')}}</small>
+              <strong>{{indicadoresRapidos?.ingresos ? 'S/ ' + (indicadoresRapidos.ingresos.total_mes | number:'1.2-2') : (fuenteKpiDisponible('ingresos') ? 'S/ ' + ((dashboard?.ingresos?.total_mes ?? 0) | number:'1.2-2') : '—')}}</strong>
+              <small>{{indicadoresRapidos?.ingresos ? 'Pagos y ventas confirmados' : (dashboardCargando ? 'Consultando ingresos...' : (fuenteKpiDisponible('ingresos') ? 'Pagos y ventas' : 'Faltan tablas de pagos y ventas'))}}</small>
             </article>
           </section>
 
@@ -367,8 +367,8 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
               </div>
               <ng-template #gdSinActividad>
                 <div class="gd-feed-empty">
-                  <strong>{{dashboardCargando ? 'Consultando movimientos...' : 'Sin movimientos recientes'}}</strong>
-                  <p>{{dashboardCargando ? 'Cargando registros del gimnasio.' : 'Las reservas y pagos registrados aparecerán aquí.'}}</p>
+                  <strong>{{dashboardCargando && actividadRapida===null ? 'Consultando movimientos...' : 'Sin movimientos recientes'}}</strong>
+                  <p>{{dashboardCargando && actividadRapida===null ? 'Cargando registros del gimnasio.' : 'Las reservas y pagos registrados aparecerán aquí.'}}</p>
                 </div>
               </ng-template>
               <div class="gd-feed-footer">
@@ -401,7 +401,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
               </div>
               <ng-template #gdSinEventos>
                 <div class="gd-feed-empty">
-                  <strong>{{dashboardCargando ? 'Consultando agenda...' : 'No hay clases próximas'}}</strong>
+                  <strong>{{dashboardCargando && eventosRapidos===null ? 'Consultando agenda...' : 'No hay clases próximas'}}</strong>
                   <p>Cuando se registren horarios o reservas aparecerán aquí.</p>
                 </div>
               </ng-template>
@@ -3469,6 +3469,11 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   clienteRegistroFalloServidor = false;
   ultimoAccesoCliente = '';
   dashboard: any = null;
+  indicadoresRapidos: any = null;
+  actividadRapida: Array<{fecha:string;titulo:string;descripcion:string;tipo:string;destino:string}> | null = null;
+  eventosRapidos: Array<{fecha:string;titulo:string;descripcion:string;destino:string}> | null = null;
+  dashboardRapidoCargando = false;
+  dashboardRapidoError = '';
   productosCargando = false;
   productosError = '';
   herramientasAvanzadasAbiertas = false;
@@ -5464,11 +5469,35 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
 
     this.actualizandoDatos=true;
     this.dashboardCargando=!this.dashboard;
+    this.dashboardRapidoCargando=!this.dashboard;
+    this.dashboardRapidoError='';
     this.productosCargando=!this.productos.length;
     this.productosError='';
     this.error='';
     this.dashboardError='';
     const errores:string[]=[];
+
+    // El resumen completo reúne gráficos, inventario y otras consultas
+    // y puede tardar más de 20 s. Esta consulta independiente devuelve
+    // indicadores y agenda reales en una sola consulta SQL principal.
+    // No bloquea las otras operaciones ni muestra cifras ficticias.
+    if (!this.dashboard) {
+      this.api.dashboardRapido().pipe(timeout(35000)).subscribe({
+        next: (rapido:any) => {
+          this.dashboardRapidoCargando=false;
+          if (this.dashboard) return; // Ya llegó el resumen completo.
+          if (rapido?.clientes && rapido?.reservas && rapido?.membresias && rapido?.ingresos) {
+            this.indicadoresRapidos=rapido;
+            this.actividadRapida=Array.isArray(rapido.actividad)?rapido.actividad:null;
+            this.eventosRapidos=Array.isArray(rapido.eventos)?rapido.eventos:null;
+          }
+        },
+        error: () => {
+          this.dashboardRapidoCargando=false;
+          this.dashboardRapidoError='El resumen rápido no respondió; comprobando datos completos.';
+        }
+      });
+    }
 
     // Mostrar cada dato al llegar, sin bloquear los gráficos hasta que respondan
     // otros doce módulos independientes. forkJoin conserva la validación global
@@ -5480,6 +5509,12 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
           if(nombre==='dashboard'){
             this.dashboard=valor || null;
             this.dashboardCargando=false;
+            if (this.dashboard) {
+              this.indicadoresRapidos=null;
+              this.actividadRapida=null;
+              this.eventosRapidos=null;
+              this.dashboardRapidoCargando=false;
+            }
           }
           if(nombre==='productos'){
             this.productos=Array.isArray(valor) ? valor : [];
@@ -5530,6 +5565,12 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
         this.estadoOperativoDashboard=r.estado;
         // Nunca conservar cifras antiguas tras una respuesta fallida del resumen.
         this.dashboard=r.dashboard || null;
+        if (this.dashboard) {
+          this.indicadoresRapidos=null;
+          this.actividadRapida=null;
+          this.eventosRapidos=null;
+          this.dashboardRapidoCargando=false;
+        }
         this.clientes=Array.isArray(r.clientes)?r.clientes:[];
         if (!['planes','membresias'].includes(this.seccion)) {
           this.planesMembresia=Array.isArray(r.planes)?r.planes:[];
@@ -5925,6 +5966,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
 
   /** Actividad reciente con registros reales; no usa cifras ni personas de ejemplo. */
   actividadRecienteGymDash(): Array<{fecha:string;titulo:string;descripcion:string;tipo:string;destino:string}> {
+    if (this.actividadRapida !== null) return this.actividadRapida;
     const pagos = (Array.isArray(this.pagos) ? this.pagos : []).map((p:any) => ({
       fecha: String(p?.fecha_pago || p?.created_at || p?.fecha || ''),
       titulo: 'Pago registrado',
@@ -5947,6 +5989,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
 
   /** Agenda de los próximos siete días, solo con clases/fechas registradas. */
   eventosProximosGymDash(): Array<{fecha:string;titulo:string;descripcion:string;destino:string}> {
+    if (this.eventosRapidos !== null) return this.eventosRapidos;
     const inicio = new Date();
     inicio.setHours(0,0,0,0);
     const limite = new Date(inicio);
