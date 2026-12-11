@@ -63,6 +63,7 @@ class VinculoEntrenamientoController extends Controller
 
         // También puede existir relación por una clase reservada.
         return Reserva::where('id_cliente', $clienteId)
+            ->whereDate('fecha_clase', '>=', today()->subDays(30))
             ->whereIn('estado', ['Reservada', 'Confirmada', 'Asistio'])
             ->whereHas('clase', fn ($q) => $q->where('id_entrenador', $entrenadorId))
             ->exists();
@@ -70,6 +71,9 @@ class VinculoEntrenamientoController extends Controller
 
     private function autorizarVinculo(int $clienteId, int $entrenadorId): void
     {
+        if (!Entrenador::where('id_entrenador', $entrenadorId)->where('estado', 'Activo')->exists()) {
+            abort(403, 'El entrenador seleccionado no está activo.');
+        }
         if (!$this->vinculados($clienteId, $entrenadorId)) {
             abort(403, 'No hay una rutina o reserva que vincule a este socio con el entrenador.');
         }
@@ -123,9 +127,10 @@ class VinculoEntrenamientoController extends Controller
         $this->tablasDisponibles();
         $cliente = $this->clienteActual($request);
         $idCliente = (int) $cliente->id_cliente;
-        $rutinas = Rutina::where('id_cliente', $idCliente)->where('estado', 'Activo')
+        $rutinas = Rutina::where('id_cliente', $idCliente)->whereIn('estado', ['Activo', 'Inactivo'])
             ->pluck('id_entrenador');
         $reservas = Reserva::with('clase')->where('id_cliente', $idCliente)
+            ->whereDate('fecha_clase', '>=', today()->subDays(30))
             ->whereIn('estado', ['Reservada', 'Confirmada', 'Asistio'])->get()
             ->map(fn ($reserva) => $reserva->clase?->id_entrenador);
         $ids = $rutinas->concat($reservas)->filter()->unique()->values()->all();
