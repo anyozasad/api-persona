@@ -82,7 +82,7 @@ import { AdminApiService } from './admin-api.service';
             <button type="button" role="tab" [attr.aria-selected]="filtroEstado==='borradores'" [class.active]="filtroEstado==='borradores'" (click)="filtroEstado='borradores';menuNotificacionId=null">Borradores</button>
           </div>
 
-          <div class="gd-notif-list" *ngIf="notificacionesFiltradas.length">
+          <div class="gd-notif-list" [class.gd-notif-sent-list]="filtroEstado==='enviadas'" *ngIf="notificacionesFiltradas.length">
             <article class="gd-notif-entry" [class.gd-notif-simple]="filtroEstado!=='todas'"
                      *ngFor="let n of notificacionesFiltradas; trackBy: trackNotificacion">
               <div class="gd-notif-entry-head">
@@ -153,7 +153,7 @@ import { AdminApiService } from './admin-api.service';
             </article>
           </div>
 
-          <div class="gd-notif-list" *ngIf="!notificacionesFiltradas.length && filtroEstado==='enviadas' && notificacionesConsultadas && !busquedaNotificacion && !tipoFiltro">
+          <div class="gd-notif-list gd-notif-sent-list" *ngIf="!notificacionesFiltradas.length && filtroEstado==='enviadas' && notificacionesConsultadas && !busquedaNotificacion && !tipoFiltro">
             <p class="gd-notif-preview-note">Vista previa del diseño · Estos ejemplos no han sido enviados</p>
             <article class="gd-notif-entry gd-notif-simple gd-notif-preview">
               <div class="gd-notif-entry-head"><h3>Recordatorio de Clase</h3></div>
@@ -471,6 +471,10 @@ import { AdminApiService } from './admin-api.service';
     .gd-notif-entry.gd-notif-simple .gd-notif-entry-meta{gap:18px!important}
     .gd-notif-entry.gd-notif-simple .gd-notif-entry-head{align-items:center!important}
     .gd-notif-entry.gd-notif-simple>p{font-size:14px!important;line-height:1.5!important}
+    .gd-notif-sent-list{gap:0!important}
+    .gd-notif-sent-list .gd-notif-entry{border-radius:13px!important}
+    .gd-notif-sent-list .gd-notif-entry+.gd-notif-entry{margin-top:0!important}
+    .gd-notif-sent-list .gd-notif-preview-note{margin-bottom:13px!important}
     .gd-notif-preview-note{margin:0 0 -5px!important;color:#727783!important;font:450 12px Inter,"Segoe UI",Arial,sans-serif!important}
     .gd-notif-draft-send{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;flex:none!important;min-width:92px!important;height:35px!important;padding:6px 11px!important;background:#0c0d20!important;border:0!important;border-radius:8px!important;color:#fff!important;font:600 13px Inter,"Segoe UI",Arial,sans-serif!important;cursor:pointer!important}
     .gd-notif-draft-send svg{width:18px!important;height:18px!important;flex:none!important}
