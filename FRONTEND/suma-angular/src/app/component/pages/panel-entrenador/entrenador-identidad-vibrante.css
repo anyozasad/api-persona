@@ -258,3 +258,36 @@
 .trainer-topbar :is(p,.trainer-eyebrow,.trainer-last-sync){
   color:#cbd5e2!important;-webkit-text-fill-color:#cbd5e2!important;
 }
+
+
+/* Legibilidad: el área de trabajo original es CLARA y sus módulos conservan
+   texto oscuro; la fotografía y la barra lateral son las zonas oscuras. */
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-content{
+  background:linear-gradient(180deg,#f4f6f9 0%,#eef2f6 100%)!important;
+  color:#263445!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-topbar{
+  border-bottom:1px solid #cbd4df!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-topbar h1{
+  color:#172336!important;-webkit-text-fill-color:#172336!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-topbar :is(p,.trainer-last-sync){
+  color:#536276!important;-webkit-text-fill-color:#536276!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-topbar .trainer-eyebrow{
+  color:#b83250!important;-webkit-text-fill-color:#b83250!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-friendly-shortcuts-intro h2{
+  color:#1c293b!important;-webkit-text-fill-color:#1c293b!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-quicktools-label{
+  color:#a73451!important;-webkit-text-fill-color:#a73451!important;
+}
