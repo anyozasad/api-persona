@@ -1,0 +1,473 @@
+
+/* MALLQUI GYM · ENTRENADOR · STUDIO EDITION
+   Fotografía + dirección editorial + tareas inequívocas.
+   Sin cambiar rutinas, permisos, peticiones HTTP ni formularios. */
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page{
+  --trainer-punch:#f73559;
+  --trainer-punch-light:#ff92a6;
+  --trainer-coal:#0b111a;
+  --trainer-slate:#1c2a38;
+  --trainer-paper:#f5f7fa;
+  background:#10151d!important;
+}
+/* Barra lateral sobria: el ojo reconoce en qué sección está. */
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-sidebar{
+  background:linear-gradient(180deg,#101723,#0c111a 76%)!important;
+  border-right:1px solid #39485c!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-sidebar .brand{
+  border-bottom:1px solid #435064!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-sidebar .trainer-menu button{
+  border-radius:4px!important;
+  font-weight:740!important;
+  min-height:48px!important;
+  transition:background .18s ease,border-color .18s ease!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-sidebar .trainer-menu button.active{
+  background:#273141!important;
+  border:1px solid #65505f!important;
+  border-left:4px solid #ff4266!important;
+  color:#fff!important;
+  box-shadow:none!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-sidebar .trainer-menu button.active svg{
+  color:#ff90a5!important;
+}
+/* La consola conserva fondo claro en módulos para distinguir datos de acciones. */
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-content{
+  background:linear-gradient(180deg,#f6f8fb,#eef2f7)!important;
+  color:#25364a!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-topbar{
+  position:relative!important;
+  padding-bottom:21px!important;
+  border-bottom:1px solid #d0d9e2!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-topbar::after{
+  content:""!important;
+  position:absolute!important;
+  bottom:-2px!important;
+  left:0!important;
+  width:96px!important;
+  height:3px!important;
+  background:#ed365b!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-topbar h1{
+  color:#152337!important;
+  -webkit-text-fill-color:#152337!important;
+  font-size:clamp(27px,3vw,45px)!important;
+  font-weight:920!important;
+  letter-spacing:-.047em!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-topbar p,
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-topbar .trainer-last-sync {
+  color:#56667a!important;
+  -webkit-text-fill-color:#56667a!important;
+  line-height:1.6!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-topbar .trainer-eyebrow{
+  color:#bd3654!important;
+  -webkit-text-fill-color:#bd3654!important;
+  letter-spacing:.15em!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-topbar .trainer-refresh,
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-topbar .trainer-top-exit{
+  border-radius:4px!important;
+  color:#2c3d51!important;
+  background:#fff!important;
+  border:1px solid #c4d0dd!important;
+  box-shadow:none!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-topbar :is(.trainer-refresh,.trainer-top-exit):hover:not(:disabled) {
+  background:#ffeaf0!important;
+  border-color:#e77892!important;
+}
+/* El héroe usa una fotografía real local: no más bloque gris plano. */
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-welcome{
+  min-height:305px!important;
+  padding:clamp(25px,3.6vw,51px)!important;
+  border:0!important;
+  border-left:4px solid #f83b60!important;
+  border-radius:4px!important;
+  box-shadow:0 15px 39px rgba(18,25,40,.22)!important;
+  background:
+    linear-gradient(94deg,rgba(4,9,17,.98) 0%,rgba(6,12,22,.94) 42%,rgba(8,14,23,.60) 72%,rgba(11,15,22,.46) 100%),
+    url('/assets/mallqui/mallqui-referencia-gym-equipos-4k.webp') center 55% / cover no-repeat!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-welcome::before,
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-welcome::after{
+  opacity:.16!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-welcome-copy {
+  z-index:2!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-welcome-copy h2{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  font-weight:930!important;
+  font-size:clamp(32px,3.4vw,53px)!important;
+  letter-spacing:-.048em!important;
+  line-height:1.05!important;
+  max-width:660px!important;
+  text-wrap:balance!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-welcome-copy>p{
+  color:#e4ebf5!important;
+  -webkit-text-fill-color:#e4ebf5!important;
+  font-size:clamp(13px,1vw,15px)!important;
+  line-height:1.7!important;
+  max-width:610px!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-welcome .trainer-hero-kicker{
+  color:#ff9cb1!important;
+  font-size:11px!important;
+  letter-spacing:.14em!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-welcome .trainer-hero-date{
+  color:#d7e3ee!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-welcome .trainer-welcome-today{
+  position:relative!important;
+  border-radius:4px!important;
+  border:1px solid #805666!important;
+  border-top:3px solid #fa4c6d!important;
+  background:rgba(15,22,33,.89)!important;
+  backdrop-filter:blur(9px)!important;
+  box-shadow:0 10px 30px rgba(0,0,0,.27)!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-welcome-today :is(strong,p,.trainer-today-label){
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-welcome-today .trainer-today-label{
+  color:#ff9bae!important;
+  -webkit-text-fill-color:#ff9bae!important;
+  letter-spacing:.1em!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-welcome-today>button{
+  background:#344153!important;
+  border:1px solid #9a7584!important;
+  color:#fff!important;
+  border-radius:4px!important;
+  min-height:43px!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-welcome-today>button:hover:not(:disabled){
+  background:#4b5566!important;border-color:#ff9cb2!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+:is(.trainer-hero-primary,.trainer-primary.trainer-form-submit,.trainer-new-routine) {
+  min-height:49px!important;
+  background:#f1375b!important;
+  background-image:linear-gradient(106deg,#fd3c61,#db244b)!important;
+  border:1px solid #ff8ca2!important;
+  border-radius:4px!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  font-weight:860!important;
+  box-shadow:0 11px 24px rgba(205,25,63,.20)!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+:is(.trainer-hero-primary,.trainer-primary.trainer-form-submit,.trainer-new-routine):hover:not(:disabled){
+  background:#ff526e!important;
+  background-image:none!important;
+  border-color:#ffa3b4!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-hero-primary :is(svg,span){
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+/* Tarjetas de trabajo: con imágenes y numeración tipo estudio deportivo. */
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-friendly-shortcuts{
+  border:1px solid #34465c!important;
+  border-radius:4px!important;
+  background:linear-gradient(110deg,#172230,#222f40)!important;
+  box-shadow:0 10px 27px rgba(0,0,0,.12)!important;
+  padding:clamp(17px,2.1vw,27px)!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-friendly-shortcuts-intro h2{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  font-size:clamp(21px,2.4vw,32px)!important;
+  font-weight:900!important;
+  letter-spacing:-.04em!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-friendly-shortcuts-intro .trainer-quicktools-label {
+  color:#ff9db0!important;
+  -webkit-text-fill-color:#ff9db0!important;
+  font-size:10px!important;
+  letter-spacing:.15em!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-friendly-shortcuts-grid {
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  align-items:stretch!important;
+  gap:14px!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-friendly-shortcuts-grid>button.trainer-visual-tile {
+  position:relative!important;
+  isolation:isolate!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:flex-end!important;
+  align-items:flex-start!important;
+  gap:12px!important;
+  min-width:0!important;
+  min-height:245px!important;
+  padding:20px!important;
+  overflow:hidden!important;
+  border:1px solid #6b7180!important;
+  border-bottom:4px solid #fb4365!important;
+  border-radius:4px!important;
+  color:#fff!important;
+  background:#101824!important;
+  background-image:none!important;
+  box-shadow:0 11px 25px rgba(0,0,0,.15)!important;
+  text-align:left!important;
+  transition:border-color .2s ease,box-shadow .2s ease!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-visual-tile::before{
+  content:""!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:0!important;
+  background-size:cover!important;
+  background-position:center!important;
+  opacity:.94!important;
+  filter:saturate(.88) contrast(1.09)!important;
+  transform:scale(1)!important;
+  transition:transform .28s ease!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-visual-members::before{
+  background-image:url('/assets/mallqui/mallqui-referencia-foto-personas-4k.webp')!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-visual-routines::before{
+  background-image:url('/assets/mallqui/mallqui-referencia-gym-equipos-4k.webp')!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-visual-attendance::before{
+  background-image:url('/assets/mallqui/mallqui-foto-real-cardio-4k.webp')!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-visual-tile::after{
+  content:""!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:1!important;
+  background:linear-gradient(180deg,rgba(6,11,20,.05),rgba(6,11,20,.50) 31%,rgba(5,10,20,.97) 100%)!important;
+  pointer-events:none!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-friendly-shortcuts-grid>button.trainer-visual-tile>*{
+  position:relative!important;
+  z-index:2!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-visual-tile>.trainer-shortcut-icon{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:42px!important;
+  height:42px!important;
+  margin-bottom:auto!important;
+  flex:0 0 auto!important;
+  border:1px solid #e37491!important;
+  border-radius:3px!important;
+  background:rgba(39,27,45,.9)!important;
+  color:#ffb0be!important;
+  box-shadow:none!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-visual-tile>.trainer-shortcut-icon svg{
+  width:22px!important;height:22px!important;
+  stroke:#ffa5b7!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-visual-tile>span:nth-child(2){
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  gap:5px!important;
+  text-align:left!important;
+  min-width:0!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-visual-tile .trainer-tile-index{
+  display:block!important;
+  font-size:10px!important;
+  font-weight:890!important;
+  letter-spacing:.12em!important;
+  color:#ffa1b5!important;
+  -webkit-text-fill-color:#ffa1b5!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-visual-tile>span:nth-child(2)>strong{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  font-size:clamp(18px,1.7vw,24px)!important;
+  font-weight:890!important;
+  line-height:1.12!important;
+  letter-spacing:-.035em!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-visual-tile>span:nth-child(2)>small{
+  color:#dce5f0!important;
+  -webkit-text-fill-color:#dce5f0!important;
+  font-size:12px!important;
+  line-height:1.5!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-visual-tile>b:last-child{
+  position:absolute!important;
+  right:17px!important;
+  bottom:17px!important;
+  display:grid!important;
+  place-items:center!important;
+  width:30px!important;
+  height:30px!important;
+  color:#fff!important;
+  background:#e7355b!important;
+  border:1px solid #ff8ca2!important;
+  border-radius:3px!important;
+  font-size:20px!important;
+  box-shadow:none!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-visual-tile:disabled{
+  opacity:.57!important;
+  cursor:not-allowed!important;
+}
+@media(hover:hover){
+  .trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+  .trainer-friendly-shortcuts-grid>button.trainer-visual-tile:hover:not(:disabled){
+    transform:none!important;
+    border-color:#ff92a6!important;
+    border-bottom-color:#ff516d!important;
+    box-shadow:0 15px 33px rgba(0,0,0,.23)!important;
+  }
+  .trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+  .trainer-visual-tile:hover:not(:disabled)::before{
+    transform:scale(1.055)!important;
+  }
+}
+/* Datos claros, separadores de marca discretos, sin inventar indicadores. */
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-kpis>article{
+  border:1px solid #ccd5df!important;
+  border-top:4px solid #f23a5e!important;
+  border-radius:4px!important;
+  background:#fff!important;
+  background-image:none!important;
+  color:#1b2c40!important;
+  box-shadow:0 8px 24px rgba(22,35,51,.06)!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-kpis>article .trainer-kpi-symbol,
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-kpis>article .trainer-kpi-symbol svg{
+  color:#c82d51!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-kpis>article>strong{
+  color:#182a3c!important;
+  -webkit-text-fill-color:#182a3c!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-kpis>article :is(small,.trainer-kpi-head>span:first-child){
+  color:#506176!important;
+  -webkit-text-fill-color:#506176!important;
+}
+/* Formularios siguen su flujo real: color de acción consistente. */
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+:where(.trainer-card,.trainer-class-card,.trainer-simple-intro,.trainer-one-task-guide){
+  border-radius:4px!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+:where(input,textarea,select,button,a):focus-visible{
+  outline:3px solid #eb4366!important;
+  outline-offset:3px!important;
+}
+@media(max-width:1050px){
+  .trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+  .trainer-friendly-shortcuts-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+}
+@media(max-width:700px){
+  .trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+  .trainer-welcome{
+    min-height:0!important;
+    padding:23px 18px!important;
+    background:
+      linear-gradient(100deg,rgba(4,9,17,.97),rgba(8,14,23,.80)),
+      url('/assets/mallqui/mallqui-referencia-gym-equipos-4k.webp') center / cover no-repeat!important;
+  }
+  .trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+  .trainer-welcome-copy h2 {
+    font-size:clamp(29px,8vw,38px)!important;
+  }
+  .trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+  .trainer-friendly-shortcuts-grid{
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:10px!important;
+  }
+  .trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+  .trainer-friendly-shortcuts-grid>button.trainer-visual-tile{
+    min-height:186px!important;
+    padding:17px!important;
+  }
+  .trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+  .trainer-visual-tile>span:nth-child(2)>strong{
+    font-size:24px!important;
+  }
+  .trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+  .trainer-visual-tile>span:nth-child(2)>small{
+    max-width:260px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+  .trainer-visual-tile,
+  .trainer-page.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+  .trainer-visual-tile::before {
+    transition:none!important;
+    transform:none!important;
+  }
+}
