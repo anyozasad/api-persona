@@ -15,13 +15,13 @@ import { AdminApiService } from './admin-api.service';
 
 
       <ng-container *ngIf="modo==='comunicacion'">
-        <section class="gd-notifications" aria-label="Gestión de notificaciones">
+        <section id="gymdash-notificaciones-figma" class="gd-notifications" aria-label="Gestión de notificaciones">
           <div class="gd-notif-top-actions">
-            <button type="button" class="gd-notif-filter-button" [attr.aria-expanded]="filtrosAbiertos" (click)="filtrosAbiertos=!filtrosAbiertos">
+            <button type="button" class="gd-notif-filter-button" style="border-radius:11px!important" [attr.aria-expanded]="filtrosAbiertos" (click)="filtrosAbiertos=!filtrosAbiertos">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16l-6.5 7.5V19l-3 1v-7.5z"/></svg>
               Filtros
             </button>
-            <button type="button" class="gd-notif-new-button" (click)="abrirNuevaNotificacion()">
+            <button type="button" class="gd-notif-new-button" style="border-radius:11px!important" (click)="abrirNuevaNotificacion()">
               <span aria-hidden="true">＋</span> Nueva Notificación
             </button>
           </div>
@@ -45,29 +45,29 @@ import { AdminApiService } from './admin-api.service';
           </div>
 
           <div class="gd-notif-stat-grid">
-            <article class="gd-notif-stat">
-              <div class="gd-notif-stat-icon blue">
+            <article class="gd-notif-stat" style="border-radius:18px!important;overflow:hidden!important;box-shadow:0 3px 9px rgba(22,32,51,.08)!important">
+              <div class="gd-notif-stat-icon blue" style="border-radius:13px!important">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7.2 20-3.6-8.8L2 9.6Z"/><path d="M22 2 11.2 13.2"/></svg>
               </div>
               <strong>{{enviadasEsteMes}}</strong>
               <span>Enviadas este mes</span>
             </article>
-            <article class="gd-notif-stat">
-              <div class="gd-notif-stat-icon mint">
+            <article class="gd-notif-stat" style="border-radius:18px!important;overflow:hidden!important;box-shadow:0 3px 9px rgba(22,32,51,.08)!important">
+              <div class="gd-notif-stat-icon mint" style="border-radius:13px!important">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="7.5" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M17 5a3 3 0 0 1 0 6m1 3a5 5 0 0 1 3 5v1"/></svg>
               </div>
               <strong>{{tasaDeLectura}}</strong>
               <span>Tasa de Apertura</span>
             </article>
-            <article class="gd-notif-stat">
-              <div class="gd-notif-stat-icon yellow">
+            <article class="gd-notif-stat" style="border-radius:18px!important;overflow:hidden!important;box-shadow:0 3px 9px rgba(22,32,51,.08)!important">
+              <div class="gd-notif-stat-icon yellow" style="border-radius:13px!important">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 9h18c0-1-3-2-3-9M10 21h4"/></svg>
               </div>
               <strong>{{programadasPendientes}}</strong>
               <span>Programadas</span>
             </article>
-            <article class="gd-notif-stat">
-              <div class="gd-notif-stat-icon purple">
+            <article class="gd-notif-stat" style="border-radius:18px!important;overflow:hidden!important;box-shadow:0 3px 9px rgba(22,32,51,.08)!important">
+              <div class="gd-notif-stat-icon purple" style="border-radius:13px!important">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M20 17H8l-5 4V5a2 2 0 0 1 2-2h15a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2Z"/></svg>
               </div>
               <strong>{{borradores.length}}</strong>
@@ -75,11 +75,11 @@ import { AdminApiService } from './admin-api.service';
             </article>
           </div>
 
-          <div class="gd-notif-tabs" role="tablist" aria-label="Estados de notificación">
-            <button type="button" role="tab" [attr.aria-selected]="filtroEstado==='todas'" [class.active]="filtroEstado==='todas'" (click)="cambiarPestanaNotificaciones('todas')">Todas</button>
-            <button type="button" role="tab" [attr.aria-selected]="filtroEstado==='enviadas'" [class.active]="filtroEstado==='enviadas'" (click)="cambiarPestanaNotificaciones('enviadas')">Enviadas</button>
-            <button type="button" role="tab" [attr.aria-selected]="filtroEstado==='programadas'" [class.active]="filtroEstado==='programadas'" (click)="cambiarPestanaNotificaciones('programadas')">Programadas</button>
-            <button type="button" role="tab" [attr.aria-selected]="filtroEstado==='borradores'" [class.active]="filtroEstado==='borradores'" (click)="cambiarPestanaNotificaciones('borradores')">Borradores</button>
+          <div class="gd-notif-tabs" style="border-radius:22px!important;overflow:hidden!important" role="tablist" aria-label="Estados de notificación">
+            <button type="button" role="tab" style="border-radius:19px!important" [attr.aria-selected]="filtroEstado==='todas'" [class.active]="filtroEstado==='todas'" (click)="cambiarPestanaNotificaciones('todas')">Todas</button>
+            <button type="button" role="tab" style="border-radius:19px!important" [attr.aria-selected]="filtroEstado==='enviadas'" [class.active]="filtroEstado==='enviadas'" (click)="cambiarPestanaNotificaciones('enviadas')">Enviadas</button>
+            <button type="button" role="tab" style="border-radius:19px!important" [attr.aria-selected]="filtroEstado==='programadas'" [class.active]="filtroEstado==='programadas'" (click)="cambiarPestanaNotificaciones('programadas')">Programadas</button>
+            <button type="button" role="tab" style="border-radius:19px!important" [attr.aria-selected]="filtroEstado==='borradores'" [class.active]="filtroEstado==='borradores'" (click)="cambiarPestanaNotificaciones('borradores')">Borradores</button>
           </div>
 
           <!-- Borradores: fuente local directa, independiente del filtro del historial/API. -->
@@ -106,7 +106,7 @@ import { AdminApiService } from './admin-api.service';
           <div class="gd-notif-list gd-notif-all-feed" *ngIf="filtroEstado==='todas'">
             <ng-container *ngIf="!notificaciones.length">
               <p class="gd-notif-example-heading">Vista previa del diseño · Los siguientes ejemplos no son notificaciones enviadas</p>
-              <article class="gd-notif-entry gd-notif-preview gd-notif-figma-card">
+              <article class="gd-notif-entry gd-notif-preview gd-notif-figma-card" style="border-radius:18px!important;box-shadow:0 3px 9px rgba(22,32,51,.08)!important">
                 <div class="gd-notif-entry-head">
                   <div class="gd-notif-entry-titles">
                     <h3>Recordatorio de Clase</h3>
@@ -120,7 +120,7 @@ import { AdminApiService } from './admin-api.service';
                   <span>Sin destinatarios · Ejemplo</span>
                 </div>
               </article>
-              <article class="gd-notif-entry gd-notif-preview gd-notif-figma-card">
+              <article class="gd-notif-entry gd-notif-preview gd-notif-figma-card" style="border-radius:18px!important;box-shadow:0 3px 9px rgba(22,32,51,.08)!important">
                 <div class="gd-notif-entry-head">
                   <div class="gd-notif-entry-titles">
                     <h3>Promoción Especial</h3>
@@ -215,7 +215,7 @@ import { AdminApiService } from './admin-api.service';
                no generan notificaciones, no cambian contadores ni simulan registros reales. -->
           <div class="gd-notif-list" *ngIf="filtroEstado==='programadas' && !notificacionesFiltradas.length && programadasConsultadas && !busquedaNotificacion && !tipoFiltro">
             <p class="gd-notif-preview-note">Vista previa del diseño · No hay avisos programados reales</p>
-            <article class="gd-notif-entry gd-notif-simple gd-notif-preview">
+            <article class="gd-notif-entry gd-notif-simple gd-notif-preview" style="border-radius:18px!important;box-shadow:0 3px 9px rgba(22,32,51,.08)!important">
               <div class="gd-notif-entry-head"><div class="gd-notif-entry-titles"><h3>Mantenimiento Programado</h3></div></div>
               <p>El gimnasio estará cerrado de 6:00 AM a 8:00 AM por mantenimiento.</p>
               <div class="gd-notif-entry-meta"><span>Sin destinatarios</span><span>Sin programación activa</span></div>
@@ -224,17 +224,17 @@ import { AdminApiService } from './admin-api.service';
 
           <div class="gd-notif-list gd-notif-sent-list" *ngIf="filtroEstado==='enviadas' && !notificacionesFiltradas.length && notificacionesConsultadas && !busquedaNotificacion && !tipoFiltro">
             <p class="gd-notif-preview-note">Vista previa del diseño · Estos ejemplos no han sido enviados</p>
-            <article class="gd-notif-entry gd-notif-simple gd-notif-preview">
+            <article class="gd-notif-entry gd-notif-simple gd-notif-preview" style="border-radius:18px!important;box-shadow:0 3px 9px rgba(22,32,51,.08)!important">
               <div class="gd-notif-entry-head"><h3>Recordatorio de Clase</h3></div>
               <p>Tu clase comienza en 30 minutos. ¡No olvides tu material de entrenamiento!</p>
               <div class="gd-notif-entry-meta"><span>Sin destinatarios</span><span>Ejemplo sin enviar</span></div>
             </article>
-            <article class="gd-notif-entry gd-notif-simple gd-notif-preview">
+            <article class="gd-notif-entry gd-notif-simple gd-notif-preview" style="border-radius:18px!important;box-shadow:0 3px 9px rgba(22,32,51,.08)!important">
               <div class="gd-notif-entry-head"><h3>Promoción Especial</h3></div>
               <p>Conoce las novedades y promociones disponibles para socios de Mallqui Gym.</p>
               <div class="gd-notif-entry-meta"><span>Sin destinatarios</span><span>Ejemplo sin enviar</span></div>
             </article>
-            <article class="gd-notif-entry gd-notif-simple gd-notif-preview">
+            <article class="gd-notif-entry gd-notif-simple gd-notif-preview" style="border-radius:18px!important;box-shadow:0 3px 9px rgba(22,32,51,.08)!important">
               <div class="gd-notif-entry-head"><h3>Pago de Membresía</h3></div>
               <p>Recuerda verificar la fecha de vencimiento de tu membresía.</p>
               <div class="gd-notif-entry-meta"><span>Sin destinatarios</span><span>Ejemplo sin enviar</span></div>
@@ -566,6 +566,18 @@ import { AdminApiService } from './admin-api.service';
     .gd-notif-drafts-direct .gd-notif-draft-card .gd-notif-entry-meta{color:#80858d!important;font-size:12px!important}
     .gd-notif-drafts-direct .gd-notif-draft-send{min-width:94px!important;height:37px!important;background:#0d0c1e!important;color:#fff!important;border-radius:9px!important}
     @media(max-width:700px){.gd-notif-drafts-direct .gd-notif-draft-card{padding:18px 15px!important}}
+    /* Bordes Figma forzados sólo para el componente real de Notificaciones. */
+    #gymdash-notificaciones-figma .gd-notif-top-actions button,
+    #gymdash-notificaciones-figma .gd-notif-draft-send,
+    #gymdash-notificaciones-figma .gd-notif-cancel {border-radius:11px!important}
+    #gymdash-notificaciones-figma .gd-notif-stat-grid > .gd-notif-stat {border-radius:18px!important}
+    #gymdash-notificaciones-figma .gd-notif-tabs {border-radius:22px!important}
+    #gymdash-notificaciones-figma .gd-notif-tabs > button,
+    #gymdash-notificaciones-figma .gd-notif-tabs > button.active {border-radius:19px!important}
+    #gymdash-notificaciones-figma .gd-notif-all-feed .gd-notif-entry,
+    #gymdash-notificaciones-figma .gd-notif-drafts-direct .gd-notif-draft-card,
+    #gymdash-notificaciones-figma .gd-notif-list .gd-notif-entry {border-radius:18px!important}
+    #gymdash-notificaciones-figma .gd-notif-stat-icon {border-radius:13px!important}
     /* 11-DIC-2026: Figma GymDash - esquinas SUAVES, no tarjetas cuadradas.
        Limitado al módulo Notificaciones; sin modificar Dashboard general ni Entrenador. */
     .gd-notifications .gd-notif-stat-grid .gd-notif-stat {
