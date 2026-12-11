@@ -28,6 +28,12 @@ export class AdminEstadisticasFigmaComponent implements OnInit {
   estadisticas: EstadisticasReales | null = null;
   cargando = true;
   error = false;
+  // Selección visual: mouse, teclado y toque móvil. Nunca modifica la BD.
+  barraActiva: number | null = null;
+  sectorActivo: number | null = null;
+  horaActiva: number | null = null;
+  ejercicioActivo: number | null = null;
+
   private readonly colores = ['#e7e9ed','#3d83f4','#8654ec','#18a56c','#f59e0b'];
 
   constructor(private readonly http: HttpClient) {}
@@ -36,6 +42,10 @@ export class AdminEstadisticasFigmaComponent implements OnInit {
   cargar(): void {
     this.cargando = true;
     this.error = false;
+    this.barraActiva = null;
+    this.sectorActivo = null;
+    this.horaActiva = null;
+    this.ejercicioActivo = null;
     this.http.get<EstadisticasReales>('/api/reportes/estadisticas-figma').subscribe({
       next: r => { this.estadisticas = r; this.cargando = false; },
       error: () => { this.error = true; this.cargando = false; }
@@ -103,6 +113,42 @@ export class AdminEstadisticasFigmaComponent implements OnInit {
     return grupos.map((p,i)=>({...p,porcentaje:100*p.total/total,color:this.colores[i%this.colores.length]}));
   }
   get totalMembresias(): number { return this.sectores.reduce((n,p)=>n+p.total,0); }
+
+  get arcosMembresias(): (Sector & { trazo: string; desfase: number })[] {
+    const circunferencia = 2 * Math.PI * 82;
+    let recorrido = 0;
+    return this.sectores.map(sector => {
+      const longitud = circunferencia * sector.porcentaje / 100;
+      const arco = {
+        ...sector,
+        trazo: longitud.toFixed(3) + ' ' + Math.max(0, circunferencia - longitud).toFixed(3),
+        desfase: -recorrido
+      };
+      recorrido += longitud;
+      return arco;
+    });
+  }
+
+  get sectorDestacado(): Sector | null {
+    return this.sectorActivo === null ? null : (this.sectores[this.sectorActivo] || null);
+  }
+
+  seleccionarBarra(i: number | null): void { this.barraActiva = i; }
+  alternarBarra(i: number): void { this.barraActiva = this.barraActiva === i ? null : i; }
+  seleccionarSector(i: number | null): void { this.sectorActivo = i; }
+  alternarSector(i: number): void { this.sectorActivo = this.sectorActivo === i ? null : i; }
+  seleccionarHora(i: number | null): void { this.horaActiva = i; }
+  alternarHora(i: number): void { this.horaActiva = this.horaActiva === i ? null : i; }
+  seleccionarEjercicio(i: number | null): void { this.ejercicioActivo = i; }
+  alternarEjercicio(i: number): void { this.ejercicioActivo = this.ejercicioActivo === i ? null : i; }
+
+  ubicacionTooltipHora(x: number): number {
+    return Math.max(106, Math.min(578, x));
+  }
+
+  alturaTooltipHora(y: number): number {
+    return Math.max(26, y - 24);
+  }
   get donutFondo(): string {
     let acc=0;
     const segmentos = this.sectores.map(s=>{
@@ -121,11 +167,12 @@ export class AdminEstadisticasFigmaComponent implements OnInit {
   }
   get actividadConDatos(): boolean { return this.actividad.some(x=>Number(x.total)>0); }
   tickHora(p: number): number { return Math.round(this.maxHora * p); }
-  get puntosHoras(): {hora:string;x:number;y:number}[] {
+  get puntosHoras(): {hora:string;x:number;y:number;total:number}[] {
     const a=this.actividad;
     return a.map((p,i)=>({
       hora:String(p.hora||''),x:54+(a.length>1?596*i/(a.length-1):0),
-      y:236-208*(Number(p.total)||0)/this.maxHora
+      y:236-208*(Number(p.total)||0)/this.maxHora,
+      total:Math.max(0,Number(p.total)||0)
     }));
   }
   get lineaHoras(): string {
