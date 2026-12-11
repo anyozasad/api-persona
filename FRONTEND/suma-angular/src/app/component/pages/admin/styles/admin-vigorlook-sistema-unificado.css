@@ -160,7 +160,7 @@ tbody tr:hover{background:#f0f4ed!important}
 .mg-current-workspace :is(label,.mg-reserva-label,.mg-field-label,.admin-form-label){
   color:#465b4d!important;
   font-weight:740!important;
-  font-size:13px!important;
+  font-size:14px!important;
 }
 .admin-shell.admin-home-redesign.mg-admin-studio.mg-admin-vigorlook
 .mg-current-workspace :is(input,select,textarea):focus-visible{
