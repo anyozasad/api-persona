@@ -520,7 +520,7 @@
             {{filtroRutinas || filtroEstadoRutinas!=='Todas' ? 'No encontramos rutinas con esos filtros. Cambia el estado o prueba otra búsqueda.' : 'Todavía no has creado rutinas. Usa «Nueva rutina» para comenzar.'}}
           </p>
         </section>
-        <app-vinculo-entrenamiento modo="entrenador" [rutinas]="rutinas"></app-vinculo-entrenamiento>
+        <app-vinculo-entrenamiento modo="entrenador" [rutinas]="rutinas" [reservas]="reservas"></app-vinculo-entrenamiento>
       </ng-container>
 
       <section *ngIf="seccion==='clases'" class="trainer-card trainer-section trainer-classes-page">
