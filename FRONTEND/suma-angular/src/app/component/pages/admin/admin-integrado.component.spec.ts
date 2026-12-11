@@ -16,7 +16,7 @@ describe('AdminIntegradoComponent - pruebas funcionales del dashboard', () => {
 
   beforeEach(() => {
     api = jasmine.createSpyObj('AdminApiService', [
-      'estadoOperativo', 'dashboard', 'clientes', 'membresiasDisponibles',
+      'estadoOperativo', 'dashboard', 'dashboardRapido', 'clientes', 'membresiasDisponibles',
       'clienteMembresias', 'pagos', 'productos', 'reservas', 'rutinas',
       'asistencias', 'entrenadores', 'clases', 'cajaActual', 'historialCaja', 'movimientoCaja',
       'configuracion', 'guardarConfiguracion', 'estadoSistema', 'restaurarGym',
@@ -30,6 +30,14 @@ describe('AdminIntegradoComponent - pruebas funcionales del dashboard', () => {
 
     api.estadoOperativo.and.returnValue(of({
       api: true, database: true, operativo: true, faltantes: []
+    }));
+    api.dashboardRapido.and.returnValue(of({
+      clientes: { activos: 2 },
+      reservas: { hoy: 1 },
+      membresias: { por_vencer_7_dias: 0 },
+      ingresos: { total_mes: 120 },
+      actividad: [],
+      eventos: []
     }));
     api.dashboard.and.returnValue(of({
       periodo: { fecha: fechaHoy() },
@@ -74,6 +82,31 @@ describe('AdminIntegradoComponent - pruebas funcionales del dashboard', () => {
 
 
 
+
+  it('muestra los cuatro indicadores rápidos aunque el resumen completo siga pendiente', () => {
+    const respuestaCompleta = new Subject<any>();
+    api.dashboard.and.returnValue(respuestaCompleta.asObservable());
+    api.dashboardRapido.and.returnValue(of({
+      clientes:{activos:9},
+      reservas:{hoy:3},
+      membresias:{por_vencer_7_dias:2},
+      ingresos:{total_mes:475},
+      actividad:[{fecha:'2026-12-11 09:00:00',titulo:'Reserva de clase',descripcion:'Movimiento real',tipo:'reserva',destino:'reservas'}],
+      eventos:[]
+    }));
+    component.actualizarDashboardCompleto();
+    expect(component.dashboardCargando).toBeTrue();
+    expect(component.indicadoresRapidos?.clientes?.activos).toBe(9);
+    expect(component.indicadoresRapidos?.ingresos?.total_mes).toBe(475);
+    expect(component.actividadRecienteGymDash().length).toBe(1);
+  });
+
+  it('conserva el respaldo del resumen completo si falla el endpoint rápido', () => {
+    api.dashboardRapido.and.returnValue(throwError(() => new Error('Endpoint no disponible')));
+    component.actualizarDashboardCompleto();
+    expect(component.dashboard?.clientes?.activos).toBe(2);
+    expect(component.dashboardCargando).toBeFalse();
+  });
 
   it('explica los botones de cada área sin tocar los datos ni agregar accesos duplicados', () => {
     const areas=[

@@ -10,6 +10,7 @@ export class AdminApiService {
   // DASHBOARD
   // =========================================================
   dashboard(): Observable<any> { return this.http.get('/api/dashboard/resumen'); }
+  dashboardRapido(): Observable<any> { return this.http.get('/api/dashboard/rapido'); }
   estadoOperativo(): Observable<any> { return this.http.get('/api/estado-sistema'); }
   verificacionEfsrt(): Observable<any> { return this.http.get('/api/admin/verificacion-efsrt'); }
 
