@@ -24,4 +24,17 @@ if [ "${GYM_AUTO_MIGRATE:-false}" = "true" ]; then
     fi
 fi
 
+
+# FitMove: crear ÚNICAMENTE las dos tablas nuevas de avances y mensajes.
+# Migración incremental repetible; no modifica ni borra las tablas existentes.
+# Funciona aunque GYM_AUTO_MIGRATE global esté desactivado.
+if [ -n "${DB_HOST:-}" ] && [ -n "${DB_USERNAME:-}" ]; then
+    echo "[Mallqui Gym] Verificando migración aislada de seguimiento y mensajes."
+    if php artisan migrate --path=database/migrations/2026_12_11_140000_create_avances_y_mensajes_entrenamiento.php --force --no-interaction; then
+        echo "[Mallqui Gym] Tablas de seguimiento y mensajes verificadas."
+    else
+        echo "[Mallqui Gym] Seguimiento pendiente: revisa la migración en los logs de Render." >&2
+    fi
+fi
+
 exec apache2-foreground
