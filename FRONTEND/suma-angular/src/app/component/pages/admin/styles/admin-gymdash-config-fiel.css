@@ -564,9 +564,9 @@
     padding:0!important;right:auto!important;
   }
   #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary:has(.gd-figma-config)>main.mg-current-content{
-    box-sizing:border-box!important;margin-left:275px!important;
-    width:calc(100% - 275px)!important;max-width:calc(100% - 275px)!important;
-    padding:0!important;
+    box-sizing:border-box!important;margin-left:0!important;
+    width:100%!important;max-width:none!important;min-width:0!important;
+    grid-column:2!important;padding:0!important;
   }
   #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary:has(.gd-figma-config)>main.mg-current-content>.mg-current-workspace{
     box-sizing:border-box!important;width:100%!important;max-width:none!important;
