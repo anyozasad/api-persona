@@ -152,3 +152,254 @@
     max-width:88px!important;font-size:12px!important;
   }
 }
+
+/* Configuración 2026: superficies y controles con composición fiel al Figma. */
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary >header.mg-current-topbar .mg-mantis-profile-button .gd-profile-fullname{
+  display:inline-block!important;visibility:visible!important;opacity:1!important;position:static!important;
+  flex:0 1 auto!important;width:auto!important;min-width:70px!important;max-width:185px!important;
+  margin:0!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+  color:#19212e!important;-webkit-text-fill-color:#19212e!important;
+  font:500 15px/1.4 Inter,"Segoe UI",Arial,sans-serif!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary >header.mg-current-topbar .mg-mantis-profile-button{
+  min-width:142px!important;gap:9px!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config :is(.gd-hours-card,.gd-settings-card,.gd-billing-figma,.gd-advanced-figma){
+  width:100%!important;max-width:none!important;background:#fff!important;border:1px solid #ededf1!important;
+  border-radius:15px!important;box-shadow:0 2px 7px rgba(14,24,40,.075)!important;
+  padding:25px!important;margin:0 0 20px!important;box-sizing:border-box!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-settings-heading{
+  display:flex!important;flex-direction:row!important;align-items:center!important;gap:11px!important;
+  margin:0 0 25px!important;padding:0!important;border:0!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-settings-heading svg{
+  flex:0 0 21px!important;display:block!important;width:21px!important;height:21px!important;
+  stroke:#141a23!important;color:#141a23!important;background:none!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-settings-heading h3{
+  margin:0!important;padding:0!important;font:500 17px/1.4 Inter,"Segoe UI",sans-serif!important;
+  color:#17212b!important;-webkit-text-fill-color:#17212b!important;letter-spacing:0!important;text-transform:none!important;
+}
+/* Horarios: cuatro campos en dos grupos como la captura Figma. */
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-hours-grid{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:20px!important;
+  margin:0!important;padding:0!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-hours-period{
+  display:block!important;min-width:0!important;margin:0!important;padding:0!important;
+  border:0!important;border-radius:0!important;background:transparent!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-hours-period legend{
+  display:block!important;width:100%!important;margin:0 0 7px!important;padding:0!important;
+  color:#141c26!important;font:600 14px/1.3 Inter,"Segoe UI",sans-serif!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-hours-fields{
+  display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;
+  align-items:center!important;gap:12px!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-hours-fields>label{
+  display:block!important;width:100%!important;min-width:0!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-hours-fields>label>span{
+  display:none!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-hours-fields input{
+  display:block!important;width:100%!important;min-height:40px!important;box-sizing:border-box!important;
+  margin:0!important;padding:9px 12px!important;border:1px solid transparent!important;
+  background:#f2f2f5!important;border-radius:8px!important;box-shadow:none!important;
+  color:#384151!important;-webkit-text-fill-color:#384151!important;
+  font:400 14px Inter,"Segoe UI",sans-serif!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-hours-extras{
+  margin-top:23px!important;padding-top:15px!important;border-top:1px solid #eef0f3!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-hours-extras>summary,
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-security-password>summary{
+  cursor:pointer!important;padding:7px 0!important;
+  font:500 13px Inter,"Segoe UI",sans-serif!important;color:#4e5765!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-hours-extras p{
+  color:#6d7580!important;font:400 13px/1.5 Inter,"Segoe UI",sans-serif!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-hours-extras textarea{
+  width:100%!important;min-height:80px!important;margin-top:8px!important;
+}
+/* Notificaciones y Seguridad: controles minimalistas, no tarjetas anidadas. */
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-settings-group{
+  display:flex!important;flex-direction:column!important;gap:0!important;padding:0!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-settings-group-bordered{
+  margin-top:25px!important;padding-top:28px!important;border-top:1px solid #e6e8ed!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-settings-group>h4,
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-advanced-group>h4{
+  display:block!important;margin:0 0 16px!important;font:600 15px Inter,"Segoe UI",sans-serif!important;
+  color:#1a2430!important;-webkit-text-fill-color:#1a2430!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-settings-row{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:20px!important;min-height:54px!important;margin:0!important;padding:7px 0!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;
+  cursor:pointer!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-settings-row>span{
+  display:flex!important;flex-direction:column!important;gap:2px!important;
+  min-width:0!important;flex:1!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-settings-row b{
+  display:block!important;margin:0!important;font:500 14px/1.35 Inter,"Segoe UI",sans-serif!important;
+  color:#161d28!important;-webkit-text-fill-color:#161d28!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-settings-row small{
+  display:block!important;margin:0!important;font:400 13px/1.4 Inter,"Segoe UI",sans-serif!important;
+  color:#6e7682!important;-webkit-text-fill-color:#6e7682!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-settings-row>input[type=checkbox]{
+  position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-settings-row>i{
+  display:block!important;position:relative!important;flex:0 0 35px!important;
+  width:35px!important;height:21px!important;border-radius:12px!important;
+  background:#d2d5da!important;box-shadow:none!important;transition:background .18s!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-settings-row>i:before{
+  content:""!important;position:absolute!important;top:2px!important;left:2px!important;
+  width:17px!important;height:17px!important;border-radius:50%!important;
+  background:#fff!important;box-shadow:0 1px 3px rgba(0,0,0,.18)!important;transition:transform .18s!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-settings-row>input:checked+i{
+  background:#111426!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-settings-row>input:checked+i:before{
+  transform:translateX(14px)!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-settings-row>input:focus-visible+i{
+  outline:2px solid #172033!important;outline-offset:2px!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-settings-unavailable{
+  cursor:not-allowed!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-settings-unavailable>i{
+  background:#d0d4d8!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-settings-footnote{
+  margin:8px 0 0!important;color:#8b6161!important;
+  font:400 12px/1.55 Inter,"Segoe UI",sans-serif!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-settings-select{
+  display:flex!important;flex-direction:column!important;gap:7px!important;
+  margin:12px 0 10px!important;color:#151e2b!important;
+  font:500 14px Inter,"Segoe UI",sans-serif!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-settings-select select{
+  display:block!important;width:100%!important;min-height:42px!important;
+  padding:10px 13px!important;background:#f3f3f6!important;border:0!important;
+  border-radius:9px!important;color:#555d66!important;
+  font:400 14px Inter,"Segoe UI",sans-serif!important;opacity:1!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-security-password{
+  margin-top:22px!important;border-top:1px solid #e9eaf0!important;padding-top:11px!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-security-password .config-password{
+  margin-top:13px!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-security-links{
+  margin-top:16px!important;
+}
+/* Facturación: resumen auténtico de los pagos, sin tarjetas falsas ni plan de SaaS. */
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-billing-figma{
+  display:block!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-billing-summary{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:20px!important;margin-bottom:23px!important;padding:19px 17px!important;
+  border-radius:10px!important;background:#f0f5f2!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-billing-summary>div{
+  display:flex!important;flex-direction:column!important;gap:5px!important;min-width:0!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-billing-summary b{
+  font:600 15px Inter,"Segoe UI",sans-serif!important;color:#214032!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-billing-summary small{
+  font:400 13px Inter,"Segoe UI",sans-serif!important;color:#536e5e!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-billing-summary>strong{
+  font:600 13px Inter,"Segoe UI",sans-serif!important;color:#225a37!important;white-space:nowrap!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-billing-details{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:19px!important;margin-bottom:21px!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-billing-details h4{
+  margin:0 0 9px!important;color:#1a2430!important;font:600 14px Inter,"Segoe UI",sans-serif!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-billing-details :is(p,.gd-billing-value){
+  margin:0!important;color:#626b77!important;font:400 14px/1.55 Inter,"Segoe UI",sans-serif!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-billing-value{
+  display:block!important;border:1px solid #e9eaf0!important;border-radius:9px!important;padding:11px 13px!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-billing-price{
+  display:flex!important;flex-direction:column!important;gap:8px!important;max-width:300px!important;
+  margin-top:11px!important;color:#192330!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-billing-price input{
+  background:#f2f2f5!important;border:0!important;border-radius:8px!important;padding:11px!important;
+}
+/* Avanzado: una sola tarjeta inicial con acciones reales. */
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-advanced-group{
+  margin:0!important;padding:0 0 23px!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-advanced-group>button{
+  display:block!important;width:100%!important;min-height:41px!important;text-align:left!important;
+  margin:0 0 11px!important;padding:11px 14px!important;
+  background:#fff!important;border:1px solid #e5e8ec!important;border-radius:9px!important;
+  box-shadow:none!important;color:#162030!important;font:500 14px Inter,"Segoe UI",sans-serif!important;
+  cursor:pointer!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-advanced-group>button:hover{
+  background:#f5f6f9!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-advanced-group>button:disabled{
+  opacity:.6!important;cursor:default!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-advanced-system{
+  border-top:1px solid #e7e9ed!important;padding:22px 0!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-advanced-system>div{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;gap:20px!important;
+  padding:9px 0!important;font:400 14px Inter,"Segoe UI",sans-serif!important;
+  color:#2c3544!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-advanced-system strong{
+  color:#4b5968!important;font-weight:500!important;text-align:right!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-advanced-system strong.gd-system-good{
+  color:#176338!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-advanced-expand{
+  margin:7px 0 0!important;padding:9px 0!important;border:0!important;background:transparent!important;
+  color:#435268!important;font:500 13px Inter,"Segoe UI",sans-serif!important;text-decoration:underline!important;
+  cursor:pointer!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-settings-card .gd-config-save-button{
+  margin-top:20px!important;
+}
+@media(max-width:860px){
+  #mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-hours-grid,
+  #mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-billing-details{
+    grid-template-columns:1fr!important;
+  }
+}
+@media(max-width:520px){
+  #mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config :is(.gd-hours-card,.gd-settings-card,.gd-billing-figma,.gd-advanced-figma){
+    padding:17px!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary >header.mg-current-topbar .mg-mantis-profile-button .gd-profile-fullname{
+    display:inline-block!important;max-width:87px!important;min-width:35px!important;font-size:12px!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-figma-primary >header.mg-current-topbar .mg-mantis-profile-button{
+    min-width:94px!important;gap:5px!important;
+  }
+}
