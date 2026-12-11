@@ -17,7 +17,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
   selector: 'app-admin-integrado',
   standalone: true,
   imports: [CommonModule, FormsModule, ProductosComponent, AdminComunicacionComponent, AdminClienteFichaComponent, AdminGymSuiteComponent, AdminApplicationsComponent, AdminDashboardToolsComponent, AdminEstadisticasFigmaComponent],
-  styleUrls: ['../mallqui-admin.css', '../ui-readable.css', './styles/admin-live.css', '../crossfit-final.css', './styles/admin-dashboard-polish.css', './styles/admin-dashboard-premium.css', './styles/admin-mantis-interactions.css', './styles/admin-dashboard-refined.css', './styles/admin-mantis-reference.css', './styles/admin-efsrt-validation.css', './styles/admin-mallqui-original-palette.css', './styles/admin-claridad.css', './styles/admin-efsrt-simplificado.css', './styles/admin-navegacion-clara.css', './styles/admin-usabilidad.css', './styles/admin-ux-claridad-final.css', './styles/admin-auditoria-practica.css', './styles/admin-pasos-faciles.css', './styles/admin-experiencia-amigable.css', './styles/admin-carbon-premium.css', './styles/admin-reservas-claras.css', './styles/admin-ui-product-finish.css', './styles/admin-mobile-topbar.css', './styles/admin-identidad-premium-real.css', './styles/admin-diseno-referencia-vigorlook.css', './styles/admin-vigorlook-sistema-unificado.css', './styles/admin-navegacion-interior-editorial.css', './styles/admin-menu-logout-premium-final.css', './styles/admin-notificaciones-vigorlook-premium.css', './styles/admin-cinco-modulos-refinados.css', './styles/admin-gymdash-figma-2026.css', './styles/admin-gymdash-layout-final.css', './styles/admin-gymdash-fidelidad-final.css', './styles/admin-gymdash-captura-exacta.css', './styles/admin-gymdash-usuarios-cards.css', './styles/admin-gymdash-menu-botones.css', './styles/admin-gymdash-config-fiel.css', './styles/admin-rutinas-figma-fiel.css'],
+  styleUrls: ['../mallqui-admin.css', '../ui-readable.css', './styles/admin-live.css', '../crossfit-final.css', './styles/admin-dashboard-polish.css', './styles/admin-dashboard-premium.css', './styles/admin-mantis-interactions.css', './styles/admin-dashboard-refined.css', './styles/admin-mantis-reference.css', './styles/admin-efsrt-validation.css', './styles/admin-mallqui-original-palette.css', './styles/admin-claridad.css', './styles/admin-efsrt-simplificado.css', './styles/admin-navegacion-clara.css', './styles/admin-usabilidad.css', './styles/admin-ux-claridad-final.css', './styles/admin-auditoria-practica.css', './styles/admin-pasos-faciles.css', './styles/admin-experiencia-amigable.css', './styles/admin-carbon-premium.css', './styles/admin-reservas-claras.css', './styles/admin-ui-product-finish.css', './styles/admin-mobile-topbar.css', './styles/admin-identidad-premium-real.css', './styles/admin-diseno-referencia-vigorlook.css', './styles/admin-vigorlook-sistema-unificado.css', './styles/admin-navegacion-interior-editorial.css', './styles/admin-menu-logout-premium-final.css', './styles/admin-notificaciones-vigorlook-premium.css', './styles/admin-cinco-modulos-refinados.css', './styles/admin-gymdash-figma-2026.css', './styles/admin-gymdash-layout-final.css', './styles/admin-gymdash-fidelidad-final.css', './styles/admin-gymdash-captura-exacta.css', './styles/admin-gymdash-usuarios-cards.css', './styles/admin-gymdash-menu-botones.css', './styles/admin-gymdash-config-fiel.css', './styles/admin-rutinas-figma-fiel.css', './styles/admin-usuarios-figma-fiel.css'],
   encapsulation: ViewEncapsulation.None,
   template: `
   <div id="mallqui-gymdash-reference" class="admin-shell admin-home-redesign mg-admin-studio mg-admin-vigorlook" [class.admin-sidebar-collapsed]="sidebarCerrado" [class.mg-mantis-collapsed]="sidebarCerrado" [class.mg-mantis-dark]="modoDashboard==='oscuro'" [class.mg-mantis-compact]="densidadDashboard==='compacta'" [class.mg-gymdash-home]="seccion==='dashboard'" [class.gd-members-screen]="seccion==='clientes'" [class.gd-figma-primary]="gdVistaFigmaPrincipal">
@@ -4919,7 +4919,9 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   clientesBusqueda = '';
   clientesEstadoFiltro = '';
   clientesPagina = 1;
-  clientesPorPagina = 8;
+  clientesPorPagina = 6;
+  guNombreCompleto = '';
+  guPlanElegidoId = 0;
   clienteForm: any = {dni:'',nombres:'',apellidos:'',telefono:'',correo:'',direccion:'',estado:'Activo',crear_acceso:true,nombre_usuario:'',contrasena:''};
   membresiaForm: any = {id_cliente:0,id_membresia:0,metodo_pago:'Efectivo',numero_operacion:''};
   entrenadorEditandoId = 0;
@@ -4999,9 +5001,9 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     // getCurrentNavigation() puede ser null en ngOnInit cuando Angular ya
     // completó el cambio de ruta. history.state conserva los datos del traslado.
     const traslado = (this.router.getCurrentNavigation?.()?.extras.state || history.state) as
-      {mallquiAltaSocio?:{idCliente:number;nombreUsuario:string};mallquiAbrirNuevoSocio?:boolean}|undefined;
+      {mallquiAltaSocio?:{idCliente:number;nombreUsuario:string;idMembresia?:number};mallquiAbrirNuevoSocio?:boolean}|undefined;
     if (this.seccion === 'membresias' && Number(traslado?.mallquiAltaSocio?.idCliente)>0) {
-      this.membresiaForm={...this.membresiaForm,id_cliente:Number(traslado?.mallquiAltaSocio?.idCliente)};
+      this.membresiaForm={...this.membresiaForm,id_cliente:Number(traslado?.mallquiAltaSocio?.idCliente),id_membresia:Number(traslado?.mallquiAltaSocio?.idMembresia||0)};
       this.consultarEstadoMembresiaSocio();
       this.ultimoAccesoCliente=String(traslado?.mallquiAltaSocio?.nombreUsuario||'');
     }
@@ -5875,6 +5877,51 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
 
   get clientesInactivos(): number {
     return this.clientes.filter((c:any)=>c.estado!=='Activo').length;
+  }
+
+  /** Tarjetas de Usuarios: todos los campos se calculan a partir de datos reales. */
+  get guUsuariosInactivos():number {
+    return this.clientes.filter((c:any)=>String(c?.estado||'').toLowerCase()==='inactivo').length;
+  }
+  get guUsuariosSuspendidos():number {
+    return this.clientes.filter((c:any)=>this.guUsuarioSuspendido(c)).length;
+  }
+  guUsuarioSuspendido(c:any):boolean {
+    return String(c?.estado||'').toLowerCase()==='suspendido';
+  }
+  guFechaMiembro(c:any):string {
+    const d=String(c?.fecha_registro||'').slice(0,10);
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return 'fecha no registrada';
+    const [year,month,day]=d.split('-').map(Number);
+    const result=new Date(year,month-1,day);
+    return Number.isNaN(result.getTime())?'fecha no registrada':
+      new Intl.DateTimeFormat('es-PE',{day:'2-digit',month:'short',year:'numeric'}).format(result);
+  }
+  guUltimaActividad(c:any):string {
+    const value=String(c?.ultima_actividad||c?.ultimo_acceso||'').trim();
+    if(!value)return 'Última actividad: No registrada';
+    return 'Última actividad: '+this.fechaCortaLegible(value);
+  }
+  guMembresiaSocio(c:any):string {
+    const id=Number(c?.id_cliente||0);
+    const rows=this.membresiasCliente.filter((m:any)=>Number(m?.id_cliente)===id);
+    if(!rows.length)return '';
+    const activo=(m:any)=>['activo','activa','vigente'].includes(String(m?.estado||'').toLowerCase());
+    const ordenadas=[...rows].sort((a:any,b:any)=>String(b?.fecha_fin||b?.fecha_inicio||'').localeCompare(String(a?.fecha_fin||a?.fecha_inicio||'')));
+    const m=ordenadas.find(activo)||ordenadas[0];
+    const plan=m?.membresia?.nombre||this.membresiasDisponibles.find((p:any)=>Number(p?.id_membresia)===Number(m?.id_membresia))?.nombre;
+    return plan ? String(plan) : '';
+  }
+  guTipoMembresia(nombre:string):'premium'|'vip'|'normal' {
+    const value=nombre.toLowerCase();
+    return value.includes('vip') ? 'vip' : value.includes('premium')?'premium':'normal';
+  }
+  guActualizarNombreCompleto():void {
+    const partes=this.guNombreCompleto.trim().split(/\s+/).filter(Boolean);
+    const apellidos=partes.length>=4?2:partes.length>=2?1:0;
+    const corte=Math.max(1,partes.length-apellidos);
+    this.clienteForm.nombres=partes.slice(0,corte).join(' ');
+    this.clienteForm.apellidos=partes.slice(corte).join(' ');
   }
 
   inicialesCliente(c:any): string {
@@ -6983,6 +7030,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
         break;
       case 'clientes':
         this.cargarClientes();
+        this.cargarMembresias();
         break;
       case 'membresias':
         this.cargarClientes();
@@ -7564,6 +7612,8 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   }
 
   nuevoCliente(){
+    this.guNombreCompleto='';
+    this.guPlanElegidoId=0;
     this.clienteEditandoId=0;
     // Al registrar un socio nuevo se ofrece su acceso al portal desde el inicio.
     // El administrador puede desmarcarlo cuando solo requiere la ficha del socio.
@@ -7602,6 +7652,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     this.error='';
 
     const eraEdicion=Boolean(this.clienteEditandoId);
+    const planElegido=Number(this.guPlanElegidoId||0);
     const req=eraEdicion
       ? this.api.actualizarCliente(this.clienteEditandoId,datos)
       : this.api.crearCliente(datos);
@@ -7623,14 +7674,14 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
             void this.router.navigate(['/admin'],{
               queryParams:{modulo:'membresias'},
               state:{mallquiAltaSocio:{
-                idCliente:nuevoId,nombreUsuario:this.ultimoAccesoCliente
+                idCliente:nuevoId,nombreUsuario:this.ultimoAccesoCliente,idMembresia:planElegido
               }}
             });
             return;
           }
           this.cambiarSegcion('membresias');
           setTimeout(()=>{
-            this.membresiaForm={...this.membresiaForm,id_cliente:nuevoId};
+            this.membresiaForm={...this.membresiaForm,id_cliente:nuevoId,id_membresia:planElegido};
              this.consultarEstadoMembresiaSocio();
             this.ok(crearAccesoSolicitado
               ? 'Socio y cuenta de acceso guardados. Puedes probar el portal desde una ventana privada.'
