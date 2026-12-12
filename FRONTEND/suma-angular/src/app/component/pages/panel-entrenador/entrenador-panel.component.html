@@ -1,10 +1,17 @@
 <div id="mallqui-gymdash-coach" class="trainer-page"
+  [class.menu-contraido]="menuContraido"
   [class.gd-trainer-primary]="['resumen','clientes','ejercicios','rutinas','estadisticas','notificaciones','configuracion'].includes(seccion)">
   <aside class="trainer-sidebar" aria-label="Navegación del entrenador">
+    <div class="trainer-sidebar-head">
     <button type="button" class="brand" aria-label="Ir al inicio de mi panel de entrenador" title="Inicio del entrenador" (click)="cambiar('resumen')">
       <img src="assets/mallqui-logo.svg" alt="Mallqui Gym">
       <span><b>GymDash</b><small>Mallqui Gym · Entrenador</small></span>
     </button>
+    <button type="button" class="trainer-menu-toggle" (click)="alternarMenu()"
+      [attr.aria-expanded]="!menuContraido"
+      [attr.aria-label]="menuContraido ? 'Expandir menú' : 'Contraer menú'"
+      [attr.title]="menuContraido ? 'Expandir menú' : 'Contraer menú'">{{menuContraido ? '☰' : '×'}}</button>
+    </div>
 
     <span class="trainer-nav-label">NAVEGACIÓN PRINCIPAL</span>
     <nav class="trainer-menu gd-trainer-figma-nav" aria-label="Menú principal GymDash del entrenador">
@@ -15,7 +22,7 @@
           stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <path [attr.d]="item.icono"/>
         </svg>
-        {{item.nombre}}
+        <span class="trainer-menu-text">{{item.nombre}}</span>
         <span *ngIf="item.destino==='notificaciones' && solicitudesRutinaPendientes" class="trainer-nav-count">{{solicitudesRutinaPendientes}}</span>
       </button>
     </nav>
