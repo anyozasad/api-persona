@@ -103,11 +103,11 @@
  table-layout:fixed!important;border-collapse:collapse!important;background:#fff!important;
  margin:0!important;font:400 12px/1.4 Inter,"Segoe UI",Arial,sans-serif!important;
 }
-#mallqui-gymdash-coach#mallqui-gymdash-coach .gd-students-table :is(th,td):nth-child(1){width:30%!important;}
-#mallqui-gymdash-coach#mallqui-gymdash-coach .gd-students-table :is(th,td):nth-child(2){width:20%!important;}
-#mallqui-gymdash-coach#mallqui-gymdash-coach .gd-students-table :is(th,td):nth-child(3){width:13%!important;}
-#mallqui-gymdash-coach#mallqui-gymdash-coach .gd-students-table :is(th,td):nth-child(4){width:18%!important;}
-#mallqui-gymdash-coach#mallqui-gymdash-coach .gd-students-table :is(th,td):nth-child(5){width:19%!important;}
+#mallqui-gymdash-coach#mallqui-gymdash-coach .gd-students-table th:nth-child(1){width:30%!important;}
+#mallqui-gymdash-coach#mallqui-gymdash-coach .gd-students-table th:nth-child(2){width:20%!important;}
+#mallqui-gymdash-coach#mallqui-gymdash-coach .gd-students-table th:nth-child(3){width:13%!important;}
+#mallqui-gymdash-coach#mallqui-gymdash-coach .gd-students-table th:nth-child(4){width:18%!important;}
+#mallqui-gymdash-coach#mallqui-gymdash-coach .gd-students-table th:nth-child(5){width:19%!important;}
 #mallqui-gymdash-coach#mallqui-gymdash-coach .gd-students-table thead{background:#fff!important;}
 #mallqui-gymdash-coach#mallqui-gymdash-coach .gd-students-table th{
  box-sizing:border-box!important;text-align:left!important;padding:13px 10px 12px!important;
