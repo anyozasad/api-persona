@@ -186,86 +186,86 @@
 
       </section>
 
-      <section *ngIf="seccion==='clientes'" class="trainer-card trainer-section trainer-members-page gd-trainer-members">
-        <div class="gd-trainer-members-toolbar" role="search" aria-label="Buscar socios asignados al entrenador">
-          <label class="gd-trainer-members-search">
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
-            <input type="search" [(ngModel)]="filtroClientes" placeholder="Buscar estudiantes..." aria-label="Buscar estudiantes por nombre o DNI">
+      <section *ngIf="seccion==='clientes'" class="trainer-card trainer-section trainer-members-page gd-trainer-members gd-students-table-mode">
+        <div class="gd-students-intro">
+          <span>ESTUDIANTES ASIGNADOS</span>
+          <p>Consulta únicamente los estudiantes a tu cargo y gestiona sus rutinas.</p>
+        </div>
+        <div class="gd-trainer-members-toolbar gd-students-table-toolbar" role="search" aria-label="Buscar estudiantes asignados">
+          <label class="gd-trainer-members-search gd-students-search">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>
+            </svg>
+            <input type="search" [(ngModel)]="filtroClientes" placeholder="Buscar estudiante..."
+              aria-label="Buscar estudiantes por nombre o DNI">
           </label>
-          <button type="button" class="gd-trainer-members-filter"
-                  [attr.aria-expanded]="mostrarFiltrosSocios" aria-controls="gd-trainer-members-filter-panel"
-                  (click)="mostrarFiltrosSocios=!mostrarFiltrosSocios">
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16l-6.5 7v6l-3 2v-8L4 5Z"/></svg>
-            Filtros <span *ngIf="filtroEstadoSocios==='Pendientes'" class="gd-trainer-filter-count">1</span>
-          </button>
+          <span class="gd-students-restricted" title="Solo puedes consultar estudiantes asignados a tu perfil">
+            <span aria-hidden="true">◈</span> Solo asignados
+          </span>
           <button type="button" class="gd-trainer-members-action"
-                  [disabled]="gestionRutinasBloqueada"
-                  (click)="abrirRutinasEnBlanco()">
-            <span aria-hidden="true">＋</span> Nueva rutina
+            [disabled]="gestionRutinasBloqueada"
+            (click)="abrirRutinasEnBlanco()" title="Crear una rutina para un estudiante asignado">
+            <span aria-hidden="true">+</span> Nueva rutina
           </button>
         </div>
-        <div id="gd-trainer-members-filter-panel" *ngIf="mostrarFiltrosSocios" class="gd-trainer-filter-panel">
-          <label>Mostrar
-            <select [(ngModel)]="filtroEstadoSocios" aria-label="Filtrar socios asignados">
-              <option value="Todos">Todos mis socios</option>
-              <option value="Pendientes">Con solicitud pendiente</option>
-            </select>
-          </label>
-          <button type="button" (click)="filtroEstadoSocios='Todos';filtroClientes=''">Limpiar filtros</button>
-          <span>Solicitudes: {{solicitudesRutinaPendientes}}</span>
+        <div class="gd-students-table-scroll" *ngIf="clientesFiltrados.length && !erroresModulos.includes('clientes')">
+          <table class="gd-students-table" aria-label="Listado de estudiantes asignados al entrenador">
+            <thead>
+              <tr>
+                <th scope="col">Estudiante</th>
+                <th scope="col">Contacto</th>
+                <th scope="col">Rutinas</th>
+                <th scope="col">Estado</th>
+                <th scope="col"><span class="gd-sr-only">Acciones</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let c of clientesFiltrados">
+                <td data-label="Estudiante">
+                  <div class="gd-student-person">
+                    <span class="gd-student-avatar" aria-hidden="true">{{inicialesSocio(c)}}</span>
+                    <div><strong>{{nombre(c)}}</strong><small>Estudiante asignado</small></div>
+                  </div>
+                </td>
+                <td data-label="Contacto">
+                  <span class="gd-student-contact">{{c.correo || 'Sin correo registrado'}}</span>
+                </td>
+                <td data-label="Rutinas">
+                  <span class="gd-student-count">{{contarRutinasEstudiante(c)}} {{contarRutinasEstudiante(c)===1 ? 'rutina' : 'rutinas'}}</span>
+                </td>
+                <td data-label="Estado">
+                  <div class="gd-student-statuses">
+                    <span class="gd-student-status" [class.is-inactive]="c.estado && c.estado!=='Activo'">
+                      {{c.estado || 'Sin estado'}}
+                    </span>
+                    <span *ngIf="c.solicitud_rutina" class="gd-student-request">Solicitud pendiente</span>
+                  </div>
+                </td>
+                <td data-label="Acciones" class="gd-student-action-cell">
+                  <button type="button" class="gd-trainer-member-prepare"
+                    [disabled]="gestionRutinasBloqueada"
+                    (click)="gestionarRutinaEstudiante(c)"
+                    [attr.aria-label]="'Gestionar rutina de '+nombre(c)">
+                    {{c.solicitud_rutina ? 'Atender solicitud' : 'Gestionar rutina'}}
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-        <div class="gd-trainer-members-grid" aria-label="Socios disponibles para seguimiento">
-          <article *ngFor="let c of clientesFiltrados" class="gd-trainer-member-card">
-            <header class="gd-trainer-member-head">
-              <span class="gd-trainer-member-avatar" aria-hidden="true">{{inicialesSocio(c)}}</span>
-              <div class="gd-trainer-member-identity">
-                <h2>{{nombre(c)}}</h2>
-                <small>Socio #{{c.id_cliente}}</small>
-              </div>
-              <button type="button" class="gd-trainer-member-more"
-                      [attr.aria-expanded]="menuSocioActivoId===c.id_cliente"
-                      [attr.aria-label]="'Opciones de '+nombre(c)"
-                      (click)="menuSocioActivoId=menuSocioActivoId===c.id_cliente?null:c.id_cliente">⋯</button>
-            </header>
-            <div class="gd-trainer-member-contacts">
-              <p><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/></svg><span>{{c.correo || 'Correo no registrado'}}</span></p>
-              <p><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8.2 3.5h2l1.2 4-2.1 1.6a15 15 0 0 0 5.4 5.4l1.6-2.1 4 1.2v2a3.3 3.3 0 0 1-3.6 3.3A17 17 0 0 1 5 6.8 3.3 3.3 0 0 1 8.2 3.5Z"/></svg><span>{{c.telefono || 'Teléfono no registrado'}}</span></p>
-            </div>
-            <div class="gd-trainer-member-bottom">
-              <div class="gd-trainer-member-badges">
-                <span class="gd-trainer-member-status" [class.is-inactive]="c.estado && c.estado!=='Activo'">{{c.estado || 'Activo'}}</span>
-                <span class="gd-trainer-member-request" *ngIf="c.solicitud_rutina">Solicitud pendiente</span>
-                <span class="gd-trainer-member-id" *ngIf="!c.solicitud_rutina">DNI: {{c.dni || 'Sin registrar'}}</span>
-              </div>
-              <button type="button" class="gd-trainer-member-prepare"
-                      [disabled]="gestionRutinasBloqueada"
-                      (click)="gestionarRutinaEstudiante(c)">
-                {{c.solicitud_rutina ? 'Atender solicitud' : 'Gestionar rutina'}}
-              </button>
-            </div>
-            <div class="gd-trainer-member-menu" *ngIf="menuSocioActivoId===c.id_cliente"
-                 (keydown.escape)="menuSocioActivoId=null">
-              <button type="button" (click)="menuSocioActivoId=null;verRutinasDelSocio(c)">Ver rutinas del socio</button>
-              <button type="button" [disabled]="gestionRutinasBloqueada"
-                      (click)="menuSocioActivoId=null;prepararRutinaSocio(c)">
-                {{c.solicitud_rutina ? 'Atender solicitud de rutina' : 'Preparar nueva rutina'}}
-              </button>
-            </div>
-          </article>
-          <div *ngIf="!clientesFiltrados.length && !erroresModulos.includes('clientes')" class="gd-trainer-members-empty">
-            <strong>No encontramos socios</strong>
-            <p>{{filtroEstadoSocios==='Pendientes' ? 'No hay solicitudes pendientes con ese filtro.' : 'Prueba otro nombre o DNI.'}}</p>
-            <button type="button" (click)="filtroClientes='';filtroEstadoSocios='Todos'">Mostrar todos</button>
-          </div>
-          <div *ngIf="erroresModulos.includes('clientes')" class="gd-trainer-members-empty" role="alert">
-            <strong>No se pudieron consultar los socios</strong>
-            <p>Actualiza los datos para comprobar la conexión con el servidor.</p>
-            <button type="button" (click)="cargar()">Actualizar datos</button>
-          </div>
+        <div *ngIf="!clientesFiltrados.length && !erroresModulos.includes('clientes')" class="gd-trainer-members-empty">
+          <strong>{{filtroClientes ? 'No encontramos ese estudiante' : 'No hay estudiantes asignados'}}</strong>
+          <p>{{filtroClientes ? 'Busca con otro nombre o documento.' : 'Los estudiantes que te asignen aparecerán aquí.'}}</p>
+          <button type="button" *ngIf="filtroClientes" (click)="filtroClientes=''">Mostrar todos</button>
+        </div>
+        <div *ngIf="erroresModulos.includes('clientes')" class="gd-trainer-members-empty" role="alert">
+          <strong>No se pudieron consultar los estudiantes</strong>
+          <p>Actualiza la información para comprobar los datos de tu cuenta.</p>
+          <button type="button" (click)="cargar()">Actualizar datos</button>
         </div>
         <footer class="gd-trainer-members-footer">
           <span>Mostrando {{clientesFiltrados.length}} de {{clientes.length}} estudiantes asignados</span>
-          <span>{{solicitudesRutinaPendientes}} solicitudes · {{sociosConRutinaActiva}} con rutina activa</span>
+          <span>{{solicitudesRutinaPendientes}} solicitudes pendientes</span>
         </footer>
       </section>
 

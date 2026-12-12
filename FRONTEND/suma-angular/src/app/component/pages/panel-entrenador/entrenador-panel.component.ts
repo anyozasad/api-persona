@@ -22,7 +22,7 @@ interface ConfirmacionEntrenador {
   standalone: true,
   imports: [CommonModule, FormsModule],
   templateUrl: './entrenador-panel.component.html',
-  styleUrls: ['./entrenador-panel.component.css', './entrenador-experience-premium.css', './entrenador-ux-profesional.css', './entrenador-carbon-premium.css', './entrenador-ui-product-finish.css', './entrenador-mobile-topbar.css', './entrenador-identidad-vibrante.css', './entrenador-direccion-arte-premium.css', './entrenador-vigorlook-unificado.css', './entrenador-gymdash-figma-2026.css', './entrenador-gymdash-layout-final.css', './entrenador-gymdash-fidelidad-final.css', './entrenador-gymdash-captura-exacta.css', './entrenador-gymdash-usuarios-cards.css', './entrenador-gymdash-menu-botones.css', './entrenador-gymdash-menu-colapsable.css', './entrenador-menu-orden-final.css', './entrenador-rutinas-dashboard-final.css', './entrenador-ejercicio-modal.css', './entrenador-rutina-modal.css']
+  styleUrls: ['./entrenador-panel.component.css', './entrenador-experience-premium.css', './entrenador-ux-profesional.css', './entrenador-carbon-premium.css', './entrenador-ui-product-finish.css', './entrenador-mobile-topbar.css', './entrenador-identidad-vibrante.css', './entrenador-direccion-arte-premium.css', './entrenador-vigorlook-unificado.css', './entrenador-gymdash-figma-2026.css', './entrenador-gymdash-layout-final.css', './entrenador-gymdash-fidelidad-final.css', './entrenador-gymdash-captura-exacta.css', './entrenador-gymdash-usuarios-cards.css', './entrenador-gymdash-menu-botones.css', './entrenador-gymdash-menu-colapsable.css', './entrenador-menu-orden-final.css', './entrenador-rutinas-dashboard-final.css', './entrenador-ejercicio-modal.css', './entrenador-rutina-modal.css', './entrenador-estudiantes-tabla-final.css']
 })
 export class EntrenadorPanelComponent implements OnInit {
   menuContraido = false;
@@ -307,6 +307,12 @@ export class EntrenadorPanelComponent implements OnInit {
     const palabras = this.nombre(c).trim().split(/\s+/).filter(Boolean);
     if (!palabras.length) return 'MG';
     return ((palabras[0]?.[0] || '')+(palabras[1]?.[0] || '')).toUpperCase();
+  }
+  /** Cuenta solo rutinas reales del estudiante dentro del listado del entrenador. */
+  contarRutinasEstudiante(c: any): number {
+    const id=Number(c?.id_cliente||0);
+    if(!id || !this.clientes.some(x=>Number(x?.id_cliente)===id)) return 0;
+    return this.rutinas.filter(r=>Number(r?.id_cliente)===id).length;
   }
 
   /** Gestionar desde Mis estudiantes: abrir una rutina propia antes de crear otra. */
