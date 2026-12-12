@@ -17,7 +17,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
   selector: 'app-admin-integrado',
   standalone: true,
   imports: [CommonModule, FormsModule, ProductosComponent, AdminComunicacionComponent, AdminClienteFichaComponent, AdminGymSuiteComponent, AdminApplicationsComponent, AdminDashboardToolsComponent, AdminEstadisticasFigmaComponent],
-  styleUrls: ['../mallqui-admin.css', '../ui-readable.css', './styles/admin-live.css', '../crossfit-final.css', './styles/admin-dashboard-polish.css', './styles/admin-dashboard-premium.css', './styles/admin-mantis-interactions.css', './styles/admin-dashboard-refined.css', './styles/admin-mantis-reference.css', './styles/admin-efsrt-validation.css', './styles/admin-mallqui-original-palette.css', './styles/admin-claridad.css', './styles/admin-efsrt-simplificado.css', './styles/admin-navegacion-clara.css', './styles/admin-usabilidad.css', './styles/admin-ux-claridad-final.css', './styles/admin-auditoria-practica.css', './styles/admin-pasos-faciles.css', './styles/admin-experiencia-amigable.css', './styles/admin-carbon-premium.css', './styles/admin-reservas-claras.css', './styles/admin-ui-product-finish.css', './styles/admin-mobile-topbar.css', './styles/admin-identidad-premium-real.css', './styles/admin-diseno-referencia-vigorlook.css', './styles/admin-vigorlook-sistema-unificado.css', './styles/admin-navegacion-interior-editorial.css', './styles/admin-menu-logout-premium-final.css', './styles/admin-notificaciones-vigorlook-premium.css', './styles/admin-cinco-modulos-refinados.css', './styles/admin-gymdash-figma-2026.css', './styles/admin-gymdash-layout-final.css', './styles/admin-gymdash-fidelidad-final.css', './styles/admin-gymdash-captura-exacta.css', './styles/admin-gymdash-usuarios-cards.css', './styles/admin-gymdash-menu-botones.css', './styles/admin-gymdash-config-fiel.css', './styles/admin-rutinas-figma-fiel.css', './styles/admin-usuarios-figma-fiel.css', './styles/admin-ejercicios-modal-figma.css', './styles/admin-gymdash-menu-colapsable.css'],
+  styleUrls: ['../mallqui-admin.css', '../ui-readable.css', './styles/admin-live.css', '../crossfit-final.css', './styles/admin-dashboard-polish.css', './styles/admin-dashboard-premium.css', './styles/admin-mantis-interactions.css', './styles/admin-dashboard-refined.css', './styles/admin-mantis-reference.css', './styles/admin-efsrt-validation.css', './styles/admin-mallqui-original-palette.css', './styles/admin-claridad.css', './styles/admin-efsrt-simplificado.css', './styles/admin-navegacion-clara.css', './styles/admin-usabilidad.css', './styles/admin-ux-claridad-final.css', './styles/admin-auditoria-practica.css', './styles/admin-pasos-faciles.css', './styles/admin-experiencia-amigable.css', './styles/admin-carbon-premium.css', './styles/admin-reservas-claras.css', './styles/admin-ui-product-finish.css', './styles/admin-mobile-topbar.css', './styles/admin-identidad-premium-real.css', './styles/admin-diseno-referencia-vigorlook.css', './styles/admin-vigorlook-sistema-unificado.css', './styles/admin-navegacion-interior-editorial.css', './styles/admin-menu-logout-premium-final.css', './styles/admin-notificaciones-vigorlook-premium.css', './styles/admin-cinco-modulos-refinados.css', './styles/admin-gymdash-figma-2026.css', './styles/admin-gymdash-layout-final.css', './styles/admin-gymdash-fidelidad-final.css', './styles/admin-gymdash-captura-exacta.css', './styles/admin-gymdash-usuarios-cards.css', './styles/admin-gymdash-menu-botones.css', './styles/admin-gymdash-config-fiel.css', './styles/admin-rutinas-figma-fiel.css', './styles/admin-usuarios-figma-fiel.css', './styles/admin-ejercicios-modal-figma.css', './styles/admin-gymdash-menu-colapsable.css', './styles/admin-gymdash-cuenta-final.css'],
   encapsulation: ViewEncapsulation.None,
   template: `
   <div id="mallqui-gymdash-reference" class="admin-shell admin-home-redesign mg-admin-studio mg-admin-vigorlook" [class.admin-sidebar-collapsed]="sidebarCerrado" [class.mg-mantis-collapsed]="sidebarCerrado" [class.mg-mantis-dark]="modoDashboard==='oscuro'" [class.mg-mantis-compact]="densidadDashboard==='compacta'" [class.mg-gymdash-home]="seccion==='dashboard'" [class.gd-members-screen]="seccion==='clientes'" [class.gd-figma-primary]="gdVistaFigmaPrincipal">
@@ -108,27 +108,27 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
         <p *ngIf="!alertasRapidasDashboard.length" class="mg-mantis-no-alerts">No tienes pendientes registrados.</p>
       </div>
 
-      <div *ngIf="perfilAbiertoMantis" class="mg-mantis-dropdown mg-mantis-profile-dropdown" role="region" aria-label="Perfil del administrador">
+      <div *ngIf="perfilAbiertoMantis" class="mg-mantis-dropdown mg-mantis-profile-dropdown gd-account-final" role="region" aria-label="Opciones de mi cuenta">
         <div class="mg-mantis-dropdown-heading">
           <strong>Mi cuenta</strong>
           <button type="button" (click)="cerrarMenusMantis()" aria-label="Cerrar perfil">×</button>
         </div>
-        <p class="mg-mantis-dropdown-subtitle">{{auth.usuario?.nombre_usuario || 'Administrador'}} · Administrador</p>
-        <button type="button" (click)="irAAccesoRapido('configuracion')">⚙ Ajustes del gimnasio</button>
-        <button type="button" (click)="gdAbrirSeguridadCuenta()">🔐 Cambiar contraseña y permisos</button>
-        <button type="button" (click)="gdAbrirHerramientasAvanzadas()">▤ Herramientas y diagnóstico avanzados</button>
-        <button type="button" (click)="irAAccesoRapido('auditoria')">▤ Historial de actividad</button>
-        <button type="button" (click)="actualizarSegcionActual(); cerrarMenusMantis()">↻ Actualizar pantalla</button>
-        <button type="button" [attr.aria-expanded]="gdOtrasAreasAbiertas"
-          (click)="gdOtrasAreasAbiertas=!gdOtrasAreasAbiertas">☷ Otras funciones del gimnasio</button>
-        <div *ngIf="gdOtrasAreasAbiertas" class="gd-other-areas" role="group" aria-label="Módulos anteriores de Mallqui Gym">
+        <p class="mg-mantis-dropdown-subtitle">{{gdNombreCuenta}} · Administrador</p>
+        <button type="button" class="gd-account-action" (click)="irAAccesoRapido('configuracion')"><span class="gd-account-menu-icon" aria-hidden="true">⚙</span><span>Ajustes del gimnasio</span></button>
+        <button type="button" class="gd-account-action" (click)="gdAbrirSeguridadCuenta()"><span class="gd-account-menu-icon" aria-hidden="true">♢</span><span>Cambiar contraseña y permisos</span></button>
+        <button type="button" class="gd-account-action" (click)="gdAbrirHerramientasAvanzadas()"><span class="gd-account-menu-icon" aria-hidden="true">▤</span><span>Herramientas y diagnóstico avanzados</span></button>
+        <button type="button" class="gd-account-action" (click)="irAAccesoRapido('auditoria')"><span class="gd-account-menu-icon" aria-hidden="true">▥</span><span>Historial de actividad</span></button>
+        <button type="button" class="gd-account-action" (click)="actualizarSegcionActual(); cerrarMenusMantis()"><span class="gd-account-menu-icon" aria-hidden="true">↻</span><span>Actualizar pantalla</span></button>
+        <button type="button" class="gd-account-action gd-other-areas-toggle" [attr.aria-expanded]="gdOtrasAreasAbiertas" aria-controls="gd-other-account-areas"
+          (click)="gdOtrasAreasAbiertas=!gdOtrasAreasAbiertas"><span class="gd-account-menu-icon" aria-hidden="true">☷</span><span>Otras funciones del gimnasio</span><span class="gd-other-areas-chevron" aria-hidden="true">{{gdOtrasAreasAbiertas ? '⌃' : '⌄'}}</span></button>
+        <div *ngIf="gdOtrasAreasAbiertas" id="gd-other-account-areas" class="gd-other-areas" role="group" aria-label="Otras funciones de Mallqui Gym">
           <div class="gd-other-area-group" *ngFor="let area of areasPanelAdmin">
             <strong>{{area.nombre}}</strong>
             <button type="button" *ngFor="let tarea of area.opciones"
               (click)="gdOtrasAreasAbiertas=false;cambiarSegcion(tarea.id)">{{tarea.nombre}}</button>
           </div>
         </div>
-        <button type="button" (click)="cerrarMenusMantis(); cerrarSesion()">↪ Cerrar sesión</button>
+        <button type="button" class="gd-account-action gd-account-logout" (click)="cerrarMenusMantis(); cerrarSesion()"><span class="gd-account-menu-icon" aria-hidden="true">↪</span><span>Cerrar sesión</span></button>
       </div>
     </header>
 

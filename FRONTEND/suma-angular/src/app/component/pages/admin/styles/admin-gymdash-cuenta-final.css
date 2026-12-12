@@ -1,0 +1,89 @@
+/* Menú final "Mi cuenta": legibilidad, orden y coherencia con Mallqui Gym.
+   Sólo afecta al desplegable de perfil, sin cambiar otras pantallas. */
+#mallqui-gymdash-reference#mallqui-gymdash-reference>header.mg-current-topbar .mg-mantis-profile-dropdown.gd-account-final{
+  box-sizing:border-box!important;
+  width:min(370px,calc(100vw - 24px))!important;
+  max-height:min(650px,calc(100dvh - 110px))!important;
+  right:24px!important;overflow-y:auto!important;
+  padding:15px!important;background:#fff!important;
+  border:1px solid #e5e7eb!important;border-radius:12px!important;
+  box-shadow:0 16px 44px rgba(17,24,39,.16)!important;
+  overscroll-behavior:contain;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference>header.mg-current-topbar .gd-account-final .mg-mantis-dropdown-heading{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  min-height:44px!important;margin:0!important;padding:0 3px 10px!important;
+  border-bottom:1px solid #e5e7eb!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference>header.mg-current-topbar .gd-account-final .mg-mantis-dropdown-heading strong{
+  font-size:18px!important;font-weight:700!important;line-height:1.3!important;color:#1f2937!important;
+  -webkit-text-fill-color:#1f2937!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference>header.mg-current-topbar .gd-account-final .mg-mantis-dropdown-heading button{
+  display:grid!important;place-items:center!important;width:34px!important;height:34px!important;
+  min-height:34px!important;min-width:34px!important;border-radius:5px!important;
+  background:#f2f3f5!important;color:#4b5563!important;
+  font-size:20px!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference>header.mg-current-topbar .gd-account-final .mg-mantis-dropdown-subtitle{
+  margin:9px 0 11px!important;padding:0 3px!important;color:#64748b!important;
+  font-size:13px!important;line-height:1.4!important;overflow-wrap:anywhere!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference>header.mg-current-topbar .gd-account-final>button.gd-account-action{
+  box-sizing:border-box!important;display:flex!important;align-items:center!important;gap:11px!important;
+  width:100%!important;min-height:47px!important;padding:10px!important;margin:0!important;
+  border:0!important;border-radius:6px!important;background:transparent!important;
+  box-shadow:none!important;text-align:left!important;white-space:normal!important;
+  font:550 13px/1.4 Inter,"Segoe UI",Arial,sans-serif!important;
+  color:#354154!important;-webkit-text-fill-color:#354154!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference>header.mg-current-topbar .gd-account-final>button.gd-account-action:hover{
+  background:#f2f4f7!important;color:#111827!important;-webkit-text-fill-color:#111827!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference>header.mg-current-topbar .gd-account-final>button.gd-account-action:focus-visible{
+  outline:2px solid #6b7f9c!important;outline-offset:1px!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference>header.mg-current-topbar .gd-account-final .gd-account-menu-icon{
+  display:grid!important;place-items:center!important;flex:0 0 20px!important;
+  width:20px!important;min-width:20px!important;height:22px!important;
+  font:600 18px/1 Arial,sans-serif!important;color:#516072!important;-webkit-text-fill-color:#516072!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference>header.mg-current-topbar .gd-account-final>button.gd-account-action>span:nth-child(2){
+  display:block!important;flex:1 1 auto!important;min-width:0!important;overflow-wrap:anywhere!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference>header.mg-current-topbar .gd-account-final .gd-other-areas-chevron{
+  flex:0 0 16px!important;font-size:19px!important;color:#6b7280!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference>header.mg-current-topbar .gd-account-final .gd-other-areas{
+  margin:5px 2px 11px 30px!important;padding:7px!important;
+  border-left:2px solid #d9dfe7!important;max-height:230px!important;overflow-y:auto!important;
+  background:#fafbfd!important;border-radius:0 6px 6px 0!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference>header.mg-current-topbar .gd-account-final .gd-other-area-group{
+  margin:4px 0 9px!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference>header.mg-current-topbar .gd-account-final .gd-other-area-group>strong{
+  display:block!important;padding:7px 8px!important;font-size:12px!important;color:#667385!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference>header.mg-current-topbar .gd-account-final .gd-other-area-group>button{
+  display:block!important;width:100%!important;text-align:left!important;padding:8px!important;
+  border:0!important;border-radius:5px!important;background:transparent!important;
+  color:#374151!important;font-size:12px!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference>header.mg-current-topbar .gd-account-final .gd-other-area-group>button:hover{
+  background:#eceff3!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference>header.mg-current-topbar .gd-account-final>button.gd-account-logout{
+  border-top:1px solid #e5e7eb!important;border-radius:0!important;
+  margin-top:7px!important;padding-top:13px!important;color:#9f3944!important;
+  -webkit-text-fill-color:#9f3944!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference>header.mg-current-topbar .gd-account-final>button.gd-account-logout .gd-account-menu-icon{
+  color:#9f3944!important;-webkit-text-fill-color:#9f3944!important;
+}
+@media(max-width:600px){
+ #mallqui-gymdash-reference#mallqui-gymdash-reference>header.mg-current-topbar .mg-mantis-profile-dropdown.gd-account-final{
+   width:calc(100vw - 18px)!important;max-height:calc(100dvh - 100px)!important;
+   right:9px!important;padding:12px!important;
+ }
+}
