@@ -21,7 +21,7 @@ import {
   selector: 'app-usuario',
   standalone: true,
   imports: [CommonModule, FormsModule, ClienteExperienciaComponent, ClienteHerramientasComponent, PedidosClienteComponent],
-  styleUrls: ['../mallqui-member.css', '../ui-readable.css', './usuario-productos.css', './usuario-clases.css', './usuario-perfil.css', './usuario-ux-claro.css', './usuario-ux-final.css', './usuario-ux-compacto.css', './usuario-rojo-ux.css', './usuario-paleta-carbon.css', './usuario-entrenamiento-profesional.css', './usuario-experiencia-final.css', './usuario-rutinas-claro.css', './usuario-interiores-premium.css', './usuario-wix-refinado.css', './usuario-wix-flujos.css', './usuario-entrenar-rutinas-clases.css', './usuario-wix-cuenta-avisos.css', './usuario-wix-flujo-premium.css', './usuario-wix-bienestar-rediseno.css', './usuario-mobile-topbar.css', './usuario-identidad-vibrante.css', './usuario-direccion-arte-premium.css', './usuario-inicio-referencia-funcional.css', './usuario-rutina-referencia-final.css'],
+  styleUrls: ['../mallqui-member.css', '../ui-readable.css', './usuario-productos.css', './usuario-clases.css', './usuario-perfil.css', './usuario-ux-claro.css', './usuario-ux-final.css', './usuario-ux-compacto.css', './usuario-rojo-ux.css', './usuario-paleta-carbon.css', './usuario-entrenamiento-profesional.css', './usuario-experiencia-final.css', './usuario-rutinas-claro.css', './usuario-interiores-premium.css', './usuario-wix-refinado.css', './usuario-wix-flujos.css', './usuario-entrenar-rutinas-clases.css', './usuario-wix-cuenta-avisos.css', './usuario-wix-flujo-premium.css', './usuario-wix-bienestar-rediseno.css', './usuario-mobile-topbar.css', './usuario-identidad-vibrante.css', './usuario-direccion-arte-premium.css', './usuario-inicio-referencia-funcional.css', './usuario-rutina-referencia-final.css', './usuario-pagos-referencia.css'],
   encapsulation: ViewEncapsulation.None,
   template: `
     <div class="member-page" [class.mg-overview-reference]="moduloActivo==='inicio'" [class.mg-routine-reference]="moduloActivo==='rutinas'" [class.wix-reference-interior]="['productos','pagos','soporte','calendario'].includes(moduloActivo)" [class.mg-six-help]="moduloActivo==='soporte'" [class.mg-six-notices]="moduloActivo==='avisos'" [class.mg-six-profile]="moduloActivo==='perfil'" [class.mg-black-interiors]="moduloActivo!=='inicio'" data-ui-version="plomo-mallqui-20261202-r2">
@@ -1857,8 +1857,8 @@ import {
           </nav>
           <div class="member-module-hero hero-photo hero-photo-pagos">
             <div>
-              <span>MEMBRESÍA</span>
-              <h1>{{pestanaMembresia==='suscripciones' ? 'Mis suscripciones' : (pestanaMembresia==='planes' ? 'Planes y precios' : 'Mis pagos y boletas')}}</h1>
+              <span>{{pestanaMembresia==='pagos' ? 'FACTURACIÓN' : 'MEMBRESÍA'}}</span>
+              <h1>{{pestanaMembresia==='suscripciones' ? 'Mis suscripciones' : (pestanaMembresia==='planes' ? 'Planes y precios' : 'Mis pagos')}}</h1>
               <p>{{pestanaMembresia==='suscripciones' ? 'Consulta los detalles y la vigencia de tu membresía.' : (pestanaMembresia==='planes' ? 'Elige tu mensualidad. Revisa el precio y registra el pago para verificación.' : 'Revisa los movimientos guardados en tu cuenta y descarga tus comprobantes confirmados.')}}</p>
             </div>
             <button type="button" class="module-refresh-btn" (click)="sincronizarDatosCliente()" [disabled]="actualizandoModulo">
@@ -2118,7 +2118,59 @@ import {
             </article>
           </section>
 
-          <article *ngIf="pestanaMembresia==='pagos'" class="member-module-card membership-payment-history-card" id="membresia-historial">
+
+          <!-- Datos literales de la referencia compartida. Son SOLO ilustrativos si MySQL
+               confirma que esta cuenta no tiene pagos; jamás se agregan al arreglo pagos. -->
+          <section *ngIf="pestanaMembresia==='pagos' && !pagos.length"
+                   class="mg-pay-reference" aria-label="Pagos de ejemplo de la referencia">
+            <div class="mg-pay-reference-top">
+              <div><span>FACTURACIÓN</span><h2>Mis pagos</h2></div>
+              <button type="button" class="mg-pay-reference-action" (click)="pestanaMembresia='planes'">▤ Pagar membresía</button>
+            </div>
+            <p class="mg-pay-reference-note" role="status">
+              Datos de ejemplo tomados de la captura de referencia. No son pagos de tu cuenta, no representan cargos ni generan comprobantes.
+            </p>
+            <article class="mg-pay-reference-next">
+              <span class="mg-pay-reference-calendar" aria-hidden="true">▦</span>
+              <div class="mg-pay-reference-next-date">
+                <small>Próximo pago · ejemplo de la captura</small>
+                <strong>01 de abril de 2026</strong>
+              </div>
+              <div class="mg-pay-reference-next-plan">
+                <small>Plan Pro</small>
+                <strong>$40 / mes</strong>
+              </div>
+            </article>
+
+            <article class="mg-pay-reference-history">
+              <header class="mg-pay-reference-history-header">
+                <div>
+                  <h3>Historial de pagos</h3>
+                  <p>Transacciones recientes y comprobantes · ejemplo visual</p>
+                </div>
+                <button type="button" (click)="descargarHistorialPagosReferencia()" title="Descargar tabla ilustrativa, no boletas reales">Descargar ejemplo</button>
+              </header>
+              <div class="mg-pay-reference-table-scroll">
+                <table class="mg-pay-reference-table">
+                  <thead>
+                    <tr><th>Referencia</th><th>Fecha</th><th>Concepto</th><th>Total</th><th>Estado</th><th>Comprobante</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let p of pagosVisualReferencia">
+                      <td class="mg-pay-reference-id">{{p.referencia}}</td>
+                      <td>{{p.fecha}}</td>
+                      <td>{{p.concepto}}</td>
+                      <td>{{p.total}}</td>
+                      <td><span class="mg-pay-reference-status" [class.rejected]="p.estado==='Rechazado'">{{p.estado}}</span></td>
+                      <td><span class="mg-pay-reference-receipt" title="No existe un comprobante real para estos datos de ejemplo" aria-label="Sin comprobante real">▤</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+          </section>
+
+          <article *ngIf="pestanaMembresia==='pagos' && pagos.length" class="member-module-card membership-payment-history-card" id="membresia-historial">
               <div class="card-title-block">
                 <span>HISTORIAL REAL</span>
                 <h2>Comprobantes e historial de pagos</h2>
@@ -2729,6 +2781,32 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   categoriaProductoSeleccionada='Todas';
   ordenarProductosCliente: 'disponibilidad'|'precio-asc'|'precio-desc'|'nombre' = 'disponibilidad';
   pestanaMembresia: 'suscripciones'|'planes'|'pagos' = 'suscripciones';
+
+  /** Datos exactos de la captura (GymFIT), exclusivamente para la vista ilustrativa.
+   *  No se insertan en MySQL ni se usan para acreditar cobros de Mallqui Gym. */
+  readonly pagosVisualReferencia = [
+    {referencia:'#GF-84112',fecha:'04 Mar 2026',concepto:'Plan Pro',total:'$40.00',estado:'Aprobado'},
+    {referencia:'#GF-81608',fecha:'03 Feb 2026',concepto:'Plan Pro',total:'$40.00',estado:'Aprobado'},
+    {referencia:'#GF-79552',fecha:'03 Ene 2026',concepto:'Plan Base',total:'$25.00',estado:'Aprobado'},
+    {referencia:'#GF-77103',fecha:'02 Dic 2025',concepto:'Plan Base',total:'$25.00',estado:'Rechazado'}
+  ];
+
+  /** Exporta únicamente el ejemplo, marcado expresamente como tal. */
+  descargarHistorialPagosReferencia(): void {
+    const celdas=[
+      ['TIPO DE REGISTRO','REFERENCIA','FECHA','CONCEPTO','TOTAL','ESTADO'],
+      ...this.pagosVisualReferencia.map(p=>['EJEMPLO - NO ES COMPROBANTE',p.referencia,p.fecha,p.concepto,p.total,p.estado])
+    ];
+    const csv='\uFEFF'+celdas.map(fila=>fila.map(valor=>'"'+String(valor).replace(/"/g,'""')+'"').join(';')).join('\r\n');
+    const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+    const enlace=document.createElement('a');
+    enlace.href=url;
+    enlace.download='historial_pagos_EJEMPLO_no_comprobante.csv';
+    enlace.click();
+    URL.revokeObjectURL(url);
+  }
+
+
   soloProductosConStock=false;
   busquedaClasesPortal='';
   soloClasesAfinObjetivo=false;
