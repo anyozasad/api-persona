@@ -1,0 +1,75 @@
+/* Menú del Entrenador: tipografía y tamaño como el GymDash de referencia.
+   Corrige la regla heredada .trainer-menu button>span (ancho fijo: 23px),
+   que provocaba el salto de línea en "Mis estudiantes".
+   Sin modificar el dashboard central, los datos ni otras pantallas. */
+#mallqui-gymdash-coach#mallqui-gymdash-coach:not(.menu-contraido)
+.trainer-sidebar nav.trainer-menu.gd-trainer-figma-nav{
+  gap:5px!important;
+  padding:16px 16px!important;
+}
+#mallqui-gymdash-coach#mallqui-gymdash-coach:not(.menu-contraido)
+.trainer-sidebar nav.trainer-menu.gd-trainer-figma-nav>button{
+  box-sizing:border-box!important;
+  flex:0 0 41px!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  height:41px!important;
+  min-height:41px!important;
+  max-height:41px!important;
+  padding:8px 13px!important;
+  gap:13px!important;
+  border-radius:9px!important;
+  font:450 14px/1.25 Inter,"Segoe UI",Arial,sans-serif!important;
+  letter-spacing:0!important;
+  white-space:nowrap!important;
+  text-align:left!important;
+}
+#mallqui-gymdash-coach#mallqui-gymdash-coach:not(.menu-contraido)
+.trainer-sidebar nav.trainer-menu.gd-trainer-figma-nav>button>.trainer-menu-text{
+  display:block!important;
+  box-sizing:border-box!important;
+  flex:1 1 auto!important;
+  width:auto!important;
+  min-width:0!important;
+  max-width:100%!important;
+  padding:0!important;
+  margin:0!important;
+  font:400 14px/1.3 Inter,"Segoe UI",Arial,sans-serif!important;
+  letter-spacing:0!important;
+  color:inherit!important;
+  -webkit-text-fill-color:currentColor!important;
+  white-space:nowrap!important;
+  word-break:normal!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  text-align:left!important;
+}
+#mallqui-gymdash-coach#mallqui-gymdash-coach:not(.menu-contraido)
+.trainer-sidebar nav.trainer-menu.gd-trainer-figma-nav>button.active>.trainer-menu-text{
+  font-weight:500!important;
+}
+#mallqui-gymdash-coach#mallqui-gymdash-coach:not(.menu-contraido)
+.trainer-sidebar nav.trainer-menu.gd-trainer-figma-nav>button>svg{
+  display:block!important;
+  flex:0 0 20px!important;
+  width:20px!important;
+  min-width:20px!important;
+  max-width:20px!important;
+  height:20px!important;
+  stroke-width:1.8!important;
+}
+@media(max-width:980px){
+  #mallqui-gymdash-coach#mallqui-gymdash-coach:not(.menu-contraido)
+  .trainer-sidebar nav.trainer-menu.gd-trainer-figma-nav{
+    gap:6px!important;
+    padding:9px 12px!important;
+  }
+  #mallqui-gymdash-coach#mallqui-gymdash-coach:not(.menu-contraido)
+  .trainer-sidebar nav.trainer-menu.gd-trainer-figma-nav>button{
+    flex:0 0 auto!important;
+    width:auto!important;
+    min-height:41px!important;
+    max-height:none!important;
+  }
+}
