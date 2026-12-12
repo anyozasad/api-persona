@@ -8,6 +8,7 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
   selector: 'app-cliente-experiencia',
   standalone: true,
   imports: [CommonModule, FormsModule],
+  styleUrls: ['./cliente-mediciones.css'],
   template: `
     <section class="client-extra-shell" [class.progress-experience-v34]="modulo==='progreso'" [class.mg-progress-no-activity]="modulo==='progreso' && !tieneActividadProgreso" *ngIf="!cargando; else loadingTpl">
       <div *ngIf="error" class="client-extra-alert error">{{error}}</div>
@@ -45,6 +46,112 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
         <div class="module-window-title progress-window-title">
           <div><span>RESUMEN DE ACTIVIDAD</span><h2>Tu avance, fácil de entender</h2><p>Entrenamientos, minutos y asistencias guardados en el sistema.</p></div>
         </div>
+
+        <!-- Datos físicos añadidos sin cambiar la cabecera, el menú ni el diseño Wix -->
+        <section class="mg-physical-data" aria-label="Evolución de medidas físicas">
+          <div class="mg-physical-heading">
+            <div>
+              <span>MI EVOLUCIÓN</span>
+              <h2>Mis mediciones</h2>
+            </div>
+            <button class="mg-physical-button" type="button" (click)="abrirFormularioMedicion()">
+              {{mostrarFormularioMedicion ? 'Cerrar registro' : '+ Registrar medición'}}
+            </button>
+          </div>
+          <p class="mg-physical-privacy">Tus medidas son privadas: solo tú y el personal autorizado del gimnasio pueden consultarlas.</p>
+          <p class="mg-physical-error" *ngIf="errorMediciones" role="alert">{{errorMediciones}}</p>
+
+          <form class="mg-physical-card mg-physical-form" *ngIf="mostrarFormularioMedicion" (ngSubmit)="registrarMedicion()">
+            <div class="mg-physical-card-head">
+              <div><h3>Nueva medición</h3><small>Registra al menos un dato. No se completarán valores que no hayas medido.</small></div>
+            </div>
+            <div class="mg-physical-form-fields">
+              <label>Fecha
+                <input type="date" name="medicion_fecha" [(ngModel)]="medicionForm.fecha" [max]="fechaMaximaMedicion" required>
+              </label>
+              <label>Peso (kg)
+                <input type="number" name="medicion_peso" [(ngModel)]="medicionForm.peso" min="0.01" max="999.99" step="0.1" placeholder="Ej. 67.8">
+              </label>
+              <label>Cintura (cm)
+                <input type="number" name="medicion_cintura" [(ngModel)]="medicionForm.cintura" min="0.01" max="999.99" step="0.1" placeholder="Ej. 72">
+              </label>
+              <label>Grasa corporal (%)
+                <input type="number" name="medicion_grasa" [(ngModel)]="medicionForm.grasa" min="0" max="100" step="0.1" placeholder="Ej. 21.2">
+              </label>
+              <label>Brazo (cm)
+                <input type="number" name="medicion_brazo" [(ngModel)]="medicionForm.brazo" min="0.01" max="999.99" step="0.1" placeholder="Ej. 29.5">
+              </label>
+            </div>
+            <div class="mg-physical-form-actions">
+              <button type="button" class="mg-physical-button secondary" (click)="mostrarFormularioMedicion=false">Cancelar</button>
+              <button type="submit" class="mg-physical-button" [disabled]="guardandoMedicion">{{guardandoMedicion ? 'Guardando...' : 'Guardar medición'}}</button>
+            </div>
+          </form>
+
+          <div class="mg-physical-grid">
+            <article class="mg-physical-card">
+              <div class="mg-physical-card-head">
+                <div><h3>Evolución de peso</h3><small>Últimos 6 meses desde la última medición · kilogramos</small></div>
+                <strong class="mg-physical-delta" *ngIf="variacionPesoTotal !== '—'">{{variacionPesoTotal}}</strong>
+              </div>
+              <div *ngIf="hayPesosGraficables; else sinEvolucionPeso" class="mg-physical-chart">
+                <svg viewBox="0 0 620 220" role="img" aria-label="Gráfico de la evolución mensual del peso">
+                  <line x1="32" x2="595" y1="188" y2="188" stroke="#3b444a" stroke-width="1"/>
+                  <path *ngIf="areaPesoGrafico" [attr.d]="areaPesoGrafico" fill="rgba(240,68,94,.12)"/>
+                  <path *ngIf="lineaPesoGrafico" [attr.d]="lineaPesoGrafico" fill="none" stroke="#f0445e" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+                  <ng-container *ngFor="let mes of mesesPesoGrafico">
+                    <circle *ngIf="mes.peso !== null" [attr.cx]="mes.x" [attr.cy]="mes.y" r="5.2" fill="#11171b" stroke="#f0445e" stroke-width="3">
+                      <title>{{mes.peso}} kg</title>
+                    </circle>
+                    <text [attr.x]="mes.x" y="208" text-anchor="middle">{{mes.etiqueta}}</text>
+                  </ng-container>
+                </svg>
+              </div>
+              <ng-template #sinEvolucionPeso>
+                <div class="mg-physical-empty">El gráfico aparecerá cuando registres tu primera medición de peso.</div>
+              </ng-template>
+            </article>
+
+            <article class="mg-physical-card">
+              <div class="mg-physical-card-head">
+                <div><h3>Última medición</h3><small>{{ultimaMedicion ? formatearFechaMedicion(ultimaMedicion.fecha) : 'Aún sin mediciones'}}</small></div>
+              </div>
+              <div class="mg-physical-values" *ngIf="ultimaMedicion; else sinUltimaMedicion">
+                <div><strong>{{ultimaMedicion.peso != null ? (ultimaMedicion.peso | number:'1.1-1') : '—'}} <small>kg</small></strong><span>Peso</span></div>
+                <div><strong>{{ultimaMedicion.cintura != null ? (ultimaMedicion.cintura | number:'1.0-1') : '—'}} <small>cm</small></strong><span>Cintura</span></div>
+                <div><strong>{{ultimaMedicion.grasa != null ? (ultimaMedicion.grasa | number:'1.1-1') : '—'}} <small>%</small></strong><span>Grasa corporal</span></div>
+                <div><strong>{{ultimaMedicion.brazo != null ? (ultimaMedicion.brazo | number:'1.1-1') : '—'}} <small>cm</small></strong><span>Brazo</span></div>
+              </div>
+              <ng-template #sinUltimaMedicion>
+                <div class="mg-physical-empty">Todavía no tienes medidas registradas.</div>
+              </ng-template>
+            </article>
+          </div>
+
+          <article class="mg-physical-card">
+            <div class="mg-physical-card-head">
+              <div><h3>Historial de mediciones</h3><small>Registros reales de tu cuenta, ordenados por fecha</small></div>
+            </div>
+            <div class="mg-physical-table-wrap" *ngIf="mediciones.length; else sinHistorialMediciones">
+              <table class="mg-physical-table">
+                <thead><tr><th>Fecha</th><th>Peso</th><th>Cintura</th><th>Grasa corporal</th><th>Brazo</th><th>Cambio de peso</th></tr></thead>
+                <tbody>
+                  <tr *ngFor="let m of mediciones; let i=index">
+                    <td>{{formatearFechaMedicion(m.fecha)}}</td>
+                    <td>{{m.peso != null ? (m.peso | number:'1.1-1') : '—'}} {{m.peso != null ? 'kg' : ''}}</td>
+                    <td>{{m.cintura != null ? (m.cintura | number:'1.0-1') : '—'}} {{m.cintura != null ? 'cm' : ''}}</td>
+                    <td>{{m.grasa != null ? (m.grasa | number:'1.1-1') : '—'}} {{m.grasa != null ? '%' : ''}}</td>
+                    <td>{{m.brazo != null ? (m.brazo | number:'1.1-1') : '—'}} {{m.brazo != null ? 'cm' : ''}}</td>
+                    <td>{{variacionFilaMedicion(i)}}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <ng-template #sinHistorialMediciones>
+              <div class="mg-physical-empty">Aún no hay historial. Usa «Registrar medición» para empezar.</div>
+            </ng-template>
+          </article>
+        </section>
 
         <div class="progress-empty-guidance" *ngIf="!tieneActividadProgreso" role="status">
            <strong>Tu progreso comienza con el primer entrenamiento.</strong>
@@ -1274,6 +1381,15 @@ export class ClienteExperienciaComponent implements OnInit, OnChanges, OnDestroy
   error = '';
   toast = '';
   progreso: any = null;
+  mediciones: any[] = [];
+  errorMediciones = '';
+  guardandoMedicion = false;
+  mostrarFormularioMedicion = false;
+  medicionForm: { fecha: string; peso: number | null; cintura: number | null; grasa: number | null; brazo: number | null } = {
+    fecha: '', peso: null, cintura: null, grasa: null, brazo: null
+  };
+
+
   meta: any = { sesiones_semanales: 3, recordatorios: true };
   guardandoMeta = false;
   calendario: any[] = [];
@@ -1365,6 +1481,7 @@ export class ClienteExperienciaComponent implements OnInit, OnChanges, OnDestroy
 
     if (this.modulo === 'progreso') {
       this.api.progresoCliente().subscribe({ next: r => this.progreso = r, error: () => {} });
+      this.api.medicionesCliente().subscribe({ next: r => { this.mediciones = r?.medidas || []; this.errorMediciones = ''; }, error: () => {} });
       this.api.metaCliente().subscribe({
         next: r => this.meta = {
           sesiones_semanales: Number(r?.sesiones_semanales || 3),
@@ -1388,6 +1505,7 @@ export class ClienteExperienciaComponent implements OnInit, OnChanges, OnDestroy
     this.error = '';
     if (this.modulo === 'progreso') {
       this.cargarProgreso();
+      this.cargarMediciones();
       this.cargarMeta();
       this.cargarEntrenador();
       this.cargarHistorial();
@@ -1434,9 +1552,131 @@ export class ClienteExperienciaComponent implements OnInit, OnChanges, OnDestroy
   actualizarProgresoCompleto(): void {
     this.error = '';
     this.cargarProgreso(true);
+    this.cargarMediciones();
     this.cargarMeta();
     this.cargarEntrenador();
     this.cargarHistorial();
+  }
+
+  cargarMediciones(): void {
+    this.api.medicionesCliente().subscribe({
+      next: r => {
+        this.mediciones = Array.isArray(r?.medidas) ? r.medidas : [];
+        this.errorMediciones = '';
+      },
+      error: () => {
+        this.errorMediciones = 'No se pudieron consultar las mediciones. Puedes volver a intentarlo con «Actualizar datos».';
+      }
+    });
+  }
+
+  get fechaMaximaMedicion(): string {
+    const hoy = new Date();
+    return [hoy.getFullYear(), String(hoy.getMonth() + 1).padStart(2, '0'), String(hoy.getDate()).padStart(2, '0')].join('-');
+  }
+
+  abrirFormularioMedicion(): void {
+    this.mostrarFormularioMedicion = !this.mostrarFormularioMedicion;
+    if (this.mostrarFormularioMedicion) {
+      this.medicionForm = { fecha: this.fechaMaximaMedicion, peso: null, cintura: null, grasa: null, brazo: null };
+      this.errorMediciones = '';
+    }
+  }
+
+  registrarMedicion(): void {
+    if (this.guardandoMedicion) return;
+    const campos = ['peso', 'cintura', 'grasa', 'brazo'] as const;
+    if (!campos.some(campo => this.medicionForm[campo] !== null && this.medicionForm[campo] !== undefined)) {
+      this.errorMediciones = 'Ingresa por lo menos una medida.';
+      return;
+    }
+    if (!this.medicionForm.fecha || this.medicionForm.fecha > this.fechaMaximaMedicion) {
+      this.errorMediciones = 'Selecciona una fecha válida que no sea futura.';
+      return;
+    }
+    this.guardandoMedicion = true;
+    this.errorMediciones = '';
+    this.api.registrarMedicionCliente({ ...this.medicionForm }).subscribe({
+      next: r => {
+        this.guardandoMedicion = false;
+        this.mostrarFormularioMedicion = false;
+        this.mostrarToast(r?.mensaje || 'Medición registrada.');
+        this.cargarMediciones();
+      },
+      error: e => {
+        this.guardandoMedicion = false;
+        this.errorMediciones = this.mensajeError(e);
+      }
+    });
+  }
+
+  get ultimaMedicion(): any | null {
+    return this.mediciones.length ? this.mediciones[0] : null;
+  }
+
+  formatearFechaMedicion(fecha: string): string {
+    if (!fecha) return '—';
+    const partes = String(fecha).slice(0, 10).split('-').map(Number);
+    const d = partes.length === 3 ? new Date(partes[0], partes[1] - 1, partes[2]) : new Date(fecha);
+    return Number.isNaN(d.getTime()) ? '—' : d.toLocaleDateString('es-PE', { day: '2-digit', month: 'short', year: 'numeric' });
+  }
+
+  variacionFilaMedicion(indice: number): string {
+    const actual = this.mediciones[indice];
+    const previo = this.mediciones[indice + 1];
+    if (actual?.peso == null || previo?.peso == null) return '—';
+    const cambio = Number(actual.peso) - Number(previo.peso);
+    return Number.isFinite(cambio) ? (cambio > 0 ? '+' : '') + cambio.toFixed(1) + ' kg' : '—';
+  }
+
+  get mesesPesoGrafico(): Array<{ etiqueta: string; peso: number | null; x: number; y: number | null }> {
+    const fechaUltima = this.mediciones[0]?.fecha;
+    const partes = fechaUltima ? String(fechaUltima).slice(0, 10).split('-').map(Number) : [];
+    const referencia = partes.length === 3 && partes.every(Number.isFinite)
+      ? new Date(partes[0], partes[1] - 1, 1)
+      : new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+    const meses = Array.from({ length: 6 }, (_, i) => {
+      const mes = new Date(referencia.getFullYear(), referencia.getMonth() - 5 + i, 1);
+      const clave = mes.getFullYear() + '-' + String(mes.getMonth() + 1).padStart(2, '0');
+      const ultima = this.mediciones.find(m => String(m.fecha || '').startsWith(clave)
+        && m.peso !== null && m.peso !== undefined && Number.isFinite(Number(m.peso)));
+      return {
+        etiqueta: mes.toLocaleDateString('es-PE', { month: 'short' }).replace('.', ''),
+        peso: ultima ? Number(ultima.peso) : null,
+        x: 40 + i * 108,
+        y: null as number | null
+      };
+    });
+    const pesos = meses.map(m => m.peso).filter((v): v is number => v !== null);
+    const minimo = pesos.length ? Math.min(...pesos) : 0;
+    const maximo = pesos.length ? Math.max(...pesos) : 0;
+    const rango = Math.max(maximo - minimo, 1);
+    return meses.map(m => ({
+      ...m,
+      y: m.peso === null ? null : 166 - ((m.peso - minimo) / rango) * 112
+    }));
+  }
+
+  get hayPesosGraficables(): boolean {
+    return this.mesesPesoGrafico.some(m => m.peso !== null);
+  }
+
+  get lineaPesoGrafico(): string {
+    const puntos = this.mesesPesoGrafico.filter(m => m.y !== null);
+    return puntos.map((m, i) => (i ? 'L ' : 'M ') + m.x + ' ' + m.y).join(' ');
+  }
+
+  get areaPesoGrafico(): string {
+    const puntos = this.mesesPesoGrafico.filter(m => m.y !== null);
+    if (puntos.length < 2) return '';
+    return this.lineaPesoGrafico + ' L ' + puntos[puntos.length - 1].x + ' 188 L ' + puntos[0].x + ' 188 Z';
+  }
+
+  get variacionPesoTotal(): string {
+    const puntos = this.mesesPesoGrafico.filter(m => m.peso !== null);
+    if (puntos.length < 2) return '—';
+    const cambio = Number(puntos[puntos.length - 1].peso) - Number(puntos[0].peso);
+    return (cambio > 0 ? '+' : '') + cambio.toFixed(1) + ' kg';
   }
 
   seleccionarHistorialTab(tab: 'casa' | 'gym' | 'reservas' | 'pagos'): void {
