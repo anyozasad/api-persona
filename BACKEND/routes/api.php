@@ -271,7 +271,7 @@ Route::middleware(['auth:sanctum', 'rol:Administrador', 'auditoria'])->group(fun
     Route::post('/asistencias/acceso', [AsistenciaController::class, 'accesoPorCodigo']);
     Route::get('/clientes/{idCliente}/asistencias', [AsistenciaController::class, 'historial']);
 
-    Route::apiResource('/cliente-membresias', ClienteMembresiaController::class)->only(['index', 'show']);
+    Route::apiResource('/cliente-membresias', ClienteMembresiaController::class)->only(['index', 'show', 'update', 'destroy']);
     Route::apiResource('/pagos-membresia', PagoMembresiaController::class)->only(['index', 'show']);
     Route::post('/pagos-membresia/{idPago}/confirmar', [SolicitudPagoMembresiaController::class, 'confirmar']);
     Route::post('/pagos-membresia/{idPago}/rechazar', [SolicitudPagoMembresiaController::class, 'rechazar']);
