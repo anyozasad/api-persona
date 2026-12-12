@@ -13,7 +13,9 @@ class DetalleRutina extends Model
 
     protected $fillable = [
         'id_rutina', 'ejercicio', 'series', 'repeticiones', 'peso_recomendado',
-        'descanso_segundos', 'observaciones', 'zona', 'equipo'
+        'descanso_segundos', 'observaciones', 'zona', 'equipo',
+        'descripcion', 'categoria', 'dificultad', 'grupos_musculares',
+        'duracion_min', 'video_url', 'imagen_url'
     ];
 
     protected $casts = [
@@ -21,6 +23,7 @@ class DetalleRutina extends Model
         'repeticiones' => 'integer',
         'peso_recomendado' => 'decimal:2',
         'descanso_segundos' => 'integer',
+        'duracion_min' => 'integer',
     ];
 
     protected static function booted(): void
