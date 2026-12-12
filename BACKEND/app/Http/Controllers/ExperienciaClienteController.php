@@ -134,6 +134,78 @@ class ExperienciaClienteController extends Controller
         ]);
     }
 
+
+    /**
+     * Mediciones físicas del cliente autenticado. Nunca se acepta un id_cliente
+     * del navegador: todas las consultas están limitadas a su propia cuenta.
+     */
+    public function mediciones(Request $request)
+    {
+        $cliente = $this->clienteDelUsuario($request);
+        if (!$this->tablaMedicionesDisponible()) {
+            return response()->json(['mensaje' => 'El registro de mediciones aún no está disponible.'], 503);
+        }
+
+        $medidas = \Illuminate\Support\Facades\DB::table('progreso_medidas')
+            ->where('id_cliente', $cliente->id_cliente)
+            ->orderByDesc('fecha')->orderByDesc('id')
+            ->limit(120)
+            ->get(['id', 'peso', 'grasa', 'cintura', 'brazo', 'fecha']);
+
+        return response()->json(['medidas' => $medidas]);
+    }
+
+    public function registrarMedicion(Request $request)
+    {
+        $cliente = $this->clienteDelUsuario($request);
+        $datos = $request->validate([
+            'peso' => 'nullable|numeric|min:0.01|max:999.99',
+            'grasa' => 'nullable|numeric|min:0|max:100',
+            'cintura' => 'nullable|numeric|min:0.01|max:999.99',
+            'brazo' => 'nullable|numeric|min:0.01|max:999.99',
+            'fecha' => 'nullable|date|before_or_equal:today',
+        ]);
+
+        if (count(array_filter(
+            ['peso', 'grasa', 'cintura', 'brazo'],
+            static fn (string $campo): bool => array_key_exists($campo, $datos) && $datos[$campo] !== null
+        )) === 0) {
+            return response()->json([
+                'mensaje' => 'Registra por lo menos una medida.',
+                'errors' => ['peso' => ['Registra por lo menos una medida.']],
+            ], 422);
+        }
+
+        if (!$this->tablaMedicionesDisponible()) {
+            return response()->json(['mensaje' => 'El registro de mediciones aún no está disponible.'], 503);
+        }
+
+        $registro = [
+            'id_cliente' => $cliente->id_cliente,
+            'peso' => $datos['peso'] ?? null,
+            'grasa' => $datos['grasa'] ?? null,
+            'cintura' => $datos['cintura'] ?? null,
+            'brazo' => $datos['brazo'] ?? null,
+            'fecha' => $datos['fecha'] ?? today()->toDateString(),
+        ];
+        if (\Illuminate\Support\Facades\Schema::hasColumn('progreso_medidas', 'created_at')) {
+            $registro['created_at'] = now();
+        }
+
+        $id = \Illuminate\Support\Facades\DB::table('progreso_medidas')->insertGetId($registro);
+        return response()->json(['mensaje' => 'Medición registrada.', 'id_medida' => $id], 201);
+    }
+
+    private function tablaMedicionesDisponible(): bool
+    {
+        $schema = \Illuminate\Support\Facades\Schema::getFacadeRoot();
+        if (!$schema->hasTable('progreso_medidas')) return false;
+        foreach (['id', 'id_cliente', 'peso', 'grasa', 'cintura', 'brazo', 'fecha'] as $campo) {
+            if (!$schema->hasColumn('progreso_medidas', $campo)) return false;
+        }
+        return true;
+    }
+
     public function meta(Request $request)
     {
         $cliente = $this->clienteDelUsuario($request);
