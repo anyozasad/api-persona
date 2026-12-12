@@ -7,6 +7,8 @@ use App\Models\Entrenador;
 use App\Models\Rutina;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 
 class DetalleRutinaController extends Controller
 {
@@ -32,10 +34,41 @@ class DetalleRutinaController extends Controller
             'observaciones' => 'nullable|string|max:500',
             'zona' => 'nullable|string|max:30',
             'equipo' => 'nullable|string|max:120',
+            'descripcion' => 'nullable|string|max:1000',
+            'categoria' => ['nullable',Rule::in(['Cardio','Fuerza','Flexibilidad','Funcional','Mixto'])],
+            'dificultad' => ['nullable',Rule::in(['Principiante','Intermedio','Avanzado'])],
+            'grupos_musculares' => 'nullable|string|max:200',
+            'duracion_min' => 'nullable|integer|min:1|max:240',
+            'video_url' => 'nullable|string|max:600',
+            'imagen_url' => 'nullable|string|max:600',
         ]);
         $this->autorizarRutina($request, (int) $datos['id_rutina']);
         $this->validarRutinaEditable($request, (int) $datos['id_rutina']);
         return response()->json(DetalleRutina::create($datos)->load('rutina'), 201);
+    }
+
+    /**
+     * Carga archivos opcionales para el catálogo real de ejercicios.
+     * Se requiere sesión con rol Administrador o Entrenador.
+     */
+    public function subirMedia(Request $request)
+    {
+        $datos = $request->validate([
+            'tipo' => ['required', Rule::in(['video', 'imagen'])],
+        ]);
+        $tipo = $datos['tipo'];
+        $regla = $tipo === 'video'
+            ? ['required', 'file', 'mimes:mp4,mov,avi,webm', 'max:51200']
+            : ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'];
+        $request->validate(['archivo' => $regla]);
+        $archivo = $request->file('archivo');
+        $ruta = $archivo->store('ejercicios/'.$tipo, 'public');
+
+        return response()->json([
+            'tipo' => $tipo,
+            'url' => $request->getSchemeAndHttpHost().Storage::disk('public')->url($ruta),
+            'mensaje' => 'Archivo del ejercicio guardado correctamente.'
+        ], 201);
     }
 
     public function show(Request $request, string $id)
@@ -56,6 +89,13 @@ class DetalleRutinaController extends Controller
             'observaciones' => 'sometimes|nullable|string|max:500',
             'zona' => 'sometimes|nullable|string|max:30',
             'equipo' => 'sometimes|nullable|string|max:120',
+            'descripcion' => 'sometimes|nullable|string|max:1000',
+            'categoria' => ['sometimes','nullable',Rule::in(['Cardio','Fuerza','Flexibilidad','Funcional','Mixto'])],
+            'dificultad' => ['sometimes','nullable',Rule::in(['Principiante','Intermedio','Avanzado'])],
+            'grupos_musculares' => 'sometimes|nullable|string|max:200',
+            'duracion_min' => 'sometimes|nullable|integer|min:1|max:240',
+            'video_url' => 'sometimes|nullable|string|max:600',
+            'imagen_url' => 'sometimes|nullable|string|max:600',
         ]);
         if (isset($datos['id_rutina'])) $this->autorizarRutina($request, (int) $datos['id_rutina']);
         $this->validarRutinaEditable($request, (int) $detalle->id_rutina);
