@@ -392,21 +392,15 @@
 }
 
 
-/* Ancho lateral único en el Entrenador: 256 px en TODAS las pantallas.
-   Rutinas, Horarios y cupos, Resumen y Mis estudiantes no cambian de anchura
-   al navegar. No afecta al menú contraído ni al diseño para móviles. */
+/* Solo Rutinas: alinear el menú lateral con Inicio/Resumen (256 px).
+   No modificar los anchos de Horarios, las tarjetas ni el menú contraído. */
 @media (min-width:981px) {
-  #mallqui-gymdash-coach#mallqui-gymdash-coach.trainer-page:not(.menu-contraido) {
+  #mallqui-gymdash-coach#mallqui-gymdash-coach.gd-trainer-routine-mode:not(.menu-contraido) {
     grid-template-columns:256px minmax(0,1fr)!important;
   }
-  #mallqui-gymdash-coach#mallqui-gymdash-coach.trainer-page:not(.menu-contraido) .trainer-sidebar {
+  #mallqui-gymdash-coach#mallqui-gymdash-coach.gd-trainer-routine-mode:not(.menu-contraido) .trainer-sidebar {
     width:256px!important;
     min-width:256px!important;
     max-width:256px!important;
-  }
-  #mallqui-gymdash-coach#mallqui-gymdash-coach.trainer-page:not(.menu-contraido) .trainer-content {
-    grid-column:2!important;
-    min-width:0!important;
-    width:100%!important;
   }
 }
