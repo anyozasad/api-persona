@@ -63,7 +63,7 @@ export class EntrenadorPanelComponent implements OnInit {
   }
   get tituloAyudaEntrenador(): string {
     const nombres: Record<string,string> = {
-      clientes:'Socios',ejercicios:'Ejercicios',estadisticas:'Estadísticas',
+      clientes:'Mis estudiantes',ejercicios:'Ejercicios',estadisticas:'Estadísticas',
       notificaciones:'Notificaciones',configuracion:'Configuración',
       rutinas:'Rutinas',clases:'Mis clases',reservas:'Asistencia'
     };
@@ -131,23 +131,18 @@ export class EntrenadorPanelComponent implements OnInit {
   }
 
 
-  /** Siete botones de GymDash conectados con las operaciones reales del entrenador. */
-  readonly gdMenuEntrenador: Array<{nombre:string;destino:
-    'resumen'|'clientes'|'ejercicios'|'rutinas'|'estadisticas'|'notificaciones'|'configuracion';ayuda:string;icono:string}> = [
-    {nombre:'Dashboard',destino:'resumen',ayuda:'Actividad del entrenamiento',icono:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'},
-    {nombre:'Usuarios',destino:'clientes',ayuda:'Socios asignados y solicitudes',icono:'M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8a4 4 0 0 0 0 8M17 11a3 3 0 1 0 0-6M19 15a4 4 0 0 1 3 4v1'},
-    {nombre:'Ejercicios',destino:'ejercicios',ayuda:'Ejercicios guardados en las rutinas del entrenador',icono:'M13 2 4 13h7l-1 9 10-12h-7z'},
-    {nombre:'Rutinas',destino:'rutinas',ayuda:'Crear, editar y publicar planes de entrenamiento',icono:'M6.5 6.5 4 9l2.5 2.5m11-5L20 9l-2.5 2.5M4 9l6 6m4-6 6 6M9 18l9-9M6 15l3 3M15 6l3 3'},
-    {nombre:'Estadísticas',destino:'estadisticas',ayuda:'Resultados reales y rutinas publicadas',icono:'M4 20V9m5 11V4m5 16v-8m5 8V7M2 21h20'},
-    {nombre:'Notificaciones',destino:'notificaciones',ayuda:'Solicitudes de rutina pendientes',icono:'M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4'},
-    {nombre:'Configuración',destino:'configuracion',ayuda:'Cuenta del entrenador y herramientas de actualización',icono:'M12 3v2M12 19v2M3 12h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0z'}
+  /** Únicamente tres funciones principales, según la referencia del entrenador. */
+  readonly gdMenuEntrenador: Array<{nombre:string;destino:'resumen'|'clientes'|'rutinas';ayuda:string;icono:string}> = [
+    {nombre:'Resumen',destino:'resumen',ayuda:'Resumen del entrenamiento y seguimiento',icono:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'},
+    {nombre:'Mis estudiantes',destino:'clientes',ayuda:'Estudiantes asignados y sus rutinas',icono:'M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8a4 4 0 0 0 0 8M17 11a3 3 0 1 0 0-6M19 15a4 4 0 0 1 3 4v1'},
+    {nombre:'Rutinas',destino:'rutinas',ayuda:'Crear, editar y gestionar rutinas de estudiantes',icono:'M6.5 6.5 4 9l2.5 2.5m11-5L20 9l-2.5 2.5M4 9l6 6m4-6 6 6M9 18l9-9M6 15l3 3'}
   ];
   gdMenuCuentaAbierto=false;
   gdBusquedaEjercicios='';
   gdRutinaEjercicioSeleccionada=0;
   get tituloVistaGymdashEntrenador():string {
     const v:Record<string,string>={
-      resumen:'Panel de Control',clientes:'Usuarios',ejercicios:'Biblioteca de Ejercicios',
+      resumen:'Panel de Control',clientes:'Mis estudiantes',ejercicios:'Biblioteca de Ejercicios',
       rutinas:'Rutinas',estadisticas:'Estadísticas',notificaciones:'Notificaciones',
       configuracion:'Configuración',clases:'Horarios de clases',reservas:'Asistencia a clases'
     };
@@ -310,6 +305,26 @@ export class EntrenadorPanelComponent implements OnInit {
     const palabras = this.nombre(c).trim().split(/\s+/).filter(Boolean);
     if (!palabras.length) return 'MG';
     return ((palabras[0]?.[0] || '')+(palabras[1]?.[0] || '')).toUpperCase();
+  }
+
+  /** Gestionar desde Mis estudiantes: abrir una rutina propia antes de crear otra. */
+  gestionarRutinaEstudiante(c: any): void {
+    const clienteId=Number(c?.id_cliente||0);
+    if(!clienteId || !this.clientes.some(x=>Number(x.id_cliente)===clienteId)){
+      this.error='Este estudiante no está asignado a tu cuenta. Actualiza los datos.';
+      return;
+    }
+    if(this.gestionRutinasBloqueada){
+      this.error='No se pueden gestionar rutinas hasta confirmar los datos del entrenador. Actualiza la información.';
+      return;
+    }
+    const entrenadorId=Number(this.resumen?.entrenador?.id_entrenador||0);
+    const prioridad=(estado:string):number=>estado==='Inactivo'?0:estado==='Activo'?1:2;
+    const existente=this.rutinas
+      .filter(r=>Number(r?.id_cliente)===clienteId && Number(r?.id_entrenador)===entrenadorId)
+      .sort((a,b)=>prioridad(String(a.estado))-prioridad(String(b.estado)) || Number(b.id_rutina||0)-Number(a.id_rutina||0))[0];
+    if(existente){ this.verRutinaDesdeInicio(existente); }
+    else { this.prepararRutinaSocio(c); }
   }
 
   verRutinasDelSocio(c: any): void {
@@ -546,6 +561,11 @@ export class EntrenadorPanelComponent implements OnInit {
   }
 
   gdAbrirSeccionMenu(seccion: EntrenadorPanelComponent['seccion']): void {
+    if(seccion==='clientes'){
+      this.filtroClientes='';
+      this.filtroEstadoSocios='Todos';
+      this.mostrarFiltrosSocios=false;
+    }
     if(seccion==='rutinas'){
       this.gdRutinaDesdeInicioId=0;
       this.filtroRutinas='';

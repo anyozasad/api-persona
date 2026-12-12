@@ -23,7 +23,6 @@
           <path [attr.d]="item.icono"/>
         </svg>
         <span class="trainer-menu-text">{{item.nombre}}</span>
-        <span *ngIf="item.destino==='notificaciones' && solicitudesRutinaPendientes" class="trainer-nav-count">{{solicitudesRutinaPendientes}}</span>
       </button>
     </nav>
 
@@ -61,8 +60,6 @@
         </button>
         <div *ngIf="gdMenuCuentaAbierto" class="gd-coach-account-menu" role="region" aria-label="Mi cuenta">
           <button type="button" (click)="gdMenuCuentaAbierto=false;cargar()">Actualizar datos</button>
-          <button type="button" (click)="gdMenuCuentaAbierto=false;cambiar('clases')">Horarios de clases</button>
-          <button type="button" (click)="gdMenuCuentaAbierto=false;cambiar('reservas')">Asistencia a clases</button>
           <button type="button" (click)="gdMenuCuentaAbierto=false;cerrarSesion()">Cerrar sesión</button>
         </div>
       </div>
@@ -377,7 +374,7 @@
         <div class="gd-trainer-members-toolbar" role="search" aria-label="Buscar socios asignados al entrenador">
           <label class="gd-trainer-members-search">
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
-            <input type="search" [(ngModel)]="filtroClientes" placeholder="Buscar usuarios..." aria-label="Buscar socios por nombre o DNI">
+            <input type="search" [(ngModel)]="filtroClientes" placeholder="Buscar estudiantes..." aria-label="Buscar estudiantes por nombre o DNI">
           </label>
           <button type="button" class="gd-trainer-members-filter"
                   [attr.aria-expanded]="mostrarFiltrosSocios" aria-controls="gd-trainer-members-filter-panel"
@@ -426,8 +423,8 @@
               </div>
               <button type="button" class="gd-trainer-member-prepare"
                       [disabled]="gestionRutinasBloqueada"
-                      (click)="prepararRutinaSocio(c)">
-                {{c.solicitud_rutina ? 'Atender solicitud' : 'Preparar rutina'}}
+                      (click)="gestionarRutinaEstudiante(c)">
+                {{c.solicitud_rutina ? 'Atender solicitud' : 'Gestionar rutina'}}
               </button>
             </div>
             <div class="gd-trainer-member-menu" *ngIf="menuSocioActivoId===c.id_cliente"
@@ -451,7 +448,7 @@
           </div>
         </div>
         <footer class="gd-trainer-members-footer">
-          <span>Mostrando {{clientesFiltrados.length}} de {{clientes.length}} socios asignados</span>
+          <span>Mostrando {{clientesFiltrados.length}} de {{clientes.length}} estudiantes asignados</span>
           <span>{{solicitudesRutinaPendientes}} solicitudes · {{sociosConRutinaActiva}} con rutina activa</span>
         </footer>
       </section>
