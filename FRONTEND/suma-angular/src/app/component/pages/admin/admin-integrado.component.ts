@@ -2976,48 +2976,6 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
           <div class="gd-config-bottom-scroll-space" aria-hidden="true"></div>
         </section>
       </ng-container>
-      <ng-container *ngIf="seccion==='opiniones'">
-        <section class="feedback-admin-shell">
-          <header class="feedback-admin-head">
-            <div>
-              <span>VOZ DEL CLIENTE</span>
-              <h2>Opiniones recibidas desde el portal</h2>
-              <p>Lo que el cliente envía desde “Tu opinión” aparece aquí. Al marcarlo como revisado, el cliente recibe un aviso.</p>
-            </div>
-
-          </header>
-
-          <section class="feedback-admin-kpis">
-            <article><small>TOTAL</small><b>{{opiniones.length}}</b><span>opiniones registradas</span></article>
-            <article><small>PENDIENTES</small><b>{{opinionesPendientesCount}}</b><span>por revisar</span></article>
-            <article><small>PROMEDIO</small><b>{{promedioOpiniones | number:'1.1-1'}} / 5</b><span>calificación general</span></article>
-          </section>
-
-          <section class="feedback-admin-list">
-            <article *ngFor="let o of opiniones" [class.reviewed]="o.estado==='Revisada'">
-              <div class="feedback-admin-rating">
-                <span>{{estrellasOpinion(o.calificacion)}}</span>
-                <small>{{o.calificacion}} / 5</small>
-              </div>
-              <div class="feedback-admin-copy">
-                <small>{{o.categoria}} · {{fecha(o.fecha)}}</small>
-                <h3>{{nombreCliente(o.cliente)}}</h3>
-                <p>{{o.comentario}}</p>
-              </div>
-              <div class="feedback-admin-actions">
-                <span [class.done]="o.estado==='Revisada'">{{o.estado}}</span>
-                <button *ngIf="o.estado!=='Revisada'" type="button" class="admin-primary" (click)="cambiarEstadoOpinion(o,'Revisada')">Marcar revisada</button>
-                <button *ngIf="o.estado==='Revisada'" type="button" class="admin-secondary" (click)="cambiarEstadoOpinion(o,'Enviada')">Volver a pendiente</button>
-              </div>
-            </article>
-
-            <div *ngIf="!opiniones.length" class="feedback-admin-empty">
-              <span>★</span><b>Aún no hay opiniones</b><p>Cuando un cliente califique el servicio desde su portal, aparecerá aquí.</p>
-            </div>
-          </section>
-        </section>
-      </ng-container>
-
       <ng-container *ngIf="seccion==='comunicacion'">
         <app-admin-comunicacion
           modo="comunicacion"
@@ -4139,7 +4097,6 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     caja:['Caja','Apertura, movimientos y cierre'],
     reportes:['Reportes','Indicadores de rendimiento del gimnasio'], 'reportes-admin':['Reportes Administrativos','Indicadores generales de operación, ventas, socios y asistencia'], usuarios:['Usuarios','Cuentas internas y permisos'],
     comunicacion:['Notificaciones','Avisos que reciben los clientes en su portal'], soporte:['Consultas','Mensajes y solicitudes de los socios'],
-    opiniones:['Comentarios','Opiniones y calificaciones de los socios'],
     configuracion:['Ajustes','Configuración y mantenimiento del gimnasio'],
     nutricion:['Nutrición','Planes de alimentación y seguimiento nutricional de los socios'],
     equipos:['Equipos','Máquinas, mantenimiento y estado operativo'],
@@ -4231,10 +4188,9 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
         {id:'gastos',nombre:'Gastos'}
       ]},
     {id:'atencion',nombre:'Atención al socio',icono:'✉',principal:'comunicacion',
-      ayuda:'Gestiona avisos y revisa comentarios de los socios.',
+      ayuda:'Consulta los avisos del gimnasio y vencimientos de membresía.',
       opciones:[
-        {id:'comunicacion',nombre:'Avisos'},
-        {id:'opiniones',nombre:'Comentarios'}
+        {id:'comunicacion',nombre:'Avisos'}
       ]},
     {id:'administracion',nombre:'Administración',icono:'⚙',principal:'reportes-admin',
       ayuda:'Consulta los reportes y gestiona usuarios y configuración.',
@@ -4542,7 +4498,6 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     ]},
     {id:'communication',titulo:'Atención al socio',icono:'✉',items:[
       {id:'comunicacion',nombre:'Notificaciones'},
-      {id:'opiniones',nombre:'Comentarios'},
       {id:'eventos',nombre:'Eventos'},
       {id:'galeria',nombre:'Galería'},
       {id:'noticias',nombre:'Novedades'}
@@ -4570,7 +4525,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     training:['clases','entrenador'],
     operations:['inventario','compras'],
     finance:['caja','gastos'],
-    communication:['comunicacion','opiniones'],
+    communication:['comunicacion'],
     menu:['configuracion'],
     tools:['calendario-admin','tareas-admin']
   };
@@ -4860,7 +4815,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     // no volver al resumen por defecto.
     // Mantener la ubicación después de F5 sin usar rutas ocultas ni guardar datos privados.
     const moduloEnUrl=this.route?.snapshot?.queryParamMap?.get('modulo');
-    if (['auditoria','pagos','pagos-admin','pagos-legacy','renovaciones','clases','usuarios','soporte'].includes(String(moduloEnUrl || '')) && this.route?.snapshot?.routeConfig?.path === 'admin') {
+    if (['auditoria','pagos','pagos-admin','pagos-legacy','renovaciones','clases','usuarios','soporte','opiniones'].includes(String(moduloEnUrl || '')) && this.route?.snapshot?.routeConfig?.path === 'admin') {
       void this.router.navigate([], {relativeTo:this.route, queryParams:{modulo:this.normalizarSegcion(String(moduloEnUrl))}, queryParamsHandling:'merge', replaceUrl:true});
     }
     if (moduloEnUrl === 'seguimiento' && this.route?.snapshot?.routeConfig?.path === 'admin') {
@@ -4993,7 +4948,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       {claves:['inventario','stock','existencias'],seccion:'inventario'},
       {claves:['producto','productos','fotos de productos','foto de producto'],seccion:'productos'},
       {claves:['soporte','consulta','consultas'],seccion:'comunicacion'},
-      {claves:['opinion','opiniones','comentario'],seccion:'opiniones'},
+      {claves:['opinion','opiniones','comentario'],seccion:'comunicacion'},
       {claves:['notificacion','notificaciones','comunicacion','avisos'],seccion:'comunicacion'},
       {claves:['reporte','reportes','indicadores'],seccion:'reportes'},
       {claves:['usuario','usuarios'],seccion:'clientes'},
@@ -5172,7 +5127,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     return ['reservas','rutinas','clases'].includes(this.seccion);
   }
   get esSegcionAtencionSegundaria(): boolean {
-    return ['opiniones','comunicacion'].includes(this.seccion);
+    return this.seccion==='comunicacion';
   }
   get esSegcionGestionSegundaria(): boolean {
     return ['entrenador','planes','gastos','reportes','reporte-asistencias','usuarios','auditoria','configuracion','caja','ventas','historial-ventas','inventario','kardex','proveedores','compras','categorias','productos','nutricion','equipos','eventos','galeria','noticias','salarios','ingresos','facturas'].includes(this.seccion);
@@ -5195,6 +5150,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     if(id==='clases') return 'rutinas-gymdash';
     if(id==='usuarios') return 'clientes';
     if(id==='soporte') return 'comunicacion';
+    if(id==='opiniones') return 'comunicacion';
     if(id==='reportes' || id==='reportes-legacy') return 'reportes-admin';
     if(id==='entrenador-admin' || id==='entrenador-legacy') return 'entrenador';
     if(id==='planes' || id==='planes-admin' || id==='planes-legacy') return 'membresias';
@@ -5218,7 +5174,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       'reservas','rutinas','progreso-fisico','nutricion','asistencias','reporte-asistencias','entrenador',
       'caja','ventas','historial-ventas','gastos','compras',
       'inventario','productos','categorias','proveedores','kardex','equipos',
-      'eventos','galeria','noticias','opiniones','comunicacion',
+      'eventos','galeria','noticias','comunicacion',
       'ingresos','facturas','salarios','reportes-admin','auditoria','configuracion','mantenimiento-sistema','verificacion-efsrt'
     ];
     return validas.includes(id) ? id : 'dashboard';
@@ -5234,7 +5190,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     if(['inventario','productos','kardex','proveedores','categorias','equipos'].includes(s)) return 'inventario';
     if(['eventos','galeria','noticias'].includes(s)) return 'contenido';
     if(['salarios','ingresos','facturas'].includes(s)) return 'finanzas';
-    if(['opiniones','comunicacion'].includes(s)) return 'atencion';
+    if(s==='comunicacion') return 'atencion';
     if(['reportes','reportes-admin'].includes(s)) return 'reportes';
     if(['usuarios','auditoria','configuracion','mantenimiento-sistema'].includes(s)) return 'sistema';
     return 'herramientas';
@@ -5311,7 +5267,6 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
         ];
       case 'atencion':
         return [
-          {id:'opiniones',nombre:'Comentarios'},
           {id:'comunicacion',nombre:'Notificaciones'}
         ];
       case 'reportes':
@@ -5379,7 +5334,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     const tipo=String(p?.tipo||'').toLowerCase();
     if(tipo==='rutinas'){ this.cambiarSegcion('comunicacion'); return; }
     if(tipo==='soporte'){ this.cambiarSegcion('comunicacion'); return; }
-    if(tipo==='opiniones'){ this.cambiarSegcion('opiniones'); return; }
+    if(tipo==='opiniones'){ this.cambiarSegcion('comunicacion'); return; }
     if(tipo==='inventario'){ this.cambiarSegcion('inventario'); return; }
     if(tipo==='membresias'){ this.cambiarSegcion('membresias'); return; }
     if(tipo==='pagos'){ this.cambiarSegcion('membresias'); return; }
@@ -5548,7 +5503,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       {id:'inventario',nombre:'Stock bajo',cantidad:Number(d?.inventario?.productos_stock_bajo||0),icono:'▣'},
       {id:'rutinas',nombre:'Rutinas pendientes',cantidad:Number(d?.alertas?.rutinas_pendientes||0),icono:'🏋'},
       {id:'comunicacion',nombre:'Solicitudes pendientes',cantidad:Number(d?.alertas?.soporte_pendiente||0),icono:'✉'},
-      {id:'opiniones',nombre:'Opiniones pendientes',cantidad:Number(d?.alertas?.opiniones_pendientes||0),icono:'★'}
+      {id:'comunicacion',nombre:'Comentarios pendientes',cantidad:Number(d?.alertas?.opiniones_pendientes||0),icono:'★'}
     ].filter(aviso=>aviso.cantidad>0);
   }
 
@@ -6444,7 +6399,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       return;
     }
     if(Number(this.dashboard?.alertas?.opiniones_pendientes||0)>0){
-      this.cambiarSegcion('opiniones');
+      this.cambiarSegcion('comunicacion');
       return;
     }
     if(Number(this.dashboard?.membresias?.pagos_pendientes||0)>0){
@@ -7091,9 +7046,6 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       case 'reportes':
       case 'reportes-admin':
         this.cargarReportes();
-        break;
-      case 'opiniones':
-        this.cargarOpiniones();
         break;
       case 'auditoria':
         this.cargarAuditoria();
@@ -9145,7 +9097,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     if(t==='soporte'){ this.cambiarSegcion('comunicacion'); return; }
     if(t==='reserva'){ this.cambiarSegcion('reservas'); return; }
     if(t==='pago'){ this.cambiarSegcion('membresias'); return; }
-    if(t==='opinion'){ this.cambiarSegcion('opiniones'); return; }
+    if(t==='opinion'){ this.cambiarSegcion('comunicacion'); return; }
   }
 
   irAlertasPendientes():void{
@@ -9154,7 +9106,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       return;
     }
     if((this.dashboard?.alertas?.opiniones_pendientes ?? 0)>0){
-      this.cambiarSegcion('opiniones');
+      this.cambiarSegcion('comunicacion');
       return;
     }
     if((this.dashboard?.inventario?.productos_stock_bajo ?? 0)>0){
