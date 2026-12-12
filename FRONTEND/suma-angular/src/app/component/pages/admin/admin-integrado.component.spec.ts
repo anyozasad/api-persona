@@ -2298,4 +2298,38 @@ describe('AdminIntegradoComponent - pruebas funcionales del dashboard', () => {
   });
 
 
+  it('muestra Membresías en el menú anterior de Ejercicios sin cambiar rutas de las rutinas', () => {
+    const item=component.gdMenuPrincipal.find(x=>x.destino==='ejercicios-gymdash');
+    expect(item?.nombre).toBe('Membresías');
+    component.seccion='ejercicios-gymdash';
+    expect(component.tituloActual).toBe('Membresías');
+    const rutina={id_rutina:12,nombre_rutina:'Fuerza',estado:'Activo',detalles:[]};
+    component.rutinas=[rutina];
+    const navegar=spyOn(component,'cambiarSegcion').and.stub();
+    component.gdAbrirEjerciciosRutina(rutina);
+    expect(navegar).toHaveBeenCalledWith('biblioteca-ejercicios');
+  });
+
+  it('calcula miembros activos, vencidos y suspendidos exclusivamente con contratos reales', () => {
+    component.clientes=[
+      {id_cliente:11,nombres:'Ana',apellidos:'Pérez',estado:'Activo',correo:'ana@example.com'},
+      {id_cliente:12,nombres:'Luis',apellidos:'Quispe',estado:'Activo',correo:'luis@example.com'},
+      {id_cliente:13,nombres:'Eva',apellidos:'Díaz',estado:'Inactivo'},
+      {id_cliente:14,nombres:'Mario',apellidos:'Flores',estado:'Activo'}
+    ];
+    component.membresiasCliente=[
+      {id_cliente:11,estado:'Activa',fecha_inicio:'2099-01-01',fecha_fin:'2099-01-31',membresia:{nombre:'Mensualidad'}},
+      {id_cliente:12,estado:'Activa',fecha_inicio:'2000-01-01',fecha_fin:'2000-02-01',membresia:{nombre:'Mensualidad'}},
+      {id_cliente:13,estado:'Suspendida',fecha_inicio:'2099-01-01',fecha_fin:'2099-01-31'},
+    ];
+    expect(component.gdMembresiasActivas).toBe(1);
+    expect(component.gdMembresiasVencidas).toBe(1);
+    expect(component.gdMembresiasSuspendidas).toBe(1);
+    expect(component.gdFilasMembresia.find(r=>r.cliente.id_cliente===14)?.estado).toBe('Sin membresía');
+    component.gdMembresiasBusqueda='ana@example.com';
+    expect(component.gdMembresiasFiltradas.length).toBe(1);
+    expect(component.gdMembresiasFiltradas[0].cliente.id_cliente).toBe(11);
+  });
+
+
 });
