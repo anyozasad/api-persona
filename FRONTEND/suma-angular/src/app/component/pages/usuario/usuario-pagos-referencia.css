@@ -407,3 +407,148 @@
  .member-page .mg-checkout-security{font-size:11px}
  .member-page .mg-checkout-result-actions>*{flex:1;min-width:130px}
 }
+
+
+/* Vista de boleta ilustrativa al pulsar el ícono de la tabla; no toca el estilo Wix. */
+.member-page .mg-pay-reference-demo-button {
+  cursor:pointer;
+  font:inherit;
+  transition:border-color .15s ease,background .15s ease;
+}
+.member-page .mg-pay-reference-demo-button:hover {
+  background:#2b3d49;
+  border-color:#ea6a83;
+  color:#fff;
+}
+.member-page .mg-pay-reference-demo-button:focus-visible,
+.member-page .mg-pay-demo-close:focus-visible {
+  outline:2px solid #ff96ab;
+  outline-offset:2px;
+}
+.member-page .mg-pay-demo-receipt {
+  margin-top:20px;
+  padding:20px;
+  background:#15212a;
+  border:1px solid #3a4853;
+  color:#e8eef2;
+}
+.member-page .mg-pay-demo-receipt-heading {
+  display:flex;
+  align-items:start;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:14px;
+}
+.member-page .mg-pay-demo-receipt-heading span {
+  font-size:11px;
+  letter-spacing:.08em;
+  color:#ffa8b8;
+  font-weight:800;
+}
+.member-page .mg-pay-demo-receipt-heading h3 {
+  color:#fff;
+  margin:5px 0 0;
+  font-size:18px;
+}
+.member-page .mg-pay-demo-close {
+  font:inherit;
+  font-size:12px;
+  font-weight:750;
+  cursor:pointer;
+  background:#263640;
+  color:#f8f9fa;
+  padding:9px 13px;
+  border:1px solid #52616b;
+  border-radius:2px;
+}
+.member-page .mg-pay-demo-warning {
+  margin:0 0 18px;
+  padding:12px;
+  background:#372f30;
+  border:1px solid #875e66;
+  color:#ffccd4;
+  line-height:1.5;
+  font-size:12px;
+}
+.member-page .mg-pay-demo-paper {
+  position:relative;
+  box-sizing:border-box;
+  overflow:hidden;
+  width:min(100%,560px);
+  margin:0 auto;
+  padding:25px 22px;
+  background:#fff;
+  color:#202729;
+  border:1px solid #d9dfe2;
+  font-family:Arial,sans-serif;
+}
+.member-page .mg-pay-demo-stamp {
+  padding:8px;
+  margin-bottom:15px;
+  text-align:center;
+  border:2px dashed #a44850;
+  font-size:14px;
+  letter-spacing:1px;
+  font-weight:900;
+  color:#9e4248;
+  background:#fff5f5;
+}
+.member-page .mg-pay-demo-center {
+  display:grid;
+  gap:5px;
+  text-align:center;
+  margin-bottom:18px;
+}
+.member-page .mg-pay-demo-center strong {
+  font-size:20px;
+}
+.member-page .mg-pay-demo-center h4 {
+  margin:11px 0 2px;
+  font-size:16px;
+}
+.member-page .mg-pay-demo-center span,
+.member-page .mg-pay-demo-center small {
+  color:#4d585d;
+  font-size:12px;
+}
+.member-page .mg-pay-demo-item {
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  padding:11px 0;
+  border-bottom:1px dashed #c6cdd1;
+  font-size:13px;
+}
+.member-page .mg-pay-demo-item b,
+.member-page .mg-pay-demo-item strong {
+  color:#1c2529;
+  text-align:right;
+}
+.member-page .mg-pay-demo-total {
+  border-bottom:2px solid #232a2f;
+  font-weight:900;
+  font-size:17px;
+}
+.member-page .mg-pay-demo-paper>p {
+  margin:18px 0 0;
+  font-size:11px;
+  line-height:1.55;
+  color:#505a5e;
+}
+.member-page .mg-pay-demo-rejected {
+  border:1px solid #875058;
+  background:#30242b;
+  padding:18px;
+  font-size:13px;
+  line-height:1.6;
+  color:#f2c5cf;
+}
+.member-page .mg-pay-demo-rejected p {
+  margin-bottom:0;
+}
+@media(max-width:600px) {
+  .member-page .mg-pay-demo-receipt {padding:13px}
+  .member-page .mg-pay-demo-paper {padding:16px 12px}
+  .member-page .mg-pay-demo-item {font-size:12px}
+}
