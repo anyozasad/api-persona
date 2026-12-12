@@ -24,7 +24,7 @@ import {
   styleUrls: ['../mallqui-member.css', '../ui-readable.css', './usuario-productos.css', './usuario-clases.css', './usuario-perfil.css', './usuario-ux-claro.css', './usuario-ux-final.css', './usuario-ux-compacto.css', './usuario-rojo-ux.css', './usuario-paleta-carbon.css', './usuario-entrenamiento-profesional.css', './usuario-experiencia-final.css', './usuario-rutinas-claro.css', './usuario-interiores-premium.css', './usuario-wix-refinado.css', './usuario-wix-flujos.css', './usuario-entrenar-rutinas-clases.css', './usuario-wix-cuenta-avisos.css', './usuario-wix-flujo-premium.css', './usuario-wix-bienestar-rediseno.css', './usuario-mobile-topbar.css', './usuario-identidad-vibrante.css', './usuario-direccion-arte-premium.css', './usuario-inicio-referencia-funcional.css', './usuario-rutina-referencia-final.css', './usuario-pagos-referencia.css'],
   encapsulation: ViewEncapsulation.None,
   template: `
-    <div class="member-page" [class.mg-overview-reference]="moduloActivo==='inicio'" [class.mg-routine-reference]="moduloActivo==='rutinas'" [class.wix-reference-interior]="['productos','pagos','soporte','calendario'].includes(moduloActivo)" [class.mg-six-help]="moduloActivo==='soporte'" [class.mg-six-notices]="moduloActivo==='avisos'" [class.mg-six-profile]="moduloActivo==='perfil'" [class.mg-black-interiors]="moduloActivo!=='inicio'" [class.mg-payments-reference-page]="moduloActivo==='pagos' && pestanaMembresia==='pagos'" data-ui-version="plomo-mallqui-20261202-r2">
+    <div class="member-page" [class.mg-overview-reference]="moduloActivo==='inicio'" [class.mg-routine-reference]="moduloActivo==='rutinas'" [class.wix-reference-interior]="['productos','pagos','soporte','calendario'].includes(moduloActivo)" [class.mg-six-help]="moduloActivo==='soporte'" [class.mg-six-notices]="moduloActivo==='avisos'" [class.mg-six-profile]="moduloActivo==='perfil'" [class.mg-black-interiors]="moduloActivo!=='inicio'" data-ui-version="plomo-mallqui-20261202-r2">
       <header class="member-topbar mallqui-apex-header member-enter-down">
         <div class="mallqui-apex-nav">
           <button type="button" class="mallqui-apex-brand" (click)="abrirModulo('inicio')" aria-label="Ir al inicio de Mallqui Gym">
@@ -1867,12 +1867,118 @@ import {
             <div class="module-hero-icon">▤</div>
           </div>
 
-          <div *ngIf="cargando || (!modulosConsultados.has('pagos') && actualizandoModulo)" class="member-module-card" role="status" aria-live="polite"
+          <!-- La vista principal respeta la referencia entregada por el usuario.
+               Los datos de la referencia son ejemplos, nunca se incorporan a pagos reales. -->
+          <section *ngIf="pestanaMembresia==='pagos'" class="mg-pay-reference" aria-label="Mis pagos">
+            <header class="mg-pay-reference-top">
+              <div>
+                <span>FACTURACIÓN</span>
+                <h2>Mis pagos</h2>
+              </div>
+              <div class="mg-pay-reference-top-actions">
+                <button *ngIf="pagos.length" type="button" class="mg-pay-reference-view-real"
+                        (click)="mostrarPagosReales=!mostrarPagosReales">
+                  {{mostrarPagosReales ? 'Ver ejemplo' : 'Ver pagos reales'}}
+                </button>
+                <button type="button" class="mg-pay-reference-action" (click)="pestanaMembresia='planes'">▤ Pagar membresía</button>
+              </div>
+            </header>
+
+            <p class="mg-pay-reference-note" *ngIf="!mostrarPagosReales || !pagos.length" role="status">
+              Vista de ejemplo basada en tu referencia. No representa pagos efectuados ni comprobantes reales.
+            </p>
+
+            <article class="mg-pay-reference-next" *ngIf="!mostrarPagosReales || !pagos.length">
+              <span class="mg-pay-reference-calendar" aria-hidden="true">▣</span>
+              <div class="mg-pay-reference-next-date">
+                <small>Próximo pago</small>
+                <strong>01 de abril de 2026</strong>
+              </div>
+              <div class="mg-pay-reference-next-plan">
+                <small>Plan Pro</small>
+                <strong>$40 / mes</strong>
+              </div>
+            </article>
+
+            <article class="mg-pay-reference-next" *ngIf="mostrarPagosReales && pagos.length">
+              <span class="mg-pay-reference-calendar" aria-hidden="true">▣</span>
+              <div class="mg-pay-reference-next-date">
+                <small>{{membresiaActual ? 'Fin de vigencia de tu membresía' : 'Próximo pago no programado'}}</small>
+                <strong>{{membresiaActual ? fechaCortaPortal(membresiaActual.fecha_fin) : 'Sin fecha registrada'}}</strong>
+              </div>
+              <div class="mg-pay-reference-next-plan">
+                <small>{{membresiaActual ? nombreMembresiaVisible(membresiaActual) : 'Sin membresía activa'}}</small>
+                <strong>{{precioMembresiaVigente !== null ? 'S/ ' : ''}}{{precioMembresiaVigente !== null ? (precioMembresiaVigente | number:'1.2-2') : '—'}}</strong>
+              </div>
+            </article>
+
+            <article class="mg-pay-reference-history" id="membresia-historial">
+              <header class="mg-pay-reference-history-header">
+                <div>
+                  <h3>Historial de pagos</h3>
+                  <p>Transacciones recientes y comprobantes</p>
+                </div>
+                <button type="button" (click)="mostrarPagosReales && pagos.length ? descargarHistorialPagosReales() : descargarHistorialPagosReferencia()">
+                  Descargar
+                </button>
+              </header>
+              <div class="mg-pay-reference-table-scroll">
+                <table class="mg-pay-reference-table">
+                  <thead>
+                    <tr><th>Referencia</th><th>Fecha</th><th>Concepto</th><th>Total</th><th>Estado</th><th aria-label="Comprobante"></th></tr>
+                  </thead>
+                  <tbody *ngIf="!mostrarPagosReales || !pagos.length">
+                    <tr *ngFor="let p of pagosVisualReferencia">
+                      <td class="mg-pay-reference-id">{{p.referencia}}</td>
+                      <td>{{p.fecha}}</td>
+                      <td>{{p.concepto}}</td>
+                      <td>{{p.total}}</td>
+                      <td><span class="mg-pay-reference-status" [class.rejected]="p.estado==='Rechazado'">{{p.estado}}</span></td>
+                      <td><span class="mg-pay-reference-receipt" title="Registro ilustrativo, sin comprobante válido" aria-label="Sin comprobante real">▤</span></td>
+                    </tr>
+                  </tbody>
+                  <tbody *ngIf="mostrarPagosReales && pagos.length">
+                    <tr *ngFor="let p of pagos">
+                      <td class="mg-pay-reference-id">#PG-{{p.id_pago}}</td>
+                      <td>{{fechaCortaPortal(p.fecha_pago)}}</td>
+                      <td>{{nombreMembresiaVisible(p.cliente_membresia)}}</td>
+                      <td>S/ {{p.monto | number:'1.2-2'}}</td>
+                      <td>
+                        <span class="mg-pay-reference-status"
+                              [class.rejected]="p.estado_pago==='Rechazado' || p.estado_pago==='Cancelado'"
+                              [class.pending]="p.estado_pago==='Pendiente'">
+                          {{p.estado_pago==='Completado' ? 'Aprobado' : p.estado_pago}}
+                        </span>
+                      </td>
+                      <td>
+                        <button type="button" *ngIf="p.estado_pago==='Completado'"
+                                class="mg-pay-reference-receipt" title="Ver comprobante real" (click)="comprobante(p)">▤</button>
+                        <span *ngIf="p.estado_pago!=='Completado'" class="mg-pay-reference-receipt"
+                              title="Sin comprobante confirmado" aria-label="Comprobante no disponible">▤</span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="mg-pay-reference-extra-actions" *ngIf="mostrarPagosReales && pagosPendientesCliente.length">
+                <strong>Solicitudes pendientes</strong>
+                <div *ngFor="let p of pagosPendientesCliente">
+                  <span>#PG-{{p.id_pago}} · {{p.metodo_pago}}</span>
+                  <button type="button" *ngIf="p.metodo_pago==='Efectivo'" [disabled]="!!cancelandoSolicitudPagoId"
+                          (click)="cancelarSolicitudPago(p)">Cancelar solicitud</button>
+                  <button type="button" *ngIf="p.metodo_pago!=='Efectivo'"
+                          (click)="sincronizarDatosCliente(false)">Actualizar estado</button>
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <div *ngIf="pestanaMembresia!=='pagos' && (cargando || (!modulosConsultados.has('pagos') && actualizandoModulo))" class="member-module-card" role="status" aria-live="polite"
                style="margin:18px 0;padding:26px;background:#172126;border:1px solid #333f45;color:#f3f5f6;border-radius:0;">
             <h2 style="font-size:20px;margin:0 0 8px;">Consultando tu membresía</h2>
             <p style="margin:0;color:#bac6cb;">Estamos recuperando tu plan y los pagos registrados. Puedes cambiar de sección mientras termina la consulta.</p>
           </div>
-          <div *ngIf="!cargando && !actualizandoModulo && !modulosConsultados.has('pagos')" class="member-module-card" role="alert"
+          <div *ngIf="pestanaMembresia!=='pagos' && !cargando && !actualizandoModulo && !modulosConsultados.has('pagos')" class="member-module-card" role="alert"
                style="margin:18px 0;padding:26px;background:#172126;border:1px solid #333f45;color:#f3f5f6;border-radius:0;">
             <h2 style="font-size:20px;margin:0 0 8px;">No se pudo cargar tu membresía</h2>
             <p style="margin:0 0 14px;color:#bac6cb;">La información todavía no está disponible. No significa que tu plan o tus pagos se hayan eliminado.</p>
@@ -2119,111 +2225,6 @@ import {
           </section>
 
 
-          <!-- La vista principal respeta la referencia entregada por el usuario.
-               Los datos de la referencia son ejemplos, nunca se incorporan a pagos reales. -->
-          <section *ngIf="pestanaMembresia==='pagos'" class="mg-pay-reference" aria-label="Mis pagos">
-            <header class="mg-pay-reference-top">
-              <div>
-                <span>FACTURACIÓN</span>
-                <h2>Mis pagos</h2>
-              </div>
-              <div class="mg-pay-reference-top-actions">
-                <button *ngIf="pagos.length" type="button" class="mg-pay-reference-view-real"
-                        (click)="mostrarPagosReales=!mostrarPagosReales">
-                  {{mostrarPagosReales ? 'Ver ejemplo' : 'Ver pagos reales'}}
-                </button>
-                <button type="button" class="mg-pay-reference-action" (click)="pestanaMembresia='planes'">▤ Pagar membresía</button>
-              </div>
-            </header>
-
-            <p class="mg-pay-reference-note" *ngIf="!mostrarPagosReales || !pagos.length" role="status">
-              Vista de ejemplo basada en tu referencia. No representa pagos efectuados ni comprobantes reales.
-            </p>
-
-            <article class="mg-pay-reference-next" *ngIf="!mostrarPagosReales || !pagos.length">
-              <span class="mg-pay-reference-calendar" aria-hidden="true">▣</span>
-              <div class="mg-pay-reference-next-date">
-                <small>Próximo pago</small>
-                <strong>01 de abril de 2026</strong>
-              </div>
-              <div class="mg-pay-reference-next-plan">
-                <small>Plan Pro</small>
-                <strong>$40 / mes</strong>
-              </div>
-            </article>
-
-            <article class="mg-pay-reference-next" *ngIf="mostrarPagosReales && pagos.length">
-              <span class="mg-pay-reference-calendar" aria-hidden="true">▣</span>
-              <div class="mg-pay-reference-next-date">
-                <small>{{membresiaActual ? 'Fin de vigencia de tu membresía' : 'Próximo pago no programado'}}</small>
-                <strong>{{membresiaActual ? fechaCortaPortal(membresiaActual.fecha_fin) : 'Sin fecha registrada'}}</strong>
-              </div>
-              <div class="mg-pay-reference-next-plan">
-                <small>{{membresiaActual ? nombreMembresiaVisible(membresiaActual) : 'Sin membresía activa'}}</small>
-                <strong>{{precioMembresiaVigente !== null ? 'S/ ' : ''}}{{precioMembresiaVigente !== null ? (precioMembresiaVigente | number:'1.2-2') : '—'}}</strong>
-              </div>
-            </article>
-
-            <article class="mg-pay-reference-history" id="membresia-historial">
-              <header class="mg-pay-reference-history-header">
-                <div>
-                  <h3>Historial de pagos</h3>
-                  <p>Transacciones recientes y comprobantes</p>
-                </div>
-                <button type="button" (click)="mostrarPagosReales && pagos.length ? descargarHistorialPagosReales() : descargarHistorialPagosReferencia()">
-                  Descargar
-                </button>
-              </header>
-              <div class="mg-pay-reference-table-scroll">
-                <table class="mg-pay-reference-table">
-                  <thead>
-                    <tr><th>Referencia</th><th>Fecha</th><th>Concepto</th><th>Total</th><th>Estado</th><th aria-label="Comprobante"></th></tr>
-                  </thead>
-                  <tbody *ngIf="!mostrarPagosReales || !pagos.length">
-                    <tr *ngFor="let p of pagosVisualReferencia">
-                      <td class="mg-pay-reference-id">{{p.referencia}}</td>
-                      <td>{{p.fecha}}</td>
-                      <td>{{p.concepto}}</td>
-                      <td>{{p.total}}</td>
-                      <td><span class="mg-pay-reference-status" [class.rejected]="p.estado==='Rechazado'">{{p.estado}}</span></td>
-                      <td><span class="mg-pay-reference-receipt" title="Registro ilustrativo, sin comprobante válido" aria-label="Sin comprobante real">▤</span></td>
-                    </tr>
-                  </tbody>
-                  <tbody *ngIf="mostrarPagosReales && pagos.length">
-                    <tr *ngFor="let p of pagos">
-                      <td class="mg-pay-reference-id">#PG-{{p.id_pago}}</td>
-                      <td>{{fechaCortaPortal(p.fecha_pago)}}</td>
-                      <td>{{nombreMembresiaVisible(p.cliente_membresia)}}</td>
-                      <td>S/ {{p.monto | number:'1.2-2'}}</td>
-                      <td>
-                        <span class="mg-pay-reference-status"
-                              [class.rejected]="p.estado_pago==='Rechazado' || p.estado_pago==='Cancelado'"
-                              [class.pending]="p.estado_pago==='Pendiente'">
-                          {{p.estado_pago==='Completado' ? 'Aprobado' : p.estado_pago}}
-                        </span>
-                      </td>
-                      <td>
-                        <button type="button" *ngIf="p.estado_pago==='Completado'"
-                                class="mg-pay-reference-receipt" title="Ver comprobante real" (click)="comprobante(p)">▤</button>
-                        <span *ngIf="p.estado_pago!=='Completado'" class="mg-pay-reference-receipt"
-                              title="Sin comprobante confirmado" aria-label="Comprobante no disponible">▤</span>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-              <div class="mg-pay-reference-extra-actions" *ngIf="mostrarPagosReales && pagosPendientesCliente.length">
-                <strong>Solicitudes pendientes</strong>
-                <div *ngFor="let p of pagosPendientesCliente">
-                  <span>#PG-{{p.id_pago}} · {{p.metodo_pago}}</span>
-                  <button type="button" *ngIf="p.metodo_pago==='Efectivo'" [disabled]="!!cancelandoSolicitudPagoId"
-                          (click)="cancelarSolicitudPago(p)">Cancelar solicitud</button>
-                  <button type="button" *ngIf="p.metodo_pago!=='Efectivo'"
-                          (click)="sincronizarDatosCliente(false)">Actualizar estado</button>
-                </div>
-              </div>
-            </article>
-          </section>
           </ng-container>
         </section>
 
