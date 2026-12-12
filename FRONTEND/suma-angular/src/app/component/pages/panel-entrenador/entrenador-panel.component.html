@@ -455,7 +455,11 @@
         <header class="mg-coach-schedule-intro">
           <span class="mg-coach-schedule-eyebrow">PROGRAMACIÓN</span>
           <h2>Horarios y cupos</h2>
-          <p>Consulta los horarios y su capacidad disponible.</p>
+          <p>Configura turnos, espacios y capacidad disponible.</p>
+          <button type="button" class="mg-coach-schedule-create"
+            (click)="abrirFormularioHorario()" [disabled]="hayErrorCritico || guardandoHorario">
+            <span aria-hidden="true">＋</span> Crear horario
+          </button>
         </header>
 
         <div class="mg-coach-schedule-surface">
@@ -471,14 +475,20 @@
             </label>
             <label class="mg-coach-schedule-day">
               <span class="mg-coach-sr-only">Filtrar horarios por día</span>
-              <select [(ngModel)]="vistaHorarios" aria-label="Elegir datos mostrados">
-                <option value="referencia">Datos de la imagen</option>
-                <option value="reales">Mis horarios reales</option>
+              <select [(ngModel)]="fechaSeleccionadaHorarios" aria-label="Seleccionar fecha de horarios">
+                <option *ngFor="let fecha of opcionesFechasHorarios" [value]="fecha.valor">{{fecha.etiqueta}}</option>
               </select>
             </label>
           </div>
 
-          <p *ngIf="vistaHorarios==='referencia'" class="mg-coach-schedule-notice" role="note">Datos de referencia de la imagen; no son clases ni reservas registradas en MySQL.</p>
+          <div class="mg-coach-schedule-sources">
+            <span>Mostrar:</span>
+            <button type="button" [class.active]="vistaHorarios==='referencia'" (click)="vistaHorarios='referencia'">Ejemplo de la imagen</button>
+            <button type="button" [class.active]="vistaHorarios==='reales'" (click)="vistaHorarios='reales'">Mis horarios reales</button>
+          </div>
+          <p *ngIf="vistaHorarios==='referencia'" class="mg-coach-schedule-reference-note" role="note">
+            Ejemplo de la referencia; estos cuatro horarios no son reservas de MySQL.
+          </p>
           <p *ngIf="vistaHorarios==='reales' && erroresModulos.includes('clases')" role="alert" class="mg-coach-schedule-notice">
             No se pudieron consultar las clases. Usa «Actualizar datos» para volver a intentarlo.
           </p>
@@ -525,7 +535,8 @@
                     </span>
                   </td>
                   <td data-label="Acción">
-                    <span *ngIf="vistaHorarios==='referencia'" class="mg-coach-schedule-action" title="Ejemplo: sin edición ni guardado">Editar</span>
+                    <button *ngIf="vistaHorarios==='referencia'" type="button" class="mg-coach-schedule-action"
+                      (click)="abrirFormularioHorario(c)" title="Usar este ejemplo para crear un horario real">Editar</button>
                     <button *ngIf="vistaHorarios==='reales'" type="button" class="mg-coach-schedule-action"
                       [disabled]="cargando || erroresModulos.includes('reservas')"
                       (click)="irAsistenciaClase(c)">Ver asistencia</button>
@@ -734,6 +745,66 @@
         </div>
       </form>
     </section>
+  </div>
+
+  <!-- Un horario nuevo se guarda realmente en MySQL, vinculado a la cuenta de entrenador. -->
+  <div *ngIf="formularioHorarioAbierto" class="mg-coach-horario-overlay"
+       (keydown.escape)="cerrarFormularioHorario()">
+    <form class="mg-coach-horario-dialog" (ngSubmit)="guardarHorarioNuevo()"
+          #nuevoHorarioForm="ngForm" role="dialog" aria-modal="true"
+          aria-labelledby="mg-coach-horario-title" autocomplete="off">
+      <header class="mg-coach-horario-heading">
+        <div>
+          <h2 id="mg-coach-horario-title">Crear horario</h2>
+          <p>Registra una clase semanal en tu agenda de entrenador.</p>
+        </div>
+        <button type="button" (click)="cerrarFormularioHorario()" [disabled]="guardandoHorario"
+                class="mg-coach-horario-close" aria-label="Cerrar">×</button>
+      </header>
+      <div class="mg-coach-horario-body">
+        <p *ngIf="horarioDesdeEjemplo" class="mg-coach-horario-note">
+          Usarás estos datos de ejemplo para crear un horario real. No se modificará ningún registro existente.
+        </p>
+        <label>Actividad o nombre de la clase
+          <input name="nombreHorario" type="text" [(ngModel)]="horarioForm.nombre"
+                 maxlength="100" required placeholder="Ej.: Entrenamiento funcional"
+                 [disabled]="guardandoHorario">
+        </label>
+        <label>Día de la semana
+          <select name="diaHorario" [(ngModel)]="horarioForm.dia_semana"
+                  required [disabled]="guardandoHorario">
+            <option *ngFor="let dia of diasEntrenamiento" [value]="dia">{{dia}}</option>
+          </select>
+        </label>
+        <div class="mg-coach-horario-row">
+          <label>Hora de inicio
+            <input name="horaInicioHorario" type="time" [(ngModel)]="horarioForm.hora_inicio"
+                   required [disabled]="guardandoHorario">
+          </label>
+          <label>Hora de fin
+            <input name="horaFinHorario" type="time" [(ngModel)]="horarioForm.hora_fin"
+                   required [disabled]="guardandoHorario">
+          </label>
+        </div>
+        <label>Cupos máximos
+          <input name="cupoHorario" type="number" [(ngModel)]="horarioForm.cupo_maximo"
+                 required min="1" max="200" step="1" [disabled]="guardandoHorario">
+        </label>
+        <label>Descripción (opcional)
+          <textarea name="descripcionHorario" rows="2" [(ngModel)]="horarioForm.descripcion"
+                    maxlength="500" [disabled]="guardandoHorario"></textarea>
+        </label>
+        <p *ngIf="errorHorario" class="mg-coach-horario-error" role="alert">{{errorHorario}}</p>
+      </div>
+      <footer class="mg-coach-horario-footer">
+        <button type="button" class="mg-coach-horario-cancel"
+                (click)="cerrarFormularioHorario()" [disabled]="guardandoHorario">Cancelar</button>
+        <button type="submit" class="mg-coach-horario-save"
+                [disabled]="guardandoHorario || !nuevoHorarioForm.valid">
+          {{guardandoHorario ? 'Guardando...' : 'Guardar horario'}}
+        </button>
+      </footer>
+    </form>
   </div>
 
   <!-- Diálogo propio de Mallqui Gym: nunca más ventanas genéricas de localhost. -->
