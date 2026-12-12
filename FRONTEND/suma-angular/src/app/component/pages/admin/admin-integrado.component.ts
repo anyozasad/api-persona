@@ -1152,9 +1152,22 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
                 [attr.aria-expanded]="gdEjercicioMenuId===e.id_detalle_rutina"
                 (click)="gdEjercicioMenuId=gdEjercicioMenuId===e.id_detalle_rutina?null:e.id_detalle_rutina">⋯</button>
             </header>
-            <div class="gd-fitness-tags"><span>{{e.zona || 'Entrenamiento'}}</span><span>{{e.estado_rutina || 'Rutina'}}</span></div>
-            <p>{{e.observaciones || 'Ejercicio de '+e.nombre_socio}}</p>
-            <div class="gd-fitness-meta"><span>{{e.series}} series × {{e.repeticiones}} rep.</span><span>{{e.descanso_segundos??0}} s descanso</span></div>
+            <p class="gex-card-description">{{e.descripcion || e.observaciones || 'Ejercicio de '+e.nombre_socio}}</p>
+            <div class="gex-card-media" *ngIf="e.video_url || e.imagen_url">
+              <video *ngIf="e.video_url" [src]="e.video_url" controls playsinline preload="metadata"
+                     [attr.aria-label]="'Video de '+e.ejercicio"></video>
+              <img *ngIf="!e.video_url && e.imagen_url" [src]="e.imagen_url"
+                   [alt]="'Imagen de referencia de '+e.ejercicio" loading="lazy">
+            </div>
+            <div class="gd-fitness-tags">
+              <span>{{e.categoria || e.zona || 'Entrenamiento'}}</span>
+              <span>{{e.dificultad || e.estado_rutina || 'Rutina'}}</span>
+            </div>
+            <div class="gd-fitness-meta">
+              <span *ngIf="e.duracion_min">{{e.duracion_min}} min</span>
+              <span>{{e.series}} series × {{e.repeticiones}} rep.</span>
+              <span>{{e.descanso_segundos??0}} s descanso</span>
+            </div>
             <footer><span>{{e.equipo || 'Sin equipo registrado'}}</span>
               <button type="button" (click)="gdEditarEjercicio(e)" [disabled]="e.estado_rutina==='Finalizado'" [title]="e.estado_rutina==='Finalizado'?'Ejercicio de una rutina finalizada':'Editar ejercicio'">Editar</button>
             </footer>
