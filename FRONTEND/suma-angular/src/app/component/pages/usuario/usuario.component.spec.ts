@@ -968,4 +968,24 @@ describe('Portal del cliente - sincronización real con MySQL', () => {
     expect(component.error.length).toBeGreaterThan(0);
   });
 
+  it('permite marcar o desmarcar los círculos de la vista de ejemplo y recalcula porcentaje sin datos ficticios en MySQL', () => {
+    const ejercicios=component.rutinaVisualReferencia.ejercicios;
+    expect(component.ejerciciosCompletadosReferencia).toBe(0);
+    expect(component.porcentajeCompletadoReferencia).toBe(0);
+
+    component.alternarEjercicioReferencia(ejercicios[0]);
+    component.alternarEjercicioReferencia(ejercicios[1]);
+    expect(ejercicios.map(e=>e.completado)).toEqual([true,true,false,false]);
+    expect(component.ejerciciosCompletadosReferencia).toBe(2);
+    expect(component.porcentajeCompletadoReferencia).toBe(50);
+
+    component.alternarEjercicioReferencia(ejercicios[0]);
+    expect(component.ejerciciosCompletadosReferencia).toBe(1);
+    expect(component.porcentajeCompletadoReferencia).toBe(25);
+    component.alternarEjercicioReferencia(ejercicios[1]);
+    expect(component.porcentajeCompletadoReferencia).toBe(0);
+    expect(api.iniciarSesionCasaCliente).not.toHaveBeenCalled();
+  });
+
+
 });
