@@ -163,4 +163,36 @@ describe('Portal del usuario - operaciones complementarias', () => {
     expect(component.reservandoClaseRecomendada).toBe(0);
     expect(component.error).toContain('Sin cupos');
   });
+
+  it('reproduce las cuatro mediciones visibles en la referencia cuando la cuenta está vacía, sin escribir registros falsos', () => {
+    expect(component.mediciones).toEqual([]);
+    expect(component.mostrandoMedicionesEjemplo).toBeTrue();
+    expect(component.medicionesVisibles.map(m=>m.peso)).toEqual([67.8,68.5,69.2,70.1]);
+    expect(component.medicionesVisibles.map(m=>m.cintura)).toEqual([72,73,74,76]);
+    expect(component.medicionesVisibles.map(m=>m.grasa)).toEqual([21.2,22.1,22.8,23.4]);
+    expect(component.ultimaMedicion?.brazo).toBe(29.5);
+    expect(component.ultimaMedicion?.fecha).toBe('2026-03-18');
+    expect(component.variacionFilaMedicion(0)).toBe('-0.7 kg');
+    expect(component.variacionFilaMedicion(1)).toBe('-0.7 kg');
+    expect(component.variacionFilaMedicion(2)).toBe('-0.9 kg');
+    expect(component.variacionFilaMedicion(3)).toBe('—');
+    expect(component.mesesPesoGrafico.map(m=>m.etiqueta)).toEqual(['Oct','Nov','Dic','Ene','Feb','Mar']);
+    expect(component.variacionPesoTotal).toBe('-4.8 kg');
+    expect(component.hayPesosGraficables).toBeTrue();
+    expect(component.lineaPesoGrafico).toContain('L ');
+    expect(component.mediciones).toEqual([]);
+  });
+
+  it('prioriza las mediciones reales del socio y deja de mostrar la referencia en cuanto hay datos', () => {
+    component.mediciones=[{
+      id: 51, fecha: '2026-12-12', peso: 78.2, cintura: 83,
+      grasa: 24.1, brazo: 31
+    }];
+    expect(component.mostrandoMedicionesEjemplo).toBeFalse();
+    expect(component.medicionesVisibles).toBe(component.mediciones);
+    expect(component.ultimaMedicion?.peso).toBe(78.2);
+    expect(component.variacionFilaMedicion(0)).toBe('—');
+    expect(component.mesesPesoGrafico.some(m=>m.etiqueta==='dic' && m.peso===78.2)).toBeTrue();
+  });
+
 });
