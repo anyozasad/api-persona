@@ -35,6 +35,12 @@ export class AdminApiService {
 
   clienteMembresias(): Observable<any[]> { return this.http.get<any[]>('/api/cliente-membresias'); }
   clienteMembresia(id: number): Observable<any> { return this.http.get(`/api/cliente-membresias/${id}`); }
+  actualizarContratoClienteAdmin(id: number, datos: {fecha_inicio:string;fecha_fin:string;estado:'Activo'|'Suspendido'|'Vencido'}): Observable<any> {
+    return this.http.put(`/api/cliente-membresias/${id}`, datos);
+  }
+  cancelarContratoClienteAdmin(id: number): Observable<any> {
+    return this.http.delete(`/api/cliente-membresias/${id}`);
+  }
   contratarMembresia(datos: any): Observable<any> { return this.http.post('/api/membresias/contratar', datos); }
   renovarMembresia(datos: any): Observable<any> { return this.http.post('/api/membresias/renovar', datos); }
   estadoMembresiaCliente(idCliente: number): Observable<any> {
