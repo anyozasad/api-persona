@@ -229,3 +229,241 @@
 @media(prefers-reduced-motion:reduce){
  .member-page.member-page.mg-routine-reference .mg-ref-exercise-progress>span{transition:none!important;}
 }
+
+/* RESTORE-WIX-MALLQUI-20261212
+   Restituye exclusivamente el look Wix propio de Mallqui Gym en Mi rutina.
+   Se conserva la estructura funcional y el checklist conectado al backend.
+   Esta sección NO toca Inicio, sus imágenes ni los otros módulos. */
+.member-page.member-page.mg-routine-reference,
+.member-page.member-page.mg-routine-reference .member-main,
+.member-page.member-page.mg-routine-reference .mg-routine-reference-page{
+  background:#080f14!important;
+  color:#eff5f8!important;
+}
+.member-page.member-page.mg-routine-reference .mg-routine-reference-page{
+  padding:23px clamp(20px,4.1vw,70px) 66px!important;
+}
+.member-page.member-page.mg-routine-reference .mg-ref-routine-heading{
+  box-sizing:border-box!important;
+  position:relative!important;
+  isolation:isolate!important;
+  display:flex!important;
+  min-height:234px!important;
+  flex-wrap:wrap!important;
+  align-items:flex-end!important;
+  margin:0 0 18px!important;
+  padding:35px clamp(22px,3vw,48px)!important;
+  border:1px solid #313f49!important;
+  border-radius:4px!important;
+  background:#0d141c url('/assets/mallqui/mallqui-referencia-gym-equipos-4k.webp') center 48%/cover no-repeat!important;
+  overflow:hidden!important;
+}
+.member-page.member-page.mg-routine-reference .mg-ref-routine-heading::before{
+  position:absolute!important;inset:0!important;z-index:-1!important;
+  display:block!important;content:''!important;
+  background:linear-gradient(90deg,rgba(6,11,18,.94) 0%,rgba(6,11,18,.82) 49%,rgba(6,11,18,.46) 100%)!important;
+}
+.member-page.member-page.mg-routine-reference .mg-ref-routine-heading>div{
+  position:relative!important;z-index:1!important;min-width:0!important;
+}
+.member-page.member-page.mg-routine-reference .mg-ref-eyebrow{
+  color:#fb8298!important;
+  -webkit-text-fill-color:#fb8298!important;
+  font-size:11px!important;
+  letter-spacing:1.6px!important;
+}
+.member-page.member-page.mg-routine-reference .mg-ref-routine-heading h1{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  text-shadow:0 3px 20px rgba(0,0,0,.45)!important;
+  font:850 clamp(27px,3vw,41px)/1.1 Inter,"Segoe UI",Arial,sans-serif!important;
+  overflow-wrap:anywhere!important;
+}
+.member-page.member-page.mg-routine-reference .mg-ref-routine-week{
+  position:relative!important;z-index:1!important;
+  display:inline-flex!important;align-self:flex-end!important;
+  padding:9px 12px!important;
+  color:#e4eaf0!important;-webkit-text-fill-color:#e4eaf0!important;
+  background:rgba(15,23,32,.74)!important;
+  border:1px solid #3c4855!important;
+  border-radius:4px!important;
+}
+.member-page.member-page.mg-routine-reference .mg-ref-routine-stats{
+  gap:13px!important;margin-bottom:18px!important;
+}
+.member-page.member-page.mg-routine-reference .mg-ref-stat{
+  border-radius:4px!important;
+  background:#19232d!important;
+  border:1px solid #34414f!important;
+  box-shadow:0 10px 22px rgba(0,0,0,.12)!important;
+}
+.member-page.member-page.mg-routine-reference .mg-ref-stat-icon{
+  border-radius:4px!important;
+  background:#342734!important;
+  color:#ff718c!important;
+}
+.member-page.member-page.mg-routine-reference .mg-ref-stat strong{
+  color:#f5f7fb!important;
+  -webkit-text-fill-color:#f5f7fb!important;
+}
+.member-page.member-page.mg-routine-reference .mg-ref-stat small{
+  color:#aab8c7!important;
+  -webkit-text-fill-color:#aab8c7!important;
+}
+.member-page.member-page.mg-routine-reference .mg-ref-exercises{
+  background:#151f29!important;
+  border-color:#34404c!important;
+  border-radius:4px!important;
+  box-shadow:0 10px 26px rgba(0,0,0,.13)!important;
+}
+.member-page.member-page.mg-routine-reference .mg-ref-exercises-heading{
+  background:#17212b!important;
+  border-bottom:1px solid #384552!important;
+}
+.member-page.member-page.mg-routine-reference .mg-ref-exercises-heading h2{
+  color:#f4f7fa!important;
+  -webkit-text-fill-color:#f4f7fa!important;
+}
+.member-page.member-page.mg-routine-reference .mg-ref-exercises-heading p{
+  color:#a9b8c6!important;
+  -webkit-text-fill-color:#a9b8c6!important;
+}
+.member-page.member-page.mg-routine-reference .mg-ref-exercise-percent{
+  color:#fc8298!important;
+  -webkit-text-fill-color:#fc8298!important;
+}
+.member-page.member-page.mg-routine-reference .mg-ref-exercise-progress{
+  background:#303f4c!important;
+}
+.member-page.member-page.mg-routine-reference .mg-ref-exercise-progress>span{
+  background:linear-gradient(90deg,#ef4064,#fc7b94)!important;
+}
+.member-page.member-page.mg-routine-reference .mg-ref-exercise-row{
+  background:#17212b!important;
+  border-bottom:1px solid #34404d!important;
+}
+.member-page.member-page.mg-routine-reference .mg-ref-exercise-row:nth-child(even){
+  background:#19242f!important;
+}
+.member-page.member-page.mg-routine-reference .mg-ref-check{
+  border-color:#647687!important;
+  background:#1d2b37!important;
+}
+.member-page.member-page.mg-routine-reference .mg-ref-check[aria-checked=true]{
+  background:#ea4f70!important;
+  border-color:#ea4f70!important;
+}
+.member-page.member-page.mg-routine-reference .mg-ref-exercise-info strong{
+  color:#f0f4f8!important;
+  -webkit-text-fill-color:#f0f4f8!important;
+}
+.member-page.member-page.mg-routine-reference .mg-ref-exercise-row.is-completed .mg-ref-exercise-info strong{
+  color:#91a0b1!important;
+  -webkit-text-fill-color:#91a0b1!important;
+}
+.member-page.member-page.mg-routine-reference .mg-ref-exercise-info>span,
+.member-page.member-page.mg-routine-reference .mg-ref-exercise-info>small{
+  color:#bac6d1!important;
+  -webkit-text-fill-color:#bac6d1!important;
+}
+.member-page.member-page.mg-routine-reference .mg-ref-exercise-weight{
+  color:#e5ebf2!important;
+  -webkit-text-fill-color:#e5ebf2!important;
+  background:#263341!important;
+  border:1px solid #3b4b5b!important;
+  border-radius:4px!important;
+}
+.member-page.member-page.mg-routine-reference .mg-ref-empty{
+  border-top-color:#34404d!important;
+  background:#15202a!important;
+}
+.member-page.member-page.mg-routine-reference .mg-ref-empty-icon{
+  background:#342734!important;
+  color:#f97793!important;
+  border-radius:4px!important;
+}
+.member-page.member-page.mg-routine-reference .mg-ref-empty strong{
+  color:#f5f7fb!important;
+  -webkit-text-fill-color:#f5f7fb!important;
+}
+.member-page.member-page.mg-routine-reference .mg-ref-empty p{
+  color:#afbdcb!important;
+  -webkit-text-fill-color:#afbdcb!important;
+}
+.member-page.member-page.mg-routine-reference .mg-ref-empty-actions button{
+  border-radius:4px!important;
+  background:#293645!important;
+  border:1px solid #4b5969!important;
+  color:#f2f4f8!important;
+  -webkit-text-fill-color:#f2f4f8!important;
+}
+.member-page.member-page.mg-routine-reference .mg-ref-empty-actions .mg-ref-action-primary{
+  color:#11131a!important;
+  -webkit-text-fill-color:#11131a!important;
+  background:#fb6484!important;
+  border-color:#fb6484!important;
+}
+.member-page.member-page.mg-routine-reference .mg-ref-exercises-footer{
+  border-top-color:#34404d!important;
+  background:#18232e!important;
+}
+.member-page.member-page.mg-routine-reference .mg-ref-exercises-footer>span{
+  color:#b5c4d0!important;
+  -webkit-text-fill-color:#b5c4d0!important;
+}
+.member-page.member-page.mg-routine-reference .mg-ref-exercises-footer button{
+  background:#fa6788!important;border-color:#fa6788!important;border-radius:4px!important;
+  color:#101720!important;-webkit-text-fill-color:#101720!important;
+}
+.member-page.member-page.mg-routine-reference .mg-ref-info{
+  background:#22303d!important;
+  border-top-color:#405061!important;
+  color:#e2e9ef!important;
+  -webkit-text-fill-color:#e2e9ef!important;
+}
+.member-page.member-page.mg-routine-reference .mg-ref-info button{
+  background:#324255!important;
+  border-color:#526377!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+.member-page.member-page.mg-routine-reference .mg-ref-error{
+  color:#ffb0c2!important;
+  -webkit-text-fill-color:#ffb0c2!important;
+  background:#3b2730!important;
+}
+.member-page.member-page.mg-routine-reference .mg-ref-routine-history{
+  background:#17212b!important;
+  border-color:#34404f!important;
+  border-radius:4px!important;
+  color:#eff3f8!important;
+}
+.member-page.member-page.mg-routine-reference .mg-ref-routine-history>summary,
+.member-page.member-page.mg-routine-reference .mg-ref-routine-history h3{
+  color:#eef3f8!important;-webkit-text-fill-color:#eef3f8!important;
+}
+.member-page.member-page.mg-routine-reference .mg-ref-routine-history>summary span,
+.member-page.member-page.mg-routine-reference .mg-ref-routine-history p{
+  color:#b7c4d0!important;-webkit-text-fill-color:#b7c4d0!important;
+}
+.member-page.member-page.mg-routine-reference .mg-ref-routine-history>article,
+.member-page.member-page.mg-routine-reference .mg-ref-history-exercise{
+  border-color:#34404e!important;
+}
+.member-page.member-page.mg-routine-reference .mg-ref-history-exercise{
+  color:#e6edf5!important;-webkit-text-fill-color:#e6edf5!important;
+}
+.member-page.member-page.mg-routine-reference .mg-ref-routine-history article details summary{
+  color:#ff8da6!important;-webkit-text-fill-color:#ff8da6!important;
+}
+@media(max-width:640px){
+  .member-page.member-page.mg-routine-reference .mg-ref-routine-heading{
+    min-height:210px!important;padding:27px 19px!important;background-position:55% center!important;
+  }
+  .member-page.member-page.mg-routine-reference .mg-routine-reference-page{
+    padding:14px 14px 60px!important;
+  }
+  .member-page.member-page.mg-routine-reference .mg-ref-routine-week{
+    padding:6px 9px!important;font-size:11px!important;
+  }
+}
