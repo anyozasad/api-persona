@@ -455,63 +455,97 @@
         </section>
       </ng-container>
 
-      <section *ngIf="seccion==='clases'" class="trainer-card trainer-section trainer-classes-page">
-        <div class="trainer-section-head"><div><span>MI AGENDA</span><h2>Clases asignadas</h2><p>Consulta horarios, cupos y reservas antes de pasar asistencia.</p></div><strong class="trainer-count">{{clasesFiltradas.length}} de {{clases.length}} clases</strong></div>
-        <div class="trainer-list-search" role="search" aria-label="Buscar entre mis clases">
-          <label class="trainer-search trainer-list-search-field">
-            <span>Buscar clase</span>
+      <section *ngIf="seccion==='clases'" class="trainer-card trainer-section trainer-classes-page trainer-schedule-page" aria-label="Horarios y cupos del entrenador">
+        <div class="trainer-section-head trainer-schedule-heading">
+          <div>
+            <span>MI PROGRAMACIÓN</span>
+            <h2>Horarios y cupos</h2>
+            <p>Turnos asignados a tu cuenta. Consulta la siguiente sesión, los espacios registrados y los cupos ocupados con datos de MySQL.</p>
+          </div>
+          <strong class="trainer-count">{{horariosFiltrados.length}} de {{clases.length}} horarios</strong>
+        </div>
+        <div class="trainer-schedule-filters" role="search" aria-label="Buscar y filtrar horarios">
+          <label class="trainer-search trainer-schedule-search">
+            <span>Buscar horario</span>
             <input type="search" [(ngModel)]="busquedaClases"
-              placeholder="Nombre, día u horario" aria-label="Buscar clase por nombre, día u horario" autocomplete="off">
+              placeholder="Actividad, día u horario"
+              aria-label="Buscar horarios por actividad, día u hora" autocomplete="off">
           </label>
-          <button type="button" *ngIf="busquedaClases" class="trainer-search-clear"
-            (click)="busquedaClases=''" aria-label="Limpiar búsqueda de clases">Limpiar</button>
+          <label class="trainer-search trainer-schedule-day">
+            <span>Día de la semana</span>
+            <select [(ngModel)]="filtroDiaHorarios" aria-label="Filtrar horarios por día">
+              <option value="Todos">Todos los días</option>
+              <option *ngFor="let dia of diasEntrenamiento" [value]="dia">{{dia}}</option>
+            </select>
+          </label>
+          <button type="button" class="trainer-secondary trainer-schedule-refresh" (click)="cargar()"
+                  [disabled]="cargando || guardandoRutina || guardandoEjercicio || !!actualizandoReservaId">
+            {{cargando ? 'Actualizando...' : 'Actualizar'}}
+          </button>
         </div>
-        <div class="trainer-class-grid">
-          <article *ngFor="let c of clasesFiltradas" class="trainer-class-card">
-            <header class="trainer-class-top">
-              <span class="trainer-class-day">{{c.dia_semana}}</span>
-              <span class="trainer-pill" [class.trainer-pill-muted]="c.estado!=='Activo'">{{c.estado || 'Sin estado'}}</span>
-            </header>
-            <div class="trainer-class-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 15h4"/></svg>
-            </div>
-            <h3>{{c.nombre}}</h3>
-            <p class="trainer-class-hour"><span aria-hidden="true">◷</span> {{horaCorta(c.hora_inicio)}} – {{horaCorta(c.hora_fin)}}</p>
-            <div class="trainer-class-capacity">
-              <div class="trainer-class-capacity-header"><strong>Reservas</strong><span>{{c.reservas_activas || 0}} de {{c.cupo_maximo || '—'}}</span></div>
-              <div *ngIf="c.cupo_maximo && c.cupo_maximo > 0" class="trainer-class-progress" role="progressbar"
-                [attr.aria-label]="'Ocupación de la clase '+c.nombre"
-                [attr.aria-valuenow]="porcentajeOcupacionClase(c)" aria-valuemin="0" aria-valuemax="100">
-                <span [style.width.%]="porcentajeOcupacionClase(c)"></span>
-              </div>
-              <small *ngIf="!c.cupo_maximo || c.cupo_maximo <= 0" class="trainer-capacity-note">El administrador aún no ha definido el cupo.</small>
-            </div>
-            <button type="button" class="trainer-secondary trainer-class-attendance"
-              (click)="irAsistenciaClase(c)" [disabled]="cargando || erroresModulos.includes('clases') || erroresModulos.includes('reservas')"
-              [attr.aria-label]="'Ver asistencia de '+c.nombre">
-              <svg class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/></svg><span>Ver asistencia</span><svg class="trainer-btn-icon trainer-btn-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-            </button>
-          </article>
-        </div>
-        <p *ngIf="clases.length && !clasesFiltradas.length && !erroresModulos.includes('clases')"
-           class="trainer-empty" role="status">
-          No hay clases con ese nombre, día u horario.
-          <button type="button" class="trainer-search-clear" (click)="busquedaClases=''">Ver todas las clases</button>
+
+        <p *ngIf="erroresModulos.includes('clases')" role="alert" class="trainer-schedule-message">
+          No se pudieron consultar los horarios del entrenador. Pulsa Actualizar para intentarlo de nuevo.
         </p>
-        <div *ngIf="!clases.length && !erroresModulos.includes('clases')" class="trainer-empty-state" role="status">
-  <div class="trainer-empty-art" aria-hidden="true">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/><path d="m9 16 2 2 4-4"/>
-    </svg>
-  </div>
-  <div>
-    <strong class="trainer-empty-title">Tu agenda está lista para recibir clases</strong>
-    <p class="trainer-empty-description">Todavía no tienes clases asignadas. El administrador debe indicar el día, horario y cupo. Cuando las registre, se mostrarán aquí con sus reservas reales.</p>
-    <div class="trainer-empty-actions">
-      <button type="button" (click)="cargar()" [disabled]="cargando" aria-label="Consultar nuevamente las clases asignadas">{{cargando ? 'Consultando...' : 'Actualizar mis clases'}} <span aria-hidden="true">↻</span></button>
-    </div>
-  </div>
-</div>
+        <p *ngIf="erroresModulos.includes('reservas') && !erroresModulos.includes('clases')"
+           role="status" class="trainer-schedule-message">
+          Los horarios están disponibles, pero no se pudo verificar la ocupación de las reservas.
+        </p>
+
+        <div class="trainer-schedule-scroll" *ngIf="!erroresModulos.includes('clases') && horariosFiltrados.length">
+          <table class="trainer-schedule-table">
+            <thead><tr>
+              <th scope="col">Horario</th>
+              <th scope="col">Actividad</th>
+              <th scope="col">Espacio</th>
+              <th scope="col">Ocupación</th>
+              <th scope="col">Estado</th>
+              <th scope="col">Acción</th>
+            </tr></thead>
+            <tbody>
+              <tr *ngFor="let c of horariosFiltrados; trackBy: trackClase">
+                <td data-label="Horario">
+                  <strong>{{horaCorta(c.hora_inicio)}} – {{horaCorta(c.hora_fin)}}</strong>
+                  <small>{{c.dia_semana}} · Próxima: {{siguienteFechaHorario(c)}}</small>
+                </td>
+                <td data-label="Actividad"><strong>{{c.nombre}}</strong></td>
+                <td data-label="Espacio">{{c.espacio || 'No registrado'}}</td>
+                <td data-label="Ocupación">
+                  <ng-container *ngIf="ocupacionProximoHorario(c) !== null; else sinOcupacionHorario">
+                    <div class="trainer-schedule-occupancy">
+                      <div class="trainer-schedule-track" role="progressbar"
+                          [attr.aria-label]="'Ocupación de '+c.nombre"
+                          [attr.aria-valuenow]="ocupacionProximoHorario(c)"
+                          aria-valuemin="0" [attr.aria-valuemax]="c.cupo_maximo">
+                        <span [style.width.%]="porcentajeOcupacionSiguiente(c)"></span>
+                      </div>
+                      <span>{{ocupacionProximoHorario(c)}} / {{c.cupo_maximo}}</span>
+                    </div>
+                  </ng-container>
+                  <ng-template #sinOcupacionHorario><span class="trainer-schedule-muted">No disponible</span></ng-template>
+                </td>
+                <td data-label="Estado">
+                  <span class="trainer-schedule-status"
+                    [class.is-full]="estadoHorario(c)==='Completo'"
+                    [class.is-inactive]="estadoHorario(c)==='Inactivo'">
+                    {{estadoHorario(c)}}
+                  </span>
+                </td>
+                <td data-label="Acción">
+                  <button type="button" class="trainer-secondary trainer-schedule-action"
+                      [disabled]="cargando || erroresModulos.includes('reservas')"
+                      (click)="irAsistenciaClase(c)">Ver asistencia</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="trainer-schedule-message" *ngIf="!cargando && !erroresModulos.includes('clases') && !horariosFiltrados.length" role="status">
+          <strong>{{clases.length ? 'No hay horarios que coincidan con tu búsqueda.' : 'No tienes horarios asignados.'}}</strong>
+          <p>{{clases.length ? 'Cambia el día o limpia la búsqueda para revisar el resto de tus turnos.' : 'Cuando se registren clases a tu nombre, aparecerán aquí sus horarios y cupos reales.'}}</p>
+          <button *ngIf="clases.length" type="button" class="trainer-secondary"
+                  (click)="busquedaClases='';filtroDiaHorarios='Todos'">Mostrar todos los horarios</button>
+        </div>
       </section>
 
       <section *ngIf="seccion==='reservas'" class="trainer-card trainer-section trainer-attendance-page">
