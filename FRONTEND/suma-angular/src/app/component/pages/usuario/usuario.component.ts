@@ -1847,26 +1847,6 @@ import {
         </section>
 
         <section *ngIf="moduloActivo==='pagos'" class="member-module membership-real-module member-enter-up">
-          <nav *ngIf="pestanaMembresia!=='pagos'" class="wix-membership-tabs" role="tablist" aria-label="Mi membresía">
-            <button type="button" role="tab" [attr.aria-selected]="pestanaMembresia==='suscripciones'" [class.active]="pestanaMembresia==='suscripciones'"
-              (click)="pestanaMembresia='suscripciones'">Mis suscripciones</button>
-            <button type="button" role="tab" [attr.aria-selected]="pestanaMembresia==='planes'" [class.active]="pestanaMembresia==='planes'"
-              (click)="pestanaMembresia='planes'">Planes y precios</button>
-            <button type="button" role="tab" [attr.aria-selected]="false"
-              (click)="pestanaMembresia='pagos'">Mis pagos y boletas</button>
-          </nav>
-          <div *ngIf="pestanaMembresia!=='pagos'" class="member-module-hero hero-photo hero-photo-pagos">
-            <div>
-              <span>MEMBRESÍA</span>
-              <h1>{{pestanaMembresia==='suscripciones' ? 'Mis suscripciones' : 'Planes y precios'}}</h1>
-              <p>{{pestanaMembresia==='suscripciones' ? 'Consulta los detalles y la vigencia de tu membresía.' : 'Elige tu mensualidad. Revisa el precio y registra el pago para verificación.'}}</p>
-            </div>
-            <button type="button" class="module-refresh-btn" (click)="sincronizarDatosCliente()" [disabled]="actualizandoModulo">
-              {{actualizandoModulo ? 'Actualizando...' : '↻ Actualizar'}}
-            </button>
-            <div class="module-hero-icon">▤</div>
-          </div>
-
           <!-- La vista principal respeta la referencia entregada por el usuario.
                Los datos de la referencia son ejemplos, nunca se incorporan a pagos reales. -->
           <section *ngIf="pestanaMembresia==='pagos'" class="mg-pay-reference" aria-label="Mis pagos">
@@ -1880,7 +1860,7 @@ import {
                         (click)="mostrarPagosReales=!mostrarPagosReales">
                   {{mostrarPagosReales ? 'Ver ejemplo' : 'Ver pagos reales'}}
                 </button>
-                <button type="button" class="mg-pay-reference-action" (click)="pestanaMembresia='planes'">▤ Pagar membresía</button>
+                <button type="button" class="mg-pay-reference-action" (click)="alternarPagoDirecto()">▤ Pagar membresía</button>
               </div>
             </header>
 
@@ -1973,173 +1953,33 @@ import {
             </article>
           </section>
 
-          <div *ngIf="pestanaMembresia!=='pagos' && (cargando || (!modulosConsultados.has('pagos') && actualizandoModulo))" class="member-module-card" role="status" aria-live="polite"
-               style="margin:18px 0;padding:26px;background:#172126;border:1px solid #333f45;color:#f3f5f6;border-radius:0;">
-            <h2 style="font-size:20px;margin:0 0 8px;">Consultando tu membresía</h2>
-            <p style="margin:0;color:#bac6cb;">Estamos recuperando tu plan y los pagos registrados. Puedes cambiar de sección mientras termina la consulta.</p>
-          </div>
-          <div *ngIf="pestanaMembresia!=='pagos' && !cargando && !actualizandoModulo && !modulosConsultados.has('pagos')" class="member-module-card" role="alert"
-               style="margin:18px 0;padding:26px;background:#172126;border:1px solid #333f45;color:#f3f5f6;border-radius:0;">
-            <h2 style="font-size:20px;margin:0 0 8px;">No se pudo cargar tu membresía</h2>
-            <p style="margin:0 0 14px;color:#bac6cb;">La información todavía no está disponible. No significa que tu plan o tus pagos se hayan eliminado.</p>
-            <button type="button" class="module-refresh-btn" (click)="cargar()">Volver a consultar</button>
-          </div>
-          <ng-container *ngIf="!cargando && portalCargado && modulosConsultados.has('pagos')">
-          <section *ngIf="pestanaMembresia==='suscripciones'" class="membership-current-status" id="membresia-actual">
-            <article class="membership-current-card" [class.inactive]="!membresiaActual">
-              <div class="membership-current-icon">{{membresiaActual ? '✓' : '!'}}</div>
-              <div class="membership-current-copy">
-                <small>MEMBRESÍA ACTUAL</small>
-                <h2>{{nombreMembresiaVisible(membresiaActual)}}</h2>
-                <p *ngIf="membresiaActual">
-                  Vigente del {{fechaCortaPortal(membresiaActual.fecha_inicio)}} al {{fechaCortaPortal(membresiaActual.fecha_fin)}}
-                </p>
-                <p *ngIf="!membresiaActual">Selecciona una mensualidad o promoción para activar tu acceso.</p>
-              </div>
-              <div class="membership-current-state" aria-label="Estado y precio de membresía">
-                <span [class.active]="!!membresiaActual"><i></i>{{membresiaActual ? (membresiaActual.estado || 'Activo') : 'Sin membresía'}}</span>
-                <div class="mg-membership-price" *ngIf="membresiaActual?.membresia?.precio != null">
-                  <small>PRECIO DEL PLAN</small>
-                  <b>S/ {{membresiaActual.membresia.precio | number:'1.2-2'}}</b>
-                </div>
-              </div>
-            </article>
-
-            <article class="membership-current-card membership-next-card" *ngIf="membresiaProxima">
-              <div class="membership-current-icon">→</div>
-              <div class="membership-current-copy">
-                <small>PRÓXIMA MEMBRESÍA YA COMPRADA</small>
-                <h2>{{nombreMembresiaVisible(membresiaProxima)}}</h2>
-                <p>Programada del {{fechaCortaPortal(membresiaProxima.fecha_inicio)}} al {{fechaCortaPortal(membresiaProxima.fecha_fin)}}.</p>
-              </div>
-              <div class="membership-current-state" aria-label="Próxima membresía y precio">
-                <span class="active"><i></i>Programada</span>
-                <div class="mg-membership-price" *ngIf="membresiaProxima?.membresia?.precio != null">
-                  <small>PRECIO DEL PLAN</small>
-                  <b>S/ {{membresiaProxima.membresia.precio | number:'1.2-2'}}</b>
-                </div>
-              </div>
-            </article>
-          </section>
-
-          <section class="membership-subscription-history" *ngIf="pestanaMembresia==='suscripciones' && historialMembresiasAnteriores.length">
-            <details class="membership-subscription-disclosure">
-              <summary>
-                <span><small>HISTORIAL DE SUSCRIPCIONES</small><strong>Mis planes anteriores y solicitudes</strong></span>
-                <b>{{historialMembresiasAnteriores.length}} registro(s) <span aria-hidden="true">⌄</span></b>
-              </summary>
-              <div class="membership-subscription-list">
-                <article *ngFor="let suscripcion of historialMembresiasAnteriores">
-                  <div>
-                    <small>PLAN DEL SOCIO</small>
-                    <h3>{{nombreMembresiaVisible(suscripcion)}}</h3>
-                    <p>Del {{fechaCortaPortal(suscripcion.fecha_inicio)}} al {{fechaCortaPortal(suscripcion.fecha_fin)}}</p>
-                  </div>
-                  <span class="membership-subscription-state"
-                    [class.pending]="suscripcion.estado==='PendientePago'"
-                    [class.expired]="suscripcion.estado==='Vencido' || suscripcion.estado==='Cancelado'">
-                    {{suscripcion.estado==='PendientePago' ? 'Pendiente de verificación' : suscripcion.estado}}
-                  </span>
-                </article>
-              </div>
-            </details>
-          </section>
-
-          <section *ngIf="pestanaMembresia==='planes'" class="membership-plan-section" id="membresia-planes">
-            <div class="membership-section-head">
-              <div>
-                <span>MENSUALIDADES Y PROMOCIONES</span>
-                <h2>Paso 1 · Planes y precios</h2>
-                <p>Tarifas reales del gimnasio: 1 mes, 2 meses o 3 meses.</p>
-              </div>
-              <span class="membership-data-live"><i></i> Datos del sistema</span>
-            </div>
-
-            <div class="membership-real-plans" *ngIf="planesRenovacion.length; else sinPlanesGym">
-              <button type="button"
-                      class="membership-real-plan"
-                      *ngFor="let m of planesRenovacion"
-                      [class.selected]="pagoForm.id_membresia===m.id_membresia"
-                      [class.featured]="m.duracion_meses==2"
-                      (click)="seleccionarPlanRenovacion(m)">
-                <span class="membership-plan-selected" *ngIf="pagoForm.id_membresia===m.id_membresia">✓ SELECCIONADO</span>
-                <span class="membership-plan-recommended" *ngIf="m.duracion_meses==2 && pagoForm.id_membresia!==m.id_membresia">PROMOCIÓN</span>
-
-                <div class="membership-plan-name">
-                  <small>{{subtituloPlanGym(m)}}</small>
-                  <h3>{{m.nombre}}</h3>
-                </div>
-
-                <div class="membership-plan-price">
-                  <small>S/</small>
-                  <strong>{{m.precio | number:'1.0-0'}}</strong>
-                  <span>/ {{m.duracion_meses || 1}} mes{{(m.duracion_meses || 1)>1 ? 'es' : ''}}</span>
-                </div>
-
-                <p class="membership-plan-description">{{m.descripcion || 'Membresía Mallqui Gym'}}</p>
-
-                <ul>
-                  <li *ngFor="let beneficio of beneficiosPlanGym(m)"><span>✓</span>{{beneficio}}</li>
-                </ul>
-
-                <div class="membership-plan-footer">
-                  <span>{{pagoForm.id_membresia===m.id_membresia ? 'Plan seleccionado' : 'Elegir y continuar'}}</span>
-                  <b>→</b>
-                </div>
-              </button>
-            </div>
-
-            <ng-template #sinPlanesGym>
-              <div class="member-empty-state">
-                <span>!</span>
-                <h3>{{modulosConError.includes('Planes') ? 'No se pudieron consultar las mensualidades' : 'Aún no hay mensualidades disponibles'}}</h3>
-                <p>{{modulosConError.includes('Planes') ? 'No se pudo confirmar la información del sistema. Vuelve a consultar.' : 'Consulta con Mallqui Gym para conocer cuándo estarán disponibles los planes.'}}</p>
-              </div>
-            </ng-template>
-          </section>
-
-          <section *ngIf="pestanaMembresia==='planes' && !!planPagoSeleccionado" class="membership-checkout-layout" id="paso-pago-membresia">
+          <!-- Único formulario de pago: sin catálogo, promociones ni pestañas. -->
+          <section *ngIf="mostrarFormularioPago" class="membership-checkout-layout mg-pay-compact-checkout" id="paso-pago-membresia">
             <article class="member-module-card membership-checkout-card">
               <div class="card-title-block">
-                <span>COMPRA DE MEMBRESÍA</span>
-                <h2>Paso 2 · Personalización del plan y pago</h2>
-                <p>Ingresa la información de tu pago. Recepción verificará el abono antes de activar tu plan; el comprobante aparecerá una vez confirmado.</p>
+                <span>MEMBRESÍA</span>
+                <h2>Pagar membresía</h2>
+                <p>Elige tu membresía y registra los datos para que recepción verifique el pago.</p>
+                <button type="button" class="mg-pay-compact-close" (click)="mostrarFormularioPago=false" aria-label="Cerrar formulario de pago">Cerrar ×</button>
               </div>
-
-              <div class="membership-selected-summary" *ngIf="planPagoSeleccionado; else seleccionaPlanPago">
-                <div class="membership-selected-main">
-                  <span>{{iconoPlanGym(planPagoSeleccionado)}}</span>
-                  <div>
-                    <small>MENSUALIDAD SELECCIONADA</small>
-                    <h3>{{planPagoSeleccionado.nombre}}</h3>
-                    <p>{{planPagoSeleccionado.descripcion}}</p>
-                  </div>
-                </div>
-
-                <div class="membership-selected-numbers">
-                  <article>
-                    <small>PRECIO</small>
-                    <b>S/ {{planPagoSeleccionado.precio | number:'1.2-2'}}</b>
-                  </article>
-                  <article>
-                    <small>DURACIÓN</small>
-                    <b>{{planPagoSeleccionado.duracion_meses || 1}} mes{{(planPagoSeleccionado.duracion_meses || 1)>1 ? 'es' : ''}}</b>
-                  </article>
-                  <article>
-                    <small>INICIO ESTIMADO</small>
-                    <b>{{fechaCortaPortal(fechaInicioRenovacion)}}</b>
-                  </article>
-                </div>
+              <div *ngIf="!portalCargado || !modulosConsultados.has('pagos')" role="status">
+                <p>Consultando opciones disponibles de membresía.</p>
+                <button type="button" class="module-refresh-btn" (click)="cargar()" [disabled]="cargando">Actualizar opciones</button>
               </div>
-
-              <ng-template #seleccionaPlanPago>
-                <div class="membership-select-first">
-                  <span>↑</span>
-                  <div><b>Primero elige una mensualidad</b><p>Selecciona 1 mes, 2 meses o 3 meses para continuar con el pago.</p></div>
-                </div>
-              </ng-template>
-
+              <div *ngIf="portalCargado && modulosConsultados.has('pagos') && !planesRenovacion.length" role="status">
+                <p>No hay membresías disponibles para comprar. Consulta en recepción.</p>
+              </div>
+              <ng-container *ngIf="portalCargado && modulosConsultados.has('pagos') && planesRenovacion.length">
               <form class="member-form membership-payment-form" (ngSubmit)="comprarMembresia()">
+                <label>Membresía que deseas pagar
+                  <select name="id_membresia" [(ngModel)]="pagoForm.id_membresia" required>
+                    <option [ngValue]="0">Selecciona una membresía</option>
+                    <option *ngFor="let m of planesRenovacion" [ngValue]="m.id_membresia">
+                      {{m.nombre}} — S/ {{m.precio | number:'1.2-2'}}
+                    </option>
+                  </select>
+                </label>
+
                 <label>Fecha solicitada de inicio
                   <input type="date"
                          [(ngModel)]="pagoForm.fecha_inicio"
@@ -2221,11 +2061,9 @@ import {
                   </div>
                 </div>
               </form>
+              </ng-container>
             </article>
           </section>
-
-
-          </ng-container>
         </section>
 
         <section *ngIf="moduloActivo==='perfil' && modulosConsultados.has('perfil')" class="member-module member-enter-up">
@@ -2795,7 +2633,8 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   busquedaProducto='';
   categoriaProductoSeleccionada='Todas';
   ordenarProductosCliente: 'disponibilidad'|'precio-asc'|'precio-desc'|'nombre' = 'disponibilidad';
-  pestanaMembresia: 'suscripciones'|'planes'|'pagos' = 'suscripciones';
+  pestanaMembresia: 'suscripciones'|'planes'|'pagos' = 'pagos';
+  mostrarFormularioPago = false;
 
   /** Datos exactos de la captura (GymFIT), exclusivamente para la vista ilustrativa.
    *  No se insertan en MySQL ni se usan para acreditar cobros de Mallqui Gym. */
@@ -2999,7 +2838,8 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     }catch{this.moduloActivo='inicio';}
     // Un enlace directo a «Mis pagos» debe abrir el historial, no las suscripciones.
     // Los enlaces con ?plan= conservan su flujo de selección y compra.
-    if(this.moduloActivo==='pagos' && !this.planSolicitadoRuta)this.pestanaMembresia='pagos';
+    if(this.moduloActivo==='pagos')this.pestanaMembresia='pagos';
+    if(this.moduloActivo==='pagos' && this.planSolicitadoRuta)this.mostrarFormularioPago=true;
     // El diagnóstico integral comprueba caja/ventas y puede tardar decenas de
     // segundos; no bloquear ni competir con los datos del socio al iniciar.
     this.cargar();
@@ -3165,6 +3005,8 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     if(plan){
       this.pagoForm={...this.pagoForm,id_membresia:Number(plan.id_membresia)};
       this.moduloActivo='pagos';
+      this.pestanaMembresia='pagos';
+      this.mostrarFormularioPago=true;
       try{localStorage.setItem('mallqui_modulo_cliente','pagos');}catch{}
       this.planSolicitadoRuta='';
     }
@@ -3216,6 +3058,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
       this.limpiarFiltrosClasesPortal();
     }
     this.moduloActivo=m;
+    if(m==='pagos')this.pestanaMembresia='pagos';
     try{localStorage.setItem('mallqui_modulo_cliente',m);}catch{}
     if(!desdeUrl){
       // Guardar el módulo en la URL. F5, Atrás y Adelante abren la pantalla
@@ -3765,7 +3608,8 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     const id=Number(plan?.id_membresia||0);
     if(!id)return;
     this.pagoForm={...this.pagoForm,id_membresia:id};
-    this.pestanaMembresia='planes';
+    this.pestanaMembresia='pagos';
+    this.mostrarFormularioPago=true;
     this.error='';
     // Al elegir el plan, llevar al formulario REAL de pago para que el socio
     // no tenga que buscar el siguiente paso en una pantalla muy larga.
@@ -4444,7 +4288,16 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   /** Ver los pagos reales, no el catálogo de planes. */
   abrirPagosDesdeInicio():void{
     this.pestanaMembresia='pagos';
+    this.mostrarFormularioPago=false;
     this.abrirModulo('pagos');
+  }
+
+  alternarPagoDirecto():void{
+    this.mostrarFormularioPago=!this.mostrarFormularioPago;
+    if(this.mostrarFormularioPago){
+      this.pestanaMembresia='pagos';
+      setTimeout(()=>document.getElementById('paso-pago-membresia')?.scrollIntoView({behavior:'smooth',block:'start'}),0);
+    }
   }
 
   /** Precio informativo del plan actual; no inventa un próximo cobro. */
