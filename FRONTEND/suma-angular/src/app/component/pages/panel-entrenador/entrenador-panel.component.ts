@@ -96,6 +96,7 @@ export class EntrenadorPanelComponent implements OnInit {
   filtroReservas = 'Todas';
   busquedaClases = '';
   filtroDiaHorarios = 'Todos';
+  vistaHorarios: 'referencia' | 'reales' = 'referencia';
   busquedaAsistencias = '';
   filtroClaseId = 0;
   rutinaEditandoId = 0;
@@ -404,6 +405,10 @@ export class EntrenadorPanelComponent implements OnInit {
     const query = this.textoBusquedaEntrenador(this.busquedaClases);
     return this.horariosDeReferencia.filter(h => !query ||
       this.textoBusquedaEntrenador([h.hora_inicio, h.hora_fin, h.nombre, h.espacio, h.estadoVisible].join(' ')).includes(query));
+  }
+
+  get horariosVistaFiltrados(): any[] {
+    return this.vistaHorarios === 'referencia' ? this.horariosReferenciaFiltrados : this.horariosFiltrados;
   }
 
   /** Horarios reales del entrenador: solo datos obtenidos de /api/mi-entrenador/clases. */
