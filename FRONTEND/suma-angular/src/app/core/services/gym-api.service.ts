@@ -328,6 +328,12 @@ export class GymApiService {
 
   membresiasClienteAdmin(): Observable<any[]> { return this.http.get<any[]>('/api/cliente-membresias'); }
   membresiaClienteAdmin(id: number): Observable<any> { return this.http.get(`/api/cliente-membresias/${id}`); }
+  actualizarContratoClienteAdmin(id: number, datos: {fecha_inicio:string;fecha_fin:string;estado:'Activo'|'Suspendido'|'Vencido'}): Observable<any> {
+    return this.http.put(`/api/cliente-membresias/${id}`, datos);
+  }
+  cancelarContratoClienteAdmin(id: number): Observable<any> {
+    return this.http.delete(`/api/cliente-membresias/${id}`);
+  }
   pagosAdmin(): Observable<any[]> { return this.http.get<any[]>('/api/pagos-membresia'); }
   pagoAdmin(id: number): Observable<any> { return this.http.get(`/api/pagos-membresia/${id}`); }
   contratarMembresia(datos: any): Observable<any> { return this.http.post('/api/membresias/contratar', datos); }
