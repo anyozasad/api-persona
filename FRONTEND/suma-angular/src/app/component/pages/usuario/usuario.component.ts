@@ -1506,20 +1506,6 @@ import {
                 </div>
               </div>
 
-              <div class="mg-ref-demo-notice" *ngIf="!tieneRutinaAsignadaGym">
-                <div>
-                  <strong>Ejercicios de referencia, todavía no asignados.</strong>
-                  <span>{{solicitudRutinaPendiente ? 'Tu solicitud está en revisión. Cuando el entrenador publique tu rutina, aparecerán aquí tus ejercicios reales y podrás registrar tu progreso.' : 'Esta es una vista ilustrativa. Cuando tu entrenador publique ejercicios, se reemplazará automáticamente con tu rutina real.'}}</span>
-                </div>
-                <div class="mg-ref-demo-actions">
-                  <button type="button" *ngIf="solicitudRutinaPendiente" (click)="abrirModulo('soporte')">Ver mi solicitud</button>
-                  <button type="button" *ngIf="!solicitudRutinaPendiente && estadoPlanCliente!=='error'" [disabled]="procesandoSolicitudRutina" (click)="prepararNuevaRutinaCliente()">
-                    {{membresiaActual ? 'Solicitar mi rutina' : 'Ver membresías'}}
-                  </button>
-                  <button type="button" (click)="actualizarRutinaVista()" [disabled]="actualizandoModulo">Actualizar</button>
-                </div>
-              </div>
-
               <div *ngIf="tieneRutinaAsignadaGym && !membresiaActual" class="mg-ref-info" role="status">
                 Necesitas una membresía vigente para registrar ejercicios completados. Puedes consultar la rutina mientras tanto.
                 <button type="button" (click)="abrirModulo('pagos')">Ver membresía</button>
@@ -1538,17 +1524,6 @@ import {
               </footer>
             </section>
 
-            <details *ngIf="rutinasFinalizadasCliente.length" class="mg-ref-routine-history">
-              <summary>Historial de rutinas <span>{{rutinasFinalizadasCliente.length}} anteriores</span></summary>
-              <article *ngFor="let r of rutinasFinalizadasCliente">
-                <h3>{{r.nombre_rutina}}</h3><p>{{r.objetivo || 'Rutina anterior'}} · {{r.detalles?.length || 0}} ejercicios · {{r.fecha_fin ? fechaCortaPortal(r.fecha_fin) : 'Sin fecha final'}}</p>
-                <details><summary>Ver ejercicios guardados</summary>
-                  <div *ngFor="let e of (r.detalles || [])" class="mg-ref-history-exercise">
-                    <strong>{{e.ejercicio}}</strong><span>{{e.series || 0}} series · {{e.repeticiones || 0}} repeticiones</span>
-                  </div>
-                </details>
-              </article>
-            </details>
           </div>
         </section>
 
