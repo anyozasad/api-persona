@@ -66,7 +66,7 @@ class DetalleRutinaController extends Controller
 
         return response()->json([
             'tipo' => $tipo,
-            'url' => Storage::disk('public')->url($ruta),
+            'url' => '/storage/'.$ruta,
             'mensaje' => 'Archivo del ejercicio guardado correctamente.'
         ], 201);
     }
