@@ -460,7 +460,7 @@
         <header class="mg-coach-schedule-intro">
           <span class="mg-coach-schedule-eyebrow">PROGRAMACIÓN</span>
           <h2>Horarios y cupos</h2>
-          <p>Consulta tus turnos, espacios y capacidad disponible.</p>
+          <p>Consulta los horarios y su capacidad disponible.</p>
         </header>
 
         <div class="mg-coach-schedule-surface">
@@ -476,21 +476,22 @@
             </label>
             <label class="mg-coach-schedule-day">
               <span class="mg-coach-sr-only">Filtrar horarios por día</span>
-              <select [(ngModel)]="filtroDiaHorarios" aria-label="Filtrar horarios por día">
-                <option value="Todos">Todos los días</option>
-                <option *ngFor="let dia of diasEntrenamiento" [value]="dia">{{dia}}</option>
+              <select [(ngModel)]="vistaHorarios" aria-label="Elegir datos mostrados">
+                <option value="referencia">Datos de la imagen</option>
+                <option value="reales">Mis horarios reales</option>
               </select>
             </label>
           </div>
 
-          <p *ngIf="erroresModulos.includes('clases')" role="alert" class="mg-coach-schedule-notice">
+          <p *ngIf="vistaHorarios==='referencia'" class="mg-coach-schedule-notice" role="note">Datos de referencia de la imagen; no son clases ni reservas registradas en MySQL.</p>
+          <p *ngIf="vistaHorarios==='reales' && erroresModulos.includes('clases')" role="alert" class="mg-coach-schedule-notice">
             No se pudieron consultar las clases. Usa «Actualizar datos» para volver a intentarlo.
           </p>
-          <p *ngIf="erroresModulos.includes('reservas') && !erroresModulos.includes('clases')"
+          <p *ngIf="vistaHorarios==='reales' && erroresModulos.includes('reservas') && !erroresModulos.includes('clases')"
              role="status" class="mg-coach-schedule-notice">
             Se cargaron los horarios, pero todavía no se puede verificar su ocupación.
           </p>
-          <div class="mg-coach-schedule-table-wrap" *ngIf="!erroresModulos.includes('clases') && horariosFiltrados.length">
+          <div class="mg-coach-schedule-table-wrap" *ngIf="(vistaHorarios==='referencia' || !erroresModulos.includes('clases')) && horariosVistaFiltrados.length">
             <table class="mg-coach-schedule-table">
               <thead><tr>
                 <th scope="col">HORARIO</th>
@@ -501,35 +502,36 @@
                 <th scope="col"><span class="mg-coach-sr-only">ACCIONES</span></th>
               </tr></thead>
               <tbody>
-                <tr *ngFor="let c of horariosFiltrados;trackBy:trackClase">
+                <tr *ngFor="let c of horariosVistaFiltrados;trackBy:trackClase">
                   <td data-label="Horario">
                     <strong class="mg-coach-time">{{horaCorta(c.hora_inicio)}} – {{horaCorta(c.hora_fin)}}</strong>
-                    <small>{{c.dia_semana}} · {{siguienteFechaHorario(c)}}</small>
+                    <small *ngIf="vistaHorarios==='reales'">{{c.dia_semana}} · {{siguienteFechaHorario(c)}}</small>
                   </td>
                   <td data-label="Actividad">{{c.nombre}}</td>
                   <td data-label="Espacio">{{c.espacio || 'No registrado'}}</td>
                   <td data-label="Ocupación">
-                    <div class="mg-coach-occupancy" *ngIf="ocupacionProximoHorario(c) !== null;else sinOcupacionHorario">
+                    <div class="mg-coach-occupancy" *ngIf="vistaHorarios==='referencia' || ocupacionProximoHorario(c) !== null;else sinOcupacionHorario">
                       <span class="mg-coach-progress" role="progressbar"
                         [attr.aria-label]="'Cupos ocupados de '+c.nombre"
-                        [attr.aria-valuenow]="ocupacionProximoHorario(c)"
+                        [attr.aria-valuenow]="vistaHorarios==='referencia' ? c.ocupados : ocupacionProximoHorario(c)"
                         aria-valuemin="0" [attr.aria-valuemax]="c.cupo_maximo">
-                        <span [style.width.%]="porcentajeOcupacionSiguiente(c)"></span>
+                        <span [style.width.%]="vistaHorarios==='referencia' ? c.ocupados / c.cupo_maximo * 100 : porcentajeOcupacionSiguiente(c)"></span>
                       </span>
-                      <span class="mg-coach-occupancy-number">{{ocupacionProximoHorario(c)}}/{{c.cupo_maximo}}</span>
+                      <span class="mg-coach-occupancy-number">{{vistaHorarios==='referencia' ? c.ocupados : ocupacionProximoHorario(c)}}/{{c.cupo_maximo}}</span>
                     </div>
                     <ng-template #sinOcupacionHorario><small>Por verificar</small></ng-template>
                   </td>
                   <td data-label="Estado">
                     <span class="mg-coach-schedule-status"
-                      [class.mg-coach-status-full]="estadoHorario(c)==='Completo'"
-                      [class.mg-coach-status-inactive]="estadoHorario(c)==='Inactivo'"
-                      [class.mg-coach-status-unknown]="estadoHorario(c)==='Por verificar'">
-                      <span aria-hidden="true">●</span> {{estadoHorario(c)}}
+                      [class.mg-coach-status-full]="(vistaHorarios==='referencia' ? c.estadoVisible : estadoHorario(c))==='Completo'"
+                      [class.mg-coach-status-inactive]="vistaHorarios==='reales' && estadoHorario(c)==='Inactivo'"
+                      [class.mg-coach-status-unknown]="vistaHorarios==='reales' && estadoHorario(c)==='Por verificar'">
+                      <span aria-hidden="true">●</span> {{vistaHorarios==='referencia' ? c.estadoVisible : estadoHorario(c)}}
                     </span>
                   </td>
                   <td data-label="Acción">
-                    <button type="button" class="mg-coach-schedule-action"
+                    <span *ngIf="vistaHorarios==='referencia'" class="mg-coach-schedule-action" title="Ejemplo: sin edición ni guardado">Editar</span>
+                    <button *ngIf="vistaHorarios==='reales'" type="button" class="mg-coach-schedule-action"
                       [disabled]="cargando || erroresModulos.includes('reservas')"
                       (click)="irAsistenciaClase(c)">Ver asistencia</button>
                   </td>
@@ -537,11 +539,11 @@
               </tbody>
             </table>
           </div>
-          <div *ngIf="!cargando && !erroresModulos.includes('clases') && !horariosFiltrados.length"
+          <div *ngIf="!cargando && (vistaHorarios==='referencia' || !erroresModulos.includes('clases')) && !horariosVistaFiltrados.length"
              role="status" class="mg-coach-schedule-empty">
-            <strong>{{clases.length ? 'No se encontraron horarios.' : 'No tienes horarios asignados.'}}</strong>
-            <p>{{clases.length ? 'Prueba con otro día o actividad.' : 'Las clases registradas para tu cuenta aparecerán aquí.'}}</p>
-            <button type="button" *ngIf="clases.length"
+            <strong>{{vistaHorarios==='referencia' || clases.length ? 'No se encontraron horarios.' : 'No tienes horarios asignados.'}}</strong>
+            <p>{{vistaHorarios==='referencia' || clases.length ? 'Prueba con otra actividad.' : 'Las clases registradas para tu cuenta aparecerán aquí.'}}</p>
+            <button type="button" *ngIf="vistaHorarios==='referencia' || clases.length"
               (click)="busquedaClases='';filtroDiaHorarios='Todos'">Ver todos los horarios</button>
           </div>
         </div>
