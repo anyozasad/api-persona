@@ -97,6 +97,15 @@ export class EntrenadorPanelComponent implements OnInit {
   busquedaClases = '';
   filtroDiaHorarios = 'Todos';
   vistaHorarios: 'referencia' | 'reales' = 'referencia';
+  fechaSeleccionadaHorarios = this.fechaLocal();
+  formularioHorarioAbierto = false;
+  guardandoHorario = false;
+  horarioDesdeEjemplo = false;
+  errorHorario = '';
+  horarioForm = {
+    nombre: '', descripcion: '', dia_semana: 'Lunes',
+    hora_inicio: '08:00', hora_fin: '09:00', cupo_maximo: 15
+  };
   busquedaAsistencias = '';
   filtroClaseId = 0;
   rutinaEditandoId = 0;
@@ -390,6 +399,94 @@ export class EntrenadorPanelComponent implements OnInit {
     );
   }
 
+  /** La fecha refleja el calendario actual del usuario, no la fecha fija de la captura. */
+  get opcionesFechasHorarios(): Array<{valor: string; etiqueta: string}> {
+    const origen = this.fechaLocal().split('-').map(Number);
+    return Array.from({length: 14}, (_, posicion) => {
+      const fecha = new Date(origen[0], origen[1] - 1, origen[2] + posicion);
+      const valor = [fecha.getFullYear(),
+        String(fecha.getMonth() + 1).padStart(2, '0'),
+        String(fecha.getDate()).padStart(2, '0')].join('-');
+      const textoFecha = fecha.toLocaleDateString('es-PE', {day:'numeric', month:'long'});
+      const etiqueta = posicion === 0 ? 'Hoy, ' + textoFecha
+        : posicion === 1 ? 'Mañana, ' + textoFecha
+        : fecha.toLocaleDateString('es-PE', {weekday:'short',day:'numeric',month:'long'});
+      return {valor, etiqueta};
+    });
+  }
+
+  private diaHorarioDesdeFecha(fechaIso: string): string {
+    const partes = /^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(fechaIso);
+    if (!partes) return 'Lunes';
+    const fecha = new Date(Number(partes[1]),Number(partes[2])-1,Number(partes[3]));
+    return ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'][fecha.getDay()];
+  }
+
+  abrirFormularioHorario(ejemplo?: any): void {
+    if (this.hayErrorCritico || this.guardandoHorario) return;
+    this.errorHorario = '';
+    this.horarioDesdeEjemplo = !!ejemplo && Number(ejemplo?.id_clase) < 0;
+    this.horarioForm = {
+      nombre: String(ejemplo?.nombre || ''),
+      descripcion: '',
+      dia_semana: this.diaHorarioDesdeFecha(this.fechaSeleccionadaHorarios),
+      hora_inicio: String(ejemplo?.hora_inicio || '08:00').slice(0,5),
+      hora_fin: String(ejemplo?.hora_fin || '09:00').slice(0,5),
+      cupo_maximo: Number(ejemplo?.cupo_maximo || 15)
+    };
+    this.formularioHorarioAbierto = true;
+  }
+
+  cerrarFormularioHorario(): void {
+    if (this.guardandoHorario) return;
+    this.formularioHorarioAbierto = false;
+    this.errorHorario = '';
+  }
+
+  guardarHorarioNuevo(): void {
+    if (this.guardandoHorario || this.hayErrorCritico) return;
+    const datos = {
+      nombre: String(this.horarioForm.nombre || '').trim(),
+      descripcion: String(this.horarioForm.descripcion || '').trim(),
+      dia_semana: String(this.horarioForm.dia_semana || ''),
+      hora_inicio: String(this.horarioForm.hora_inicio || '').slice(0,5),
+      hora_fin: String(this.horarioForm.hora_fin || '').slice(0,5),
+      cupo_maximo: Number(this.horarioForm.cupo_maximo)
+    };
+    if (!datos.nombre || !this.diasEntrenamiento.includes(datos.dia_semana)
+      || !/^\\d{2}:\\d{2}$/.test(datos.hora_inicio) || !/^\\d{2}:\\d{2}$/.test(datos.hora_fin)
+      || datos.hora_fin <= datos.hora_inicio
+      || !Number.isInteger(datos.cupo_maximo) || datos.cupo_maximo < 1 || datos.cupo_maximo > 200) {
+      this.errorHorario = 'Revisa el nombre, el día, las horas y los cupos (1 a 200).';
+      return;
+    }
+    this.errorHorario = '';
+    this.guardandoHorario = true;
+    this.api.crearHorarioEntrenador(datos).subscribe({
+      next: () => {
+        this.guardandoHorario = false;
+        this.formularioHorarioAbierto = false;
+        this.horarioDesdeEjemplo = false;
+        this.vistaHorarios = 'reales';
+        this.busquedaClases = '';
+        // Mostrar el nuevo horario en el próximo día de la semana correspondiente.
+        const base = this.fechaLocal().split('-').map(Number);
+        const hoy = new Date(base[0],base[1]-1,base[2]);
+        const indiceDia = this.diasEntrenamiento.indexOf(datos.dia_semana);
+        const objetivo = (indiceDia + 1) % 7;
+        hoy.setDate(hoy.getDate() + (objetivo - hoy.getDay() + 7) % 7);
+        this.fechaSeleccionadaHorarios = [hoy.getFullYear(),
+          String(hoy.getMonth()+1).padStart(2,'0'),String(hoy.getDate()).padStart(2,'0')].join('-');
+        this.ok('Horario creado y guardado para tu cuenta de entrenador.');
+        this.cargar();
+      },
+      error: e => {
+        this.guardandoHorario = false;
+        this.errorHorario = this.err(e);
+      }
+    });
+  }
+
   /** Filas de la captura de referencia. Solo para visualización, no son reservas ni clases de MySQL. */
   readonly horariosDeReferencia: Array<{
     id_clase:number;hora_inicio:string;hora_fin:string;nombre:string;espacio:string;
@@ -413,7 +510,7 @@ export class EntrenadorPanelComponent implements OnInit {
 
   /** Horarios reales del entrenador: solo datos obtenidos de /api/mi-entrenador/clases. */
   get horariosFiltrados(): any[] {
-    const dia = this.filtroDiaHorarios;
+    const dia = this.diaHorarioDesdeFecha(this.fechaSeleccionadaHorarios);
     return this.clasesFiltradas
       .filter(c => dia === 'Todos' || String(c?.dia_semana || '') === dia)
       .sort((a, b) => {
