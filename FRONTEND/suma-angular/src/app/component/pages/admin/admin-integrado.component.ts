@@ -391,7 +391,6 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
             <article class="gd-feed-card gd-upcoming-card">
               <header>
                 <div><h3>Próximos Eventos</h3><p>Clases y reservas programadas.</p></div>
-                <button type="button" (click)="cambiarSegcion('clases')" aria-label="Ver todas las clases">Ver clases →</button>
               </header>
               <div class="gd-upcoming-list" *ngIf="eventosProximosGymDash().length; else gdSinEventos">
                 <button type="button" class="gd-upcoming-item"
@@ -1786,63 +1785,6 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
               <p>Completa el formulario para registrar al único entrenador principal de Mallqui Gym.</p>
             </article>
           </ng-template>
-        </section>
-      </ng-container>
-
-      <ng-container *ngIf="seccion==='clases'">
-        <section class="management-grid mg-class-page" aria-label="Gestión de clases">
-          <p class="mg-clarity-intro"><strong>Clases y horarios.</strong> Completa el formulario y consulta las clases guardadas debajo. Cada acción está junto a su clase.</p>
-          <article class="admin-form-card mg-class-editor">
-            <div class="management-heading"><div><h2>{{claseEditandoId ? 'Editar clase' : 'Programar clase'}}</h2><p>Define el día, el horario y los cupos. Los cambios se guardan en MySQL.</p></div></div>
-            <form (ngSubmit)="guardarClase()" class="mg-clarity-form">
-              <label>Nombre<input [(ngModel)]="claseForm.nombre" name="clnombre" required placeholder="Ej.: Entrenamiento funcional"></label>
-              <label>Descripción<input [(ngModel)]="claseForm.descripcion" name="cldescripcion" placeholder="Opcional"></label>
-              <label *ngIf="entrenadorPrincipalActivo as entrenadorPrincipal">Entrenador principal
-                <input [value]="nombreEntrenador(entrenadorPrincipal)" readonly></label>
-              <div *ngIf="!entrenadorPrincipalActivo" class="trainer-required-note mg-required-cta" role="alert">
-                <span>!</span><div><b>Falta un entrenador activo.</b><small>Regístralo antes de programar una clase.</small>
-                  <button type="button" class="admin-secondary" (click)="cambiarSegcion('entrenador')">Ir a Entrenadores</button>
-                </div>
-              </div>
-              <div class="form-row"><label>Día<select [(ngModel)]="claseForm.dia_semana" name="cldia"><option *ngFor="let d of dias">{{d}}</option></select></label><label>Cupo máximo<input type="number" min="1" [(ngModel)]="claseForm.cupo_maximo" name="clcupo"></label></div>
-              <div class="form-row"><label>Hora inicio<input type="time" [(ngModel)]="claseForm.hora_inicio" name="clinicio" required></label><label>Hora fin<input type="time" [(ngModel)]="claseForm.hora_fin" name="clfin" required></label></div>
-              <label>Estado<select [(ngModel)]="claseForm.estado" name="clestado"><option>Activo</option><option>Inactivo</option></select></label>
-              <div class="form-row"><button class="admin-primary" type="submit" [disabled]="!entrenadorPrincipalActivo">{{claseEditandoId ? 'Guardar cambios' : 'Guardar clase'}}</button>
-                <button *ngIf="claseEditandoId" class="admin-secondary" type="button" (click)="cancelarEdicionClase()">Cancelar edición</button></div>
-            </form>
-          </article>
-          <article class="admin-list-card wide-card mg-class-list">
-            <div class="management-heading"><div><h2>Clases registradas</h2><p>{{clases.length}} clases guardadas en MySQL. Para modificar una, pulsa Editar.</p></div></div>
-            
-            <div class="mg-membership-search mg-context-search" role="search" aria-label="Buscar clases registrados">
-              <label class="mg-membership-search-input" for="mg-buscar-clases">
-                <span aria-hidden="true">⌕</span>
-                <input id="mg-buscar-clases" type="search" [(ngModel)]="busquedasTablas['clases']"
-                  placeholder="Nombre, día, entrenador, horario o estado" aria-label="Buscar clases: Nombre, día, entrenador, horario o estado"
-                  autocomplete="off" spellcheck="false">
-              </label>
-              <button type="button" *ngIf="busquedasTablas['clases']" class="mg-membership-search-clear"
-                (click)="busquedasTablas['clases']=''" aria-label="Limpiar búsqueda de clases">Limpiar</button>
-              <span class="mg-membership-search-count" role="status" aria-live="polite">
-                {{clasesBuscadas.length}} de {{clases.length}} clases
-              </span>
-            </div>
-            <p class="mg-context-empty" *ngIf="clases.length && !clasesBuscadas.length">
-              No se encontraron clases con ese criterio.
-              <button type="button" (click)="busquedasTablas['clases']=''">Ver todos</button>
-            </p>
-            <div class="table-wrap"><table class="management-table mg-class-table">
-                <thead><tr><th>Clase</th><th>Entrenador</th><th>Día</th><th>Horario</th><th>Cupo</th><th>Estado</th><th>Acciones</th></tr></thead>
-                <tbody><tr *ngFor="let c of clasesBuscadas">
-                  <td class="mg-cell-name"><b>{{c.nombre}}</b><small *ngIf="c.descripcion">{{c.descripcion}}</small></td>
-                  <td>{{nombreEntrenador(c.entrenador)}}</td><td>{{c.dia_semana}}</td>
-                  <td class="mg-cell-time">{{horaCorta(c.hora_inicio)}} – {{horaCorta(c.hora_fin)}}</td>
-                  <td>{{c.cupo_maximo}}</td>
-                  <td><span class="mg-readable-status" [class.is-active]="c.estado==='Activo'">{{c.estado}}</span></td>
-                  <td><div class="mg-table-actions"><button type="button" class="table-action" [attr.aria-label]="'Editar clase '+c.nombre" title="Modificar horario, cupo o datos de esta clase" (click)="editarClase(c)">Editar</button><button *ngIf="c.estado==='Activo'" type="button" class="table-danger" [attr.aria-label]="'Desactivar clase '+c.nombre" title="Desactivar esta clase" (click)="desactivarClase(c.id_clase)">Desactivar</button></div></td>
-                </tr><tr *ngIf="!clases.length"><td colspan="7">Todavía no hay clases registradas.</td></tr></tbody>
-              </table></div>
-          </article>
         </section>
       </ng-container>
 
@@ -4270,7 +4212,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   nutricionPreview: any[] = [];
   suiteModules = ['nutricion','equipos','eventos','galeria','noticias','salarios','ingresos','facturas'];
   modulosConVistaPropia = [
-    'dashboard','aplicaciones','calendario-admin','tareas-admin','tablas-admin','componentes-ui','clientes','membresias','entrenador','clases','asistencias','progreso-fisico','documentos-socio','mantenimiento-sistema',
+    'dashboard','aplicaciones','calendario-admin','tareas-admin','tablas-admin','componentes-ui','clientes','membresias','entrenador','asistencias','progreso-fisico','documentos-socio','mantenimiento-sistema',
     'rutinas','reservas','caja','ventas','historial-ventas','gastos','inventario','productos','kardex',
     'proveedores','compras','categorias','reportes-admin','reporte-asistencias','usuarios',
     'configuracion','opiniones'
@@ -4319,11 +4261,6 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       opciones:[
         {id:'clientes',nombre:'Socios'},
         {id:'membresias',nombre:'Membresías'},
-      ]},
-    {id:'entrenamiento',nombre:'Clases',icono:'◫',principal:'clases',
-      ayuda:'Consulta clases y horarios. El entrenador controla las rutinas.',
-      opciones:[
-        {id:'clases',nombre:'Clases'},
       ]},
     {id:'inventario',nombre:'Productos',icono:'▦',principal:'productos',
       ayuda:'Registra productos, consulta el stock y administra compras.',
@@ -4630,8 +4567,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       {id:'documentos-socio',nombre:'Carnets y constancias'},
       {id:'progreso-fisico',nombre:'Progreso físico'}
     ]},
-    {id:'training',titulo:'Clases y entrenamiento',icono:'✦',items:[
-      {id:'clases',nombre:'Clases y horarios'},
+    {id:'training',titulo:'Entrenamiento',icono:'✦',items:[
       {id:'entrenador',nombre:'Entrenador'},
       {id:'nutricion',nombre:'Nutrición'}
     ]},
@@ -4976,7 +4912,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     // no volver al resumen por defecto.
     // Mantener la ubicación después de F5 sin usar rutas ocultas ni guardar datos privados.
     const moduloEnUrl=this.route?.snapshot?.queryParamMap?.get('modulo');
-    if (['auditoria','pagos','pagos-admin','pagos-legacy','renovaciones'].includes(String(moduloEnUrl || '')) && this.route?.snapshot?.routeConfig?.path === 'admin') {
+    if (['auditoria','pagos','pagos-admin','pagos-legacy','renovaciones','clases'].includes(String(moduloEnUrl || '')) && this.route?.snapshot?.routeConfig?.path === 'admin') {
       void this.router.navigate([], {relativeTo:this.route, queryParams:{modulo:this.normalizarSegcion(String(moduloEnUrl))}, queryParamsHandling:'merge', replaceUrl:true});
     }
     if (moduloEnUrl === 'seguimiento' && this.route?.snapshot?.routeConfig?.path === 'admin') {
@@ -5092,7 +5028,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       {claves:['pago','pagos'],seccion:'pagos'},
       {claves:['asistencia','asistencias','entrada','salida','control de acceso'],seccion:'reservas'},
       {claves:['tarifa','tarifas','plan','planes'],seccion:'membresias'},
-      {claves:['clase','clases'],seccion:'clases'},
+      {claves:['clase','clases'],seccion:'rutinas-gymdash'},
       {claves:['reserva','reservas','agenda'],seccion:'reservas'},
       {claves:['rutina','rutinas'],seccion:'rutinas'},
       {claves:['nutricion','alimentacion','alimentación'],seccion:'nutricion'},
@@ -5307,6 +5243,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     if(id==='pagos' || id==='pagos-admin' || id==='pagos-legacy') return 'membresias';
     if(id==='renovaciones') return 'comunicacion';
     if(id==='reservas') return 'clientes';
+    if(id==='clases') return 'rutinas-gymdash';
     if(id==='reportes' || id==='reportes-legacy') return 'reportes-admin';
     if(id==='entrenador-admin' || id==='entrenador-legacy') return 'entrenador';
     if(id==='planes' || id==='planes-admin' || id==='planes-legacy') return 'membresias';
@@ -5322,12 +5259,12 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     if(id==='payslip') return 'salarios';
     if(['account-settings','my-profile'].includes(id)) return 'configuracion';
     if(id==='socios-hub') return 'clientes';
-    if(id==='servicios') return 'clases';
+    if(id==='servicios') return 'rutinas-gymdash';
     if(id==='atencion') return 'soporte';
     if(id==='gestion') return 'caja';
     const validas=[
       'dashboard','ejercicios-gymdash','biblioteca-ejercicios','rutinas-gymdash','aplicaciones','calendario-admin','tareas-admin','tablas-admin','componentes-ui','clientes','membresias','planes','documentos-socio',
-      'clases','reservas','rutinas','progreso-fisico','nutricion','asistencias','reporte-asistencias','entrenador',
+      'reservas','rutinas','progreso-fisico','nutricion','asistencias','reporte-asistencias','entrenador',
       'caja','ventas','historial-ventas','gastos','compras',
       'inventario','productos','categorias','proveedores','kardex','equipos',
       'eventos','galeria','noticias','soporte','opiniones','comunicacion',
@@ -5388,7 +5325,6 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
         ];
       case 'servicios':
         return [
-          {id:'clases',nombre:'Clases'},
               {id:'progreso-fisico',nombre:'Progreso'},
           {id:'nutricion',nombre:'Nutrición'},
           {id:'entrenador',nombre:'Entrenador'}
@@ -7114,10 +7050,6 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
         this.cargarEntrenadores();
         this.cargarUsuarios();
         this.cargarDashboard();
-        break;
-      case 'clases':
-        this.cargarClases();
-        this.cargarEntrenadores();
         break;
       case 'asistencias':
         this.cargarAsistencias();
