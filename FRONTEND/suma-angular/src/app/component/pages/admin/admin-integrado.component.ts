@@ -216,13 +216,26 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
       <nav class="admin-mobile-modules mg-efsrt-mobile-menu" aria-label="Acceso rápido en móvil">
         <button type="button" [class.active]="seccion==='dashboard'" (click)="cambiarSegcion('dashboard')"><span>⌂</span><b>Inicio</b></button>
         <button type="button" [class.active]="seccion==='clientes'" (click)="cambiarSegcion('clientes')"><span>♙</span><b>Socios</b></button>
-        <button type="button" [class.active]="seccion==='reservas'" (click)="cambiarSegcion('reservas')"><span>◫</span><b>Reservas</b></button>
         <button type="button" [class.active]="seccion==='productos'" (click)="cambiarSegcion('productos')"><span>▦</span><b>Productos</b></button>
         <button type="button" (click)="toggleSidebar()" [attr.aria-expanded]="!sidebarCerrado"><span>☰</span><b>Menú</b></button>
       </nav>
 
       <div class="mg-current-workspace">
       <div *ngIf="toast" class="mg-action-feedback success" role="status" aria-live="polite">{{toast}}</div>
+      <div *ngIf="clienteDesactivarId !== null" class="gu-modal-overlay" (keydown.escape)="cerrarConfirmacionDesactivarCliente()">
+        <section class="gu-modal" role="alertdialog" aria-modal="true" aria-labelledby="gu-desactivar-titulo" aria-describedby="gu-desactivar-mensaje">
+          <header class="gu-modal-heading">
+            <div><h2 id="gu-desactivar-titulo">Desactivar usuario</h2><p id="gu-desactivar-mensaje">¿Deseas desactivar este usuario? Podrás cambiar su estado después desde Editar usuario.</p></div>
+            <button class="gu-close" type="button" (click)="cerrarConfirmacionDesactivarCliente()" [disabled]="clienteDesactivando" aria-label="Cerrar">×</button>
+          </header>
+          <footer class="gu-modal-footer">
+            <button class="gu-create" type="button" (click)="confirmarDesactivarCliente()" [disabled]="clienteDesactivando">
+              {{clienteDesactivando ? 'Desactivando...' : 'Desactivar usuario'}}
+            </button>
+            <button class="gu-cancel" type="button" (click)="cerrarConfirmacionDesactivarCliente()" [disabled]="clienteDesactivando">Cancelar</button>
+          </footer>
+        </section>
+      </div>
       <div *ngIf="error && !clienteFormularioAbierto && !(seccion==='reservas' && reservaError) && !(seccion==='planes' && planError) && !(seccion==='dashboard' && estadoOperativoDashboard?.operativo===false && error.startsWith('No se pudieron sincronizar:'))"
            class="mg-action-feedback error" role="alert">
         <span>{{error}}</span>
@@ -1557,7 +1570,6 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
                   <button type="button" (click)="clienteMenuAbiertoId=null;abrirFichaCliente(c.id_cliente)">Ver ficha</button>
                   <button type="button" (click)="clienteMenuAbiertoId=null;editarCliente(c)">Editar usuario</button>
                   <button type="button" (click)="clienteMenuAbiertoId=null;abrirMembresiaDeSocio(c)">Gestionar membresía</button>
-                  <button type="button" (click)="clienteMenuAbiertoId=null;abrirReservasDeSocio(c)">Ver reservas</button>
                   <button type="button" *ngIf="c.estado==='Activo'"
                     (click)="clienteMenuAbiertoId=null;desactivarCliente(c.id_cliente)">Desactivar usuario</button>
                   <button type="button" *ngIf="c.estado!=='Activo'"
@@ -4552,10 +4564,9 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
         {id:'pagos',nombre:'Pagos'},
         {id:'renovaciones',nombre:'Por vencer'}
       ]},
-    {id:'entrenamiento',nombre:'Clases y reservas',icono:'◫',principal:'reservas',
-      ayuda:'Organiza horarios y reservas. El entrenador dirige las rutinas y controla sus clases.',
+    {id:'entrenamiento',nombre:'Clases',icono:'◫',principal:'clases',
+      ayuda:'Consulta clases y horarios. El entrenador controla las rutinas.',
       opciones:[
-        {id:'reservas',nombre:'Reservas'},
         {id:'clases',nombre:'Clases'},
       ]},
     {id:'inventario',nombre:'Productos',icono:'▦',principal:'productos',
@@ -4868,7 +4879,6 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       {id:'progreso-fisico',nombre:'Progreso físico'}
     ]},
     {id:'training',titulo:'Clases y entrenamiento',icono:'✦',items:[
-      {id:'reservas',nombre:'Reservas'},
       {id:'clases',nombre:'Clases y horarios'},
       {id:'entrenador',nombre:'Entrenador'},
       {id:'nutricion',nombre:'Nutrición'}
@@ -5540,12 +5550,13 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
 
   private normalizarSegcion(id:string):string{
     if(id==='catalogo') return 'dashboard';
+    if(id==='reservas') return 'clientes';
     if(id==='reportes' || id==='reportes-legacy') return 'reportes-admin';
     if(id==='pagos-admin' || id==='pagos-legacy') return 'pagos';
     if(id==='entrenador-admin' || id==='entrenador-legacy') return 'entrenador';
     if(id==='planes' || id==='planes-admin' || id==='planes-legacy') return 'membresias';
-    if(id==='rutinas' || id==='rutinas-admin' || id==='rutinas-legacy') return 'reservas';
-    if(id==='asistencias' || id==='attendance-tools' || id==='asistencias-legacy') return 'reservas';
+    if(id==='rutinas' || id==='rutinas-admin' || id==='rutinas-legacy') return 'rutinas-gymdash';
+    if(id==='asistencias' || id==='attendance-tools' || id==='asistencias-legacy') return 'clientes';
     if(id==='nutricion-legacy') return 'nutricion';
     if(['members-list','members-cards','add-member','edit-member','edit-member-details'].includes(id)) return 'clientes';
     if(id==='trainer-profile') return 'entrenador';
@@ -5625,7 +5636,6 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       case 'servicios':
         return [
           {id:'clases',nombre:'Clases'},
-          {id:'reservas',nombre:'Agenda'},
               {id:'progreso-fisico',nombre:'Progreso'},
           {id:'nutricion',nombre:'Nutrición'},
           {id:'entrenador',nombre:'Entrenador'}
@@ -6170,6 +6180,8 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
 
   clientesFiltrosAbiertos = false;
   clienteMenuAbiertoId: number | null = null;
+  clienteDesactivarId: number | null = null;
+  clienteDesactivando = false;
 
 
   /** Catálogo GymDash derivado exclusivamente de los ejercicios guardados en MySQL. */
@@ -8064,7 +8076,33 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     this.guardandoCliente=false;
     this.clienteForm={dni:'',nombres:'',apellidos:'',telefono:'',correo:'',direccion:'',estado:'Activo',crear_acceso:false,nombre_usuario:'',contrasena:''};
   }
-  desactivarCliente(id:number){ if(!confirm('¿Desactivar este cliente?')) return; this.api.desactivarCliente(id).subscribe({next:()=>{this.ok('Cliente desactivado');this.cancelarEdicionCliente();this.cargarClientes();this.cargarDashboard();},error:e=>this.mostrarError(e)}); }
+  desactivarCliente(id:number): void {
+    this.clienteDesactivarId=id;
+  }
+  cerrarConfirmacionDesactivarCliente(): void {
+    if(this.clienteDesactivando) return;
+    this.clienteDesactivarId=null;
+  }
+  confirmarDesactivarCliente(): void {
+    const id=this.clienteDesactivarId;
+    if(id===null || this.clienteDesactivando) return;
+    this.clienteDesactivando=true;
+    this.api.desactivarCliente(id).subscribe({
+      next:()=>{
+        this.clienteDesactivando=false;
+        this.clienteDesactivarId=null;
+        this.ok('Usuario desactivado');
+        this.cancelarEdicionCliente();
+        this.cargarClientes();
+        this.cargarDashboard();
+      },
+      error:e=>{
+        this.clienteDesactivando=false;
+        this.clienteDesactivarId=null;
+        this.mostrarError(e);
+      }
+    });
+  }
 
   contratarMembresia(){
     if(this.membresiaGuardando)return;
