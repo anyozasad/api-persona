@@ -1857,7 +1857,7 @@ import {
               </div>
               <div class="mg-pay-reference-top-actions">
                 <button *ngIf="pagos.length" type="button" class="mg-pay-reference-view-real"
-                        (click)="mostrarPagosReales=!mostrarPagosReales">
+                        (click)="mostrarPagosReales=!mostrarPagosReales;cerrarBoletaReferencia()">
                   {{mostrarPagosReales ? 'Ver ejemplo' : 'Ver pagos reales'}}
                 </button>
                 <button type="button" class="mg-pay-reference-action" (click)="alternarPagoDirecto()">▤ Pagar membresía</button>
@@ -1914,7 +1914,12 @@ import {
                       <td>{{p.concepto}}</td>
                       <td>{{p.total}}</td>
                       <td><span class="mg-pay-reference-status" [class.rejected]="p.estado==='Rechazado'">{{p.estado}}</span></td>
-                      <td><span class="mg-pay-reference-receipt" title="Registro ilustrativo, sin comprobante válido" aria-label="Sin comprobante real">▤</span></td>
+                      <td>
+                        <button type="button" class="mg-pay-reference-receipt mg-pay-reference-demo-button"
+                                [attr.aria-label]="p.estado==='Aprobado' ? 'Ver boleta de ejemplo de ' + p.referencia : 'Consultar pago rechazado ' + p.referencia"
+                                [attr.title]="p.estado==='Aprobado' ? 'Ver boleta de ejemplo' : 'Pago rechazado: no tiene boleta'"
+                                (click)="verBoletaReferencia(p)">▤</button>
+                      </td>
                     </tr>
                   </tbody>
                   <tbody *ngIf="mostrarPagosReales && pagos.length">
@@ -1950,6 +1955,42 @@ import {
                           (click)="sincronizarDatosCliente(false)">Actualizar estado</button>
                 </div>
               </div>
+            </article>
+
+            <!-- Las cuatro referencias de la captura son datos de demostración.
+                 Se muestran como vista previa, nunca se confunden con boletas de Laravel. -->
+            <article *ngIf="boletaEjemploSeleccionada" id="boleta-referencia-ejemplo" class="mg-pay-demo-receipt"
+                     aria-label="Vista previa de boleta de ejemplo">
+              <header class="mg-pay-demo-receipt-heading">
+                <div>
+                  <span>DOCUMENTO DE DEMOSTRACIÓN</span>
+                  <h3>{{boletaEjemploSeleccionada.estado==='Aprobado' ? 'Boleta de ejemplo' : 'Detalle del pago rechazado'}}</h3>
+                </div>
+                <button type="button" class="mg-pay-demo-close" (click)="cerrarBoletaReferencia()">Cerrar ×</button>
+              </header>
+              <p class="mg-pay-demo-warning" role="status">
+                Datos ilustrativos de la captura: no son un pago real, ni una boleta emitida por Mallqui Gym o SUNAT.
+              </p>
+              <div class="mg-pay-demo-paper" *ngIf="boletaEjemploSeleccionada.estado==='Aprobado'; else ejemploRechazado">
+                <div class="mg-pay-demo-stamp" aria-hidden="true">EJEMPLO · SIN VALIDEZ</div>
+                <div class="mg-pay-demo-center">
+                  <strong>MALLQUI GYM</strong>
+                  <small>Pucallpa, Perú</small>
+                  <h4>VISTA PREVIA DE BOLETA</h4>
+                  <span>Referencia de la captura: {{boletaEjemploSeleccionada.referencia}}</span>
+                </div>
+                <div class="mg-pay-demo-item"><span>Fecha del ejemplo</span><b>{{boletaEjemploSeleccionada.fecha}}</b></div>
+                <div class="mg-pay-demo-item"><span>Concepto</span><b>{{boletaEjemploSeleccionada.concepto}}</b></div>
+                <div class="mg-pay-demo-item"><span>Estado ilustrativo</span><b>{{boletaEjemploSeleccionada.estado}}</b></div>
+                <div class="mg-pay-demo-item mg-pay-demo-total"><span>Total ilustrativo</span><strong>{{boletaEjemploSeleccionada.total}}</strong></div>
+                <p>Esta vista solo reproduce los datos proporcionados en la referencia. No tiene serie fiscal, número de boleta real ni cliente verificado.</p>
+              </div>
+              <ng-template #ejemploRechazado>
+                <div class="mg-pay-demo-rejected" role="status">
+                  <strong>Pago rechazado · {{boletaEjemploSeleccionada.referencia}}</strong>
+                  <p>La fila muestra un pago rechazado en la referencia. No existe boleta aprobada para esta operación de ejemplo.</p>
+                </div>
+              </ng-template>
             </article>
           </section>
 
@@ -2688,6 +2729,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   /** Datos exactos de la captura (GymFIT), exclusivamente para la vista ilustrativa.
    *  No se insertan en MySQL ni se usan para acreditar cobros de Mallqui Gym. */
   mostrarPagosReales = false;
+  boletaEjemploSeleccionada: {referencia:string;fecha:string;concepto:string;total:string;estado:string}|null=null;
   get pagosPendientesCliente():any[]{return this.pagos.filter(p=>p.estado_pago==='Pendiente');}
 
   readonly pagosVisualReferencia = [
@@ -2696,6 +2738,17 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     {referencia:'#GF-79552',fecha:'03 Ene 2026',concepto:'Plan Base',total:'$25.00',estado:'Aprobado'},
     {referencia:'#GF-77103',fecha:'02 Dic 2025',concepto:'Plan Base',total:'$25.00',estado:'Rechazado'}
   ];
+
+  /** Abre el detalle de la fila ilustrativa sin llamar a pagos reales ni crear una boleta fiscal. */
+  verBoletaReferencia(p:{referencia:string;fecha:string;concepto:string;total:string;estado:string}):void{
+    if(!this.pagosVisualReferencia.some(item=>item.referencia===p.referencia))return;
+    this.boletaEjemploSeleccionada=p;
+    setTimeout(()=>document.getElementById('boleta-referencia-ejemplo')?.scrollIntoView({behavior:'smooth',block:'center'}),0);
+  }
+
+  cerrarBoletaReferencia():void{
+    this.boletaEjemploSeleccionada=null;
+  }
 
   /** Exporta únicamente el ejemplo, marcado expresamente como tal. */
   descargarHistorialPagosReferencia(): void {
@@ -4336,12 +4389,14 @@ export class UsuarioComponent implements OnInit, OnDestroy {
 
   /** Ver los pagos reales, no el catálogo de planes. */
   abrirPagosDesdeInicio():void{
+    this.cerrarBoletaReferencia();
     this.pestanaMembresia='pagos';
     this.mostrarFormularioPago=false;
     this.abrirModulo('pagos');
   }
 
   alternarPagoDirecto():void{
+    this.cerrarBoletaReferencia();
     this.mostrarFormularioPago=true;
     this.pestanaMembresia='pagos';
     this.pasoCheckoutPago='formulario';
