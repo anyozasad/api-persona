@@ -1,5 +1,6 @@
 <div id="mallqui-gymdash-coach" class="trainer-page"
   [class.menu-contraido]="menuContraido"
+  [class.gd-trainer-routine-mode]="seccion==='rutinas'"
   [class.gd-trainer-primary]="['resumen','clientes','ejercicios','rutinas','estadisticas','notificaciones','configuracion'].includes(seccion)">
   <aside class="trainer-sidebar" aria-label="Navegación del entrenador">
     <div class="trainer-sidebar-head">
@@ -380,15 +381,6 @@
       </section>
 
       <ng-container *ngIf="seccion==='rutinas'">
-        <section class="trainer-section-head trainer-heading-outside">
-          <div><h2>Rutinas</h2></div>
-          <div class="trainer-routine-heading-actions">
-            <strong class="trainer-count">{{rutinas.length}} rutinas</strong>
-            <button type="button" class="trainer-secondary trainer-new-routine"
-              [disabled]="guardandoRutina || guardandoEjercicio"
-              (click)="nuevaRutinaDesdeBoton()" title="Crear otra rutina sin modificar las rutinas guardadas">+ Nueva rutina</button>
-          </div>
-        </section>
         <div class="trainer-forms-grid" *ngIf="formularioRutinaVisible || formularioEjercicioVisible" [class.trainer-forms-single]="!(formularioRutinaVisible && formularioEjercicioVisible)">
           <section *ngIf="formularioRutinaVisible" class="trainer-card trainer-routine-panel" id="trainer-create-routine">
             <div class="trainer-section-head"><div><h2>{{rutinaEditandoId ? 'Editar datos de la rutina' : 'Crear rutina nueva'}}</h2></div><span class="trainer-step-status">{{rutinaEditandoId ? 'Editando rutina' : 'Nueva rutina'}}</span></div>
@@ -443,8 +435,16 @@
         </div>
 
         <section class="trainer-card trainer-section" id="trainer-routines-list">
-          <div class="trainer-section-head"><div><h2>Mis rutinas</h2></div>
-            <strong class="trainer-count">{{rutinasFiltradas.length}} de {{rutinas.length}} planes</strong>
+          <div class="trainer-section-head trainer-routines-top">
+            <div><h2>Mis rutinas</h2><p>Consulta y administra las rutinas asignadas.</p></div>
+            <div class="trainer-routines-top-actions">
+              <span class="trainer-routines-total" aria-live="polite">{{rutinasFiltradas.length}} de {{rutinas.length}} rutinas</span>
+              <button type="button" class="trainer-primary trainer-new-routine"
+                [disabled]="guardandoRutina || guardandoEjercicio"
+                (click)="nuevaRutinaDesdeBoton()" title="Crear una nueva rutina sin modificar las registradas">
+                <span aria-hidden="true">+</span> Nueva rutina
+              </button>
+            </div>
           </div>
           <div class="trainer-directory-toolbar trainer-routine-toolbar">
             <div class="trainer-directory-tabs trainer-routine-tabs" role="group" aria-label="Filtrar rutinas por estado">
@@ -466,7 +466,7 @@
             <button type="button" (click)="gdAbrirSeccionMenu('rutinas')">Ver todas las rutinas</button>
           </div>
           <div class="trainer-routines">
-            <article *ngFor="let r of rutinasFiltradas" class="trainer-routine">
+            <article *ngFor="let r of rutinasFiltradas" class="trainer-routine" [class.trainer-routine-empty]="!r.detalles?.length">
               <div class="trainer-routine-title">
                 <div><small>{{nombre(r.cliente)}}</small><h3>{{r.nombre_rutina}}</h3><p>{{r.objetivo || 'Sin objetivo especificado'}}</p></div>
                 <span class="trainer-pill" [class.trainer-pill-muted]="r.estado!=='Activo'">{{r.estado==='Inactivo' ? 'Borrador' : r.estado}}</span>
@@ -486,11 +486,11 @@
                   </div>
                 </li>
               </ul>
-              <div *ngIf="!r.detalles?.length" class="trainer-empty trainer-empty-inline">Todavía no tiene ejercicios. Antes de activar el plan, agrega al menos uno.</div>
+              <div *ngIf="!r.detalles?.length" class="trainer-empty trainer-empty-inline">Sin ejercicios. Añade el primero para poder publicar.</div>
               <div class="trainer-actions trainer-routine-bottom">
                 <button *ngIf="r.estado!=='Finalizado'" type="button" class="trainer-secondary trainer-routine-add" (click)="seleccionarRutinaParaEjercicios(r)" [disabled]="gestionRutinasBloqueada"><svg class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg> {{r.detalles?.length ? 'Añadir otro ejercicio' : 'Añadir el primer ejercicio'}}</button>
-                <button type="button" class="trainer-primary" *ngIf="r.estado==='Inactivo'" (click)="activarRutina(r)" [disabled]="gestionRutinasBloqueada || !r.detalles?.length"
-                  [title]="!r.detalles?.length ? 'Primero guarda un ejercicio' : 'El socio podrá consultar su rutina después de confirmar'"><svg class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg> {{r.detalles?.length ? 'Publicar para el socio' : 'Primero agrega ejercicios'}}</button>
+                <button type="button" class="trainer-primary" *ngIf="r.estado==='Inactivo' && r.detalles?.length" (click)="activarRutina(r)" [disabled]="gestionRutinasBloqueada"
+                  title="Publicar la rutina para que el socio pueda consultarla"><svg class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg> Publicar rutina</button>
                 <button *ngIf="r.estado!=='Finalizado'" type="button" class="trainer-secondary trainer-action-edit" (click)="editarRutina(r)" [disabled]="gestionRutinasBloqueada">Editar datos</button>
                 <button *ngIf="r.estado==='Activo'" type="button" class="trainer-secondary trainer-action-finalize" (click)="finalizarRutina(r)" [disabled]="gestionRutinasBloqueada">Finalizar rutina</button>
               </div>
