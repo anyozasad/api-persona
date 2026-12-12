@@ -25,7 +25,7 @@ export const routes: Routes = [
   { path: 'membresias', loadComponent: () => import('./component/pages/admin/admin-integrado.component').then(m => m.AdminIntegradoComponent), canActivate: [authGuard, roleGuard(['Administrador'])], data: { seccion: 'membresias' } },
   { path: 'clientes', loadComponent: () => import('./component/pages/admin/admin-integrado.component').then(m => m.AdminIntegradoComponent), canActivate: [authGuard, roleGuard(['Administrador'])], data: { seccion: 'clientes' } },
   { path: 'entrenadores', loadComponent: () => import('./component/pages/admin/admin-integrado.component').then(m => m.AdminIntegradoComponent), canActivate: [authGuard, roleGuard(['Administrador'])], data: { seccion: 'entrenador' } },
-  { path: 'clases', loadComponent: () => import('./component/pages/admin/admin-integrado.component').then(m => m.AdminIntegradoComponent), canActivate: [authGuard, roleGuard(['Administrador'])], data: { seccion: 'clases' } },
+  { path: 'clases', redirectTo: 'rutinas', pathMatch: 'full' },
   { path: 'rutinas', loadComponent: () => import('./component/pages/admin/admin-integrado.component').then(m => m.AdminIntegradoComponent), canActivate: [authGuard, roleGuard(['Administrador'])], data: { seccion: 'rutinas' } },
   { path: 'asistencias', loadComponent: () => import('./component/pages/admin/admin-integrado.component').then(m => m.AdminIntegradoComponent), canActivate: [authGuard, roleGuard(['Administrador'])], data: { seccion: 'asistencias' } },
   { path: 'reservas', loadComponent: () => import('./component/pages/admin/admin-integrado.component').then(m => m.AdminIntegradoComponent), canActivate: [authGuard, roleGuard(['Administrador'])], data: { seccion: 'reservas' } },
