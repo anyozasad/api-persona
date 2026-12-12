@@ -17,7 +17,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
   selector: 'app-admin-integrado',
   standalone: true,
   imports: [CommonModule, FormsModule, ProductosComponent, AdminComunicacionComponent, AdminClienteFichaComponent, AdminGymSuiteComponent, AdminApplicationsComponent, AdminDashboardToolsComponent, AdminEstadisticasFigmaComponent],
-  styleUrls: ['../mallqui-admin.css', '../ui-readable.css', './styles/admin-live.css', '../crossfit-final.css', './styles/admin-dashboard-polish.css', './styles/admin-dashboard-premium.css', './styles/admin-mantis-interactions.css', './styles/admin-dashboard-refined.css', './styles/admin-mantis-reference.css', './styles/admin-efsrt-validation.css', './styles/admin-mallqui-original-palette.css', './styles/admin-claridad.css', './styles/admin-efsrt-simplificado.css', './styles/admin-navegacion-clara.css', './styles/admin-usabilidad.css', './styles/admin-ux-claridad-final.css', './styles/admin-auditoria-practica.css', './styles/admin-pasos-faciles.css', './styles/admin-experiencia-amigable.css', './styles/admin-carbon-premium.css', './styles/admin-reservas-claras.css', './styles/admin-ui-product-finish.css', './styles/admin-mobile-topbar.css', './styles/admin-identidad-premium-real.css', './styles/admin-diseno-referencia-vigorlook.css', './styles/admin-vigorlook-sistema-unificado.css', './styles/admin-navegacion-interior-editorial.css', './styles/admin-menu-logout-premium-final.css', './styles/admin-notificaciones-vigorlook-premium.css', './styles/admin-cinco-modulos-refinados.css', './styles/admin-gymdash-figma-2026.css', './styles/admin-gymdash-layout-final.css', './styles/admin-gymdash-fidelidad-final.css', './styles/admin-gymdash-captura-exacta.css', './styles/admin-gymdash-usuarios-cards.css', './styles/admin-gymdash-menu-botones.css', './styles/admin-gymdash-config-fiel.css', './styles/admin-rutinas-figma-fiel.css', './styles/admin-usuarios-figma-fiel.css'],
+  styleUrls: ['../mallqui-admin.css', '../ui-readable.css', './styles/admin-live.css', '../crossfit-final.css', './styles/admin-dashboard-polish.css', './styles/admin-dashboard-premium.css', './styles/admin-mantis-interactions.css', './styles/admin-dashboard-refined.css', './styles/admin-mantis-reference.css', './styles/admin-efsrt-validation.css', './styles/admin-mallqui-original-palette.css', './styles/admin-claridad.css', './styles/admin-efsrt-simplificado.css', './styles/admin-navegacion-clara.css', './styles/admin-usabilidad.css', './styles/admin-ux-claridad-final.css', './styles/admin-auditoria-practica.css', './styles/admin-pasos-faciles.css', './styles/admin-experiencia-amigable.css', './styles/admin-carbon-premium.css', './styles/admin-reservas-claras.css', './styles/admin-ui-product-finish.css', './styles/admin-mobile-topbar.css', './styles/admin-identidad-premium-real.css', './styles/admin-diseno-referencia-vigorlook.css', './styles/admin-vigorlook-sistema-unificado.css', './styles/admin-navegacion-interior-editorial.css', './styles/admin-menu-logout-premium-final.css', './styles/admin-notificaciones-vigorlook-premium.css', './styles/admin-cinco-modulos-refinados.css', './styles/admin-gymdash-figma-2026.css', './styles/admin-gymdash-layout-final.css', './styles/admin-gymdash-fidelidad-final.css', './styles/admin-gymdash-captura-exacta.css', './styles/admin-gymdash-usuarios-cards.css', './styles/admin-gymdash-menu-botones.css', './styles/admin-gymdash-config-fiel.css', './styles/admin-rutinas-figma-fiel.css', './styles/admin-usuarios-figma-fiel.css', './styles/admin-ejercicios-modal-figma.css'],
   encapsulation: ViewEncapsulation.None,
   template: `
   <div id="mallqui-gymdash-reference" class="admin-shell admin-home-redesign mg-admin-studio mg-admin-vigorlook" [class.admin-sidebar-collapsed]="sidebarCerrado" [class.mg-mantis-collapsed]="sidebarCerrado" [class.mg-mantis-dark]="modoDashboard==='oscuro'" [class.mg-mantis-compact]="densidadDashboard==='compacta'" [class.mg-gymdash-home]="seccion==='dashboard'" [class.gd-members-screen]="seccion==='clientes'" [class.gd-figma-primary]="gdVistaFigmaPrincipal">
@@ -1017,29 +1017,133 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
             (click)="gdEjerciciosRutinaSeleccionadaId=0;gdEjerciciosBusqueda=''"
             aria-label="Mostrar ejercicios de todas las rutinas">Ver todas las rutinas</button>
         </div>
-        <form class="gd-fitness-form" *ngIf="gdEjercicioFormularioAbierto" (ngSubmit)="gdGuardarEjercicio()"
-              aria-label="Formulario del ejercicio">
-          <header><h3>{{gdEjercicioEditandoId?'Editar ejercicio':'Nuevo Ejercicio'}}</h3>
-            <button type="button" (click)="gdEjercicioFormularioAbierto=false">× Cerrar</button>
-          </header>
-          <div class="gd-fitness-fields">
-            <label>Rutina a la que pertenece
-              <select name="gdexrutina" required [(ngModel)]="gdEjercicioForm.id_rutina">
-                <option [ngValue]="0">Seleccionar rutina</option>
-                <option *ngFor="let r of rutinas" [ngValue]="r.id_rutina" [disabled]="r.estado==='Finalizado'">{{r.nombre_rutina}} · {{nombreCliente(r.cliente)}}{{r.estado==='Finalizado'?' (finalizada)':''}}</option>
-              </select>
-            </label>
-            <label>Nombre del ejercicio<input name="gdexnombre" required maxlength="150" [(ngModel)]="gdEjercicioForm.ejercicio"></label>
-            <label>Series<input type="number" min="1" max="20" name="gdexseries" required [(ngModel)]="gdEjercicioForm.series"></label>
-            <label>Repeticiones<input type="number" min="1" max="200" name="gdexreps" required [(ngModel)]="gdEjercicioForm.repeticiones"></label>
-            <label>Descanso (segundos)<input type="number" min="0" max="3600" name="gdexdescanso" [(ngModel)]="gdEjercicioForm.descanso_segundos"></label>
-            <label>Equipo (opcional)<input name="gdexequipo" maxlength="120" [(ngModel)]="gdEjercicioForm.equipo"></label>
-            <label>Zona corporal (opcional)<input name="gdexzona" maxlength="30" [(ngModel)]="gdEjercicioForm.zona"></label>
-            <label>Observaciones<input name="gdexobs" maxlength="500" [(ngModel)]="gdEjercicioForm.observaciones"></label>
-          </div>
-          <footer><button type="button" (click)="gdEjercicioFormularioAbierto=false">Cancelar</button>
-            <button type="submit" class="gd-fitness-new" [disabled]="gdEjercicioGuardando">{{gdEjercicioGuardando?'Guardando…':'Guardar Ejercicio'}}</button></footer>
-        </form>
+        <div *ngIf="gdEjercicioFormularioAbierto" class="gex-modal-overlay"
+             (keydown.escape)="gdCerrarEjercicio()">
+          <form class="gex-modal" role="dialog" aria-modal="true" aria-labelledby="gex-modal-title"
+                autocomplete="off" #gexForm="ngForm" (ngSubmit)="gdGuardarEjercicio()">
+            <header class="gex-modal-header">
+              <div>
+                <h2 id="gex-modal-title">{{gdEjercicioEditandoId ? 'Editar Ejercicio' : 'Crear Nuevo Ejercicio'}}</h2>
+                <p>{{gdEjercicioEditandoId ? 'Actualiza los datos de tu biblioteca' : 'Agrega un nuevo ejercicio a la biblioteca'}}</p>
+              </div>
+              <button type="button" class="gex-modal-close" (click)="gdCerrarEjercicio()"
+                      [disabled]="gdEjercicioGuardando" aria-label="Cerrar ventana">×</button>
+            </header>
+
+            <div class="gex-modal-scroll">
+              <label class="gex-field">
+                <span>Nombre del Ejercicio *</span>
+                <input name="gexnombre" [(ngModel)]="gdEjercicioForm.ejercicio"
+                       required maxlength="150" placeholder="Ej: Flexiones de pecho" autofocus>
+              </label>
+
+              <label class="gex-field">
+                <span>Descripción *</span>
+                <textarea name="gexdescripcion" rows="3" [(ngModel)]="gdEjercicioForm.descripcion"
+                          required maxlength="1000"
+                          placeholder="Describe la técnica y objetivos del ejercicio"></textarea>
+              </label>
+
+              <div class="gex-fields-two">
+                <label class="gex-field">
+                  <span>Categoría *</span>
+                  <select name="gexcategoria" required [(ngModel)]="gdEjercicioForm.categoria">
+                    <option>Cardio</option><option>Fuerza</option>
+                    <option>Flexibilidad</option><option>Funcional</option><option>Mixto</option>
+                  </select>
+                </label>
+                <label class="gex-field">
+                  <span>Dificultad *</span>
+                  <select name="gexdificultad" required [(ngModel)]="gdEjercicioForm.dificultad">
+                    <option>Principiante</option><option>Intermedio</option><option>Avanzado</option>
+                  </select>
+                </label>
+              </div>
+
+              <label class="gex-field">
+                <span>Grupos Musculares</span>
+                <input name="gexmusculos" [(ngModel)]="gdEjercicioForm.grupos_musculares"
+                       maxlength="200" placeholder="Ej: Pecho, Tríceps, Hombros (separados por comas)">
+              </label>
+
+              <label class="gex-field">
+                <span>Equipamiento *</span>
+                <input name="gexequipo" [(ngModel)]="gdEjercicioForm.equipo" required
+                       maxlength="120" placeholder="Ej: Mancuernas, Sin equipo, Barra">
+              </label>
+
+              <div class="gex-fields-three">
+                <label class="gex-field">
+                  <span>Duración (min) *</span>
+                  <input name="gexduracion" type="number" [(ngModel)]="gdEjercicioForm.duracion_min"
+                         required min="1" max="240" placeholder="3">
+                </label>
+                <label class="gex-field">
+                  <span>Series</span>
+                  <input name="gexseries" type="number" [(ngModel)]="gdEjercicioForm.series"
+                         required min="1" max="20" placeholder="3">
+                </label>
+                <label class="gex-field">
+                  <span>Repeticiones</span>
+                  <input name="gexrepeticiones" type="number" [(ngModel)]="gdEjercicioForm.repeticiones"
+                         required min="1" max="200" placeholder="12">
+                </label>
+              </div>
+
+              <label class="gex-field gex-upload-field">
+                <span>Video Demostrativo (Opcional)</span>
+                <input #gexVideoFile hidden type="file" accept="video/mp4,video/quicktime,video/x-msvideo,video/webm,.mp4,.mov,.avi,.webm"
+                       (change)="gdSeleccionarArchivoEjercicio($event,'video')">
+                <button type="button" class="gex-upload-button" (click)="gexVideoFile.click()">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.7">
+                    <rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3z"/>
+                  </svg>
+                  {{gdEjercicioArchivoVideo?.name || (gdEjercicioForm.video_url ? 'Cambiar Video' : 'Seleccionar Video')}}
+                </button>
+                <small>Formatos MP4, MOV, AVI o WEBM. Máximo 50 MB.</small>
+              </label>
+
+              <label class="gex-field gex-upload-field">
+                <span>Imagen de Referencia (Opcional)</span>
+                <input #gexImageFile hidden type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
+                       (change)="gdSeleccionarArchivoEjercicio($event,'imagen')">
+                <button type="button" class="gex-upload-button" (click)="gexImageFile.click()">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.7">
+                    <rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/>
+                    <path d="m4 17 5-5 4 3 3-4 4 6"/>
+                  </svg>
+                  {{gdEjercicioArchivoImagen?.name || (gdEjercicioForm.imagen_url ? 'Cambiar Imagen' : 'Seleccionar Imagen')}}
+                </button>
+                <small>JPG, PNG o WEBP. Máximo 5 MB.</small>
+              </label>
+
+              <div class="gex-routine-section">
+                <label class="gex-field">
+                  <span>Rutina donde se guardará *</span>
+                  <select name="gexrutina" required [(ngModel)]="gdEjercicioForm.id_rutina"
+                          [disabled]="!!gdEjercicioEditandoId">
+                    <option [ngValue]="0">Seleccionar rutina</option>
+                    <option *ngFor="let r of rutinas" [ngValue]="r.id_rutina" [disabled]="r.estado==='Finalizado'">
+                      {{r.nombre_rutina}} · {{nombreCliente(r.cliente)}}{{r.estado==='Finalizado'?' (finalizada)':''}}
+                    </option>
+                  </select>
+                </label>
+                <small>Los ejercicios se guardan en la rutina seleccionada para que el entrenador pueda utilizarlos.</small>
+              </div>
+
+              <div *ngIf="gdEjercicioError" class="gex-form-error" role="alert">{{gdEjercicioError}}</div>
+            </div>
+
+            <footer class="gex-modal-footer">
+              <button type="submit" class="gex-create"
+                      [disabled]="gexForm.invalid || gdEjercicioGuardando || !gdEjercicioForm.id_rutina">
+                {{gdEjercicioGuardando ? 'Guardando...' : (gdEjercicioEditandoId ? 'Guardar Cambios' : 'Crear Ejercicio')}}
+              </button>
+              <button type="button" class="gex-cancel" [disabled]="gdEjercicioGuardando"
+                      (click)="gdCerrarEjercicio()">Cancelar</button>
+            </footer>
+          </form>
+        </div>
         <div class="gd-fitness-grid">
           <article class="gd-fitness-card" *ngFor="let e of gdEjerciciosVisibles">
             <header>
@@ -5974,13 +6078,17 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   gdEjercicioFormularioAbierto=false;
   gdEjercicioEditandoId=0;
   gdEjercicioGuardando=false;
+  gdEjercicioError='';
+  gdEjercicioArchivoVideo:File|null=null;
+  gdEjercicioArchivoImagen:File|null=null;
   gdEjercicioForm:any=this.gdEjercicioVacio();
   gdRutinaFormularioAbierto=false;
   gdRutinaGuardando=false;
   gdRutinaForm:any=this.gdRutinaVacia();
 
   private gdEjercicioVacio():any {
-    return {id_rutina:0,ejercicio:'',series:3,repeticiones:12,
+    return {id_rutina:0,ejercicio:'',descripcion:'',categoria:'Cardio',dificultad:'Principiante',
+      grupos_musculares:'',duracion_min:3,series:3,repeticiones:12,video_url:'',imagen_url:'',
       descanso_segundos:60,peso_recomendado:null,observaciones:'',zona:'',equipo:''};
   }
   private gdRutinaVacia():any {
@@ -6081,6 +6189,9 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   gdNuevoEjercicio():void {
     this.gdEjercicioEditandoId=0;
     this.gdEjercicioForm=this.gdEjercicioVacio();
+    this.gdEjercicioError='';
+    this.gdEjercicioArchivoVideo=null;
+    this.gdEjercicioArchivoImagen=null;
     const seleccionada=this.rutinas.find((r:any)=>
       Number(r.id_rutina)===this.gdEjerciciosRutinaSeleccionadaId &&
       r.estado!=='Finalizado');
@@ -6098,44 +6209,103 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       ejercicio:String(e.ejercicio||''),series:Number(e.series||3),
       repeticiones:Number(e.repeticiones||12),
       descanso_segundos:e.descanso_segundos??60,peso_recomendado:e.peso_recomendado,
-      observaciones:e.observaciones||'',zona:e.zona||'',equipo:e.equipo||''};
+      observaciones:e.observaciones||'',zona:e.zona||'',equipo:e.equipo||'',
+      descripcion:e.descripcion||e.observaciones||'',categoria:e.categoria||'Cardio',
+      dificultad:e.dificultad||'Principiante',grupos_musculares:e.grupos_musculares||e.zona||'',
+      duracion_min:Number(e.duracion_min||3),video_url:e.video_url||'',imagen_url:e.imagen_url||''};
+    this.gdEjercicioError='';
+    this.gdEjercicioArchivoVideo=null;
+    this.gdEjercicioArchivoImagen=null;
     this.gdEjercicioFormularioAbierto=true;
     this.gdEjercicioMenuId=null;
   }
+  gdCerrarEjercicio():void {
+    if(this.gdEjercicioGuardando)return;
+    this.gdEjercicioFormularioAbierto=false;
+    this.gdEjercicioError='';
+    this.gdEjercicioArchivoVideo=null;
+    this.gdEjercicioArchivoImagen=null;
+  }
+  gdSeleccionarArchivoEjercicio(event:Event,tipo:'video'|'imagen'):void {
+    const input=event.target as HTMLInputElement;
+    const archivo=input.files?.[0]||null;
+    if(!archivo)return;
+    const esVideo=tipo==='video';
+    const extension=(archivo.name.split('.').pop()||'').toLowerCase();
+    const permitidas=esVideo?['mp4','mov','avi','webm']:['jpg','jpeg','png','webp'];
+    const max=esVideo?50*1024*1024:5*1024*1024;
+    if(!permitidas.includes(extension)||archivo.size>max||archivo.size===0){
+      this.gdEjercicioError=esVideo
+        ? 'El video debe ser MP4, MOV, AVI o WEBM y no superar 50 MB.'
+        : 'La imagen debe ser JPG, PNG o WEBP y no superar 5 MB.';
+      input.value='';
+      return;
+    }
+    this.gdEjercicioError='';
+    if(esVideo)this.gdEjercicioArchivoVideo=archivo;
+    else this.gdEjercicioArchivoImagen=archivo;
+  }
   gdGuardarEjercicio():void {
     if(this.gdEjercicioGuardando)return;
-    const d={...this.gdEjercicioForm,id_rutina:Number(this.gdEjercicioForm.id_rutina),
+    this.gdEjercicioError='';
+    const d={...this.gdEjercicioForm,
+      id_rutina:Number(this.gdEjercicioForm.id_rutina),
       ejercicio:String(this.gdEjercicioForm.ejercicio||'').trim(),
+      descripcion:String(this.gdEjercicioForm.descripcion||'').trim(),
+      categoria:String(this.gdEjercicioForm.categoria||'').trim(),
+      dificultad:String(this.gdEjercicioForm.dificultad||'').trim(),
+      grupos_musculares:String(this.gdEjercicioForm.grupos_musculares||'').trim(),
+      equipo:String(this.gdEjercicioForm.equipo||'').trim(),
+      duracion_min:Number(this.gdEjercicioForm.duracion_min),
       series:Number(this.gdEjercicioForm.series),
       repeticiones:Number(this.gdEjercicioForm.repeticiones)};
+    d.zona=d.grupos_musculares.split(',')[0].trim().slice(0,30)||d.categoria;
     const rutina=this.rutinas.find((r:any)=>Number(r.id_rutina)===d.id_rutina);
     const ejercicioOriginal=this.gdEjercicioEditandoId
       ?this.gdEjercicios.find((e:any)=>Number(e.id_detalle_rutina)===this.gdEjercicioEditandoId)
       :null;
-    if(!rutina || rutina.estado==='Finalizado'
-       ||(this.gdEjercicioEditandoId && (!ejercicioOriginal ||
+    if(!rutina||rutina.estado==='Finalizado'
+       ||(this.gdEjercicioEditandoId&&(!ejercicioOriginal||
            Number(ejercicioOriginal.id_rutina)!==d.id_rutina))
-       ||!d.ejercicio||!(d.series>=1&&d.series<=20)
-       ||!(d.repeticiones>=1&&d.repeticiones<=200)
-       ||!Number.isInteger(d.series)||!Number.isInteger(d.repeticiones)
-       ||!Number.isFinite(Number(d.descanso_segundos??0))
-       ||Number(d.descanso_segundos??0)<0||Number(d.descanso_segundos??0)>3600){
-      this.error='Elige una rutina editable y completa ejercicio, series, repeticiones y descanso válidos. No se pueden modificar rutinas finalizadas.';
+       ||!d.ejercicio||!d.descripcion||!d.equipo
+       ||!['Cardio','Fuerza','Flexibilidad','Funcional','Mixto'].includes(d.categoria)
+       ||!['Principiante','Intermedio','Avanzado'].includes(d.dificultad)
+       ||d.ejercicio.length>150||d.descripcion.length>1000||d.equipo.length>120
+       ||d.grupos_musculares.length>200||!Number.isInteger(d.duracion_min)
+       ||d.duracion_min<1||d.duracion_min>240
+       ||!Number.isInteger(d.series)||d.series<1||d.series>20
+       ||!Number.isInteger(d.repeticiones)||d.repeticiones<1||d.repeticiones>200){
+      this.gdEjercicioError='Completa los campos obligatorios y selecciona una rutina editable. Revisa duración, series y repeticiones.';
       return;
     }
     this.gdEjercicioGuardando=true;
-    const req=this.gdEjercicioEditandoId
-      ?this.api.actualizarDetalleRutina(this.gdEjercicioEditandoId,d)
-      :this.api.crearDetalleRutina(d);
-    req.subscribe({next:()=>{
-      this.gdEjercicioGuardando=false;
-      this.gdEjercicioFormularioAbierto=false;
-      this.gdEjercicioEditandoId=0;
-      this.cargarRutinas();
-      this.ok('Ejercicio guardado correctamente.');
-    },error:(e:any)=>{
-      this.gdEjercicioGuardando=false;this.mostrarError(e);
-    }});
+    const video$=this.gdEjercicioArchivoVideo
+      ?this.api.subirMediaEjercicio('video',this.gdEjercicioArchivoVideo)
+      :of(null);
+    const imagen$=this.gdEjercicioArchivoImagen
+      ?this.api.subirMediaEjercicio('imagen',this.gdEjercicioArchivoImagen)
+      :of(null);
+    forkJoin({video:video$,imagen:imagen$}).pipe(switchMap((medios:any)=>{
+      d.video_url=String(medios.video?.url||d.video_url||'');
+      d.imagen_url=String(medios.imagen?.url||d.imagen_url||'');
+      return this.gdEjercicioEditandoId
+        ?this.api.actualizarDetalleRutina(this.gdEjercicioEditandoId,d)
+        :this.api.crearDetalleRutina(d);
+    })).subscribe({
+      next:()=>{
+        this.gdEjercicioGuardando=false;
+        this.gdCerrarEjercicio();
+        this.gdEjercicioEditandoId=0;
+        this.cargarRutinas();
+        this.ok('Ejercicio guardado correctamente.');
+      },
+      error:(err:any)=>{
+        this.gdEjercicioGuardando=false;
+        this.mostrarError(err);
+        this.gdEjercicioError=this.error||'No se pudo guardar el ejercicio. Verifica la API.';
+        this.error='';
+      }
+    });
   }
   gdEliminarEjercicio(e:any):void {
     const id=Number(e.id_detalle_rutina||0);
