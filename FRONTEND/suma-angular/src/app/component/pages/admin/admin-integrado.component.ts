@@ -116,7 +116,6 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
         <button type="button" class="gd-account-action" (click)="irAAccesoRapido('configuracion')"><span class="gd-account-menu-icon" aria-hidden="true">⚙</span><span>Ajustes del gimnasio</span></button>
         <button type="button" class="gd-account-action" (click)="gdAbrirSeguridadCuenta()"><span class="gd-account-menu-icon" aria-hidden="true">♢</span><span>Cambiar contraseña y permisos</span></button>
         <button type="button" class="gd-account-action" (click)="gdAbrirHerramientasAvanzadas()"><span class="gd-account-menu-icon" aria-hidden="true">▤</span><span>Herramientas y diagnóstico avanzados</span></button>
-        <button type="button" class="gd-account-action" (click)="irAAccesoRapido('auditoria')"><span class="gd-account-menu-icon" aria-hidden="true">▥</span><span>Historial de actividad</span></button>
         <button type="button" class="gd-account-action" (click)="actualizarSegcionActual(); cerrarMenusMantis()"><span class="gd-account-menu-icon" aria-hidden="true">↻</span><span>Actualizar pantalla</span></button>
         <button type="button" class="gd-account-action gd-other-areas-toggle" [attr.aria-expanded]="gdOtrasAreasAbiertas" aria-controls="gd-other-account-areas"
           (click)="gdOtrasAreasAbiertas=!gdOtrasAreasAbiertas"><span class="gd-account-menu-icon" aria-hidden="true">☷</span><span>Otras funciones del gimnasio</span><span class="gd-other-areas-chevron" aria-hidden="true">{{gdOtrasAreasAbiertas ? '⌃' : '⌄'}}</span></button>
@@ -2786,100 +2785,6 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
           [reporteIngresos]="reporteIngresos">
         </app-admin-estadisticas-figma>
       </ng-container>
-      <ng-container *ngIf="seccion==='auditoria'">
-        <section class="audit-page">
-          <header class="audit-hero">
-            <div>
-              <span class="audit-eyebrow">HISTORIAL DEL GIMNASIO</span>
-              <h2>Historial de actividad</h2>
-              <p>Consulta quién utilizó el sistema, qué acción realizó y cuándo ocurrió. Este historial sirve para revisar actividades, no para cambiar registros.</p>
-            </div>
-            <div class="audit-hero-actions"><button type="button" class="audit-refresh" (click)="cargarAuditoria()" [disabled]="auditoriaCargando">{{auditoriaCargando ? 'Consultando…' : '↻ Actualizar registros'}}</button><button type="button" class="audit-export" (click)="exportarAuditoria()" [disabled]="!auditoriasFiltradas.length">⇩ Exportar historial</button></div>
-          </header>
-
-          <p class="audit-guide"><strong>¿Cómo usar esta pantalla?</strong> Busca una persona o acción, pulsa «Buscar» y después «Ver detalles». Si quieres ver solo modificaciones y fallos, selecciona «Mostrar cambios y errores».</p>
-          <div *ngIf="auditoriaError" role="alert" class="audit-fetch-error">{{auditoriaError}} <button type="button" (click)="cargarAuditoria()">Volver a intentar</button></div>
-          <p class="audit-data-source" role="status">Registros reales de la tabla <code>auditorias</code> · Se consultan hasta los 1000 más recientes del rango seleccionado · No se guardan aquí contraseñas ni valores anteriores.</p>
-          <section class="audit-kpis">
-            <article><span class="audit-kpi-icon blue">◎</span><div><small>EVENTOS HOY</small><b>{{auditoriaEventosHoy}}</b><p>acciones registradas</p></div></article>
-            <article><span class="audit-kpi-icon violet">♙</span><div><small>USUARIOS</small><b>{{auditoriaUsuariosUnicos}}</b><p>usuarios identificados</p></div></article>
-            <article><span class="audit-kpi-icon amber">!</span><div><small>CAMBIOS</small><b>{{auditoriaAccionesCriticas}}</b><p>POST, PUT, PATCH o DELETE</p></div></article>
-            <article><span class="audit-kpi-icon red">×</span><div><small>ERRORES</small><b>{{auditoriaErrores}}</b><p>respuestas HTTP 4xx/5xx</p></div></article>
-          </section>
-
-          <article class="audit-filter-card">
-            <div class="audit-filter-head">
-              <div><h3>Buscar en el historial</h3><p>Escribe un nombre o una acción. Los filtros técnicos son opcionales.</p></div>
-              <button type="button" class="audit-mode" [class.active]="auditoriaSoloImportantes" [attr.aria-pressed]="auditoriaSoloImportantes" (click)="auditoriaSoloImportantes=!auditoriaSoloImportantes;cargarAuditoria()">{{auditoriaSoloImportantes ? '✓ Cambios y errores' : 'Mostrar cambios y errores'}}</button>
-            </div>
-            <div class="audit-filters mg-historial-filtros-simples">
-              <label class="audit-search-field">
-                <span>BUSCAR PERSONA O ACCIÓN</span>
-                <input [(ngModel)]="auditoriaBusqueda" (ngModelChange)="auditoriaPagina=1"
-                  placeholder="Nombre, acción o resultado" aria-label="Buscar en el historial">
-              </label>
-              <label><span>RESULTADO</span>
-                <select [(ngModel)]="auditoriaEstado" (ngModelChange)="auditoriaPagina=1">
-                  <option value="">Todos</option>
-                  <option value="ok">Correctos</option>
-                  <option value="error">Con error</option>
-                </select>
-              </label>
-              <label><span>DESDE</span><input type="date" [(ngModel)]="auditoriaFiltros.desde"></label>
-              <label><span>HASTA</span><input type="date" [(ngModel)]="auditoriaFiltros.hasta"></label>
-              <div class="audit-filter-actions">
-                <button type="button" class="audit-clear" (click)="limpiarFiltrosAuditoria()">Quitar filtros</button>
-                <button type="button" class="audit-apply" (click)="aplicarFiltrosAuditoria()">Buscar</button>
-              </div>
-              <details class="mg-historial-filtros-avanzados">
-                <summary>Filtros avanzados (opcional)</summary>
-                <div class="mg-historial-filtros-avanzados-campos">
-                  <label><span>TIPO TÉCNICO DE OPERACIÓN</span>
-                    <select [(ngModel)]="auditoriaMetodo" (ngModelChange)="auditoriaPagina=1">
-                      <option value="">Todos</option>
-                      <option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option>
-                    </select>
-                  </label>
-                  <label><span>RUTA DE LA API</span>
-                    <input [(ngModel)]="auditoriaFiltros.ruta" placeholder="Ejemplo: /api/clientes">
-                  </label>
-                </div>
-              </details>
-            </div>
-          </article>
-
-          <article class="audit-table-card">
-            <div class="audit-table-head">
-              <div><h3>¿Qué ocurrió en el sistema?</h3><p>{{auditoriaSoloImportantes ? 'Cambios solicitados y operaciones con error. Pulsa el filtro para mostrar también las consultas.' : 'Todas las operaciones HTTP guardadas por el sistema, incluidas las consultas.'}}</p></div>
-              <span class="audit-page-info">{{auditoriasFiltradas.length}} eventos · Página {{auditoriaPagina}} de {{auditoriaTotalPaginas}}</span>
-            </div>
-            <div class="table-wrap" *ngIf="auditoriasPaginadas.length; else auditEmpty">
-              <table class="audit-table">
-                <thead><tr><th>Cuándo</th><th>Quién</th><th>Qué hizo</th><th>Resultado</th><th>Revisar</th></tr></thead>
-                <tbody>
-                  <tr *ngFor="let a of auditoriasPaginadas">
-                    <td><div class="audit-date"><b>{{fechaCortaAuditoria(a.fecha)}}</b><small>{{horaAuditoria(a.fecha)}}</small></div></td>
-                    <td><div class="audit-user"><span>{{inicialAuditoria(a)}}</span><div><b>{{a.usuario || ('Usuario #'+(a.id_usuario||'-'))}}</b><small>{{a.rol || 'Sistema'}}</small></div></div></td>
-                    <td><div class="audit-event-context"><b>{{descripcionAuditoria(a)}}</b><small>{{areaAuditoria(a.ruta)}} · <code>{{a.metodo || '—'}}</code></small></div></td>
-                    <td><span class="audit-status" [class.error]="esErrorAuditoria(a.status)"><i></i>{{estadoAuditoria(a.status)}}</span></td>
-                    <td><button type="button" class="audit-detail-btn" (click)="auditoriaDetalle=a">Ver detalles</button></td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <ng-template #auditEmpty>
-              <div class="audit-empty"><span>◎</span><b>{{auditoriaCargando ? 'Consultando actividad...' : (auditoriaError ? 'No se pudo consultar el historial' : 'No hay eventos con estos filtros')}}</b><p>{{auditoriaSoloImportantes ? 'Prueba «Mostrar todas las consultas» para ver también los registros GET.' : 'Cambia las fechas o limpia los filtros. No se crean datos de ejemplo.'}}</p><button type="button" *ngIf="!auditoriaCargando && !auditoriaError" (click)="auditoriaSoloImportantes=false;limpiarFiltrosAuditoria()">Ver todos los registros</button></div>
-            </ng-template>
-            <div class="audit-pagination" *ngIf="auditoriasFiltradas.length>auditoriaPorPagina">
-              <button type="button" [disabled]="auditoriaPagina<=1" (click)="auditoriaPaginaAnterior()">← Anterior</button>
-              <div><button type="button" *ngFor="let p of auditoriaPaginasVisibles" [class.active]="p===auditoriaPagina" (click)="auditoriaPagina=p">{{p}}</button></div>
-              <button type="button" [disabled]="auditoriaPagina>=auditoriaTotalPaginas" (click)="auditoriaPaginaSiguiente()">Siguiente →</button>
-            </div>
-          </article>
-
-        </section>
-      </ng-container>
-
       <ng-container *ngIf="seccion==='configuracion'">
         <section class="config-page gd-figma-config">
           <nav class="gd-config-tabs" role="tablist" aria-label="Configuración del gimnasio">
@@ -3210,7 +3115,6 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
               </details>
               <div *ngIf="gdSeguridadCuentaAbierta" class="gd-config-invoice-links gd-security-links">
                 <button type="button" (click)="cambiarSegcion('usuarios')">Usuarios y permisos</button>
-                <button type="button" (click)="cambiarSegcion('auditoria')">Historial de actividad</button>
               </div>
             </article>
 
@@ -3345,33 +3249,6 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
     </main>
 
     <!-- Ventanas globales fuera de la zona con desplazamiento del dashboard. -->
-          <div class="audit-detail-overlay" *ngIf="auditoriaDetalle as a" (click)="auditoriaDetalle=null">
-            <aside class="audit-detail-panel" role="dialog" aria-modal="true" aria-labelledby="audit-detail-title" tabindex="-1" (keydown.escape)="auditoriaDetalle=null" (click)="$event.stopPropagation()">
-              <div class="audit-detail-head">
-                <div><span>REGISTRO REAL #{{a.id_auditoria || '—'}}</span><h3 id="audit-detail-title">{{descripcionAuditoria(a)}}</h3></div>
-                <button type="button" (click)="auditoriaDetalle=null" aria-label="Cerrar detalle">×</button>
-              </div>
-              <div class="audit-detail-grid">
-                <div><small>Fecha</small><b>{{fecha(a.fecha)}}</b></div>
-                <div><small>Respuesta de la API</small><b>{{estadoAuditoria(a.status)}} (HTTP {{a.status || 'sin código'}})</b></div>
-                <div><small>Usuario</small><b>{{a.usuario || a.id_usuario || 'Sistema'}}</b></div>
-                <div><small>Rol</small><b>{{a.rol || '-'}}</b></div>
-                <div><small>IP</small><code>{{a.ip || '-'}}</code></div>
-                <div><small>Operación</small><b>{{accionAuditoria(a.metodo)}}</b></div>
-                <div class="span-2"><small>Módulo relacionado</small><b>{{areaAuditoria(a.ruta)}}</b><code>{{a.ruta || '-'}}</code></div>
-              </div>
-              <div class="audit-detail-note" role="status">
-                <b>{{esErrorAuditoria(a.status) ? 'Esta solicitud reportó un error' : (a.metodo==='GET' ? 'Fue una consulta, no una modificación' : 'Laravel procesó la solicitud')}}</b>
-                <p>{{explicacionAuditoria(a)}}</p>
-              </div>
-              <div class="audit-detail-next">
-                <button type="button" (click)="investigarAuditoria(a)">Ver actividad relacionada en MySQL</button>
-                <button *ngIf="moduloParaAuditoria(a.ruta)" type="button" (click)="irAModuloDesdeAuditoria(a.ruta)">Abrir {{areaAuditoria(a.ruta)}}</button>
-                <button type="button" class="audit-close-detail" (click)="auditoriaDetalle=null">Cerrar</button>
-              </div>
-            </aside>
-          </div>
-
       <!-- Las acciones se eligen en un diálogo propio: nunca se superponen a las filas de reservas. -->
       <div *ngIf="menuReservaActual as reservaMenu" class="mg-reserva-action-overlay"
         (click)="cerrarMenuReserva()">
@@ -4479,7 +4356,6 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     reportes:['Reportes','Indicadores de rendimiento del gimnasio'], 'reportes-admin':['Reportes Administrativos','Indicadores generales de operación, ventas, socios y asistencia'], usuarios:['Usuarios','Cuentas internas y permisos'],
     comunicacion:['Notificaciones','Avisos que reciben los clientes en su portal'], soporte:['Consultas','Mensajes y solicitudes de los socios'],
     opiniones:['Comentarios','Opiniones y calificaciones de los socios'],
-    auditoria:['Historial de actividad','Consulta quién realizó cada operación y cuándo ocurrió'],
     configuracion:['Ajustes','Configuración y mantenimiento del gimnasio'],
     nutricion:['Nutrición','Planes de alimentación y seguimiento nutricional de los socios'],
     equipos:['Equipos','Máquinas, mantenimiento y estado operativo'],
@@ -4507,7 +4383,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     'dashboard','aplicaciones','calendario-admin','tareas-admin','tablas-admin','componentes-ui','clientes','membresias','pagos','entrenador','clases','asistencias','progreso-fisico','renovaciones','documentos-socio','mantenimiento-sistema',
     'rutinas','reservas','caja','ventas','historial-ventas','gastos','inventario','productos','kardex',
     'proveedores','compras','categorias','reportes-admin','reporte-asistencias','usuarios',
-    'auditoria','configuracion','opiniones'
+    'configuracion','opiniones'
   ];
   /** Seis operaciones cotidianas y dos herramientas de administración a la vista.
    * El resto permanece en un selector único, sin duplicar accesos. */
@@ -4590,8 +4466,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       opciones:[
         {id:'reportes-admin',nombre:'Reportes'},
         {id:'usuarios',nombre:'Usuarios'},
-        {id:'configuracion',nombre:'Ajustes'},
-        {id:'auditoria',nombre:'Historial del sistema'}
+        {id:'configuracion',nombre:'Ajustes'}
       ]}
   ];
 
@@ -4905,7 +4780,6 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       {id:'reportes-admin',nombre:'Reportes generales'},
       {id:'reporte-asistencias',nombre:'Reporte de asistencia'},
       {id:'usuarios',nombre:'Usuarios y permisos'},
-      {id:'auditoria',nombre:'Historial del sistema'},
       {id:'configuracion',nombre:'Ajustes'},
       {id:'mantenimiento-sistema',nombre:'Respaldo y mantenimiento'},
       {id:'verificacion-efsrt',nombre:'Verificación del sistema'}
@@ -4927,7 +4801,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     operations:['inventario','compras'],
     finance:['caja','gastos'],
     communication:['soporte','comunicacion'],
-    menu:['usuarios','auditoria'],
+    menu:['usuarios','configuracion'],
     tools:['calendario-admin','tareas-admin']
   };
   masOpcionesMenu: Record<string,boolean> = {
@@ -5351,7 +5225,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       {claves:['notificacion','notificaciones','comunicacion','avisos'],seccion:'comunicacion'},
       {claves:['reporte','reportes','indicadores'],seccion:'reportes'},
       {claves:['usuario','usuarios','cuenta interna'],seccion:'usuarios'},
-      {claves:['auditoria','auditoria','logs','registro actividad'],seccion:'auditoria'},
+      {claves:['auditoria','logs','registro actividad'],seccion:'configuracion'},
       {claves:['nutricion','dieta','alimentacion','plan alimentacion'],seccion:'nutricion'},
       {claves:['equipo','equipos','maquina','maquinas','mantenimiento'],seccion:'equipos'},
       {claves:['evento','eventos','actividad'],seccion:'eventos'},
@@ -5541,6 +5415,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
 
   private normalizarSegcion(id:string):string{
     if(id==='catalogo') return 'dashboard';
+    if(id==='auditoria') return 'configuracion';
     if(id==='reservas') return 'clientes';
     if(id==='reportes' || id==='reportes-legacy') return 'reportes-admin';
     if(id==='pagos-admin' || id==='pagos-legacy') return 'pagos';
@@ -5674,7 +5549,6 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       case 'sistema':
         return [
           {id:'usuarios',nombre:'Usuarios'},
-          {id:'auditoria',nombre:'Historial del sistema'},
           {id:'configuracion',nombre:'Ajustes'},
           {id:'mantenimiento-sistema',nombre:'Mantenimiento'}
         ];
