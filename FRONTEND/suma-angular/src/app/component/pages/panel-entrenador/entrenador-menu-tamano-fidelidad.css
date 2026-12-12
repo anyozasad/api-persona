@@ -73,3 +73,196 @@
     max-height:none!important;
   }
 }
+
+
+/* VISTA COMPACTA DE HORARIOS Y CUPOS: apariencia de la tabla de referencia.
+   Solo afecta la vista "clases" del Entrenador; mantiene el menú, sin filas simuladas. */
+#mallqui-gymdash-coach.gd-coach-schedule-mode .trainer-topbar{
+  min-height:72px!important;
+  padding-top:12px!important;padding-bottom:12px!important;
+}
+#mallqui-gymdash-coach.gd-coach-schedule-mode .trainer-topbar .trainer-eyebrow{
+  font-size:11px!important;font-weight:650!important;letter-spacing:.07em!important;
+}
+#mallqui-gymdash-coach.gd-coach-schedule-mode .mg-coach-schedule{
+  display:block!important;background:transparent!important;border:0!important;
+  margin:0 auto!important;padding:0!important;box-shadow:none!important;
+  width:100%!important;max-width:none!important;
+  font:400 13px/1.45 Inter,"Segoe UI",Arial,sans-serif!important;color:#354052!important;
+}
+#mallqui-gymdash-coach.gd-coach-schedule-mode .mg-coach-schedule-intro{
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+  padding:0 0 22px!important;margin:0!important;gap:0!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;
+}
+#mallqui-gymdash-coach.gd-coach-schedule-mode .mg-coach-schedule-eyebrow{
+  display:block!important;color:#555f6d!important;font-size:10px!important;
+  font-weight:800!important;letter-spacing:.13em!important;margin:0 0 8px!important;
+}
+#mallqui-gymdash-coach.gd-coach-schedule-mode .mg-coach-schedule-intro h2{
+  color:#1f2837!important;font-size:25px!important;line-height:1.2!important;
+  font-weight:500!important;margin:0 0 10px!important;padding:0!important;
+  letter-spacing:-.025em!important;
+}
+#mallqui-gymdash-coach.gd-coach-schedule-mode .mg-coach-schedule-intro p{
+  color:#757e8e!important;font-size:13px!important;line-height:1.45!important;
+  font-weight:400!important;margin:0!important;padding:0!important;
+}
+#mallqui-gymdash-coach.gd-coach-schedule-mode .mg-coach-schedule-surface{
+  border:1px solid #e0e4ea!important;border-radius:11px!important;
+  padding:21px 22px 10px!important;background:#fff!important;
+  box-shadow:0 7px 22px rgba(25,31,43,.035)!important;
+}
+#mallqui-gymdash-coach.gd-coach-schedule-mode .mg-coach-schedule-tools{
+  display:grid!important;grid-template-columns:minmax(200px,1fr) 185px!important;
+  align-items:center!important;gap:12px!important;padding:0!important;
+  margin:0 0 16px!important;background:transparent!important;border:0!important;
+}
+#mallqui-gymdash-coach.gd-coach-schedule-mode .mg-coach-schedule-search,
+#mallqui-gymdash-coach.gd-coach-schedule-mode .mg-coach-schedule-day{
+  display:flex!important;position:relative!important;width:100%!important;
+  min-width:0!important;align-items:center!important;margin:0!important;
+  font-size:13px!important;font-weight:400!important;color:#76818f!important;
+}
+#mallqui-gymdash-coach.gd-coach-schedule-mode .mg-coach-schedule-search>svg{
+  position:absolute!important;z-index:1!important;left:14px!important;
+  width:17px!important;height:17px!important;flex:none!important;
+  pointer-events:none!important;color:#84909a!important;
+}
+#mallqui-gymdash-coach.gd-coach-schedule-mode .mg-coach-schedule-tools input,
+#mallqui-gymdash-coach.gd-coach-schedule-mode .mg-coach-schedule-tools select{
+  box-sizing:border-box!important;display:block!important;width:100%!important;
+  min-width:0!important;height:45px!important;padding:10px 14px!important;
+  font:400 13px/1.4 Inter,"Segoe UI",Arial,sans-serif!important;
+  color:#3d4654!important;background:#fff!important;border:1px solid #dce1e7!important;
+  border-radius:7px!important;box-shadow:none!important;outline-offset:2px!important;
+}
+#mallqui-gymdash-coach.gd-coach-schedule-mode .mg-coach-schedule-tools input{
+  padding-left:42px!important;
+}
+#mallqui-gymdash-coach.gd-coach-schedule-mode .mg-coach-schedule-tools input::placeholder{
+  color:#9aa2ae!important;font-weight:400!important;
+}
+#mallqui-gymdash-coach.gd-coach-schedule-mode .mg-coach-schedule-tools select{
+  cursor:pointer!important;
+}
+#mallqui-gymdash-coach.gd-coach-schedule-mode .mg-coach-schedule-table-wrap{
+  display:block!important;width:100%!important;overflow-x:auto!important;
+  border:0!important;background:#fff!important;padding:0!important;margin:0!important;
+}
+#mallqui-gymdash-coach.gd-coach-schedule-mode .mg-coach-schedule-table{
+  display:table!important;width:100%!important;min-width:755px!important;
+  margin:0!important;border:0!important;border-collapse:collapse!important;
+  table-layout:auto!important;box-shadow:none!important;
+}
+#mallqui-gymdash-coach.gd-coach-schedule-mode .mg-coach-schedule-table thead{
+  display:table-header-group!important;background:#fff!important;
+}
+#mallqui-gymdash-coach.gd-coach-schedule-mode .mg-coach-schedule-table tbody{
+  display:table-row-group!important;
+}
+#mallqui-gymdash-coach.gd-coach-schedule-mode .mg-coach-schedule-table tr{
+  display:table-row!important;background:#fff!important;
+  border:0!important;border-bottom:1px solid #e9edf1!important;
+  box-shadow:none!important;transform:none!important;
+}
+#mallqui-gymdash-coach.gd-coach-schedule-mode .mg-coach-schedule-table th{
+  background:#fff!important;color:#87919e!important;text-align:left!important;
+  font:700 10px/1.2 Inter,"Segoe UI",Arial,sans-serif!important;
+  letter-spacing:.075em!important;border:0!important;
+  border-bottom:1px solid #e7ebef!important;
+  padding:12px 11px!important;white-space:nowrap!important;
+}
+#mallqui-gymdash-coach.gd-coach-schedule-mode .mg-coach-schedule-table td{
+  display:table-cell!important;background:#fff!important;text-align:left!important;
+  border:0!important;padding:14px 11px!important;vertical-align:middle!important;
+  color:#606c78!important;font:400 12px/1.4 Inter,"Segoe UI",Arial,sans-serif!important;
+  white-space:normal!important;
+}
+#mallqui-gymdash-coach.gd-coach-schedule-mode .mg-coach-schedule-table th:first-child,
+#mallqui-gymdash-coach.gd-coach-schedule-mode .mg-coach-schedule-table td:first-child{
+  padding-left:10px!important;min-width:130px!important;
+}
+#mallqui-gymdash-coach.gd-coach-schedule-mode .mg-coach-time{
+  display:block!important;font-size:12px!important;line-height:1.3!important;
+  font-weight:750!important;color:#27313f!important;white-space:nowrap!important;
+}
+#mallqui-gymdash-coach.gd-coach-schedule-mode .mg-coach-schedule-table td small{
+  display:block!important;margin:4px 0 0!important;font-size:10px!important;
+  color:#8c96a3!important;line-height:1.3!important;
+}
+#mallqui-gymdash-coach.gd-coach-schedule-mode .mg-coach-occupancy{
+  display:flex!important;align-items:center!important;gap:9px!important;
+  min-width:105px!important;
+}
+#mallqui-gymdash-coach.gd-coach-schedule-mode .mg-coach-progress{
+  display:block!important;flex:0 1 70px!important;width:70px!important;height:6px!important;
+  border-radius:6px!important;background:#e7ebf0!important;overflow:hidden!important;
+}
+#mallqui-gymdash-coach.gd-coach-schedule-mode .mg-coach-progress>span{
+  display:block!important;height:100%!important;background:#525e6d!important;
+  border-radius:6px!important;transition:width .2s ease!important;
+}
+#mallqui-gymdash-coach.gd-coach-schedule-mode .mg-coach-occupancy-number{
+  font-size:11px!important;font-variant-numeric:tabular-nums!important;
+  white-space:nowrap!important;color:#8893a0!important;
+}
+#mallqui-gymdash-coach.gd-coach-schedule-mode .mg-coach-schedule-status{
+  display:inline-flex!important;align-items:center!important;gap:5px!important;
+  border:0!important;border-radius:15px!important;background:#eaf0ee!important;
+  color:#51655c!important;padding:6px 11px!important;
+  font:650 11px/1.3 Inter,"Segoe UI",Arial,sans-serif!important;
+  white-space:nowrap!important;
+}
+#mallqui-gymdash-coach.gd-coach-schedule-mode .mg-coach-schedule-status>span{
+  font-size:8px!important;
+}
+#mallqui-gymdash-coach.gd-coach-schedule-mode .mg-coach-status-full{
+  background:#f8e6e6!important;color:#9c4444!important;
+}
+#mallqui-gymdash-coach.gd-coach-schedule-mode .mg-coach-status-inactive,
+#mallqui-gymdash-coach.gd-coach-schedule-mode .mg-coach-status-unknown{
+  background:#edf0f3!important;color:#737b88!important;
+}
+#mallqui-gymdash-coach.gd-coach-schedule-mode .mg-coach-schedule-action{
+  border:0!important;border-radius:2px!important;background:transparent!important;
+  box-shadow:none!important;color:#596575!important;
+  padding:8px 2px!important;min-height:30px!important;
+  font:700 11px/1.3 Inter,"Segoe UI",Arial,sans-serif!important;
+  white-space:nowrap!important;cursor:pointer!important;
+}
+#mallqui-gymdash-coach.gd-coach-schedule-mode .mg-coach-schedule-action:hover:not(:disabled){
+  text-decoration:underline!important;color:#252e3a!important;
+}
+#mallqui-gymdash-coach.gd-coach-schedule-mode .mg-coach-schedule-action:disabled{
+  cursor:default!important;opacity:.45!important;
+}
+#mallqui-gymdash-coach.gd-coach-schedule-mode .mg-coach-schedule-empty,
+#mallqui-gymdash-coach.gd-coach-schedule-mode .mg-coach-schedule-notice{
+  padding:18px!important;font-size:13px!important;margin:8px 0!important;
+  border:1px solid #e1e5ea!important;color:#66717f!important;background:#fafbfc!important;
+}
+#mallqui-gymdash-coach.gd-coach-schedule-mode .mg-coach-sr-only{
+  position:absolute!important;width:1px!important;height:1px!important;
+  padding:0!important;margin:-1px!important;overflow:hidden!important;
+  clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;
+}
+@media(max-width:760px){
+  #mallqui-gymdash-coach.gd-coach-schedule-mode .mg-coach-schedule-tools{
+    grid-template-columns:1fr!important;
+  }
+  #mallqui-gymdash-coach.gd-coach-schedule-mode .mg-coach-schedule-surface{
+    padding:14px 12px!important;
+  }
+  #mallqui-gymdash-coach.gd-coach-schedule-mode .mg-coach-schedule-intro{
+    padding-bottom:15px!important;
+  }
+  #mallqui-gymdash-coach.gd-coach-schedule-mode .mg-coach-schedule-intro h2{
+    font-size:22px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #mallqui-gymdash-coach.gd-coach-schedule-mode .mg-coach-progress>span{
+    transition:none!important;
+  }
+}
