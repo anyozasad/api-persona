@@ -852,7 +852,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
           <div class="gd-membership-table-scroll">
             <table class="gd-membership-table">
               <thead>
-                <tr><th>Usuario</th><th>Perfil</th><th>Validación</th><th>Membresía</th><th>Acción</th></tr>
+                <tr><th>Usuario</th><th>Perfil</th><th>Validación</th><th>Membresía</th><th>Acciones</th></tr>
               </thead>
               <tbody>
                 <tr *ngFor="let r of gdMembresiasFiltradas">
@@ -869,13 +869,35 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
                       </span></td>
                   <td><span class="gd-membership-badge"
                             [class.expired]="r.estado==='Vencida'"
-                            [class.disabled]="r.estado==='Suspendida'"
+                            [class.disabled]="r.estado==='Suspendida' || r.estado==='Cancelada'"
                             [class.neutral]="r.estado==='Sin membresía' || r.estado==='Pendiente'">
                             {{r.estado}}
                       </span><small *ngIf="r.membresia">{{r.membresia.membresia?.nombre || ''}}</small></td>
-                  <td><button type="button" class="gd-membership-detail"
+                  <td class="gd-membership-actions-cell">
+                    <div class="gd-membership-actions">
+                      <button type="button" class="gd-membership-icon-action" title="Editar membresía"
+                              [disabled]="!r.membresia || r.estado==='Cancelada'"
+                              [attr.aria-label]="'Editar membresía de '+nombreCliente(r.cliente)"
+                              (click)="gdAbrirEdicionMembresia(r)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="m16 5 3 3M4 20l4.5-1 11-11a2.1 2.1 0 0 0-3-3l-11 11L4 20Z"/>
+                        </svg>
+                      </button>
+                      <button type="button" class="gd-membership-icon-action gd-membership-remove-action"
+                              title="Cancelar membresía" [disabled]="!r.membresia || r.estado==='Cancelada'"
+                              [attr.aria-label]="'Cancelar membresía de '+nombreCliente(r.cliente)"
+                              (click)="gdAbrirCancelacionMembresia(r)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m5 4v6m4-6v6"/>
+                        </svg>
+                      </button>
+                      <button type="button" class="gd-membership-detail"
                               (click)="gdVerDetalleMembresia(r)"
-                              [attr.aria-label]="'Ver membresía de '+nombreCliente(r.cliente)">Ver detalles</button></td>
+                              [attr.aria-label]="'Ver detalles de '+nombreCliente(r.cliente)">Ver detalles</button>
+                    </div>
+                  </td>
                 </tr>
                 <tr *ngIf="!gdMembresiasFiltradas.length">
                   <td colspan="5" class="gd-membership-empty">
@@ -908,6 +930,72 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
                 <button type="button" (click)="gdDetalleMembresia=null">Cerrar</button>
                 <button type="button" class="gd-membership-modal-primary"
                         (click)="abrirMembresiaDeSocio(gdDetalleMembresia.cliente)">Asignar o renovar</button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div *ngIf="gdEdicionMembresia" class="gd-membership-modal-backdrop" (keydown.escape)="gdCerrarAccionesMembresia()">
+          <section class="gd-membership-modal gd-membership-edit-modal" role="dialog" aria-modal="true"
+                   aria-labelledby="gd-membership-edit-title">
+            <header class="gd-membership-modal-head">
+              <div><span>CONTROL DE MEMBRESÍAS</span>
+                <h2 id="gd-membership-edit-title">Editar membresía</h2>
+                <p>{{nombreCliente(gdEdicionMembresia.cliente)}} · {{gdEdicionMembresia.membresia?.membresia?.nombre || 'Membresía'}}</p>
+              </div>
+              <button type="button" aria-label="Cerrar edición" [disabled]="gdAccionMembresiaGuardando" (click)="gdCerrarAccionesMembresia()">×</button>
+            </header>
+            <form class="gd-membership-modal-body gd-membership-edit-form" (ngSubmit)="gdGuardarEdicionMembresia()" novalidate>
+              <p class="gd-membership-edit-hint">Corrige las fechas y el estado. Los pagos y comprobantes originales se conservarán.</p>
+              <div class="gd-member-quick-dates">
+                <label class="gd-member-quick-field">Fecha de inicio
+                  <input type="date" name="gdEditInicio" [(ngModel)]="gdEditarContratoForm.fecha_inicio" required>
+                </label>
+                <label class="gd-member-quick-field">Fecha de vencimiento
+                  <input type="date" name="gdEditFin" [(ngModel)]="gdEditarContratoForm.fecha_fin"
+                         [min]="gdEditarContratoForm.fecha_inicio" required>
+                </label>
+              </div>
+              <label class="gd-member-quick-field">Estado
+                <select name="gdEditEstado" [(ngModel)]="gdEditarContratoForm.estado" required>
+                  <option value="Activo">Activa</option><option value="Suspendido">Suspendida</option>
+                  <option value="Vencido">Vencida</option>
+                </select>
+              </label>
+              <p *ngIf="gdMembresiaAccionError" class="gd-member-quick-alert" role="alert">{{gdMembresiaAccionError}}</p>
+              <footer class="gd-member-quick-actions">
+                <button type="button" class="gd-member-quick-cancel" [disabled]="gdAccionMembresiaGuardando"
+                        (click)="gdCerrarAccionesMembresia()">Cancelar</button>
+                <button type="submit" class="gd-member-quick-submit"
+                        [disabled]="gdAccionMembresiaGuardando || !gdEditarContratoForm.fecha_inicio ||
+                        !gdEditarContratoForm.fecha_fin || gdEditarContratoForm.fecha_fin < gdEditarContratoForm.fecha_inicio">
+                  {{gdAccionMembresiaGuardando ? 'Guardando…' : 'Guardar cambios'}}
+                </button>
+              </footer>
+            </form>
+          </section>
+        </div>
+
+        <div *ngIf="gdCancelacionMembresia" class="gd-membership-modal-backdrop" (keydown.escape)="gdCerrarAccionesMembresia()">
+          <section class="gd-membership-modal gd-membership-cancel-modal" role="alertdialog" aria-modal="true"
+                   aria-labelledby="gd-membership-cancel-title">
+            <header class="gd-membership-modal-head">
+              <div><span>CONFIRMAR ACCIÓN</span><h2 id="gd-membership-cancel-title">¿Cancelar esta membresía?</h2></div>
+              <button type="button" aria-label="Cerrar confirmación" [disabled]="gdAccionMembresiaGuardando"
+                      (click)="gdCerrarAccionesMembresia()">×</button>
+            </header>
+            <div class="gd-membership-modal-body">
+              <p><strong>{{nombreCliente(gdCancelacionMembresia.cliente)}}</strong></p>
+              <p>{{gdCancelacionMembresia.membresia?.membresia?.nombre || 'Membresía'}} · {{gdCancelacionMembresia.estado}}</p>
+              <p class="gd-membership-cancel-warning">Se cancelará el acceso. Los pagos, boletas e historial no se borrarán. Tampoco se realizará un reembolso automático.</p>
+              <p *ngIf="gdMembresiaAccionError" class="gd-member-quick-alert" role="alert">{{gdMembresiaAccionError}}</p>
+              <div class="gd-member-quick-actions">
+                <button type="button" class="gd-member-quick-cancel" [disabled]="gdAccionMembresiaGuardando"
+                        (click)="gdCerrarAccionesMembresia()">Volver</button>
+                <button type="button" class="gd-membership-confirm-cancel"
+                        [disabled]="gdAccionMembresiaGuardando" (click)="gdConfirmarCancelacionMembresia()">
+                  {{gdAccionMembresiaGuardando ? 'Cancelando…' : 'Sí, cancelar membresía'}}
+                </button>
               </div>
             </div>
           </section>
