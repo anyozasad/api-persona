@@ -3018,9 +3018,9 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
         </section>
       </ng-container>
 
-      <ng-container *ngIf="seccion==='comunicacion' || seccion==='soporte'">
+      <ng-container *ngIf="seccion==='comunicacion'">
         <app-admin-comunicacion
-          [modo]="seccion==='soporte' ? 'soporte' : 'comunicacion'"
+          modo="comunicacion"
           (atenderRutina)="atenderSolicitudRutina($event)"
           (atenderPedido)="atenderPedidoProducto($event)">
         </app-admin-comunicacion>
@@ -4230,10 +4230,9 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
         {id:'caja',nombre:'Caja'},
         {id:'gastos',nombre:'Gastos'}
       ]},
-    {id:'atencion',nombre:'Atención al socio',icono:'✉',principal:'soporte',
-      ayuda:'Responde consultas, envía avisos y revisa opiniones.',
+    {id:'atencion',nombre:'Atención al socio',icono:'✉',principal:'comunicacion',
+      ayuda:'Gestiona avisos y revisa comentarios de los socios.',
       opciones:[
-        {id:'soporte',nombre:'Consultas'},
         {id:'comunicacion',nombre:'Avisos'},
         {id:'opiniones',nombre:'Comentarios'}
       ]},
@@ -4542,7 +4541,6 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       {id:'salarios',nombre:'Salarios'}
     ]},
     {id:'communication',titulo:'Atención al socio',icono:'✉',items:[
-      {id:'soporte',nombre:'Consultas y soporte'},
       {id:'comunicacion',nombre:'Notificaciones'},
       {id:'opiniones',nombre:'Comentarios'},
       {id:'eventos',nombre:'Eventos'},
@@ -4572,7 +4570,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     training:['clases','entrenador'],
     operations:['inventario','compras'],
     finance:['caja','gastos'],
-    communication:['soporte','comunicacion'],
+    communication:['comunicacion','opiniones'],
     menu:['configuracion'],
     tools:['calendario-admin','tareas-admin']
   };
@@ -4670,7 +4668,6 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       'historial-ventas':'Consultar las ventas registradas',
       caja:'Abrir, registrar y cerrar caja',
       gastos:'Registrar egresos de caja',
-      soporte:'Responder consultas de socios',
       comunicacion:'Gestionar avisos y mensajes',
       opiniones:'Revisar comentarios de socios',
       'reportes-admin':'Consultar indicadores y reportes',
@@ -4863,7 +4860,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     // no volver al resumen por defecto.
     // Mantener la ubicación después de F5 sin usar rutas ocultas ni guardar datos privados.
     const moduloEnUrl=this.route?.snapshot?.queryParamMap?.get('modulo');
-    if (['auditoria','pagos','pagos-admin','pagos-legacy','renovaciones','clases','usuarios'].includes(String(moduloEnUrl || '')) && this.route?.snapshot?.routeConfig?.path === 'admin') {
+    if (['auditoria','pagos','pagos-admin','pagos-legacy','renovaciones','clases','usuarios','soporte'].includes(String(moduloEnUrl || '')) && this.route?.snapshot?.routeConfig?.path === 'admin') {
       void this.router.navigate([], {relativeTo:this.route, queryParams:{modulo:this.normalizarSegcion(String(moduloEnUrl))}, queryParamsHandling:'merge', replaceUrl:true});
     }
     if (moduloEnUrl === 'seguimiento' && this.route?.snapshot?.routeConfig?.path === 'admin') {
@@ -4995,7 +4992,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       {claves:['categoria','categorias'],seccion:'categorias'},
       {claves:['inventario','stock','existencias'],seccion:'inventario'},
       {claves:['producto','productos','fotos de productos','foto de producto'],seccion:'productos'},
-      {claves:['soporte','consulta','consultas'],seccion:'soporte'},
+      {claves:['soporte','consulta','consultas'],seccion:'comunicacion'},
       {claves:['opinion','opiniones','comentario'],seccion:'opiniones'},
       {claves:['notificacion','notificaciones','comunicacion','avisos'],seccion:'comunicacion'},
       {claves:['reporte','reportes','indicadores'],seccion:'reportes'},
@@ -5046,7 +5043,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       {claves:['icons','iconos'],seccion:'configuracion'},
       {claves:['account settings','cuenta'],seccion:'configuracion'},
       {claves:['my profile','perfil'],seccion:'configuracion'},
-      {claves:['contact','contacto'],seccion:'soporte'},
+      {claves:['contact','contacto'],seccion:'comunicacion'},
       {claves:['typography','tipografia'],seccion:'configuracion'},
       {claves:['login signup','autenticacion'],seccion:'configuracion'},
       {claves:['404','page not found'],seccion:'dashboard'},
@@ -5175,7 +5172,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     return ['reservas','rutinas','clases'].includes(this.seccion);
   }
   get esSegcionAtencionSegundaria(): boolean {
-    return ['soporte','opiniones','comunicacion'].includes(this.seccion);
+    return ['opiniones','comunicacion'].includes(this.seccion);
   }
   get esSegcionGestionSegundaria(): boolean {
     return ['entrenador','planes','gastos','reportes','reporte-asistencias','usuarios','auditoria','configuracion','caja','ventas','historial-ventas','inventario','kardex','proveedores','compras','categorias','productos','nutricion','equipos','eventos','galeria','noticias','salarios','ingresos','facturas'].includes(this.seccion);
@@ -5197,6 +5194,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     if(id==='reservas') return 'clientes';
     if(id==='clases') return 'rutinas-gymdash';
     if(id==='usuarios') return 'clientes';
+    if(id==='soporte') return 'comunicacion';
     if(id==='reportes' || id==='reportes-legacy') return 'reportes-admin';
     if(id==='entrenador-admin' || id==='entrenador-legacy') return 'entrenador';
     if(id==='planes' || id==='planes-admin' || id==='planes-legacy') return 'membresias';
@@ -5213,14 +5211,14 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     if(['account-settings','my-profile'].includes(id)) return 'configuracion';
     if(id==='socios-hub') return 'clientes';
     if(id==='servicios') return 'rutinas-gymdash';
-    if(id==='atencion') return 'soporte';
+    if(id==='atencion') return 'comunicacion';
     if(id==='gestion') return 'caja';
     const validas=[
       'dashboard','ejercicios-gymdash','biblioteca-ejercicios','rutinas-gymdash','aplicaciones','calendario-admin','tareas-admin','tablas-admin','componentes-ui','clientes','membresias','planes','documentos-socio',
       'reservas','rutinas','progreso-fisico','nutricion','asistencias','reporte-asistencias','entrenador',
       'caja','ventas','historial-ventas','gastos','compras',
       'inventario','productos','categorias','proveedores','kardex','equipos',
-      'eventos','galeria','noticias','soporte','opiniones','comunicacion',
+      'eventos','galeria','noticias','opiniones','comunicacion',
       'ingresos','facturas','salarios','reportes-admin','auditoria','configuracion','mantenimiento-sistema','verificacion-efsrt'
     ];
     return validas.includes(id) ? id : 'dashboard';
@@ -5236,7 +5234,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     if(['inventario','productos','kardex','proveedores','categorias','equipos'].includes(s)) return 'inventario';
     if(['eventos','galeria','noticias'].includes(s)) return 'contenido';
     if(['salarios','ingresos','facturas'].includes(s)) return 'finanzas';
-    if(['soporte','opiniones','comunicacion'].includes(s)) return 'atencion';
+    if(['opiniones','comunicacion'].includes(s)) return 'atencion';
     if(['reportes','reportes-admin'].includes(s)) return 'reportes';
     if(['usuarios','auditoria','configuracion','mantenimiento-sistema'].includes(s)) return 'sistema';
     return 'herramientas';
@@ -5313,7 +5311,6 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
         ];
       case 'atencion':
         return [
-          {id:'soporte',nombre:'Consultas'},
           {id:'opiniones',nombre:'Comentarios'},
           {id:'comunicacion',nombre:'Notificaciones'}
         ];
@@ -5343,7 +5340,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       inventario:'inventario',
       contenido:'eventos',
       finanzas:'ingresos',
-      atencion:'soporte',
+      atencion:'comunicacion',
       reportes:'reportes-admin',
       sistema:'configuracion',
       herramientas:'tablas-admin'
@@ -5380,8 +5377,8 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
 
   abrirPrioridad(p:any):void{
     const tipo=String(p?.tipo||'').toLowerCase();
-    if(tipo==='rutinas'){ this.cambiarSegcion('soporte'); return; }
-    if(tipo==='soporte'){ this.cambiarSegcion('soporte'); return; }
+    if(tipo==='rutinas'){ this.cambiarSegcion('comunicacion'); return; }
+    if(tipo==='soporte'){ this.cambiarSegcion('comunicacion'); return; }
     if(tipo==='opiniones'){ this.cambiarSegcion('opiniones'); return; }
     if(tipo==='inventario'){ this.cambiarSegcion('inventario'); return; }
     if(tipo==='membresias'){ this.cambiarSegcion('membresias'); return; }
@@ -5550,7 +5547,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       {id:'pagos',nombre:'Pagos pendientes',cantidad:Number(d?.membresias?.pagos_pendientes||0),icono:'S/'},
       {id:'inventario',nombre:'Stock bajo',cantidad:Number(d?.inventario?.productos_stock_bajo||0),icono:'▣'},
       {id:'rutinas',nombre:'Rutinas pendientes',cantidad:Number(d?.alertas?.rutinas_pendientes||0),icono:'🏋'},
-      {id:'soporte',nombre:'Solicitudes de soporte',cantidad:Number(d?.alertas?.soporte_pendiente||0),icono:'✉'},
+      {id:'comunicacion',nombre:'Solicitudes pendientes',cantidad:Number(d?.alertas?.soporte_pendiente||0),icono:'✉'},
       {id:'opiniones',nombre:'Opiniones pendientes',cantidad:Number(d?.alertas?.opiniones_pendientes||0),icono:'★'}
     ].filter(aviso=>aviso.cantidad>0);
   }
@@ -5667,7 +5664,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     if(valor.includes('venta')||valor.includes('producto')) return 'ventas';
     if(valor.includes('rutina')) return 'rutinas';
     if(valor.includes('asistencia')) return 'asistencias';
-    if(valor.includes('soporte')||valor.includes('consulta')) return 'soporte';
+    if(valor.includes('soporte')||valor.includes('consulta')) return 'comunicacion';
     if(valor.includes('membresia')||valor.includes('membresía')) return 'membresias';
     return 'reportes-admin';
   }
@@ -6435,7 +6432,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       return;
     }
     if(Number(this.dashboard?.alertas?.rutinas_pendientes||0)>0){
-      this.cambiarSegcion('soporte');
+      this.cambiarSegcion('comunicacion');
       return;
     }
     if(Number(this.dashboard?.inventario?.productos_stock_bajo||0)>0){
@@ -6443,7 +6440,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       return;
     }
     if(Number(this.dashboard?.alertas?.soporte_pendiente||0)>0){
-      this.cambiarSegcion('soporte');
+      this.cambiarSegcion('comunicacion');
       return;
     }
     if(Number(this.dashboard?.alertas?.opiniones_pendientes||0)>0){
@@ -6980,7 +6977,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
         this.cargarSegcion('clases');
         break;
       case 'atencion':
-        this.cargarSegcion('soporte');
+        this.cargarSegcion('comunicacion');
         break;
       case 'gestion':
         this.cargarSegcion('caja');
@@ -7102,7 +7099,6 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
         this.cargarAuditoria();
         break;
       case 'comunicacion':
-      case 'soporte':
         break;
       case 'configuracion':
         this.cargarConfiguracion();
@@ -8712,7 +8708,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   moduloParaAuditoria(ruta:any):string {
     const a=this.areaAuditoria(ruta);
     const destinos:Record<string,string>={
-      'Ajustes':'configuracion','Historial':'configuracion','Consultas':'soporte',
+      'Ajustes':'configuracion','Historial':'configuracion','Consultas':'comunicacion',
       'Rutinas':'rutinas','Socios':'clientes','Clases y reservas':'reservas',
       'Productos':'productos','Movimientos':'kardex','Membresía y pagos':'membresias','Ventas y caja':'ventas'
     };
@@ -9146,7 +9142,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   abrirActividadPortal(a:any):void{
     const t=String(a?.tipo||'').toLowerCase();
     if(t==='rutina'){ this.atenderSolicitudRutina(a); return; }
-    if(t==='soporte'){ this.cambiarSegcion('soporte'); return; }
+    if(t==='soporte'){ this.cambiarSegcion('comunicacion'); return; }
     if(t==='reserva'){ this.cambiarSegcion('reservas'); return; }
     if(t==='pago'){ this.cambiarSegcion('membresias'); return; }
     if(t==='opinion'){ this.cambiarSegcion('opiniones'); return; }
@@ -9154,7 +9150,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
 
   irAlertasPendientes():void{
     if((this.dashboard?.alertas?.rutinas_pendientes ?? 0)>0 || (this.dashboard?.alertas?.soporte_pendiente ?? 0)>0){
-      this.cambiarSegcion('soporte');
+      this.cambiarSegcion('comunicacion');
       return;
     }
     if((this.dashboard?.alertas?.opiniones_pendientes ?? 0)>0){
