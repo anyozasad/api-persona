@@ -1009,4 +1009,30 @@ describe('Portal del cliente - sincronización real con MySQL', () => {
   });
 
 
+  it('abre cada boleta ilustrativa desde su icono sin generar pagos ni comprobantes reales', () => {
+    const filas=component.pagosVisualReferencia;
+    expect(component.boletaEjemploSeleccionada).toBeNull();
+
+    component.verBoletaReferencia(filas[0]);
+    expect(component.boletaEjemploSeleccionada?.referencia).toBe('#GF-84112');
+    expect(component.boletaEjemploSeleccionada?.total).toBe('$40.00');
+
+    component.verBoletaReferencia(filas[1]);
+    expect(component.boletaEjemploSeleccionada?.referencia).toBe('#GF-81608');
+
+    component.verBoletaReferencia(filas[2]);
+    expect(component.boletaEjemploSeleccionada?.referencia).toBe('#GF-79552');
+    expect(component.boletaEjemploSeleccionada?.total).toBe('$25.00');
+
+    component.verBoletaReferencia(filas[3]);
+    expect(component.boletaEjemploSeleccionada?.estado).toBe('Rechazado');
+    expect(component.ultimaBoleta).toBeNull();
+    expect(component.pagos).toEqual([]);
+
+    component.cerrarBoletaReferencia();
+    expect(component.boletaEjemploSeleccionada).toBeNull();
+    expect(api.comprobantePagoCliente).not.toHaveBeenCalled();
+  });
+
+
 });
