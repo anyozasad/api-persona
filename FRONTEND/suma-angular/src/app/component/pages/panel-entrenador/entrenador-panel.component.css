@@ -1959,3 +1959,99 @@ button:disabled{opacity:.55;cursor:not-allowed!important}
   .trainer-page .trainer-list-search-field{flex-basis:100%;}
   .trainer-page .trainer-list-search>.trainer-search-clear{width:100%;}
 }
+
+
+/* Horarios y cupos: tabla real de clases del entrenador, diseño negro/plomo. */
+.trainer-page .trainer-schedule-page .trainer-schedule-heading{align-items:flex-start;gap:16px;flex-wrap:wrap}
+.trainer-page .trainer-schedule-page .trainer-schedule-filters{
+  display:grid;grid-template-columns:minmax(240px,1fr) minmax(175px,225px) auto;
+  align-items:end;gap:12px;margin:20px 0;
+}
+.trainer-page .trainer-schedule-page .trainer-schedule-filters .trainer-search{
+  display:flex;flex-direction:column;gap:7px;margin:0;min-width:0;
+  color:#484d55;font-size:13px;font-weight:650;
+}
+.trainer-page .trainer-schedule-page .trainer-schedule-filters input,
+.trainer-page .trainer-schedule-page .trainer-schedule-filters select{
+  display:block;width:100%;height:44px;min-width:0;
+  padding:10px 12px;color:#262b33;background:#fff;border:1px solid #cbd0d8;
+  border-radius:3px;font:inherit;
+}
+.trainer-page .trainer-schedule-page .trainer-schedule-refresh{
+  height:44px;min-width:110px;border-radius:3px;
+}
+.trainer-page .trainer-schedule-page .trainer-schedule-scroll{
+  width:100%;overflow-x:auto;border:1px solid #dfe2e7;background:#fff;
+}
+.trainer-page .trainer-schedule-page .trainer-schedule-table{
+  width:100%;border-collapse:collapse;min-width:780px;text-align:left;
+}
+.trainer-page .trainer-schedule-page .trainer-schedule-table th{
+  padding:14px 14px;text-transform:uppercase;letter-spacing:.07em;
+  font-size:11px;color:#6b7280;background:#f5f6f8;border-bottom:1px solid #dde1e7;
+  white-space:nowrap;
+}
+.trainer-page .trainer-schedule-page .trainer-schedule-table td{
+  padding:16px 14px;color:#424854;border-bottom:1px solid #e8eaee;
+  vertical-align:middle;font-size:13px;
+}
+.trainer-page .trainer-schedule-page .trainer-schedule-table tr:last-child td{border-bottom:0}
+.trainer-page .trainer-schedule-page .trainer-schedule-table td strong{display:block;font-weight:700;color:#20252e}
+.trainer-page .trainer-schedule-page .trainer-schedule-table td small{
+  display:block;margin-top:4px;font-size:11px;line-height:1.4;color:#737985;
+}
+.trainer-page .trainer-schedule-page .trainer-schedule-occupancy{display:flex;align-items:center;gap:10px;min-width:135px}
+.trainer-page .trainer-schedule-page .trainer-schedule-track{
+  width:80px;max-width:100%;height:7px;flex:1;background:#e5e7eb;overflow:hidden;
+}
+.trainer-page .trainer-schedule-page .trainer-schedule-track>span{
+  display:block;height:100%;background:#555f6d;transition:width .2s ease;
+}
+.trainer-page .trainer-schedule-page .trainer-schedule-occupancy>span{
+  white-space:nowrap;font-variant-numeric:tabular-nums;font-size:12px;
+}
+.trainer-page .trainer-schedule-page .trainer-schedule-muted{color:#737985;font-size:12px}
+.trainer-page .trainer-schedule-page .trainer-schedule-status{
+  display:inline-flex;align-items:center;padding:6px 10px;font-size:12px;
+  font-weight:700;color:#343a43;background:#e9ecf0;
+}
+.trainer-page .trainer-schedule-page .trainer-schedule-status.is-full{background:#f4e4e4;color:#8a3434}
+.trainer-page .trainer-schedule-page .trainer-schedule-status.is-inactive{background:#ececec;color:#72747a}
+.trainer-page .trainer-schedule-page .trainer-schedule-action{
+  padding:9px 12px;min-height:36px;border-radius:3px;white-space:nowrap;
+}
+.trainer-page .trainer-schedule-page .trainer-schedule-message{
+  padding:15px 17px;margin-top:12px;border:1px solid #e1e4e8;background:#f7f8fa;
+  font-size:13px;color:#444b55;
+}
+.trainer-page .trainer-schedule-page .trainer-schedule-message p{margin:5px 0 12px}
+@media(max-width:850px){
+  .trainer-page .trainer-schedule-page .trainer-schedule-filters{
+    grid-template-columns:1fr 1fr;
+  }
+  .trainer-page .trainer-schedule-page .trainer-schedule-refresh{grid-column:1/-1}
+}
+@media(max-width:560px){
+  .trainer-page .trainer-schedule-page .trainer-schedule-filters{grid-template-columns:1fr}
+  .trainer-page .trainer-schedule-page .trainer-schedule-refresh{grid-column:auto;width:100%}
+  .trainer-page .trainer-schedule-page .trainer-schedule-scroll{overflow:visible;border:0}
+  .trainer-page .trainer-schedule-page .trainer-schedule-table{display:block;min-width:0}
+  .trainer-page .trainer-schedule-page .trainer-schedule-table thead{display:none}
+  .trainer-page .trainer-schedule-page .trainer-schedule-table tbody{display:grid;gap:12px}
+  .trainer-page .trainer-schedule-page .trainer-schedule-table tr{
+    display:block;border:1px solid #dfe2e7;background:#fff;padding:10px 14px;
+  }
+  .trainer-page .trainer-schedule-page .trainer-schedule-table td{
+    display:grid;grid-template-columns:95px minmax(0,1fr);gap:10px;
+    align-items:center;border-bottom:1px solid #eef0f2;padding:10px 0;
+  }
+  .trainer-page .trainer-schedule-page .trainer-schedule-table td:last-child{border:0}
+  .trainer-page .trainer-schedule-page .trainer-schedule-table td::before{
+    content:attr(data-label);font-size:11px;font-weight:750;color:#6b7280;
+  }
+  .trainer-page .trainer-schedule-page .trainer-schedule-occupancy{min-width:0}
+  .trainer-page .trainer-schedule-page .trainer-schedule-action{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  .trainer-page .trainer-schedule-page .trainer-schedule-track>span{transition:none}
+}
