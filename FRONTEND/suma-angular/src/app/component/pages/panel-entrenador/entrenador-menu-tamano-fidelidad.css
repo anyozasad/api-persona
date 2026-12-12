@@ -275,10 +275,10 @@
 #mallqui-gymdash-coach.gd-coach-schedule-mode .mg-coach-schedule-create {
   position:absolute!important; right:0!important; top:28px!important;
   display:inline-flex!important; justify-content:center!important; align-items:center!important;
-  gap:8px!important; min-height:44px!important; min-width:148px!important;
+  gap:8px!important; min-height:46px!important; min-width:147px!important;
   padding:11px 16px!important; margin:0!important;
-  color:#fff!important; background:#11934b!important; border:1px solid #11934b!important;
-  border-radius:4px!important; box-shadow:0 4px 12px rgba(14,114,66,.14)!important;
+  color:#fff!important; background:#0ba34e!important; border:1px solid #0ba34e!important;
+  border-radius:7px!important; box-shadow:0 5px 14px rgba(11,163,78,.18)!important;
   font:650 13px/1.35 Inter,"Segoe UI",Arial,sans-serif!important;
   white-space:nowrap!important;cursor:pointer!important;
 }
@@ -286,7 +286,7 @@
   font:500 20px/1 Arial,sans-serif!important;
 }
 #mallqui-gymdash-coach.gd-coach-schedule-mode .mg-coach-schedule-create:hover:not(:disabled) {
-  background:#0d783d!important; border-color:#0d783d!important;
+  background:#078943!important; border-color:#078943!important;
 }
 #mallqui-gymdash-coach.gd-coach-schedule-mode .mg-coach-schedule-create:disabled{
   opacity:.55!important;cursor:not-allowed!important;
