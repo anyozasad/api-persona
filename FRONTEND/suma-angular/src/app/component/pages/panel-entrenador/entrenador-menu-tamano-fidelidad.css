@@ -390,3 +390,16 @@
   }
   #mallqui-gymdash-coach .mg-coach-horario-row{grid-template-columns:1fr!important;}
 }
+
+
+/* Rutinas: mismo ancho fijo lateral de Horarios y cupos, sin desplazamiento */
+@media (min-width:981px) {
+  #mallqui-gymdash-coach#mallqui-gymdash-coach.gd-trainer-routine-mode:not(.menu-contraido) {
+    grid-template-columns:275px minmax(0,1fr)!important;
+  }
+  #mallqui-gymdash-coach#mallqui-gymdash-coach.gd-trainer-routine-mode:not(.menu-contraido) .trainer-sidebar {
+    width:275px!important;
+    min-width:275px!important;
+    max-width:275px!important;
+  }
+}
