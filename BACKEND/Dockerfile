@@ -26,6 +26,8 @@ RUN COMPOSER_ALLOW_SUPERUSER=1 composer dump-autoload --no-dev --optimize \
 COPY deploy/apache-render.conf /etc/apache2/sites-available/000-default.conf
 COPY deploy/start-render.sh /usr/local/bin/start-mallqui-gym
 RUN chmod 755 /usr/local/bin/start-mallqui-gym
+# Habilitar vídeos de ejercicios de hasta 50 MB (multipart HTTP).
+RUN printf 'upload_max_filesize=50M\\npost_max_size=55M\\nmax_file_uploads=10\\n' > /usr/local/etc/php/conf.d/mallqui-media.ini
 
 ENV APP_ENV=production \
     APP_DEBUG=false \
