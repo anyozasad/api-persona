@@ -2565,51 +2565,6 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
         </section>
       </ng-container>
 
-      <ng-container *ngIf="seccion==='usuarios'">
-        <section class="management-grid">
-          <article class="admin-form-card">
-            <div class="management-heading"><div><h2>{{usuarioEditandoId ? 'Editar usuario' : 'Nuevo usuario interno'}}</h2><p>{{usuarioEditandoId ? 'Modifica la cuenta y guarda los cambios.' : 'Crea cuentas para administración o entrenadores.'}}</p></div><span>♙</span></div>
-            <form (ngSubmit)="guardarUsuario()" autocomplete="off">
-              <div class="form-row"><label>Usuario<input [(ngModel)]="usuarioForm.nombre_usuario" name="usunombre" autocomplete="off" required></label><label>Rol<select [(ngModel)]="usuarioForm.rol" name="usurol"><option>Administrador</option><option>Entrenador</option><option>Cliente</option></select></label></div>
-              <div class="form-row"><label>Nombres<input [(ngModel)]="usuarioForm.nombres" name="usunombres" required></label><label>Apellidos<input [(ngModel)]="usuarioForm.apellidos" name="usuapellidos" required></label></div>
-              <div class="form-row"><label>DNI<input [(ngModel)]="usuarioForm.dni" name="usudni" required></label><label>Teléfono<input [(ngModel)]="usuarioForm.telefono" name="usutelefono"></label></div>
-              <label>Correo<input type="email" [(ngModel)]="usuarioForm.correo" name="usucorreo" required></label>
-              <label>{{usuarioEditandoId ? 'Nueva contraseña (opcional)' : 'Contraseña'}}<input type="password" minlength="8" [(ngModel)]="usuarioForm.contrasena" name="usuclave" autocomplete="new-password" [required]="!usuarioEditandoId"></label>
-              <label>Estado<select [(ngModel)]="usuarioForm.estado" name="usuestado"><option>Activo</option><option>Inactivo</option></select></label>
-              <div class="form-row">
-                <button class="admin-primary" type="submit">{{usuarioEditandoId ? 'Guardar cambios' : 'Crear usuario'}}</button>
-                <button *ngIf="usuarioEditandoId" class="admin-secondary" type="button" (click)="cancelarEdicionUsuario()">Cancelar</button>
-              </div>
-            </form>
-          </article>
-          <article class="admin-list-card wide-card">
-            <div class="management-heading"><div><h2>Usuarios</h2><p>{{usuarios.length}} cuentas registradas.</p></div></div>
-            
-            <div class="mg-membership-search mg-context-search" role="search" aria-label="Buscar usuarios registrados">
-              <label class="mg-membership-search-input" for="mg-buscar-usuarios">
-                <span aria-hidden="true">⌕</span>
-                <input id="mg-buscar-usuarios" type="search" [(ngModel)]="busquedasTablas['usuarios']"
-                  placeholder="Usuario, nombre, correo, rol o estado" aria-label="Buscar usuarios: Usuario, nombre, correo, rol o estado"
-                  autocomplete="off" spellcheck="false">
-              </label>
-              <button type="button" *ngIf="busquedasTablas['usuarios']" class="mg-membership-search-clear"
-                (click)="busquedasTablas['usuarios']=''" aria-label="Limpiar búsqueda de usuarios">Limpiar</button>
-              <span class="mg-membership-search-count" role="status" aria-live="polite">
-                {{usuariosBuscados.length}} de {{usuarios.length}} usuarios
-              </span>
-            </div>
-            <p class="mg-context-empty" *ngIf="usuarios.length && !usuariosBuscados.length">
-              No se encontraron usuarios con ese criterio.
-              <button type="button" (click)="busquedasTablas['usuarios']=''">Ver todos</button>
-            </p>
-            <div class="table-wrap"><table class="management-table"><thead><tr><th>ID</th><th>Usuario</th><th>Nombre</th><th>Correo</th><th>Rol</th><th>Estado</th><th>Acción</th></tr></thead><tbody>
-              <tr *ngFor="let u of usuariosBuscados"><td>{{u.id_usuario}}</td><td>{{u.nombre_usuario}}</td><td>{{u.nombres}} {{u.apellidos}}</td><td>{{u.correo}}</td><td>{{u.rol}}</td><td>{{u.estado}}</td><td><button class="table-action" type="button" (click)="editarUsuario(u)">Editar</button> <button *ngIf="u.estado==='Activo'" class="table-danger" type="button" (click)="desactivarUsuario(u.id_usuario)">Desactivar</button></td></tr>
-              <tr *ngIf="!usuarios.length"><td colspan="7">No hay usuarios registrados.</td></tr>
-            </tbody></table></div>
-          </article>
-        </section>
-      </ng-container>
-
       <ng-container *ngIf="seccion==='reportes-admin'">
         <!-- Vista de Estadísticas como Figma: solamente los indicadores y gráficos. -->
         <app-admin-estadisticas-figma
@@ -2945,9 +2900,6 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
                   <button type="button" class="config-secondary-button" (click)="cambiarContrasenaConfiguracion()">Actualizar contraseña</button>
                 </div>
               </details>
-              <div *ngIf="gdSeguridadCuentaAbierta" class="gd-config-invoice-links gd-security-links">
-                <button type="button" (click)="cambiarSegcion('usuarios')">Usuarios y permisos</button>
-              </div>
             </article>
 
             <article class="config-card" *ngIf="gdConfigTab==='avanzado'">
@@ -4214,7 +4166,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   modulosConVistaPropia = [
     'dashboard','aplicaciones','calendario-admin','tareas-admin','tablas-admin','componentes-ui','clientes','membresias','entrenador','asistencias','progreso-fisico','documentos-socio','mantenimiento-sistema',
     'rutinas','reservas','caja','ventas','historial-ventas','gastos','inventario','productos','kardex',
-    'proveedores','compras','categorias','reportes-admin','reporte-asistencias','usuarios',
+    'proveedores','compras','categorias','reportes-admin','reporte-asistencias',
     'configuracion','opiniones'
   ];
   /** Seis operaciones cotidianas y dos herramientas de administración a la vista.
@@ -4289,7 +4241,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       ayuda:'Consulta los reportes y gestiona usuarios y configuración.',
       opciones:[
         {id:'reportes-admin',nombre:'Reportes'},
-        {id:'usuarios',nombre:'Usuarios'},
+
         {id:'configuracion',nombre:'Ajustes'}
       ]}
   ];
@@ -4600,7 +4552,6 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     {id:'menu',titulo:'Administración',icono:'⚙',items:[
       {id:'reportes-admin',nombre:'Reportes generales'},
       {id:'reporte-asistencias',nombre:'Reporte de asistencia'},
-      {id:'usuarios',nombre:'Usuarios y permisos'},
       {id:'configuracion',nombre:'Ajustes'},
       {id:'mantenimiento-sistema',nombre:'Respaldo y mantenimiento'},
       {id:'verificacion-efsrt',nombre:'Verificación del sistema'}
@@ -4622,7 +4573,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     operations:['inventario','compras'],
     finance:['caja','gastos'],
     communication:['soporte','comunicacion'],
-    menu:['usuarios','configuracion'],
+    menu:['configuracion'],
     tools:['calendario-admin','tareas-admin']
   };
   masOpcionesMenu: Record<string,boolean> = {
@@ -4912,7 +4863,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     // no volver al resumen por defecto.
     // Mantener la ubicación después de F5 sin usar rutas ocultas ni guardar datos privados.
     const moduloEnUrl=this.route?.snapshot?.queryParamMap?.get('modulo');
-    if (['auditoria','pagos','pagos-admin','pagos-legacy','renovaciones','clases'].includes(String(moduloEnUrl || '')) && this.route?.snapshot?.routeConfig?.path === 'admin') {
+    if (['auditoria','pagos','pagos-admin','pagos-legacy','renovaciones','clases','usuarios'].includes(String(moduloEnUrl || '')) && this.route?.snapshot?.routeConfig?.path === 'admin') {
       void this.router.navigate([], {relativeTo:this.route, queryParams:{modulo:this.normalizarSegcion(String(moduloEnUrl))}, queryParamsHandling:'merge', replaceUrl:true});
     }
     if (moduloEnUrl === 'seguimiento' && this.route?.snapshot?.routeConfig?.path === 'admin') {
@@ -5048,7 +4999,8 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       {claves:['opinion','opiniones','comentario'],seccion:'opiniones'},
       {claves:['notificacion','notificaciones','comunicacion','avisos'],seccion:'comunicacion'},
       {claves:['reporte','reportes','indicadores'],seccion:'reportes'},
-      {claves:['usuario','usuarios','cuenta interna'],seccion:'usuarios'},
+      {claves:['usuario','usuarios'],seccion:'clientes'},
+      {claves:['cuenta interna'],seccion:'configuracion'},
       {claves:['auditoria','logs','registro actividad'],seccion:'configuracion'},
       {claves:['nutricion','dieta','alimentacion','plan alimentacion'],seccion:'nutricion'},
       {claves:['equipo','equipos','maquina','maquinas','mantenimiento'],seccion:'equipos'},
@@ -5085,8 +5037,8 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       {claves:['input mask','mascaras'],seccion:'configuracion'},
       {claves:['tags','etiquetas'],seccion:'configuracion'},
       {claves:['alerts','alertas'],seccion:'comunicacion'},
-      {claves:['avatars','avatares'],seccion:'usuarios'},
-      {claves:['badges','insignias'],seccion:'usuarios'},
+      {claves:['avatars','avatares'],seccion:'clientes'},
+      {claves:['badges','insignias'],seccion:'clientes'},
       {claves:['buttons','botones'],seccion:'configuracion'},
       {claves:['cards','tarjetas'],seccion:'dashboard'},
       {claves:['dropdown','desplegable'],seccion:'configuracion'},
@@ -5244,6 +5196,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     if(id==='renovaciones') return 'comunicacion';
     if(id==='reservas') return 'clientes';
     if(id==='clases') return 'rutinas-gymdash';
+    if(id==='usuarios') return 'clientes';
     if(id==='reportes' || id==='reportes-legacy') return 'reportes-admin';
     if(id==='entrenador-admin' || id==='entrenador-legacy') return 'entrenador';
     if(id==='planes' || id==='planes-admin' || id==='planes-legacy') return 'membresias';
@@ -5268,7 +5221,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       'caja','ventas','historial-ventas','gastos','compras',
       'inventario','productos','categorias','proveedores','kardex','equipos',
       'eventos','galeria','noticias','soporte','opiniones','comunicacion',
-      'ingresos','facturas','salarios','reportes-admin','usuarios','auditoria','configuracion','mantenimiento-sistema','verificacion-efsrt'
+      'ingresos','facturas','salarios','reportes-admin','auditoria','configuracion','mantenimiento-sistema','verificacion-efsrt'
     ];
     return validas.includes(id) ? id : 'dashboard';
   }
@@ -5371,7 +5324,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
         ];
       case 'sistema':
         return [
-          {id:'usuarios',nombre:'Usuarios'},
+
           {id:'configuracion',nombre:'Ajustes'},
           {id:'mantenimiento-sistema',nombre:'Mantenimiento'}
         ];
@@ -7141,9 +7094,6 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       case 'reportes':
       case 'reportes-admin':
         this.cargarReportes();
-        break;
-      case 'usuarios':
-        this.cargarUsuarios();
         break;
       case 'opiniones':
         this.cargarOpiniones();
