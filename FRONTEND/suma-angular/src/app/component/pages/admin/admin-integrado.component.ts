@@ -1617,117 +1617,58 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
           </nav>
         </section>
 
-        <section *ngIf="clienteFormularioAbierto && !!clienteEditandoId" class="client-editor-workspace" aria-label="Formulario de registro de socio">
-          <div class="client-editor-panel">
-            <header class="client-editor-head">
-              <div>
-                <span>{{clienteEditandoId ? 'EDITAR MIEMBRO' : 'NUEVO MIEMBRO'}}</span>
-                <h2>{{clienteEditandoId ? 'Editar datos del socio' : 'Registrar socio'}}</h2>
-                <p>{{clienteEditandoId ? 'Modifica la información y guarda los cambios.' : 'Completa los datos principales del nuevo miembro.'}}</p>
-              </div>
-              <button type="button" class="mg-back-to-members" (click)="cerrarFormularioCliente()" aria-label="Volver a la lista de socios">← Volver a socios</button>
+        <div *ngIf="clienteFormularioAbierto && !!clienteEditandoId" class="gu-modal-overlay"
+             (keydown.escape)="cerrarFormularioCliente()">
+          <form class="gu-modal" role="dialog" aria-modal="true" aria-labelledby="gu-edit-title"
+                autocomplete="off" (ngSubmit)="guardarCliente()" #clienteNgForm="ngForm">
+            <header class="gu-modal-heading">
+              <div><h2 id="gu-edit-title">Editar Usuario</h2><p>Modifica los datos del socio y guarda los cambios</p></div>
+              <button type="button" class="gu-close" (click)="cerrarFormularioCliente()" aria-label="Cerrar">×</button>
             </header>
-
-            <form #clienteNgForm="ngForm" class="client-editor-form" autocomplete="off" (ngSubmit)="guardarCliente()">
-              <p class="client-editor-help">Los campos obligatorios deben estar completos. El DNI debe tener 8 números y el correo debe ser válido.</p>
-              <section class="client-editor-section">
-                <div class="client-editor-section-title">
-                  <span>1</span>
-                  <div><b>Datos personales</b><small>Información principal del miembro</small></div>
-                </div>
-
-                <div class="client-editor-grid two">
-                  <label>DNI
-                    <input [(ngModel)]="clienteForm.dni" name="dni" required minlength="8" maxlength="8" inputmode="numeric" pattern="[0-9]{8}" autocomplete="off" placeholder="8 dígitos">
-                  </label>
-                  <label>Estado
-                    <select [(ngModel)]="clienteForm.estado" name="clienteEstado">
-                      <option>Activo</option>
-                      <option>Inactivo</option>
-                    </select>
-                  </label>
-                </div>
-
-                <div class="client-editor-grid two">
-                  <label>Nombres
-                    <input [(ngModel)]="clienteForm.nombres" name="nombres" required placeholder="Nombres">
-                  </label>
-                  <label>Apellidos
-                    <input [(ngModel)]="clienteForm.apellidos" name="apellidos" required placeholder="Apellidos">
-                  </label>
-                </div>
-              </section>
-
-              <section class="client-editor-section">
-                <div class="client-editor-section-title">
-                  <span>2</span>
-                  <div><b>Contacto</b><small>Datos para comunicación con el cliente</small></div>
-                </div>
-
-                <div class="client-editor-grid two">
-                  <label>Teléfono
-                    <input [(ngModel)]="clienteForm.telefono" name="telefono" placeholder="Ej. 999 999 999">
-                  </label>
-                  <label>Correo
-                    <input type="email" [(ngModel)]="clienteForm.correo" name="correo"
-                      [required]="!clienteEditandoId && clienteForm.crear_acceso"
-                      placeholder="Ingresa el correo" autocomplete="off">
-                  </label>
-                </div>
-
-                <label>Dirección
-                  <input [(ngModel)]="clienteForm.direccion" name="direccion" placeholder="Dirección del cliente">
-                </label>
-              </section>
-
-              <section *ngIf="!clienteEditandoId" class="client-editor-section access-section">
-                <div class="client-editor-section-title">
-                  <span>3</span>
-                  <div><b>Acceso al portal</b><small>Opcional: crea su cuenta de cliente ahora</small></div>
-                </div>
-
-                <label class="client-editor-switch">
-                  <input type="checkbox" [(ngModel)]="clienteForm.crear_acceso" name="crear_acceso">
-                  <span class="switch-ui"><i></i></span>
-                  <div>
-                    <b>Crear cuenta de acceso</b>
-                    <small>El cliente podrá iniciar sesión en su portal personal.</small>
-                  </div>
-                </label>
-                <p class="client-editor-help" *ngIf="clienteForm.crear_acceso">
-                  Usa un usuario y correo que no pertenezcan a otra cuenta. La contraseña temporal debe tener al menos 8 caracteres.
-                </p>
-
-                <div *ngIf="clienteForm.crear_acceso" class="client-editor-access-fields">
-                  <label>Usuario
-                    <input [(ngModel)]="clienteForm.nombre_usuario" name="cliente_usuario" required placeholder="Crear nombre de usuario" autocomplete="off">
-                  </label>
-                  <label>Contraseña temporal
-                    <input type="password" minlength="8" [(ngModel)]="clienteForm.contrasena" name="cliente_clave" autocomplete="new-password" required placeholder="Mínimo 8 caracteres">
-                  </label>
-                </div>
-              </section>
-
-              <div class="client-editor-error" *ngIf="clienteRegistroError" role="alert" aria-live="assertive">
-                <strong>No se pudo guardar el socio</strong>
-                <p>{{clienteRegistroError}}</p>
-                <small *ngIf="clienteRegistroFalloServidor">El error viene del servidor, no de los datos escritos. No vuelvas a enviar el formulario hasta revisar el diagnóstico de Laravel.</small>
-                <small *ngIf="!clienteRegistroFalloServidor">Corrige el dato indicado y vuelve a registrar. El formulario mantiene la información escrita.</small>
-              </div>
-              <div class="client-editor-validation-note" *ngIf="clienteNgForm.invalid && validacionesPendientesCliente.length" role="status" aria-live="polite">
-                <strong>Para habilitar «{{clienteEditandoId ? 'Guardar cambios' : 'Registrar socio'}}», revisa:</strong>
-                <ul><li *ngFor="let pendiente of validacionesPendientesCliente">{{pendiente}}</li></ul>
-              </div>
-              <footer class="client-editor-footer">
-                <button type="button" class="cancel" (click)="cerrarFormularioCliente()">Cancelar</button>
-                <button type="submit" class="save" [disabled]="clienteNgForm.invalid || guardandoCliente">
-                  <span>{{guardandoCliente ? 'Guardando...' : (clienteEditandoId ? 'Guardar cambios' : 'Registrar socio')}}</span>
-                  <b>{{guardandoCliente ? '•••' : '→'}}</b>
-                </button>
-              </footer>
-            </form>
-          </div>
-        </section>
+            <div class="gu-modal-content">
+              <label class="gu-field">Nombres
+                <input name="editNombres" [(ngModel)]="clienteForm.nombres" required maxlength="100"
+                       placeholder="Nombres del socio">
+              </label>
+              <label class="gu-field">Apellidos
+                <input name="editApellidos" [(ngModel)]="clienteForm.apellidos" required maxlength="100"
+                       placeholder="Apellidos del socio">
+              </label>
+              <label class="gu-field">DNI
+                <input name="editDni" [(ngModel)]="clienteForm.dni" required minlength="8" maxlength="8"
+                       inputmode="numeric" pattern="[0-9]{8}" placeholder="8 dígitos">
+              </label>
+              <label class="gu-field">Email
+                <input name="editCorreo" type="email" [(ngModel)]="clienteForm.correo" maxlength="150"
+                       placeholder="correo@ejemplo.com">
+              </label>
+              <label class="gu-field">Teléfono
+                <input name="editTelefono" [(ngModel)]="clienteForm.telefono" maxlength="25"
+                       inputmode="tel" placeholder="Ej: 999 123 456">
+              </label>
+              <label class="gu-field">Dirección
+                <input name="editDireccion" [(ngModel)]="clienteForm.direccion"
+                       placeholder="Dirección del socio">
+              </label>
+              <label class="gu-field">Estado
+                <select name="editEstado" [(ngModel)]="clienteForm.estado">
+                  <option>Activo</option>
+                  <option>Inactivo</option>
+                </select>
+              </label>
+              <div *ngIf="clienteRegistroError" class="gu-error" role="alert">{{clienteRegistroError}}</div>
+              <p class="gu-help" *ngIf="clienteNgForm.invalid">
+                Completa los campos obligatorios. El DNI debe tener 8 números y el correo debe ser válido.
+              </p>
+            </div>
+            <footer class="gu-modal-footer">
+              <button type="submit" class="gu-create" [disabled]="clienteNgForm.invalid || guardandoCliente">
+                {{guardandoCliente ? 'Guardando...' : 'Guardar cambios'}}
+              </button>
+              <button type="button" class="gu-cancel" (click)="cerrarFormularioCliente()">Cancelar</button>
+            </footer>
+          </form>
+        </div>
 
         <div *ngIf="clienteFormularioAbierto && !clienteEditandoId" class="gu-modal-overlay"
              (keydown.escape)="cerrarFormularioCliente()">
