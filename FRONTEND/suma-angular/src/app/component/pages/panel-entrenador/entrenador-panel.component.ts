@@ -314,6 +314,16 @@ export class EntrenadorPanelComponent implements OnInit {
     if(!id || !this.clientes.some(x=>Number(x?.id_cliente)===id)) return 0;
     return this.rutinas.filter(r=>Number(r?.id_cliente)===id).length;
   }
+  /** El objetivo sustituye la columna «Carrera» de la plantilla universitaria.
+   * Mostrar únicamente el objetivo real registrado para este entrenador. */
+  objetivoEstudiante(c: any): string {
+    const id=Number(c?.id_cliente||0);
+    if(!id || !this.clientes.some(x=>Number(x?.id_cliente)===id)) return 'Sin objetivo registrado';
+    const objetivos=this.rutinas
+      .filter(r=>Number(r?.id_cliente)===id && Boolean(String(r?.objetivo||'').trim()))
+      .sort((a,b)=>Number(b?.id_rutina||0)-Number(a?.id_rutina||0));
+    return String(objetivos[0]?.objetivo||'Sin objetivo registrado');
+  }
 
   /** Gestionar desde Mis estudiantes: abrir una rutina propia antes de crear otra. */
   gestionarRutinaEstudiante(c: any): void {

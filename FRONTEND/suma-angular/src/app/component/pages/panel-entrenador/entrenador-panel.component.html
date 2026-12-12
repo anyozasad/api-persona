@@ -1,6 +1,7 @@
 <div id="mallqui-gymdash-coach" class="trainer-page"
   [class.menu-contraido]="menuContraido"
   [class.gd-trainer-routine-mode]="seccion==='rutinas'"
+  [class.gd-trainer-students-view]="seccion==='clientes'"
   [class.gd-trainer-primary]="['resumen','clientes','ejercicios','rutinas','estadisticas','notificaciones','configuracion'].includes(seccion)">
   <aside class="trainer-sidebar" aria-label="Navegación del entrenador">
     <div class="trainer-sidebar-head">
@@ -186,34 +187,39 @@
 
       </section>
 
-      <section *ngIf="seccion==='clientes'" class="trainer-card trainer-section trainer-members-page gd-trainer-members gd-students-table-mode">
-        <div class="gd-students-intro">
-          <span>ESTUDIANTES ASIGNADOS</span>
-          <p>Consulta únicamente los estudiantes a tu cargo y gestiona sus rutinas.</p>
-        </div>
-        <div class="gd-trainer-members-toolbar gd-students-table-toolbar" role="search" aria-label="Buscar estudiantes asignados">
-          <label class="gd-trainer-members-search gd-students-search">
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>
-            </svg>
-            <input type="search" [(ngModel)]="filtroClientes" placeholder="Buscar estudiante..."
-              aria-label="Buscar estudiantes por nombre o DNI">
-          </label>
-          <span class="gd-students-restricted" title="Solo puedes consultar estudiantes asignados a tu perfil">
-            <span aria-hidden="true">◈</span> Solo asignados
-          </span>
-          <button type="button" class="gd-trainer-members-action"
+      <section *ngIf="seccion==='clientes'" class="gd-students-screen">
+        <div class="gd-students-page-heading">
+          <div class="gd-students-intro">
+            <span>ESTUDIANTES ASIGNADOS</span>
+            <h2>Mis estudiantes</h2>
+            <p>Consulta los estudiantes y gestiona sus rutinas de entrenamiento.</p>
+          </div>
+          <button type="button" class="gd-trainer-members-action gd-students-top-action"
             [disabled]="gestionRutinasBloqueada"
-            (click)="abrirRutinasEnBlanco()" title="Crear una rutina para un estudiante asignado">
+            (click)="abrirRutinasEnBlanco()" title="Crear una rutina para un estudiante">
             <span aria-hidden="true">+</span> Nueva rutina
           </button>
         </div>
+        <div class="trainer-card trainer-section trainer-members-page gd-trainer-members gd-students-table-mode">
+          <div class="gd-trainer-members-toolbar gd-students-table-toolbar" role="search" aria-label="Buscar estudiantes asignados">
+            <label class="gd-trainer-members-search gd-students-search">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>
+              </svg>
+              <input type="search" [(ngModel)]="filtroClientes" placeholder="Buscar estudiante..."
+                aria-label="Buscar estudiantes por nombre o DNI">
+            </label>
+            <span class="gd-students-restricted" title="Acceso limitado a la información autorizada del entrenador">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.2 8.5-8 11-4.8-2.5-8-6-8-11V5l8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+              Acceso restringido
+            </span>
+          </div>
         <div class="gd-students-table-scroll" *ngIf="clientesFiltrados.length && !erroresModulos.includes('clientes')">
           <table class="gd-students-table" aria-label="Listado de estudiantes asignados al entrenador">
             <thead>
               <tr>
                 <th scope="col">Estudiante</th>
-                <th scope="col">Contacto</th>
+                <th scope="col">Objetivo</th>
                 <th scope="col">Rutinas</th>
                 <th scope="col">Estado</th>
                 <th scope="col"><span class="gd-sr-only">Acciones</span></th>
@@ -224,19 +230,20 @@
                 <td data-label="Estudiante">
                   <div class="gd-student-person">
                     <span class="gd-student-avatar" aria-hidden="true">{{inicialesSocio(c)}}</span>
-                    <div><strong>{{nombre(c)}}</strong><small>Estudiante asignado</small></div>
+                    <div><strong>{{nombre(c)}}</strong></div>
                   </div>
                 </td>
-                <td data-label="Contacto">
-                  <span class="gd-student-contact">{{c.correo || 'Sin correo registrado'}}</span>
+                <td data-label="Objetivo">
+                  <span class="gd-student-contact">{{objetivoEstudiante(c)}}</span>
                 </td>
                 <td data-label="Rutinas">
                   <span class="gd-student-count">{{contarRutinasEstudiante(c)}} {{contarRutinasEstudiante(c)===1 ? 'rutina' : 'rutinas'}}</span>
                 </td>
                 <td data-label="Estado">
                   <div class="gd-student-statuses">
-                    <span class="gd-student-status" [class.is-inactive]="c.estado && c.estado!=='Activo'">
-                      {{c.estado || 'Sin estado'}}
+                    <span class="gd-student-status" [class.is-inactive]="c.estado && c.estado!=='Activo'"
+                      [class.is-assigned]="contarRutinasEstudiante(c)>0">
+                      {{contarRutinasEstudiante(c)>0 ? 'Asignado' : (c.estado || 'Disponible')}}
                     </span>
                     <span *ngIf="c.solicitud_rutina" class="gd-student-request">Solicitud pendiente</span>
                   </div>
@@ -263,10 +270,7 @@
           <p>Actualiza la información para comprobar los datos de tu cuenta.</p>
           <button type="button" (click)="cargar()">Actualizar datos</button>
         </div>
-        <footer class="gd-trainer-members-footer">
-          <span>Mostrando {{clientesFiltrados.length}} de {{clientes.length}} estudiantes asignados</span>
-          <span>{{solicitudesRutinaPendientes}} solicitudes pendientes</span>
-        </footer>
+        </div>
       </section>
 
       <section *ngIf="seccion==='ejercicios'" class="gd-coach-special gd-coach-exercises" aria-label="Biblioteca de ejercicios asignados">
