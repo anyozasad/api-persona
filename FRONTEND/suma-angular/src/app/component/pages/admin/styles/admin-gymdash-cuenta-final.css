@@ -792,3 +792,101 @@
     gap:12px!important;
   }
 }
+
+
+/* Iconos por fila como en la referencia de Figma; no cambia la estructura del dashboard. */
+#mallqui-gymdash-reference .gd-membership-actions-cell {
+  white-space:nowrap;
+}
+#mallqui-gymdash-reference .gd-membership-actions{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:7px!important;
+  white-space:nowrap!important;
+}
+#mallqui-gymdash-reference .gd-membership-icon-action{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:34px!important;
+  height:34px!important;
+  min-width:34px!important;
+  padding:7px!important;
+  background:#fff!important;
+  color:#5a6877!important;
+  border:1px solid #e1e5ea!important;
+  border-radius:5px!important;
+  box-shadow:none!important;
+  cursor:pointer!important;
+}
+#mallqui-gymdash-reference .gd-membership-icon-action svg {
+  display:block!important;
+  width:17px!important;
+  height:17px!important;
+}
+#mallqui-gymdash-reference .gd-membership-icon-action:hover:not(:disabled){
+  background:#f5f7f8!important;
+  border-color:#aab6c0!important;
+  color:#283747!important;
+}
+#mallqui-gymdash-reference .gd-membership-remove-action:hover:not(:disabled){
+  background:#fff2f2!important;
+  border-color:#e3b8bf!important;
+  color:#a74450!important;
+}
+#mallqui-gymdash-reference .gd-membership-icon-action:disabled{
+  opacity:.3!important;
+  cursor:not-allowed!important;
+}
+#mallqui-gymdash-reference .gd-membership-icon-action:focus-visible{
+  outline:2px solid #8da2b6!important;
+  outline-offset:2px!important;
+}
+#mallqui-gymdash-reference .gd-membership-edit-modal,
+#mallqui-gymdash-reference .gd-membership-cancel-modal {
+  width:min(100%,490px)!important;
+}
+#mallqui-gymdash-reference .gd-membership-edit-form {
+  display:grid!important;
+  gap:18px!important;
+}
+#mallqui-gymdash-reference .gd-membership-edit-hint {
+  font-size:12px!important;
+  color:#647184!important;
+  line-height:1.55!important;
+  margin:0!important;
+}
+#mallqui-gymdash-reference .gd-membership-cancel-warning {
+  font-size:12px!important;
+  line-height:1.6!important;
+  background:#fff4f4!important;
+  border:1px solid #edcccf!important;
+  padding:13px!important;
+  border-radius:4px!important;
+  color:#8c424c!important;
+}
+#mallqui-gymdash-reference .gd-membership-confirm-cancel {
+  background:#ad344b!important;
+  border:1px solid #ad344b!important;
+  color:#fff!important;
+  min-height:42px!important;
+  padding:10px 14px!important;
+  border-radius:4px!important;
+  font:700 12px/1.4 Inter,"Segoe UI",Arial,sans-serif!important;
+  cursor:pointer!important;
+}
+#mallqui-gymdash-reference .gd-membership-confirm-cancel:disabled {
+  opacity:.55!important;
+  cursor:not-allowed!important;
+}
+@media(max-width:740px){
+  #mallqui-gymdash-reference .gd-membership-actions{
+    gap:4px!important;
+  }
+  #mallqui-gymdash-reference .gd-membership-icon-action{
+    width:33px!important;
+    min-width:33px!important;
+    height:33px!important;
+  }
+}
