@@ -2918,9 +2918,23 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
           <p class="config-maintenance-result" *ngIf="reparacionMysqlMensaje" role="status">{{reparacionMysqlMensaje}}</p>
           <p class="config-maintenance-error" *ngIf="reparacionMysqlError" role="alert">{{reparacionMysqlError}}</p>
 
-          <div class="config-fetch-status" *ngIf="configCargando">
-            Consultando la configuración del gimnasio desde MySQL...
-          </div>
+          <section *ngIf="configCargando" class="gd-config-loading" role="status"
+                   aria-live="polite" aria-label="Cargando datos de configuración">
+            <div class="gd-config-loading-card" aria-hidden="true">
+              <span class="gd-config-loading-title"></span>
+              <div class="gd-config-loading-grid">
+                <span></span><span></span><span class="gd-config-loading-wide"></span>
+                <span></span><span></span><span class="gd-config-loading-wide"></span>
+              </div>
+            </div>
+            <div class="gd-config-loading-card" aria-hidden="true">
+              <span class="gd-config-loading-title"></span>
+              <div class="gd-config-loading-grid">
+                <span></span><span></span><span class="gd-config-loading-wide"></span>
+              </div>
+            </div>
+            <p class="gd-config-loading-label">Cargando la configuración del gimnasio…</p>
+          </section>
           <div class="config-fetch-status warning" *ngIf="!configCargando && !configDisponible" role="alert">
             <strong>No se pudo conectar con la configuración de MySQL</strong>
             <span>{{configError || 'El servidor todavía no entregó datos confirmados.'}}</span>

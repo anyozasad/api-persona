@@ -967,3 +967,45 @@
    height:88px!important;min-height:88px!important;flex-basis:88px!important;
  }
 }
+
+
+/* Estado de carga de Configuración. Las tarjetas no muestran datos ficticios:
+   se sustituyen automáticamente por campos reales al responder la API. */
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-config-loading{
+  box-sizing:border-box!important;display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  align-items:start!important;gap:20px!important;width:100%!important;
+  margin:20px 0 0!important;padding:0!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-config-loading-card{
+  box-sizing:border-box!important;min-width:0!important;
+  padding:24px!important;border:1px solid #e6e9ed!important;
+  border-radius:11px!important;background:#fff!important;
+  box-shadow:0 2px 9px rgba(17,24,39,.035)!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-config-loading-title{
+  display:block!important;height:22px!important;width:48%!important;max-width:265px!important;
+  margin:0 0 23px!important;border-radius:5px!important;background:#e9edf2!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-config-loading-grid{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:17px!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-config-loading-grid>span{
+  height:40px!important;min-height:40px!important;
+  border-radius:5px!important;background:#f0f2f5!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-config-loading-grid>.gd-config-loading-wide{
+  grid-column:1/-1!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-config-loading-label{
+  grid-column:1/-1!important;color:#606c7a!important;font-size:13px!important;
+  line-height:1.4!important;margin:0!important;
+}
+@media(max-width:900px){
+ #mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-config-loading{grid-template-columns:1fr!important;}
+}
+@media(max-width:450px){
+ #mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-config-loading-grid{grid-template-columns:1fr!important;}
+ #mallqui-gymdash-reference#mallqui-gymdash-reference .gd-figma-config .gd-config-loading-grid>.gd-config-loading-wide{grid-column:auto!important;}
+}
