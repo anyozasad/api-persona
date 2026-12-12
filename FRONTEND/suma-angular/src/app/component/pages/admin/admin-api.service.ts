@@ -90,6 +90,12 @@ export class AdminApiService {
     return this.http.put(`/api/detalle-rutinas/${id}`, datos);
   }
   eliminarDetalleRutina(id: number): Observable<any> { return this.http.delete(`/api/detalle-rutinas/${id}`); }
+  subirMediaEjercicio(tipo: 'video'|'imagen', archivo: File): Observable<{tipo:string;url:string;mensaje:string}> {
+    const form = new FormData();
+    form.append('tipo', tipo);
+    form.append('archivo', archivo);
+    return this.http.post<{tipo:string;url:string;mensaje:string}>('/api/detalle-rutinas/media', form);
+  }
 
   // =========================================================
   // ASISTENCIAS
