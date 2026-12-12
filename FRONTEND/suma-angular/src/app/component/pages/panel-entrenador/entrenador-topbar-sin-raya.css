@@ -1,0 +1,10 @@
+/* Elimina únicamente la raya dorada ornamental debajo del encabezado del Entrenador.
+   Mantiene el borde gris fino, la navegación y todos los módulos intactos. */
+#mallqui-gymdash-coach#mallqui-gymdash-coach .trainer-content .trainer-topbar::after{
+  content:none!important;
+  display:none!important;
+  width:0!important;
+  height:0!important;
+  background:none!important;
+  border:0!important;
+}
