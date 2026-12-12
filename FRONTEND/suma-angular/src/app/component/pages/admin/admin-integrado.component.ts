@@ -1567,7 +1567,6 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
                   (click)="clienteMenuAbiertoId=clienteMenuAbiertoId===c.id_cliente?null:c.id_cliente">⋯</button>
                 <div class="gu-popover" *ngIf="clienteMenuAbiertoId===c.id_cliente"
                      (keydown.escape)="clienteMenuAbiertoId=null">
-                  <button type="button" (click)="clienteMenuAbiertoId=null;abrirFichaCliente(c.id_cliente)">Ver ficha</button>
                   <button type="button" (click)="clienteMenuAbiertoId=null;editarCliente(c)">Editar usuario</button>
                   <button type="button" (click)="clienteMenuAbiertoId=null;abrirMembresiaDeSocio(c)">Gestionar membresía</button>
                   <button type="button" *ngIf="c.estado==='Activo'"
@@ -4720,7 +4719,6 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   readonly explicacionBotonesAdmin: Record<string, Array<{nombre:string;descripcion:string}>> = {
     clientes: [
       {nombre:'Agregar Socio', descripcion:'Abre el formulario para registrar a una persona.'},
-      {nombre:'Ver ficha', descripcion:'Abre la información y el historial del socio.'},
       {nombre:'Editar', descripcion:'Permite modificar los datos del socio seleccionado.'},
       {nombre:'Desactivar', descripcion:'Cambia el estado del socio. No es lo mismo que eliminar su historial.'}
     ],
