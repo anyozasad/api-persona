@@ -13,7 +13,7 @@ class DetalleRutina extends Model
 
     protected $fillable = [
         'id_rutina', 'ejercicio', 'series', 'repeticiones', 'peso_recomendado',
-        'descanso_segundos', 'observaciones', 'zona', 'equipo',
+        'descanso_segundos', 'observaciones', 'dia_entrenamiento', 'zona', 'equipo',
         'descripcion', 'categoria', 'dificultad', 'grupos_musculares',
         'duracion_min', 'video_url', 'imagen_url'
     ];
