@@ -2299,9 +2299,9 @@ describe('AdminIntegradoComponent - pruebas funcionales del dashboard', () => {
 
 
   it('muestra Membresías en el menú anterior de Ejercicios sin cambiar rutas de las rutinas', () => {
-    const item=component.gdMenuPrincipal.find(x=>x.destino==='ejercicios-gymdash');
+    const item=component.gdMenuPrincipal.find(x=>x.destino==='membresias');
     expect(item?.nombre).toBe('Membresías');
-    component.seccion='ejercicios-gymdash';
+    component.seccion='membresias';
     expect(component.tituloActual).toBe('Membresías');
     const rutina={id_rutina:12,nombre_rutina:'Fuerza',estado:'Activo',detalles:[]};
     component.rutinas=[rutina];
@@ -2329,6 +2329,26 @@ describe('AdminIntegradoComponent - pruebas funcionales del dashboard', () => {
     component.gdMembresiasBusqueda='ana@example.com';
     expect(component.gdMembresiasFiltradas.length).toBe(1);
     expect(component.gdMembresiasFiltradas[0].cliente.id_cliente).toBe(11);
+  });
+
+
+  it('abre el registro de membresía solo desde el botón, sin restaurar la pantalla anterior', () => {
+    component.gdMembresiaFormularioAbierto=false;
+    component.gdAbrirRegistrarMembresia();
+    expect(component.gdMembresiaFormularioAbierto).toBeTrue();
+    expect(component.pasoMembresia).toBe(1);
+    component.gdCerrarRegistrarMembresia();
+    expect(component.gdMembresiaFormularioAbierto).toBeFalse();
+  });
+
+  it('consulta el detalle del socio en una ventana sin hacer cobros', () => {
+    const registro={cliente:{id_cliente:45,nombres:'Ana',apellidos:'Díaz'},
+      membresia:{fecha_inicio:'2026-11-01',fecha_fin:'2026-12-01'},
+      estado:'Vencida'};
+    component.gdVerDetalleMembresia(registro);
+    expect(component.gdDetalleMembresia?.cliente.id_cliente).toBe(45);
+    expect(component.gdMembresiaFormularioAbierto).toBeFalse();
+    expect(api.contratarMembresia).not.toHaveBeenCalled();
   });
 
 
