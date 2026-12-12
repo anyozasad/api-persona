@@ -207,3 +207,27 @@
   border-radius:2px;padding:8px 12px;cursor:pointer
 }
 @media(max-width:650px){.member-page .mg-pay-reference-top-actions{width:100%}}
+
+
+/* El pago real aparece únicamente al pulsar «Pagar membresía».
+   Se retiró la antigua página de planes y precios y se conserva el tema Wix. */
+.member-page.wix-reference-interior .mg-pay-compact-checkout{
+  display:block!important;margin:0!important;scroll-margin-top:110px;
+}
+.member-page.wix-reference-interior .mg-pay-compact-checkout .membership-checkout-card{
+  padding:clamp(16px,2.3vw,27px)!important;
+}
+.member-page.wix-reference-interior .mg-pay-compact-checkout .card-title-block{
+  position:relative;padding-right:72px;min-height:58px
+}
+.member-page.wix-reference-interior .mg-pay-compact-close{
+  position:absolute;right:0;top:0;background:#27333b;color:#f4f5f6;
+  border:1px solid #515d65;border-radius:2px;padding:9px 12px;
+  font:inherit;font-size:12px;cursor:pointer
+}
+.member-page.wix-reference-interior .mg-pay-compact-checkout .membership-payment-form{
+  margin-top:13px;
+}
+.member-page.wix-reference-interior .mg-pay-compact-checkout .membership-payment-form select[name="id_membresia"]{
+  width:100%;min-height:45px;border-radius:2px;
+}
