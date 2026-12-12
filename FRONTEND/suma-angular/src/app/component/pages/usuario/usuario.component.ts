@@ -1852,14 +1852,14 @@ import {
               (click)="pestanaMembresia='suscripciones'">Mis suscripciones</button>
             <button type="button" role="tab" [attr.aria-selected]="pestanaMembresia==='planes'" [class.active]="pestanaMembresia==='planes'"
               (click)="pestanaMembresia='planes'">Planes y precios</button>
-            <button type="button" role="tab" [attr.aria-selected]="pestanaMembresia==='pagos'" [class.active]="pestanaMembresia==='pagos'"
+            <button type="button" role="tab" [attr.aria-selected]="false"
               (click)="pestanaMembresia='pagos'">Mis pagos y boletas</button>
           </nav>
           <div *ngIf="pestanaMembresia!=='pagos'" class="member-module-hero hero-photo hero-photo-pagos">
             <div>
-              <span>{{pestanaMembresia==='pagos' ? 'FACTURACIÓN' : 'MEMBRESÍA'}}</span>
-              <h1>{{pestanaMembresia==='suscripciones' ? 'Mis suscripciones' : (pestanaMembresia==='planes' ? 'Planes y precios' : 'Mis pagos')}}</h1>
-              <p>{{pestanaMembresia==='suscripciones' ? 'Consulta los detalles y la vigencia de tu membresía.' : (pestanaMembresia==='planes' ? 'Elige tu mensualidad. Revisa el precio y registra el pago para verificación.' : 'Revisa los movimientos guardados en tu cuenta y descarga tus comprobantes confirmados.')}}</p>
+              <span>MEMBRESÍA</span>
+              <h1>{{pestanaMembresia==='suscripciones' ? 'Mis suscripciones' : 'Planes y precios'}}</h1>
+              <p>{{pestanaMembresia==='suscripciones' ? 'Consulta los detalles y la vigencia de tu membresía.' : 'Elige tu mensualidad. Revisa el precio y registra el pago para verificación.'}}</p>
             </div>
             <button type="button" class="module-refresh-btn" (click)="sincronizarDatosCliente()" [disabled]="actualizandoModulo">
               {{actualizandoModulo ? 'Actualizando...' : '↻ Actualizar'}}
@@ -2392,8 +2392,8 @@ import {
           <summary>
             <span class="member-tools-summary-icon" aria-hidden="true">+</span>
             <span>
-              <b>{{moduloActivo==='pagos' ? 'Filtros y exportación de pagos' : (moduloActivo==='perfil' ? 'Copiar o descargar mis datos' : (moduloActivo==='reservas' ? 'Buscar y exportar reservas' : 'Filtrar y exportar visitas'))}}</b>
-              <small>{{moduloActivo==='pagos' ? 'Consulta o descarga tus movimientos cuando lo necesites' : (moduloActivo==='perfil' ? 'Elige cómo compartir tu información personal' : (moduloActivo==='reservas' ? 'Solo si necesitas localizar una clase o descargar registros' : 'Consulta fechas y descarga tu historial registrado'))}}</small>
+              <b>{{moduloActivo==='perfil' ? 'Copiar o descargar mis datos' : (moduloActivo==='reservas' ? 'Buscar y exportar reservas' : 'Filtrar y exportar visitas')}}</b>
+              <small>{{moduloActivo==='perfil' ? 'Elige cómo compartir tu información personal' : (moduloActivo==='reservas' ? 'Solo si necesitas localizar una clase o descargar registros' : 'Consulta fechas y descarga tu historial registrado')}}</small>
             </span>
             <span class="member-tools-summary-action">
               <span class="mg-tools-closed">Ver opciones</span>
