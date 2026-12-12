@@ -5,6 +5,8 @@
 .mg-physical-data .mg-physical-heading span{color:#ff7188;font-size:12px;font-weight:900;letter-spacing:1px}
 .mg-physical-data .mg-physical-heading h2{margin:4px 0 0;color:#fff;font-size:22px}
 .mg-physical-data .mg-physical-privacy{font-size:12px;line-height:1.5;color:#aab4ba;margin:0}
+.mg-physical-data .mg-physical-reference-hint{margin:0;color:#aeb9bf;font-size:12px;line-height:1.5;font-style:italic}
+
 .mg-physical-data .mg-physical-button{min-height:39px;padding:8px 15px;border:1px solid #f0445e;border-radius:0;background:#f0445e;color:#fff;font:inherit;font-size:12px;font-weight:900;cursor:pointer;box-shadow:none}
 .mg-physical-data .mg-physical-button:disabled{opacity:.5;cursor:not-allowed}
 .mg-physical-data .mg-physical-button.secondary{background:#11171b;border-color:#475057;color:#e6e9eb}
