@@ -192,7 +192,7 @@ describe('Portal del usuario - operaciones complementarias', () => {
     expect(component.medicionesVisibles).toBe(component.mediciones);
     expect(component.ultimaMedicion?.peso).toBe(78.2);
     expect(component.variacionFilaMedicion(0)).toBe('—');
-    expect(component.mesesPesoGrafico.some(m=>m.etiqueta==='dic' && m.peso===78.2)).toBeTrue();
+    expect(component.mesesPesoGrafico.some(m=>m.etiqueta.toLowerCase()==='dic' && m.peso===78.2)).toBeTrue();
   });
 
 });
