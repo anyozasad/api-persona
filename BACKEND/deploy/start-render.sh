@@ -33,6 +33,9 @@ if [ -n "${DB_HOST:-}" ] && [ -n "${DB_USERNAME:-}" ] && [ -n "${DB_PASSWORD:-}"
     # Añadir columnas opcionales sin reemplazar ni borrar rutinas antiguas.
     php artisan migrate --path=database/migrations/2026_12_11_213900_add_presentacion_rutinas_gymdash.php --force --no-interaction \
         || echo "[Mallqui Gym] Los nuevos metadatos de rutinas no se pudieron migrar." >&2
+    # Completar metadatos opcionales de ejercicios sin tocar rutinas previas.
+    php artisan migrate --path=database/migrations/2026_12_11_230500_add_media_fields_detalle_rutina.php --force --no-interaction \
+        || echo "[Mallqui Gym] No se pudieron actualizar los campos de ejercicios." >&2
     # Procesador de avisos programados mientras la instancia esté activa.
     php artisan schedule:work > storage/logs/notificaciones-scheduler.log 2>&1 &
 fi
