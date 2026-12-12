@@ -243,6 +243,7 @@ Route::middleware(['auth:sanctum', 'rol:Entrenador', 'auditoria'])->prefix('mi-e
 // que entrega solamente los datos mínimos necesarios para asignar rutinas.
 Route::middleware(['auth:sanctum', 'rol:Administrador,Entrenador', 'auditoria'])->group(function () {
     Route::apiResource('/rutinas', RutinaController::class);
+    Route::post('/detalle-rutinas/media', [DetalleRutinaController::class, 'subirMedia']);
     Route::apiResource('/detalle-rutinas', DetalleRutinaController::class);
 
     Route::get('/reservas', [ReservaController::class, 'index']);
