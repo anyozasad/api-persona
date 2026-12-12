@@ -98,6 +98,7 @@ export class EntrenadorPanelComponent implements OnInit {
   busquedaAsistencias = '';
   filtroClaseId = 0;
   rutinaEditandoId = 0;
+  rutinaGestionAbiertaId = 0;
   // Un solo formulario visible por tarea: iniciar, añadir ejercicios o editar.
   creandoNuevaRutina = false;
   get formularioRutinaVisible(): boolean { return this.creandoNuevaRutina || this.rutinaEditandoId > 0; }
@@ -531,6 +532,7 @@ export class EntrenadorPanelComponent implements OnInit {
   }
 
   abrirRutinasEnBlanco(): void {
+    this.rutinaGestionAbiertaId=0;
     // Acción explícita: empezar de cero sin borrar registros que ya están guardados.
     if (this.guardandoRutina || this.guardandoEjercicio) return;
     this.cancelarEdicionRutina();
@@ -567,6 +569,7 @@ export class EntrenadorPanelComponent implements OnInit {
       this.mostrarFiltrosSocios=false;
     }
     if(seccion==='rutinas'){
+      this.rutinaGestionAbiertaId=0;
       this.gdRutinaDesdeInicioId=0;
       this.filtroRutinas='';
       this.filtroEstadoRutinas='Todas';
@@ -762,6 +765,37 @@ export class EntrenadorPanelComponent implements OnInit {
       },
       error: e => { this.guardandoRutina = false; this.error = this.err(e); }
     });
+  }
+
+  /** Abrir un plan desde la tarjeta simple sin crear datos ficticios.
+   * Los planes finalizados son de consulta; los demás usan el editor real.
+   */
+  abrirGestionRutina(r: any): void {
+    const id=Number(r?.id_rutina||0);
+    const propio=this.rutinas.find(x => Number(x.id_rutina)===id &&
+      Number(x.id_entrenador)===Number(this.resumen?.entrenador?.id_entrenador));
+    if(!id || !propio){
+      this.error='No encontramos esta rutina entre tus registros. Actualiza la lista.';
+      return;
+    }
+    if(this.rutinaGestionAbiertaId===id && r.estado==='Finalizado'){
+      this.rutinaGestionAbiertaId=0;
+      return;
+    }
+    if(r.estado!=='Finalizado'){
+      if(this.guardandoRutina || this.guardandoEjercicio || this.confirmacion)return;
+      if(this.rutinaEditandoId>0 && this.rutinaEditandoId!==id){
+        this.error='Guarda o cancela los cambios actuales antes de editar otra rutina.';
+        return;
+      }
+      if(this.creandoNuevaRutina && String(this.rutinaForm.nombre_rutina||'').trim()){
+        this.error='Guarda o cancela la rutina nueva antes de abrir otra.';
+        return;
+      }
+      this.editarRutina(propio);
+      if(this.rutinaEditandoId!==id)return;
+    }
+    this.rutinaGestionAbiertaId=id;
   }
 
   editarRutina(r: any): void {

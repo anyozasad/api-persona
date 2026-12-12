@@ -436,68 +436,74 @@
 
         <section class="trainer-card trainer-section" id="trainer-routines-list">
           <div class="trainer-section-head trainer-routines-top">
-            <div><h2>Mis rutinas</h2><p>Consulta y administra las rutinas asignadas.</p></div>
+            <div><h2>Rutinas de entrenamiento</h2><p>Planes asignados a tus estudiantes.</p></div>
             <div class="trainer-routines-top-actions">
               <span class="trainer-routines-total" aria-live="polite">{{rutinasFiltradas.length}} de {{rutinas.length}} rutinas</span>
               <button type="button" class="trainer-primary trainer-new-routine"
                 [disabled]="guardandoRutina || guardandoEjercicio"
                 (click)="nuevaRutinaDesdeBoton()" title="Crear una nueva rutina sin modificar las registradas">
-                <span aria-hidden="true">+</span> Nueva rutina
+                <span aria-hidden="true">+</span> Crear rutina
               </button>
             </div>
           </div>
-          <div class="trainer-directory-toolbar trainer-routine-toolbar">
-            <div class="trainer-directory-tabs trainer-routine-tabs" role="group" aria-label="Filtrar rutinas por estado">
-              <button type="button" [class.active]="filtroEstadoRutinas==='Todas'" [attr.aria-pressed]="filtroEstadoRutinas==='Todas'" (click)="gdCambiarEstadoRutinas('Todas')">Todas</button>
-              <button type="button" [class.active]="filtroEstadoRutinas==='Inactivo'" [attr.aria-pressed]="filtroEstadoRutinas==='Inactivo'" (click)="gdCambiarEstadoRutinas('Inactivo')">Borradores</button>
-              <button type="button" [class.active]="filtroEstadoRutinas==='Activo'" [attr.aria-pressed]="filtroEstadoRutinas==='Activo'" (click)="gdCambiarEstadoRutinas('Activo')">Activas</button>
-              <button type="button" [class.active]="filtroEstadoRutinas==='Finalizado'" [attr.aria-pressed]="filtroEstadoRutinas==='Finalizado'" (click)="gdCambiarEstadoRutinas('Finalizado')">Finalizadas</button>
-            </div>
-            <label class="trainer-search trainer-directory-search">
-              <span>Buscar rutina</span>
-              <span class="trainer-search-box">
-                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
-                <input type="search" [(ngModel)]="filtroRutinas" (ngModelChange)="gdRutinaDesdeInicioId=0" placeholder="Nombre, objetivo o socio" aria-label="Buscar rutinas">
-              </span>
-            </label>
-          </div>
-          <div *ngIf="gdRutinaDesdeInicioId" class="gd-routine-current-selection" role="status">
-            <span>Rutina seleccionada desde Dashboard.</span>
+          <div *ngIf="gdRutinaDesdeInicioId || filtroRutinas || filtroEstadoRutinas!=='Todas'" class="gd-routine-current-selection" role="status">
+            <span>Mostrando las rutinas seleccionadas para este estudiante.</span>
             <button type="button" (click)="gdAbrirSeccionMenu('rutinas')">Ver todas las rutinas</button>
           </div>
           <div class="trainer-routines">
             <article *ngFor="let r of rutinasFiltradas" class="trainer-routine" [class.trainer-routine-empty]="!r.detalles?.length">
               <div class="trainer-routine-title">
-                <div><small>{{nombre(r.cliente)}}</small><h3>{{r.nombre_rutina}}</h3><p>{{r.objetivo || 'Sin objetivo especificado'}}</p></div>
-                <span class="trainer-pill" [class.trainer-pill-muted]="r.estado!=='Activo'">{{r.estado==='Inactivo' ? 'Borrador' : r.estado}}</span>
+                <div>
+                  <h3>{{r.nombre_rutina}}</h3>
+                  <p>{{nombre(r.cliente)}}</p>
+                </div>
+                <span class="trainer-pill" [class.trainer-pill-muted]="r.estado!=='Activo'">{{r.estado==='Inactivo' ? 'Borrador' : r.estado==='Finalizado' ? 'Finalizada' : 'Activa'}}</span>
               </div>
               <div class="trainer-routine-meta">
-                <span>Desde {{fechaCorta(r.fecha_inicio)}}</span>
-                <span *ngIf="r.fecha_fin">Hasta {{fechaCorta(r.fecha_fin)}}</span>
                 <span>{{r.detalles?.length || 0}} ejercicios</span>
+                <span>Desde {{fechaCorta(r.fecha_inicio)}}</span>
               </div>
-              <ul class="trainer-exercises" *ngIf="r.detalles?.length">
-                <li *ngFor="let d of r.detalles">
-                  <div><b>{{d.ejercicio}}</b><small>{{d.series}} series × {{d.repeticiones}} repeticiones · {{d.peso_recomendado != null ? (d.peso_recomendado + ' kg') : 'Sin peso indicado' }} · {{d.descanso_segundos ?? 0}} s de descanso</small><small *ngIf="d.observaciones">{{d.observaciones}}</small></div>
-                  <div class="trainer-actions">
-                    <button *ngIf="r.estado!=='Finalizado'" type="button" class="trainer-secondary trainer-action-small" (click)="editarEjercicio(d)" [disabled]="gestionRutinasBloqueada"><svg class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 5 3 3M4 20l4-.8L19 8a2.1 2.1 0 0 0-3-3L5 16l-1 4Z"/></svg> Editar</button>
-                    <button *ngIf="r.estado!=='Finalizado'" type="button" class="trainer-danger trainer-action-small" (click)="eliminarEjercicio(d)" [disabled]="gestionRutinasBloqueada || (r.estado==='Activo' && r.detalles?.length===1)"
-                        [title]="r.estado==='Activo' && r.detalles?.length===1 ? 'Una rutina activa necesita al menos un ejercicio' : 'Eliminar ejercicio'"><svg class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 10v6M14 10v6"/></svg> Eliminar</button>
-                  </div>
-                </li>
-              </ul>
-              <div *ngIf="!r.detalles?.length" class="trainer-empty trainer-empty-inline">Sin ejercicios. Añade el primero para poder publicar.</div>
               <div class="trainer-actions trainer-routine-bottom">
-                <button *ngIf="r.estado!=='Finalizado'" type="button" class="trainer-secondary trainer-routine-add" (click)="seleccionarRutinaParaEjercicios(r)" [disabled]="gestionRutinasBloqueada"><svg class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg> {{r.detalles?.length ? 'Añadir otro ejercicio' : 'Añadir el primer ejercicio'}}</button>
-                <button type="button" class="trainer-primary" *ngIf="r.estado==='Inactivo' && r.detalles?.length" (click)="activarRutina(r)" [disabled]="gestionRutinasBloqueada"
-                  title="Publicar la rutina para que el socio pueda consultarla"><svg class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg> Publicar rutina</button>
-                <button *ngIf="r.estado!=='Finalizado'" type="button" class="trainer-secondary trainer-action-edit" (click)="editarRutina(r)" [disabled]="gestionRutinasBloqueada">Editar datos</button>
-                <button *ngIf="r.estado==='Activo'" type="button" class="trainer-secondary trainer-action-finalize" (click)="finalizarRutina(r)" [disabled]="gestionRutinasBloqueada">Finalizar rutina</button>
+                <button type="button" class="trainer-secondary trainer-action-edit"
+                  (click)="abrirGestionRutina(r)"
+                  [disabled]="r.estado!=='Finalizado' && gestionRutinasBloqueada"
+                  [attr.aria-expanded]="rutinaGestionAbiertaId===r.id_rutina"
+                  [attr.aria-label]="(r.estado==='Finalizado' ? 'Ver rutina ' : 'Editar rutina ') + r.nombre_rutina">
+                  {{r.estado==='Finalizado' ? 'Ver rutina' : 'Editar rutina'}}
+                </button>
               </div>
+              <ng-container *ngIf="rutinaGestionAbiertaId===r.id_rutina">
+                <ul class="trainer-exercises" *ngIf="r.detalles?.length">
+                  <li *ngFor="let d of r.detalles">
+                    <div>
+                      <b>{{d.ejercicio}}</b>
+                      <small>{{d.series}} series × {{d.repeticiones}} repeticiones · {{d.peso_recomendado != null ? (d.peso_recomendado + ' kg') : 'Sin peso indicado'}} · {{d.descanso_segundos ?? 0}} s de descanso</small>
+                      <small *ngIf="d.observaciones">{{d.observaciones}}</small>
+                    </div>
+                    <div class="trainer-actions" *ngIf="r.estado!=='Finalizado'">
+                      <button type="button" class="trainer-secondary trainer-action-small" (click)="editarEjercicio(d)" [disabled]="gestionRutinasBloqueada">Editar ejercicio</button>
+                      <button type="button" class="trainer-danger trainer-action-small" (click)="eliminarEjercicio(d)"
+                        [disabled]="gestionRutinasBloqueada || (r.estado==='Activo' && r.detalles?.length===1)"
+                        [title]="r.estado==='Activo' && r.detalles?.length===1 ? 'Una rutina activa necesita al menos un ejercicio' : 'Eliminar ejercicio'">Eliminar ejercicio</button>
+                    </div>
+                  </li>
+                </ul>
+                <p *ngIf="!r.detalles?.length" class="trainer-empty trainer-empty-inline">Esta rutina todavía no tiene ejercicios.</p>
+                <div class="trainer-actions trainer-routine-bottom" *ngIf="r.estado!=='Finalizado'">
+                  <button type="button" class="trainer-secondary trainer-routine-add"
+                    (click)="seleccionarRutinaParaEjercicios(r)" [disabled]="gestionRutinasBloqueada">
+                    {{r.detalles?.length ? 'Añadir ejercicio' : 'Añadir primer ejercicio'}}
+                  </button>
+                  <button type="button" class="trainer-primary" *ngIf="r.estado==='Inactivo' && r.detalles?.length"
+                    (click)="activarRutina(r)" [disabled]="gestionRutinasBloqueada">Publicar rutina</button>
+                  <button type="button" class="trainer-secondary trainer-action-finalize" *ngIf="r.estado==='Activo'"
+                    (click)="finalizarRutina(r)" [disabled]="gestionRutinasBloqueada">Finalizar rutina</button>
+                </div>
+              </ng-container>
             </article>
           </div>
           <p *ngIf="!rutinasFiltradas.length && !erroresModulos.includes('rutinas')" class="trainer-empty">
-            {{filtroRutinas || filtroEstadoRutinas!=='Todas' || gdRutinaDesdeInicioId ? 'No encontramos rutinas con esos filtros. Prueba Ver todas las rutinas.' : 'Todavía no has creado rutinas. Usa «Nueva rutina» para comenzar.'}}
+            {{filtroRutinas || filtroEstadoRutinas!=='Todas' || gdRutinaDesdeInicioId ? 'No encontramos rutinas con esos filtros. Prueba Ver todas las rutinas.' : 'Todavía no has creado rutinas. Usa «Crear rutina» para comenzar.'}}
           </p>
         </section>
       </ng-container>
