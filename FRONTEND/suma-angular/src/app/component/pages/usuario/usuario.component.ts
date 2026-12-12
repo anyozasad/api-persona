@@ -21,10 +21,10 @@ import {
   selector: 'app-usuario',
   standalone: true,
   imports: [CommonModule, FormsModule, ClienteExperienciaComponent, ClienteHerramientasComponent, PedidosClienteComponent],
-  styleUrls: ['../mallqui-member.css', '../ui-readable.css', './usuario-productos.css', './usuario-clases.css', './usuario-perfil.css', './usuario-ux-claro.css', './usuario-ux-final.css', './usuario-ux-compacto.css', './usuario-rojo-ux.css', './usuario-paleta-carbon.css', './usuario-entrenamiento-profesional.css', './usuario-experiencia-final.css', './usuario-rutinas-claro.css', './usuario-interiores-premium.css', './usuario-wix-refinado.css', './usuario-wix-flujos.css', './usuario-entrenar-rutinas-clases.css', './usuario-wix-cuenta-avisos.css', './usuario-wix-flujo-premium.css', './usuario-wix-bienestar-rediseno.css', './usuario-mobile-topbar.css', './usuario-identidad-vibrante.css', './usuario-direccion-arte-premium.css'],
+  styleUrls: ['../mallqui-member.css', '../ui-readable.css', './usuario-productos.css', './usuario-clases.css', './usuario-perfil.css', './usuario-ux-claro.css', './usuario-ux-final.css', './usuario-ux-compacto.css', './usuario-rojo-ux.css', './usuario-paleta-carbon.css', './usuario-entrenamiento-profesional.css', './usuario-experiencia-final.css', './usuario-rutinas-claro.css', './usuario-interiores-premium.css', './usuario-wix-refinado.css', './usuario-wix-flujos.css', './usuario-entrenar-rutinas-clases.css', './usuario-wix-cuenta-avisos.css', './usuario-wix-flujo-premium.css', './usuario-wix-bienestar-rediseno.css', './usuario-mobile-topbar.css', './usuario-identidad-vibrante.css', './usuario-direccion-arte-premium.css', './usuario-inicio-referencia-funcional.css'],
   encapsulation: ViewEncapsulation.None,
   template: `
-    <div class="member-page" [class.wix-reference-interior]="['productos','pagos','soporte','calendario'].includes(moduloActivo)" [class.mg-six-help]="moduloActivo==='soporte'" [class.mg-six-notices]="moduloActivo==='avisos'" [class.mg-six-profile]="moduloActivo==='perfil'" [class.mg-black-interiors]="moduloActivo!=='inicio'" data-ui-version="plomo-mallqui-20261202-r2">
+    <div class="member-page" [class.mg-overview-reference]="moduloActivo==='inicio'" [class.wix-reference-interior]="['productos','pagos','soporte','calendario'].includes(moduloActivo)" [class.mg-six-help]="moduloActivo==='soporte'" [class.mg-six-notices]="moduloActivo==='avisos'" [class.mg-six-profile]="moduloActivo==='perfil'" [class.mg-black-interiors]="moduloActivo!=='inicio'" data-ui-version="plomo-mallqui-20261202-r2">
       <header class="member-topbar mallqui-apex-header member-enter-down">
         <div class="mallqui-apex-nav">
           <button type="button" class="mallqui-apex-brand" (click)="abrirModulo('inicio')" aria-label="Ir al inicio de Mallqui Gym">
@@ -32,13 +32,20 @@ import {
             <span><b>MALLQUI <strong>GYM</strong></b><small>PUCALLPA · PERÚ</small></span>
           </button>
 
-          <nav class="mallqui-apex-menu" aria-label="Navegación principal">
+          <nav class="mallqui-apex-menu mg-overview-nav" aria-label="Navegación principal">
             <button type="button" [class.active]="moduloActivo==='inicio'" (click)="abrirModulo('inicio')">Inicio</button>
-            <button type="button" [class.active]="moduloActivo==='rutinas'" (click)="abrirModulo('rutinas')" title="Consulta las indicaciones que te asigna el entrenador">Mis rutinas</button>
-            <button type="button" [class.active]="moduloActivo==='clases' || moduloActivo==='reservas' || moduloActivo==='calendario'" (click)="abrirModulo('clases')" title="Consulta horarios y reserva una clase">Clases</button>
-            <button type="button" [class.active]="moduloActivo==='pagos'" (click)="abrirModulo('pagos')" title="Revisa tu mensualidad y los pagos de tu cuenta">Membresía</button>
-            <button type="button" [class.active]="moduloActivo==='productos' || moduloActivo==='pedidos'" (click)="abrirModulo('productos')">Productos</button>
-            <button type="button" [class.active]="moduloActivo==='soporte'" (click)="abrirModulo('soporte')">Ayuda</button>
+            <button type="button" [class.active]="moduloActivo==='rutinas'" (click)="abrirModulo('rutinas')" title="Ver el plan indicado por tu entrenador">Mi rutina</button>
+            <button type="button" [class.active]="moduloActivo==='progreso'" (click)="abrirModulo('progreso')" title="Ver mis avances y asistencias">Mi progreso</button>
+            <button type="button" [class.active]="moduloActivo==='pagos'" (click)="abrirPagosDesdeInicio()" title="Ver mis pagos y comprobantes">Mis pagos</button>
+            <details class="mg-overview-more-nav">
+              <summary aria-label="Más opciones del gimnasio">Más <span aria-hidden="true">⌄</span></summary>
+              <div class="mg-overview-more-panel">
+                <button type="button" (click)="abrirModulo('clases')">Clases y reservas</button>
+                <button type="button" (click)="abrirModulo('productos')">Productos</button>
+                <button type="button" (click)="abrirModulo('soporte')">Ayuda</button>
+                <button type="button" (click)="abrirModulo('perfil')">Mi perfil</button>
+              </div>
+            </details>
           </nav>
 
           <div class="mallqui-apex-user">
@@ -576,70 +583,97 @@ import {
           <!-- La portada conserva el único botón del siguiente paso.
                El estado detallado se consulta en las tarjetas de Mi actividad. -->
 
-          <section class="mallqui-apex-dashboard" *ngIf="portalCargado">
-            <div class="mallqui-apex-section-title">
-              <div><span>MI CUENTA</span><h2>Mi actividad</h2></div>
-              <div class="member-home-identity">
-                <p>Clases, membresía y entrenamiento registrados en tu cuenta.</p>
-                <button type="button" (click)="abrirModulo('perfil')" [attr.aria-label]="'Abrir mi perfil, '+porcentajePerfil+' por ciento completo'">
-                  <span aria-hidden="true">◉</span> Mi perfil · {{porcentajePerfil}}% <span aria-hidden="true">→</span>
-                </button>
+          <!-- Resumen real del socio: referencias funcionales de GymFIT, identidad Mallqui.
+               El carrusel mallqui-apex-hero de arriba permanece intacto. -->
+          <section class="mallqui-apex-dashboard mg-overview-home" *ngIf="portalCargado" aria-label="Resumen de mi entrenamiento">
+            <header class="mg-overview-heading">
+              <div class="mg-overview-heading-copy">
+                <span>MI ESPACIO · MALLQUI GYM</span>
+                <h2>Hola, {{nombreCorto}}</h2>
+                <p>Tu entrenamiento, membresía y actividad en un solo lugar.</p>
               </div>
-            </div>
+              <div class="mg-overview-last-visit">
+                <i aria-hidden="true"></i>
+                {{ultimaAsistencia ? 'Última visita: '+fechaCortaPortal(ultimaAsistencia.fecha_hora_entrada) : 'Aún sin visitas registradas'}}
+              </div>
+            </header>
 
-            <div class="mallqui-apex-grid">
-              <article class="apex-next-class">
-                <div class="apex-card-head">
-                  <span>PRÓXIMA CLASE</span>
-                  <button type="button" (click)="abrirModulo('reservas')">Ver reservas ↗</button>
+            <div class="mg-overview-grid">
+              <article class="mg-overview-routine" aria-label="Rutina activa">
+                <span class="mg-overview-routine-pill">
+                  <i aria-hidden="true"></i>
+                  {{tieneRutinaAsignadaGym ? 'Rutina activa' : (solicitudRutinaPendiente ? 'Rutina en preparación' : 'Sin rutina activa')}}
+                </span>
+                <h3>{{tieneRutinaAsignadaGym ? rutinaActual.nombre_rutina : (solicitudRutinaPendiente ? 'Tu entrenador está preparando tu plan' : 'Comienza con tu rutina')}}</h3>
+                <p>{{tieneRutinaAsignadaGym ? (rutinaActual.objetivo || 'Plan indicado por tu entrenador') : (solicitudRutinaPendiente ? 'Recibirás indicaciones cuando el entrenador publique tus ejercicios.' : 'Revisa tus rutinas o solicita un plan personalizado.')}}</p>
+                <div class="mg-overview-routine-spacer"></div>
+                <div class="mg-overview-progress-track" [attr.aria-label]="'Indicador mensual de actividad, '+showcaseProgreso+' por ciento'">
+                  <span [style.width.%]="showcaseProgreso"></span>
                 </div>
-                <div class="apex-next-body">
-                  <img src="assets/mallqui/mallqui-referencia-gym-equipos-4k.webp" alt="Próxima clase">
-                  <div>
-                    <h3>{{reservasActivas[0]?.clase?.nombre || 'Sin reserva próxima'}}</h3>
-                    <p>{{reservasActivas.length ? fechaCortaPortal(reservasActivas[0]?.fecha_clase) : 'Reserva una clase cuando estés listo.'}}</p>
-                    <small>{{reservasActivas[0]?.clase?.hora_inicio || 'Horario por confirmar'}} · {{reservasActivas[0]?.clase?.sala || 'Sala por confirmar'}}</small>
-                  </div>
+                <div class="mg-overview-routine-meta">
+                  <small>{{showcaseAsistencias}} {{showcaseAsistencias===1 ? 'asistencia' : 'asistencias'}} este mes</small>
+                  <strong>{{showcaseProgreso}}% de actividad</strong>
+                </div>
+                <button type="button" (click)="abrirModulo('rutinas')">
+                  {{tieneRutinaAsignadaGym ? 'Ver entrenamiento de hoy' : 'Ver mis rutinas'}} <span aria-hidden="true">→</span>
+                </button>
+              </article>
+
+              <article class="mg-overview-payment" aria-label="Próxima renovación de membresía">
+                <span class="mg-overview-card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <rect x="3" y="5" width="18" height="16" rx="1"/><path d="M7 3v4M17 3v4M3 10h18"/>
+                  </svg>
+                </span>
+                <small>Próxima renovación</small>
+                <h3>{{membresiaActual ? fechaCortaPortal(membresiaActual.fecha_fin) : 'Sin fecha programada'}}</h3>
+                <div class="mg-overview-payment-plan">
+                  <span>{{membresiaActual ? nombreMembresiaVisible(membresiaActual) : 'Sin membresía activa'}}</span>
+                  <strong *ngIf="precioMembresiaVigente !== null">S/ {{precioMembresiaVigente | number:'1.2-2'}}</strong>
+                </div>
+                <p class="mg-overview-payment-note">La fecha indica el fin de vigencia; cualquier renovación se confirma con recepción.</p>
+                <button type="button" (click)="abrirPagosDesdeInicio()">Ver pagos</button>
+              </article>
+
+              <article class="mg-overview-progress" aria-label="Mi progreso">
+                <div class="mg-overview-card-heading">
+                  <div><h3>Tu progreso</h3><small>Actividad registrada en Mallqui Gym</small></div>
+                  <button type="button" (click)="abrirModulo('progreso')">Ver detalle <span aria-hidden="true">→</span></button>
+                </div>
+                <div class="mg-overview-progress-value">
+                  <strong>{{showcaseProgreso}}<span>%</span></strong>
+                  <p>Indicador de actividad mensual</p>
+                </div>
+                <div class="mg-overview-progress-track">
+                  <span [style.width.%]="showcaseProgreso"></span>
+                </div>
+                <div class="mg-overview-progress-numbers">
+                  <div><b>{{showcaseAsistencias}}</b><small>Asistencias del mes</small></div>
+                  <div><b>{{showcaseRutinas}}</b><small>Rutinas registradas</small></div>
+                  <div><b>{{showcaseReservas}}</b><small>Reservas activas</small></div>
                 </div>
               </article>
 
-              <article class="apex-membership">
-                <span>MEMBRESÍA</span>
-                <div class="apex-membership-main">
-                  <div>
-                    <small>{{membresiaActual ? 'PLAN ACTIVO' : 'SIN PLAN ACTIVO'}}</small>
-                    <h3>{{membresiaActual ? nombreMembresiaVisible(membresiaActual) : 'Activa tu membresía'}}</h3>
-                    <p>{{membresiaActual ? ('Válida hasta ' + fechaCortaPortal(membresiaActual.fecha_fin)) : 'Consulta los planes disponibles.'}}</p>
-                  </div>
-                  <b [class.off]="!membresiaActual"><i></i>{{membresiaActual ? 'Activa' : 'Pendiente'}}</b>
-                </div>
-                <button type="button" (click)="abrirModulo('pagos')">Ver detalles <span>→</span></button>
-              </article>
-
-              <article class="apex-routine-summary">
-                <div class="apex-routine-head">
-                  <span>MI ENTRENAMIENTO</span>
-                  <span class="apex-routine-status" [class.ready]="tieneRutinaAsignadaGym">
-                    {{tieneRutinaAsignadaGym ? 'Listo para entrenar' : (solicitudRutinaPendiente ? 'En revisión' : 'Por preparar')}}
+              <article class="mg-overview-membership" aria-label="Estado de membresía">
+                <div class="mg-overview-card-heading">
+                  <div><h3>Estado de membresía</h3><small>{{membresiaActual ? nombreMembresiaVisible(membresiaActual) : 'Aún no tienes membresía activa'}}</small></div>
+                  <span class="mg-overview-membership-pill" [class.is-inactive]="!membresiaActual">
+                    <i aria-hidden="true"></i>{{membresiaActual ? 'Activa' : 'Pendiente'}}
                   </span>
                 </div>
-                <div class="apex-routine-content">
-                  <span class="apex-routine-icon" aria-hidden="true">▤</span>
-                  <div>
-                    <h3>{{tieneRutinaAsignadaGym ? rutinaActual?.nombre_rutina : (solicitudRutinaPendiente ? 'Tu entrenador está preparando tu plan' : 'Solicita un plan personalizado')}}</h3>
-                    <p>{{tieneRutinaAsignadaGym ? (rutinaActual?.objetivo || 'Rutina registrada en tu cuenta') : (solicitudRutinaPendiente ? 'Te avisaremos cuando esté disponible.' : 'Recibe ejercicios según tu objetivo.')}}</p>
-                  </div>
-                </div>
-                <div class="apex-routine-detail" *ngIf="tieneRutinaAsignadaGym">
-                  <span><b>{{rutinaActual?.detalles?.length || 0}}</b> ejercicios</span>
-                  <span>Entrenador: {{nombreEntrenador}}</span>
-                </div>
-                <button type="button" class="apex-routine-link"
-                  *ngIf="!(solicitudRutinaPendiente && siguientePasoModulo==='soporte')"
-                  (click)="abrirModulo(tieneRutinaAsignadaGym ? 'rutinas' : (solicitudRutinaPendiente ? 'soporte' : 'casa'))">
-                  {{tieneRutinaAsignadaGym ? 'Ver mi rutina' : (solicitudRutinaPendiente ? 'Revisar mi solicitud' : 'Solicitar rutina')}} <span aria-hidden="true">→</span>
-                </button>
+                <dl class="mg-overview-membership-list">
+                  <div><dt>Vigencia</dt><dd>{{membresiaActual ? (fechaCortaPortal(membresiaActual.fecha_inicio)+' – '+fechaCortaPortal(membresiaActual.fecha_fin)) : 'Sin vigencia'}}</dd></div>
+                  <div><dt>Días restantes</dt><dd>{{membresiaActual ? diasRestantesMembresia : 0}}</dd></div>
+                  <div><dt>Entrenamiento</dt><dd>{{tieneRutinaAsignadaGym ? 'Rutina asignada' : 'Por asignar'}}</dd></div>
+                </dl>
+                <button type="button" (click)="abrirModulo('pagos')">Consultar membresía <span aria-hidden="true">→</span></button>
               </article>
+            </div>
+
+            <div class="mg-overview-secondary">
+              <button type="button" (click)="abrirModulo('clases')">Ver clases y reservas <span aria-hidden="true">→</span></button>
+              <button type="button" (click)="abrirModulo('productos')">Ver productos <span aria-hidden="true">→</span></button>
+              <button type="button" (click)="abrirModulo('soporte')">Ayuda <span aria-hidden="true">→</span></button>
             </div>
           </section>
 
@@ -2317,8 +2351,8 @@ import {
       <nav class="member-mobile-bottom-nav" aria-label="Navegación móvil">
         <button type="button" [class.active]="moduloActivo==='inicio'" (click)="abrirModulo('inicio')"><i>⌂</i><span>Inicio</span></button>
         <button type="button" [class.active]="moduloActivo==='rutinas'" (click)="abrirModulo('rutinas')"><i>⚡</i><span>Mi rutina</span></button>
-        <button type="button" [class.active]="moduloActivo==='clases' || moduloActivo==='reservas' || moduloActivo==='calendario'" (click)="abrirModulo('clases')"><i>▣</i><span>Clases</span></button>
-        <button type="button" [class.active]="moduloActivo==='pagos'" (click)="abrirModulo('pagos')"><i>▤</i><span>Membresía</span></button>
+        <button type="button" [class.active]="moduloActivo==='progreso'" (click)="abrirModulo('progreso')"><i>◎</i><span>Progreso</span></button>
+        <button type="button" [class.active]="moduloActivo==='pagos'" (click)="abrirPagosDesdeInicio()"><i>▤</i><span>Mis pagos</span></button>
         <button type="button" [class.active]="mobileMenuAbierto || ['perfil','progreso','avisos','soporte','pedidos','productos'].includes(moduloActivo)" [attr.aria-expanded]="mobileMenuAbierto" aria-label="Abrir opciones de mi cuenta" (click)="mobileMenuAbierto=!mobileMenuAbierto"><i>♙</i><span>Cuenta</span></button>
       </nav>
 
@@ -4120,6 +4154,21 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     if(meses===1)return 'Mensualidad vigente · 1 mes';
     if(meses>1)return `Membresía vigente · ${meses} meses`;
     return nombre || 'Membresía vigente';
+  }
+
+  /** Ver los pagos reales, no el catálogo de planes. */
+  abrirPagosDesdeInicio():void{
+    this.pestanaMembresia='pagos';
+    this.abrirModulo('pagos');
+  }
+
+  /** Precio informativo del plan actual; no inventa un próximo cobro. */
+  get precioMembresiaVigente():number|null{
+    const plan=this.membresiaActual?.membresia;
+    const raw=plan?.precio ?? plan?.precio_mensual ?? null;
+    if(raw===null || raw===undefined || raw==='')return null;
+    const importe=Number(raw);
+    return Number.isFinite(importe) && importe>=0 ? importe : null;
   }
 
   get ultimoPagoCompletado():any{return latestCompletedPayment(this.pagos);}

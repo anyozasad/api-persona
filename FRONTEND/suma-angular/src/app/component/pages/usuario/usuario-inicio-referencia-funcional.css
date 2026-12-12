@@ -1,0 +1,313 @@
+/* Mallqui Gym · Inicio del socio inspirado funcionalmente en referencia.
+   Nunca modifica las imágenes, capas, animación ni duración del carrusel inicial. */
+.member-page.member-page.mg-overview-reference .mallqui-apex-menu.mg-overview-nav{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  gap:4px!important;flex-wrap:nowrap!important;min-width:0!important;
+}
+.member-page.member-page.mg-overview-reference .mallqui-apex-menu.mg-overview-nav>button{
+  flex:0 0 auto!important;white-space:nowrap!important;font-size:13px!important;
+  min-height:37px!important;padding:9px 12px!important;
+}
+.member-page.member-page.mg-overview-reference .mg-overview-more-nav{
+  position:relative!important;display:block!important;flex:0 0 auto!important;
+  z-index:120!important;
+}
+.member-page.member-page.mg-overview-reference .mg-overview-more-nav summary{
+  display:flex!important;gap:6px!important;align-items:center!important;justify-content:center!important;
+  list-style:none!important;cursor:pointer!important;padding:8px 11px!important;
+  min-height:37px!important;box-sizing:border-box!important;border-radius:5px!important;
+  color:#f0f2f6!important;background:transparent!important;
+  font:550 13px/1.4 Inter,"Segoe UI",Arial,sans-serif!important;
+}
+.member-page.member-page.mg-overview-reference .mg-overview-more-nav summary::-webkit-details-marker{display:none!important;}
+.member-page.member-page.mg-overview-reference .mg-overview-more-nav summary:hover{
+  background:#292f3c!important;
+}
+.member-page.member-page.mg-overview-reference .mg-overview-more-panel{
+  position:absolute!important;z-index:230!important;top:calc(100% + 9px)!important;
+  left:50%!important;transform:translateX(-50%)!important;
+  box-sizing:border-box!important;display:flex!important;flex-direction:column!important;
+  width:195px!important;padding:7px!important;border:1px solid #343c4a!important;
+  border-radius:6px!important;background:#151b26!important;
+  box-shadow:0 15px 28px rgba(0,0,0,.35)!important;
+}
+.member-page.member-page.mg-overview-reference .mg-overview-more-panel button{
+  display:block!important;width:100%!important;min-height:40px!important;margin:0!important;
+  padding:9px 11px!important;border:0!important;border-radius:4px!important;
+  background:transparent!important;color:#e4e7ee!important;-webkit-text-fill-color:#e4e7ee!important;
+  text-align:left!important;font:500 12px/1.3 Inter,"Segoe UI",Arial,sans-serif!important;
+}
+.member-page.member-page.mg-overview-reference .mg-overview-more-panel button:hover{
+  background:#2b3444!important;
+}
+.member-page.member-page .mallqui-apex-home .mallqui-apex-dashboard.mg-overview-home{
+  box-sizing:border-box!important;max-width:none!important;width:100%!important;
+  padding:clamp(25px,3.4vw,56px) clamp(20px,4vw,70px)!important;
+  margin:0!important;border:0!important;background:#0c121b!important;
+  color:#fff!important;
+}
+.member-page.member-page .mallqui-apex-home .mg-overview-heading{
+  display:flex!important;align-items:flex-end!important;justify-content:space-between!important;
+  gap:15px!important;flex-wrap:wrap!important;margin:0 0 24px!important;
+  padding:0!important;border:0!important;
+}
+.member-page.member-page .mallqui-apex-home .mg-overview-heading-copy{
+  display:block!important;flex:1 1 330px!important;min-width:0!important;
+}
+.member-page.member-page .mallqui-apex-home .mg-overview-heading-copy>span{
+  display:block!important;margin:0 0 12px!important;font:750 11px/1.25 Inter,"Segoe UI",Arial,sans-serif!important;
+  letter-spacing:1.9px!important;color:#ff7b93!important;
+}
+.member-page.member-page .mallqui-apex-home .mg-overview-heading-copy h2{
+  display:block!important;margin:0 0 8px!important;padding:0!important;
+  font:750 clamp(26px,3.2vw,38px)/1.1 Inter,"Segoe UI",Arial,sans-serif!important;
+  letter-spacing:-.035em!important;color:#fff!important;
+}
+.member-page.member-page .mallqui-apex-home .mg-overview-heading-copy p{
+  margin:0!important;color:#bfc9d5!important;font:400 14px/1.5 Inter,"Segoe UI",Arial,sans-serif!important;
+}
+.member-page.member-page .mallqui-apex-home .mg-overview-last-visit{
+  display:flex!important;align-items:center!important;gap:7px!important;
+  color:#bbc7d5!important;font:500 12px/1.4 Inter,"Segoe UI",Arial,sans-serif!important;
+  white-space:normal!important;
+}
+.member-page.member-page .mallqui-apex-home .mg-overview-last-visit i{
+  display:inline-block!important;flex:0 0 7px!important;width:7px!important;height:7px!important;
+  border-radius:50%!important;background:#ff617f!important;
+}
+.member-page.member-page .mallqui-apex-home .mg-overview-grid{
+  display:grid!important;grid-template-columns:minmax(0,1.72fr) minmax(300px,1fr)!important;
+  gap:16px!important;align-items:stretch!important;
+}
+.member-page.member-page .mallqui-apex-home .mg-overview-grid>article{
+  box-sizing:border-box!important;position:relative!important;min-width:0!important;min-height:235px!important;
+  margin:0!important;padding:25px!important;border:1px solid #343d4b!important;border-radius:6px!important;
+  background:#17212d!important;box-shadow:0 7px 25px rgba(0,0,0,.12)!important;
+  color:#f8fafc!important;text-align:left!important;overflow:hidden!important;
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+}
+.member-page.member-page .mallqui-apex-home .mg-overview-grid>article :is(h3,h4){
+  margin:0!important;color:#f8fafc!important;
+  font-family:Inter,"Segoe UI",Arial,sans-serif!important;
+}
+.member-page.member-page .mallqui-apex-home .mg-overview-grid>article :is(p,small){
+  color:#bdcad9!important;
+}
+.member-page.member-page .mallqui-apex-home .mg-overview-grid>article button{
+  cursor:pointer!important;border-radius:4px!important;
+  font-family:Inter,"Segoe UI",Arial,sans-serif!important;
+}
+.member-page.member-page .mallqui-apex-home .mg-overview-grid>article.mg-overview-routine{
+  background:linear-gradient(130deg,#0b1117,#111a25)!important;
+  border-color:#3a4550!important;min-height:292px!important;
+}
+.member-page.member-page .mallqui-apex-home .mg-overview-routine-pill{
+  display:inline-flex!important;align-items:center!important;align-self:flex-start!important;
+  gap:7px!important;padding:6px 10px!important;margin:0 0 25px!important;
+  border-radius:4px!important;background:#2d2330!important;
+  color:#ff9aab!important;font:700 12px/1.25 Inter,"Segoe UI",Arial,sans-serif!important;
+}
+.member-page.member-page .mallqui-apex-home .mg-overview-routine-pill i{
+  display:inline-block!important;width:7px!important;height:7px!important;
+  border-radius:50%!important;background:#ff5678!important;
+}
+.member-page.member-page .mallqui-apex-home .mg-overview-routine h3{
+  font:700 clamp(25px,2.7vw,33px)/1.16 Inter,"Segoe UI",Arial,sans-serif!important;
+  overflow-wrap:anywhere!important;
+}
+.member-page.member-page .mallqui-apex-home .mg-overview-routine>p{
+  margin:10px 0 16px!important;font:400 14px/1.5 Inter,"Segoe UI",Arial,sans-serif!important;
+}
+.member-page.member-page .mallqui-apex-home .mg-overview-routine-spacer{flex:1 1 8px!important;}
+.member-page.member-page .mallqui-apex-home .mg-overview-progress-track{
+  position:relative!important;box-sizing:border-box!important;width:100%!important;
+  height:9px!important;flex:0 0 9px!important;overflow:hidden!important;
+  border-radius:10px!important;background:#333d4c!important;
+}
+.member-page.member-page .mallqui-apex-home .mg-overview-progress-track>span{
+  display:block!important;max-width:100%!important;height:100%!important;
+  border-radius:10px!important;background:linear-gradient(90deg,#e73c60,#ff718e)!important;
+  transition:width .5s ease!important;
+}
+.member-page.member-page .mallqui-apex-home .mg-overview-routine-meta{
+  display:flex!important;justify-content:space-between!important;gap:10px!important;
+  align-items:center!important;margin:11px 0 22px!important;flex-wrap:wrap!important;
+}
+.member-page.member-page .mallqui-apex-home .mg-overview-routine-meta small{
+  font:450 12px/1.4 Inter,"Segoe UI",Arial,sans-serif!important;
+}
+.member-page.member-page .mallqui-apex-home .mg-overview-routine-meta strong{
+  color:#f6f9fc!important;font:700 12px/1.35 Inter,"Segoe UI",Arial,sans-serif!important;
+}
+.member-page.member-page .mallqui-apex-home .mg-overview-routine>button{
+  display:inline-flex!important;align-items:center!important;align-self:flex-start!important;gap:10px!important;
+  margin:0!important;padding:4px 0!important;border:0!important;background:transparent!important;
+  color:#ff728d!important;-webkit-text-fill-color:#ff728d!important;
+  font:700 14px/1.3 Inter,"Segoe UI",Arial,sans-serif!important;min-height:30px!important;
+}
+.member-page.member-page .mallqui-apex-home .mg-overview-routine>button:hover{text-decoration:underline!important;}
+.member-page.member-page .mallqui-apex-home .mg-overview-payment{min-height:292px!important;}
+.member-page.member-page .mallqui-apex-home .mg-overview-card-icon{
+  display:grid!important;place-items:center!important;width:44px!important;height:44px!important;
+  margin-bottom:19px!important;border-radius:5px!important;background:#34272d!important;color:#ffa4b6!important;
+}
+.member-page.member-page .mallqui-apex-home .mg-overview-card-icon>svg{
+  display:block!important;width:22px!important;height:22px!important;
+}
+.member-page.member-page .mallqui-apex-home .mg-overview-payment>small{
+  font:500 14px/1.4 Inter,"Segoe UI",Arial,sans-serif!important;
+}
+.member-page.member-page .mallqui-apex-home .mg-overview-payment>h3{
+  font:750 clamp(20px,2.15vw,27px)/1.2 Inter,"Segoe UI",Arial,sans-serif!important;
+  margin:8px 0 15px!important;
+}
+.member-page.member-page .mallqui-apex-home .mg-overview-payment-plan{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:12px!important;padding:14px 0!important;border-top:1px solid #34404e!important;
+  border-bottom:1px solid #34404e!important;
+}
+.member-page.member-page .mallqui-apex-home .mg-overview-payment-plan>span{
+  color:#e6edf6!important;font-size:13px!important;overflow-wrap:anywhere!important;
+}
+.member-page.member-page .mallqui-apex-home .mg-overview-payment-plan>strong{
+  color:#fff!important;font-size:15px!important;white-space:nowrap!important;
+}
+.member-page.member-page .mallqui-apex-home .mg-overview-payment-note{
+  font:400 11px/1.4 Inter,"Segoe UI",Arial,sans-serif!important;
+  margin:10px 0 auto!important;
+}
+.member-page.member-page .mallqui-apex-home .mg-overview-payment>button{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  min-height:42px!important;width:100%!important;margin:14px 0 0!important;
+  padding:10px 15px!important;background:#263241!important;border:1px solid #546173!important;
+  color:#f3f6fa!important;-webkit-text-fill-color:#f3f6fa!important;font:650 13px/1.4 Inter,"Segoe UI",Arial,sans-serif!important;
+}
+.member-page.member-page .mallqui-apex-home .mg-overview-payment>button:hover{background:#344255!important;}
+.member-page.member-page .mallqui-apex-home .mg-overview-card-heading{
+  display:flex!important;align-items:flex-start!important;justify-content:space-between!important;
+  gap:9px!important;margin:0 0 20px!important;
+}
+.member-page.member-page .mallqui-apex-home .mg-overview-card-heading h3{
+  font:700 21px/1.2 Inter,"Segoe UI",Arial,sans-serif!important;
+}
+.member-page.member-page .mallqui-apex-home .mg-overview-card-heading small{
+  display:block!important;margin-top:8px!important;
+  font:400 12px/1.35 Inter,"Segoe UI",Arial,sans-serif!important;
+}
+.member-page.member-page .mallqui-apex-home .mg-overview-card-heading button,
+.member-page.member-page .mallqui-apex-home .mg-overview-membership>button{
+  display:inline-flex!important;align-items:center!important;gap:7px!important;
+  padding:4px 0!important;border:0!important;background:transparent!important;
+  min-height:26px!important;color:#ffa0b3!important;-webkit-text-fill-color:#ffa0b3!important;
+  font:650 12px/1.35 Inter,"Segoe UI",Arial,sans-serif!important;white-space:nowrap!important;
+}
+.member-page.member-page .mallqui-apex-home .mg-overview-progress-value{
+  display:flex!important;align-items:baseline!important;gap:15px!important;
+  margin:6px 0 18px!important;flex-wrap:wrap!important;
+}
+.member-page.member-page .mallqui-apex-home .mg-overview-progress-value>strong{
+  font:800 clamp(30px,4vw,49px)/1 Inter,"Segoe UI",Arial,sans-serif!important;color:#fff!important;
+}
+.member-page.member-page .mallqui-apex-home .mg-overview-progress-value>strong>span{
+  font-size:22px!important;color:#ff718a!important;
+}
+.member-page.member-page .mallqui-apex-home .mg-overview-progress-value>p{
+  font:400 12px/1.35 Inter,"Segoe UI",Arial,sans-serif!important;
+}
+.member-page.member-page .mallqui-apex-home .mg-overview-progress-numbers{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important;
+  margin-top:auto!important;padding-top:18px!important;
+}
+.member-page.member-page .mallqui-apex-home .mg-overview-progress-numbers>div{
+  display:grid!important;align-content:start!important;gap:5px!important;
+  border-top:1px solid #394553!important;padding:10px 2px 0!important;
+}
+.member-page.member-page .mallqui-apex-home .mg-overview-progress-numbers b{
+  color:#fff!important;font:750 22px/1 Inter,"Segoe UI",Arial,sans-serif!important;
+}
+.member-page.member-page .mallqui-apex-home .mg-overview-progress-numbers small{
+  font:400 11px/1.25 Inter,"Segoe UI",Arial,sans-serif!important;
+}
+.member-page.member-page .mallqui-apex-home .mg-overview-membership-pill{
+  display:inline-flex!important;align-items:center!important;gap:6px!important;
+  border-radius:5px!important;padding:7px 10px!important;background:#243741!important;
+  color:#85ddbd!important;font:650 11px/1.3 Inter,"Segoe UI",Arial,sans-serif!important;
+  white-space:nowrap!important;
+}
+.member-page.member-page .mallqui-apex-home .mg-overview-membership-pill i{
+  display:block!important;height:7px!important;width:7px!important;border-radius:50%!important;
+  background:#67ca9b!important;
+}
+.member-page.member-page .mallqui-apex-home .mg-overview-membership-pill.is-inactive{
+  background:#49353e!important;color:#e8a2af!important;
+}
+.member-page.member-page .mallqui-apex-home .mg-overview-membership-pill.is-inactive i{background:#e89da8!important;}
+.member-page.member-page .mallqui-apex-home .mg-overview-membership-list{
+  display:grid!important;gap:11px!important;background:#202a36!important;
+  border:1px solid #343e4d!important;border-radius:4px!important;padding:14px!important;
+  margin:0 0 16px!important;
+}
+.member-page.member-page .mallqui-apex-home .mg-overview-membership-list>div{
+  display:flex!important;align-items:flex-start!important;justify-content:space-between!important;
+  gap:12px!important;
+}
+.member-page.member-page .mallqui-apex-home .mg-overview-membership-list dt{
+  color:#aab7c7!important;font:450 12px/1.4 Inter,"Segoe UI",Arial,sans-serif!important;
+}
+.member-page.member-page .mallqui-apex-home .mg-overview-membership-list dd{
+  max-width:67%!important;margin:0!important;color:#e9eff9!important;
+  text-align:right!important;font:650 12px/1.4 Inter,"Segoe UI",Arial,sans-serif!important;
+}
+.member-page.member-page .mallqui-apex-home .mg-overview-membership>button{
+  margin-top:auto!important;align-self:flex-start!important;
+}
+.member-page.member-page .mallqui-apex-home .mg-overview-secondary{
+  display:flex!important;gap:12px!important;flex-wrap:wrap!important;margin:18px 0 0!important;
+}
+.member-page.member-page .mallqui-apex-home .mg-overview-secondary>button{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;
+  min-height:40px!important;padding:9px 14px!important;border:1px solid #3f4b5e!important;
+  border-radius:4px!important;background:#17212d!important;color:#e7edf5!important;
+  -webkit-text-fill-color:#e7edf5!important;font:600 12px/1.3 Inter,"Segoe UI",Arial,sans-serif!important;
+}
+.member-page.member-page .mallqui-apex-home .mg-overview-secondary>button:hover{
+  background:#283649!important;
+}
+@media(max-width:1060px){
+ .member-page.member-page .mallqui-apex-home .mg-overview-grid{
+  grid-template-columns:minmax(0,1fr) minmax(240px,.83fr)!important;
+ }
+}
+@media(max-width:770px){
+ .member-page.member-page .mallqui-apex-home .mg-overview-grid{
+  grid-template-columns:minmax(0,1fr)!important;gap:12px!important;
+ }
+ .member-page.member-page .mallqui-apex-home .mg-overview-grid>article{min-height:0!important;padding:20px!important;}
+ .member-page.member-page .mallqui-apex-home .mg-overview-routine{min-height:260px!important;}
+ .member-page.member-page .mallqui-apex-home .mg-overview-payment{min-height:250px!important;}
+ .member-page.member-page .mallqui-apex-home .mg-overview-progress-numbers{gap:6px!important;}
+ .member-page.member-page .mallqui-apex-home .mallqui-apex-dashboard.mg-overview-home{
+  padding:29px 17px!important;
+ }
+ .member-page.member-page .mallqui-apex-menu.mg-overview-nav{gap:2px!important;}
+ .member-page.member-page .mallqui-apex-menu.mg-overview-nav>button{padding:8px 9px!important;font-size:12px!important;}
+}
+@media(max-width:430px){
+ .member-page.member-page .mallqui-apex-home .mg-overview-card-heading{
+  flex-wrap:wrap!important;
+ }
+ .member-page.member-page .mallqui-apex-home .mg-overview-membership-list>div{
+  flex-wrap:wrap!important;
+ }
+ .member-page.member-page .mallqui-apex-home .mg-overview-membership-list dd{
+  max-width:100%!important;text-align:left!important;
+ }
+ .member-page.member-page .mallqui-apex-home .mg-overview-secondary>button{
+  flex:1 1 140px!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .member-page.member-page .mallqui-apex-home .mg-overview-progress-track>span{
+  transition:none!important;
+ }
+}
