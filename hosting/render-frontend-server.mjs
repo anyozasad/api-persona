@@ -95,7 +95,7 @@ const server = http.createServer((req, res) => {
   let url;
   try { url = new URL(req.url || '/', 'http://local.mg'); }
   catch { res.writeHead(400); res.end('Solicitud no válida'); return; }
-  if (/^\/(?:api|uploads)(?:\/|$)/.test(url.pathname)) {
+  if (/^\/(?:api|uploads|storage)(?:\/|$)/.test(url.pathname)) {
     relayApi(req, res);
     return;
   }
