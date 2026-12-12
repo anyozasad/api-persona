@@ -52,11 +52,6 @@
         <p *ngIf="seccion!=='clases'">{{nombreEntrenador}} <span aria-hidden="true">·</span> Tú preparas rutinas, explicas ejercicios y registras quién asistió a tus clases.</p>
       </div>
       <div class="trainer-toolbar">
-        <span *ngIf="ultimaActualizacion && !erroresModulos.length" class="trainer-last-sync" role="status"><span class="trainer-sync-dot" aria-hidden="true"></span> Datos actualizados {{ultimaActualizacion}}</span>
-        <button type="button" class="trainer-refresh" (click)="cargar()" [disabled]="cargando || guardandoRutina || guardandoEjercicio || !!actualizandoReservaId" aria-label="Actualizar información del entrenador desde MySQL">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-5L4 8"/><path d="M4 3v5h5M4 13a8 8 0 0 0 14 5l2-2"/><path d="M20 21v-5h-5"/></svg>
-          {{cargando ? 'Actualizando...' : 'Actualizar datos'}}
-        </button>
         <button type="button" class="trainer-top-notifications" (click)="cambiar('notificaciones')"
           [attr.aria-label]="'Ver notificaciones. ' + gdSolicitudesPendientesEntrenador.length + ' solicitudes pendientes'"
           [attr.aria-current]="seccion==='notificaciones' ? 'page' : null"
