@@ -6,7 +6,7 @@ describe('Portal del cliente - sincronización real con MySQL', () => {
   let api: jasmine.SpyObj<any>;
 
   beforeEach(() => {
-    api = jasmine.createSpyObj('GymApiService', ['actualizarPerfilCliente', 'cargarPortalCliente', 'cancelarReserva', 'comprarMembresiaCliente', 'cancelarSolicitudPago', 'iniciarSesionCasaCliente', 'soporteCliente', 'crearSoporteCliente', 'solicitarProductoCliente', 'solicitarCarritoCliente', 'reprogramarReserva', 'reservarClase', 'disponibilidadClase']);
+    api = jasmine.createSpyObj('GymApiService', ['actualizarPerfilCliente', 'cargarPortalCliente', 'cancelarReserva', 'comprarMembresiaCliente', 'cancelarSolicitudPago', 'comprobantePagoCliente', 'pagosCliente', 'iniciarSesionCasaCliente', 'soporteCliente', 'crearSoporteCliente', 'solicitarProductoCliente', 'solicitarCarritoCliente', 'reprogramarReserva', 'reservarClase', 'disponibilidadClase']);
     component = new UsuarioComponent(api, {} as any, {} as any, {} as any);
     api.soporteCliente.and.returnValue(of([]));
     component.perfil = {
