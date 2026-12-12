@@ -13,7 +13,7 @@
       [attr.title]="menuContraido ? 'Expandir menú' : 'Contraer menú'">{{menuContraido ? '☰' : '×'}}</button>
     </div>
 
-    <span class="trainer-nav-label">NAVEGACIÓN PRINCIPAL</span>
+    <span class="trainer-nav-label">PANEL ENTRENADOR</span>
     <nav class="trainer-menu gd-trainer-figma-nav" aria-label="Menú principal de Mallqui Gym para el entrenador">
       <button type="button" *ngFor="let item of gdMenuEntrenador"
               [class.active]="seccion===item.destino" [attr.aria-current]="seccion===item.destino?'page':null"
@@ -26,8 +26,18 @@
       </button>
     </nav>
 
-    <div class="trainer-sidebar-bottom">
-      <div class="trainer-sidebar-identity"><span class="trainer-identity-avatar" aria-hidden="true">MG</span><span><b>{{nombreEntrenador}}</b><small>Cuenta de entrenador</small></span></div>
+    <div class="trainer-sidebar-bottom trainer-ordered-logout">
+      <button type="button" class="trainer-logout-nav"
+        (click)="cerrarSesion()"
+        [disabled]="cerrandoSesion || cargando || guardandoRutina || guardandoEjercicio || !!actualizandoReservaId"
+        aria-label="Cerrar sesión" title="Cerrar sesión">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
+          stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"/>
+          <path d="m14 16 4-4-4-4M8 12h10"/>
+        </svg>
+        <span>Cerrar sesión</span>
+      </button>
     </div>
   </aside>
 
@@ -44,14 +54,16 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-5L4 8"/><path d="M4 3v5h5M4 13a8 8 0 0 0 14 5l2-2"/><path d="M20 21v-5h-5"/></svg>
           {{cargando ? 'Actualizando...' : 'Actualizar datos'}}
         </button>
-        <button type="button" class="trainer-top-exit"
-          (click)="cerrarSesion()"
-          [disabled]="cerrandoSesion || cargando || guardandoRutina || guardandoEjercicio || !!actualizandoReservaId"
-          aria-label="Cerrar sesión" title="Cerrar sesión">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-            <path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"/>
-            <path d="M14 16l4-4-4-4M8 12h10"/>
+        <button type="button" class="trainer-top-notifications" (click)="cambiar('notificaciones')"
+          [attr.aria-label]="'Ver notificaciones. ' + gdSolicitudesPendientesEntrenador.length + ' solicitudes pendientes'"
+          [attr.aria-current]="seccion==='notificaciones' ? 'page' : null"
+          title="Notificaciones">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+            <path d="M10 21h4"/>
           </svg>
+          <span *ngIf="gdSolicitudesPendientesEntrenador.length > 0" class="trainer-notification-dot" aria-hidden="true"></span>
         </button>
         <button type="button" class="trainer-gd-account" aria-label="Opciones de mi cuenta" [attr.aria-expanded]="gdMenuCuentaAbierto" (click)="gdMenuCuentaAbierto=!gdMenuCuentaAbierto">
           <span class="trainer-gd-avatar" aria-hidden="true">{{gdInicialesEntrenador}}</span>
