@@ -2961,6 +2961,9 @@ export class UsuarioComponent implements OnInit, OnDestroy {
         ? (['casa','club','asistencias'].includes(moduloRuta) ? 'rutinas' : safeModule(moduloRuta))
         : (this.planSolicitadoRuta ? 'pagos' : 'inicio');
     }catch{this.moduloActivo='inicio';}
+    // Un enlace directo a «Mis pagos» debe abrir el historial, no las suscripciones.
+    // Los enlaces con ?plan= conservan su flujo de selección y compra.
+    if(this.moduloActivo==='pagos' && !this.planSolicitadoRuta)this.pestanaMembresia='pagos';
     // El diagnóstico integral comprueba caja/ventas y puede tardar decenas de
     // segundos; no bloquear ni competir con los datos del socio al iniciar.
     this.cargar();
