@@ -37,14 +37,8 @@ import {
             <button type="button" [class.active]="moduloActivo==='rutinas'" (click)="abrirModulo('rutinas')" title="Ver el plan indicado por tu entrenador">Mi rutina</button>
             <button type="button" [class.active]="moduloActivo==='progreso'" (click)="abrirModulo('progreso')" title="Ver mis avances y asistencias">Mi progreso</button>
             <button type="button" [class.active]="moduloActivo==='pagos'" (click)="abrirPagosDesdeInicio()" title="Ver mis pagos y comprobantes">Mis pagos</button>
-            <details class="mg-overview-more-nav">
-              <summary aria-label="Más opciones del gimnasio">Más <span aria-hidden="true">⌄</span></summary>
-              <div class="mg-overview-more-panel">
-                <button type="button" (click)="abrirModulo('reservas')">Mis reservas</button>
-                <button type="button" (click)="abrirModulo('productos')">Productos</button>
-                <button type="button" (click)="abrirModulo('soporte')">Ayuda</button>
-              </div>
-            </details>
+            <button type="button" [class.active]="moduloActivo==='productos'" (click)="abrirModulo('productos')">Productos</button>
+            <button type="button" [class.active]="moduloActivo==='soporte'" (click)="abrirModulo('soporte')">Ayuda</button>
           </nav>
 
           <div class="mallqui-apex-user">
