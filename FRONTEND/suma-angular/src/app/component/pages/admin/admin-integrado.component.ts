@@ -919,9 +919,11 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
              (keydown.escape)="gdCerrarRegistrarMembresia()">
           <section class="gd-membership-modal gd-membership-register-modal" role="dialog" aria-modal="true"
                    aria-labelledby="gd-member-register-title">
-            <header class="gd-membership-modal-head">
-              <div><span>CONTROL DE MEMBRESÍAS</span><h2 id="gd-member-register-title">Registrar membresía</h2>
-              <p>Selecciona el socio, confirma la tarifa y registra el pago desde el sistema.</p></div>
+            <header class="gd-membership-modal-head gd-member-quick-header">
+              <div class="gd-member-quick-intro">
+                <span class="gd-member-quick-check" aria-hidden="true">✓</span>
+                <h2 id="gd-member-register-title">Registrar membresía</h2>
+              </div>
               <button type="button" aria-label="Cerrar formulario" (click)="gdCerrarRegistrarMembresia()"
                       [disabled]="membresiaGuardando">×</button>
             </header>
@@ -929,115 +931,98 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
               <p *ngIf="ultimoAccesoCliente" class="gd-membership-modal-info" role="status">
                 Cuenta del socio creada: {{ultimoAccesoCliente}}.
               </p>
-              <form (ngSubmit)="contratarMembresia()" novalidate>
-              <nav class="mg-simple-wizard" aria-label="Pasos para registrar una membresía">
-                <button type="button" [class.active]="pasoMembresia===1" [class.done]="pasoMembresia>1"
-                  (click)="pasoMembresia=1"><span>1</span> Buscar socio</button>
-                <button type="button" [class.active]="pasoMembresia===2" [class.done]="pasoMembresia>2"
-                  [disabled]="!membresiaForm.id_cliente || membresiaEstadoCargando || !!membresiaEstadoError" (click)="pasoMembresia=2"><span>2</span> Elegir membresía</button>
-                <button type="button" [class.active]="pasoMembresia===3"
-                  [disabled]="!membresiaForm.id_cliente || !planEnMembresia || membresiaEstadoCargando || !!membresiaEstadoError"
-                  (click)="pasoMembresia=3"><span>3</span> Confirmar y guardar</button>
-              </nav>
-              <section class="mg-wizard-screen" *ngIf="pasoMembresia===1">
-                <h3>Paso 1. Selecciona un socio</h3>
-                <p class="mg-wizard-tip">Si no aparece en la lista, regístralo primero.</p>
-                <label>Socio
-                  <select [(ngModel)]="membresiaForm.id_cliente" (ngModelChange)="consultarEstadoMembresiaSocio()" name="mcliente" required>
-                    <option [ngValue]="0">Selecciona un socio</option>
-                    <option *ngFor="let c of clientes" [ngValue]="c.id_cliente">{{nombreCliente(c)}}</option>
-                  </select>
+              <form class="gd-member-quick-form" (ngSubmit)="contratarMembresia()" novalidate>
+                <label class="gd-member-quick-field" for="gd-socio-membresia-buscar">Buscar socio
+                  <input id="gd-socio-membresia-buscar" name="gdBuscarSocio" type="search"
+                         autocomplete="off" [ngModel]="gdBuscarSocioMembresia"
+                         (ngModelChange)="gdActualizarBusquedaSocioMembresia($event)"
+                         placeholder="Nombre o DNI">
                 </label>
-                <p *ngIf="!membresiaForm.id_cliente" class="mg-boton-bloqueado-explicacion" role="status">
-                  Selecciona un socio para activar «Siguiente».
+                <div *ngIf="gdBuscarSocioMembresia.trim() && !membresiaForm.id_cliente"
+                     class="gd-member-quick-options" role="group" aria-label="Resultados de búsqueda de socios">
+                  <button *ngFor="let c of gdSociosEncontradosMembresia" type="button"
+                          (click)="gdSeleccionarSocioMembresia(c)">
+                    <strong>{{nombreCliente(c)}}</strong><small>DNI: {{c.dni || 'No registrado'}}</small>
+                  </button>
+                  <p *ngIf="!gdSociosEncontradosMembresia.length" role="status">
+                    No se encontró el socio. Comprueba su nombre o DNI.
+                  </p>
+                </div>
+                <p *ngIf="membresiaForm.id_cliente" class="gd-member-quick-selected" role="status">
+                  ✓ Socio seleccionado: <b>{{nombreSocioEnMembresia}}</b>
+                  <button type="button" (click)="gdCambiarSocioMembresia()">Cambiar</button>
                 </p>
-                <p *ngIf="membresiaEstadoCargando" role="status" class="mg-wizard-tip">Comprobando membresía vigente...</p>
-                <div class="mg-wizard-attention" *ngIf="membresiaVigente" role="status">
-                  <strong>Este socio ya tiene una membresía vigente.</strong>
-                  <p>Plan: {{membresiaVigente.membresia?.nombre}}. Vence: {{membresiaVigente.fecha_fin | date:'dd/MM/yyyy':'UTC'}}.</p>
-                  <p>Al continuar renovarás su plan actual, sin crear otra membresía.</p>
-                </div>
-                <div class="mg-wizard-attention" *ngIf="membresiaEstadoError" role="alert">
-                  <strong>{{membresiaEstadoError}}</strong>
-                  <button type="button" class="admin-secondary" (click)="consultarEstadoMembresiaSocio()">Reintentar consulta</button>
-                </div>
-                <div class="mg-wizard-actions">
-                  <button type="button" class="admin-primary" [disabled]="!membresiaForm.id_cliente || membresiaEstadoCargando || !!membresiaEstadoError"
-                    (click)="pasoMembresia=2">Siguiente: elegir plan →</button>
-                  <button type="button" class="admin-secondary" (click)="abrirNuevoSocioDesdeDashboard()">+ Registrar socio nuevo</button>
-                </div>
-              </section>
-              <section class="mg-wizard-screen" *ngIf="pasoMembresia===2">
-                <h3>{{membresiaVigente ? 'Paso 2. Revisa el plan vigente' : 'Paso 2. Elige el plan'}}</h3>
-                <p class="mg-wizard-tip">{{membresiaVigente ? 'La renovación extiende la vigencia del plan actual. No se cobra nada hasta confirmar.' : 'Selecciona la tarifa publicada. Aún no se registrará ningún pago.'}}</p>
-                <div class="mg-wizard-summary" *ngIf="membresiaVigente" role="status">
-                  <p><b>Plan a renovar:</b> {{membresiaVigente.membresia?.nombre}}</p>
-                  <p><b>Fecha de vencimiento actual:</b> {{membresiaVigente.fecha_fin | date:'dd/MM/yyyy':'UTC'}}</p>
-                </div>
-                <label *ngIf="!membresiaVigente">Tipo de membresía
-                  <select [(ngModel)]="membresiaForm.id_membresia" name="mplan" required>
-                    <option [ngValue]="0">Seleccionar membresía</option>
+                <p *ngIf="membresiaEstadoCargando" class="gd-member-quick-status" role="status">
+                  Consultando la membresía de este socio…
+                </p>
+                <p *ngIf="membresiaEstadoError" class="gd-member-quick-alert" role="alert">
+                  {{membresiaEstadoError}}
+                  <button type="button" (click)="consultarEstadoMembresiaSocio()">Reintentar</button>
+                </p>
+                <p *ngIf="membresiaVigente" class="gd-member-quick-selected">
+                  Este socio ya tiene una membresía vigente. Se renovará el mismo plan:
+                  <b>{{membresiaVigente.membresia?.nombre}}</b>.
+                </p>
+                <label class="gd-member-quick-field" for="gd-membresia-tarifa">Tipo de membresía
+                  <select id="gd-membresia-tarifa" name="mplan"
+                          [(ngModel)]="membresiaForm.id_membresia" required
+                          [disabled]="!membresiaForm.id_cliente || membresiaEstadoCargando || !!membresiaEstadoError || !!membresiaVigente">
+                    <option [ngValue]="0">Selecciona una membresía</option>
                     <option *ngFor="let m of planesOfertaPrincipal" [ngValue]="m.id_membresia">
-                      {{m.nombre}} · {{m.duracion_meses}} mes(es) · S/ {{m.precio}}
+                      {{m.nombre}} · {{m.duracion_meses}} mes(es) · S/ {{m.precio | number:'1.2-2'}}
+                    </option>
+                    <option *ngIf="membresiaVigente" [ngValue]="membresiaForm.id_membresia">
+                      {{membresiaVigente.membresia?.nombre}} (plan vigente)
                     </option>
                   </select>
                 </label>
-                <p *ngIf="planesCargando && !membresiaVigente" role="status">Consultando membresías del gimnasio...</p>
-                <p *ngIf="!planesCargando && planesError && !membresiaVigente" role="alert">{{planesError}}</p>
-                <p *ngIf="!planesCargando && !planesError && !planesOfertaPrincipal.length && !membresiaVigente" role="status">No se pudieron encontrar membresías para asignar. Revisa los registros existentes.</p>
-                <p *ngIf="!planesCargando && !planesError && !membresiaVigente && !membresiaForm.id_membresia && planesOfertaPrincipal.length"
-                  class="mg-boton-bloqueado-explicacion" role="status">
-                  Elige una membresía para activar «Siguiente: confirmar».
-                </p>
-                <div class="mg-wizard-actions">
-                  <button type="button" class="admin-secondary" (click)="pasoMembresia=1">← Anterior</button>
-                  <button type="button" class="admin-primary"
-                    [disabled]="membresiaEstadoCargando || !!membresiaEstadoError || !planEnMembresia || (!membresiaVigente && (planesCargando || !!planesError || !planesOfertaPrincipal.length))"
-                    (click)="pasoMembresia=3">Siguiente: confirmar →</button>
-                  <button *ngIf="!membresiaVigente && (!planesOfertaPrincipal.length || !!planesError)" type="button" class="admin-secondary"
-                    (click)="cargarMembresias(false)">Consultar membresías disponibles</button>
+                <p *ngIf="planesCargando && !membresiaVigente" class="gd-member-quick-status">Consultando tarifas…</p>
+                <p *ngIf="planesError && !membresiaVigente" class="gd-member-quick-alert" role="alert">{{planesError}}</p>
+                <div class="gd-member-quick-dates">
+                  <label class="gd-member-quick-field">Fecha de inicio
+                    <input type="date" [value]="gdFechaInicioMembresiaVista" readonly
+                           aria-label="Fecha de inicio estimada">
+                  </label>
+                  <label class="gd-member-quick-field">Fecha de fin
+                    <input type="date" [value]="gdFechaFinMembresiaVista" readonly
+                           aria-label="Fecha de fin estimada según membresía">
+                  </label>
                 </div>
-              </section>
-              <section class="mg-wizard-screen" *ngIf="pasoMembresia===3">
-                <h3>Paso 3. Revisa y confirma</h3>
-                <p class="mg-wizard-tip">Comprueba el socio y el importe antes de realizar el cobro.</p>
-                <div class="mg-wizard-summary" aria-live="polite">
-                  <p><b>Socio:</b> {{nombreSocioEnMembresia}}</p>
-                  <p><b>Operación:</b> {{membresiaVigente ? "Renovación" : "Membresía nueva"}}</p>
-                  <p *ngIf="membresiaVigente"><b>Vigente hasta:</b> {{membresiaVigente.fecha_fin | date:"dd/MM/yyyy":"UTC"}}</p>
-                  <p><b>Membresía:</b> {{planEnMembresia?.nombre || 'Sin membresía seleccionada'}}</p>
-                  <p><b>Total a registrar:</b> S/ {{(planEnMembresia?.precio || 0) | number:'1.2-2'}}</p>
-                </div>
-                <div class="form-row">
-                  <label>Método de pago
+                <small class="gd-member-quick-hint">Fechas orientativas. El sistema confirma el periodo al guardar.</small>
+                <div class="gd-member-quick-payment">
+                  <label class="gd-member-quick-field">Método de pago
                     <select [(ngModel)]="membresiaForm.metodo_pago" name="mmetodo">
-                      <option>Efectivo</option><option>Yape</option><option>Plin</option><option>Transferencia</option><option>Tarjeta</option>
+                      <option>Efectivo</option><option>Yape</option><option>Plin</option>
+                      <option>Transferencia</option><option>Tarjeta</option>
                     </select>
                   </label>
-                  <label>Número de operación
+                  <label *ngIf="membresiaForm.metodo_pago!=='Efectivo'" class="gd-member-quick-field">N.º de operación
                     <input [(ngModel)]="membresiaForm.numero_operacion" name="moperacion"
-                      [required]="membresiaForm.metodo_pago!=='Efectivo'"
-                      [placeholder]="membresiaForm.metodo_pago==='Efectivo' ? 'No es necesario' : 'Número del comprobante'">
+                           maxlength="100" autocomplete="off" placeholder="Referencia del pago" required>
                   </label>
                 </div>
-                <div class="mg-wizard-attention" *ngIf="membresiaForm.metodo_pago==='Efectivo' && !caja?.caja_abierta">
-                  <strong>Para activar «Confirmar membresía y pago» primero abre Caja.</strong>
-                  <p>No se realizará ningún cobro hasta que pulses el botón de confirmación.</p>
-                  <button type="button" class="admin-secondary" (click)="irACajaParaContinuar('membresias')">Ir a Caja →</button>
-                </div>
-                <p *ngIf="membresiaForm.metodo_pago!=='Efectivo' && !membresiaForm.numero_operacion?.trim()"
-                  class="mg-boton-bloqueado-explicacion" role="status">
-                  Escribe el número de operación de {{membresiaForm.metodo_pago}} para activar la confirmación.
+                <p *ngIf="membresiaForm.metodo_pago==='Efectivo' && !caja?.caja_abierta"
+                   class="gd-member-quick-alert" role="status">
+                  Debes abrir Caja para registrar el cobro en efectivo.
+                  <button type="button" (click)="irACajaParaContinuar('membresias')">Ir a Caja</button>
                 </p>
-                <div class="mg-wizard-actions">
-                  <button type="button" class="admin-secondary" [disabled]="membresiaGuardando" (click)="pasoMembresia=2">← Anterior</button>
-                  <button type="submit" class="admin-primary"
-                    [disabled]="membresiaGuardando || membresiaEstadoCargando || !!membresiaEstadoError || (!membresiaVigente && (planesCargando || !!planesError)) || !membresiaForm.id_cliente || !planEnMembresia || (membresiaForm.metodo_pago!=='Efectivo' && !membresiaForm.numero_operacion?.trim()) || (membresiaForm.metodo_pago==='Efectivo' && !caja?.caja_abierta)">
-                    {{membresiaGuardando ? 'Guardando...' : (membresiaVigente ? 'Confirmar renovación y pago' : 'Confirmar membresía y pago')}}
+                <p *ngIf="planEnMembresia" class="gd-member-quick-total">
+                  <span>Total a registrar</span>
+                  <strong>S/ {{planEnMembresia.precio | number:'1.2-2'}}</strong>
+                </p>
+                <p *ngIf="error" class="gd-member-quick-alert" role="alert">{{error}}</p>
+                <footer class="gd-member-quick-actions">
+                  <button type="button" class="gd-member-quick-cancel"
+                          [disabled]="membresiaGuardando" (click)="gdCerrarRegistrarMembresia()">Cancelar</button>
+                  <button type="submit" class="gd-member-quick-submit"
+                          [disabled]="membresiaGuardando || !membresiaForm.id_cliente || membresiaEstadoCargando ||
+                                      !!membresiaEstadoError || !planEnMembresia ||
+                                      (membresiaForm.metodo_pago!=='Efectivo' && !membresiaForm.numero_operacion?.trim()) ||
+                                      (membresiaForm.metodo_pago==='Efectivo' && !caja?.caja_abierta)">
+                    {{membresiaGuardando ? 'Guardando…' : (membresiaVigente ? 'Renovar membresía' : 'Crear membresía')}}
                   </button>
-                </div>
-              </section>
-            </form>
+                </footer>
+              </form>
               <p *ngIf="error" class="gd-membership-modal-error" role="alert">{{error}}</p>
             </div>
           </section>
@@ -3940,6 +3925,61 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   gdMembresiasBusqueda = '';
 
   gdMembresiaFormularioAbierto=false;
+  gdBuscarSocioMembresia='';
+
+  get gdSociosEncontradosMembresia():any[]{
+    const q=this.gdBuscarSocioMembresia.trim().toLocaleLowerCase('es');
+    if(!q)return [];
+    return this.clientes.filter((c:any)=>
+      [this.nombreCliente(c),c?.dni,c?.correo]
+        .some(v=>String(v||'').toLocaleLowerCase('es').includes(q))
+    ).slice(0,6);
+  }
+  gdActualizarBusquedaSocioMembresia(valor:string):void{
+    const texto=String(valor||'');
+    this.gdBuscarSocioMembresia=texto;
+    if(this.membresiaForm.id_cliente){
+      const seleccionado=this.clientes.find((c:any)=>Number(c.id_cliente)===Number(this.membresiaForm.id_cliente));
+      if(!seleccionado || texto!==this.nombreCliente(seleccionado)){
+        this.membresiaForm.id_cliente=0;
+        this.membresiaForm.id_membresia=0;
+        this.membresiaVigente=null;
+        this.membresiaEstadoError='';
+      }
+    }
+  }
+  gdSeleccionarSocioMembresia(c:any):void{
+    const id=Number(c?.id_cliente||0);
+    if(!id)return;
+    this.gdBuscarSocioMembresia=this.nombreCliente(c);
+    this.membresiaForm.id_cliente=id;
+    this.consultarEstadoMembresiaSocio();
+  }
+  gdCambiarSocioMembresia():void{
+    this.gdBuscarSocioMembresia='';
+    this.membresiaForm.id_cliente=0;
+    this.membresiaForm.id_membresia=0;
+    this.membresiaVigente=null;
+    this.membresiaEstadoError='';
+    this.membresiaEstadoCargando=false;
+  }
+  get gdFechaInicioMembresiaVista():string{
+    const hoy=this.fechaLocalHoy();
+    const actual=String(this.membresiaVigente?.fecha_fin||'').slice(0,10);
+    return this.membresiaVigente && /^\d{4}-\d{2}-\d{2}$/.test(actual) && actual>hoy ? actual : hoy;
+  }
+  get gdFechaFinMembresiaVista():string{
+    const duracion=Math.max(0,Number(this.planEnMembresia?.duracion_meses||0));
+    if(!duracion)return '';
+    const inicio=this.gdFechaInicioMembresiaVista;
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(inicio))return '';
+    const [year,month,day]=inicio.split('-').map(Number);
+    const primerDia=new Date(Date.UTC(year,month-1+duracion,1));
+    const ultimoDia=new Date(Date.UTC(primerDia.getUTCFullYear(),primerDia.getUTCMonth()+1,0)).getUTCDate();
+    primerDia.setUTCDate(Math.min(day,ultimoDia));
+    return primerDia.toISOString().slice(0,10);
+  }
+
   gdDetalleMembresia:{cliente:any;membresia:any|null;estado:string}|null=null;
   gdVerDetalleMembresia(registro:{cliente:any;membresia:any|null;estado:string}):void{
     this.gdDetalleMembresia=registro;
@@ -3949,6 +3989,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     this.gdDetalleMembresia=null;
     this.error='';
     this.pasoMembresia=1;
+    this.gdBuscarSocioMembresia='';
     this.membresiaForm={id_cliente:0,id_membresia:0,metodo_pago:'Efectivo',numero_operacion:''};
     this.membresiaVigente=null;
     this.membresiaEstadoError='';
@@ -7868,6 +7909,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     this.gdMembresiaFormularioAbierto=true;
     this.pasoMembresia=1;
     this.membresiaForm={...this.membresiaForm,id_cliente:id,id_membresia:0};
+    this.gdBuscarSocioMembresia=this.nombreCliente(c);
     this.cargarCaja();
     this.consultarEstadoMembresiaSocio();
   }
