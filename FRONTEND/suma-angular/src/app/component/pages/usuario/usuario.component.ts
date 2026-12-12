@@ -1457,9 +1457,9 @@ import {
                 <div>
                   <h2>Ejercicios de hoy</h2>
                   <p *ngIf="tieneRutinaAsignadaGym">{{ejerciciosCompletadosVista}} de {{ejerciciosDisponiblesCliente}} completados</p>
-                  <p *ngIf="!tieneRutinaAsignadaGym">2 de 4 completados · Ejemplo visual</p>
+                  <p *ngIf="!tieneRutinaAsignadaGym">{{ejerciciosCompletadosReferencia}} de {{rutinaVisualReferencia.ejercicios.length}} completados · Ejemplo interactivo</p>
                 </div>
-                <strong class="mg-ref-exercise-percent">{{tieneRutinaAsignadaGym ? porcentajeCompletadoVista : 50}}%</strong>
+                <strong class="mg-ref-exercise-percent">{{tieneRutinaAsignadaGym ? porcentajeCompletadoVista : porcentajeCompletadoReferencia}}%</strong>
               </header>
 
               <div *ngIf="tieneRutinaAsignadaGym" class="mg-ref-exercise-progress" role="progressbar" [attr.aria-valuenow]="ejerciciosCompletadosVista" [attr.aria-valuemax]="ejerciciosDisponiblesCliente" aria-valuemin="0" aria-label="Ejercicios completados">
@@ -1467,16 +1467,20 @@ import {
               </div>
 
               <div *ngIf="!tieneRutinaAsignadaGym" class="mg-ref-exercise-progress mg-ref-progress-example"
-                role="progressbar" aria-valuenow="2" aria-valuemax="4" aria-valuemin="0" aria-label="Ejemplo de progreso de ejercicios">
-                <span style="width:50%"></span>
+                role="progressbar" [attr.aria-valuenow]="ejerciciosCompletadosReferencia" [attr.aria-valuemax]="rutinaVisualReferencia.ejercicios.length" aria-valuemin="0" aria-label="Ejemplo de progreso de ejercicios">
+                <span [style.width.%]="porcentajeCompletadoReferencia"></span>
               </div>
 
               <div *ngIf="!tieneRutinaAsignadaGym" class="mg-ref-exercise-list mg-ref-example-exercises"
                    aria-label="Ejercicios ilustrativos de la referencia">
                 <div *ngFor="let e of rutinaVisualReferencia.ejercicios" class="mg-ref-exercise-row"
                      [class.is-completed]="e.completado">
-                  <span class="mg-ref-check mg-ref-example-check" [class.is-checked]="e.completado"
-                        aria-hidden="true">{{e.completado ? '✓' : ''}}</span>
+                  <button type="button" class="mg-ref-check mg-ref-example-check" role="checkbox"
+                          [attr.aria-checked]="e.completado"
+                          [attr.aria-label]="(e.completado ? 'Desmarcar ' : 'Marcar como completado: ') + e.nombre"
+                          (click)="alternarEjercicioReferencia(e)">
+                    <span *ngIf="e.completado" aria-hidden="true">✓</span>
+                  </button>
                   <div class="mg-ref-exercise-info">
                     <strong>{{e.nombre}}</strong>
                     <span>{{e.indicacion}}</span>
@@ -2773,12 +2777,24 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     duracion:'45 min',
     intensidad:'Intermedio',
     ejercicios:[
-      {nombre:'Sentadilla con barra',indicacion:'4 series · 8–10 reps',peso:'60 kg',completado:true},
-      {nombre:'Press de banca',indicacion:'4 series · 8–10 reps',peso:'35 kg',completado:true},
+      {nombre:'Sentadilla con barra',indicacion:'4 series · 8–10 reps',peso:'60 kg',completado:false},
+      {nombre:'Press de banca',indicacion:'4 series · 8–10 reps',peso:'35 kg',completado:false},
       {nombre:'Remo con mancuerna',indicacion:'3 series · 12 reps',peso:'18 kg',completado:false},
       {nombre:'Plancha frontal',indicacion:'3 series · 45 segundos',peso:'Peso corporal',completado:false}
     ]
   };
+
+  /** Marca/desmarca la demostración: no escribe avances ficticios en la base de datos. */
+  alternarEjercicioReferencia(e:{completado:boolean}):void{
+    e.completado=!e.completado;
+  }
+  get ejerciciosCompletadosReferencia():number{
+    return this.rutinaVisualReferencia.ejercicios.filter(e=>e.completado).length;
+  }
+  get porcentajeCompletadoReferencia():number{
+    const total=this.rutinaVisualReferencia.ejercicios.length;
+    return total ? Math.round(this.ejerciciosCompletadosReferencia*100/total) : 0;
+  }
 
   /** Progreso respaldado por una sesión registrada en MySQL, no datos de ejemplo. */
   rutinaVistaCompletados:Record<number,boolean>={};
