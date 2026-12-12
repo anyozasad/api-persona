@@ -153,64 +153,6 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
           </article>
         </section>
 
-        <div class="progress-empty-guidance" *ngIf="!tieneActividadProgreso" role="status">
-           <strong>Tu progreso comienza con el primer entrenamiento.</strong>
-           Cuando completes una sesión o registres una asistencia, verás tus resultados aquí.
-           <div class="mg-progress-next-buttons">
-             <button type="button" class="mg-go-train" (click)="navegar.emit('casa')">Ir a Entrenar →</button>
-             <button type="button" class="mg-progress-alternative" (click)="navegar.emit('clases')">Ver clases</button>
-           </div>
-         </div>
-         <details class="mg-progress-goal-disclosure">
-           <summary class="mg-progress-goal-summary">
-             <span class="mg-progress-goal-icon" aria-hidden="true">◎</span>
-             <span class="mg-progress-goal-summary-text">
-               <small>TU META PERSONAL</small>
-               <strong>{{meta.sesiones_semanales || 3}} {{(meta.sesiones_semanales || 3)===1 ? 'entrenamiento' : 'entrenamientos'}} por semana</strong>
-               <em>Organiza tu objetivo incluso antes de la primera sesión</em>
-             </span>
-             <span class="mg-progress-goal-expand">Ajustar meta <b aria-hidden="true">⌄</b></span>
-           </summary>
-        <section class="client-goal-card">
-          <div class="client-goal-copy">
-            <span>META SEMANAL PERSONAL</span>
-            <h2>Elige una meta realista</h2>
-            <p>Elige entre 1 y 4 sesiones por semana. La meta sirve para organizar tu constancia, no para entrenar en exceso.</p>
-          </div>
-
-          <form class="client-goal-form" (ngSubmit)="guardarMeta()">
-            <div class="goal-session-control">
-              <span>SESIONES POR SEMANA</span>
-              <div class="goal-session-options" role="group" aria-label="Sesiones por semana">
-                <button type="button"
-                        *ngFor="let n of [1,2,3,4]"
-                        [class.active]="meta.sesiones_semanales===n"
-                        (click)="seleccionarMetaSesiones(n)">
-                  <b>{{n}}</b>
-                  <small>{{n===1 ? 'sesión' : 'sesiones'}}</small>
-                </button>
-              </div>
-            </div>
-
-            <div class="goal-form-actions">
-              <label class="client-reminder-toggle">
-                <input type="checkbox" [(ngModel)]="meta.recordatorios" name="meta_recordatorios">
-                <span class="reminder-switch" aria-hidden="true"><i></i></span>
-                <span class="reminder-copy">
-                  <b>Recordatorios</b>
-                  <small>{{meta.recordatorios ? 'Activados' : 'Desactivados'}}</small>
-                </span>
-              </label>
-
-              <button type="submit" class="goal-save-button" [disabled]="guardandoMeta">
-                <span>{{guardandoMeta ? 'Guardando...' : 'Guardar meta'}}</span>
-                <b *ngIf="!guardandoMeta">→</b>
-              </button>
-            </div>
-          </form>
-        </section>
-         </details>
-
          <ng-container *ngIf="tieneActividadProgreso">
          <section class="client-progress-kpis">
           <article>
