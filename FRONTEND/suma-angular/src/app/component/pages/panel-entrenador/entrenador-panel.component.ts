@@ -147,7 +147,7 @@ export class EntrenadorPanelComponent implements OnInit {
   gdRutinaEjercicioSeleccionada=0;
   get tituloVistaGymdashEntrenador():string {
     const v:Record<string,string>={
-      resumen:'Dashboard',clientes:'Usuarios',ejercicios:'Biblioteca de Ejercicios',
+      resumen:'Panel de Control',clientes:'Usuarios',ejercicios:'Biblioteca de Ejercicios',
       rutinas:'Rutinas',estadisticas:'Estadísticas',notificaciones:'Notificaciones',
       configuracion:'Configuración',clases:'Horarios de clases',reservas:'Asistencia a clases'
     };

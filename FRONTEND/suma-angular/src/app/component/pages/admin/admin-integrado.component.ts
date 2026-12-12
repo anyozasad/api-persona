@@ -26,7 +26,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
         <button type="button" class="mg-mantis-icon-button mg-mantis-nav-toggle" (click)="toggleSidebar()"
           [attr.aria-label]="sidebarCerrado ? 'Expandir menú' : 'Contraer menú'" [attr.title]="sidebarCerrado ? 'Expandir menú' : 'Contraer menú'">☰</button>
         <div class="mg-top-greeting">
-          <h1>{{seccion==='dashboard' ? 'Dashboard' : tituloActual}}</h1>
+          <h1>{{seccion==='dashboard' ? 'Panel de Control' : tituloActual}}</h1>
           <span>{{fechaDashboard}}</span>
         </div>
       </div>
