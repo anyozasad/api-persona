@@ -37,7 +37,7 @@ export const routes: Routes = [
   { path: 'gastos', loadComponent: () => import('./component/pages/admin/admin-integrado.component').then(m => m.AdminIntegradoComponent), canActivate: [authGuard, roleGuard(['Administrador'])], data: { seccion: 'gastos' } },
   { path: 'configuracion', loadComponent: () => import('./component/pages/admin/admin-integrado.component').then(m => m.AdminIntegradoComponent), canActivate: [authGuard, roleGuard(['Administrador'])], data: { seccion: 'configuracion' } },
   { path: 'kardex', loadComponent: () => import('./component/pages/admin/admin-integrado.component').then(m => m.AdminIntegradoComponent), canActivate: [authGuard, roleGuard(['Administrador'])], data: { seccion: 'kardex' } },
-  { path: 'usuarios', loadComponent: () => import('./component/pages/admin/admin-integrado.component').then(m => m.AdminIntegradoComponent), canActivate: [authGuard, roleGuard(['Administrador'])], data: { seccion: 'usuarios' } },
+  { path: 'usuarios', redirectTo: 'clientes', pathMatch: 'full' },
   { path: 'auditoria', redirectTo: 'configuracion', pathMatch: 'full' },
   { path: 'reportes', loadComponent: () => import('./component/pages/admin/admin-integrado.component').then(m => m.AdminIntegradoComponent), canActivate: [authGuard, roleGuard(['Administrador'])], data: { seccion: 'reportes-admin' } },
   { path: 'pagos', redirectTo: 'membresias', pathMatch: 'full' },
