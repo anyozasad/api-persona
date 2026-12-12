@@ -988,4 +988,25 @@ describe('Portal del cliente - sincronización real con MySQL', () => {
   });
 
 
+  it('muestra exactamente las cuatro transacciones de la referencia sin convertirlas en pagos reales', () => {
+    const registros=component.pagosVisualReferencia;
+    expect(registros).toHaveSize(4);
+    expect(registros.map(p=>p.referencia)).toEqual(['#GF-84112','#GF-81608','#GF-79552','#GF-77103']);
+    expect(registros.map(p=>p.fecha)).toEqual(['04 Mar 2026','03 Feb 2026','03 Ene 2026','02 Dic 2025']);
+    expect(registros.map(p=>p.concepto)).toEqual(['Plan Pro','Plan Pro','Plan Base','Plan Base']);
+    expect(registros.map(p=>p.total)).toEqual(['$40.00','$40.00','$25.00','$25.00']);
+    expect(registros.map(p=>p.estado)).toEqual(['Aprobado','Aprobado','Aprobado','Rechazado']);
+    expect(component.pagos).toEqual([]);
+    expect(api.comprarMembresiaCliente).toBeUndefined();
+  });
+
+  it('conserva separados los pagos reales de MySQL y los registros visuales de ejemplo', () => {
+    const real=[{id_pago:90,estado_pago:'Completado',monto:40,fecha_pago:'2026-12-12'}];
+    component.pagos=real;
+    expect(component.pagos).toBe(real);
+    expect(component.pagosVisualReferencia[0].referencia).toBe('#GF-84112');
+    expect(component.ultimoPagoCompletado?.id_pago).toBe(90);
+  });
+
+
 });
