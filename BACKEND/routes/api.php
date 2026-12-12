@@ -237,6 +237,7 @@ Route::middleware(['auth:sanctum', 'rol:Entrenador', 'auditoria'])->prefix('mi-e
     Route::get('/clientes', [PortalEntrenadorController::class, 'clientes']);
     Route::get('/rutinas', [PortalEntrenadorController::class, 'rutinas']);
     Route::get('/clases', [PortalEntrenadorController::class, 'clases']);
+    Route::post('/clases', [PortalEntrenadorController::class, 'crearClase']);
     Route::get('/reservas', [PortalEntrenadorController::class, 'reservas']);
 });
 
