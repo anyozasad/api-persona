@@ -231,3 +231,179 @@
 .member-page.wix-reference-interior .mg-pay-compact-checkout .membership-payment-form select[name="id_membresia"]{
   width:100%;min-height:45px;border-radius:2px;
 }
+
+
+/* Checkout aislado. Mantiene el encabezado Wix y el tema general negro/plomo. */
+.member-page .mg-checkout-flow{
+  max-width:990px;width:100%;margin:0 auto;
+  padding:14px 0 60px;
+  color:#f8fafc;
+  scroll-margin-top:105px;
+}
+.member-page .mg-checkout-back{
+  display:inline-flex;align-items:center;gap:8px;
+  border:none;background:transparent;color:#bfc9cf;
+  padding:9px 0;margin:0 0 15px;
+  font:inherit;font-size:13px;font-weight:700;cursor:pointer;
+}
+.member-page .mg-checkout-header{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:18px;flex-wrap:wrap;margin:0 0 24px;
+}
+.member-page .mg-checkout-header span{
+  display:block;color:#ff758d;font-size:12px;font-weight:900;letter-spacing:1px;
+}
+.member-page .mg-checkout-header h2{
+  color:#fff;font-size:clamp(28px,3vw,36px);font-weight:850;
+  margin:7px 0 0;line-height:1.2;letter-spacing:-.02em;
+}
+.member-page .mg-checkout-security{
+  display:inline-flex;align-items:center;background:#19382d;color:#abefc8;
+  border:1px solid #305143;padding:9px 13px;
+  font-size:12px;font-weight:800;
+}
+.member-page .mg-checkout-grid{
+  display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.9fr);
+  align-items:start;gap:18px;
+}
+.member-page .mg-checkout-panel,
+.member-page .mg-checkout-result,
+.member-page .mg-checkout-receipt{
+  min-width:0;border:1px solid #34414b;background:#17232d;
+  border-radius:4px;padding:25px;color:#f5f7fa;
+}
+.member-page .mg-checkout-panel h3,
+.member-page .mg-checkout-result h3,
+.member-page .mg-checkout-receipt h3{
+  font-size:17px;color:#fff;font-weight:900;margin:0 0 8px;
+}
+.member-page .mg-checkout-muted{
+  font-size:12px;line-height:1.6;color:#a5b1b9;margin:0 0 21px;
+}
+.member-page .mg-checkout-panel label{
+  display:grid;gap:8px;margin:0 0 17px;
+  font-size:12px;font-weight:750;color:#d8e0e4;
+}
+.member-page .mg-checkout-panel select,
+.member-page .mg-checkout-panel input{
+  display:block;width:100%;box-sizing:border-box;
+  min-height:45px;padding:10px 13px;background:#101b24;
+  color:#fff;border:1px solid #47545c;
+  border-radius:3px;font:inherit;font-size:13px;
+}
+.member-page .mg-checkout-panel select:focus-visible,
+.member-page .mg-checkout-panel input:focus-visible,
+.member-page .mg-checkout-panel button:focus-visible,
+.member-page .mg-checkout-flow button:focus-visible{
+  outline:2px solid #ff849c;outline-offset:2px;
+}
+.member-page .mg-checkout-method-summary{
+  display:flex;align-items:center;gap:12px;
+  padding:14px;margin-bottom:18px;
+  border:1px solid #ee5670;background:#222c37;
+  border-radius:3px;
+}
+.member-page .mg-checkout-method-summary>span:first-child{
+  display:grid;place-items:center;flex:0 0 45px;
+  width:45px;height:43px;background:#304052;color:#f8f9fc;
+  font-size:26px;
+}
+.member-page .mg-checkout-method-summary div{display:grid;gap:3px;flex:1;min-width:0}
+.member-page .mg-checkout-method-summary b{font-size:13px;color:#f6f8f9}
+.member-page .mg-checkout-method-summary small{font-size:11px;line-height:1.5;color:#b7c1c7}
+.member-page .mg-checkout-radio{
+  display:block;flex:0 0 13px;width:13px;height:13px;
+  background:#ff607a;border:3px solid #ff607a;border-radius:50%;
+  box-shadow:inset 0 0 0 3px #222c37;
+}
+.member-page .mg-checkout-caution{border-top:1px solid #36434d;padding-top:15px;margin-top:4px;margin-bottom:0}
+.member-page .mg-checkout-summary .mg-checkout-divider{height:1px;background:#3b4852;margin:17px 0}
+.member-page .mg-checkout-summary-line{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  margin:12px 0;font-size:13px;color:#cbd5db;
+}
+.member-page .mg-checkout-summary-line div{display:grid;gap:6px}
+.member-page .mg-checkout-summary-line div>b{color:#fff;font-size:14px}
+.member-page .mg-checkout-summary-line div>small{font-size:12px;color:#a6b4bd}
+.member-page .mg-checkout-summary-line>b{color:#f6f7f9;font-size:15px;white-space:nowrap}
+.member-page .mg-checkout-summary-line.mg-checkout-total{font-size:17px;margin:20px 0}
+.member-page .mg-checkout-total strong{color:#fff;font-size:20px}
+.member-page .mg-checkout-submit{
+  display:inline-flex;justify-content:center;align-items:center;gap:9px;
+  min-height:46px;padding:11px 16px;border:1px solid #ed4c6b;
+  border-radius:3px;background:#ed4c6b;color:#fff;
+  font:inherit;font-size:13px;font-weight:850;
+  cursor:pointer;text-align:center;
+}
+.member-page .mg-checkout-submit:disabled{opacity:.5;cursor:not-allowed}
+.member-page .mg-checkout-summary .mg-checkout-submit{width:100%;margin-top:16px}
+.member-page .mg-checkout-legal{margin:10px 0 0;text-align:center;font-size:11px}
+.member-page .mg-checkout-alert{
+  margin-bottom:20px;background:#25313c;border:1px solid #4b5762;
+  padding:18px;color:#dde5ea;font-size:13px;
+}
+.member-page .mg-checkout-alert button{
+  margin-left:12px;background:#303d49;color:#f7fafb;
+  border:1px solid #52606a;border-radius:2px;padding:8px 12px;cursor:pointer;
+}
+.member-page .mg-checkout-result{
+  padding:40px clamp(16px,4vw,45px);text-align:center;
+  max-width:760px;margin:0 auto 24px;
+}
+.member-page .mg-checkout-status-icon{
+  display:grid;place-items:center;width:73px;height:73px;
+  margin:0 auto 20px;border-radius:50%;font-size:39px;font-weight:700;
+}
+.member-page .mg-checkout-status-icon.pending{background:#4d3c22;color:#ffd17b}
+.member-page .mg-checkout-status-icon.approved{background:#b4fa33;color:#13230a}
+.member-page .mg-checkout-status-icon.rejected{background:#502b35;color:#ffa4b5}
+.member-page .mg-checkout-result h3{font-size:26px;margin:0 0 13px}
+.member-page .mg-checkout-result>p{
+  margin:0 auto 20px;max-width:580px;color:#c0cbd2;
+  line-height:1.7;font-size:14px;
+}
+.member-page .mg-checkout-result .mg-checkout-result-info{
+  background:#1e3640;border:1px solid #335661;
+  padding:15px;color:#c6ebdd;font-size:13px;
+}
+.member-page .mg-checkout-result-actions{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:25px;
+}
+.member-page .mg-checkout-secondary{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px;padding:10px 15px;border:1px solid #59636a;
+  border-radius:3px;background:#26333e;color:#e9edef;
+  font:inherit;font-size:12px;font-weight:800;cursor:pointer;
+}
+.member-page .mg-checkout-result>small{display:block;color:#a3b0b8;margin-top:17px;font-size:12px}
+.member-page .mg-checkout-receipt{max-width:760px;margin:0 auto}
+.member-page .mg-checkout-receipt>header{text-align:center;margin-bottom:18px}
+.member-page .mg-checkout-receipt>header>span{color:#f38a9c;font-size:11px;font-weight:900;letter-spacing:.08em}
+.member-page .mg-checkout-receipt>header h3{font-size:22px;margin-top:7px}
+.member-page .mg-checkout-receipt-paper{
+  background:#fff;color:#1d2529;border:1px solid #dce1e3;
+  max-width:500px;margin:0 auto;padding:22px clamp(14px,3vw,28px);
+  font-family:Arial,sans-serif;
+}
+.member-page .mg-receipt-center{display:grid;gap:5px;text-align:center;margin:0 0 20px}
+.member-page .mg-receipt-center>strong:first-child{font-size:18px;font-weight:900}
+.member-page .mg-receipt-center b{margin-top:8px;font-size:13px}
+.member-page .mg-receipt-center small{font-size:11px;color:#5e666a}
+.member-page .mg-receipt-row{
+  display:flex;justify-content:space-between;align-items:start;gap:16px;
+  border-bottom:1px dashed #cdd2d4;padding:10px 0;
+  color:#40494d;font-size:12px;
+}
+.member-page .mg-receipt-row b{color:#151a1c;text-align:right;word-break:break-word}
+.member-page .mg-receipt-total{font-size:16px;font-weight:900;border-bottom:2px solid #20272b}
+.member-page .mg-receipt-barcode{text-align:center;margin:15px 0}
+.member-page .mg-receipt-barcode img{max-width:100%;height:auto}
+.member-page .mg-checkout-receipt-paper .mg-checkout-muted{font-size:10px;color:#5f6668;line-height:1.45;margin:15px 0 0}
+@media(max-width:760px){
+ .member-page .mg-checkout-flow{padding:0 0 35px}
+ .member-page .mg-checkout-grid{grid-template-columns:1fr}
+ .member-page .mg-checkout-panel,.member-page .mg-checkout-result,.member-page .mg-checkout-receipt{padding:17px}
+ .member-page .mg-checkout-header{align-items:start}
+ .member-page .mg-checkout-security{font-size:11px}
+ .member-page .mg-checkout-result-actions>*{flex:1;min-width:130px}
+}
