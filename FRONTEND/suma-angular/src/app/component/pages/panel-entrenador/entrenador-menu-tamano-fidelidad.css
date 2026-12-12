@@ -392,15 +392,35 @@
 }
 
 
-/* Solo Rutinas: alinear el menú lateral con Inicio/Resumen (256 px).
-   No modificar los anchos de Horarios, las tarjetas ni el menú contraído. */
+/* Rutinas y Horarios: misma alineación que Inicio, ancho compacto y sin saltos.
+   Solo pantallas del Entrenador mencionadas; menú contraído y móvil intactos. */
 @media (min-width:981px) {
-  #mallqui-gymdash-coach#mallqui-gymdash-coach.gd-trainer-routine-mode:not(.menu-contraido) {
+  #mallqui-gymdash-coach#mallqui-gymdash-coach:is(.gd-trainer-routine-mode,.gd-coach-schedule-mode):not(.menu-contraido) {
+    --coach-content-inset:clamp(28px,4.2vw,56px);
     grid-template-columns:256px minmax(0,1fr)!important;
   }
-  #mallqui-gymdash-coach#mallqui-gymdash-coach.gd-trainer-routine-mode:not(.menu-contraido) .trainer-sidebar {
+  #mallqui-gymdash-coach#mallqui-gymdash-coach:is(.gd-trainer-routine-mode,.gd-coach-schedule-mode):not(.menu-contraido) .trainer-sidebar {
     width:256px!important;
     min-width:256px!important;
     max-width:256px!important;
+  }
+  #mallqui-gymdash-coach#mallqui-gymdash-coach:is(.gd-trainer-routine-mode,.gd-coach-schedule-mode):not(.menu-contraido) .trainer-content {
+    grid-column:2!important;
+    width:100%!important;min-width:0!important;max-width:none!important;
+    box-sizing:border-box!important;
+    padding:0 var(--coach-content-inset) 50px!important;
+  }
+  #mallqui-gymdash-coach#mallqui-gymdash-coach:is(.gd-trainer-routine-mode,.gd-coach-schedule-mode):not(.menu-contraido) .trainer-content>.trainer-topbar {
+    box-sizing:border-box!important;
+    width:calc(100% + var(--coach-content-inset) + var(--coach-content-inset))!important;
+    margin:0 calc(0px - var(--coach-content-inset)) 26px!important;
+    padding:0 var(--coach-content-inset)!important;
+  }
+}
+/* Las rutinas deben verse en dos tarjetas por fila, nunca como tarjetas gigantes. */
+@media (min-width:1101px) {
+  #mallqui-gymdash-coach#mallqui-gymdash-coach.gd-trainer-routine-mode #trainer-routines-list .trainer-routines {
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:15px!important;
   }
 }
