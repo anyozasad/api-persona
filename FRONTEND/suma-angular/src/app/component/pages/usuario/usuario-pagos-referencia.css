@@ -1,0 +1,191 @@
+/* Mis pagos: tabla de los datos ilustrativos solicitados.
+   Clases aisladas: no cambiar encabezado, carrusel, módulos, estilos de Wix ni pagos reales. */
+.member-page .mg-pay-reference {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  color: #f0f3f5;
+}
+.member-page .mg-pay-reference-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.member-page .mg-pay-reference-top>div>span {
+  display: block;
+  color: #ff839b;
+  font-size: 11px;
+  letter-spacing: .09em;
+  font-weight: 800;
+}
+.member-page .mg-pay-reference-top h2 {
+  color: #fff;
+  font-size: clamp(21px, 2vw, 29px);
+  font-weight: 800;
+  margin: 5px 0 0;
+}
+.member-page .mg-pay-reference-action,
+.member-page .mg-pay-reference-history-header>button {
+  border: 1px solid #48545b;
+  background: #19252e;
+  color: #f9fafb;
+  border-radius: 2px;
+  min-height: 43px;
+  padding: 9px 16px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+}
+.member-page .mg-pay-reference-action {
+  background: #ed496a;
+  border-color: #ed496a;
+  color: #fff;
+}
+.member-page .mg-pay-reference-action:focus-visible,
+.member-page .mg-pay-reference-history-header>button:focus-visible {
+  outline: 2px solid #ffabc0;
+  outline-offset: 2px;
+}
+.member-page .mg-pay-reference-note {
+  margin: 0;
+  color: #aeb8be;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.member-page .mg-pay-reference-next {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 21px 22px;
+  background: #17222b;
+  border: 1px solid #394550;
+  border-radius: 3px;
+  min-width: 0;
+}
+.member-page .mg-pay-reference-calendar {
+  display: grid;
+  place-items: center;
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  background: #2c3540;
+  border: 1px solid #4b5360;
+  color: #ff839b;
+  font-size: 23px;
+}
+.member-page .mg-pay-reference-next-date {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  flex: 1;
+}
+.member-page .mg-pay-reference-next-plan {
+  display: grid;
+  gap: 5px;
+  min-width: 100px;
+  text-align: right;
+}
+.member-page .mg-pay-reference-next small {
+  color: #adb7bd;
+  font-size: 12px;
+}
+.member-page .mg-pay-reference-next strong {
+  color: #fff;
+  font-size: 18px;
+  font-weight: 800;
+}
+.member-page .mg-pay-reference-next-plan strong {
+  font-size: 16px;
+}
+.member-page .mg-pay-reference-history {
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 3px;
+  border: 1px solid #394550;
+  background: #17222b;
+}
+.member-page .mg-pay-reference-history-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 20px 22px;
+}
+.member-page .mg-pay-reference-history-header h3 {
+  margin: 0 0 5px;
+  color: #f7f9fa;
+  font-size: 17px;
+  font-weight: 800;
+}
+.member-page .mg-pay-reference-history-header p {
+  margin: 0;
+  color: #adb8bf;
+  font-size: 12px;
+}
+.member-page .mg-pay-reference-table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.member-page .mg-pay-reference-table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+  text-align: left;
+}
+.member-page .mg-pay-reference-table th {
+  padding: 14px 20px;
+  border-top: 1px solid #384550;
+  border-bottom: 1px solid #384550;
+  background: #1c2933;
+  color: #a9b4be;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.member-page .mg-pay-reference-table td {
+  padding: 17px 20px;
+  border-bottom: 1px solid #313f49;
+  color: #e3e9ed;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.member-page .mg-pay-reference-table tr:last-child td { border-bottom: 0; }
+.member-page .mg-pay-reference-table td.mg-pay-reference-id { font-weight: 800; }
+.member-page .mg-pay-reference-status {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  background: #1d423b;
+  color: #99e8bf;
+  padding: 5px 9px;
+  border-radius: 2px;
+}
+.member-page .mg-pay-reference-status.rejected {
+  background: #482b33;
+  color: #ff9faf;
+}
+.member-page .mg-pay-reference-receipt {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid #53616a;
+  border-radius: 2px;
+  color: #aeb6bb;
+  cursor: not-allowed;
+}
+@media (max-width: 650px) {
+  .member-page .mg-pay-reference { gap: 12px; }
+  .member-page .mg-pay-reference-top { align-items: stretch; }
+  .member-page .mg-pay-reference-top .mg-pay-reference-action { width: 100%; }
+  .member-page .mg-pay-reference-next { padding: 14px; gap: 10px; }
+  .member-page .mg-pay-reference-next strong { font-size: 14px; }
+  .member-page .mg-pay-reference-next-plan { min-width: 85px; }
+  .member-page .mg-pay-reference-history-header { padding: 15px; flex-wrap: wrap; }
+  .member-page .mg-pay-reference-table td,
+  .member-page .mg-pay-reference-table th { padding: 12px 14px; }
+}
