@@ -22,7 +22,7 @@ interface ConfirmacionEntrenador {
   standalone: true,
   imports: [CommonModule, FormsModule],
   templateUrl: './entrenador-panel.component.html',
-  styleUrls: ['./entrenador-panel.component.css', './entrenador-experience-premium.css', './entrenador-ux-profesional.css', './entrenador-carbon-premium.css', './entrenador-ui-product-finish.css', './entrenador-mobile-topbar.css', './entrenador-identidad-vibrante.css', './entrenador-direccion-arte-premium.css', './entrenador-vigorlook-unificado.css', './entrenador-gymdash-figma-2026.css', './entrenador-gymdash-layout-final.css', './entrenador-gymdash-fidelidad-final.css', './entrenador-gymdash-captura-exacta.css', './entrenador-gymdash-usuarios-cards.css', './entrenador-gymdash-menu-botones.css', './entrenador-gymdash-menu-colapsable.css', './entrenador-menu-orden-final.css', './entrenador-rutinas-dashboard-final.css']
+  styleUrls: ['./entrenador-panel.component.css', './entrenador-experience-premium.css', './entrenador-ux-profesional.css', './entrenador-carbon-premium.css', './entrenador-ui-product-finish.css', './entrenador-mobile-topbar.css', './entrenador-identidad-vibrante.css', './entrenador-direccion-arte-premium.css', './entrenador-vigorlook-unificado.css', './entrenador-gymdash-figma-2026.css', './entrenador-gymdash-layout-final.css', './entrenador-gymdash-fidelidad-final.css', './entrenador-gymdash-captura-exacta.css', './entrenador-gymdash-usuarios-cards.css', './entrenador-gymdash-menu-botones.css', './entrenador-gymdash-menu-colapsable.css', './entrenador-menu-orden-final.css', './entrenador-rutinas-dashboard-final.css', './entrenador-ejercicio-modal.css']
 })
 export class EntrenadorPanelComponent implements OnInit {
   menuContraido = false;
@@ -106,6 +106,7 @@ export class EntrenadorPanelComponent implements OnInit {
   detalleEditandoId = 0;
   rutinaForm: any = this.nuevaRutina();
   detalleForm: any = this.nuevoEjercicio();
+  readonly diasEntrenamiento=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
 
   constructor(private api: GymApiService, private auth: AuthService, private router: Router) {}
 
@@ -121,7 +122,7 @@ export class EntrenadorPanelComponent implements OnInit {
   private nuevoEjercicio(idRutina = 0) {
     return {
       id_rutina: idRutina, ejercicio: '', series: null, repeticiones: null,
-      peso_recomendado: null, descanso_segundos: null, observaciones: ''
+      peso_recomendado: null, descanso_segundos: null, observaciones: '', dia_entrenamiento: ''
     };
   }
 
@@ -646,7 +647,7 @@ export class EntrenadorPanelComponent implements OnInit {
   }
 
   private enfocarPasoEjercicio(): void {
-    this.enfocarPaso('trainer-add-exercise');
+    setTimeout(() => document.querySelector<HTMLInputElement>('#trainer-add-exercise input[name="de"]')?.focus(), 0);
   }
 
   private enfocarPaso(id: string): void {
@@ -939,7 +940,8 @@ export class EntrenadorPanelComponent implements OnInit {
       peso_recomendado: this.detalleForm.peso_recomendado === '' ||
         this.detalleForm.peso_recomendado === null ? null : Number(this.detalleForm.peso_recomendado),
       descanso_segundos: Number(this.detalleForm.descanso_segundos),
-      observaciones: String(this.detalleForm.observaciones || '').trim()
+      observaciones: String(this.detalleForm.observaciones || '').trim(),
+      dia_entrenamiento: String(this.detalleForm.dia_entrenamiento || '').trim()
     };
     const rutinaDestino=this.rutinas.find(r=>Number(r.id_rutina)===datos.id_rutina
       && Number(r.id_entrenador)===Number(this.resumen?.entrenador?.id_entrenador));
@@ -956,8 +958,9 @@ export class EntrenadorPanelComponent implements OnInit {
       || !Number.isInteger(datos.repeticiones) || datos.repeticiones < 1 || datos.repeticiones > 200
       || (datos.peso_recomendado !== null && (!Number.isFinite(datos.peso_recomendado) || datos.peso_recomendado < 0))
       || !Number.isInteger(datos.descanso_segundos) || datos.descanso_segundos < 0
-      || datos.descanso_segundos > 3600 || datos.observaciones.length > 500) {
-      this.error = 'Revisa el ejercicio: nombre, series (1-20), repeticiones (1-200), peso y descanso (0-3600 s).';
+      || datos.descanso_segundos > 3600 || datos.observaciones.length > 500
+      || !this.diasEntrenamiento.includes(datos.dia_entrenamiento)) {
+      this.error = 'Completa el nombre, series (1-20), repeticiones (1-200), descanso (0-3600 s) y día de entrenamiento.';
       return;
     }
     this.guardandoEjercicio = true;
@@ -983,7 +986,8 @@ export class EntrenadorPanelComponent implements OnInit {
             return { ...r, detalles };
           });
         }
-        this.cancelarEdicionEjercicio(datos.id_rutina);
+        this.rutinaGestionAbiertaId=datos.id_rutina;
+        this.cancelarEdicionEjercicio();
         this.ok(eraEdicion ? 'Ejercicio actualizado y guardado' : 'Ejercicio registrado y guardado');
         this.cargar();
       },
@@ -1008,10 +1012,17 @@ export class EntrenadorPanelComponent implements OnInit {
       repeticiones: Number(d?.repeticiones ?? 1),
       peso_recomendado: d?.peso_recomendado ?? null,
       descanso_segundos: Number(d?.descanso_segundos ?? 60),
-      observaciones: String(d?.observaciones || '')
+      observaciones: String(d?.observaciones || ''),
+      dia_entrenamiento: String(d?.dia_entrenamiento || '')
     };
     this.cambiar('rutinas');
     this.enfocarPasoEjercicio();
+  }
+
+  cerrarModalEjercicio(): void {
+    if (this.guardandoEjercicio) return;
+    this.error='';
+    this.cancelarEdicionEjercicio();
   }
 
   cancelarEdicionEjercicio(idRutina?: number): void {
