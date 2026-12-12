@@ -4070,6 +4070,99 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     return primerDia.toISOString().slice(0,10);
   }
 
+  gdEdicionMembresia:{cliente:any;membresia:any|null;estado:string}|null=null;
+  gdCancelacionMembresia:{cliente:any;membresia:any|null;estado:string}|null=null;
+  gdEditarContratoForm:{fecha_inicio:string;fecha_fin:string;estado:'Activo'|'Suspendido'|'Vencido'}={
+    fecha_inicio:'',fecha_fin:'',estado:'Activo'
+  };
+  gdAccionMembresiaGuardando=false;
+  gdMembresiaAccionError='';
+
+  gdAbrirEdicionMembresia(r:{cliente:any;membresia:any|null;estado:string}):void{
+    if(!Number(r.membresia?.id_cliente_membresia||0)||r.estado==='Cancelada')return;
+    this.gdEdicionMembresia=r;
+    this.gdCancelacionMembresia=null;
+    this.gdDetalleMembresia=null;
+    this.gdMembresiaAccionError='';
+    const estado=String(r.membresia?.estado||'');
+    this.gdEditarContratoForm={
+      fecha_inicio:String(r.membresia?.fecha_inicio||'').slice(0,10),
+      fecha_fin:String(r.membresia?.fecha_fin||'').slice(0,10),
+      estado:estado==='Suspendido'?'Suspendido':estado==='Vencido'?'Vencido':'Activo'
+    };
+  }
+
+  gdAbrirCancelacionMembresia(r:{cliente:any;membresia:any|null;estado:string}):void{
+    if(!Number(r.membresia?.id_cliente_membresia||0)||r.estado==='Cancelada')return;
+    this.gdCancelacionMembresia=r;
+    this.gdEdicionMembresia=null;
+    this.gdDetalleMembresia=null;
+    this.gdMembresiaAccionError='';
+  }
+
+  gdCerrarAccionesMembresia():void{
+    if(this.gdAccionMembresiaGuardando)return;
+    this.gdEdicionMembresia=null;
+    this.gdCancelacionMembresia=null;
+    this.gdMembresiaAccionError='';
+  }
+
+  gdGuardarEdicionMembresia():void{
+    if(this.gdAccionMembresiaGuardando||!this.gdEdicionMembresia)return;
+    const id=Number(this.gdEdicionMembresia.membresia?.id_cliente_membresia||0);
+    const datos={...this.gdEditarContratoForm};
+    if(!id||!datos.fecha_inicio||!datos.fecha_fin||datos.fecha_fin<datos.fecha_inicio){
+      this.gdMembresiaAccionError='El vencimiento no puede ser anterior al inicio.';
+      return;
+    }
+    this.gdAccionMembresiaGuardando=true;
+    this.gdMembresiaAccionError='';
+    this.api.actualizarContratoClienteAdmin(id,datos).pipe(timeout(12000)).subscribe({
+      next:(resp:any)=>{
+        this.gdAccionMembresiaGuardando=false;
+        if(Number(resp?.membresia_cliente?.id_cliente_membresia||0)!==id){
+          this.gdMembresiaAccionError='No se confirmó el cambio en MySQL. Consulta el estado antes de repetir.';
+          return;
+        }
+        this.gdCerrarAccionesMembresia();
+        this.ok('Membresía actualizada y guardada en MySQL.');
+        this.cargarMembresias();
+        this.cargarDashboard();
+      },
+      error:e=>{
+        this.gdAccionMembresiaGuardando=false;
+        const res=e?.error;
+        this.gdMembresiaAccionError=String(res?.message||res?.mensaje||Object.values(res?.errors||{}).flat().join(' ')||'No se pudo guardar. Comprueba la conexión y vuelve a intentarlo.');
+      }
+    });
+  }
+
+  gdConfirmarCancelacionMembresia():void{
+    if(this.gdAccionMembresiaGuardando||!this.gdCancelacionMembresia)return;
+    const id=Number(this.gdCancelacionMembresia.membresia?.id_cliente_membresia||0);
+    if(!id)return;
+    this.gdAccionMembresiaGuardando=true;
+    this.gdMembresiaAccionError='';
+    this.api.cancelarContratoClienteAdmin(id).pipe(timeout(12000)).subscribe({
+      next:(resp:any)=>{
+        this.gdAccionMembresiaGuardando=false;
+        if(String(resp?.membresia_cliente?.estado||'')!=='Cancelado'){
+          this.gdMembresiaAccionError='No se pudo verificar la cancelación. Actualiza la lista antes de repetir.';
+          return;
+        }
+        this.gdCerrarAccionesMembresia();
+        this.ok('Membresía cancelada. Se conservaron pagos y boletas.');
+        this.cargarMembresias();
+        this.cargarDashboard();
+      },
+      error:e=>{
+        this.gdAccionMembresiaGuardando=false;
+        const res=e?.error;
+        this.gdMembresiaAccionError=String(res?.message||res?.mensaje||Object.values(res?.errors||{}).flat().join(' ')||'No se pudo cancelar la membresía.');
+      }
+    });
+  }
+
   gdDetalleMembresia:{cliente:any;membresia:any|null;estado:string}|null=null;
   gdVerDetalleMembresia(registro:{cliente:any;membresia:any|null;estado:string}):void{
     this.gdDetalleMembresia=registro;
