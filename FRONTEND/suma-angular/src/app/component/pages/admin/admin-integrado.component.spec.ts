@@ -25,6 +25,7 @@ describe('AdminIntegradoComponent - pruebas funcionales del dashboard', () => {
       'crearMembresia', 'actualizarMembresia', 'eliminarMembresia',
       'crearCliente', 'actualizarCliente', 'enviarWhatsappGym', 'enviarWhatsappTodosGym', 'guardarWhatsappKeyGym',
       'estadoMembresiaCliente', 'contratarMembresia', 'renovarMembresia',
+      'actualizarContratoClienteAdmin', 'cancelarContratoClienteAdmin',
       'registrarEntrada', 'registrarSalida', 'registrarCompra'
     ]);
 
@@ -2382,5 +2383,62 @@ describe('AdminIntegradoComponent - pruebas funcionales del dashboard', () => {
     expect(api.contratarMembresia).not.toHaveBeenCalled();
   });
 
+
+  it('abre el lápiz sobre el contrato correcto y guarda sin cambiar pagos ni tarifas', () => {
+    const registro={
+      cliente:{id_cliente:51,nombres:'María',apellidos:'Lopez'},
+      membresia:{id_cliente_membresia:300,id_cliente:51,fecha_inicio:'2026-12-01',fecha_fin:'2026-12-31',
+        estado:'Activo',membresia:{nombre:'Mensualidad 1 mes'}},
+      estado:'Activa'
+    };
+    api.actualizarContratoClienteAdmin.and.returnValue(of({
+      membresia_cliente:{...registro.membresia,fecha_fin:'2027-01-15'}
+    }));
+    component.gdAbrirEdicionMembresia(registro);
+    expect(component.gdEdicionMembresia?.cliente.id_cliente).toBe(51);
+    expect(component.gdEditarContratoForm.fecha_inicio).toBe('2026-12-01');
+    expect(component.gdEditarContratoForm.fecha_fin).toBe('2026-12-31');
+    component.gdEditarContratoForm.fecha_fin='2027-01-15';
+    component.gdGuardarEdicionMembresia();
+    expect(api.actualizarContratoClienteAdmin).toHaveBeenCalledOnceWith(300,{
+      fecha_inicio:'2026-12-01',fecha_fin:'2027-01-15',estado:'Activo'
+    });
+    expect(component.gdEdicionMembresia).toBeNull();
+    expect(api.cancelarContratoClienteAdmin).not.toHaveBeenCalled();
+  });
+
+  it('no cancela la membresía con el primer clic de papelera; requiere confirmación', () => {
+    const registro={
+      cliente:{id_cliente:55,nombres:'José',apellidos:'Ramos'},
+      membresia:{id_cliente_membresia:301,id_cliente:55,estado:'Activo'},
+      estado:'Activa'
+    };
+    api.cancelarContratoClienteAdmin.and.returnValue(of({
+      membresia_cliente:{...registro.membresia,estado:'Cancelado'}
+    }));
+    component.gdAbrirCancelacionMembresia(registro);
+    expect(component.gdCancelacionMembresia?.cliente.id_cliente).toBe(55);
+    expect(api.cancelarContratoClienteAdmin).not.toHaveBeenCalled();
+    component.gdCerrarAccionesMembresia();
+    expect(api.cancelarContratoClienteAdmin).not.toHaveBeenCalled();
+    component.gdAbrirCancelacionMembresia(registro);
+    component.gdConfirmarCancelacionMembresia();
+    expect(api.cancelarContratoClienteAdmin).toHaveBeenCalledOnceWith(301);
+    expect(component.gdCancelacionMembresia).toBeNull();
+  });
+
+  it('protege contratos inexistentes o ya cancelados contra los iconos de acciones', () => {
+    const registro={cliente:{id_cliente:22},membresia:null,estado:'Sin membresía'};
+    component.gdAbrirEdicionMembresia(registro);
+    component.gdAbrirCancelacionMembresia(registro);
+    expect(component.gdEdicionMembresia).toBeNull();
+    expect(component.gdCancelacionMembresia).toBeNull();
+    const cancelado={...registro,estado:'Cancelada',membresia:{id_cliente_membresia:5}};
+    component.gdAbrirEdicionMembresia(cancelado);
+    component.gdAbrirCancelacionMembresia(cancelado);
+    expect(component.gdEdicionMembresia).toBeNull();
+    expect(component.gdCancelacionMembresia).toBeNull();
+    expect(api.cancelarContratoClienteAdmin).not.toHaveBeenCalled();
+  });
 
 });
