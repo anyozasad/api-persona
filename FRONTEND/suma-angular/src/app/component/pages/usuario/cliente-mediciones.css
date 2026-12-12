@@ -1,0 +1,48 @@
+
+/* Solo los datos físicos de Mi progreso. No altera la estructura ni estilos Wix existentes. */
+.mg-physical-data{display:grid;gap:14px;margin:18px 0 24px}
+.mg-physical-data .mg-physical-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.mg-physical-data .mg-physical-heading span{color:#ff7188;font-size:12px;font-weight:900;letter-spacing:1px}
+.mg-physical-data .mg-physical-heading h2{margin:4px 0 0;color:#fff;font-size:22px}
+.mg-physical-data .mg-physical-privacy{font-size:12px;line-height:1.5;color:#aab4ba;margin:0}
+.mg-physical-data .mg-physical-button{min-height:39px;padding:8px 15px;border:1px solid #f0445e;border-radius:0;background:#f0445e;color:#fff;font:inherit;font-size:12px;font-weight:900;cursor:pointer;box-shadow:none}
+.mg-physical-data .mg-physical-button:disabled{opacity:.5;cursor:not-allowed}
+.mg-physical-data .mg-physical-button.secondary{background:#11171b;border-color:#475057;color:#e6e9eb}
+.mg-physical-data .mg-physical-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:16px}
+.mg-physical-data .mg-physical-card{min-width:0;padding:20px;border:1px solid #343c42;border-radius:0;background:#11171b;color:#f5f7f8}
+.mg-physical-data .mg-physical-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.mg-physical-data .mg-physical-card-head h3{margin:0;font-size:16px;color:#fff}
+.mg-physical-data .mg-physical-card-head small{display:block;margin-top:5px;color:#a4afb6;font-size:12px}
+.mg-physical-data .mg-physical-delta{color:#ff7188;font-size:12px;font-weight:900}
+.mg-physical-data .mg-physical-chart{margin-top:16px;overflow:hidden}
+.mg-physical-data .mg-physical-chart svg{width:100%;height:auto;display:block;min-height:170px}
+.mg-physical-data .mg-physical-chart text{font-family:inherit;font-size:12px;fill:#aeb6bb}
+.mg-physical-data .mg-physical-empty{min-height:130px;display:flex;align-items:center;justify-content:center;text-align:center;color:#a4afb6;font-size:12px}
+.mg-physical-data .mg-physical-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+.mg-physical-data .mg-physical-values>div{min-height:75px;padding:14px;background:#1a2126;border:1px solid #30383e}
+.mg-physical-data .mg-physical-values strong{display:block;color:#fff;font-size:21px;font-weight:900}
+.mg-physical-data .mg-physical-values strong small{font-size:12px;font-weight:400;color:#9ba5aa}
+.mg-physical-data .mg-physical-values span{display:block;color:#a4afb6;font-size:12px;margin-top:5px}
+.mg-physical-data .mg-physical-form{display:grid;gap:13px}
+.mg-physical-data .mg-physical-form-fields{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.mg-physical-data .mg-physical-form label{display:grid;gap:5px;color:#cbd3d7;font-size:12px;font-weight:750}
+.mg-physical-data .mg-physical-form input{width:100%;min-width:0;min-height:41px;box-sizing:border-box;padding:10px;border:1px solid #3d464c;border-radius:0;background:#1a2126;color:#fff;font:inherit;box-shadow:none}
+.mg-physical-data .mg-physical-form input:focus{outline:2px solid rgba(240,68,94,.35);outline-offset:1px}
+.mg-physical-data .mg-physical-form-actions{display:flex;justify-content:flex-end;gap:8px}
+.mg-physical-data .mg-physical-error{color:#ff8b9a;font-size:12px;font-weight:700}
+.mg-physical-data .mg-physical-table-wrap{overflow:auto;max-width:100%}
+.mg-physical-data .mg-physical-table{width:100%;min-width:570px;border-collapse:collapse;font-size:12px;text-align:left}
+.mg-physical-data .mg-physical-table th{padding:12px 10px;text-transform:uppercase;letter-spacing:.6px;font-size:11px;color:#a4afb6;font-weight:900;border-bottom:1px solid #353e44}
+.mg-physical-data .mg-physical-table td{padding:13px 10px;border-bottom:1px solid #30383e;color:#e7eaed;white-space:nowrap}
+.mg-physical-data .mg-physical-table td:last-child{color:#ff7188;font-weight:800}
+.mg-physical-data .mg-physical-table tr:last-child td{border-bottom:0}
+@media(max-width:900px){
+ .mg-physical-data .mg-physical-grid{grid-template-columns:1fr}
+ .mg-physical-data .mg-physical-form-fields{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:580px){
+ .mg-physical-data .mg-physical-heading{align-items:flex-start;flex-direction:column}
+ .mg-physical-data .mg-physical-heading .mg-physical-button{width:100%}
+ .mg-physical-data .mg-physical-card{padding:15px}
+ .mg-physical-data .mg-physical-form-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
