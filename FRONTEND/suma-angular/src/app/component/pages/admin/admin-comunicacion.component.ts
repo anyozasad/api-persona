@@ -823,7 +823,7 @@ export class AdminComunicacionComponent implements OnInit, OnChanges, OnDestroy 
           const comprobacion = new Date(milisegundos);
           if (comprobacion.getUTCFullYear()!==yyyy || comprobacion.getUTCMonth()!==mm-1 || comprobacion.getUTCDate()!==dd) continue;
           const dias = Math.round((milisegundos - fechaHoyUtc)/86400000);
-          if (dias<0 || dias>7) continue;
+          if (dias<0) continue;
           const id = Number(contrato.id_cliente ?? contrato.cliente?.id_cliente ?? 0);
           if (!Number.isInteger(id) || id<=0) continue;
           const socio = contrato.cliente || this.clientes.find(c => Number(c.id_cliente)===id);
@@ -840,6 +840,7 @@ export class AdminComunicacionComponent implements OnInit, OnChanges, OnDestroy 
           if (!existente || nuevo.fecha_fin>existente.fecha_fin) porSocio.set(id,nuevo);
         }
         this.vencimientosMembresias = Array.from(porSocio.values())
+          .filter(v => v.dias_restantes <= 7)
           .sort((a,b)=>a.dias_restantes-b.dias_restantes || a.nombre.localeCompare(b.nombre,'es'));
       },
       error: () => {
