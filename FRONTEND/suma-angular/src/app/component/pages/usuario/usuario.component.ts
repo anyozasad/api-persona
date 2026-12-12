@@ -2388,7 +2388,7 @@ import {
         <details class="member-tools-disclosure"
           [class.mg-account-tools]="moduloActivo==='perfil'"
           [class.mg-utility-tools]="moduloActivo==='reservas' || moduloActivo==='asistencias'"
-          *ngIf="moduloActivo==='reservas' || (moduloActivo==='asistencias' && asistencias.length>0) || moduloActivo==='perfil' || (moduloActivo==='pagos' && pestanaMembresia==='pagos')">
+          *ngIf="moduloActivo==='reservas' || (moduloActivo==='asistencias' && asistencias.length>0) || moduloActivo==='perfil'">
           <summary>
             <span class="member-tools-summary-icon" aria-hidden="true">+</span>
             <span>
