@@ -44,9 +44,9 @@ export class EntrenadorPanelComponent implements OnInit {
       'Cuando esté completa, pulsa Activar para el socio.'
     ],
     clases: [
-      'Busca la clase o el horario que deseas revisar.',
-      'Consulta los cupos y las reservas registradas.',
-      'Usa Ver asistencia para controlar quién asistió.'
+      'Busca una actividad o filtra por día de la semana.',
+      'Consulta la hora, la ocupación real y el estado del turno.',
+      'Abre Ver asistencia para revisar las reservas de esa sesión.'
     ],
     ejercicios:['Consulta ejercicios vinculados a tus rutinas.','Selecciona una rutina editable para crear o modificar ejercicios.','Guarda y comprueba las series y repeticiones.'],
     estadisticas:['Consulta los indicadores reales de tus socios.','Revisa la distribución de rutinas por estado.','Abre Rutinas para consultar los detalles.'],
@@ -65,7 +65,7 @@ export class EntrenadorPanelComponent implements OnInit {
     const nombres: Record<string,string> = {
       clientes:'Mis estudiantes',ejercicios:'Ejercicios',estadisticas:'Estadísticas',
       notificaciones:'Notificaciones',configuracion:'Configuración',
-      rutinas:'Rutinas',clases:'Mis clases',reservas:'Asistencia'
+      rutinas:'Rutinas',clases:'Horarios y cupos',reservas:'Asistencia'
     };
     return nombres[this.seccion] || 'Mi panel';
   }
@@ -95,6 +95,7 @@ export class EntrenadorPanelComponent implements OnInit {
   filtroEstadoRutinas: 'Todas' | 'Inactivo' | 'Activo' | 'Finalizado' = 'Todas';
   filtroReservas = 'Todas';
   busquedaClases = '';
+  filtroDiaHorarios = 'Todos';
   busquedaAsistencias = '';
   filtroClaseId = 0;
   rutinaEditandoId = 0;
@@ -133,11 +134,12 @@ export class EntrenadorPanelComponent implements OnInit {
   }
 
 
-  /** Únicamente tres funciones principales, según la referencia del entrenador. */
-  readonly gdMenuEntrenador: Array<{nombre:string;destino:'resumen'|'clientes'|'rutinas';ayuda:string;icono:string}> = [
+  /** Horarios se consulta en el entrenador, con los datos reales de sus propias clases. */
+  readonly gdMenuEntrenador: Array<{nombre:string;destino:'resumen'|'clientes'|'rutinas'|'clases';ayuda:string;icono:string}> = [
     {nombre:'Resumen',destino:'resumen',ayuda:'Resumen del entrenamiento y seguimiento',icono:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'},
     {nombre:'Mis estudiantes',destino:'clientes',ayuda:'Estudiantes asignados y sus rutinas',icono:'M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8a4 4 0 0 0 0 8M17 11a3 3 0 1 0 0-6M19 15a4 4 0 0 1 3 4v1'},
-    {nombre:'Rutinas',destino:'rutinas',ayuda:'Crear, editar y gestionar rutinas de estudiantes',icono:'M6.5 6.5 4 9l2.5 2.5m11-5L20 9l-2.5 2.5M4 9l6 6m4-6 6 6M9 18l9-9M6 15l3 3'}
+    {nombre:'Rutinas',destino:'rutinas',ayuda:'Crear, editar y gestionar rutinas de estudiantes',icono:'M6.5 6.5 4 9l2.5 2.5m11-5L20 9l-2.5 2.5M4 9l6 6m4-6 6 6M9 18l9-9M6 15l3 3'},
+    {nombre:'Horarios y cupos',destino:'clases',ayuda:'Consultar sesiones, espacios, cupos y ocupación real',icono:'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4M8 15h3M14 15h3M8 18h5'}
   ];
   gdMenuCuentaAbierto=false;
   gdBusquedaEjercicios='';
@@ -146,7 +148,7 @@ export class EntrenadorPanelComponent implements OnInit {
     const v:Record<string,string>={
       resumen:'Panel de Control',clientes:'Mis estudiantes',ejercicios:'Biblioteca de Ejercicios',
       rutinas:'Rutinas',estadisticas:'Estadísticas',notificaciones:'Notificaciones',
-      configuracion:'Configuración',clases:'Horarios de clases',reservas:'Asistencia a clases'
+      configuracion:'Configuración',clases:'Horarios y cupos',reservas:'Asistencia a clases'
     };
     return v[this.seccion]||'Entrenador';
   }
@@ -385,6 +387,54 @@ export class EntrenadorPanelComponent implements OnInit {
         c?.nombre, c?.dia_semana, c?.hora_inicio, c?.hora_fin, c?.estado
       ].join(' ')).includes(buscar)
     );
+  }
+
+  /** Horarios reales del entrenador: solo datos obtenidos de /api/mi-entrenador/clases. */
+  get horariosFiltrados(): any[] {
+    const dia = this.filtroDiaHorarios;
+    return this.clasesFiltradas
+      .filter(c => dia === 'Todos' || String(c?.dia_semana || '') === dia)
+      .sort((a, b) => {
+        const da = this.diasEntrenamiento.indexOf(String(a?.dia_semana || ''));
+        const db = this.diasEntrenamiento.indexOf(String(b?.dia_semana || ''));
+        return (da < 0 ? 7 : da) - (db < 0 ? 7 : db)
+          || String(a?.hora_inicio || '').localeCompare(String(b?.hora_inicio || ''));
+      });
+  }
+
+  /** Reservas de la siguiente sesión, no la suma de varias semanas futuras. */
+  ocupacionProximoHorario(c: any): number | null {
+    if (this.erroresModulos.includes('reservas') || this.erroresModulos.includes('clases')) return null;
+    const proxima = this.proximaOcurrenciaClase(c);
+    if (!proxima) return null;
+    const fecha = [
+      proxima.getFullYear(),
+      String(proxima.getMonth() + 1).padStart(2, '0'),
+      String(proxima.getDate()).padStart(2, '0')
+    ].join('-');
+    return this.reservas.filter(r =>
+      Number(r?.id_clase ?? r?.clase?.id_clase) === Number(c?.id_clase)
+      && String(r?.fecha_clase || '').slice(0, 10) === fecha
+      && ['Reservada', 'Confirmada'].includes(String(r?.estado || ''))
+    ).length;
+  }
+
+  estadoHorario(c: any): string {
+    if (String(c?.estado || '').toLowerCase() !== 'activo') return 'Inactivo';
+    const cupo = Number(c?.cupo_maximo);
+    const ocupados = this.ocupacionProximoHorario(c);
+    if (!Number.isInteger(cupo) || cupo <= 0 || ocupados === null) return 'Por verificar';
+    return ocupados >= cupo ? 'Completo' : 'Disponible';
+  }
+
+  siguienteFechaHorario(c: any): string {
+    const proxima = this.proximaOcurrenciaClase(c);
+    if (!proxima) return 'Sin próxima fecha';
+    return this.fechaCorta([
+      proxima.getFullYear(),
+      String(proxima.getMonth() + 1).padStart(2, '0'),
+      String(proxima.getDate()).padStart(2, '0')
+    ].join('-'));
   }
 
   get reservasDeClaseSeleccionada(): any[] {
