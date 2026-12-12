@@ -369,7 +369,7 @@
 
       <ng-container *ngIf="seccion==='rutinas'">
         <section class="trainer-section-head trainer-heading-outside">
-          <div><span>ENTRENAMIENTO DIRIGIDO POR EL ENTRENADOR</span><h2>Rutinas de mis socios</h2><p>Selecciona una rutina para continuar o crea una nueva. Solo verás el formulario que necesitas.</p></div>
+          <div><h2>Rutinas</h2></div>
           <div class="trainer-routine-heading-actions">
             <strong class="trainer-count">{{rutinas.length}} rutinas</strong>
             <button type="button" class="trainer-secondary trainer-new-routine"
@@ -377,17 +377,9 @@
               (click)="nuevaRutinaDesdeBoton()" title="Crear otra rutina sin modificar las rutinas guardadas">+ Nueva rutina</button>
           </div>
         </section>
-        <div class="trainer-simple-steps" aria-label="Cómo preparar la rutina de un socio">
-          <div><b>1</b><span><strong>Prepara la rutina</strong><small>Selecciona socio y guarda un borrador.</small></span></div>
-          <div><b>2</b><span><strong>Agrega ejercicios</strong><small>Indica series, repeticiones y descansos.</small></span></div>
-          <div><b>3</b><span><strong>Publica la rutina</strong><small>El socio podrá consultarla. Tú le explicarás cómo entrenar.</small></span></div>
-        </div>
-        <div *ngIf="!formularioRutinaVisible && !formularioEjercicioVisible" class="trainer-simple-intro" role="status">
-          <div><strong>¿Qué quieres hacer?</strong><p>Para continuar, busca abajo la rutina del socio y pulsa <b>Agregar ejercicio</b> o <b>Editar datos</b>. Para comenzar desde cero, usa <b>+ Nueva rutina</b>.</p></div>
-        </div>
         <div class="trainer-forms-grid" *ngIf="formularioRutinaVisible || formularioEjercicioVisible" [class.trainer-forms-single]="!(formularioRutinaVisible && formularioEjercicioVisible)">
           <section *ngIf="formularioRutinaVisible" class="trainer-card trainer-routine-panel" id="trainer-create-routine">
-            <div class="trainer-section-head"><div><span>PASO 1 · SOCIO Y RUTINA</span><h2>{{rutinaEditandoId ? 'Editar datos de la rutina' : 'Crear rutina nueva'}}</h2></div><span class="trainer-step-status">{{rutinaEditandoId ? 'Editando rutina' : 'Nueva rutina'}}</span></div>
+            <div class="trainer-section-head"><div><h2>{{rutinaEditandoId ? 'Editar datos de la rutina' : 'Crear rutina nueva'}}</h2></div><span class="trainer-step-status">{{rutinaEditandoId ? 'Editando rutina' : 'Nueva rutina'}}</span></div>
             <form (ngSubmit)="crearRutina()" #formRutina="ngForm" autocomplete="off" [attr.aria-busy]="guardandoRutina">
               <label>Socio
                 <select [(ngModel)]="rutinaForm.id_cliente" name="rc" [disabled]="!!rutinaEditandoId || guardandoRutina" required>
@@ -410,7 +402,7 @@
             </form>
           </section>
           <section *ngIf="formularioEjercicioVisible" class="trainer-card trainer-exercise-panel" id="trainer-add-exercise">
-            <div class="trainer-section-head"><div><span>PASO 2 · EJERCICIOS</span><h2>{{detalleEditandoId ? 'Editar ejercicio' : 'Agregar ejercicio a la rutina'}}</h2></div><span class="trainer-step-status">Rutina seleccionada</span></div>
+            <div class="trainer-section-head"><div><h2>{{detalleEditandoId ? 'Editar ejercicio' : 'Agregar ejercicio a la rutina'}}</h2></div><span class="trainer-step-status">Rutina seleccionada</span></div>
             <form (ngSubmit)="agregarEjercicio()" autocomplete="off">
               <p *ngIf="!rutinas.length && !erroresModulos.includes('rutinas')" class="trainer-form-hint trainer-step-hint">Guarda primero una rutina para poder añadir ejercicios.</p>
               <p *ngIf="rutinaParaEjercicio as seleccionada" class="trainer-selected-routine" role="status"><span>TRABAJANDO EN</span><b>{{seleccionada.nombre_rutina}}</b><small>Socio: {{nombre(seleccionada.cliente)}}</small></p>
@@ -439,13 +431,8 @@
         </div>
 
         <section class="trainer-card trainer-section" id="trainer-routines-list">
-          <div class="trainer-section-head"><div><span>PASO 3 · SEGUIMIENTO</span><h2>Mis rutinas registradas</h2><p>Busca al socio y elige una acción. Las rutinas finalizadas solo se consultan.</p></div>
+          <div class="trainer-section-head"><div><h2>Mis rutinas</h2></div>
             <strong class="trainer-count">{{rutinasFiltradas.length}} de {{rutinas.length}} planes</strong>
-          </div>
-          <div class="trainer-routine-summary" aria-label="Estado de las rutinas">
-            <article><span class="trainer-routine-summary-dot draft"></span><div><small>Borradores</small><strong>{{erroresModulos.includes('rutinas') ? '—' : borradoresDeRutina}}</strong></div></article>
-            <article><span class="trainer-routine-summary-dot active"></span><div><small>Activas</small><strong>{{erroresModulos.includes('rutinas') ? '—' : rutinasActivas}}</strong></div></article>
-            <article><span class="trainer-routine-summary-dot finished"></span><div><small>Finalizadas</small><strong>{{erroresModulos.includes('rutinas') ? '—' : rutinasFinalizadas}}</strong></div></article>
           </div>
           <div class="trainer-directory-toolbar trainer-routine-toolbar">
             <div class="trainer-directory-tabs trainer-routine-tabs" role="group" aria-label="Filtrar rutinas por estado">
