@@ -4,7 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Models\ClienteMembresia;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 
 class ClienteMembresiaController extends Controller
 {
@@ -80,5 +84,84 @@ class ClienteMembresiaController extends Controller
             ClienteMembresia::with(['cliente', 'membresia', 'pagos'])
                 ->findOrFail($id)
         );
+    }
+
+    /**
+     * Corrige el periodo/estado de un contrato del socio. No modifica el plan,
+     * el precio ni los pagos ya emitidos; el middleware registra la auditoría.
+     */
+    public function update(Request $request, string $id): JsonResponse
+    {
+        if ($error = $this->diagnosticarEsquema()) {
+            return $error;
+        }
+
+        $datos = $request->validate([
+            'fecha_inicio' => ['required', 'date_format:Y-m-d'],
+            'fecha_fin' => ['required', 'date_format:Y-m-d', 'after_or_equal:fecha_inicio'],
+            'estado' => ['required', Rule::in(['Activo', 'Suspendido', 'Vencido'])],
+        ]);
+
+        $contrato = DB::transaction(function () use ($id, $datos) {
+            $registro = ClienteMembresia::query()->lockForUpdate()->findOrFail($id);
+            if ($registro->estado === 'Cancelado') {
+                throw ValidationException::withMessages([
+                    'estado' => ['Una membresía cancelada no puede reactivarse desde esta edición.'],
+                ]);
+            }
+
+            if ($datos['estado'] === 'Activo') {
+                if (!$registro->pagos()->where('estado_pago', 'Completado')->exists()) {
+                    throw ValidationException::withMessages([
+                        'estado' => ['No puedes activar esta membresía sin un pago confirmado.'],
+                    ]);
+                }
+
+                $duplicada = ClienteMembresia::query()
+                    ->where('id_cliente', $registro->id_cliente)
+                    ->where('id_cliente_membresia', '!=', $registro->id_cliente_membresia)
+                    ->where('estado', 'Activo')
+                    ->whereDate('fecha_inicio', '<=', $datos['fecha_fin'])
+                    ->whereDate('fecha_fin', '>=', $datos['fecha_inicio'])
+                    ->exists();
+
+                if ($duplicada) {
+                    throw ValidationException::withMessages([
+                        'fecha_inicio' => ['El socio ya tiene otra membresía activa en ese periodo.'],
+                    ]);
+                }
+            }
+
+            $registro->update($datos);
+            return $registro->fresh(['cliente', 'membresia', 'pagos']);
+        });
+
+        return response()->json([
+            'mensaje' => 'Membresía actualizada. Se conservaron los pagos y comprobantes.',
+            'membresia_cliente' => $contrato,
+        ]);
+    }
+
+    /**
+     * La papelera cancela el acceso, nunca borra movimientos financieros.
+     */
+    public function destroy(string $id): JsonResponse
+    {
+        if ($error = $this->diagnosticarEsquema()) {
+            return $error;
+        }
+
+        $contrato = DB::transaction(function () use ($id) {
+            $registro = ClienteMembresia::query()->lockForUpdate()->findOrFail($id);
+            if ($registro->estado !== 'Cancelado') {
+                $registro->update(['estado' => 'Cancelado']);
+            }
+            return $registro->fresh(['cliente', 'membresia', 'pagos']);
+        });
+
+        return response()->json([
+            'mensaje' => 'Membresía cancelada. Los pagos y comprobantes históricos se conservaron; no se realizó reembolso automático.',
+            'membresia_cliente' => $contrato,
+        ]);
     }
 }
