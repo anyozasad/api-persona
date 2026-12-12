@@ -40,7 +40,7 @@ import {
             <details class="mg-overview-more-nav">
               <summary aria-label="Más opciones del gimnasio">Más <span aria-hidden="true">⌄</span></summary>
               <div class="mg-overview-more-panel">
-                <button type="button" (click)="abrirModulo('clases')">Clases y reservas</button>
+                <button type="button" (click)="abrirModulo('reservas')">Mis reservas</button>
                 <button type="button" (click)="abrirModulo('productos')">Productos</button>
                 <button type="button" (click)="abrirModulo('soporte')">Ayuda</button>
               </div>
@@ -128,8 +128,8 @@ import {
             <strong>{{tituloModuloActual}}</strong>
           </span>
           <button type="button" class="member-task-return"
-            (click)="abrirModulo(moduloActivo==='reservas' || moduloActivo==='calendario' ? 'clases' : moduloActivo==='pedidos' ? 'productos' : 'inicio')">
-            {{moduloActivo==='reservas' || moduloActivo==='calendario' ? '← Volver a Clases' : moduloActivo==='pedidos' ? '← Volver a Productos' : '← Volver a Inicio'}}
+            (click)="abrirModulo(moduloActivo==='pedidos' ? 'productos' : 'inicio')">
+            {{moduloActivo==='pedidos' ? '← Volver a Productos' : '← Volver a Inicio'}}
           </button>
         </nav>
         <!-- El menú sigue operativo mientras llega cada respuesta de Laravel.
@@ -146,9 +146,9 @@ import {
           <p>Tus datos siguen guardados. Intenta actualizar la información.</p>
           <button type="button" class="module-refresh-btn" (click)="sincronizarDatosCliente(false)">Volver a intentar</button>
         </section>
-        <section *ngIf="!cargando && ['clases','productos'].includes(moduloActivo)" class="member-one-task-guide" aria-label="Qué puedes hacer aquí">
-          <b>{{moduloActivo==='rutinas' ? 'MIS RUTINAS' : moduloActivo==='clases' ? 'CLASES' : moduloActivo==='pagos' ? 'MEMBRESÍA' : 'PRODUCTOS'}}</b>
-          <span>{{moduloActivo==='rutinas' ? 'Tu entrenador decide los ejercicios. Aquí solo consultas lo asignado o solicitas una rutina.' : moduloActivo==='clases' ? 'Elige un horario y confirma una reserva; el entrenador dirige la clase.' : moduloActivo==='pagos' ? 'Consulta tu vigencia y pagos. El personal confirma las operaciones.' : 'Consulta artículos y solicita productos disponibles del gimnasio.'}}</span>
+        <section *ngIf="!cargando && moduloActivo==='productos'" class="member-one-task-guide" aria-label="Qué puedes hacer aquí">
+          <b>PRODUCTOS</b>
+          <span>Consulta artículos y solicita productos disponibles del gimnasio.</span>
         </section>
         <div *ngIf="sinConexion" class="mg-offline-notice" role="status"><strong>Información temporalmente no disponible</strong><span>Puedes consultar contenido previamente cargado. Los cambios de cuenta, pagos y reservas solo se confirmarán cuando el sistema responda.</span></div>
         <div *ngIf="error" class="member-toast member-toast-error" role="alert"><span aria-hidden="true">!</span><b>{{error}}</b></div>
@@ -524,8 +524,8 @@ import {
                 <button type="button" class="apex-primary" (click)="irSiguientePaso()">
                   <span>{{siguientePasoBoton}}</span><em>→</em>
                 </button>
-                <button type="button" class="apex-secondary" (click)="abrirModulo(tieneRutinaAsignadaGym ? 'rutinas' : 'clases')">
-                  <span>{{tieneRutinaAsignadaGym ? 'Mis ejercicios' : 'Ver clases'}}</span><em>↗</em>
+                <button type="button" class="apex-secondary" (click)="abrirModulo(tieneRutinaAsignadaGym ? 'rutinas' : 'reservas')">
+                  <span>{{tieneRutinaAsignadaGym ? 'Mis ejercicios' : 'Mis reservas'}}</span><em>↗</em>
                 </button>
               </div>
 
@@ -670,7 +670,7 @@ import {
             </div>
 
             <div class="mg-overview-secondary">
-              <button type="button" (click)="abrirModulo('clases')">Ver clases y reservas <span aria-hidden="true">→</span></button>
+              <button type="button" (click)="abrirModulo('reservas')">Ver mis reservas <span aria-hidden="true">→</span></button>
               <button type="button" (click)="abrirModulo('productos')">Ver productos <span aria-hidden="true">→</span></button>
               <button type="button" (click)="abrirModulo('soporte')">Ayuda <span aria-hidden="true">→</span></button>
             </div>
@@ -683,9 +683,9 @@ import {
                 <img class="mg-feature-photo" src="assets/mallqui/mallqui-referencia-foto-personas-4k.webp" alt="" loading="lazy" decoding="async">
                 <span class="mg-feature-body"><span class="mg-feature-kicker">01 <span aria-hidden="true">/</span> TU ENTRENAMIENTO</span><strong>Mis rutinas</strong><small>Consulta tus ejercicios o solicita una rutina a tu entrenador.</small><span class="mg-feature-cta">Abrir rutinas <i aria-hidden="true">→</i></span></span>
               </button>
-              <button type="button" class="mg-feature-tile mg-feature-classes" (click)="abrirModulo('clases')" aria-label="Ver Clases: consultar horarios y reservar">
+              <button type="button" class="mg-feature-tile mg-feature-classes" (click)="abrirModulo('reservas')" aria-label="Ver mis reservas registradas">
                 <img class="mg-feature-photo" src="assets/mallqui/mallqui-foto-real-cardio-4k.webp" alt="" loading="lazy" decoding="async">
-                <span class="mg-feature-body"><span class="mg-feature-kicker">02 <span aria-hidden="true">/</span> TUS HORARIOS</span><strong>Clases</strong><small>Elige un horario, revisa cupos y reserva tu sesión.</small><span class="mg-feature-cta">Ver horarios <i aria-hidden="true">→</i></span></span>
+                <span class="mg-feature-body"><span class="mg-feature-kicker">02 <span aria-hidden="true">/</span> TUS SESIONES</span><strong>Mis reservas</strong><small>Consulta tus sesiones registradas y su estado.</small><span class="mg-feature-cta">Ver reservas <i aria-hidden="true">→</i></span></span>
               </button>
               <button type="button" class="mg-feature-tile mg-feature-membership" (click)="abrirModulo('pagos')" aria-label="Abrir Membresía: ver vigencia y pagos">
                 <img class="mg-feature-photo" src="assets/mallqui/mallqui-hero-interior-4k.webp" alt="" loading="lazy" decoding="async">
@@ -1530,160 +1530,6 @@ import {
           </div>
         </section>
 
-        <section *ngIf="moduloActivo==='clases' && modulosConsultados.has('clases')" class="member-module classes-live-page member-enter-up">
-          <section class="classes-live-head">
-            <div class="classes-live-copy">
-              <span>CLASES · MALLQUI GYM</span>
-              <h1>Clases y horarios</h1>
-              <p>Selecciona la clase, abre su calendario y elige una fecha con cupos. Después revisa y confirma la reserva.</p>
-              <div class="classes-live-actions">
-                <button type="button" class="primary" (click)="abrirModulo('reservas')">Ver mis reservas <span>→</span></button>
-                <button type="button" class="secondary" (click)="abrirModulo('calendario')">Ver agenda</button>
-              </div>
-            </div>
-
-
-          </section>
-
-          <section class="classes-live-content">
-            <header class="classes-live-section-head">
-              <div>
-                <span>HORARIOS DISPONIBLES</span>
-                <h2>Próximas clases</h2>
-                <p *ngIf="clases.length">La fecha de cada clase se calcula según el día y horario registrado.</p>
-                <p *ngIf="!clases.length">El sistema sigue consultando nuevos horarios automáticamente.</p>
-              </div>
-              <span class="classes-live-chip" [class.offline]="modulosConError.includes('Clases')"><i></i>
-                {{modulosConError.includes('Clases') ? 'Consulta pendiente' : 'Datos actualizados'}}
-              </span>
-            </header>
-
-            <div class="mg-class-finder" *ngIf="clases.length">
-              <div class="mg-class-finder-copy"><span>BUSCAR UNA CLASE</span><b>¿Qué quieres entrenar?</b><small>Busca por nombre o día y elige un horario disponible.</small></div>
-              <label for="mg-class-search">
-                <span class="mg-class-search-icon" aria-hidden="true">⌕</span>
-                <input id="mg-class-search" type="search" name="buscarClasePortal"
-                  [(ngModel)]="busquedaClasesPortal" autocomplete="off"
-                  placeholder="Ej.: funcional, lunes, yoga..." aria-label="Buscar clases del gimnasio">
-              </label>
-              <details #filtrosClases class="mg-class-more" aria-label="Opciones de filtro">
-                <summary>Filtrar horarios <span aria-hidden="true">⌄</span><b *ngIf="horarioClasesPortal!=='todos' || soloClasesAfinObjetivo || diaClasesPortal!=='todos' || ordenClasesPortal!=='fecha'" class="mg-filters-applied">Activo</b></summary>
-                <div class="mg-class-more-body">
-                  <label class="mg-class-time-filter" for="mg-class-time">Horario que prefieres
-                    <select id="mg-class-time" [(ngModel)]="horarioClasesPortal" name="horarioClasesPortal">
-                      <option value="todos">Cualquier hora</option>
-                      <option value="manana" [disabled]="!hayClasesEnHorarioPortal('manana')">Mañana · antes de las 12</option>
-                      <option value="tarde" [disabled]="!hayClasesEnHorarioPortal('tarde')">Tarde · 12 a 18</option>
-                      <option value="noche" [disabled]="!hayClasesEnHorarioPortal('noche')">Noche · desde las 18</option>
-                    </select>
-                  </label>
-                  <label class="mg-class-day-filter" for="mg-class-day">Día de la semana
-                    <select id="mg-class-day" [(ngModel)]="diaClasesPortal" name="diaClasesPortal">
-                      <option value="todos">Todos los días</option>
-                      <option *ngFor="let dia of diasDisponiblesClasesPortal" [value]="dia" [disabled]="!hayClasesEnDiaPortal(dia)">{{dia}}</option>
-                    </select>
-                  </label>
-                  <label class="mg-class-order-filter" for="mg-class-order">Ordenar resultados
-                    <select id="mg-class-order" [(ngModel)]="ordenClasesPortal" name="ordenClasesPortal">
-                      <option value="fecha">Fecha más próxima</option>
-                      <option value="nombre">Nombre de clase</option>
-                    </select>
-                  </label>
-                  <button *ngIf="clasesParaMiPortal" type="button" class="mg-class-only-match"
-                    [class.active]="soloClasesAfinObjetivo" [attr.aria-pressed]="soloClasesAfinObjetivo"
-                    [disabled]="!soloClasesAfinObjetivo && !hayClasesAfinConFiltrosPortal()"
-                    (click)="soloClasesAfinObjetivo=!soloClasesAfinObjetivo">
-                    <span aria-hidden="true">✦</span> Solo para mi objetivo <b>{{clasesParaMiPortal}}</b>
-                  </button>
-                </div>
-              </details>
-            </div>
-            <div class="mg-class-results-info" role="status" *ngIf="clases.length">
-              <span><b>{{clasesFiltradasPortal.length}}</b> {{clasesFiltradasPortal.length===1 ? 'clase encontrada' : 'clases encontradas'}} de {{clases.length}} registradas</span>
-              <button type="button" *ngIf="busquedaClasesPortal || soloClasesAfinObjetivo || horarioClasesPortal!=='todos' || diaClasesPortal!=='todos' || ordenClasesPortal!=='fecha'"
-                (click)="mostrarTodasLasClasesPortal()">Quitar filtros <span aria-hidden="true">×</span></button>
-            </div>
-
-            <div class="classes-live-grid" *ngIf="clases.length && clasesFiltradasPortal.length">
-              <article class="classes-live-card" *ngFor="let c of clasesFiltradasPortal"
-                [class.recommended]="claseAfinObjetivo(c)" [class.booked]="!!reservaActivaParaClase(c)">
-                <div class="classes-live-card-top">
-                   <span>{{reservaActivaParaClase(c) ? 'YA RESERVADA' : (claseAfinObjetivo(c) ? 'RECOMENDADA PARA TI' : 'CLASE DISPONIBLE')}}</span>
-                   <b>{{c.dia_semana}}</b>
-                 </div>
-                 <div class="mg-focus-class-heading">
-                   <span class="mg-focus-class-glyph" aria-hidden="true">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                         stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M5 8v8M8 6v12M16 6v12M19 8v8M3 10v4M21 10v4M8 12h8"/>
-                    </svg>
-                  </span>
-                   <div>
-                     <small>CLASE DEL GIMNASIO</small>
-                     <h3>{{c.nombre}}</h3>
-                   </div>
-                 </div>
-                <p class="classes-live-trainer"><span aria-hidden="true">●</span> {{nombrePersona(c.entrenador) && nombrePersona(c.entrenador)!=='-' ? nombrePersona(c.entrenador) : 'Entrenador no indicado'}}</p>
-
-                <div class="classes-live-date">
-                  <div>
-                    <small>PRÓXIMA FECHA</small>
-                    <strong>{{fechaProximaClaseLegible(c)}}</strong>
-                  </div>
-                  <div>
-                    <small>HORARIO</small>
-                    <strong>{{horaClaseCorta(c.hora_inicio)}} - {{horaClaseCorta(c.hora_fin)}}</strong>
-                  </div>
-                </div>
-
-                <div class="classes-live-card-bottom">
-                  <span *ngIf="claseAfinObjetivo(c)">Coincide con tu objetivo: {{enfoqueInicioSeleccionado}}</span>
-                  <span *ngIf="!claseAfinObjetivo(c)">Horario calculado automáticamente</span>
-                  <button type="button"
-                          (click)="reservaActivaParaClase(c) ? abrirModulo('reservas') : abrirCalendarioReserva(c)"
-                          [class.reserva-existente]="!!reservaActivaParaClase(c)"
-                          [disabled]="reservaCreandoId>0 || modulosConError.includes('Reservas') || modulosConError.includes('Clases')">
-                    {{reservaActivaParaClase(c) ? 'Ver mi reserva' : 'Elegir fecha y reservar'}} <b>→</b>
-                  </button>
-                </div>
-              </article>
-            </div>
-
-            <section class="mg-class-no-results" *ngIf="clases.length && !clasesFiltradasPortal.length" role="status">
-              <span class="mg-class-no-results-icon" aria-hidden="true">⌕</span>
-              <div class="mg-class-no-results-text">
-                <span>FILTROS SIN RESULTADOS</span>
-                <h3>No hay clases con esos filtros</h3>
-                <p>Hay {{clases.length}} {{clases.length===1 ? 'clase registrada' : 'clases registradas'}}. Puedes cambiar los filtros o verlas todas.</p>
-              </div>
-              <button type="button" (click)="mostrarTodasLasClasesPortal()">
-                Mostrar las {{clases.length}} {{clases.length===1 ? 'clase' : 'clases'}} <span aria-hidden="true">→</span>
-              </button>
-            </section>
-
-            <section class="classes-live-empty" *ngIf="!clases.length">
-                <div class="classes-live-empty-main">
-                  <span class="classes-live-empty-icon">◆</span>
-                  <div>
-                    <small>{{modulosConError.includes('Clases') ? 'CONSULTA NO DISPONIBLE' : 'SIN CLASES GRUPALES ACTIVAS'}}</small>
-                    <h3>{{modulosConError.includes('Clases') ? 'No se pudieron consultar las clases.' : 'Todavía no hay clases grupales activas.'}}</h3>
-                    <p>{{modulosConError.includes('Clases') ? 'Los horarios no se han confirmado. Usa «Volver a intentar» cuando Laravel responda.' : 'Cuando el gimnasio publique un horario activo, aparecerá aquí automáticamente.'}}</p>
-                  </div>
-                </div>
-
-                <aside class="classes-live-suggestion">
-                  <span>MIENTRAS TANTO</span>
-                  <h4>{{guiaEnfoqueInicio.clase}}</h4>
-                  <p>Según tu objetivo <b>{{enfoqueInicioSeleccionado}}</b> y nivel <b>{{nivelEntrenamiento}}</b>, puedes continuar con tu entrenamiento guiado.</p>
-                  <div>
-                    <small *ngFor="let e of guiaEnfoqueInicio.ejercicios | slice:0:3">{{e}}</small>
-                  </div>
-                  <button type="button" (click)="abrirModulo('casa')">Ir a mi entrenamiento <span>→</span></button>
-                </aside>
-              </section>
-          </section>
-        </section>
-
         <section *ngIf="moduloActivo==='reservas' && modulosConsultados.has('reservas')" class="member-module apex-reservations-page member-enter-up">
           <section class="apex-reservations-hero" aria-label="Mis reservas en Mallqui Gym">
             <img class="apex-reservations-photo" src="assets/mallqui/mallqui-hero-interior-4k.webp"
@@ -1694,9 +1540,6 @@ import {
               <h1>MIS <strong>RESERVAS.</strong></h1>
               <p>Tus clases en un solo lugar. Revisa tus próximas sesiones, cambia la fecha cuando sea necesario o consulta tu historial.</p>
               <div class="mg-reservations-hero-actions">
-                <button type="button" class="mg-reservations-discover" (click)="abrirModulo('clases')">
-                  Explorar clases <span aria-hidden="true">→</span>
-                </button>
                 <button type="button" class="apex-reservations-refresh"
                   (click)="sincronizarDatosCliente()" [disabled]="actualizandoModulo">
                   {{actualizandoModulo ? 'Actualizando…' : 'Actualizar mis reservas'}} <span aria-hidden="true">↻</span>
@@ -1756,9 +1599,9 @@ import {
             <article class="apex-reservations-empty mg-reservas-empty" *ngIf="!reservasVisiblesPortal.length">
               <span>{{filtroReservasPortal==='proximas' ? 'SIN RESERVAS PRÓXIMAS' : filtroReservasPortal==='historial' ? 'SIN HISTORIAL' : 'AGENDA VACÍA'}}</span>
               <h3>{{filtroReservasPortal==='proximas' ? 'Tu próxima clase está por descubrir.' : filtroReservasPortal==='historial' ? 'Aún no tienes reservas anteriores.' : 'Todavía no tienes reservas.'}}</h3>
-              <p>{{filtroReservasPortal==='proximas' ? 'Explora los horarios reales y elige una clase. Si ya reservaste anteriormente, consulta tu historial.' : filtroReservasPortal==='historial' ? 'Las asistencias, cancelaciones y reservas pasadas aparecerán aquí cuando existan.' : 'Selecciona una clase para comenzar tu agenda personal.'}}</p>
+              <p>{{filtroReservasPortal==='proximas' ? 'Consulta tus reservas vigentes o revisa el historial de sesiones anteriores.' : filtroReservasPortal==='historial' ? 'Las asistencias, cancelaciones y reservas pasadas aparecerán aquí cuando existan.' : 'Las reservas registradas aparecerán aquí.'}}</p>
               <div>
-                <button *ngIf="filtroReservasPortal!=='historial'" type="button" class="primary" (click)="abrirModulo('clases')">Explorar clases <span aria-hidden="true">→</span></button>
+                <button *ngIf="filtroReservasPortal!=='historial'" type="button" class="primary" (click)="abrirModulo('inicio')">Volver al inicio <span aria-hidden="true">→</span></button>
                 <button *ngIf="filtroReservasPortal==='proximas' && reservasHistorialPortal.length" type="button" class="secondary" (click)="filtroReservasPortal='historial'">Ver historial <span aria-hidden="true">↗</span></button>
                 <button *ngIf="filtroReservasPortal==='historial'" type="button" class="secondary" (click)="filtroReservasPortal='proximas'">Ver próximas <span aria-hidden="true">→</span></button>
               </div>
@@ -2934,9 +2777,15 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     // abrir directamente otra sección; nunca restaurar la anterior.
     try{
       this.moduloActivo=moduloRuta
-        ? (['casa','club','asistencias'].includes(moduloRuta) ? 'rutinas' : safeModule(moduloRuta))
+        ? (moduloRuta==='clases' ? 'reservas' : ['casa','club','asistencias'].includes(moduloRuta) ? 'rutinas' : safeModule(moduloRuta))
         : (this.planSolicitadoRuta ? 'pagos' : 'inicio');
     }catch{this.moduloActivo='inicio';}
+    if(moduloRuta==='clases'){
+      void this.router.navigate([],{
+        relativeTo:this.route,queryParams:{modulo:'reservas'},
+        queryParamsHandling:'merge',replaceUrl:true
+      });
+    }
     // Un enlace directo a «Mis pagos» debe abrir el historial, no las suscripciones.
     // Los enlaces con ?plan= conservan su flujo de selección y compra.
     if(this.moduloActivo==='pagos')this.pestanaMembresia='pagos';
@@ -2953,7 +2802,9 @@ export class UsuarioComponent implements OnInit, OnDestroy {
       const valor=parametros.get('modulo');
       if(valor===null && !this.moduloRutaObservado) return;
       this.moduloRutaObservado=true;
-      const destino=['casa','club','asistencias'].includes(String(valor||'')) ? 'rutinas' : safeModule(valor||'inicio');
+      const destino=String(valor||'')==='clases' ? 'reservas'
+        : ['casa','club','asistencias'].includes(String(valor||'')) ? 'rutinas'
+        : safeModule(valor||'inicio');
       if(destino!==this.moduloActivo) this.abrirModulo(destino,true);
     });
 
@@ -3147,16 +2998,12 @@ export class UsuarioComponent implements OnInit, OnDestroy {
 
   abrirModulo(m:string,desdeUrl=false){
     this.mobileMenuAbierto=false;
-    m=['casa','club','asistencias'].includes(m) ? 'rutinas' : safeModule(m);
+    m=m==='clases' ? 'reservas'
+      : ['casa','club','asistencias'].includes(m) ? 'rutinas' : safeModule(m);
     // Al abrir Mis reservas desde una clase, mostrar la reserva actual y no
     // conservar accidentalmente el filtro Historial de una visita anterior.
     if(m==='reservas' && this.moduloActivo!=='reservas'){
       this.filtroReservasPortal='proximas';
-    }
-    // La búsqueda avanzada no debe ocultar el catálogo al regresar a Clases.
-    // Los filtros se conservan mientras el socio sigue en esta pantalla.
-    if(m==='clases' && this.moduloActivo!=='clases'){
-      this.limpiarFiltrosClasesPortal();
     }
     this.moduloActivo=m;
     if(m==='pagos')this.pestanaMembresia='pagos';
@@ -3399,12 +3246,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   }
 
   irAClasesDisponibles():void{
-    if(this.moduloActivo!=='clases'){
-      this.moduloActivo='clases';
-    }
-    setTimeout(()=>{
-      document.getElementById('clases-disponibles')?.scrollIntoView({behavior:'smooth',block:'start'});
-    },0);
+    this.abrirModulo('reservas');
   }
 
   cargarFotoPerfil():void{
@@ -3583,8 +3425,8 @@ export class UsuarioComponent implements OnInit, OnDestroy {
 
   actualizarSeccion(modulo:'rutinas'|'clases'):void{
     if(this.actualizandoModulo)return;
+    this.abrirModulo(modulo==='clases' ? 'reservas' : modulo);
     this.sincronizarDatosCliente(true);
-    this.moduloActivo=modulo;
   }
 
   /* Mantiene el menú principal sincronizado con la acción que está viendo el usuario.
@@ -3593,7 +3435,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     const m=this.moduloActivo;
     if(m==='casa')return 'entrenar';
     if(m==='rutinas')return 'rutinas';
-    if(m==='clases' || m==='reservas' || m==='calendario')return 'clases';
+    if(m==='reservas' || m==='calendario')return 'reservas';
     if(m==='progreso' || m==='asistencias')return 'progreso';
     return 'inicio';
   }
@@ -3763,7 +3605,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     if(!this.perfilCompleto)return 'perfil';
     if(!this.membresiaActual)return 'pagos';
     if(!this.tieneRutinaAsignadaGym)return this.solicitudRutinaPendiente ? 'soporte' : 'rutinas';
-    if(!this.reservasActivas.length)return 'clases';
+    if(!this.reservasActivas.length)return 'reservas';
     return 'progreso';
   }
   get siguientePasoTitulo():string{
@@ -3772,7 +3614,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     if(m==='pagos')return 'Activa tu mensualidad';
     if(m==='rutinas')return 'Solicita tu rutina al entrenador';
     if(m==='soporte')return 'Tu solicitud está en revisión';
-    if(m==='clases')return 'Reserva tu próxima clase';
+    if(m==='reservas')return 'Consulta tus reservas';
     return 'Revisa tu progreso';
   }
   get siguientePasoDescripcion():string{
@@ -3781,7 +3623,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     if(m==='pagos')return 'Elige una mensualidad o promoción y registra tu pago para comenzar a usar el gimnasio.';
     if(m==='rutinas')return 'En Mis rutinas solicita indicaciones; el entrenador preparará y publicará los ejercicios.';
     if(m==='soporte')return 'Ya enviaste tu solicitud. Revisa la respuesta del gimnasio en Ayuda y soporte.';
-    if(m==='clases')return 'Explora horarios disponibles y reserva una clase que te convenga.';
+    if(m==='reservas')return 'Revisa las sesiones registradas y su historial.';
     return 'Mira tus sesiones, asistencias, calendario y actividad reciente.';
   }
   get siguientePasoBoton():string{
@@ -3790,7 +3632,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     if(m==='pagos')return 'Ver membresías';
     if(m==='rutinas')return 'Solicitar mi rutina';
     if(m==='soporte')return 'Revisar mi solicitud';
-    if(m==='clases')return 'Explorar clases';
+    if(m==='reservas')return 'Ver mis reservas';
     return 'Ver progreso';
   }
   get siguientePasoIcono():string{
@@ -3799,7 +3641,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     if(m==='pagos')return '✦';
     if(m==='rutinas')return '🏋';
     if(m==='soporte')return '✉';
-    if(m==='clases')return '▣';
+    if(m==='reservas')return '▣';
     return '◎';
   }
   irSiguientePaso(){this.abrirModulo(this.siguientePasoModulo);}
