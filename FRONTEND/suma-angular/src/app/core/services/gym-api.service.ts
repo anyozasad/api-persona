@@ -196,6 +196,14 @@ export class GymApiService {
     return this.http.get('/api/mi-cuenta/progreso');
   }
 
+  medicionesCliente(): Observable<{ medidas: Array<{ id: number; peso: number | null; grasa: number | null; cintura: number | null; brazo: number | null; fecha: string }> }> {
+    return this.http.get<{ medidas: Array<{ id: number; peso: number | null; grasa: number | null; cintura: number | null; brazo: number | null; fecha: string }> }>('/api/mi-cuenta/mediciones');
+  }
+
+  registrarMedicionCliente(datos: { fecha: string; peso: number | null; grasa: number | null; cintura: number | null; brazo: number | null }): Observable<any> {
+    return this.http.post('/api/mi-cuenta/mediciones', datos);
+  }
+
   metaCliente(): Observable<any> {
     return this.http.get('/api/mi-cuenta/meta');
   }
