@@ -4129,7 +4129,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
         this.cargarMembresias();
         this.cargarDashboard();
       },
-      error:e=>{
+      error:(e:any)=>{
         this.gdAccionMembresiaGuardando=false;
         const res=e?.error;
         this.gdMembresiaAccionError=String(res?.message||res?.mensaje||Object.values(res?.errors||{}).flat().join(' ')||'No se pudo guardar. Comprueba la conexión y vuelve a intentarlo.');
@@ -4155,7 +4155,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
         this.cargarMembresias();
         this.cargarDashboard();
       },
-      error:e=>{
+      error:(e:any)=>{
         this.gdAccionMembresiaGuardando=false;
         const res=e?.error;
         this.gdMembresiaAccionError=String(res?.message||res?.mensaje||Object.values(res?.errors||{}).flat().join(' ')||'No se pudo cancelar la membresía.');
