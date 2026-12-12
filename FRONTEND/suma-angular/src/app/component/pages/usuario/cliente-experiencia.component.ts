@@ -59,6 +59,7 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
             </button>
           </div>
           <p class="mg-physical-privacy">Tus medidas son privadas: solo tú y el personal autorizado del gimnasio pueden consultarlas.</p>
+          <p class="mg-physical-reference-hint" *ngIf="mostrandoMedicionesEjemplo" role="status">Datos de ejemplo de la referencia. No son mediciones guardadas en tu cuenta; al registrar tus medidas aparecerán tus datos reales.</p>
           <p class="mg-physical-error" *ngIf="errorMediciones" role="alert">{{errorMediciones}}</p>
 
           <form class="mg-physical-card mg-physical-form" *ngIf="mostrarFormularioMedicion" (ngSubmit)="registrarMedicion()">
@@ -91,7 +92,7 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
           <div class="mg-physical-grid">
             <article class="mg-physical-card">
               <div class="mg-physical-card-head">
-                <div><h3>Evolución de peso</h3><small>Últimos 6 meses desde la última medición · kilogramos</small></div>
+                <div><h3>Evolución de peso</h3><small>{{mostrandoMedicionesEjemplo ? 'Octubre de 2025 a marzo de 2026 · referencia visual' : 'Últimos 6 meses desde la última medición · kilogramos'}}</small></div>
                 <strong class="mg-physical-delta" *ngIf="variacionPesoTotal !== '—'">{{variacionPesoTotal}}</strong>
               </div>
               <div *ngIf="hayPesosGraficables; else sinEvolucionPeso" class="mg-physical-chart">
@@ -101,7 +102,7 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
                   <path *ngIf="lineaPesoGrafico" [attr.d]="lineaPesoGrafico" fill="none" stroke="#f0445e" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
                   <ng-container *ngFor="let mes of mesesPesoGrafico">
                     <circle *ngIf="mes.peso !== null" [attr.cx]="mes.x" [attr.cy]="mes.y" r="5.2" fill="#11171b" stroke="#f0445e" stroke-width="3">
-                      <title>{{mes.peso}} kg</title>
+                      <title>{{mostrandoMedicionesEjemplo ? 'Valor ilustrativo de referencia' : (mes.peso + ' kg')}}</title>
                     </circle>
                     <text [attr.x]="mes.x" y="208" text-anchor="middle">{{mes.etiqueta}}</text>
                   </ng-container>
@@ -114,7 +115,7 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
 
             <article class="mg-physical-card">
               <div class="mg-physical-card-head">
-                <div><h3>Última medición</h3><small>{{ultimaMedicion ? formatearFechaMedicion(ultimaMedicion.fecha) : 'Aún sin mediciones'}}</small></div>
+                <div><h3>Última medición</h3><small>{{ultimaMedicion ? formatearFechaLargaMedicion(ultimaMedicion.fecha) : 'Aún sin mediciones'}}</small></div>
               </div>
               <div class="mg-physical-values" *ngIf="ultimaMedicion; else sinUltimaMedicion">
                 <div><strong>{{ultimaMedicion.peso != null ? (ultimaMedicion.peso | number:'1.1-1') : '—'}} <small>kg</small></strong><span>Peso</span></div>
@@ -130,18 +131,17 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
 
           <article class="mg-physical-card">
             <div class="mg-physical-card-head">
-              <div><h3>Historial de mediciones</h3><small>Registros reales de tu cuenta, ordenados por fecha</small></div>
+              <div><h3>Historial de mediciones</h3><small>{{mostrandoMedicionesEjemplo ? 'Registros de ejemplo de la captura de referencia' : 'Registros reales de tu cuenta, ordenados por fecha'}}</small></div>
             </div>
-            <div class="mg-physical-table-wrap" *ngIf="mediciones.length; else sinHistorialMediciones">
+            <div class="mg-physical-table-wrap" *ngIf="medicionesVisibles.length; else sinHistorialMediciones">
               <table class="mg-physical-table">
-                <thead><tr><th>Fecha</th><th>Peso</th><th>Cintura</th><th>Grasa corporal</th><th>Brazo</th><th>Cambio de peso</th></tr></thead>
+                <thead><tr><th>Fecha</th><th>Peso</th><th>Cintura</th><th>Grasa corporal</th><th>Cambio</th></tr></thead>
                 <tbody>
-                  <tr *ngFor="let m of mediciones; let i=index">
+                  <tr *ngFor="let m of medicionesVisibles; let i=index">
                     <td>{{formatearFechaMedicion(m.fecha)}}</td>
                     <td>{{m.peso != null ? (m.peso | number:'1.1-1') : '—'}} {{m.peso != null ? 'kg' : ''}}</td>
                     <td>{{m.cintura != null ? (m.cintura | number:'1.0-1') : '—'}} {{m.cintura != null ? 'cm' : ''}}</td>
                     <td>{{m.grasa != null ? (m.grasa | number:'1.1-1') : '—'}} {{m.grasa != null ? '%' : ''}}</td>
-                    <td>{{m.brazo != null ? (m.brazo | number:'1.1-1') : '—'}} {{m.brazo != null ? 'cm' : ''}}</td>
                     <td>{{variacionFilaMedicion(i)}}</td>
                   </tr>
                 </tbody>
@@ -1382,6 +1382,21 @@ export class ClienteExperienciaComponent implements OnInit, OnChanges, OnDestroy
   toast = '';
   progreso: any = null;
   mediciones: any[] = [];
+  // Valores visibles en las capturas del usuario. Solo sirven para presentar
+  // la referencia cuando la base de datos no contiene ninguna medición.
+  // No se envían a MySQL ni se atribuyen al socio autenticado.
+  readonly medicionesEjemplo: any[] = [
+    { id: -1, fecha: '2026-03-18', peso: 67.8, cintura: 72, grasa: 21.2, brazo: 29.5 },
+    { id: -2, fecha: '2026-03-04', peso: 68.5, cintura: 73, grasa: 22.1, brazo: null },
+    { id: -3, fecha: '2026-02-18', peso: 69.2, cintura: 74, grasa: 22.8, brazo: null },
+    { id: -4, fecha: '2026-02-02', peso: 70.1, cintura: 76, grasa: 23.4, brazo: null }
+  ];
+  get mostrandoMedicionesEjemplo(): boolean {
+    return this.mediciones.length === 0;
+  }
+  get medicionesVisibles(): any[] {
+    return this.mostrandoMedicionesEjemplo ? this.medicionesEjemplo : this.mediciones;
+  }
   errorMediciones = '';
   guardandoMedicion = false;
   mostrarFormularioMedicion = false;
@@ -1611,7 +1626,14 @@ export class ClienteExperienciaComponent implements OnInit, OnChanges, OnDestroy
   }
 
   get ultimaMedicion(): any | null {
-    return this.mediciones.length ? this.mediciones[0] : null;
+    return this.medicionesVisibles.length ? this.medicionesVisibles[0] : null;
+  }
+
+  formatearFechaLargaMedicion(fecha: string): string {
+    const partes = String(fecha || '').slice(0, 10).split('-').map(Number);
+    if (partes.length !== 3 || !partes.every(Number.isFinite)) return '—';
+    return new Date(partes[0], partes[1] - 1, partes[2])
+      .toLocaleDateString('es-PE', { day: 'numeric', month: 'long', year: 'numeric' });
   }
 
   formatearFechaMedicion(fecha: string): string {
@@ -1622,14 +1644,28 @@ export class ClienteExperienciaComponent implements OnInit, OnChanges, OnDestroy
   }
 
   variacionFilaMedicion(indice: number): string {
-    const actual = this.mediciones[indice];
-    const previo = this.mediciones[indice + 1];
+    const actual = this.medicionesVisibles[indice];
+    const previo = this.medicionesVisibles[indice + 1];
     if (actual?.peso == null || previo?.peso == null) return '—';
     const cambio = Number(actual.peso) - Number(previo.peso);
     return Number.isFinite(cambio) ? (cambio > 0 ? '+' : '') + cambio.toFixed(1) + ' kg' : '—';
   }
 
   get mesesPesoGrafico(): Array<{ etiqueta: string; peso: number | null; x: number; y: number | null }> {
+    if (this.mostrandoMedicionesEjemplo) {
+      // Las capturas proporcionan puntos visuales de octubre a marzo, pero no
+      // valores mensuales exactos para octubre-enero. Estas posiciones solo
+      // replican la forma de la curva y la diferencia rotulada de -4.8 kg.
+      const referencia = [
+        { etiqueta: 'Oct', peso: 72.6, y: 56 },
+        { etiqueta: 'Nov', peso: 71.6, y: 78 },
+        { etiqueta: 'Dic', peso: 70.6, y: 99 },
+        { etiqueta: 'Ene', peso: 69.6, y: 121 },
+        { etiqueta: 'Feb', peso: 69.2, y: 143 },
+        { etiqueta: 'Mar', peso: 67.8, y: 162 }
+      ];
+      return referencia.map((m, i) => ({ ...m, x: 40 + i * 108 }));
+    }
     const fechaUltima = this.mediciones[0]?.fecha;
     const partes = fechaUltima ? String(fechaUltima).slice(0, 10).split('-').map(Number) : [];
     const referencia = partes.length === 3 && partes.every(Number.isFinite)
