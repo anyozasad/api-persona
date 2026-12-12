@@ -480,7 +480,7 @@
 }
 .member-page.member-page.mg-routine-reference .mg-ref-example-exercises .mg-ref-example-check{
   display:grid!important;place-items:center!important;
-  cursor:default!important;
+  cursor:pointer!important;
 }
 .member-page.member-page.mg-routine-reference .mg-ref-example-exercises .mg-ref-example-check.is-checked{
   background:#ea4f70!important;
