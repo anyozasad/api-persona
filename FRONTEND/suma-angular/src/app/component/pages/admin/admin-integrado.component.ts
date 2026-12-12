@@ -934,7 +934,8 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
               <form class="gd-member-quick-form" (ngSubmit)="contratarMembresia()" novalidate>
                 <label class="gd-member-quick-field" for="gd-socio-membresia-buscar">Buscar socio
                   <input id="gd-socio-membresia-buscar" name="gdBuscarSocio" type="search"
-                         autocomplete="off" [ngModel]="gdBuscarSocioMembresia"
+                         autocomplete="off"
+                         [ngModel]="gdBuscarSocioMembresia || (membresiaForm.id_cliente && nombreSocioEnMembresia!=='Sin socio seleccionado' ? nombreSocioEnMembresia : '')"
                          (ngModelChange)="gdActualizarBusquedaSocioMembresia($event)"
                          placeholder="Nombre o DNI">
                 </label>
@@ -3945,6 +3946,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
         this.membresiaForm.id_membresia=0;
         this.membresiaVigente=null;
         this.membresiaEstadoError='';
+        this.membresiaEstadoCargando=false;
       }
     }
   }
@@ -7993,6 +7995,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
         const fin=String(respuesta?.membresia_cliente?.fecha_fin||'').slice(0,10);
         this.ok(renovando ? ('Renovación y pago guardados. '+(fin ? 'Nueva fecha de vencimiento: '+fin : 'Revisa la nueva fecha en la lista.')) : 'Membresía y pago registrados correctamente. Ya puedes revisar la lista.');
         this.membresiaForm={id_cliente:0,id_membresia:0,metodo_pago:'Efectivo',numero_operacion:''};
+        this.gdBuscarSocioMembresia='';
         this.membresiaVigente=null;
         this.membresiaEstadoError='';
         this.pasoMembresia=1;
