@@ -1428,26 +1428,27 @@ import {
             <header class="mg-ref-routine-heading">
               <div>
                 <span class="mg-ref-eyebrow">ENTRENAMIENTO DE HOY</span>
-                <h1>{{rutinaActual?.nombre_rutina || (solicitudRutinaPendiente ? 'Rutina en preparación' : 'Mi rutina')}}</h1>
+                <h1>{{tieneRutinaAsignadaGym ? rutinaActual.nombre_rutina : rutinaVisualReferencia.nombre}}</h1>
               </div>
               <span class="mg-ref-routine-week">
                 <i aria-hidden="true"></i>
-                {{rutinaActual?.fecha_inicio ? ('Desde '+fechaCortaPortal(rutinaActual.fecha_inicio)) : (solicitudRutinaPendiente ? 'Solicitud en revisión' : 'Por asignar')}}
+                {{tieneRutinaAsignadaGym ? ('Desde '+fechaCortaPortal(rutinaActual.fecha_inicio)) : rutinaVisualReferencia.semana}}
+                <small *ngIf="!tieneRutinaAsignadaGym" class="mg-ref-example-tag">Vista de ejemplo</small>
               </span>
             </header>
 
             <div class="mg-ref-routine-stats">
               <article class="mg-ref-stat">
                 <span class="mg-ref-stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m5 5 14 14M7 3l2 2-4 4-2-2m14 8 2 2-4 4-2-2M18 3l3 3M3 18l3 3"/></svg></span>
-                <div><strong>{{diaEntrenamientoActual}}</strong><small>Día de entrenamiento</small></div>
+                <div><strong>{{tieneRutinaAsignadaGym ? diaEntrenamientoActual : rutinaVisualReferencia.dia}}</strong><small>{{tieneRutinaAsignadaGym ? 'Día de entrenamiento' : rutinaVisualReferencia.grupo}}</small></div>
               </article>
               <article class="mg-ref-stat">
                 <span class="mg-ref-stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M7 3v4m10-4v4M3 10h18"/></svg></span>
-                <div><strong>{{rutinaActual?.detalles?.length ? (minutosEstimadosRutina+' min') : 'Por definir'}}</strong><small>Duración estimada</small></div>
+                <div><strong>{{tieneRutinaAsignadaGym ? (minutosEstimadosRutina+' min') : rutinaVisualReferencia.duracion}}</strong><small>Duración estimada</small></div>
               </article>
               <article class="mg-ref-stat">
                 <span class="mg-ref-stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 18V5m0 13h16M7 15l5-5 3 2 5-7"/></svg></span>
-                <div><strong>{{nivelEntrenamiento || 'Por definir'}}</strong><small>Nivel de intensidad</small></div>
+                <div><strong>{{tieneRutinaAsignadaGym ? (nivelEntrenamiento || 'Por definir') : rutinaVisualReferencia.intensidad}}</strong><small>Nivel de intensidad</small></div>
               </article>
             </div>
 
@@ -1456,13 +1457,32 @@ import {
                 <div>
                   <h2>Ejercicios de hoy</h2>
                   <p *ngIf="tieneRutinaAsignadaGym">{{ejerciciosCompletadosVista}} de {{ejerciciosDisponiblesCliente}} completados</p>
-                  <p *ngIf="!tieneRutinaAsignadaGym">{{solicitudRutinaPendiente ? 'El entrenador aún está preparando tus ejercicios.' : 'Tu entrenador todavía no ha publicado un plan.'}}</p>
+                  <p *ngIf="!tieneRutinaAsignadaGym">2 de 4 completados · Ejemplo visual</p>
                 </div>
-                <strong *ngIf="tieneRutinaAsignadaGym" class="mg-ref-exercise-percent">{{porcentajeCompletadoVista}}%</strong>
+                <strong class="mg-ref-exercise-percent">{{tieneRutinaAsignadaGym ? porcentajeCompletadoVista : 50}}%</strong>
               </header>
 
               <div *ngIf="tieneRutinaAsignadaGym" class="mg-ref-exercise-progress" role="progressbar" [attr.aria-valuenow]="ejerciciosCompletadosVista" [attr.aria-valuemax]="ejerciciosDisponiblesCliente" aria-valuemin="0" aria-label="Ejercicios completados">
                 <span [style.width.%]="porcentajeCompletadoVista"></span>
+              </div>
+
+              <div *ngIf="!tieneRutinaAsignadaGym" class="mg-ref-exercise-progress mg-ref-progress-example"
+                role="progressbar" aria-valuenow="2" aria-valuemax="4" aria-valuemin="0" aria-label="Ejemplo de progreso de ejercicios">
+                <span style="width:50%"></span>
+              </div>
+
+              <div *ngIf="!tieneRutinaAsignadaGym" class="mg-ref-exercise-list mg-ref-example-exercises"
+                   aria-label="Ejercicios ilustrativos de la referencia">
+                <div *ngFor="let e of rutinaVisualReferencia.ejercicios" class="mg-ref-exercise-row"
+                     [class.is-completed]="e.completado">
+                  <span class="mg-ref-check mg-ref-example-check" [class.is-checked]="e.completado"
+                        aria-hidden="true">{{e.completado ? '✓' : ''}}</span>
+                  <div class="mg-ref-exercise-info">
+                    <strong>{{e.nombre}}</strong>
+                    <span>{{e.indicacion}}</span>
+                  </div>
+                  <span class="mg-ref-exercise-weight">{{e.peso}}</span>
+                </div>
               </div>
 
               <div *ngIf="tieneRutinaAsignadaGym" class="mg-ref-exercise-list">
@@ -1486,20 +1506,17 @@ import {
                 </div>
               </div>
 
-              <div class="mg-ref-empty" *ngIf="!tieneRutinaAsignadaGym">
-                <span class="mg-ref-empty-icon" aria-hidden="true">⌛</span>
+              <div class="mg-ref-demo-notice" *ngIf="!tieneRutinaAsignadaGym">
                 <div>
-                  <strong>{{estadoPlanCliente==='error' ? 'No se pudo consultar tu rutina' : (solicitudRutinaPendiente ? 'Tu rutina está en preparación' : (rutinasActivasCliente.length ? 'Faltan ejercicios por publicar' : 'Aún no hay ejercicios asignados'))}}</strong>
-                  <p>{{solicitudRutinaPendiente ? 'Tu solicitud ya está registrada. El entrenador publicará las series, las repeticiones y las indicaciones cuando estén listas.' : (rutinasActivasCliente.length ? 'El entrenador debe agregar los ejercicios antes de que puedas marcarlos.' : 'Cuando el entrenador publique tu plan, los ejercicios aparecerán aquí automáticamente.')}}</p>
+                  <strong>Ejercicios de referencia, todavía no asignados.</strong>
+                  <span>{{solicitudRutinaPendiente ? 'Tu solicitud está en revisión. Cuando el entrenador publique tu rutina, aparecerán aquí tus ejercicios reales y podrás registrar tu progreso.' : 'Esta es una vista ilustrativa. Cuando tu entrenador publique ejercicios, se reemplazará automáticamente con tu rutina real.'}}</span>
                 </div>
-                <div class="mg-ref-empty-actions">
-                  <button type="button" class="mg-ref-action-primary" *ngIf="!solicitudRutinaPendiente && !rutinasActivasCliente.length && estadoPlanCliente!=='error'" [disabled]="procesandoSolicitudRutina" (click)="prepararNuevaRutinaCliente()">
-                    {{membresiaActual ? 'Solicitar rutina' : 'Ver membresías'}}
+                <div class="mg-ref-demo-actions">
+                  <button type="button" *ngIf="solicitudRutinaPendiente" (click)="abrirModulo('soporte')">Ver mi solicitud</button>
+                  <button type="button" *ngIf="!solicitudRutinaPendiente && estadoPlanCliente!=='error'" [disabled]="procesandoSolicitudRutina" (click)="prepararNuevaRutinaCliente()">
+                    {{membresiaActual ? 'Solicitar mi rutina' : 'Ver membresías'}}
                   </button>
-                  <button type="button" *ngIf="solicitudRutinaPendiente" class="mg-ref-action-primary" (click)="abrirModulo('soporte')">Ver mi solicitud</button>
-                  <button type="button" class="mg-ref-action-secondary" [disabled]="actualizandoModulo" (click)="actualizarRutinaVista()">
-                    {{actualizandoModulo ? 'Actualizando…' : 'Actualizar'}}
-                  </button>
+                  <button type="button" (click)="actualizarRutinaVista()" [disabled]="actualizandoModulo">Actualizar</button>
                 </div>
               </div>
 
@@ -2771,6 +2788,23 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   procesandoCompra=false;
   procesandoSolicitudRutina=false;
   solicitudRutinaPendiente:any=null;
+  /** Referencia de la captura de GymFIT. Solo se muestra en ausencia de rutina publicada:
+   * NUNCA se envía a la API, modifica el progreso ni sustituye una rutina real. */
+  readonly rutinaVisualReferencia={
+    nombre:'Fuerza total',
+    semana:'Semana 3 de 8',
+    dia:'Día 2',
+    grupo:'Tren inferior + core',
+    duracion:'45 min',
+    intensidad:'Intermedio',
+    ejercicios:[
+      {nombre:'Sentadilla con barra',indicacion:'4 series · 8–10 reps',peso:'60 kg',completado:true},
+      {nombre:'Press de banca',indicacion:'4 series · 8–10 reps',peso:'35 kg',completado:true},
+      {nombre:'Remo con mancuerna',indicacion:'3 series · 12 reps',peso:'18 kg',completado:false},
+      {nombre:'Plancha frontal',indicacion:'3 series · 45 segundos',peso:'Peso corporal',completado:false}
+    ]
+  };
+
   /** Progreso respaldado por una sesión registrada en MySQL, no datos de ejemplo. */
   rutinaVistaCompletados:Record<number,boolean>={};
   rutinaVistaSesionId=0;
