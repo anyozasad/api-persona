@@ -109,6 +109,47 @@ class PortalEntrenadorController extends Controller
         );
     }
 
+    /**
+     * Registrar un horario semanal exclusivamente para el entrenador autenticado.
+     * No permite elegir el id_entrenador de otro usuario.
+     */
+    public function crearClase(Request $request)
+    {
+        $entrenador = $this->entrenadorDelUsuario($request);
+
+        $datos = $request->validate([
+            'nombre' => 'required|string|max:100',
+            'descripcion' => 'nullable|string|max:500',
+            'dia_semana' => ['required', \Illuminate\Validation\Rule::in([
+                'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes',
+                'Sábado', 'Domingo',
+            ])],
+            'hora_inicio' => 'required|date_format:H:i',
+            'hora_fin' => 'required|date_format:H:i|after:hora_inicio',
+            'cupo_maximo' => 'required|integer|min:1|max:200',
+        ]);
+
+        $cruza = Clase::query()
+            ->where('id_entrenador', $entrenador->id_entrenador)
+            ->where('dia_semana', $datos['dia_semana'])
+            ->where('estado', 'Activo')
+            ->where('hora_inicio', '<', $datos['hora_fin'])
+            ->where('hora_fin', '>', $datos['hora_inicio'])
+            ->exists();
+
+        if ($cruza) {
+            throw \Illuminate\Validation\ValidationException::withMessages([
+                'hora_inicio' => ['Ya tienes un horario activo que coincide con esas horas.'],
+            ]);
+        }
+
+        $datos['id_entrenador'] = $entrenador->id_entrenador;
+        $datos['estado'] = 'Activo';
+
+        $clase = Clase::create($datos);
+        return response()->json($clase->fresh(), 201);
+    }
+
     public function reservas(Request $request)
     {
         $entrenador = $this->entrenadorDelUsuario($request);
