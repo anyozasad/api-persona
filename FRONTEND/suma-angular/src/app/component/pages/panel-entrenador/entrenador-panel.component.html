@@ -5,7 +5,7 @@
     <div class="trainer-sidebar-head">
     <button type="button" class="brand" aria-label="Ir al inicio de mi panel de entrenador" title="Inicio del entrenador" (click)="cambiar('resumen')">
       <img src="assets/mallqui-logo.svg" alt="Mallqui Gym">
-      <span><b>GymDash</b><small>Mallqui Gym · Entrenador</small></span>
+      <span><b>Mallqui Gym</b><small>Mallqui Gym · Entrenador</small></span>
     </button>
     <button type="button" class="trainer-menu-toggle" (click)="alternarMenu()"
       [attr.aria-expanded]="!menuContraido"
@@ -14,7 +14,7 @@
     </div>
 
     <span class="trainer-nav-label">NAVEGACIÓN PRINCIPAL</span>
-    <nav class="trainer-menu gd-trainer-figma-nav" aria-label="Menú principal GymDash del entrenador">
+    <nav class="trainer-menu gd-trainer-figma-nav" aria-label="Menú principal de Mallqui Gym para el entrenador">
       <button type="button" *ngFor="let item of gdMenuEntrenador"
               [class.active]="seccion===item.destino" [attr.aria-current]="seccion===item.destino?'page':null"
               [attr.title]="item.ayuda" (click)="gdAbrirSeccionMenu(item.destino)">

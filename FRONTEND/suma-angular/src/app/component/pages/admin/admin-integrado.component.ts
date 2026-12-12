@@ -182,13 +182,13 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
       </aside>
     </div>
     <aside class="mg-current-sidebar">
-      <div class="mg-brand" aria-label="GymDash, panel de administración de Mallqui Gym">
+      <div class="mg-brand" aria-label="Mallqui Gym, panel de administración">
         <img class="mg-brand-logo" src="/assets/mallqui-logo.svg" alt="" width="44" height="44">
-        <span class="gd-plain-brand">GymDash</span>
+        <span class="gd-plain-brand">Mallqui Gym</span>
         <button type="button" class="gd-sidebar-close" [attr.aria-expanded]="!sidebarCerrado" [attr.aria-label]="sidebarCerrado ? 'Expandir menú' : 'Contraer menú'" [attr.title]="sidebarCerrado ? 'Expandir menú' : 'Contraer menú'" (click)="toggleSidebar()">{{sidebarCerrado ? '☰' : '×'}}</button>
       </div>
 
-      <nav class="admin-main-nav mg-clear-navigation mg-focus-sidebar gd-figma-nav" aria-label="Menú principal GymDash">
+      <nav class="admin-main-nav mg-clear-navigation mg-focus-sidebar gd-figma-nav" aria-label="Menú principal de Mallqui Gym">
         <button type="button" *ngFor="let item of gdMenuPrincipal" class="mg-focus-nav-button"
           [class.active]="seccion===item.destino" [attr.aria-current]="seccion===item.destino?'page':null"
           [attr.title]="item.ayuda" (click)="cambiarSegcion(item.destino)">
