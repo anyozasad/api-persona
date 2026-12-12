@@ -22,7 +22,7 @@ interface ConfirmacionEntrenador {
   standalone: true,
   imports: [CommonModule, FormsModule],
   templateUrl: './entrenador-panel.component.html',
-  styleUrls: ['./entrenador-panel.component.css', './entrenador-experience-premium.css', './entrenador-ux-profesional.css', './entrenador-carbon-premium.css', './entrenador-ui-product-finish.css', './entrenador-mobile-topbar.css', './entrenador-identidad-vibrante.css', './entrenador-direccion-arte-premium.css', './entrenador-vigorlook-unificado.css', './entrenador-gymdash-figma-2026.css', './entrenador-gymdash-layout-final.css', './entrenador-gymdash-fidelidad-final.css', './entrenador-gymdash-captura-exacta.css', './entrenador-gymdash-usuarios-cards.css', './entrenador-gymdash-menu-botones.css', './entrenador-gymdash-menu-colapsable.css', './entrenador-menu-orden-final.css', './entrenador-rutinas-dashboard-final.css', './entrenador-ejercicio-modal.css']
+  styleUrls: ['./entrenador-panel.component.css', './entrenador-experience-premium.css', './entrenador-ux-profesional.css', './entrenador-carbon-premium.css', './entrenador-ui-product-finish.css', './entrenador-mobile-topbar.css', './entrenador-identidad-vibrante.css', './entrenador-direccion-arte-premium.css', './entrenador-vigorlook-unificado.css', './entrenador-gymdash-figma-2026.css', './entrenador-gymdash-layout-final.css', './entrenador-gymdash-fidelidad-final.css', './entrenador-gymdash-captura-exacta.css', './entrenador-gymdash-usuarios-cards.css', './entrenador-gymdash-menu-botones.css', './entrenador-gymdash-menu-colapsable.css', './entrenador-menu-orden-final.css', './entrenador-rutinas-dashboard-final.css', './entrenador-ejercicio-modal.css', './entrenador-rutina-modal.css']
 })
 export class EntrenadorPanelComponent implements OnInit {
   menuContraido = false;
@@ -643,7 +643,19 @@ export class EntrenadorPanelComponent implements OnInit {
   }
 
   private enfocarPasoRutina(): void {
-    this.enfocarPaso('trainer-create-routine');
+    // Enfoque dentro de la ventana; no desplazar la página que permanece detrás.
+    setTimeout(() => {
+      const selector=this.rutinaEditandoId
+        ? '#trainer-create-routine input[name="rn"]'
+        : '#trainer-create-routine select[name="rc"]';
+      document.querySelector<HTMLElement>(selector)?.focus();
+    }, 0);
+  }
+
+  cerrarModalRutina(): void {
+    if (this.guardandoRutina) return;
+    this.error='';
+    this.cancelarEdicionRutina();
   }
 
   private enfocarPasoEjercicio(): void {

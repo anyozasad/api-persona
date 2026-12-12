@@ -381,32 +381,6 @@
       </section>
 
       <ng-container *ngIf="seccion==='rutinas'">
-        <div class="trainer-forms-grid trainer-forms-single" *ngIf="formularioRutinaVisible">
-          <section *ngIf="formularioRutinaVisible" class="trainer-card trainer-routine-panel" id="trainer-create-routine">
-            <div class="trainer-section-head"><div><h2>{{rutinaEditandoId ? 'Editar datos de la rutina' : 'Crear rutina nueva'}}</h2></div><span class="trainer-step-status">{{rutinaEditandoId ? 'Editando rutina' : 'Nueva rutina'}}</span></div>
-            <form (ngSubmit)="crearRutina()" #formRutina="ngForm" autocomplete="off" [attr.aria-busy]="guardandoRutina">
-              <label>Socio
-                <select [(ngModel)]="rutinaForm.id_cliente" name="rc" [disabled]="!!rutinaEditandoId || guardandoRutina" required>
-                  <option [ngValue]="0">Seleccionar socio</option>
-                  <option *ngFor="let c of clientes" [ngValue]="c.id_cliente">{{nombre(c)}}</option>
-                </select>
-              </label>
-              <label>Nombre de la rutina<input [(ngModel)]="rutinaForm.nombre_rutina" name="rn" [disabled]="guardandoRutina" maxlength="150" required placeholder="Ej.: Fuerza para principiantes"></label>
-              <label>Objetivo<input [(ngModel)]="rutinaForm.objetivo" name="ro" [disabled]="guardandoRutina" maxlength="150" placeholder="Ej.: Ganar resistencia"></label>
-              <label>Indicaciones generales<textarea [(ngModel)]="rutinaForm.descripcion" name="rd" [disabled]="guardandoRutina" maxlength="1000" rows="3" placeholder="Recomendaciones para el entrenamiento"></textarea></label>
-              <div class="trainer-two">
-                <label>Fecha de inicio<input type="date" [(ngModel)]="rutinaForm.fecha_inicio" name="ri" [disabled]="guardandoRutina" required></label>
-                <label>Fecha de fin<input type="date" [(ngModel)]="rutinaForm.fecha_fin" name="rf" [disabled]="guardandoRutina"></label>
-              </div>
-              <p class="trainer-form-hint" role="note">{{rutinaEditandoId ? 'Guarda los cambios aquí. Para publicar o finalizar la rutina, usa las opciones de su tarjeta.' : 'Guarda la rutina como borrador. Después añade los ejercicios y publícala cuando esté lista.'}}</p>
-              <button class="trainer-primary trainer-form-submit" type="submit" [disabled]="gestionRutinasBloqueada || !rutinaForm.id_cliente || !rutinaForm.nombre_rutina.trim() || !rutinaForm.fecha_inicio">
-                <svg class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h12l4 4v14H3V3h2zM7 3v6h10V3M7 21v-9h10v9"/></svg><span>{{guardandoRutina ? 'Guardando rutina...' : rutinaEditandoId ? 'Guardar cambios de la rutina' : 'Guardar borrador de rutina'}}</span><svg class="trainer-btn-icon trainer-btn-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-              </button>
-              <button type="button" class="trainer-secondary trainer-form-cancel" (click)="cancelarEdicionRutina()" [disabled]="guardandoRutina"><svg class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-1"/></svg> Volver a mis rutinas sin guardar</button>
-            </form>
-          </section>
-
-        </div>
 
         <section class="trainer-card trainer-section" id="trainer-routines-list">
           <div class="trainer-section-head trainer-routines-top">
@@ -620,6 +594,62 @@
     </ng-container>
   </main>
 
+
+  <!-- Formulario de rutinas en la misma ventana centrada que Registrar ejercicio. -->
+  <div *ngIf="seccion==='rutinas' && formularioRutinaVisible" class="trainer-exercise-modal-overlay trainer-routine-modal-overlay">
+    <section id="trainer-create-routine" class="trainer-exercise-modal trainer-routine-modal" role="dialog"
+      aria-modal="true" aria-labelledby="trainer-routine-modal-title"
+      [attr.aria-busy]="guardandoRutina" (keydown.escape)="cerrarModalRutina()">
+      <div class="trainer-exercise-modal-top">
+        <span class="trainer-exercise-modal-mark" aria-hidden="true">✓</span>
+        <button type="button" class="trainer-exercise-modal-close" (click)="cerrarModalRutina()"
+          [disabled]="guardandoRutina" aria-label="Cerrar formulario de rutina" title="Cerrar">×</button>
+      </div>
+      <h2 id="trainer-routine-modal-title">{{rutinaEditandoId ? 'Editar rutina' : 'Registrar rutina'}}</h2>
+      <form (ngSubmit)="crearRutina()" #formRutina="ngForm" class="trainer-exercise-modal-form trainer-routine-modal-form"
+        autocomplete="off" [attr.aria-busy]="guardandoRutina">
+        <label class="trainer-exercise-modal-label">Estudiante
+          <select [(ngModel)]="rutinaForm.id_cliente" name="rc" required
+            [disabled]="!!rutinaEditandoId || guardandoRutina">
+            <option [ngValue]="0">Seleccionar estudiante</option>
+            <option *ngFor="let c of clientes" [ngValue]="c.id_cliente">{{nombre(c)}}</option>
+          </select>
+        </label>
+        <label class="trainer-exercise-modal-label">Nombre de la rutina
+          <input type="text" [(ngModel)]="rutinaForm.nombre_rutina" name="rn" required maxlength="150"
+            [disabled]="guardandoRutina" placeholder="Ej. Fuerza para principiantes">
+        </label>
+        <label class="trainer-exercise-modal-label">Objetivo
+          <input type="text" [(ngModel)]="rutinaForm.objetivo" name="ro" maxlength="150"
+            [disabled]="guardandoRutina" placeholder="Ej. Ganar resistencia">
+        </label>
+        <div class="trainer-routine-modal-dates">
+          <label class="trainer-exercise-modal-label">Fecha de inicio
+            <input type="date" [(ngModel)]="rutinaForm.fecha_inicio" name="ri" required [disabled]="guardandoRutina">
+          </label>
+          <label class="trainer-exercise-modal-label">Fecha de fin
+            <input type="date" [(ngModel)]="rutinaForm.fecha_fin" name="rf"
+              [attr.min]="rutinaForm.fecha_inicio || null" [disabled]="guardandoRutina">
+          </label>
+        </div>
+        <label class="trainer-exercise-modal-label">Indicaciones generales
+          <textarea [(ngModel)]="rutinaForm.descripcion" name="rd" maxlength="1000" rows="2"
+            [disabled]="guardandoRutina" placeholder="Recomendaciones para el entrenamiento..."></textarea>
+        </label>
+        <p *ngIf="error" class="trainer-exercise-modal-error" role="alert">{{error}}</p>
+        <div class="trainer-exercise-modal-footer">
+          <button type="button" class="trainer-exercise-modal-cancel" (click)="cerrarModalRutina()"
+            [disabled]="guardandoRutina">Cancelar</button>
+          <button type="submit" class="trainer-exercise-modal-save"
+            [disabled]="guardandoRutina || gestionRutinasBloqueada || !formRutina.valid ||
+              !rutinaForm.id_cliente || !rutinaForm.nombre_rutina.trim() ||
+              !rutinaForm.fecha_inicio || (!!rutinaForm.fecha_fin && rutinaForm.fecha_fin < rutinaForm.fecha_inicio)">
+            {{guardandoRutina ? 'Guardando...' : rutinaEditandoId ? 'Guardar cambios' : 'Guardar rutina'}}
+          </button>
+        </div>
+      </form>
+    </section>
+  </div>
 
   <!-- Registro y edición de ejercicios: una sola ventana con el mismo guardado real. -->
   <div *ngIf="seccion==='rutinas' && formularioEjercicioVisible" class="trainer-exercise-modal-overlay">
