@@ -385,7 +385,6 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
               </ng-template>
               <div class="gd-feed-footer">
                 <span class="gd-data-dot"></span> Información del sistema
-                <button type="button" (click)="cambiarSegcion('pagos')">Consultar pagos →</button>
               </div>
             </article>
 
@@ -575,55 +574,6 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
               </div>
             </article>
           </ng-container>
-        </section>
-      </ng-container>
-
-      <ng-container *ngIf="seccion==='renovaciones'">
-        <section class="mg-business-page">
-          <header class="mg-business-head">
-            <div><span>RENOVACIONES Y AVISOS</span><h2>Membresías próximas a vencer</h2><p>Controla renovaciones y comunica al socio antes de que pierda acceso al gimnasio.</p></div>
-            <div class="mg-business-actions">
-              <select [(ngModel)]="renovacionesDias" (ngModelChange)="cargarRenovaciones()"><option [ngValue]="7">7 días</option><option [ngValue]="15">15 días</option><option [ngValue]="30">30 días</option></select>
-              <button type="button" class="admin-primary"
-                [disabled]="renovacionesConWhatsapp===0 || enviandoAvisos"
-                [attr.title]="renovacionesConWhatsapp===0 ? 'No hay socios con teléfono y WhatsApp configurado' : 'Requiere Internet y enviará avisos a los socios preparados'"
-                (click)="enviarAvisosTodos()">
-                {{enviandoAvisos ? 'Enviando avisos...' : 'Enviar avisos ('+renovacionesConWhatsapp+')'}}
-              </button>
-            </div>
-          </header>
-
-          <section class="mg-renewal-summary">
-            <article><small>Por vencer</small><b>{{renovacionesLista.length}}</b><span>socios requieren seguimiento</span></article>
-            <article><small>Con teléfono</small><b>{{renovacionesConTelefono}}</b><span>contactos disponibles</span></article>
-            <article><small>Listos para aviso</small><b>{{renovacionesConWhatsapp}}</b><span>teléfono y WhatsApp configurados · requiere Internet</span></article>
-          </section>
-
-          <article class="mg-business-card">
-            <div class="table-wrap">
-              <table class="management-table">
-                <thead><tr><th>Socio</th><th>Plan</th><th>Vence</th><th>Teléfono</th><th>WhatsApp</th><th>Acciones</th></tr></thead>
-                <tbody>
-                  <tr *ngFor="let v of renovacionesLista">
-                    <td><b>{{v.nombre}}</b></td><td>{{v.nombre_plan}}</td><td>{{v.fecha_fin}}</td><td>{{v.telefono || 'Sin teléfono'}}</td>
-                    <td><span class="mg-follow-status" [class.warning]="!v.whatsapp_api_key">{{v.whatsapp_api_key ? 'Configurado' : 'Sin API Key'}}</span></td>
-                    <td>
-                      <div class="mg-renewal-row-actions">
-                        <button type="button" class="admin-primary" (click)="abrirRenovacionSocio(v)"
-                          [attr.aria-label]="'Renovar membresía de '+v.nombre">Renovar membresía</button>
-                        <button *ngIf="v.telefono && v.whatsapp_api_key" type="button" class="admin-secondary"
-                          (click)="enviarAvisoWhatsapp(v)" [attr.aria-label]="'Enviar aviso a '+v.nombre">Enviar aviso</button>
-                        <button *ngIf="!v.whatsapp_api_key && v.telefono" type="button" class="admin-secondary"
-                          (click)="configurarWhatsapp(v)" [attr.aria-label]="'Configurar WhatsApp de '+v.nombre">Configurar WhatsApp</button>
-                        <span *ngIf="!v.telefono" class="mg-renewal-contact-hint">Socio sin teléfono. Actualízalo en Socios.</span>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr *ngIf="!renovacionesLista.length"><td colspan="6">No hay membresías próximas a vencer en este rango.</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </article>
         </section>
       </ng-container>
 
@@ -1749,66 +1699,6 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
             </footer>
           </form>
         </div>
-      </ng-container>
-
-      <ng-container *ngIf="seccion==='pagos'">
-        <section class="admin-list-card">
-          <div class="management-heading">
-            <div>
-              <h2>Historial de pagos de membresías</h2>
-              <p>Los pagos digitales se registran automáticamente. Los pagos en efectivo quedan pendientes hasta ser confirmados en recepción.</p>
-            </div>
-            <span class="big-number">{{pagos.length}}</span>
-          </div>
-          <div *ngIf="comprobanteDatos && seccion==='pagos'" class="mg-receipt-preview" aria-live="polite">
-            <strong>Constancia interna: {{comprobanteDatos.numero_comprobante}}</strong>
-            <p>{{comprobanteDatos.cliente}} · {{comprobanteDatos.membresia}} · S/ {{comprobanteDatos.monto | number:'1.2-2'}}</p>
-            <p>{{comprobanteDatos.nota_tributaria}}</p>
-            <button type="button" class="admin-primary" (click)="imprimirComprobantePago()">Abrir / imprimir</button>
-            <button type="button" class="admin-secondary" (click)="comprobanteDatos=null">Cerrar</button>
-          </div>
-          <div *ngIf="pagosError" class="mg-action-feedback error" role="alert">
-            <strong>Pagos no disponibles</strong>
-            <p>{{pagosError}}. No se mostrará una lista vacía como si no existieran pagos.</p>
-            <button type="button" class="admin-secondary" (click)="cargarPagos()">Volver a consultar</button>
-            <button type="button" class="admin-secondary" [disabled]="reparandoMysql" (click)="repararEsquemaMysql()">{{reparandoMysql?'Reparando...':'Respaldar y reparar MySQL'}}</button>
-            <button type="button" class="admin-secondary" (click)="cambiarSegcion('configuracion')">Ver diagnóstico</button>
-          </div>
-          
-            <div class="mg-membership-search mg-context-search" role="search" aria-label="Buscar pagos registrados">
-              <label class="mg-membership-search-input" for="mg-buscar-pagos">
-                <span aria-hidden="true">⌕</span>
-                <input id="mg-buscar-pagos" type="search" [(ngModel)]="busquedasTablas['pagos']"
-                  placeholder="Socio, plan, método, operación, fecha o estado" aria-label="Buscar pagos: Socio, plan, método, operación, fecha o estado"
-                  autocomplete="off" spellcheck="false">
-              </label>
-              <button type="button" *ngIf="busquedasTablas['pagos']" class="mg-membership-search-clear"
-                (click)="busquedasTablas['pagos']=''" aria-label="Limpiar búsqueda de pagos">Limpiar</button>
-              <span class="mg-membership-search-count" role="status" aria-live="polite">
-                {{pagosBuscados.length}} de {{pagos.length}} pagos
-              </span>
-            </div>
-            <p class="mg-context-empty" *ngIf="pagos.length && !pagosBuscados.length">
-              No se encontraron pagos con ese criterio.
-              <button type="button" (click)="busquedasTablas['pagos']=''">Ver todos</button>
-            </p>
-            <div class="table-wrap"><table class="management-table"><thead><tr><th>ID</th><th>Cliente</th><th>Plan</th><th>Monto</th><th>Método</th><th>N° operación</th><th>Fecha</th><th>Estado</th><th>Acción</th></tr></thead><tbody>
-            <tr *ngFor="let p of pagosBuscados">
-              <td>{{p.id_pago}}</td><td>{{clientePago(p)}}</td><td>{{planPago(p)}}</td><td>S/ {{p.monto | number:'1.2-2'}}</td><td>{{p.metodo_pago}}</td><td>{{p.numero_operacion || '-'}}</td><td>{{fecha(p.fecha_pago)}}</td><td>{{p.estado_pago}}</td>
-              <td>
-                <ng-container *ngIf="p.estado_pago==='Pendiente'">
-                  <button type="button" [attr.aria-label]="'Confirmar el pago pendiente número '+p.id_pago" title="Confirmar este abono pendiente" (click)="confirmarPagoPendiente(p)">Confirmar abono</button>
-                  <button type="button" [attr.aria-label]="'Rechazar el pago pendiente número '+p.id_pago" title="Rechazar este pago pendiente" (click)="rechazarPagoPendiente(p)">Rechazar pago</button>
-                </ng-container>
-                <button *ngIf="p.estado_pago==='Completado'" type="button" class="table-action"
-                  (click)="verComprobantePago(p)">Ver comprobante</button>
-                <small *ngIf="p.estado_pago!=='Pendiente' && p.estado_pago!=='Completado'">Sin constancia</small>
-              </td>
-            </tr>
-            <tr *ngIf="!pagos.length && !pagosCargando && !pagosError"><td colspan="9">No hay pagos registrados.</td></tr>
-            <tr *ngIf="pagosCargando"><td colspan="9">Consultando pagos y solicitudes pendientes en MySQL...</td></tr>
-          </tbody></table></div>
-        </section>
       </ng-container>
 
       <ng-container *ngIf="seccion==='entrenador'">
@@ -3156,7 +3046,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
             </div>
             <div class="gd-config-invoice-links gd-billing-actions">
               <button type="button" (click)="cambiarSegcion('membresias')">Membresías</button>
-              <button type="button" (click)="cambiarSegcion('pagos')">Registrar pago</button>
+              <button type="button" (click)="cambiarSegcion('membresias')">Registrar membresía y pago</button>
               <button type="button" (click)="cambiarSegcion('facturas')">Ver Historial</button>
             </div>
             <details class="gd-config-extra">
@@ -4380,7 +4270,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   nutricionPreview: any[] = [];
   suiteModules = ['nutricion','equipos','eventos','galeria','noticias','salarios','ingresos','facturas'];
   modulosConVistaPropia = [
-    'dashboard','aplicaciones','calendario-admin','tareas-admin','tablas-admin','componentes-ui','clientes','membresias','pagos','entrenador','clases','asistencias','progreso-fisico','renovaciones','documentos-socio','mantenimiento-sistema',
+    'dashboard','aplicaciones','calendario-admin','tareas-admin','tablas-admin','componentes-ui','clientes','membresias','entrenador','clases','asistencias','progreso-fisico','documentos-socio','mantenimiento-sistema',
     'rutinas','reservas','caja','ventas','historial-ventas','gastos','inventario','productos','kardex',
     'proveedores','compras','categorias','reportes-admin','reporte-asistencias','usuarios',
     'configuracion','opiniones'
@@ -4392,7 +4282,6 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     {id:'reservas',nombre:'Reservas',icono:'◫',ayuda:'Programar y controlar sesiones'},
     {id:'productos',nombre:'Productos',icono:'▦',ayuda:'Fotos, precios y existencias'},
     {id:'ventas',nombre:'Ventas',icono:'▤',ayuda:'Registrar ventas y descontar stock'},
-    {id:'pagos',nombre:'Pagos',icono:'S/',ayuda:'Membresías y cobros'}
   ];
   readonly accesosAdministracionAdmin: Array<{id:string;nombre:string;icono:string;ayuda:string}> = [
     {id:'reportes-admin',nombre:'Reportes',icono:'▥',ayuda:'Indicadores y análisis'},
@@ -4430,8 +4319,6 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       opciones:[
         {id:'clientes',nombre:'Socios'},
         {id:'membresias',nombre:'Membresías'},
-        {id:'pagos',nombre:'Pagos'},
-        {id:'renovaciones',nombre:'Por vencer'}
       ]},
     {id:'entrenamiento',nombre:'Clases',icono:'◫',principal:'clases',
       ayuda:'Consulta clases y horarios. El entrenador controla las rutinas.',
@@ -4740,8 +4627,6 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     {id:'members',titulo:'Socios y membresías',icono:'♙',items:[
       {id:'clientes',nombre:'Socios'},
       {id:'membresias',nombre:'Membresías'},
-      {id:'pagos',nombre:'Pagos'},
-      {id:'renovaciones',nombre:'Por vencer'},
       {id:'documentos-socio',nombre:'Carnets y constancias'},
       {id:'progreso-fisico',nombre:'Progreso físico'}
     ]},
@@ -5091,6 +4976,9 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     // no volver al resumen por defecto.
     // Mantener la ubicación después de F5 sin usar rutas ocultas ni guardar datos privados.
     const moduloEnUrl=this.route?.snapshot?.queryParamMap?.get('modulo');
+    if (['auditoria','pagos','pagos-admin','pagos-legacy','renovaciones'].includes(String(moduloEnUrl || '')) && this.route?.snapshot?.routeConfig?.path === 'admin') {
+      void this.router.navigate([], {relativeTo:this.route, queryParams:{modulo:this.normalizarSegcion(String(moduloEnUrl))}, queryParamsHandling:'merge', replaceUrl:true});
+    }
     if (moduloEnUrl === 'seguimiento' && this.route?.snapshot?.routeConfig?.path === 'admin') {
       // Enlaces antiguos a Seguimiento redirigen a Socios sin borrar registros.
       void this.router.navigate([], {relativeTo:this.route, queryParams:{modulo:'clientes'}, queryParamsHandling:'merge', replaceUrl:true});
@@ -5416,9 +5304,10 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   private normalizarSegcion(id:string):string{
     if(id==='catalogo') return 'dashboard';
     if(id==='auditoria') return 'configuracion';
+    if(id==='pagos' || id==='pagos-admin' || id==='pagos-legacy') return 'membresias';
+    if(id==='renovaciones') return 'comunicacion';
     if(id==='reservas') return 'clientes';
     if(id==='reportes' || id==='reportes-legacy') return 'reportes-admin';
-    if(id==='pagos-admin' || id==='pagos-legacy') return 'pagos';
     if(id==='entrenador-admin' || id==='entrenador-legacy') return 'entrenador';
     if(id==='planes' || id==='planes-admin' || id==='planes-legacy') return 'membresias';
     if(id==='rutinas' || id==='rutinas-admin' || id==='rutinas-legacy') return 'rutinas-gymdash';
@@ -5437,7 +5326,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     if(id==='atencion') return 'soporte';
     if(id==='gestion') return 'caja';
     const validas=[
-      'dashboard','ejercicios-gymdash','biblioteca-ejercicios','rutinas-gymdash','aplicaciones','calendario-admin','tareas-admin','tablas-admin','componentes-ui','clientes','membresias','renovaciones','pagos','planes','documentos-socio',
+      'dashboard','ejercicios-gymdash','biblioteca-ejercicios','rutinas-gymdash','aplicaciones','calendario-admin','tareas-admin','tablas-admin','componentes-ui','clientes','membresias','planes','documentos-socio',
       'clases','reservas','rutinas','progreso-fisico','nutricion','asistencias','reporte-asistencias','entrenador',
       'caja','ventas','historial-ventas','gastos','compras',
       'inventario','productos','categorias','proveedores','kardex','equipos',
@@ -5495,8 +5384,6 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
         return [
           {id:'clientes',nombre:'Socios'},
           {id:'membresias',nombre:'Membresías'},
-          {id:'renovaciones',nombre:'Renovaciones'},
-          {id:'pagos',nombre:'Pagos'},
             {id:'documentos-socio',nombre:'Documentos'}
         ];
       case 'servicios':
@@ -5609,7 +5496,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     if(tipo==='opiniones'){ this.cambiarSegcion('opiniones'); return; }
     if(tipo==='inventario'){ this.cambiarSegcion('inventario'); return; }
     if(tipo==='membresias'){ this.cambiarSegcion('membresias'); return; }
-    if(tipo==='pagos'){ this.cambiarSegcion('pagos'); return; }
+    if(tipo==='pagos'){ this.cambiarSegcion('membresias'); return; }
     this.cambiarSegcion('dashboard');
   }
 
@@ -6655,7 +6542,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
 
   abrirAlertasDashboard(): void {
     if(this.membresiasPorVencerDashboard.length || Number(this.dashboard?.membresias?.por_vencer_7_dias||0)>0){
-      this.cambiarSegcion('renovaciones');
+      this.cambiarSegcion('comunicacion');
       return;
     }
     if(Number(this.dashboard?.alertas?.rutinas_pendientes||0)>0){
@@ -6675,7 +6562,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       return;
     }
     if(Number(this.dashboard?.membresias?.pagos_pendientes||0)>0){
-      this.cambiarSegcion('pagos');
+      this.cambiarSegcion('membresias');
       return;
     }
     this.cambiarSegcion('comunicacion');
@@ -8943,9 +8830,9 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   moduloParaAuditoria(ruta:any):string {
     const a=this.areaAuditoria(ruta);
     const destinos:Record<string,string>={
-      'Ajustes':'configuracion','Historial':'auditoria','Consultas':'soporte',
+      'Ajustes':'configuracion','Historial':'configuracion','Consultas':'soporte',
       'Rutinas':'rutinas','Socios':'clientes','Clases y reservas':'reservas',
-      'Productos':'productos','Movimientos':'kardex','Membresía y pagos':'pagos','Ventas y caja':'ventas'
+      'Productos':'productos','Movimientos':'kardex','Membresía y pagos':'membresias','Ventas y caja':'ventas'
     };
     return destinos[a]||'';
   }
@@ -9379,7 +9266,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     if(t==='rutina'){ this.atenderSolicitudRutina(a); return; }
     if(t==='soporte'){ this.cambiarSegcion('soporte'); return; }
     if(t==='reserva'){ this.cambiarSegcion('reservas'); return; }
-    if(t==='pago'){ this.cambiarSegcion('pagos'); return; }
+    if(t==='pago'){ this.cambiarSegcion('membresias'); return; }
     if(t==='opinion'){ this.cambiarSegcion('opiniones'); return; }
   }
 
