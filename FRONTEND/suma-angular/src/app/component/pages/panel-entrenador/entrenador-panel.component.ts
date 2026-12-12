@@ -389,6 +389,23 @@ export class EntrenadorPanelComponent implements OnInit {
     );
   }
 
+  /** Filas de la captura de referencia. Solo para visualización, no son reservas ni clases de MySQL. */
+  readonly horariosDeReferencia: Array<{
+    id_clase:number;hora_inicio:string;hora_fin:string;nombre:string;espacio:string;
+    ocupados:number;cupo_maximo:number;estadoVisible:'Disponible'|'Completo'
+  }> = [
+    {id_clase:-101,hora_inicio:'07:00',hora_fin:'08:00',nombre:'Sala de pesas',espacio:'Sala principal',ocupados:12,cupo_maximo:20,estadoVisible:'Disponible'},
+    {id_clase:-102,hora_inicio:'09:00',hora_fin:'10:00',nombre:'Cardio',espacio:'Zona cardio',ocupados:15,cupo_maximo:15,estadoVisible:'Completo'},
+    {id_clase:-103,hora_inicio:'16:00',hora_fin:'17:00',nombre:'Sala de pesas',espacio:'Sala principal',ocupados:6,cupo_maximo:20,estadoVisible:'Disponible'},
+    {id_clase:-104,hora_inicio:'18:00',hora_fin:'19:00',nombre:'Entrenamiento funcional',espacio:'Zona funcional',ocupados:9,cupo_maximo:12,estadoVisible:'Disponible'}
+  ];
+
+  get horariosReferenciaFiltrados(): typeof this.horariosDeReferencia {
+    const query = this.textoBusquedaEntrenador(this.busquedaClases);
+    return this.horariosDeReferencia.filter(h => !query ||
+      this.textoBusquedaEntrenador([h.hora_inicio, h.hora_fin, h.nombre, h.espacio, h.estadoVisible].join(' ')).includes(query));
+  }
+
   /** Horarios reales del entrenador: solo datos obtenidos de /api/mi-entrenador/clases. */
   get horariosFiltrados(): any[] {
     const dia = this.filtroDiaHorarios;
