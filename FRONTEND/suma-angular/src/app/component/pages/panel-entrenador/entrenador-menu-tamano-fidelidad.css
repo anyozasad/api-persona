@@ -266,3 +266,127 @@
     transition:none!important;
   }
 }
+
+
+/* CONTROL DE FECHAS Y CREACIÓN DE HORARIOS — solo Entrenador > Horarios y cupos. */
+#mallqui-gymdash-coach.gd-coach-schedule-mode .mg-coach-schedule-intro {
+  position:relative!important; min-height:114px!important; padding-right:230px!important;
+}
+#mallqui-gymdash-coach.gd-coach-schedule-mode .mg-coach-schedule-create {
+  position:absolute!important; right:0!important; top:28px!important;
+  display:inline-flex!important; justify-content:center!important; align-items:center!important;
+  gap:8px!important; min-height:44px!important; min-width:148px!important;
+  padding:11px 16px!important; margin:0!important;
+  color:#fff!important; background:#11934b!important; border:1px solid #11934b!important;
+  border-radius:4px!important; box-shadow:0 4px 12px rgba(14,114,66,.14)!important;
+  font:650 13px/1.35 Inter,"Segoe UI",Arial,sans-serif!important;
+  white-space:nowrap!important;cursor:pointer!important;
+}
+#mallqui-gymdash-coach.gd-coach-schedule-mode .mg-coach-schedule-create>span{
+  font:500 20px/1 Arial,sans-serif!important;
+}
+#mallqui-gymdash-coach.gd-coach-schedule-mode .mg-coach-schedule-create:hover:not(:disabled) {
+  background:#0d783d!important; border-color:#0d783d!important;
+}
+#mallqui-gymdash-coach.gd-coach-schedule-mode .mg-coach-schedule-create:disabled{
+  opacity:.55!important;cursor:not-allowed!important;
+}
+#mallqui-gymdash-coach.gd-coach-schedule-mode .mg-coach-schedule-sources {
+  display:flex!important;flex-wrap:wrap!important;align-items:center!important;
+  gap:7px!important;margin:0 0 7px!important;
+  padding:0!important;border:0!important;background:transparent!important;
+  color:#647086!important;font-size:11px!important;
+}
+#mallqui-gymdash-coach.gd-coach-schedule-mode .mg-coach-schedule-sources button{
+  border:1px solid #dae0e5!important;background:#fff!important;color:#596370!important;
+  border-radius:3px!important;padding:5px 9px!important;font-size:11px!important;
+  font-weight:600!important;cursor:pointer!important;
+}
+#mallqui-gymdash-coach.gd-coach-schedule-mode .mg-coach-schedule-sources button.active{
+  background:#e9eef0!important;color:#202833!important;border-color:#cbd3d9!important;
+}
+#mallqui-gymdash-coach.gd-coach-schedule-mode .mg-coach-schedule-reference-note{
+  color:#77808a!important;background:transparent!important;border:0!important;
+  margin:0 0 7px!important;padding:0!important;
+  font:400 10px/1.35 Inter,"Segoe UI",Arial,sans-serif!important;
+}
+#mallqui-gymdash-coach .mg-coach-horario-overlay{
+  position:fixed!important;inset:0!important;z-index:10050!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  background:rgba(11,18,29,.67)!important;padding:20px!important;overflow-y:auto!important;
+}
+#mallqui-gymdash-coach .mg-coach-horario-dialog{
+  display:block!important;width:100%!important;max-width:520px!important;
+  max-height:min(90vh,800px)!important;overflow-y:auto!important;
+  margin:auto!important;padding:0!important;background:#fff!important;
+  border:1px solid #d3d8df!important;border-radius:4px!important;
+  box-shadow:0 28px 60px rgba(2,7,15,.24)!important;
+  color:#1e2936!important;font:400 13px/1.4 Inter,"Segoe UI",Arial,sans-serif!important;
+}
+#mallqui-gymdash-coach .mg-coach-horario-heading{
+  display:flex!important;align-items:flex-start!important;justify-content:space-between!important;
+  gap:16px!important;padding:20px 23px!important;border-bottom:1px solid #e6e9ec!important;
+}
+#mallqui-gymdash-coach .mg-coach-horario-heading h2{
+  margin:0 0 6px!important;font-size:20px!important;font-weight:750!important;color:#1e2936!important;
+}
+#mallqui-gymdash-coach .mg-coach-horario-heading p{
+  margin:0!important;color:#697480!important;font-size:12px!important;
+}
+#mallqui-gymdash-coach .mg-coach-horario-close{
+  flex:none!important;border:0!important;background:transparent!important;color:#5e6670!important;
+  font-size:24px!important;line-height:1!important;cursor:pointer!important;
+}
+#mallqui-gymdash-coach .mg-coach-horario-body{
+  display:flex!important;flex-direction:column!important;gap:14px!important;padding:20px 23px!important;
+}
+#mallqui-gymdash-coach .mg-coach-horario-body label{
+  display:flex!important;flex-direction:column!important;gap:6px!important;
+  color:#3b4755!important;font-size:12px!important;font-weight:700!important;min-width:0!important;
+}
+#mallqui-gymdash-coach .mg-coach-horario-body input,
+#mallqui-gymdash-coach .mg-coach-horario-body select,
+#mallqui-gymdash-coach .mg-coach-horario-body textarea{
+  width:100%!important;min-width:0!important;box-sizing:border-box!important;
+  border:1px solid #cdd4dc!important;border-radius:3px!important;background:#fff!important;
+  color:#202a35!important;font:400 13px/1.35 Inter,"Segoe UI",Arial,sans-serif!important;
+  padding:10px 11px!important;min-height:40px!important;
+}
+#mallqui-gymdash-coach .mg-coach-horario-body textarea{resize:vertical!important;}
+#mallqui-gymdash-coach .mg-coach-horario-row{
+  display:grid!important;grid-template-columns:1fr 1fr!important;gap:12px!important;
+}
+#mallqui-gymdash-coach .mg-coach-horario-error{
+  background:#fff1f1!important;color:#a22628!important;padding:10px!important;
+  font-size:12px!important;border:1px solid #f2cbcb!important;margin:0!important;
+}
+#mallqui-gymdash-coach .mg-coach-horario-note{
+  color:#5b6570!important;background:#f3f5f7!important;font-size:12px!important;
+  padding:10px!important;margin:0!important;
+}
+#mallqui-gymdash-coach .mg-coach-horario-footer{
+  display:flex!important;justify-content:flex-end!important;gap:10px!important;
+  padding:15px 23px!important;border-top:1px solid #e6e9ec!important;
+}
+#mallqui-gymdash-coach .mg-coach-horario-footer button{
+  border-radius:3px!important;min-height:40px!important;padding:10px 18px!important;
+  font:700 12px/1.35 Inter,"Segoe UI",Arial,sans-serif!important;cursor:pointer!important;
+}
+#mallqui-gymdash-coach .mg-coach-horario-cancel{
+  background:#f5f6f7!important;border:1px solid #cbd2db!important;color:#334052!important;
+}
+#mallqui-gymdash-coach .mg-coach-horario-save{
+  background:#172337!important;border:1px solid #172337!important;color:#fff!important;
+}
+#mallqui-gymdash-coach .mg-coach-horario-footer button:disabled{
+  opacity:.5!important;cursor:not-allowed!important;
+}
+@media(max-width:760px){
+  #mallqui-gymdash-coach.gd-coach-schedule-mode .mg-coach-schedule-intro{
+    padding-right:0!important;min-height:auto!important;
+  }
+  #mallqui-gymdash-coach.gd-coach-schedule-mode .mg-coach-schedule-create{
+    position:static!important;margin-top:16px!important;
+  }
+  #mallqui-gymdash-coach .mg-coach-horario-row{grid-template-columns:1fr!important;}
+}
