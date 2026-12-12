@@ -1767,17 +1767,6 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
                          maxlength="8" inputmode="numeric" pattern="[0-9]{8}"
                          placeholder="8 dígitos" autocomplete="off">
                 </label>
-                <div class="gu-name-parts">
-                  <label class="gu-field">Nombres <span class="gu-required-star">*</span>
-                    <input name="guNombres" [(ngModel)]="clienteForm.nombres" required maxlength="100"
-                           placeholder="Nombres" autocomplete="off">
-                  </label>
-                  <label class="gu-field">Apellidos <span class="gu-required-star">*</span>
-                    <input name="guApellidos" [(ngModel)]="clienteForm.apellidos" required maxlength="100"
-                           placeholder="Apellidos" autocomplete="off">
-                  </label>
-                </div>
-                <small class="gu-help">Confirma los nombres y apellidos antes de crear el usuario.</small>
               </div>
               <label class="gu-access-toggle">
                 <input type="checkbox" name="guCrearAcceso" [(ngModel)]="clienteForm.crear_acceso">
@@ -1797,10 +1786,13 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
               <div *ngIf="clienteRegistroError" class="gu-error" role="alert">
                 {{clienteRegistroError}}
               </div>
-              <p class="gu-help" *ngIf="guNewForm.invalid">Completa los campos obligatorios para crear el usuario.</p>
+              <p class="gu-help" *ngIf="guNewForm.invalid || !clienteForm.nombres.trim() || !clienteForm.apellidos.trim()">
+                Completa los campos obligatorios y escribe nombre y apellido en «Nombre Completo».
+              </p>
             </div>
             <footer class="gu-modal-footer">
-              <button type="submit" class="gu-create" [disabled]="guNewForm.invalid || guardandoCliente">
+              <button type="submit" class="gu-create"
+                      [disabled]="guNewForm.invalid || guardandoCliente || !clienteForm.nombres.trim() || !clienteForm.apellidos.trim()">
                 {{guardandoCliente ? 'Guardando...' : 'Crear Usuario'}}
               </button>
               <button type="button" class="gu-cancel" (click)="cerrarFormularioCliente()">Cancelar</button>
