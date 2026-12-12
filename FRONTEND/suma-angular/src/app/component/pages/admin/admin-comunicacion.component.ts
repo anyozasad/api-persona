@@ -26,6 +26,31 @@ import { AdminApiService } from './admin-api.service';
             </button>
           </div>
 
+          <section class="mg-expiry-notices" aria-label="Avisos de membresías próximas a vencer">
+            <div class="mg-expiry-head">
+              <div>
+                <h3>Membresías por vencer <span *ngIf="vencimientosConsultados && !vencimientosError">({{vencimientosMembresias.length}})</span></h3>
+                <p>Alertas reales de los próximos 7 días, calculadas con las fechas registradas en el gimnasio.</p>
+              </div>
+              <button type="button" class="mg-expiry-refresh" (click)="cargarVencimientos()" [disabled]="vencimientosCargando">Actualizar</button>
+            </div>
+            <p class="mg-expiry-info" *ngIf="vencimientosCargando && !vencimientosConsultados" role="status">Consultando fechas de vencimiento...</p>
+            <p class="mg-expiry-error" *ngIf="vencimientosError" role="alert">{{vencimientosError}}</p>
+            <div class="mg-expiry-list" *ngIf="!vencimientosError && vencimientosMembresias.length">
+              <article class="mg-expiry-item" *ngFor="let v of vencimientosMembresias">
+                <div class="mg-expiry-icon" aria-hidden="true">!</div>
+                <div class="mg-expiry-copy">
+                  <strong>{{v.dias_restantes===0 ? 'La membresía vence hoy' : (v.dias_restantes===1 ? 'La membresía vence mañana' : 'La membresía vence en '+v.dias_restantes+' días')}}</strong>
+                  <p><b>{{v.nombre}}</b> · {{v.plan}}</p>
+                  <small>Fecha de vencimiento: {{fechaVencimientoLegible(v.fecha_fin)}}</small>
+                </div>
+                <button type="button" class="mg-expiry-send" (click)="prepararAvisoVencimiento(v)">Preparar aviso</button>
+              </article>
+            </div>
+            <p class="mg-expiry-info" *ngIf="vencimientosConsultados && !vencimientosCargando && !vencimientosError && !vencimientosMembresias.length">No hay membresías activas que venzan en los próximos 7 días.</p>
+            <p class="mg-expiry-hint">Estos avisos aparecen automáticamente en el panel. Para notificar al socio, pulsa «Preparar aviso», revisa el mensaje y confirma el envío.</p>
+          </section>
+
           <div class="gd-notif-filters" *ngIf="filtrosAbiertos">
             <label>Buscar aviso
               <input type="search" [(ngModel)]="busquedaNotificacion" placeholder="Título, mensaje o cliente" aria-label="Buscar notificaciones">
@@ -477,6 +502,21 @@ import { AdminApiService } from './admin-api.service';
       .admin-comm-table tbody tr td:nth-child(6)::before{content:'Acción'}
     }
 
+    /* Alertas de vencimiento vinculadas a contratos reales, sin envíos automáticos. */
+    .mg-expiry-notices{background:#fff;border:1px solid #e2e5ea;padding:18px 20px;display:flex;flex-direction:column;gap:12px;color:#18202b}
+    .mg-expiry-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    .mg-expiry-head h3{font-size:17px;font-weight:750;margin:0 0 5px}
+    .mg-expiry-head p,.mg-expiry-hint{font-size:13px;color:#68707b;margin:0}
+    .mg-expiry-refresh,.mg-expiry-send{border:1px solid #cdd2d9!important;background:#f6f7f9!important;color:#19212b!important;border-radius:4px!important;padding:9px 12px!important;min-height:36px!important;cursor:pointer}
+    .mg-expiry-send{background:#161b28!important;border-color:#161b28!important;color:white!important;white-space:nowrap}
+    .mg-expiry-refresh:disabled{opacity:.5;cursor:default}
+    .mg-expiry-list{display:flex;flex-direction:column;gap:9px}
+    .mg-expiry-item{display:flex;align-items:center;gap:12px;border:1px solid #e3e6eb;background:#fcfcfd;padding:14px;flex-wrap:wrap}
+    .mg-expiry-icon{width:30px;height:30px;flex:none;display:flex;align-items:center;justify-content:center;background:#fff1d7;color:#725119;font-weight:800;border-radius:4px}
+    .mg-expiry-copy{flex:1;min-width:190px;display:flex;flex-direction:column;gap:4px}
+    .mg-expiry-copy strong{font-size:14px;font-weight:760}.mg-expiry-copy p{margin:0;font-size:13px}.mg-expiry-copy small{font-size:12px;color:#6b7280}
+    .mg-expiry-info{font-size:13px;margin:0;color:#596474}.mg-expiry-error{font-size:13px;color:#a4362d;margin:0}
+    @media(max-width:540px){.mg-expiry-notices{padding:14px 12px}.mg-expiry-send{width:100%}}
     /* Notificaciones GymDash - fidelidad con diseño Figma, sin datos simulados */
     .gd-notifications {display:flex!important;flex-direction:column!important;gap:24px!important;font-family:Inter,"Segoe UI",Arial,sans-serif!important;color:#151923!important;min-width:0!important}
     .gd-notif-top-actions {display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;flex-wrap:wrap!important}
@@ -692,6 +732,10 @@ export class AdminComunicacionComponent implements OnInit, OnChanges, OnDestroy 
   clientes: any[] = [];
   notificaciones: any[] = [];
   notificacionesConsultadas = false;
+  vencimientosMembresias: Array<{id_cliente:number;nombre:string;plan:string;fecha_fin:string;dias_restantes:number}> = [];
+  vencimientosConsultados = false;
+  vencimientosCargando = false;
+  vencimientosError = '';
   filtrosAbiertos = false;
   busquedaNotificacion = '';
   tipoFiltro = '';
@@ -729,7 +773,7 @@ export class AdminComunicacionComponent implements OnInit, OnChanges, OnDestroy 
     this.autoRefreshId = setInterval(() => {
       if (this.guardando) return;
       if (this.modo === 'soporte') this.cargarSoporte();
-      if (this.modo === 'comunicacion') { this.cargarNotificaciones(); this.cargarProgramadas(); }
+      if (this.modo === 'comunicacion') { this.cargarNotificaciones(); this.cargarProgramadas(); this.cargarVencimientos(); }
     }, 15000);
   }
 
@@ -748,8 +792,82 @@ export class AdminComunicacionComponent implements OnInit, OnChanges, OnDestroy 
       error: e => this.error = this.mensajeError(e)
     });
 
-    if (this.modo === 'comunicacion') { this.cargarNotificaciones(); this.cargarProgramadas(); }
+    if (this.modo === 'comunicacion') { this.cargarNotificaciones(); this.cargarProgramadas(); this.cargarVencimientos(); }
     if (this.modo === 'soporte') this.cargarSoporte();
+  }
+
+  /** Consulta contratos activos y muestra avisos únicamente cuando la fecha de fin se acerca. */
+  cargarVencimientos(): void {
+    if (this.vencimientosCargando) return;
+    this.vencimientosCargando = true;
+    this.vencimientosError = '';
+    this.api.clienteMembresias().subscribe({
+      next: (contratos: any[]) => {
+        this.vencimientosCargando = false;
+        this.vencimientosConsultados = true;
+        if (!Array.isArray(contratos)) {
+          this.vencimientosMembresias = [];
+          this.vencimientosError = 'No se recibió una lista válida de membresías.';
+          return;
+        }
+        const hoy = new Date();
+        const fechaHoyUtc = Date.UTC(hoy.getFullYear(), hoy.getMonth(), hoy.getDate());
+        const porSocio = new Map<number, {id_cliente:number;nombre:string;plan:string;fecha_fin:string;dias_restantes:number}>();
+        for (const contrato of contratos) {
+          if (!['activo', 'activa', 'vigente'].includes(String(contrato?.estado || '').trim().toLowerCase())) continue;
+          const fecha = String(contrato?.fecha_fin || '').slice(0,10);
+          const partes = /^(\d{4})-(\d{2})-(\d{2})$/.exec(fecha);
+          if (!partes) continue;
+          const yyyy = Number(partes[1]), mm = Number(partes[2]), dd = Number(partes[3]);
+          const milisegundos = Date.UTC(yyyy,mm-1,dd);
+          const comprobacion = new Date(milisegundos);
+          if (comprobacion.getUTCFullYear()!==yyyy || comprobacion.getUTCMonth()!==mm-1 || comprobacion.getUTCDate()!==dd) continue;
+          const dias = Math.round((milisegundos - fechaHoyUtc)/86400000);
+          if (dias<0 || dias>7) continue;
+          const id = Number(contrato.id_cliente ?? contrato.cliente?.id_cliente ?? 0);
+          if (!Number.isInteger(id) || id<=0) continue;
+          const socio = contrato.cliente || this.clientes.find(c => Number(c.id_cliente)===id);
+          const nombre = socio ? this.nombreCliente(socio) : 'Socio #'+id;
+          const nuevo = {
+            id_cliente:id,
+            nombre,
+            plan:String(contrato.membresia?.nombre || contrato.plan?.nombre || 'Membresía'),
+            fecha_fin:fecha,
+            dias_restantes:dias
+          };
+          const existente = porSocio.get(id);
+          // Con varios contratos vigentes, elegir el que vence más tarde; no generar avisos duplicados.
+          if (!existente || nuevo.fecha_fin>existente.fecha_fin) porSocio.set(id,nuevo);
+        }
+        this.vencimientosMembresias = Array.from(porSocio.values())
+          .sort((a,b)=>a.dias_restantes-b.dias_restantes || a.nombre.localeCompare(b.nombre,'es'));
+      },
+      error: () => {
+        this.vencimientosCargando = false;
+        this.vencimientosConsultados = true;
+        this.vencimientosMembresias = [];
+        this.vencimientosError = 'No se pudieron consultar las fechas de vencimiento en MySQL. Intenta actualizar.';
+      }
+    });
+  }
+
+  fechaVencimientoLegible(fecha:string): string {
+    const partes = /^(\d{4})-(\d{2})-(\d{2})$/.exec(fecha);
+    if (!partes) return fecha;
+    return new Date(Number(partes[1]),Number(partes[2])-1,Number(partes[3]))
+      .toLocaleDateString('es-PE',{day:'2-digit',month:'long',year:'numeric'});
+  }
+
+  prepararAvisoVencimiento(v:{id_cliente:number;nombre:string;fecha_fin:string;dias_restantes:number}): void {
+    this.abrirNuevaNotificacion();
+    this.notificacionForm = {
+      id_cliente:v.id_cliente,
+      tipo:'Membresia',
+      titulo:v.dias_restantes===0 ? 'Tu membresía vence hoy' : 'Tu membresía está por vencer',
+      mensaje:'Hola '+v.nombre+'. Te recordamos que tu membresía en Mallqui Gym '
+        +(v.dias_restantes===0 ? 'vence hoy' : 'vence el '+this.fechaVencimientoLegible(v.fecha_fin))
+        +'. Puedes acercarte al gimnasio para consultar tu renovación.'
+    };
   }
 
   cargarNotificaciones(): void {
