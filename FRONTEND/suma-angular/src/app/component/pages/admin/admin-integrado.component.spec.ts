@@ -2352,4 +2352,35 @@ describe('AdminIntegradoComponent - pruebas funcionales del dashboard', () => {
   });
 
 
+  it('permite buscar y elegir un socio por nombre o DNI antes de registrar membresía', () => {
+    component.clientes=[
+      {id_cliente:10,nombres:'Ana',apellidos:'Pérez',dni:'12345678'},
+      {id_cliente:22,nombres:'Juan',apellidos:'Lopez',dni:'87654321'}
+    ];
+    component.gdActualizarBusquedaSocioMembresia('12345678');
+    expect(component.gdSociosEncontradosMembresia.length).toBe(1);
+    expect(component.gdSociosEncontradosMembresia[0].id_cliente).toBe(10);
+    const consultar=spyOn(component,'consultarEstadoMembresiaSocio').and.stub();
+    component.gdSeleccionarSocioMembresia(component.clientes[0]);
+    expect(component.membresiaForm.id_cliente).toBe(10);
+    expect(component.gdBuscarSocioMembresia).toBe(component.nombreCliente(component.clientes[0]));
+    expect(consultar).toHaveBeenCalledTimes(1);
+    component.gdActualizarBusquedaSocioMembresia('otro socio');
+    expect(component.membresiaForm.id_cliente).toBe(0);
+    expect(component.membresiaForm.id_membresia).toBe(0);
+  });
+
+  it('muestra el periodo estimado por el plan sin alterar datos reales de MySQL', () => {
+    component.membresiasDisponibles=[{
+      id_membresia:11,nombre:'Mensualidad 1 mes',duracion_meses:1,precio:45,estado:'Activo'
+    }];
+    component.membresiaForm={id_cliente:10,id_membresia:11,metodo_pago:'Efectivo',numero_operacion:''};
+    component.membresiaVigente=null;
+    expect(component.planEnMembresia?.id_membresia).toBe(11);
+    expect(component.gdFechaInicioMembresiaVista).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(component.gdFechaFinMembresiaVista).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(api.contratarMembresia).not.toHaveBeenCalled();
+  });
+
+
 });
