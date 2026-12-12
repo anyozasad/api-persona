@@ -1849,7 +1849,7 @@ import {
         <section *ngIf="moduloActivo==='pagos'" class="member-module membership-real-module member-enter-up">
           <!-- La vista principal respeta la referencia entregada por el usuario.
                Los datos de la referencia son ejemplos, nunca se incorporan a pagos reales. -->
-          <section *ngIf="pestanaMembresia==='pagos'" class="mg-pay-reference" aria-label="Mis pagos">
+          <section *ngIf="pestanaMembresia==='pagos' && !mostrarFormularioPago" class="mg-pay-reference" aria-label="Mis pagos">
             <header class="mg-pay-reference-top">
               <div>
                 <span>FACTURACIÓN</span>
@@ -1932,7 +1932,7 @@ import {
                       </td>
                       <td>
                         <button type="button" *ngIf="p.estado_pago==='Completado'"
-                                class="mg-pay-reference-receipt" title="Ver comprobante real" (click)="comprobante(p)">▤</button>
+                                class="mg-pay-reference-receipt" title="Ver comprobante real" (click)="abrirBoletaConfirmada(p)">▤</button>
                         <span *ngIf="p.estado_pago!=='Completado'" class="mg-pay-reference-receipt"
                               title="Sin comprobante confirmado" aria-label="Comprobante no disponible">▤</span>
                       </td>
@@ -1953,116 +1953,161 @@ import {
             </article>
           </section>
 
-          <!-- Único formulario de pago: sin catálogo, promociones ni pestañas. -->
-          <section *ngIf="mostrarFormularioPago" class="membership-checkout-layout mg-pay-compact-checkout" id="paso-pago-membresia">
-            <article class="member-module-card membership-checkout-card">
-              <div class="card-title-block">
-                <span>MEMBRESÍA</span>
-                <h2>Pagar membresía</h2>
-                <p>Elige tu membresía y registra los datos para que recepción verifique el pago.</p>
-                <button type="button" class="mg-pay-compact-close" (click)="mostrarFormularioPago=false" aria-label="Cerrar formulario de pago">Cerrar ×</button>
+          <!-- Checkout de membresía. Ningún dato de tarjeta se recopila.
+               Los comprobantes solo provienen de /mi-cuenta/pagos/{id}/comprobante
+               después de que recepción confirma el pago real. -->
+          <section *ngIf="mostrarFormularioPago" class="mg-checkout-flow" id="paso-pago-membresia" aria-label="Completar pago de membresía">
+            <button type="button" class="mg-checkout-back" (click)="regresarHistorialPagos()">‹ Volver a pagos</button>
+
+            <div class="mg-checkout-header">
+              <div>
+                <span>{{pasoCheckoutPago==='formulario' ? 'PAGO DE MEMBRESÍA' : 'ESTADO DE TU PAGO'}}</span>
+                <h2>{{pasoCheckoutPago==='formulario' ? 'Completa tu pago' : (pasoCheckoutPago==='pendiente' ? 'Solicitud recibida' : (pasoCheckoutPago==='aprobado' ? '¡Pago aprobado!' : 'Pago rechazado'))}}</h2>
               </div>
-              <div *ngIf="!portalCargado || !modulosConsultados.has('pagos')" role="status">
-                <p>Consultando opciones disponibles de membresía.</p>
-                <button type="button" class="module-refresh-btn" (click)="cargar()" [disabled]="cargando">Actualizar opciones</button>
+              <small class="mg-checkout-security">🔒 Conexión segura · Mallqui Gym</small>
+            </div>
+
+            <ng-container *ngIf="pasoCheckoutPago==='formulario'">
+              <div *ngIf="!portalCargado || !modulosConsultados.has('pagos')" class="mg-checkout-alert" role="status">
+                Consultando las membresías disponibles.
+                <button type="button" (click)="cargar()" [disabled]="cargando">Actualizar opciones</button>
               </div>
-              <div *ngIf="portalCargado && modulosConsultados.has('pagos') && !planesRenovacion.length" role="status">
-                <p>No hay membresías disponibles para comprar. Consulta en recepción.</p>
-              </div>
-              <ng-container *ngIf="portalCargado && modulosConsultados.has('pagos') && planesRenovacion.length">
-              <form class="member-form membership-payment-form" (ngSubmit)="comprarMembresia()">
-                <label>Membresía que deseas pagar
-                  <select name="id_membresia" [(ngModel)]="pagoForm.id_membresia" required>
-                    <option [ngValue]="0">Selecciona una membresía</option>
-                    <option *ngFor="let m of planesRenovacion" [ngValue]="m.id_membresia">
-                      {{m.nombre}} — S/ {{m.precio | number:'1.2-2'}}
-                    </option>
-                  </select>
-                </label>
+              <div *ngIf="portalCargado && modulosConsultados.has('pagos') && !planesRenovacion.length"
+                   class="mg-checkout-alert" role="status">No hay membresías disponibles para comprar. Consulta con recepción.</div>
 
-                <label>Fecha solicitada de inicio
-                  <input type="date"
-                         [(ngModel)]="pagoForm.fecha_inicio"
-                         name="fechaPago"
-                         [min]="fechaMinimaPago">
-                  <small *ngIf="membresiaActual">Si tu membresía sigue vigente, Laravel programará la nueva desde el día siguiente a su vencimiento.</small>
-                </label>
+              <form *ngIf="portalCargado && modulosConsultados.has('pagos') && planesRenovacion.length"
+                    class="mg-checkout-grid" (ngSubmit)="comprarMembresia()" aria-label="Formulario de pago">
+                <article class="mg-checkout-panel">
+                  <h3>Método de pago</h3>
+                  <p class="mg-checkout-muted">Selecciona tu método. El personal verificará el pago antes de aprobarlo.</p>
 
-                <label>Método de pago
-                  <select [(ngModel)]="pagoForm.metodo_pago" name="metodoPago">
-                    <option>Yape</option>
-                    <option>Plin</option>
-                    <option>Transferencia</option>
-                    <option>Tarjeta</option>
-                    <option>Efectivo</option>
-                  </select>
-                </label>
+                  <label>Membresía
+                    <select name="id_membresia" [(ngModel)]="pagoForm.id_membresia" required>
+                      <option [ngValue]="0">Selecciona una membresía</option>
+                      <option *ngFor="let m of planesRenovacion" [ngValue]="m.id_membresia">
+                        {{m.nombre}} · S/ {{m.precio | number:'1.2-2'}}
+                      </option>
+                    </select>
+                  </label>
 
-                <div class="membership-payment-instruction" *ngIf="planPagoSeleccionado">
-                  <span>▤</span>
-                  <div>
-                    <small>MONTO A REGISTRAR</small>
-                    <b>S/ {{planPagoSeleccionado.precio | number:'1.2-2'}}</b>
-                    <p>{{instruccionMetodoPago}}</p>
+                  <label>Forma de pago
+                    <select name="metodoPago" [(ngModel)]="pagoForm.metodo_pago">
+                      <option>Yape</option><option>Plin</option><option>Transferencia</option><option>Tarjeta</option><option>Efectivo</option>
+                    </select>
+                  </label>
+                  <div class="mg-checkout-method-summary">
+                    <span aria-hidden="true">▤</span>
+                    <div><b>{{pagoForm.metodo_pago}}</b>
+                      <small>{{pagoForm.metodo_pago==='Efectivo' ? 'Se confirma cuando pagues en recepción.' : (pagoForm.metodo_pago==='Tarjeta' ? 'Indica únicamente el número de operación del terminal de pago.' : 'Registra la referencia de tu operación ya realizada.')}}</small>
+                    </div>
+                    <span class="mg-checkout-radio" aria-hidden="true"></span>
                   </div>
-                </div>
 
-                <label>{{pagoForm.metodo_pago==='Efectivo' ? 'Pago en recepción' : 'N° de operación'}}
-                  <input [(ngModel)]="pagoForm.numero_operacion"
-                         name="operacionPago"
-                         [placeholder]="pagoForm.metodo_pago==='Efectivo' ? 'No requiere número de operación' : 'Ejemplo: 548721963'"
-                         [disabled]="pagoForm.metodo_pago==='Efectivo'"
-                         [required]="pagoForm.metodo_pago!=='Efectivo'">
-                  <small>{{pagoForm.metodo_pago==='Efectivo' ? 'La solicitud quedará pendiente hasta que recepción confirme el efectivo.' : 'Debe coincidir con la operación realizada por el monto de la mensualidad o promoción.'}}</small>
-                </label>
+                  <label>Fecha solicitada de inicio
+                    <input type="date" name="fechaPago" [(ngModel)]="pagoForm.fecha_inicio" [min]="fechaMinimaPago">
+                  </label>
+                  <label *ngIf="pagoForm.metodo_pago!=='Efectivo'">N.º de operación
+                    <input name="operacionPago" [(ngModel)]="pagoForm.numero_operacion"
+                           placeholder="Referencia de pago" required autocomplete="off" maxlength="100">
+                  </label>
+                  <p class="mg-checkout-muted mg-checkout-caution">
+                    🔒 Nunca ingreses el número completo, CVV ni fecha de vencimiento de tu tarjeta.
+                    Esta pantalla registra solicitudes; no cobra directamente una tarjeta.
+                  </p>
+                </article>
 
-                <div class="membership-payment-review" *ngIf="planPagoSeleccionado">
-                  <p><span>Membresía</span><b>{{planPagoSeleccionado.nombre}}</b></p>
-                  <p><span>Duración</span><b>{{planPagoSeleccionado.duracion_meses || 1}} mes{{(planPagoSeleccionado.duracion_meses || 1)>1 ? 'es' : ''}}</b></p>
-                  <p><span>Método</span><b>{{pagoForm.metodo_pago}}</b></p>
-                  <p class="total"><span>Total</span><b>S/ {{planPagoSeleccionado.precio | number:'1.2-2'}}</b></p>
-                </div>
-
-                <button class="member-form-submit"
-                        type="submit"
-                        [disabled]="procesandoCompra || !planPagoSeleccionado || (pagoForm.metodo_pago!=='Efectivo' && !pagoForm.numero_operacion.trim())">
-                  {{procesandoCompra ? 'Enviando solicitud...' : (pagoForm.metodo_pago==='Efectivo' ? 'Solicitar pago en recepción' : 'Enviar pago para verificación')}}
-                  <span>→</span>
-                </button>
-
-                <div class="membership-validation-note">
-                  <span>✓</span>
-                  <div>
-                    <ng-container *ngIf="pagoForm.metodo_pago!=='Efectivo'; else pagoEfectivoInfo">
-                      El número de operación no confirma que se recibió el dinero.
-                      Recepción verificará el abono real y, si corresponde, activará o programará tu membresía.
-                      <strong>La boleta aparecerá después de confirmar el pago.</strong>
-                    </ng-container>
-                    <ng-template #pagoEfectivoInfo>
-                      El pago en <b>Efectivo</b> queda pendiente hasta que recepción confirme el dinero.
-                      Puedes cancelar la solicitud mientras siga pendiente.
-                    </ng-template>
+                <article class="mg-checkout-panel mg-checkout-summary">
+                  <h3>Resumen</h3>
+                  <div class="mg-checkout-divider"></div>
+                  <div class="mg-checkout-summary-line">
+                    <div><b>{{planPagoSeleccionado?.nombre || 'Elige una membresía'}}</b>
+                      <small>{{planPagoSeleccionado ? ((planPagoSeleccionado.duracion_meses || 1) + ' mes(es)') : 'Sin selección'}} · {{fechaCortaPortal(pagoForm.fecha_inicio)}}</small>
+                    </div>
+                    <b>{{planPagoSeleccionado ? 'S/ ' : ''}}{{planPagoSeleccionado?.precio != null ? (planPagoSeleccionado.precio | number:'1.2-2') : '—'}}</b>
                   </div>
-                </div>
-
-                <div class="membership-payment-review receipt-preview" *ngIf="ultimaBoleta">
-                  <p><span>CONSTANCIA DE PAGO</span><b>{{ultimaBoleta.numero_comprobante || ('B001-'+ultimaBoleta.id_pago)}}</b></p>
-                  <p><span>Membresía</span><b>{{ultimaBoleta.membresia}}</b></p>
-                  <p><span>Periodo</span><b>{{ultimaBoleta.periodo?.inicio || ultimaBoleta.periodo?.fecha_inicio}} - {{ultimaBoleta.periodo?.fin || ultimaBoleta.periodo?.fecha_fin}}</b></p>
-                  <p><span>Método</span><b>{{ultimaBoleta.metodo_pago}} · Op. {{ultimaBoleta.numero_operacion || '-'}}</b></p>
-                  <p class="total"><span>Total pagado</span><b>S/ {{ultimaBoleta.monto | number:'1.2-2'}}</b></p>
-                  <div class="receipt-barcode" *ngIf="ultimaBoletaBarcode">
-                    <img [src]="ultimaBoletaBarcode" alt="Código de barras de la boleta">
+                  <div class="mg-checkout-divider"></div>
+                  <div class="mg-checkout-summary-line">
+                    <span>Subtotal</span>
+                    <span>{{planPagoSeleccionado ? 'S/ ' : ''}}{{planPagoSeleccionado?.precio != null ? (planPagoSeleccionado.precio | number:'1.2-2') : '—'}}</span>
                   </div>
-                  <small class="receipt-tax-note">{{ultimaBoleta.nota_tributaria}}</small>
-                  <div class="receipt-actions">
-                    <button type="button" class="member-form-submit" (click)="imprimirBoleta(ultimaBoleta)">Imprimir / guardar PDF</button>
-                    <button type="button" class="member-form-submit receipt-access-button" (click)="abrirModulo('rutinas')">Ver indicaciones del entrenador</button>
+                  <div class="mg-checkout-summary-line mg-checkout-total">
+                    <strong>Total</strong>
+                    <strong>{{planPagoSeleccionado ? 'S/ ' : ''}}{{planPagoSeleccionado?.precio != null ? (planPagoSeleccionado.precio | number:'1.2-2') : '—'}}</strong>
                   </div>
-                </div>
+                  <button type="submit" class="mg-checkout-submit"
+                          [disabled]="procesandoCompra || !planPagoSeleccionado || (pagoForm.metodo_pago!=='Efectivo' && !pagoForm.numero_operacion.trim())">
+                    {{procesandoCompra ? 'Registrando solicitud...' : 'Enviar pago para verificación'}} 🔒
+                  </button>
+                  <p class="mg-checkout-muted mg-checkout-legal">La membresía se activará solo después de que recepción confirme el abono.</p>
+                </article>
               </form>
-              </ng-container>
+            </ng-container>
+
+            <article *ngIf="pasoCheckoutPago==='pendiente'" class="mg-checkout-result" role="status">
+              <span class="mg-checkout-status-icon pending" aria-hidden="true">◷</span>
+              <h3>Solicitud de pago registrada</h3>
+              <p>Recibimos tu solicitud. Recepción comprobará el pago; todavía no se ha aprobado ni activado tu membresía.</p>
+              <p class="mg-checkout-result-info">Referencia #PG-{{pagoEnSeguimientoId}} · Estado: <b>Pendiente de verificación</b></p>
+              <p *ngIf="mensajeResultadoCheckout" class="mg-checkout-muted">{{mensajeResultadoCheckout}}</p>
+              <div class="mg-checkout-result-actions">
+                <button type="button" class="mg-checkout-submit" [disabled]="consultandoEstadoCheckout" (click)="verificarEstadoPago()">
+                  {{consultandoEstadoCheckout ? 'Consultando...' : 'Consultar estado del pago'}}
+                </button>
+                <button type="button" class="mg-checkout-secondary" (click)="regresarHistorialPagos()">Volver a Mis pagos</button>
+              </div>
+              <small>La boleta estará disponible al confirmarse el pago.</small>
             </article>
+
+            <article *ngIf="pasoCheckoutPago==='rechazado'" class="mg-checkout-result" role="alert">
+              <span class="mg-checkout-status-icon rejected" aria-hidden="true">×</span>
+              <h3>Pago rechazado</h3>
+              <p>La solicitud #PG-{{pagoEnSeguimientoId}} fue rechazada. No se emitió ninguna boleta ni se activó la membresía.</p>
+              <div class="mg-checkout-result-actions">
+                <button type="button" class="mg-checkout-submit" (click)="reiniciarCheckoutPago()">Registrar otro pago</button>
+                <button type="button" class="mg-checkout-secondary" (click)="regresarHistorialPagos()">Volver a Mis pagos</button>
+              </div>
+            </article>
+
+            <ng-container *ngIf="pasoCheckoutPago==='aprobado' && ultimaBoleta">
+              <article class="mg-checkout-result approved" role="status">
+                <span class="mg-checkout-status-icon approved" aria-hidden="true">✓</span>
+                <h3>¡Pago aprobado!</h3>
+                <p>Tu pago fue confirmado por el gimnasio. La membresía figura como activa o programada según el periodo indicado.</p>
+                <p class="mg-checkout-result-info">Pago #PG-{{ultimaBoleta.id_pago}} confirmado. Comprobante N.º {{ultimaBoleta.numero_comprobante}}.</p>
+                <button type="button" class="mg-checkout-secondary" (click)="abrirModulo('inicio')">Ir al inicio</button>
+              </article>
+
+              <!-- La boleta existente se presenta como último paso y conserva el
+                   mismo método imprimirBoleta para imprimir o guardar en PDF. -->
+              <article class="mg-checkout-receipt" aria-label="Boleta de pago confirmada">
+                <header><span>COMPROBANTE CONFIRMADO</span><h3>Tu boleta de Mallqui Gym</h3></header>
+                <div class="mg-checkout-receipt-paper">
+                  <div class="mg-receipt-center">
+                    <strong>{{ultimaBoleta.empresa?.nombre || 'MALLQUI GYM'}}</strong>
+                    <small>{{ultimaBoleta.empresa?.direccion || 'Pucallpa, Perú'}}</small>
+                    <small *ngIf="ultimaBoleta.empresa?.ruc">RUC: {{ultimaBoleta.empresa.ruc}}</small>
+                    <b>CONSTANCIA INTERNA DE PAGO</b>
+                    <strong>{{ultimaBoleta.numero_comprobante}}</strong>
+                  </div>
+                  <div class="mg-receipt-row"><span>Fecha</span><b>{{fechaCortaPortal(ultimaBoleta.fecha_pago || ultimaBoleta.fecha)}}</b></div>
+                  <div class="mg-receipt-row"><span>Socio</span><b>{{ultimaBoleta.cliente || 'Socio Mallqui Gym'}}</b></div>
+                  <div class="mg-receipt-row"><span>Membresía</span><b>{{ultimaBoleta.membresia}}</b></div>
+                  <div class="mg-receipt-row"><span>Periodo</span><b>{{ultimaBoleta.periodo?.inicio || ultimaBoleta.periodo?.fecha_inicio}} al {{ultimaBoleta.periodo?.fin || ultimaBoleta.periodo?.fecha_fin}}</b></div>
+                  <div class="mg-receipt-row"><span>Método</span><b>{{ultimaBoleta.metodo_pago}}</b></div>
+                  <div class="mg-receipt-row mg-receipt-total"><span>Total pagado</span><b>S/ {{ultimaBoleta.monto | number:'1.2-2'}}</b></div>
+                  <div *ngIf="ultimaBoletaBarcode" class="mg-receipt-barcode">
+                    <img [src]="ultimaBoletaBarcode" alt="Código de barras de la constancia de pago">
+                  </div>
+                  <small class="mg-checkout-muted">{{ultimaBoleta.nota_tributaria}}</small>
+                </div>
+                <div class="mg-checkout-result-actions">
+                  <button type="button" class="mg-checkout-submit" (click)="imprimirBoleta(ultimaBoleta)">
+                    Imprimir / guardar boleta en PDF
+                  </button>
+                  <button type="button" class="mg-checkout-secondary" (click)="regresarHistorialPagos()">Volver a Mis pagos</button>
+                </div>
+              </article>
+            </ng-container>
           </section>
         </section>
 
@@ -2635,6 +2680,10 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   ordenarProductosCliente: 'disponibilidad'|'precio-asc'|'precio-desc'|'nombre' = 'disponibilidad';
   pestanaMembresia: 'suscripciones'|'planes'|'pagos' = 'pagos';
   mostrarFormularioPago = false;
+  pasoCheckoutPago: 'formulario'|'pendiente'|'aprobado'|'rechazado' = 'formulario';
+  pagoEnSeguimientoId = 0;
+  consultandoEstadoCheckout = false;
+  mensajeResultadoCheckout = '';
 
   /** Datos exactos de la captura (GymFIT), exclusivamente para la vista ilustrativa.
    *  No se insertan en MySQL ni se usan para acreditar cobros de Mallqui Gym. */
@@ -4293,11 +4342,95 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   }
 
   alternarPagoDirecto():void{
-    this.mostrarFormularioPago=!this.mostrarFormularioPago;
-    if(this.mostrarFormularioPago){
-      this.pestanaMembresia='pagos';
-      setTimeout(()=>document.getElementById('paso-pago-membresia')?.scrollIntoView({behavior:'smooth',block:'start'}),0);
-    }
+    this.mostrarFormularioPago=true;
+    this.pestanaMembresia='pagos';
+    this.pasoCheckoutPago='formulario';
+    this.pagoEnSeguimientoId=0;
+    this.mensajeResultadoCheckout='';
+    this.ultimaBoleta=null;
+    setTimeout(()=>document.getElementById('paso-pago-membresia')?.scrollIntoView({behavior:'smooth',block:'start'}),0);
+  }
+
+  regresarHistorialPagos():void{
+    this.mostrarFormularioPago=false;
+    this.pestanaMembresia='pagos';
+    this.mensajeResultadoCheckout='';
+    this.mostrarPagosReales=this.pagos.length>0;
+  }
+
+  reiniciarCheckoutPago():void{
+    this.pasoCheckoutPago='formulario';
+    this.pagoEnSeguimientoId=0;
+    this.ultimaBoleta=null;
+    this.mensajeResultadoCheckout='';
+    this.pagoForm={...this.pagoForm,numero_operacion:''};
+  }
+
+  /** Verifica primero en Laravel; jamás convierte una solicitud pendiente en pago aprobado. */
+  verificarEstadoPago():void{
+    if(!this.pagoEnSeguimientoId||this.consultandoEstadoCheckout)return;
+    this.consultandoEstadoCheckout=true;
+    this.mensajeResultadoCheckout='';
+    const idConsultado=this.pagoEnSeguimientoId;
+    this.api.pagosCliente().subscribe({
+      next:datos=>{
+        this.pagos=sortNewest(uniqueById(safeArray(datos),['id_pago']),'fecha_pago');
+        const pago=this.pagos.find((p:any)=>Number(p.id_pago)===idConsultado);
+        if(!pago){
+          this.consultandoEstadoCheckout=false;
+          this.mensajeResultadoCheckout='No se encontró el registro de este pago. Actualiza el historial.';
+          return;
+        }
+        if(pago.estado_pago==='Rechazado'||pago.estado_pago==='Cancelado'){
+          this.consultandoEstadoCheckout=false;
+          this.pasoCheckoutPago='rechazado';
+          return;
+        }
+        if(pago.estado_pago!=='Completado'){
+          this.consultandoEstadoCheckout=false;
+          this.pasoCheckoutPago='pendiente';
+          this.mensajeResultadoCheckout='Recepción todavía no confirma este pago.';
+          return;
+        }
+        this.api.comprobantePagoCliente(idConsultado).subscribe({
+          next:res=>{
+            this.consultandoEstadoCheckout=false;
+            const boleta=res?.comprobante;
+            if(!boleta||boleta.estado_pago!=='Completado'||Number(boleta.id_pago)!==idConsultado){
+              this.mensajeResultadoCheckout='El comprobante todavía no está disponible.';
+              this.pasoCheckoutPago='pendiente';
+              return;
+            }
+            this.ultimaBoleta=boleta;
+            this.pasoCheckoutPago='aprobado';
+            this.mostrarPagosReales=true;
+          },
+          error:e=>{
+            this.consultandoEstadoCheckout=false;
+            this.pasoCheckoutPago='pendiente';
+            this.mensajeResultadoCheckout=this.errorApi(e);
+          }
+        });
+      },
+      error:e=>{
+        this.consultandoEstadoCheckout=false;
+        this.mensajeResultadoCheckout=this.errorApi(e);
+      }
+    });
+  }
+
+  /** Muestra la misma boleta interna usada por el sistema, consultada del servidor. */
+  abrirBoletaConfirmada(p:any):void{
+    if(!p||p.estado_pago!=='Completado')return;
+    const id=Number(p.id_pago||0);
+    if(!id)return;
+    this.pagoEnSeguimientoId=id;
+    this.mostrarFormularioPago=true;
+    this.pasoCheckoutPago='pendiente';
+    this.ultimaBoleta=null;
+    this.mensajeResultadoCheckout='Consultando el comprobante confirmado...';
+    this.verificarEstadoPago();
+    setTimeout(()=>document.getElementById('paso-pago-membresia')?.scrollIntoView({behavior:'smooth',block:'start'}),0);
   }
 
   /** Precio informativo del plan actual; no inventa un próximo cobro. */
@@ -5702,10 +5835,12 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     this.api.comprarMembresiaCliente({...this.pagoForm}).subscribe({
       next:r=>{
         this.procesandoCompra=false;
-        this.ultimaBoleta=r?.comprobante||null;
-        this.ok(r.mensaje||'Operación registrada');
+        // El backend crea un pago Pendiente, no cobra ni emite boletas automáticamente.
+        this.ultimaBoleta=null;
+        this.pagoEnSeguimientoId=Number(r?.pago?.id_pago||0);
+        this.pasoCheckoutPago='pendiente';
+        this.mensajeResultadoCheckout=String(r?.mensaje||'La solicitud de pago fue recibida.').trim();
         this.pagoForm.numero_operacion='';
-        // Sincronizar todos los módulos desde Laravel sin peticiones sueltas que fallen en silencio.
         this.sincronizarDatosCliente(false);
       },
       error:e=>{
