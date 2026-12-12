@@ -43,7 +43,6 @@ import {
                 <button type="button" (click)="abrirModulo('clases')">Clases y reservas</button>
                 <button type="button" (click)="abrirModulo('productos')">Productos</button>
                 <button type="button" (click)="abrirModulo('soporte')">Ayuda</button>
-                <button type="button" (click)="abrirModulo('perfil')">Mi perfil</button>
               </div>
             </details>
           </nav>
