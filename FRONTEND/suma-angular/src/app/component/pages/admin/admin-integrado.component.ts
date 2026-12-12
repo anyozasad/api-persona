@@ -816,7 +816,79 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
       </app-admin-gym-suite>
 
 
-      <section *ngIf="seccion==='ejercicios-gymdash'" class="gd-fitness-screen gd-exercises-page"
+      <!-- La opción que antes era «Ejercicios» muestra ahora Membresías,
+           conservando el diseño del dashboard y usando solo socios reales. -->
+      <section *ngIf="seccion==='ejercicios-gymdash'" class="gd-fitness-screen gd-memberships-page" aria-label="Control de membresías">
+        <div class="gd-fitness-heading gd-membership-heading">
+          <div>
+            <span class="gd-membership-eyebrow">CONTROL DE ACCESO</span>
+            <h2>Membresías</h2>
+            <p>Consulta las membresías, su vigencia y el acceso de los socios de Mallqui Gym.</p>
+          </div>
+          <button type="button" class="gd-fitness-new" (click)="cambiarSegcion('membresias')">＋ Registrar membresía</button>
+        </div>
+
+        <div class="gd-fitness-kpis gd-membership-kpis">
+          <article><small>Activas</small><strong>{{membresiasCargando ? '—' : gdMembresiasActivas}}</strong></article>
+          <article><small>Vencidas</small><strong>{{membresiasCargando ? '—' : gdMembresiasVencidas}}</strong></article>
+          <article><small>Suspendidas</small><strong>{{membresiasCargando ? '—' : gdMembresiasSuspendidas}}</strong></article>
+        </div>
+
+        <div class="gd-fitness-actions gd-membership-toolbar">
+          <label class="gd-fitness-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg>
+            <input type="search" [(ngModel)]="gdMembresiasBusqueda"
+                   placeholder="Buscar socio, correo o membresía..." aria-label="Buscar membresías">
+          </label>
+          <button type="button" class="gd-membership-refresh" [disabled]="membresiasCargando"
+                  (click)="cargarClientes();cargarMembresias()">↻ Actualizar</button>
+        </div>
+
+        <p *ngIf="membresiasCargando" class="gd-membership-info" role="status">Consultando membresías de MySQL...</p>
+        <p *ngIf="!membresiasCargando && membresiasError" class="gd-membership-info" role="alert">
+          {{membresiasError}} <button type="button" (click)="cargarMembresias()">Reintentar</button>
+        </p>
+        <article class="gd-membership-table-card" *ngIf="!membresiasCargando && !membresiasError">
+          <div class="gd-membership-table-scroll">
+            <table class="gd-membership-table">
+              <thead>
+                <tr><th>Usuario</th><th>Perfil</th><th>Validación</th><th>Membresía</th><th>Acción</th></tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let r of gdMembresiasFiltradas">
+                  <td>
+                    <div class="gd-membership-person">
+                      <span class="gd-membership-avatar" aria-hidden="true">{{inicialesCliente(r.cliente)}}</span>
+                      <div><strong>{{nombreCliente(r.cliente)}}</strong><small>{{r.cliente.correo || 'Correo no registrado'}}</small></div>
+                    </div>
+                  </td>
+                  <td>{{r.cliente.rol || r.cliente.usuario?.rol || 'Socio'}}</td>
+                  <td><span class="gd-membership-badge"
+                            [class.disabled]="r.cliente.estado==='Inactivo'">
+                            {{r.cliente.estado==='Activo' ? 'Habilitada' : (r.cliente.estado==='Inactivo' ? 'Inactiva' : (r.cliente.estado || 'Sin validar'))}}
+                      </span></td>
+                  <td><span class="gd-membership-badge"
+                            [class.expired]="r.estado==='Vencida'"
+                            [class.disabled]="r.estado==='Suspendida'"
+                            [class.neutral]="r.estado==='Sin membresía' || r.estado==='Pendiente'">
+                            {{r.estado}}
+                      </span><small *ngIf="r.membresia">{{r.membresia.membresia?.nombre || ''}}</small></td>
+                  <td><button type="button" class="gd-membership-detail"
+                              (click)="abrirMembresiaDeSocio(r.cliente)"
+                              [attr.aria-label]="'Ver membresía de '+nombreCliente(r.cliente)">Ver detalles</button></td>
+                </tr>
+                <tr *ngIf="!gdMembresiasFiltradas.length">
+                  <td colspan="5" class="gd-membership-empty">
+                    {{gdMembresiasBusqueda ? 'No se encontraron socios con ese criterio.' : 'No hay socios registrados para mostrar.'}}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section *ngIf="seccion==='biblioteca-ejercicios'" class="gd-fitness-screen gd-exercises-page"
                aria-label="Biblioteca de ejercicios reales">
         <div class="gd-fitness-heading">
           <div><h2>Biblioteca de Ejercicios</h2>
@@ -3883,6 +3955,53 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   guardandoPlan = false;
   membresiasCliente: any[] = [];
   membresiasBusqueda = '';
+  gdMembresiasBusqueda = '';
+
+  /** Una fila por socio. Los contratos se consultan de la API existente de MySQL. */
+  get gdFilasMembresia(): Array<{cliente:any; membresia:any|null; estado:string}> {
+    const socios=new Map<number,any>();
+    for (const c of this.clientes) {
+      if(Number(c?.id_cliente)>0)socios.set(Number(c.id_cliente),c);
+    }
+    for (const m of this.membresiasCliente) {
+      const id=Number(m?.id_cliente||m?.cliente?.id_cliente);
+      if(id>0 && !socios.has(id) && m.cliente)socios.set(id,m.cliente);
+    }
+    return Array.from(socios.values()).map(cliente=>{
+      const contratos=this.membresiasCliente
+        .filter(m=>Number(m?.id_cliente||m?.cliente?.id_cliente)===Number(cliente.id_cliente))
+        .sort((a,b)=>String(b.fecha_fin||b.fecha_inicio||'').localeCompare(String(a.fecha_fin||a.fecha_inicio||'')));
+      const membresia=contratos.find(m=>this.gdEstadoContrato(m)==='Activa')||contratos[0]||null;
+      return {cliente,membresia,estado:this.gdEstadoContrato(membresia)};
+    });
+  }
+
+  gdEstadoContrato(m:any):string{
+    if(!m)return 'Sin membresía';
+    const estado=String(m.estado||'').trim().toLocaleLowerCase('es');
+    if(['suspendida','suspendido','pausada','pausado'].includes(estado))return 'Suspendida';
+    if(['cancelada','cancelado','rechazada','rechazado'].includes(estado))return 'Cancelada';
+    if(['vencida','vencido','expirada','expirado'].includes(estado))return 'Vencida';
+    const fin=String(m.fecha_fin||'').slice(0,10);
+    const hoy=new Date();
+    const local=[hoy.getFullYear(),String(hoy.getMonth()+1).padStart(2,'0'),String(hoy.getDate()).padStart(2,'0')].join('-');
+    if(fin && /^\d{4}-\d{2}-\d{2}$/.test(fin) && fin<local)return 'Vencida';
+    if(['activo','activa','vigente'].includes(estado))return 'Activa';
+    if(['pendiente','por validar'].includes(estado))return 'Pendiente';
+    return m.estado||'Sin estado';
+  }
+
+  get gdMembresiasActivas():number{return this.gdFilasMembresia.filter(r=>r.estado==='Activa').length;}
+  get gdMembresiasVencidas():number{return this.gdFilasMembresia.filter(r=>r.estado==='Vencida').length;}
+  get gdMembresiasSuspendidas():number{return this.gdFilasMembresia.filter(r=>r.estado==='Suspendida').length;}
+  get gdMembresiasFiltradas():Array<{cliente:any;membresia:any|null;estado:string}>{
+    const q=this.gdMembresiasBusqueda.trim().toLocaleLowerCase('es');
+    if(!q)return this.gdFilasMembresia;
+    return this.gdFilasMembresia.filter(r=>[
+      this.nombreCliente(r.cliente),r.cliente?.correo,r.cliente?.dni,r.membresia?.membresia?.nombre,r.estado
+    ].some(v=>String(v||'').toLocaleLowerCase('es').includes(q)));
+  }
+
   busquedasTablas: Record<string, string> = {};
 
   /** Búsqueda local sobre los registros reales ya cargados: no modifica contratos ni pagos. */
@@ -4241,7 +4360,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   readonly gdMenuPrincipal = [
     {nombre:'Dashboard',destino:'dashboard',ayuda:'Resumen y actividad real',icono:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'},
     {nombre:'Usuarios',destino:'clientes',ayuda:'Socios, ficha, filtros y registro',icono:'M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8a4 4 0 0 0 0 8M17 11a3 3 0 1 0 0-6M19 15a4 4 0 0 1 3 4v1'},
-    {nombre:'Ejercicios',destino:'ejercicios-gymdash',ayuda:'Ejercicios registrados en las rutinas reales',icono:'M13 2 4 13h7l-1 9 10-12h-7z'},
+    {nombre:'Membresías',destino:'ejercicios-gymdash',ayuda:'Estado de membresías de los socios',icono:'M3 7h18v13H3zM3 10h18M7 15h4'},
     {nombre:'Rutinas',destino:'rutinas-gymdash',ayuda:'Rutinas publicadas y asignadas por entrenadores',icono:'M6.5 6.5 4 9l2.5 2.5m11-5L20 9l-2.5 2.5M4 9l6 6m4-6 6 6M9 18l9-9M6 15l3 3M15 6l3 3'},
     {nombre:'Estadísticas',destino:'reportes-admin',ayuda:'Gráficos y reportes con cifras reales',icono:'M4 20V9m5 11V4m5 16v-8m5 8V7M2 21h20'},
     {nombre:'Notificaciones',destino:'comunicacion',ayuda:'Avisos y mensajes del gimnasio',icono:'M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4'},
@@ -5221,14 +5340,14 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
 
   get tituloActual(): string {
     const nombres:Record<string,string>={
-      clientes:'Usuarios','ejercicios-gymdash':'Biblioteca de Ejercicios',
+      clientes:'Usuarios','ejercicios-gymdash':'Membresías','biblioteca-ejercicios':'Biblioteca de Ejercicios',
       'rutinas-gymdash':'Rutinas','reportes-admin':'Estadísticas',
       comunicacion:'Notificaciones',configuracion:'Configuración'
     };
     return nombres[this.seccion] || this.titulos[this.seccion]?.[0] || 'Administrador';
   }
   get gdVistaFigmaPrincipal():boolean{
-    return ['dashboard','clientes','ejercicios-gymdash','rutinas-gymdash','reportes-admin','comunicacion','configuracion'].includes(this.seccion);
+    return ['dashboard','clientes','ejercicios-gymdash','biblioteca-ejercicios','rutinas-gymdash','reportes-admin','comunicacion','configuracion'].includes(this.seccion);
   }
   gdOtrasAreasAbiertas=false;
   get subtituloActual(): string { return this.titulos[this.seccion]?.[1] ?? ''; }
@@ -5275,7 +5394,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     if(id==='atencion') return 'soporte';
     if(id==='gestion') return 'caja';
     const validas=[
-      'dashboard','ejercicios-gymdash','rutinas-gymdash','aplicaciones','calendario-admin','tareas-admin','tablas-admin','componentes-ui','clientes','membresias','renovaciones','pagos','planes','documentos-socio',
+      'dashboard','ejercicios-gymdash','biblioteca-ejercicios','rutinas-gymdash','aplicaciones','calendario-admin','tareas-admin','tablas-admin','componentes-ui','clientes','membresias','renovaciones','pagos','planes','documentos-socio',
       'clases','reservas','rutinas','progreso-fisico','nutricion','asistencias','reporte-asistencias','entrenador',
       'caja','ventas','historial-ventas','gastos','compras',
       'inventario','productos','categorias','proveedores','kardex','equipos',
@@ -6182,7 +6301,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     this.gdEjerciciosBusqueda='';
     this.gdEjerciciosRutinaSeleccionadaId=id;
     this.gdRutinaMenuId=null;
-    this.cambiarSegcion('ejercicios-gymdash');
+    this.cambiarSegcion('biblioteca-ejercicios');
   }
   gdNuevaRutina():void {
     this.error='';
@@ -7075,6 +7194,10 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
         this.cargarClientes();
         break;
       case 'ejercicios-gymdash':
+        this.cargarClientes();
+        this.cargarMembresias();
+        break;
+      case 'biblioteca-ejercicios':
         this.cargarRutinas();
         break;
       case 'rutinas-gymdash':
