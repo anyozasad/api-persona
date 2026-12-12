@@ -3,8 +3,11 @@
 #mallqui-gymdash-coach#mallqui-gymdash-coach .trainer-routine-modal{
  width:min(505px,100%)!important;
 }
-#mallqui-gymdash-coach#mallqui-gymdash-coach .trainer-routine-modal h2{
- margin-bottom:22px!important;
+#mallqui-gymdash-coach#mallqui-gymdash-coach .trainer-routine-modal h2#trainer-routine-modal-title{
+ display:block!important;margin:0 0 21px!important;padding:0!important;
+ font:650 23px/1.35 Inter,"Segoe UI",Arial,sans-serif!important;
+ letter-spacing:-.02em!important;color:#172132!important;
+ -webkit-text-fill-color:#172132!important;
 }
 #mallqui-gymdash-coach#mallqui-gymdash-coach .trainer-routine-modal-dates{
  display:grid!important;
