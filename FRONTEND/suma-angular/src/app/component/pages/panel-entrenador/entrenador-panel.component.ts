@@ -405,6 +405,8 @@ export class EntrenadorPanelComponent implements OnInit {
   /** Reservas de la siguiente sesión, no la suma de varias semanas futuras. */
   ocupacionProximoHorario(c: any): number | null {
     if (this.erroresModulos.includes('reservas') || this.erroresModulos.includes('clases')) return null;
+    if (String(c?.estado || '').toLowerCase() !== 'activo') return null;
+    if (!Number.isInteger(Number(c?.cupo_maximo)) || Number(c?.cupo_maximo) <= 0) return null;
     const proxima = this.proximaOcurrenciaClase(c);
     if (!proxima) return null;
     const fecha = [
@@ -417,6 +419,13 @@ export class EntrenadorPanelComponent implements OnInit {
       && String(r?.fecha_clase || '').slice(0, 10) === fecha
       && ['Reservada', 'Confirmada'].includes(String(r?.estado || ''))
     ).length;
+  }
+
+  porcentajeOcupacionSiguiente(c: any): number {
+    const total = Number(c?.cupo_maximo);
+    const ocupados = this.ocupacionProximoHorario(c);
+    if (ocupados === null || !Number.isInteger(total) || total <= 0) return 0;
+    return Math.max(0, Math.min(100, Math.round(ocupados / total * 100)));
   }
 
   estadoHorario(c: any): string {
