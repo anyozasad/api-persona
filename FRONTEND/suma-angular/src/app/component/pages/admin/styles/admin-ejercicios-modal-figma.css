@@ -160,3 +160,18 @@
   #mallqui-gymdash-reference .gex-fields-three .gex-field>span {font-size:11px!important}
   #mallqui-gymdash-reference .gex-fields-three input {padding:8px!important}
 }
+
+/* Miniaturas reales del ejercicio, no vídeos de demostración ficticios. */
+#mallqui-gymdash-reference .gex-card-media {
+  width:100%!important;min-width:0!important;margin:14px 0!important;
+  overflow:hidden!important;background:#15171b!important;border-radius:10px!important;
+  aspect-ratio:16 / 7!important;display:flex!important;align-items:center!important;
+}
+#mallqui-gymdash-reference .gex-card-media video,
+#mallqui-gymdash-reference .gex-card-media img {
+  display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;
+}
+#mallqui-gymdash-reference .gex-card-description {
+  color:#68717d!important;font-size:14px!important;line-height:1.48!important;
+  margin:8px 0 15px!important;overflow-wrap:anywhere!important;
+}
