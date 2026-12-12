@@ -481,14 +481,6 @@
             </label>
           </div>
 
-          <div class="mg-coach-schedule-sources">
-            <span>Mostrar:</span>
-            <button type="button" [class.active]="vistaHorarios==='referencia'" (click)="vistaHorarios='referencia'">Ejemplo de la imagen</button>
-            <button type="button" [class.active]="vistaHorarios==='reales'" (click)="vistaHorarios='reales'">Mis horarios reales</button>
-          </div>
-          <p *ngIf="vistaHorarios==='referencia'" class="mg-coach-schedule-reference-note" role="note">
-            Ejemplo de la referencia; estos cuatro horarios no son reservas de MySQL.
-          </p>
           <p *ngIf="vistaHorarios==='reales' && erroresModulos.includes('clases')" role="alert" class="mg-coach-schedule-notice">
             No se pudieron consultar las clases. Usa «Actualizar datos» para volver a intentarlo.
           </p>
