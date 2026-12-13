@@ -4112,16 +4112,16 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     return '/assets/mallqui/productos-ia/'+archivos[indice]+'.png';
   }
 
-  // Recuperación segura en caso de que una foto falle.
-  // Primero la original de MySQL; finalmente el icono local.
+  // Respaldo: foto original -> ilustración de IA -> icono local.
   imagenProductoPresentacionError(event:Event,p:any):void{
     const img=event.target as HTMLImageElement|null;
     if(!img)return;
     const paso=img.dataset['mallquiFotoRespaldo']||'0';
-    const original=typeof p?.foto==='string'?p.foto.trim():'';
-    if(paso==='0' && this.imagenProductoIA(p) && original){
+    const original=String(p?.foto||'').trim();
+    const ilustracion=this.imagenProductoIA(p);
+    if(paso==='0' && original && ilustracion){
       img.dataset['mallquiFotoRespaldo']='1';
-      img.src=original;
+      img.src=ilustracion;
       return;
     }
     if(paso!=='2'){
