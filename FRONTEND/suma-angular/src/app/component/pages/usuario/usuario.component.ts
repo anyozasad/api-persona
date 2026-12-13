@@ -4252,85 +4252,36 @@ export class UsuarioComponent implements OnInit, OnDestroy {
       }
       ctx.putImageData(pixeles,0,0);
 
-      // Montaje de estudio a partir de la foto original recortada.
-      // Sin imágenes inventadas ni cambios en las etiquetas del fabricante.
+      // La foto real se recorta una sola vez y permanece transparente.
+      // El estudio se dibuja en la tarjeta (CSS) y no dentro de la foto.
+      // Así desaparecen los rectángulos internos y todas las referencias
+      // comparten exactamente el mismo fondo, incluida Cellucor C4.
       let xMin=ancho,yMin=alto,xMax=-1,yMax=-1;
       for(let y=0;y<alto;y++){
         for(let x=0;x<ancho;x++){
           if(d[(y*ancho+x)*4+3]>52){
-            if(x<xMin)xMin=x;if(x>xMax)xMax=x;
-            if(y<yMin)yMin=y;if(y>yMax)yMax=y;
+            xMin=Math.min(xMin,x);xMax=Math.max(xMax,x);
+            yMin=Math.min(yMin,y);yMax=Math.max(yMax,y);
           }
         }
       }
       if(xMax<=xMin || yMax<=yMin)return;
       const fotoW=xMax-xMin+1,fotoH=yMax-yMin+1;
       const escenario=document.createElement('canvas');
-      escenario.width=560;escenario.height=690;
+      escenario.width=560;escenario.height=640;
       const ec=escenario.getContext('2d');
       if(!ec)return;
 
-      // Pared de estudio grafito, luz suave y superficie oscura reflectante.
-      const pared=ec.createRadialGradient(280,280,15,280,290,440);
-      pared.addColorStop(0,'#45484d');
-      pared.addColorStop(.32,'#31353a');
-      pared.addColorStop(.74,'#22272d');
-      pared.addColorStop(1,'#141a20');
-      ec.fillStyle=pared;ec.fillRect(0,0,560,690);
-      // Luces de estudio suaves; mantienen los envases legibles.
-      const halo=ec.createRadialGradient(280,315,25,280,315,310);
-      halo.addColorStop(0,'rgba(217,228,238,.075)');
-      halo.addColorStop(1,'rgba(217,228,238,0)');
-      ec.fillStyle=halo;ec.fillRect(0,0,560,530);
-      const piso=ec.createLinearGradient(0,523,0,690);
-      piso.addColorStop(0,'#2e3339');
-      piso.addColorStop(.22,'#242b32');
-      piso.addColorStop(.65,'#1b2229');
-      piso.addColorStop(1,'#141a21');
-      ec.fillStyle=piso;ec.fillRect(0,523,560,167);
-      ec.fillStyle='rgba(255,255,255,.055)';
-      ec.fillRect(0,523,560,1);
-
-      // Escala uniforme: ninguna botella, bolsa o accesorio queda cortado.
-      // Visualmente equivale al encuadre de la primera foto de Creatine.
-      const factor=Math.min(380/fotoW,405/fotoH);
-      const anchoFoto=Math.round(fotoW*factor);
-      const altoFoto=Math.round(fotoH*factor);
+      // Todo el envase debe ser visible y tener un tamaño comparable
+      // al de la primera foto profesional del catálogo.
+      const escalaProducto=Math.min(430/fotoW,510/fotoH);
+      const anchoFoto=Math.max(1,Math.round(fotoW*escalaProducto));
+      const altoFoto=Math.max(1,Math.round(fotoH*escalaProducto));
       const fotoX=Math.round((560-anchoFoto)/2);
-      const fotoY=519-altoFoto;
-
-      // Sombra realista de apoyo sin tapar la parte inferior del producto.
-      ec.save();
-      ec.translate(280,526);
-      ec.scale(1,.16);
-      const sombra=ec.createRadialGradient(0,0,6,0,0,Math.max(150,anchoFoto*.6));
-      sombra.addColorStop(0,'rgba(0,0,0,.58)');
-      sombra.addColorStop(1,'rgba(0,0,0,0)');
-      ec.fillStyle=sombra;
-      ec.beginPath();ec.arc(0,0,Math.max(150,anchoFoto*.6),0,Math.PI*2);ec.fill();
-      ec.restore();
-
-      // Reflejo discreto del MISMO producto fotografiado.
-      ec.save();
-      ec.translate(0,1038);
-      ec.scale(1,-1);
-      ec.globalAlpha=.13;
-      ec.filter='blur(3px)';
+      const fotoY=Math.round(565-altoFoto);
       ec.drawImage(canvas,xMin,yMin,fotoW,fotoH,fotoX,fotoY,anchoFoto,altoFoto);
-      ec.restore();
-      const difuminar=ec.createLinearGradient(0,530,0,690);
-      difuminar.addColorStop(0,'rgba(17,23,29,.03)');
-      difuminar.addColorStop(.5,'rgba(17,23,29,.6)');
-      difuminar.addColorStop(1,'rgba(17,23,29,1)');
-      ec.fillStyle=difuminar;ec.fillRect(0,530,560,160);
 
-      ec.save();
-      ec.shadowColor='rgba(215,226,239,.13)';
-      ec.shadowBlur=9;
-      ec.drawImage(canvas,xMin,yMin,fotoW,fotoH,fotoX,fotoY,anchoFoto,altoFoto);
-      ec.restore();
-
-      const resultado=escenario.toDataURL('image/webp',.90);
+      const resultado=escenario.toDataURL('image/webp',.94);
       this.fotosMarcaSinFondo.set(origen,resultado);
       img.dataset['mallquiEstudioListo']='1';
       img.src=resultado;
