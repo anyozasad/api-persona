@@ -39,6 +39,13 @@ if [ -n "${DB_HOST:-}" ] && [ -n "${DB_USERNAME:-}" ] && [ -n "${DB_PASSWORD:-}"
     # Día asignado a los ejercicios del entrenador (columna opcional, sin borrar registros).
     php artisan migrate --path=database/migrations/2026_12_12_000010_add_dia_entrenamiento_to_detalle_rutina.php --force --no-interaction \
         || echo "[Mallqui Gym] No se pudo actualizar el día de entrenamiento." >&2
+    # Agregar solo las 30 nuevas fichas de catalogo, una sola vez.
+    # Stock y precio quedan a 0 hasta confirmacion del personal.
+    # Seeder idempotente: no cambia productos ya existentes ni sobrescribe sus fotos.
+    echo "[Mallqui Gym] Verificando 30 nuevas fichas de catalogo."
+    php artisan db:seed --class=Database\\Seeders\\CatalogoMallqui30Seeder --force --no-interaction \
+        || echo "[Mallqui Gym] No se pudo completar el catalogo nuevo; revisar MySQL." >&2
+
     # Procesador de avisos programados mientras la instancia esté activa.
     php artisan schedule:work > storage/logs/notificaciones-scheduler.log 2>&1 &
 fi
