@@ -4132,8 +4132,79 @@ export class UsuarioComponent implements OnInit, OnDestroy {
       }
       // Si no hay un fondo claro exterior, conservar la foto intacta.
       if(salida<total*0.035)return;
-      for(let i=0;i<total;i++){
-        if(visitados[i])datos[i*4+3]=0;
+
+      // Los envases claros (por ejemplo, una bolsa de proteína blanca)
+      // pueden confundirse con el fondo. Protegemos la silueta central
+      // delimitada por bordes y colores reales del propio envase.
+      const coloresX=new Int32Array(ancho);
+      const coloresY=new Int32Array(alto);
+      const bordeIzq=new Int32Array(alto);
+      const bordeDer=new Int32Array(alto);
+      const puntosFila=new Int32Array(alto);
+      bordeIzq.fill(ancho);
+      bordeDer.fill(-1);
+      let puntosColor=0;
+      for(let y=0;y<alto;y++){
+        for(let x=0;x<ancho;x++){
+          const k=(y*ancho+x)*4;
+          const r=datos[k],g=datos[k+1],b=datos[k+2];
+          const menor=Math.min(r,g,b),mayor=Math.max(r,g,b);
+          if(x>ancho*0.12 && x<ancho*0.85 &&
+              (menor<235 || mayor-menor>30)){
+            bordeIzq[y]=Math.min(bordeIzq[y],x);
+            bordeDer[y]=Math.max(bordeDer[y],x);
+            puntosFila[y]++;
+          }
+          if(x>ancho*0.15 && x<ancho*0.80 && mayor-menor>35){
+            coloresX[x]++;
+            coloresY[y]++;
+            puntosColor++;
+          }
+        }
+      }
+      const percentil=(cuentas:Int32Array,fraccion:number):number=>{
+        const objetivo=puntosColor*fraccion;
+        let acum=0;
+        for(let i=0;i<cuentas.length;i++){
+          acum+=cuentas[i];
+          if(acum>=objetivo)return i;
+        }
+        return cuentas.length-1;
+      };
+      const protegerClaro=puntosColor>total*0.008;
+      const limiteIzq=protegerClaro
+        ? percentil(coloresX,0.03)-ancho*0.14 : ancho;
+      const limiteDer=protegerClaro
+        ? percentil(coloresX,0.97)+ancho*0.012 : -1;
+      const limiteSup=protegerClaro
+        ? percentil(coloresY,0.03)-alto*0.075 : alto;
+      const limiteInf=protegerClaro
+        ? percentil(coloresY,0.97)+alto*0.002 : -1;
+      const margenFila=Math.max(2,Math.round(alto*0.006));
+      const izquierdaSuave=new Int32Array(alto);
+      const derechaSuave=new Int32Array(alto);
+      for(let y=0;y<alto;y++){
+        let izquierda=ancho,derecha=-1;
+        for(let v=Math.max(0,y-margenFila);
+            v<=Math.min(alto-1,y+margenFila);v++){
+          if(puntosFila[v]>8){
+            izquierda=Math.min(izquierda,bordeIzq[v]);
+            derecha=Math.max(derecha,bordeDer[v]);
+          }
+        }
+        izquierdaSuave[y]=Math.max(izquierda,limiteIzq);
+        derechaSuave[y]=Math.min(derecha,limiteDer);
+      }
+      for(let y=0;y<alto;y++){
+        const protegerFila=protegerClaro
+          && y>=limiteSup && y<=limiteInf
+          && derechaSuave[y]>=izquierdaSuave[y];
+        for(let x=0;x<ancho;x++){
+          const i=y*ancho+x;
+          const interiorEnvase=protegerFila
+            && x>=izquierdaSuave[y] && x<=derechaSuave[y];
+          if(visitados[i] && !interiorEnvase)datos[i*4+3]=0;
+        }
       }
       ctx.putImageData(pixels,0,0);
       const resultado=canvas.toDataURL('image/png');
