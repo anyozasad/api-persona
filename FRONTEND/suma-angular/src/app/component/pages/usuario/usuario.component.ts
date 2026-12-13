@@ -4017,13 +4017,16 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   // la galería original) tienen una imagen de estudio ilustrativa en el catálogo.
   // Los otros productos conservan su foto real; jamás se modifican los datos MySQL.
   indiceImagenProductoIA(p:any):number{
-    const nombre=String(p?.nombre_producto??p?.nombre??'')
+    // Reconocer nombres de la galería original aunque la API use el esquema
+    // original (nombre/codigo), el moderno o varíen acentos y espacios.
+    const nombre=String(p?.nombre_producto || p?.nombre || '')
+      .normalize('NFD').replace(/[\u0300-\u036f]/g,'')
       .trim().toLocaleLowerCase('es').replace(/\s+/g,' ');
     const indicePorNombre:Record<string,number>={
       'level pro creatine monohydrate 250 g':0,
-      'shaker un 20 años - blanco':1,
+      'shaker un 20 anos - blanco':1,
       'universe nutrition bcaa 6000 - fruit punch':2,
-      'hd blueberry 135 ml - bebida energética':3,
+      'hd blueberry 135 ml - bebida energetica':3,
       'universe nutrition bigm vainilla 2 kg':4,
       'universe nutrition collagen pro - fruit punch':5,
       'universe nutrition noxrage - fruit punch':6,
@@ -4035,7 +4038,11 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     if(Object.prototype.hasOwnProperty.call(indicePorNombre,nombre)){
       return indicePorNombre[nombre];
     }
-    const codigo=String(p?.codigo_producto??p?.codigo??'').trim().toUpperCase();
+    // El código se usa solo para registros de demostración identificados:
+    // nunca mostrar una fotografía distinta a un producto real renombrado.
+    if(nombre && !/^producto prueba(?: |$)/.test(nombre))return -1;
+    const codigo=String(p?.codigo_producto || p?.codigo || '')
+      .trim().toUpperCase();
     const indicePorCodigo:Record<string,number>={
       'PROD-001':0,'PROD-002':1,'PROD-003':2,'PROD-004':3,
       'PROD-005':4,'PROD-006':5,'PROD-007':6,'PROD-008':7,
