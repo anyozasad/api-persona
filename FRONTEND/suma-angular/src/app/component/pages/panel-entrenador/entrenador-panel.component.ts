@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, HostListener, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -22,11 +22,26 @@ interface ConfirmacionEntrenador {
   standalone: true,
   imports: [CommonModule, FormsModule],
   templateUrl: './entrenador-panel.component.html',
-  styleUrls: ['./entrenador-panel.component.css', './entrenador-experience-premium.css', './entrenador-ux-profesional.css', './entrenador-carbon-premium.css', './entrenador-ui-product-finish.css', './entrenador-mobile-topbar.css', './entrenador-identidad-vibrante.css', './entrenador-direccion-arte-premium.css', './entrenador-vigorlook-unificado.css', './entrenador-gymdash-figma-2026.css', './entrenador-gymdash-layout-final.css', './entrenador-gymdash-fidelidad-final.css', './entrenador-gymdash-captura-exacta.css', './entrenador-gymdash-usuarios-cards.css', './entrenador-gymdash-menu-botones.css', './entrenador-gymdash-menu-colapsable.css', './entrenador-menu-orden-final.css', './entrenador-rutinas-dashboard-final.css', './entrenador-ejercicio-modal.css', './entrenador-rutina-modal.css', './entrenador-estudiantes-tabla-final.css', './entrenador-topbar-sin-raya.css', './entrenador-menu-tamano-fidelidad.css']
+  styleUrls: ['./entrenador-panel.component.css', './entrenador-experience-premium.css', './entrenador-ux-profesional.css', './entrenador-carbon-premium.css', './entrenador-ui-product-finish.css', './entrenador-mobile-topbar.css', './entrenador-identidad-vibrante.css', './entrenador-direccion-arte-premium.css', './entrenador-vigorlook-unificado.css', './entrenador-gymdash-figma-2026.css', './entrenador-gymdash-layout-final.css', './entrenador-gymdash-fidelidad-final.css', './entrenador-gymdash-captura-exacta.css', './entrenador-gymdash-usuarios-cards.css', './entrenador-gymdash-menu-botones.css', './entrenador-gymdash-menu-colapsable.css', './entrenador-menu-orden-final.css', './entrenador-rutinas-dashboard-final.css', './entrenador-ejercicio-modal.css', './entrenador-rutina-modal.css', './entrenador-estudiantes-tabla-final.css', './entrenador-topbar-sin-raya.css', './entrenador-menu-tamano-fidelidad.css', './entrenador-mobile-responsive-final-2026.css']
 })
 export class EntrenadorPanelComponent implements OnInit {
   menuContraido = false;
+  private vistaMovilEntrenador = false;
   alternarMenu(): void { this.menuContraido = !this.menuContraido; }
+
+  @HostListener('window:resize')
+  adaptarMenuEntrenador():void {
+    const movil=typeof window!=='undefined' && window.innerWidth<=900;
+    if(movil===this.vistaMovilEntrenador)return;
+    this.vistaMovilEntrenador=movil;
+    this.menuContraido=movil;
+  }
+
+  @HostListener('document:keydown.escape')
+  cerrarMenuEntrenadorConEscape():void {
+    if(this.vistaMovilEntrenador) this.menuContraido=true;
+    this.gdMenuCuentaAbierto=false;
+  }
   seccion: 'resumen' | 'clientes' | 'ejercicios' | 'rutinas' | 'estadisticas' | 'notificaciones' | 'configuracion' | 'clases' | 'reservas' = 'resumen';
   /**
    * Ayuda breve por tarea: orienta sin cambiar los datos ni la navegación.
@@ -121,7 +136,7 @@ export class EntrenadorPanelComponent implements OnInit {
 
   constructor(private api: GymApiService, private auth: AuthService, private router: Router) {}
 
-  ngOnInit(): void { this.cargar(); }
+  ngOnInit(): void { this.vistaMovilEntrenador=typeof window!=='undefined' && window.innerWidth<=900; this.menuContraido=this.vistaMovilEntrenador; this.cargar(); }
 
   private nuevaRutina() {
     return {
@@ -776,6 +791,7 @@ export class EntrenadorPanelComponent implements OnInit {
     this.filtroEstadoRutinas=estado;
   }
   cambiar(seccion: 'resumen' | 'clientes' | 'ejercicios' | 'rutinas' | 'estadisticas' | 'notificaciones' | 'configuracion' | 'clases' | 'reservas'): void {
+    if(this.vistaMovilEntrenador)this.menuContraido=true;
     this.seccion = seccion;
     this.confirmacion = null;
     if (seccion === 'reservas') this.filtroClaseId = 0;
