@@ -552,3 +552,215 @@
   .member-page .mg-pay-demo-paper {padding:16px 12px}
   .member-page .mg-pay-demo-item {font-size:12px}
 }
+
+/* BOLETA PERU AUTENTICA - UI: diseño para datos tributarios del servidor.
+   Nunca concede validez fiscal a una simple constancia interna de pago. */
+.member-page .mg-pay-reference-empty {
+  padding:28px 18px!important;
+  text-align:center!important;
+  color:#c9d4df!important;
+  font-size:14px!important;
+  line-height:1.6!important;
+  background:#222b33!important;
+}
+.member-page.wix-reference-interior .mg-checkout-receipt.mg-cpe-peru {
+  max-width:820px!important;
+  margin:0 auto!important;
+  border:1px solid #3e4c57!important;
+  border-radius:6px!important;
+  background:#1b252e!important;
+  box-shadow:0 17px 40px rgba(0,0,0,.25)!important;
+}
+.member-page.wix-reference-interior .mg-checkout-receipt.mg-cpe-peru>header {
+  padding:4px 0 19px!important;
+  border-bottom:1px solid rgba(223,233,242,.13)!important;
+  margin-bottom:22px!important;
+}
+.member-page.wix-reference-interior .mg-checkout-receipt.mg-cpe-peru>header span {
+  color:#ff8196!important;
+  font-size:11px!important;
+  letter-spacing:.1em!important;
+  font-weight:900!important;
+}
+.member-page.wix-reference-interior .mg-checkout-receipt.mg-cpe-peru>header h3 {
+  font-size:clamp(20px,3vw,26px)!important;
+  line-height:1.25!important;
+  font-weight:850!important;
+  color:#fff!important;
+}
+.member-page.wix-reference-interior .mg-checkout-receipt.mg-cpe-peru
+  .mg-checkout-receipt-paper.mg-boleta-pe {
+  width:100%!important;
+  max-width:600px!important;
+  margin:0 auto!important;
+  padding:clamp(20px,4vw,37px)!important;
+  background:#fff!important;
+  border:1px solid #d0d5da!important;
+  border-radius:3px!important;
+  box-shadow:0 11px 30px rgba(0,0,0,.24)!important;
+  color:#17202a!important;
+  font-family:Arial,Helvetica,sans-serif!important;
+  font-size:13px!important;
+}
+.member-page .mg-boleta-pe .mg-boleta-pe-heading {
+  padding-bottom:19px!important;
+  margin-bottom:12px!important;
+  border-bottom:2px solid #1b2731!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:5px!important;
+}
+.member-page .mg-boleta-pe .mg-boleta-pe-heading>strong:first-child {
+  font-size:21px!important;
+  font-weight:900!important;
+  line-height:1.25!important;
+  color:#16232e!important;
+  text-align:center!important;
+}
+.member-page .mg-boleta-pe .mg-boleta-pe-heading>b {
+  margin:13px 0 0!important;
+  font-size:15px!important;
+  font-weight:900!important;
+  color:#17252f!important;
+  letter-spacing:.02em!important;
+  text-align:center!important;
+}
+.member-page .mg-boleta-pe .mg-boleta-pe-heading>strong:last-child {
+  font-family:monospace!important;
+  font-size:20px!important;
+  letter-spacing:.055em!important;
+  color:#17252e!important;
+}
+.member-page .mg-boleta-pe .mg-boleta-pe-status,
+.member-page .mg-boleta-pe .mg-boleta-pe-warning {
+  padding:12px 14px!important;
+  margin:12px 0 17px!important;
+  border-radius:2px!important;
+  font-size:12px!important;
+  line-height:1.5!important;
+}
+.member-page .mg-boleta-pe .mg-boleta-pe-status {
+  border:1px solid #b9c6d0!important;
+  background:#f0f4f7!important;
+  color:#263f52!important;
+}
+.member-page .mg-boleta-pe .mg-boleta-pe-warning {
+  border:1px solid #e2cba7!important;
+  background:#fff7ea!important;
+  color:#674721!important;
+}
+.member-page .mg-boleta-pe .mg-receipt-row {
+  display:flex!important;
+  align-items:start!important;
+  justify-content:space-between!important;
+  gap:16px!important;
+  padding:10px 0!important;
+  border-bottom:1px dashed #ccd3d8!important;
+  color:#333e49!important;
+  font-size:12px!important;
+  line-height:1.5!important;
+}
+.member-page .mg-boleta-pe .mg-receipt-row b {
+  flex:1!important;
+  min-width:0!important;
+  text-align:right!important;
+  font-size:13px!important;
+  font-weight:800!important;
+  color:#16222d!important;
+  overflow-wrap:anywhere!important;
+}
+.member-page .mg-boleta-pe .mg-receipt-row.mg-receipt-total {
+  font-size:16px!important;
+  padding:15px 0!important;
+  border-top:2px solid #22303b!important;
+  border-bottom:2px solid #22303b!important;
+  margin:9px 0!important;
+  font-weight:900!important;
+}
+.member-page .mg-boleta-pe .mg-receipt-total b {font-size:20px!important;}
+.member-page .mg-boleta-pe-items {margin:18px 0 11px!important;}
+.member-page .mg-boleta-pe-items-head,
+.member-page .mg-boleta-pe-items-line {
+  display:grid!important;
+  grid-template-columns:48px minmax(0,1fr) 111px!important;
+  gap:10px!important;
+  align-items:center!important;
+}
+.member-page .mg-boleta-pe-items-head {
+  padding:10px 5px!important;
+  border-top:1px solid #1b2933!important;
+  border-bottom:1px solid #1b2933!important;
+  text-transform:uppercase!important;
+  font-size:11px!important;
+  font-weight:900!important;
+}
+.member-page .mg-boleta-pe-items-line {
+  padding:15px 5px!important;
+  border-bottom:1px dashed #bec9d0!important;
+  font-size:13px!important;
+  color:#26333d!important;
+}
+.member-page .mg-boleta-pe-items-head>*:last-child,
+.member-page .mg-boleta-pe-items-line>*:last-child{text-align:right!important;}
+.member-page .mg-boleta-pe-items-line b {font-size:13px!important;color:#192733!important;}
+.member-page .mg-boleta-pe-verify {
+  margin:15px 0 0!important;
+  padding:13px!important;
+  border-top:1px solid #d6dfe4!important;
+  text-align:center!important;
+}
+.member-page .mg-boleta-pe-verify small {
+  display:block!important;
+  color:#4f616e!important;
+  font-size:11px!important;
+  overflow-wrap:anywhere!important;
+}
+.member-page .mg-boleta-pe-verify a {
+  display:inline-block!important;
+  margin-top:9px!important;
+  color:#1d5070!important;
+  font-size:12px!important;
+  font-weight:800!important;
+  text-decoration:underline!important;
+}
+.member-page .mg-boleta-pe .mg-boleta-pe-footer {
+  display:block!important;
+  padding-top:12px!important;
+  margin:13px 0 0!important;
+  text-align:center!important;
+  font-size:11px!important;
+  line-height:1.5!important;
+  color:#566675!important;
+}
+.member-page.wix-reference-interior .mg-cpe-peru .mg-checkout-result-actions {
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:12px!important;
+  margin-top:20px!important;
+}
+.member-page.wix-reference-interior .mg-cpe-peru .mg-checkout-result-actions button {
+  flex:0 1 auto!important;
+  min-height:46px!important;
+  padding:12px 18px!important;
+  border-radius:4px!important;
+  font-weight:800!important;
+}
+@media(max-width:650px) {
+  .member-page.wix-reference-interior .mg-checkout-receipt.mg-cpe-peru {padding:16px!important;}
+  .member-page.wix-reference-interior .mg-checkout-receipt.mg-cpe-peru
+    .mg-checkout-receipt-paper.mg-boleta-pe {padding:19px 15px!important;}
+  .member-page .mg-boleta-pe-items-head,
+  .member-page .mg-boleta-pe-items-line {
+    grid-template-columns:34px minmax(0,1fr) 86px!important;
+    gap:7px!important;
+  }
+  .member-page.wix-reference-interior .mg-cpe-peru .mg-checkout-result-actions {
+    display:flex!important;flex-direction:column!important;
+  }
+  .member-page.wix-reference-interior .mg-cpe-peru .mg-checkout-result-actions button {
+    width:100%!important;flex:0 0 auto!important;
+  }
+}
