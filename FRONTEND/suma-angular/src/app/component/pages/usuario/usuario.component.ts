@@ -21,7 +21,7 @@ import {
   selector: 'app-usuario',
   standalone: true,
   imports: [CommonModule, FormsModule, ClienteExperienciaComponent, ClienteHerramientasComponent, PedidosClienteComponent],
-  styleUrls: ['../mallqui-member.css', '../ui-readable.css', './usuario-productos.css', './usuario-clases.css', './usuario-perfil.css', './usuario-ux-claro.css', './usuario-ux-final.css', './usuario-ux-compacto.css', './usuario-rojo-ux.css', './usuario-paleta-carbon.css', './usuario-entrenamiento-profesional.css', './usuario-experiencia-final.css', './usuario-rutinas-claro.css', './usuario-interiores-premium.css', './usuario-wix-refinado.css', './usuario-wix-flujos.css', './usuario-entrenar-rutinas-clases.css', './usuario-wix-cuenta-avisos.css', './usuario-wix-flujo-premium.css', './usuario-wix-bienestar-rediseno.css', './usuario-mobile-topbar.css', './usuario-identidad-vibrante.css', './usuario-direccion-arte-premium.css', './usuario-inicio-referencia-funcional.css', './usuario-rutina-referencia-final.css', './usuario-pagos-referencia.css'],
+  styleUrls: ['../mallqui-member.css', '../ui-readable.css', './usuario-productos.css', './usuario-clases.css', './usuario-perfil.css', './usuario-ux-claro.css', './usuario-ux-final.css', './usuario-ux-compacto.css', './usuario-rojo-ux.css', './usuario-paleta-carbon.css', './usuario-entrenamiento-profesional.css', './usuario-experiencia-final.css', './usuario-rutinas-claro.css', './usuario-interiores-premium.css', './usuario-wix-refinado.css', './usuario-wix-flujos.css', './usuario-entrenar-rutinas-clases.css', './usuario-wix-cuenta-avisos.css', './usuario-wix-flujo-premium.css', './usuario-wix-bienestar-rediseno.css', './usuario-mobile-topbar.css', './usuario-identidad-vibrante.css', './usuario-direccion-arte-premium.css', './usuario-inicio-referencia-funcional.css', './usuario-rutina-referencia-final.css', './usuario-pagos-referencia.css', './usuario-productos-fotos-premium.css'],
   encapsulation: ViewEncapsulation.None,
   template: `
     <div class="member-page" [class.mg-overview-reference]="moduloActivo==='inicio'" [class.mg-routine-reference]="moduloActivo==='rutinas'" [class.wix-reference-interior]="['productos','pagos','soporte','calendario'].includes(moduloActivo)" [class.mg-six-help]="moduloActivo==='soporte'" [class.mg-six-notices]="moduloActivo==='avisos'" [class.mg-six-profile]="moduloActivo==='perfil'" [class.mg-black-interiors]="moduloActivo!=='inicio'" data-ui-version="plomo-mallqui-20261202-r2">
@@ -760,7 +760,8 @@ import {
               <div class="mallqui-products-home-grid" *ngIf="productosDisponibles.length && productosInicioVisibles.length; else sinProductosInicio">
                 <article *ngFor="let p of productosInicioVisibles" class="mallqui-product-purchase-card">
                   <div class="mallqui-product-home-media" [class.has-photo]="!!p.foto">
-                    <img *ngIf="p.foto" [src]="p.foto" [alt]="p.nombre_producto" loading="lazy" decoding="async" (error)="imagenProductoError(p)">
+                    <img *ngIf="p.foto" class="mallqui-product-photo-ambient" [src]="p.foto" alt="" aria-hidden="true" loading="lazy" decoding="async">
+                    <img *ngIf="p.foto" class="mallqui-product-photo-hero" [src]="p.foto" [alt]="p.nombre_producto" loading="lazy" decoding="async" (error)="imagenProductoError(p)">
                     <img *ngIf="!p.foto" class="mallqui-product-home-fallback" src="assets/mallqui/producto-sin-imagen.svg" [alt]="'Imagen no disponible para '+(p.nombre_producto || 'producto')">
                   </div>
                   <div class="mallqui-product-home-copy">
