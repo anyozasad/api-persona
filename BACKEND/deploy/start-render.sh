@@ -51,6 +51,11 @@ if [ -n "${DB_HOST:-}" ] && [ -n "${DB_USERNAME:-}" ] && [ -n "${DB_PASSWORD:-}"
     php artisan db:seed --class=Database\\Seeders\\CatalogoMarcasVerificadasSeeder --force --no-interaction \
         || echo "[Mallqui Gym] No se pudo completar el catalogo de marcas verificadas." >&2
 
+    # Registro fiscal opcional: solo guarda CPE emitidos realmente por SUNAT/PSE.
+    # No inventa series ni emite boletas desde la base de datos.
+    php artisan migrate --path=database/migrations/2026_12_13_220000_create_comprobantes_electronicos_table.php --force --no-interaction \
+        || echo "[Mallqui Gym] No se pudo habilitar el registro de CPE; las constancias internas siguen funcionando." >&2
+
     # Procesador de avisos programados mientras la instancia esté activa.
     php artisan schedule:work > storage/logs/notificaciones-scheduler.log 2>&1 &
 fi
