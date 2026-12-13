@@ -761,21 +761,28 @@ import {
                 <article *ngFor="let p of productosInicioVisibles" class="mallqui-product-purchase-card">
                   <div class="mallqui-product-home-media" [class.has-photo]="!!p.foto || !!imagenProductoIA(p)" [class.mg-ai-photo]="!!imagenProductoIA(p)">
                     <img class="mallqui-product-photo-hero" style="position:absolute!important; inset:0!important; display:block!important; width:100%!important; height:100%!important; min-width:0!important; min-height:0!important; max-width:100%!important; max-height:100%!important; box-sizing:border-box!important; padding:18px!important; margin:0!important; object-fit:contain!important; object-position:center center!important; transform:none!important; filter:none!important; box-shadow:none!important; background:transparent!important;" [src]="fotoCompletaProducto(p)" [alt]="p.nombre_producto || 'Producto del gimnasio'" loading="lazy" decoding="async" (error)="imagenProductoPresentacionError($event,p)">
-                    <small *ngIf="imagenProductoIA(p)" class="mallqui-product-ai-note">Imagen ilustrativa</small>
+                    <small *ngIf="imagenProductoIA(p) || esProductoPorConfirmar(p)" class="mallqui-product-ai-note">Imagen ilustrativa</small>
                   </div>
                   <div class="mallqui-product-home-copy">
                     <span>{{nombreCategoriaProductoInicio(p)}}</span>
                     <h4>{{p.nombre_producto}}</h4>
                     <p class="mg-product-purpose"><strong>¿Para qué sirve?</strong> {{paraQueSirveProducto(p)}}</p>
                     <div>
-                      <b>S/ {{p.precio_venta | number:'1.2-2'}}</b>
-                      <small>{{p.stock>0 ? (p.stock+' '+(p.unidad_medida || 'unidad')+(p.stock===1 ? '' : 'es')+' disponibles') : 'Temporalmente agotado'}}</small>
+                      <b>{{p.precio_venta>0 ? ('S/ '+(p.precio_venta | number:'1.2-2')) : 'Precio por confirmar'}}</b>
+                      <small>{{esProductoPorConfirmar(p) ? 'Disponibilidad por confirmar' : (p.stock>0 ? (p.stock+' '+(p.unidad_medida || 'unidad')+(p.stock===1 ? '' : 'es')+' disponibles') : 'Temporalmente agotado')}}</small>
                     </div>
                   </div>
-                  <span class="mallqui-product-home-status" [class.sin-stock]="p.stock<=0">{{p.stock>0 ? 'DISPONIBLE' : 'AGOTADO'}}</span>
-                   <button type="button" class="mallqui-product-order-button" [disabled]="p.stock<=0 || p.precio_venta<=0 || pedidoProcesando" (click)="abrirPedidoProducto(p)">
-                     {{p.stock>0 && p.precio_venta>0 ? 'Ver detalles y elegir cantidad' : 'Agotado'}} <span>→</span>
-                   </button>
+                  <span class="mallqui-product-home-status" [class.sin-stock]="p.stock<=0 || p.precio_venta<=0">
+                    {{esProductoPorConfirmar(p) ? 'PRÓXIMAMENTE' : (p.stock>0 && p.precio_venta>0 ? 'DISPONIBLE' : 'AGOTADO')}}
+                  </span>
+                  <button *ngIf="esProductoPorConfirmar(p)" type="button" class="mallqui-product-order-button mg-product-coming-soon"
+                    (click)="abrirModulo('soporte')" title="Consultar disponibilidad de este artículo al personal">
+                    Consultar disponibilidad <span>→</span>
+                  </button>
+                  <button *ngIf="!esProductoPorConfirmar(p)" type="button" class="mallqui-product-order-button"
+                    [disabled]="p.stock<=0 || p.precio_venta<=0 || pedidoProcesando" (click)="abrirPedidoProducto(p)">
+                    {{p.stock>0 && p.precio_venta>0 ? 'Ver detalles y elegir cantidad' : 'Agotado'}} <span>→</span>
+                  </button>
                 </article>
               </div>
 
@@ -3982,6 +3989,13 @@ export class UsuarioComponent implements OnInit, OnDestroy {
         this.pedidoError=this.errorApi(e);
       }
     });
+  }
+
+  // Nuevas fichas de catálogo sin disponibilidad ni precio confirmado.
+  // Cuando el administrador registre precio y stock, pasan a venta normal.
+  esProductoPorConfirmar(p:any):boolean {
+    return /^MG-N30-/.test(String(p?.codigo_producto||''))
+      && !(Number(p?.precio_venta)>0 && Number(p?.stock)>0);
   }
 
   nombreCategoriaProductoInicio(p:any): string {
