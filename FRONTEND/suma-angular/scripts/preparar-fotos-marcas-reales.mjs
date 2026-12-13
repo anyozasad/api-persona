@@ -14,8 +14,8 @@ const media = [
   "9eb74e_9b1e11cc6bbb4d7cac2c52e54bd95f50~mv2.jpeg",
   "9eb74e_e12034d5332a48729998de5240eb87f6~mv2.jpg",
   "9eb74e_044ca170663847748b06c6b9575496bf~mv2.jpg",
-  "9eb74e_c5bb256d9d6649d8be30c6efae73247a~mv2.jpg",
-  "9eb74e_abe5d622592b4913839fe919551031b6~mv2.jpg",
+  "9eb74e_4d84d6b746ea4c55b92444f784f6e510~mv2.jpg",
+  "9eb74e_74d742ab94124cd382bb25041ad0a35b~mv2.jpg",
   "9eb74e_29421b239bb04af9a6d6ec296998ed2d~mv2.jpg",
   "9eb74e_1fd17a1b95d94fbe99fa2abcd45cd867~mv2.jpg",
   "9eb74e_8e415f3f40914d5ea66aca02df4dd7f5~mv2.jpg",
@@ -34,8 +34,8 @@ const media = [
   "9eb74e_dd1a89b980cb412580b4178a01cd71e7~mv2.jpg",
   "9eb74e_01a30ba8325048d9999df7dce604500a~mv2.jpg",
   "9eb74e_d4511ca1f0234ba69f668c178da4c237~mv2.jpg",
-  "9eb74e_fc5d65fb72c64df1963e56aee9c3b93e~mv2.webp",
-  "9eb74e_f9219a4f89a94212968da38658e12511~mv2.jpg",
+  "9eb74e_b07daef5c2b54b23ad1a08549a3f26b9~mv2.png",
+  "9eb74e_f2b9c812568643ee8fca9603f8cde64e~mv2.png",
   "9eb74e_ca1ec1d979ed4a929eb6699b4d78a98c~mv2.png",
   "9eb74e_bf53a0113b6d434281105ed280ff9df0~mv2.jpg"
 ];
