@@ -4181,7 +4181,11 @@ export class UsuarioComponent implements OnInit, OnDestroy {
           if(visitado[y*ancho+x])interiorQuitado++;
         }
       }
-      const protegerEnvaseBlanco=filasValidas>alto*.25
+      const nombreParaRecorte=String(p?.nombre_producto||'').toLowerCase();
+      // Solo las bolsas claras necesitan conservar el blanco del envase.
+      // En guantes y correas el espacio entre piezas debe ser transparente.
+      const protegerEnvaseBlanco=/vegan protein blend|myprotein|bolsa de proteina/.test(nombreParaRecorte)
+        && filasValidas>alto*.25
         && interiorTotal>0 && interiorQuitado/interiorTotal>.17;
 
       if(protegerEnvaseBlanco){
@@ -4216,8 +4220,106 @@ export class UsuarioComponent implements OnInit, OnDestroy {
           if(visitado[i])d[i*4+3]=0;
         }
       }
+      // Los espacios grandes blancos de guantes, agarres y correas
+      // deben mostrar el fondo, sin borrar logos blancos pequeños.
+      if(/guantes|gloves|correas|straps|wristwrap/i.test(nombreParaRecorte)){
+        const revisado=new Uint8Array(total);
+        const colaHuecos=new Int32Array(total);
+        for(let i=0;i<total;i++){
+          const k=i*4;
+          if(revisado[i] || d[k+3]<10 || d[k]<226 || d[k+1]<226 || d[k+2]<226)continue;
+          let inicio=0,finHueco=0;
+          revisado[i]=1;colaHuecos[finHueco++]=i;
+          let tocaBorde=false;
+          while(inicio<finHueco){
+            const pos=colaHuecos[inicio++],x=pos%ancho,y=Math.floor(pos/ancho);
+            if(x===0 || x===ancho-1 || y===0 || y===alto-1)tocaBorde=true;
+            const vecinos=[x>0?pos-1:-1,x<ancho-1?pos+1:-1,y>0?pos-ancho:-1,y<alto-1?pos+ancho:-1];
+            for(const v of vecinos){
+              if(v<0 || revisado[v])continue;
+              const kk=v*4;
+              if(d[kk+3]>10 && Math.min(d[kk],d[kk+1],d[kk+2])>225){
+                revisado[v]=1;colaHuecos[finHueco++]=v;
+              }
+            }
+          }
+          if(!tocaBorde && finHueco>total*.009){
+            for(let j=0;j<finHueco;j++)d[colaHuecos[j]*4+3]=0;
+          }
+        }
+      }
       ctx.putImageData(pixeles,0,0);
-      const resultado=canvas.toDataURL('image/png');
+
+      // Montaje de estudio a partir de la foto original recortada.
+      // Sin imágenes inventadas ni cambios en las etiquetas del fabricante.
+      let xMin=ancho,yMin=alto,xMax=-1,yMax=-1;
+      for(let y=0;y<alto;y++){
+        for(let x=0;x<ancho;x++){
+          if(d[(y*ancho+x)*4+3]>52){
+            if(x<xMin)xMin=x;if(x>xMax)xMax=x;
+            if(y<yMin)yMin=y;if(y>yMax)yMax=y;
+          }
+        }
+      }
+      if(xMax<=xMin || yMax<=yMin)return;
+      const fotoW=xMax-xMin+1,fotoH=yMax-yMin+1;
+      const escenario=document.createElement('canvas');
+      escenario.width=560;escenario.height=690;
+      const ec=escenario.getContext('2d');
+      if(!ec)return;
+
+      // Pared de estudio grafito, luz suave y superficie oscura reflectante.
+      const pared=ec.createRadialGradient(280,255,20,280,275,470);
+      pared.addColorStop(0,'#45484d');
+      pared.addColorStop(.48,'#2c3037');
+      pared.addColorStop(1,'#141a20');
+      ec.fillStyle=pared;ec.fillRect(0,0,560,690);
+      const piso=ec.createLinearGradient(0,523,0,690);
+      piso.addColorStop(0,'#25292f');
+      piso.addColorStop(.65,'#1a2026');
+      piso.addColorStop(1,'#13191f');
+      ec.fillStyle=piso;ec.fillRect(0,523,560,167);
+      ec.fillStyle='rgba(255,255,255,.055)';
+      ec.fillRect(0,523,560,1);
+
+      const factor=Math.min(405/fotoW,440/fotoH);
+      const anchoFoto=Math.round(fotoW*factor);
+      const altoFoto=Math.round(fotoH*factor);
+      const fotoX=Math.round((560-anchoFoto)/2);
+      const fotoY=519-altoFoto;
+
+      // Sombra realista de apoyo sin tapar la parte inferior del producto.
+      ec.save();
+      ec.translate(280,526);
+      ec.scale(1,.16);
+      const sombra=ec.createRadialGradient(0,0,6,0,0,Math.max(150,anchoFoto*.6));
+      sombra.addColorStop(0,'rgba(0,0,0,.58)');
+      sombra.addColorStop(1,'rgba(0,0,0,0)');
+      ec.fillStyle=sombra;
+      ec.beginPath();ec.arc(0,0,Math.max(150,anchoFoto*.6),0,Math.PI*2);ec.fill();
+      ec.restore();
+
+      // Reflejo discreto del MISMO producto fotografiado.
+      ec.save();
+      ec.translate(0,1038);
+      ec.scale(1,-1);
+      ec.globalAlpha=.16;
+      ec.filter='blur(3px)';
+      ec.drawImage(canvas,xMin,yMin,fotoW,fotoH,fotoX,fotoY,anchoFoto,altoFoto);
+      ec.restore();
+      const difuminar=ec.createLinearGradient(0,530,0,690);
+      difuminar.addColorStop(0,'rgba(17,23,29,.03)');
+      difuminar.addColorStop(.5,'rgba(17,23,29,.6)');
+      difuminar.addColorStop(1,'rgba(17,23,29,1)');
+      ec.fillStyle=difuminar;ec.fillRect(0,530,560,160);
+
+      ec.save();
+      ec.shadowColor='rgba(215,226,239,.18)';
+      ec.shadowBlur=14;
+      ec.drawImage(canvas,xMin,yMin,fotoW,fotoH,fotoX,fotoY,anchoFoto,altoFoto);
+      ec.restore();
+
+      const resultado=escenario.toDataURL('image/webp',.90);
       this.fotosMarcaSinFondo.set(origen,resultado);
       img.dataset['mallquiEstudioListo']='1';
       img.src=resultado;
