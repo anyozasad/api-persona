@@ -192,8 +192,10 @@
 }
 .member-page .mg-cart-item-image .mg-product-ai-sprite--cart {
   display:block!important;
-  width:100%!important;
+  width:auto!important;
   height:100%!important;
   aspect-ratio:2/2.5!important;
-  min-height:68px!important;
+  max-width:100%!important;
+  min-height:58px!important;
+  margin:0 auto!important;
 }
