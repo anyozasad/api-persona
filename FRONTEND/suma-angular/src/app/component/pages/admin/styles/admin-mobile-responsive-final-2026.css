@@ -1,0 +1,159 @@
+/* Mallqui Gym · ADMIN responsive 2026.
+   Solo móvil/tablet; no altera la versión de escritorio ni los módulos. */
+@media (max-width:900px){
+  #mallqui-gymdash-reference#mallqui-gymdash-reference {
+    display:block!important;
+    position:relative!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    min-height:100dvh!important;
+    margin:0!important;
+    overflow-x:clip!important;
+    box-sizing:border-box!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference>header.mg-current-topbar {
+    display:flex!important;
+    flex-flow:row nowrap!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    gap:8px!important;
+    position:sticky!important;
+    top:0!important;left:0!important;right:0!important;
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    height:auto!important;min-height:62px!important;
+    margin:0!important;padding:8px 12px!important;
+    grid-column:1!important;grid-row:auto!important;
+    transform:none!important;
+    box-sizing:border-box!important;
+    z-index:1000!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference>header.mg-current-topbar .mg-mantis-identity {
+    display:flex!important;align-items:center!important;gap:8px!important;
+    min-width:0!important;flex:1 1 auto!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference>header.mg-current-topbar .mg-top-greeting {
+    min-width:0!important;max-width:100%!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference>header.mg-current-topbar .mg-top-greeting h1 {
+    font-size:clamp(15px,4.1vw,21px)!important;
+    white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+    max-width:100%!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference>header.mg-current-topbar .mg-mantis-nav-toggle {
+    display:inline-grid!important;place-items:center!important;
+    min-width:42px!important;width:42px!important;height:42px!important;
+    flex:0 0 42px!important;
+    visibility:visible!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference>header.mg-current-topbar .mg-mantis-search-wrap {
+    display:none!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference>header.mg-current-topbar .mg-mantis-top-actions {
+    flex:0 0 auto!important;min-width:0!important;gap:3px!important;
+    margin:0!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference>header.mg-current-topbar .gd-profile-fullname {
+    display:none!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference>aside.mg-current-sidebar {
+    display:flex!important;flex-direction:column!important;
+    position:fixed!important;top:0!important;left:0!important;bottom:0!important;
+    right:auto!important;
+    width:min(310px,86vw)!important;max-width:86vw!important;min-width:0!important;
+    height:100dvh!important;max-height:100dvh!important;
+    margin:0!important;padding:0!important;
+    grid-column:auto!important;grid-row:auto!important;
+    box-sizing:border-box!important;
+    overflow-y:auto!important;overscroll-behavior:contain!important;
+    -webkit-overflow-scrolling:touch;
+    transform:translateX(-105%)!important;
+    visibility:hidden!important;pointer-events:none!important;
+    z-index:10002!important;
+    transition:transform .2s ease,visibility .2s ease!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference:not(.admin-sidebar-collapsed)>aside.mg-current-sidebar {
+    transform:translateX(0)!important;
+    visibility:visible!important;pointer-events:auto!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference>aside.mg-current-sidebar .gd-sidebar-close {
+    display:grid!important;place-items:center!important;
+    min-width:44px!important;width:44px!important;height:44px!important;
+    flex:0 0 44px!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference .mg-mobile-navigation-backdrop {
+    display:block!important;position:fixed!important;
+    inset:0!important;width:100vw!important;height:100dvh!important;
+    margin:0!important;padding:0!important;
+    background:rgba(8,13,23,.65)!important;border:0!important;
+    z-index:10001!important;cursor:pointer!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference>main.mg-current-content {
+    display:block!important;position:relative!important;
+    grid-column:1!important;grid-row:auto!important;
+    flex:none!important;
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    height:auto!important;min-height:0!important;
+    margin:0!important;padding:0!important;
+    left:auto!important;right:auto!important;
+    transform:none!important;
+    box-sizing:border-box!important;overflow-x:clip!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference>main.mg-current-content .mg-current-workspace {
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    margin:0!important;padding:14px 12px 88px!important;
+    box-sizing:border-box!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference .mg-dashboard,
+  #mallqui-gymdash-reference#mallqui-gymdash-reference .mg-efsrt-dashboard,
+  #mallqui-gymdash-reference#mallqui-gymdash-reference .mg-efsrt-hero,
+  #mallqui-gymdash-reference#mallqui-gymdash-reference .mg-efsrt-grid,
+  #mallqui-gymdash-reference#mallqui-gymdash-reference .gd-live-feed,
+  #mallqui-gymdash-reference#mallqui-gymdash-reference .gd-feed-card {
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    box-sizing:border-box!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference .mg-dashboard .mg-efsrt-kpis {
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:12px!important;width:100%!important;min-width:0!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference .mg-dashboard .mg-efsrt-kpis>article {
+    min-width:0!important;width:100%!important;
+    max-width:100%!important;box-sizing:border-box!important;
+    overflow-wrap:anywhere!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference .mg-dashboard .gd-live-feed,
+  #mallqui-gymdash-reference#mallqui-gymdash-reference .mg-dashboard .mg-efsrt-grid {
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference :is(
+      .efsrt-table-wrap,.admin-table-wrap,.mg-reservas-lista,.gd-membership-table-scroll,
+      .gu-table-wrap,.mg-table-wrapper,.table-responsive) {
+    max-width:100%!important;min-width:0!important;
+    overflow-x:auto!important;-webkit-overflow-scrolling:touch;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference
+    :is(.mg-role-task-guide,.mg-module-shell-head,.mg-focus-taskbar) {
+    max-width:100%!important;min-width:0!important;
+    box-sizing:border-box!important;overflow-wrap:anywhere!important;
+  }
+}
+@media(max-width:600px){
+  #mallqui-gymdash-reference#mallqui-gymdash-reference .mg-dashboard .mg-efsrt-kpis {
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference .mg-dashboard .mg-efsrt-kpis>article {
+    min-height:116px!important;height:auto!important;
+    padding:15px!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference .mg-dashboard .gd-live-feed {
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  #mallqui-gymdash-reference#mallqui-gymdash-reference>aside.mg-current-sidebar {
+    transition:none!important;
+  }
+}
