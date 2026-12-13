@@ -361,8 +361,15 @@ import {
                   </div>
                   <div *ngIf="!pedidoConfirmado; else pedidoEnviado" class="mallqui-order-details">
                     <div class="mallqui-order-product">
-                      <img class="mg-product-detail-photo" [src]="fotoCompletaProducto(pedidoProducto)" [alt]="pedidoProducto.nombre_producto" decoding="async" (error)="imagenProductoPresentacionError($event,pedidoProducto)">
-                      <div><b>{{pedidoProducto.nombre_producto}}</b><small *ngIf="imagenProductoIA(pedidoProducto)">Presentación del producto; su fotografía real está conservada.</small><small>Stock: {{pedidoProducto.stock}} unidades · Máximo por pedido: {{cantidadMaximaPedido}}</small><strong>S/ {{pedidoProducto.precio_venta | number:'1.2-2'}} por unidad</strong></div>
+                      <div class="mg-order-detail-image-wrap">
+                        <img class="mg-product-detail-photo" [src]="fotoCompletaProducto(pedidoProducto)" [alt]="pedidoProducto.nombre_producto" decoding="async" (error)="imagenProductoPresentacionError($event,pedidoProducto)">
+                      </div>
+                      <div class="mg-order-product-info">
+                        <b>{{pedidoProducto.nombre_producto}}</b>
+                        <small>Stock disponible: {{pedidoProducto.stock}} unidades</small>
+                        <small>Máximo por pedido: {{cantidadMaximaPedido}} unidades</small>
+                        <strong>S/ {{pedidoProducto.precio_venta | number:'1.2-2'}} por unidad</strong>
+                      </div>
                     </div>
                     <section class="mg-product-purpose-detail" aria-label="Información de uso del producto"><h4>¿Para qué sirve este producto?</h4><p>{{paraQueSirveProducto(pedidoProducto)}}</p><small *ngIf="esSuplementoProducto(pedidoProducto)">Información general. Revisa los ingredientes, las precauciones y el modo de uso en el envase original.</small></section>
                     <label for="mallqui-product-quantity">¿Cuántas unidades necesitas?</label>
