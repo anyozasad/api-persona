@@ -1,0 +1,112 @@
+/* Mallqui Gym · USUARIO. Ajuste de ancho para teléfono, sin cambiar Wix escritorio. */
+@media(max-width:900px){
+  app-usuario {
+    display:block!important;min-width:0!important;
+    width:100%!important;max-width:100%!important;
+    overflow-x:clip!important;
+    box-sizing:border-box!important;
+  }
+  .member-page.member-page {
+    position:relative!important;
+    display:block!important;
+    min-width:0!important;max-width:100%!important;width:100%!important;
+    margin:0!important;padding:0!important;
+    overflow-x:clip!important;
+    box-sizing:border-box!important;
+  }
+  .member-page.member-page .member-topbar.mallqui-apex-header,
+  .member-page.member-page .mallqui-apex-nav {
+    min-width:0!important;max-width:100%!important;
+    width:100%!important;box-sizing:border-box!important;
+  }
+  .member-page.member-page .member-main {
+    display:block!important;
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    margin:0!important;
+    box-sizing:border-box!important;
+    overflow-x:clip!important;
+  }
+  .member-page.member-page .member-main :is(
+      .mallqui-apex-home,.mallqui-apex-dashboard,.mallqui-apex-section,
+      .member-dashboard,.member-shop-page,.member-products-section,
+      .member-profile-content,.member-account-content,.member-routines-page,
+      .member-workspace,.member-content-section) {
+    min-width:0!important;max-width:100%!important;
+    box-sizing:border-box!important;
+  }
+  .member-page.member-page .mallqui-apex-nav {
+    min-width:0!important;
+  }
+  .member-page.member-page .mallqui-apex-brand {
+    min-width:0!important;max-width:100%!important;
+    flex-shrink:1!important;
+  }
+  .member-page.member-page .mallqui-apex-user {
+    min-width:0!important;
+    flex-shrink:0!important;
+  }
+  .member-page.member-page .member-mobile-menu-backdrop {
+    position:fixed!important;inset:0!important;
+    width:100vw!important;height:100dvh!important;
+    z-index:10000!important;overflow-y:auto!important;
+    box-sizing:border-box!important;
+  }
+  .member-page.member-page .member-mobile-menu-sheet {
+    width:min(340px,90vw)!important;max-width:90vw!important;
+    min-width:0!important;max-height:100dvh!important;
+    box-sizing:border-box!important;overflow-y:auto!important;
+  }
+  .member-page.member-page .member-mobile-bottom-nav {
+    position:fixed!important;
+    bottom:0!important;left:0!important;right:0!important;
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    margin:0!important;padding-bottom:env(safe-area-inset-bottom,0px)!important;
+    box-sizing:border-box!important;
+    z-index:1000!important;
+  }
+  .member-page.member-page :is(
+      .mallqui-products-home-grid,.mallqui-product-purchase-card,
+      .mallqui-product-home-media,.mallqui-product-home-copy) {
+    min-width:0!important;max-width:100%!important;
+    box-sizing:border-box!important;
+  }
+  .member-page.member-page :is(
+      .member-table-wrap,.member-table-scroll,.member-payments-table,
+      .member-history-wrap,.mg-table-responsive,.member-responsive-table) {
+    min-width:0!important;max-width:100%!important;
+    overflow-x:auto!important;-webkit-overflow-scrolling:touch;
+  }
+  .member-page.member-page :is(
+      .member-one-task-guide,.member-task-path,.mallqui-apex-grid,
+      .member-profile-summary,.member-routine-cards) {
+    min-width:0!important;max-width:100%!important;
+    box-sizing:border-box!important;
+  }
+}
+@media(max-width:600px){
+  .member-page.member-page .member-main {
+    padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))!important;
+  }
+  .member-page.member-page .mallqui-products-home-grid {
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:14px!important;
+  }
+  .member-page.member-page .mallqui-product-purchase-card {
+    width:100%!important;max-width:100%!important;
+  }
+  .member-page.member-page .mallqui-product-home-media {
+    height:260px!important;min-height:260px!important;
+  }
+  .member-page.member-page .mallqui-product-purchase-card img.mallqui-product-photo-hero {
+    width:100%!important;height:100%!important;
+    object-fit:contain!important;object-position:center!important;
+    transform:none!important;box-sizing:border-box!important;
+  }
+  .member-page.member-page .mallqui-apex-grid {
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  .member-page.member-page .member-mobile-bottom-nav button {
+    min-width:0!important;max-width:100%!important;
+    box-sizing:border-box!important;overflow-wrap:anywhere!important;
+  }
+}
