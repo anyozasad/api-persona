@@ -167,196 +167,86 @@
   }
 }
 
-/* Todos los artículos reales mantienen la foto y el mismo estudio
-   grafito de las primeras tarjetas. Sin filtros oscuros ni rectángulos blancos. */
-.member-page .member-shop-page .mallqui-product-purchase-card
-  .mallqui-product-home-media.mg-real-brand-photo {
-  background:radial-gradient(ellipse 72% 67% at 50% 42%,#3b4148 0%,#292f36 58%,#1a2229 100%)!important;
-  border:1px solid rgba(207,220,232,.16)!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 10px 25px rgba(0,0,0,.17)!important;
-}
-.member-page .member-shop-page .mallqui-product-purchase-card
-  .mallqui-product-home-media.mg-real-brand-photo img.mallqui-product-photo-hero {
-  mix-blend-mode:normal!important;
-  filter:none!important;
-  object-fit:contain!important;
-  object-position:center!important;
-  padding:12px!important;
-  image-rendering:auto!important;
-}
-.member-page .member-shop-page .mallqui-product-purchase-card:hover
-  .mallqui-product-home-media.mg-real-brand-photo img.mallqui-product-photo-hero {
-  filter:none!important;
-  transform:none!important;
-}
-.member-page .member-shop-page .mallqui-product-purchase-card
-  .mallqui-product-home-media.mg-real-brand-photo .mallqui-product-ai-note {
-  color:#fafafa!important;
-  background:rgba(17,22,31,.84)!important;
-  max-width:85%!important;
-  border-radius:3px!important;
-}
-.member-page .member-shop-page .mallqui-product-purchase-card .mallqui-product-home-media
-  img.mallqui-product-photo-hero {
-  object-fit:contain!important;
-  object-position:center!important;
-}
-
-/* UN SOLO FONDO DE ESTUDIO PARA TODAS LAS FOTOS REALES.
-   El envase llega con transparencia desde el componente; el fondo y
-   la luz se dibujan aquí, sin un segundo rectángulo dentro de la imagen. */
-.member-page .member-shop-page .mallqui-product-purchase-card
-  .mallqui-product-home-media.mg-real-brand-photo {
-  background:
-    radial-gradient(ellipse 73% 71% at 50% 36%,
-      #464b52 0%, #343941 39%, #262d34 71%, #171d24 100%)!important;
-}
-.member-page .member-shop-page .mallqui-product-purchase-card
-  .mallqui-product-home-media.mg-real-brand-photo::before {
-  content:""!important;
-  display:block!important;
-  position:absolute!important;
-  z-index:0!important;
-  left:0!important;right:0!important;
-  bottom:0!important;height:17%!important;
-  border-top:1px solid rgba(221,230,237,.075)!important;
-  background:linear-gradient(180deg,#2d343c 0%,#20272e 56%,#171d23 100%)!important;
-  pointer-events:none!important;
-}
-.member-page .member-shop-page .mallqui-product-purchase-card
-  .mallqui-product-home-media.mg-real-brand-photo::after {
-  content:""!important;
-  display:block!important;
-  position:absolute!important;
-  z-index:0!important;
-  left:18%!important;
-  width:64%!important;
-  bottom:10%!important;
-  height:9%!important;
-  border-radius:50%!important;
-  background:radial-gradient(ellipse at center,
-    rgba(0,0,0,.51) 0%,rgba(0,0,0,.22) 44%,transparent 78%)!important;
-  pointer-events:none!important;
-}
-.member-page .member-shop-page .mallqui-product-purchase-card
-  .mallqui-product-home-media.mg-real-brand-photo
-  img.mallqui-product-photo-hero {
-  position:relative!important;
-  z-index:2!important;
-  padding:7px!important;
-  mix-blend-mode:normal!important;
-  background:transparent!important;
-  object-fit:contain!important;
-  object-position:center!important;
-  filter:none!important;
-  transform:none!important;
-}
-
-/* MALLQUI GYM | Catálogo uniforme 2026-12-13
-   Referencia visual: fotografía de Level Pro Creatine.
-   Todas las filas comparten proporciones, márgenes y fondo profesional. */
+/* Catálogo fotográfico único. Referencia: Level Pro Creatine.
+   La foto de estudio es un retrato dentro de una tarjeta grafito,
+   no una fotografía pegada de borde a borde ni una doble decoración. */
 .member-page .member-shop-page .mallqui-products-home-grid {
   align-items:stretch!important;
 }
 .member-page .member-shop-page .mallqui-product-purchase-card {
   display:flex!important;
   flex-direction:column!important;
-  box-sizing:border-box!important;
   height:100%!important;
-}
-.member-page .member-shop-page .mallqui-product-purchase-card .mallqui-product-home-media {
-  flex:0 0 auto!important;
+  min-width:0!important;
   box-sizing:border-box!important;
+}
+.member-page .member-shop-page .mallqui-product-purchase-card .mallqui-product-home-media,
+.member-page .member-shop-page .mallqui-product-purchase-card .mallqui-product-home-media.mg-real-brand-photo,
+.member-page .member-shop-page .mallqui-product-purchase-card .mallqui-product-home-media.mg-ai-photo {
+  position:relative!important;
+  display:block!important;
+  flex:0 0 auto!important;
+  isolation:isolate!important;
+  width:100%!important;
+  height:324px!important;
+  min-height:324px!important;
+  padding:0!important;
+  box-sizing:border-box!important;
+  overflow:hidden!important;
+  border:1px solid rgba(207,220,232,.16)!important;
   border-radius:7px!important;
-  background:radial-gradient(ellipse 74% 72% at 50% 38%,#3d4248 0%,#2b3239 61%,#1b232b 100%)!important;
+  background:radial-gradient(ellipse 74% 72% at 50% 40%,
+    #3c434a 0%,#2c333b 55%,#1b242b 100%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.045),
+    0 10px 25px rgba(0,0,0,.17)!important;
+}
+/* IA y fotos auténticas: mismo rectángulo de estudio central, misma escala.
+   Los fondos se hallan en la imagen de estudio, no en capas dobles CSS. */
+.member-page .member-shop-page .mallqui-product-purchase-card .mallqui-product-home-media::before,
+.member-page .member-shop-page .mallqui-product-purchase-card .mallqui-product-home-media::after {
+  content:none!important;
+  display:none!important;
 }
 .member-page .member-shop-page .mallqui-product-purchase-card
-  .mallqui-product-home-media.mg-real-brand-photo {
-  background:radial-gradient(ellipse 74% 72% at 50% 38%,#3d4248 0%,#2b3239 61%,#1b232b 100%)!important;
-}
-/* Mismo rectángulo de estudio centrado de la foto modelo: no se estira. */
+  .mallqui-product-home-media img.mallqui-product-photo-hero,
 .member-page .member-shop-page .mallqui-product-purchase-card
-  .mallqui-product-home-media.mg-real-brand-photo::before {
-  content:""!important;
+  .mallqui-product-home-media.mg-real-brand-photo img.mallqui-product-photo-hero,
+.member-page .member-shop-page .mallqui-product-purchase-card
+  .mallqui-product-home-media.mg-ai-photo img.mallqui-product-photo-hero {
   display:block!important;
-  position:absolute!important;
-  z-index:0!important;
-  top:5%!important;
-  bottom:4%!important;
-  left:17%!important;
-  right:17%!important;
-  width:auto!important;
-  height:auto!important;
-  border:0!important;
-  border-radius:2px!important;
-  background:
-    radial-gradient(ellipse 72% 58% at 50% 36%,rgba(130,136,142,.29),transparent 100%),
-    linear-gradient(180deg,#292e34 0%,#22272d 73%,#11191f 100%)!important;
-  box-shadow:0 12px 28px rgba(0,0,0,.17)!important;
-  pointer-events:none!important;
-}
-/* Reflejo y sombra dentro del rectángulo, sin ocupar toda la tarjeta. */
-.member-page .member-shop-page .mallqui-product-purchase-card
-  .mallqui-product-home-media.mg-real-brand-photo::after {
-  content:""!important;
-  display:block!important;
-  position:absolute!important;
-  z-index:1!important;
-  left:18%!important;
-  bottom:4%!important;
-  width:64%!important;
-  height:17%!important;
-  border:0!important;
-  border-radius:0!important;
-  background:
-    radial-gradient(ellipse 56% 28% at 50% 12%,rgba(0,0,0,.55),transparent 96%),
-    linear-gradient(180deg,rgba(86,92,98,.11),rgba(12,18,24,.38))!important;
-  pointer-events:none!important;
-}
-/* Envase completo, centrado y del mismo tamaño visual en cada tarjeta.
-   Sin el style inline anterior, ahora el encuadre se aplica de verdad. */
-.member-page .member-shop-page .mallqui-product-purchase-card
-  .mallqui-product-home-media.mg-real-brand-photo
-  img.mallqui-product-photo-hero {
   position:absolute!important;
   z-index:2!important;
+  inset:auto!important;
   top:3%!important;
+  left:17%!important;
   right:auto!important;
   bottom:auto!important;
-  left:14%!important;
-  width:72%!important;
-  height:92%!important;
-  max-width:72%!important;
-  max-height:92%!important;
+  width:66%!important;
+  height:94%!important;
+  max-width:66%!important;
+  max-height:94%!important;
   min-width:0!important;
   min-height:0!important;
+  box-sizing:border-box!important;
   margin:0!important;
-  padding:3px!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
   object-fit:contain!important;
   object-position:center center!important;
   background:transparent!important;
   box-shadow:none!important;
-  mix-blend-mode:normal!important;
   filter:none!important;
+  mix-blend-mode:normal!important;
   transform:none!important;
+  image-rendering:auto!important;
 }
-.member-page .member-shop-page .mallqui-product-purchase-card
-  .mallqui-product-home-media.mg-ai-photo
-  img.mallqui-product-photo-hero {
-  position:absolute!important;
-  z-index:2!important;
-  inset:0!important;
-  width:100%!important;
-  height:100%!important;
-  max-width:100%!important;
-  max-height:100%!important;
-  margin:0!important;
-  padding:9px!important;
-  object-fit:contain!important;
-  object-position:center!important;
-  background:transparent!important;
+.member-page .member-shop-page .mallqui-product-purchase-card:hover
+  .mallqui-product-home-media img.mallqui-product-photo-hero {
+  transform:none!important;
+  filter:none!important;
 }
-/* Misma altura de ficha y botones alineados en todas las filas. */
+/* El texto ocupa la misma altura y las acciones se alinean sin saltos. */
 .member-page .member-shop-page .mallqui-product-purchase-card .mallqui-product-home-copy {
   display:flex!important;
   flex-direction:column!important;
@@ -366,7 +256,7 @@
 .member-page .member-shop-page .mallqui-product-purchase-card .mallqui-product-home-copy h4 {
   min-height:2.65em!important;
 }
-.member-page .member-shop-page .mallqui-product-purchase-card .mallqui-product-home-copy > div {
+.member-page .member-shop-page .mallqui-product-purchase-card .mallqui-product-home-copy>div {
   margin-top:auto!important;
   padding-top:12px!important;
 }
@@ -374,19 +264,22 @@
   flex:0 0 auto!important;
   margin-top:0!important;
 }
+@media(max-width:1100px) {
+  .member-page .member-shop-page .mallqui-product-purchase-card .mallqui-product-home-media,
+  .member-page .member-shop-page .mallqui-product-purchase-card .mallqui-product-home-media.mg-real-brand-photo,
+  .member-page .member-shop-page .mallqui-product-purchase-card .mallqui-product-home-media.mg-ai-photo {
+    height:296px!important;
+    min-height:296px!important;
+  }
+}
 @media(max-width:650px) {
+  .member-page .member-shop-page .mallqui-product-purchase-card .mallqui-product-home-media,
+  .member-page .member-shop-page .mallqui-product-purchase-card .mallqui-product-home-media.mg-real-brand-photo,
+  .member-page .member-shop-page .mallqui-product-purchase-card .mallqui-product-home-media.mg-ai-photo {
+    height:258px!important;
+    min-height:258px!important;
+  }
   .member-page .member-shop-page .mallqui-product-purchase-card .mallqui-product-home-copy h4 {
     min-height:0!important;
-  }
-  .member-page .member-shop-page .mallqui-product-purchase-card
-    .mallqui-product-home-media.mg-real-brand-photo::before {
-    left:19%!important;
-    right:19%!important;
-  }
-  .member-page .member-shop-page .mallqui-product-purchase-card
-    .mallqui-product-home-media.mg-real-brand-photo img.mallqui-product-photo-hero {
-    left:17%!important;
-    width:66%!important;
-    max-width:66%!important;
   }
 }
