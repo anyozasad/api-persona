@@ -4014,9 +4014,9 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   imagenProductoIA(p:any):string|null{
     const nombre=String(p?.nombre_producto||'').trim().toLocaleLowerCase('es');
     const imagenes:Record<string,string>={
-      'producto prueba 10':'https://static.wixstatic.com/media/9eb74e_978031a5d6b242f4b9e57628b802b61c~mv2.png',
-      'correas para pesas an usa - azul':'https://static.wixstatic.com/media/9eb74e_21f7c9a3c75d4c4cbaf3b2951aafa32a~mv2.png',
-      'an pro mass xl - sobre 60 g':'https://static.wixstatic.com/media/9eb74e_e7807b00d8f24cb9b959e493c5b3a674~mv2.png'
+      'producto prueba 10':'/assets/mallqui/productos-ia/noxrage.png',
+      'correas para pesas an usa - azul':'/assets/mallqui/productos-ia/correas-an-usa-azul.png',
+      'an pro mass xl - sobre 60 g':'/assets/mallqui/productos-ia/pro-mass-xl.png'
     };
     return imagenes[nombre]||null;
   }
