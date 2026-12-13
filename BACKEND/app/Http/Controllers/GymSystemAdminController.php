@@ -1433,7 +1433,8 @@ class GymSystemAdminController extends Controller
             $foto=trim((string)($d['foto']??''));
             if ($foto!=='') {
                 abort_unless(
-                    preg_match('/^data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+\/=\r\n]+$/i',$foto)===1,
+                    (preg_match('/^data:image\\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+\\/=\\r\\n]+$/i',$foto)===1
+                        || preg_match('~^/assets/mallqui/catalogo-ampliado/mg-n30-[0-9]{2}\\.svg$~D',$foto)===1),
                     422,
                     'La imagen del producto no tiene un formato válido.'
                 );
