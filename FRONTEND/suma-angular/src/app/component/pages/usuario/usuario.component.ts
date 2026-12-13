@@ -4067,9 +4067,18 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   }
 
 
-  // Vista profesional: foto de estudio asociada al envase real y su marca.
-  // La foto original de MySQL permanece intacta como respaldo.
+  // Vista profesional: fotos originales de marca empaquetadas en la propia web.
+  // Si un archivo local no carga, conservamos la URL auténtica de Wix como respaldo.
   fotoCompletaProducto(p:any):string{
+    if(this.esProductoReferenciaReal(p)){
+      const codigo=String(p?.codigo_producto || p?.codigo || '').trim();
+      const numero=Number(codigo.slice(-2));
+      const extensiones=['jpg','png','jpg','jpeg','jpg','jpg','jpg','jpg','jpg','jpg',
+        'jpg','jpg','jpg','jpg','jpg','png','jpg','jpg','jpg','jpg','jpg','png',
+        'jpg','jpg','jpg','jpg','webp','jpg','png','jpg'];
+      const extension=extensiones[numero-1];
+      if(extension)return '/assets/mallqui/marcas-reales/'+codigo.toLowerCase()+'.'+extension;
+    }
     return this.imagenProductoIA(p) || p?.foto || '/assets/mallqui/producto-sin-imagen.svg';
   }
 
