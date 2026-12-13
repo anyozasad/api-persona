@@ -53,7 +53,7 @@
   object-position: center !important;
   border: 0 !important;
   border-radius: 4px !important;
-  background: transparent !important;
+  background-color: transparent !important;
   box-shadow: 0 12px 28px rgba(0,0,0,.28) !important;
   filter: saturate(1.035) contrast(1.025) !important;
   transform: none !important;
@@ -125,7 +125,7 @@
   margin:0!important;
   object-fit:contain!important;
   object-position:center!important;
-  background:#272b30!important;
+  background-color:#272b30!important;
   border-radius:0!important;
   box-shadow:none!important;
   filter:none!important;
@@ -282,4 +282,17 @@
   .member-page .member-shop-page .mallqui-product-purchase-card .mallqui-product-home-media .mallqui-product-photo-hero {
     transition:none!important;
   }
+}
+
+/* FIX CRÍTICO: antes un 'background:' abreviado anulaba background-image
+   del sprite y dejaba todas las tarjetas negras. Establecer la imagen explícita
+   con igual o mayor especificidad después de todas las reglas. */
+.member-page .member-shop-page .mallqui-product-purchase-card
+.mallqui-product-home-media.mg-ai-photo .mallqui-product-photo-hero.mg-product-ai-sprite,
+.member-page .mallqui-order-product .mg-product-ai-sprite--detail,
+.member-page .mg-cart-item-image .mg-product-ai-sprite--cart {
+  background-image: url('/assets/mallqui/productos-ia/catalogo-completo.png') !important;
+  background-size: 500% 200% !important;
+  background-repeat: no-repeat !important;
+  background-color: #22282e !important;
 }
