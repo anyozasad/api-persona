@@ -165,3 +165,24 @@
     min-height:0!important;
   }
 }
+
+/* Artículos de marcas auténticas: fotografía oficial sobre un panel de
+   estudio claro, dentro de la misma tarjeta oscura profesional. */
+.member-page .member-shop-page .mallqui-product-purchase-card
+  .mallqui-product-home-media.mg-real-brand-photo {
+  background:linear-gradient(150deg,#f9fafc 0%,#f0f2f5 55%,#e4e8ec 100%)!important;
+  border:1px solid rgba(250,250,250,.28)!important;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.9),0 11px 25px rgba(0,0,0,.19)!important;
+}
+.member-page .member-shop-page .mallqui-product-purchase-card
+  .mallqui-product-home-media.mg-real-brand-photo .mallqui-product-ai-note {
+  color:#fafafa!important;
+  background:rgba(17,22,31,.84)!important;
+  max-width:85%!important;
+  border-radius:3px!important;
+}
+.member-page .member-shop-page .mallqui-product-purchase-card .mallqui-product-home-media
+  img.mallqui-product-photo-hero {
+  object-fit:contain!important;
+  object-position:center!important;
+}
