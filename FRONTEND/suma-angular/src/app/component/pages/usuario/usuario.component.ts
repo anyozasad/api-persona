@@ -760,7 +760,7 @@ import {
               <div class="mallqui-products-home-grid" *ngIf="productosDisponibles.length && productosInicioVisibles.length; else sinProductosInicio">
                 <article *ngFor="let p of productosInicioVisibles" class="mallqui-product-purchase-card">
                   <div class="mallqui-product-home-media" [class.has-photo]="!!p.foto || !!imagenProductoIA(p)" [class.mg-ai-photo]="!!imagenProductoIA(p)" [class.mg-real-brand-photo]="esProductoReferenciaReal(p)">
-                    <img class="mallqui-product-photo-hero" style="position:absolute!important; inset:0!important; display:block!important; width:100%!important; height:100%!important; min-width:0!important; min-height:0!important; max-width:100%!important; max-height:100%!important; box-sizing:border-box!important; padding:18px!important; margin:0!important; object-fit:contain!important; object-position:center center!important; transform:none!important; filter:none!important; box-shadow:none!important; background:transparent!important;" [src]="fotoCompletaProducto(p)" [alt]="p.nombre_producto || 'Producto del gimnasio'" loading="lazy" decoding="async" (error)="imagenProductoPresentacionError($event,p)">
+                    <img class="mallqui-product-photo-hero" style="position:absolute!important; inset:0!important; display:block!important; width:100%!important; height:100%!important; min-width:0!important; min-height:0!important; max-width:100%!important; max-height:100%!important; box-sizing:border-box!important; padding:18px!important; margin:0!important; object-fit:contain!important; object-position:center center!important; transform:none!important; filter:none!important; box-shadow:none!important; background:transparent!important;" [src]="fotoCompletaProducto(p)" [alt]="p.nombre_producto || 'Producto del gimnasio'" loading="lazy" decoding="async" (load)="prepararFondoFotoMarca($event,p)" (error)="imagenProductoPresentacionError($event,p)">
                     <small *ngIf="imagenProductoIA(p)" class="mallqui-product-ai-note">Imagen de presentación</small>
                     <small *ngIf="esProductoReferenciaReal(p)" class="mallqui-product-ai-note">Foto real del producto · Referencia</small>
                   </div>
@@ -4066,6 +4066,84 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     return indicePorCodigo[codigo]??-1;
   }
 
+
+  // Las fotos reales de algunas marcas traen un fondo blanco incrustado.
+  // Lo retiramos solo de los bordes conectados al exterior, sin generar
+  // otra foto ni alterar el envase, sus logos, nombres o colores.
+  private readonly fotosMarcaSinFondo = new Map<string,string>();
+
+  prepararFondoFotoMarca(event:Event, p:any):void {
+    if(!this.esProductoReferenciaReal(p)) return;
+    const img=event.target as HTMLImageElement|null;
+    if(!img || !img.naturalWidth || !img.naturalHeight) return;
+    if(img.dataset['mallquiEstudioListo']==='1' && img.src.startsWith('data:image/')) return;
+    const origen=img.currentSrc || img.src;
+    if(origen.startsWith('data:image/')) return;
+    const almacenada=this.fotosMarcaSinFondo.get(origen);
+    if(almacenada){
+      img.dataset['mallquiEstudioListo']='1';
+      img.src=almacenada;
+      return;
+    }
+    try {
+      const maxLado=820;
+      const escala=Math.min(1,maxLado/Math.max(img.naturalWidth,img.naturalHeight));
+      const ancho=Math.max(1,Math.round(img.naturalWidth*escala));
+      const alto=Math.max(1,Math.round(img.naturalHeight*escala));
+      const canvas=document.createElement('canvas');
+      canvas.width=ancho;canvas.height=alto;
+      const ctx=canvas.getContext('2d',{willReadFrequently:true});
+      if(!ctx)return;
+      ctx.drawImage(img,0,0,ancho,alto);
+      const pixels=ctx.getImageData(0,0,ancho,alto);
+      const datos=pixels.data;
+      const total=ancho*alto;
+      const visitados=new Uint8Array(total);
+      const cola=new Int32Array(total);
+      let entrada=0,salida=0;
+      const pareceFondoClaro=(i:number):boolean=>{
+        const k=i*4;
+        const r=datos[k],g=datos[k+1],b=datos[k+2];
+        return datos[k+3]>0
+          && Math.min(r,g,b)>213
+          && Math.max(r,g,b)-Math.min(r,g,b)<43
+          && r+g+b>669;
+      };
+      const encolar=(i:number):void=>{
+        if(visitados[i] || !pareceFondoClaro(i))return;
+        visitados[i]=1;
+        cola[salida++]=i;
+      };
+      for(let x=0;x<ancho;x++){
+        encolar(x);
+        encolar((alto-1)*ancho+x);
+      }
+      for(let y=0;y<alto;y++){
+        encolar(y*ancho);
+        encolar(y*ancho+ancho-1);
+      }
+      while(entrada<salida){
+        const i=cola[entrada++];
+        const x=i%ancho;
+        if(x>0)encolar(i-1);
+        if(x<ancho-1)encolar(i+1);
+        if(i>=ancho)encolar(i-ancho);
+        if(i<total-ancho)encolar(i+ancho);
+      }
+      // Si no hay un fondo claro exterior, conservar la foto intacta.
+      if(salida<total*0.035)return;
+      for(let i=0;i<total;i++){
+        if(visitados[i])datos[i*4+3]=0;
+      }
+      ctx.putImageData(pixels,0,0);
+      const resultado=canvas.toDataURL('image/png');
+      this.fotosMarcaSinFondo.set(origen,resultado);
+      img.dataset['mallquiEstudioListo']='1';
+      img.src=resultado;
+    }catch{
+      // Fotos remotas sin permiso CORS: se conserva la original.
+    }
+  }
 
   // Vista profesional: fotos originales de marca empaquetadas en la propia web.
   // Si un archivo local no carga, conservamos la URL auténtica de Wix como respaldo.
