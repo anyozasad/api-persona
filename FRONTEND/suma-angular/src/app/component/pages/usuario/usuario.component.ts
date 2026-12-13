@@ -87,7 +87,6 @@ import {
           </div>
           <div class="member-mobile-menu-grid">
             <button type="button" [class.active]="moduloActivo==='pagos'" (click)="abrirModulo('pagos')"><i>▤</i><span>Mi membresía</span></button>
-            <button type="button" [class.active]="moduloActivo==='reservas'" (click)="abrirModulo('reservas')"><i>◷</i><span>Mis reservas</span></button>
             <button type="button" [class.active]="moduloActivo==='perfil'" (click)="abrirModulo('perfil')"><i>♙</i><span>Ajustes de la cuenta</span></button>
             <button type="button" [class.active]="moduloActivo==='pedidos'" (click)="abrirModulo('pedidos')"><i>▧</i><span>Mis pedidos</span></button>
             <button type="button" [class.active]="moduloActivo==='productos'" [attr.aria-current]="moduloActivo==='productos' ? 'page' : null" (click)="abrirModulo('productos')"><i>▧</i><span>Productos</span></button>
@@ -117,7 +116,6 @@ import {
         <nav *ngIf="moduloActivo!=='inicio' && moduloActivo!=='rutinas' && moduloActivo!=='pagos'" class="member-task-path" aria-label="Tu ubicación en Mi cuenta">
           <span class="member-task-breadcrumb">
             Inicio <i aria-hidden="true">›</i>
-            <ng-container *ngIf="moduloActivo==='reservas' || moduloActivo==='calendario'">Clases <i aria-hidden="true">›</i></ng-container>
             <ng-container *ngIf="moduloActivo==='pedidos'">Productos <i aria-hidden="true">›</i></ng-container>
             <strong>{{tituloModuloActual}}</strong>
           </span>
@@ -518,14 +516,14 @@ import {
                 <button type="button" class="apex-primary" (click)="irSiguientePaso()">
                   <span>{{siguientePasoBoton}}</span><em>→</em>
                 </button>
-                <button type="button" class="apex-secondary" (click)="abrirModulo(tieneRutinaAsignadaGym ? 'rutinas' : 'reservas')">
-                  <span>{{tieneRutinaAsignadaGym ? 'Mis ejercicios' : 'Mis reservas'}}</span><em>↗</em>
+                <button type="button" class="apex-secondary" (click)="abrirModulo(tieneRutinaAsignadaGym ? 'rutinas' : 'progreso')">
+                  <span>{{tieneRutinaAsignadaGym ? 'Mis ejercicios' : 'Mi progreso'}}</span><em>↗</em>
                 </button>
               </div>
 
               <div class="mallqui-apex-proof">
                 <span><i>✓</i>Ejercicios indicados por tu entrenador</span>
-                <span><i>✓</i>Reservas desde tu cuenta</span>
+                <span><i>✓</i>Seguimiento de tus actividades</span>
                 <span><i>✓</i>Seguimiento personal</span>
               </div>
             </div>
@@ -664,7 +662,7 @@ import {
             </div>
 
             <div class="mg-overview-secondary">
-              <button type="button" (click)="abrirModulo('reservas')">Ver mis reservas <span aria-hidden="true">→</span></button>
+              <button type="button" (click)="abrirModulo('progreso')">Ver mi progreso <span aria-hidden="true">→</span></button>
               <button type="button" (click)="abrirModulo('productos')">Ver productos <span aria-hidden="true">→</span></button>
               <button type="button" (click)="abrirModulo('soporte')">Ayuda <span aria-hidden="true">→</span></button>
             </div>
@@ -677,9 +675,9 @@ import {
                 <img class="mg-feature-photo" src="assets/mallqui/mallqui-referencia-foto-personas-4k.webp" alt="" loading="lazy" decoding="async">
                 <span class="mg-feature-body"><span class="mg-feature-kicker">01 <span aria-hidden="true">/</span> TU ENTRENAMIENTO</span><strong>Mis rutinas</strong><small>Consulta tus ejercicios o solicita una rutina a tu entrenador.</small><span class="mg-feature-cta">Abrir rutinas <i aria-hidden="true">→</i></span></span>
               </button>
-              <button type="button" class="mg-feature-tile mg-feature-classes" (click)="abrirModulo('reservas')" aria-label="Ver mis reservas registradas">
+              <button type="button" class="mg-feature-tile mg-feature-classes" (click)="abrirModulo('progreso')" aria-label="Abrir Mi progreso">
                 <img class="mg-feature-photo" src="assets/mallqui/mallqui-foto-real-cardio-4k.webp" alt="" loading="lazy" decoding="async">
-                <span class="mg-feature-body"><span class="mg-feature-kicker">02 <span aria-hidden="true">/</span> TUS SESIONES</span><strong>Mis reservas</strong><small>Consulta tus sesiones registradas y su estado.</small><span class="mg-feature-cta">Ver reservas <i aria-hidden="true">→</i></span></span>
+                <span class="mg-feature-body"><span class="mg-feature-kicker">02 <span aria-hidden="true">/</span> TUS AVANCES</span><strong>Mi progreso</strong><small>Consulta tu actividad y seguimiento personal.</small><span class="mg-feature-cta">Ver progreso <i aria-hidden="true">→</i></span></span>
               </button>
               <button type="button" class="mg-feature-tile mg-feature-membership" (click)="abrirModulo('pagos')" aria-label="Abrir Membresía: ver vigencia y pagos">
                 <img class="mg-feature-photo" src="assets/mallqui/mallqui-hero-interior-4k.webp" alt="" loading="lazy" decoding="async">
@@ -1524,85 +1522,6 @@ import {
           </div>
         </section>
 
-        <section *ngIf="moduloActivo==='reservas' && modulosConsultados.has('reservas')" class="member-module apex-reservations-page member-enter-up">
-          <section class="apex-reservations-hero" aria-label="Mis reservas en Mallqui Gym">
-            <img class="apex-reservations-photo" src="assets/mallqui/mallqui-hero-interior-4k.webp"
-                 alt="" aria-hidden="true" loading="lazy">
-            <div class="apex-reservations-shade" aria-hidden="true"></div>
-            <div class="apex-reservations-copy">
-              <span class="apex-reservations-kicker">MALLQUI GYM · MI AGENDA</span>
-              <h1>MIS <strong>RESERVAS.</strong></h1>
-              <p>Tus clases en un solo lugar. Revisa tus próximas sesiones, cambia la fecha cuando sea necesario o consulta tu historial.</p>
-              <div class="mg-reservations-hero-actions">
-                <button type="button" class="apex-reservations-refresh"
-                  (click)="sincronizarDatosCliente()" [disabled]="actualizandoModulo">
-                  {{actualizandoModulo ? 'Actualizando…' : 'Actualizar mis reservas'}} <span aria-hidden="true">↻</span>
-                </button>
-              </div>
-            </div>
-            <span class="mg-reservations-hero-note" aria-hidden="true">ENTRENA · PROGRESA · REPITE</span>
-          </section>
-          <section class="mg-reservations-overview" aria-label="Resumen de reservas">
-            <div><span class="mg-reservations-overview-icon" aria-hidden="true">◷</span>
-              <div><small>PRÓXIMAS CLASES</small><b>{{reservasProximasPortal.length}}</b><span>Por asistir</span></div>
-            </div>
-            <div><span class="mg-reservations-overview-icon" aria-hidden="true">✓</span>
-              <div><small>ASISTIDAS</small><b>{{reservasAsistidas}}</b><span>Completadas</span></div>
-            </div>
-            <div><span class="mg-reservations-overview-icon" aria-hidden="true">▤</span>
-              <div><small>CANCELADAS</small><b>{{reservasCanceladas}}</b><span>En el historial</span></div>
-            </div>
-          </section>
-
-          <section class="apex-reservations-content">
-            <div class="apex-reservations-heading">
-              <div><span>MI AGENDA PERSONAL</span><h2>{{filtroReservasPortal==='proximas' ? 'Próximas reservas' : filtroReservasPortal==='historial' ? 'Mi historial' : 'Todas mis reservas'}}</h2>
-                <p>Selecciona una reserva para gestionarla. Los cambios se guardan al confirmar.</p></div>
-            </div>
-            <div class="mg-reservas-toolbar" role="group" aria-label="Seleccionar las reservas que deseas consultar">
-              <button type="button" [class.active]="filtroReservasPortal==='proximas'" [attr.aria-pressed]="filtroReservasPortal==='proximas'" (click)="filtroReservasPortal='proximas'">
-                Próximas <span>{{reservasProximasPortal.length}}</span>
-              </button>
-              <button type="button" [class.active]="filtroReservasPortal==='historial'" [attr.aria-pressed]="filtroReservasPortal==='historial'" (click)="filtroReservasPortal='historial'">
-                Historial <span>{{reservasHistorialPortal.length}}</span>
-              </button>
-              <button type="button" [class.active]="filtroReservasPortal==='todas'" [attr.aria-pressed]="filtroReservasPortal==='todas'" (click)="filtroReservasPortal='todas'">
-                Todas <span>{{reservas.length}}</span>
-              </button>
-            </div>
-            <div class="apex-reservation-list" *ngIf="reservasVisiblesPortal.length">
-              <article *ngFor="let r of reservasVisiblesPortal">
-                <div class="apex-reservation-number">◷</div>
-                <div class="apex-reservation-main">
-                  <small>CLASE</small>
-                  <h3>{{r.clase?.nombre || 'Clase'}}</h3>
-                  <p>{{fechaCortaPortal(r.fecha_clase)}} · {{r.clase?.hora_inicio ? horaClaseCorta(r.clase.hora_inicio) : 'Horario no indicado'}}</p>
-                </div>
-                <em [class.cancelled]="r.estado!=='Reservada'">{{r.estado}}</em>
-                <div class="mg-reservation-manage" *ngIf="(r.estado==='Reservada' || r.estado==='Confirmada') && esReservaFuturaParaCambios(r)">
-                  <button type="button" class="mg-reservation-reschedule" [disabled]="reservaCancelandoId!==0 || reservaReprogramandoId!==0"
-                    (click)="abrirReprogramacionReserva(r)">Reprogramar <span aria-hidden="true">↗</span></button>
-                  <button type="button" class="mg-reservation-cancel" [disabled]="reservaCancelandoId!==0 || reservaReprogramandoId!==0"
-                    (click)="solicitarCancelarReserva(r)">
-                    {{reservaCancelandoId===r.id_reserva ? 'Cancelando...' : 'Cancelar'}} <span aria-hidden="true">→</span>
-                  </button>
-                </div>
-              </article>
-            </div>
-
-            <article class="apex-reservations-empty mg-reservas-empty" *ngIf="!reservasVisiblesPortal.length">
-              <span>{{filtroReservasPortal==='proximas' ? 'SIN RESERVAS PRÓXIMAS' : filtroReservasPortal==='historial' ? 'SIN HISTORIAL' : 'AGENDA VACÍA'}}</span>
-              <h3>{{filtroReservasPortal==='proximas' ? 'Tu próxima clase está por descubrir.' : filtroReservasPortal==='historial' ? 'Aún no tienes reservas anteriores.' : 'Todavía no tienes reservas.'}}</h3>
-              <p>{{filtroReservasPortal==='proximas' ? 'Consulta tus reservas vigentes o revisa el historial de sesiones anteriores.' : filtroReservasPortal==='historial' ? 'Las asistencias, cancelaciones y reservas pasadas aparecerán aquí cuando existan.' : 'Las reservas registradas aparecerán aquí.'}}</p>
-              <div>
-                <button *ngIf="filtroReservasPortal!=='historial'" type="button" class="primary" (click)="abrirModulo('inicio')">Volver al inicio <span aria-hidden="true">→</span></button>
-                <button *ngIf="filtroReservasPortal==='proximas' && reservasHistorialPortal.length" type="button" class="secondary" (click)="filtroReservasPortal='historial'">Ver historial <span aria-hidden="true">↗</span></button>
-                <button *ngIf="filtroReservasPortal==='historial'" type="button" class="secondary" (click)="filtroReservasPortal='proximas'">Ver próximas <span aria-hidden="true">→</span></button>
-              </div>
-            </article>
-          </section>
-        </section>
-
         <section *ngIf="moduloActivo==='asistencias' && modulosConsultados.has('asistencias')" class="member-module mg-attendance-page member-enter-up">
           <div class="member-module-hero hero-photo hero-photo-asistencias">
             <div><span>SEGUIMIENTO · MALLQUI GYM</span><h1>Mis asistencias</h1><p>Consulta las visitas registradas por el personal del gimnasio y las indicaciones de tu entrenador.</p></div>
@@ -2148,12 +2067,12 @@ import {
              el formulario principal ni la navegación del socio. -->
         <details class="member-tools-disclosure"
           [class.mg-account-tools]="moduloActivo==='perfil'"
-          [class.mg-utility-tools]="moduloActivo==='reservas' || moduloActivo==='asistencias'"
-          *ngIf="moduloActivo==='reservas' || (moduloActivo==='asistencias' && asistencias.length>0) || moduloActivo==='perfil'">
+          [class.mg-utility-tools]="moduloActivo==='asistencias'"
+          *ngIf="(moduloActivo==='asistencias' && asistencias.length>0) || moduloActivo==='perfil'">
           <summary>
             <span class="member-tools-summary-icon" aria-hidden="true">+</span>
             <span>
-              <b>{{moduloActivo==='perfil' ? 'Copiar o descargar mis datos' : (moduloActivo==='reservas' ? 'Buscar y exportar reservas' : 'Filtrar y exportar visitas')}}</b>
+              <b>{{moduloActivo==='perfil' ? 'Copiar o descargar mis datos' : ('Filtrar y exportar visitas')}}</b>
               <small>{{moduloActivo==='perfil' ? 'Elige cómo compartir tu información personal' : (moduloActivo==='reservas' ? 'Solo si necesitas localizar una clase o descargar registros' : 'Consulta fechas y descarga tu historial registrado')}}</small>
             </span>
             <span class="member-tools-summary-action">
@@ -2771,12 +2690,12 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     // abrir directamente otra sección; nunca restaurar la anterior.
     try{
       this.moduloActivo=moduloRuta
-        ? (moduloRuta==='clases' ? 'reservas' : ['casa','club','asistencias'].includes(moduloRuta) ? 'rutinas' : safeModule(moduloRuta))
+        ? (['clases','reservas'].includes(moduloRuta) ? 'inicio' : ['casa','club','asistencias'].includes(moduloRuta) ? 'rutinas' : safeModule(moduloRuta))
         : (this.planSolicitadoRuta ? 'pagos' : 'inicio');
     }catch{this.moduloActivo='inicio';}
-    if(moduloRuta==='clases'){
+    if(['clases','reservas'].includes(moduloRuta)){
       void this.router.navigate([],{
-        relativeTo:this.route,queryParams:{modulo:'reservas'},
+        relativeTo:this.route,queryParams:{modulo:'inicio'},
         queryParamsHandling:'merge',replaceUrl:true
       });
     }
@@ -2796,7 +2715,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
       const valor=parametros.get('modulo');
       if(valor===null && !this.moduloRutaObservado) return;
       this.moduloRutaObservado=true;
-      const destino=String(valor||'')==='clases' ? 'reservas'
+      const destino=['clases','reservas'].includes(String(valor||'')) ? 'inicio'
         : ['casa','club','asistencias'].includes(String(valor||'')) ? 'rutinas'
         : safeModule(valor||'inicio');
       if(destino!==this.moduloActivo) this.abrirModulo(destino,true);
@@ -2992,7 +2911,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
 
   abrirModulo(m:string,desdeUrl=false){
     this.mobileMenuAbierto=false;
-    m=m==='clases' ? 'reservas'
+    m=['clases','reservas'].includes(m) ? 'inicio'
       : ['casa','club','asistencias'].includes(m) ? 'rutinas' : safeModule(m);
     // Al abrir Mis reservas desde una clase, mostrar la reserva actual y no
     // conservar accidentalmente el filtro Historial de una visita anterior.
@@ -3240,7 +3159,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   }
 
   irAClasesDisponibles():void{
-    this.abrirModulo('reservas');
+    this.abrirModulo('inicio');
   }
 
   cargarFotoPerfil():void{
@@ -3419,7 +3338,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
 
   actualizarSeccion(modulo:'rutinas'|'clases'):void{
     if(this.actualizandoModulo)return;
-    this.abrirModulo(modulo==='clases' ? 'reservas' : modulo);
+    this.abrirModulo(modulo==='clases' ? 'inicio' : modulo);
     this.sincronizarDatosCliente(true);
   }
 
@@ -3429,7 +3348,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     const m=this.moduloActivo;
     if(m==='casa')return 'entrenar';
     if(m==='rutinas')return 'rutinas';
-    if(m==='reservas' || m==='calendario')return 'reservas';
+    if(m==='calendario')return 'calendario';
     if(m==='progreso' || m==='asistencias')return 'progreso';
     return 'inicio';
   }
@@ -3599,7 +3518,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     if(!this.perfilCompleto)return 'perfil';
     if(!this.membresiaActual)return 'pagos';
     if(!this.tieneRutinaAsignadaGym)return this.solicitudRutinaPendiente ? 'soporte' : 'rutinas';
-    if(!this.reservasActivas.length)return 'reservas';
+    if(!this.reservasActivas.length)return 'progreso';
     return 'progreso';
   }
   get siguientePasoTitulo():string{
@@ -3608,7 +3527,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     if(m==='pagos')return 'Activa tu mensualidad';
     if(m==='rutinas')return 'Solicita tu rutina al entrenador';
     if(m==='soporte')return 'Tu solicitud está en revisión';
-    if(m==='reservas')return 'Consulta tus reservas';
+    if(m==='progreso')return 'Consulta tu progreso';
     return 'Revisa tu progreso';
   }
   get siguientePasoDescripcion():string{
@@ -3617,7 +3536,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     if(m==='pagos')return 'Elige una mensualidad o promoción y registra tu pago para comenzar a usar el gimnasio.';
     if(m==='rutinas')return 'En Mis rutinas solicita indicaciones; el entrenador preparará y publicará los ejercicios.';
     if(m==='soporte')return 'Ya enviaste tu solicitud. Revisa la respuesta del gimnasio en Ayuda y soporte.';
-    if(m==='reservas')return 'Revisa las sesiones registradas y su historial.';
+    if(m==='progreso')return 'Revisa tus avances y actividad registrados.';
     return 'Mira tus sesiones, asistencias, calendario y actividad reciente.';
   }
   get siguientePasoBoton():string{
@@ -3626,7 +3545,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     if(m==='pagos')return 'Ver membresías';
     if(m==='rutinas')return 'Solicitar mi rutina';
     if(m==='soporte')return 'Revisar mi solicitud';
-    if(m==='reservas')return 'Ver mis reservas';
+    if(m==='progreso')return 'Ver mi progreso';
     return 'Ver progreso';
   }
   get siguientePasoIcono():string{
@@ -3635,7 +3554,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     if(m==='pagos')return '✦';
     if(m==='rutinas')return '🏋';
     if(m==='soporte')return '✉';
-    if(m==='reservas')return '▣';
+    if(m==='progreso')return '▣';
     return '◎';
   }
   irSiguientePaso(){this.abrirModulo(this.siguientePasoModulo);}
@@ -5478,7 +5397,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   abrirConfirmacionReserva(c:any):void{
     if(this.reservaCreandoId || !Number(c?.id_clase))return;
     if(this.reservaActivaParaClase(c)){
-      this.abrirModulo('reservas');
+      this.abrirModulo('inicio');
       return;
     }
     this.error='';
@@ -5553,7 +5472,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
       this.ok('Esta clase ya está reservada. Puedes ver el detalle en Mis reservas.');
       this.clasePendienteConfirmacion=null;
       this.cerrarCalendarioReserva(true);
-      this.abrirModulo('reservas');
+      this.abrirModulo('inicio');
       return;
     }
     this.reservaCreandoId=idClase;
@@ -5566,7 +5485,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
         this.clasePendienteConfirmacion=null;
         this.cerrarCalendarioReserva(true);
         this.sincronizarDatosCliente(false);
-        this.abrirModulo('reservas');
+        this.abrirModulo('inicio');
       },
       error:e=>{
         this.reservaCreandoId=0;
