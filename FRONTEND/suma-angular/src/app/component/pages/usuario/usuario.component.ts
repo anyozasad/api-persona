@@ -361,7 +361,8 @@ import {
                   </div>
                   <div *ngIf="!pedidoConfirmado; else pedidoEnviado" class="mallqui-order-details">
                     <div class="mallqui-order-product">
-                      <img *ngIf="pedidoProducto.foto || imagenProductoIA(pedidoProducto)" [src]="imagenProductoIA(pedidoProducto) || pedidoProducto.foto" [alt]="pedidoProducto.nombre_producto + (imagenProductoIA(pedidoProducto) ? ' (imagen ilustrativa)' : '')" (error)="imagenProductoPresentacionError($event,pedidoProducto)">
+                      <span *ngIf="imagenProductoIA(pedidoProducto)" class="mg-product-ai-sprite mg-product-ai-sprite--detail" role="img" [attr.aria-label]="pedidoProducto.nombre_producto + ' (imagen ilustrativa)'" [style.background-position]="posicionImagenProductoIA(pedidoProducto)"></span>
+                      <img *ngIf="pedidoProducto.foto && !imagenProductoIA(pedidoProducto)" [src]="pedidoProducto.foto" [alt]="pedidoProducto.nombre_producto" (error)="imagenProductoError(pedidoProducto)">
                        <img *ngIf="!pedidoProducto.foto && !imagenProductoIA(pedidoProducto)" src="assets/mallqui/producto-sin-imagen.svg" [alt]="'Imagen no disponible para '+pedidoProducto.nombre_producto">
                       <div><b>{{pedidoProducto.nombre_producto}}</b><small *ngIf="imagenProductoIA(pedidoProducto)">Imagen ilustrativa generada con IA. El envase real puede variar.</small><small>Stock: {{pedidoProducto.stock}} unidades · Máximo por pedido: {{cantidadMaximaPedido}}</small><strong>S/ {{pedidoProducto.precio_venta | number:'1.2-2'}} por unidad</strong></div>
                     </div>
@@ -410,7 +411,8 @@ import {
               <div class="mg-cart-items" *ngIf="carritoProductos.length; else carritoVacio">
                 <article *ngFor="let item of carritoProductos">
                   <div class="mg-cart-item-image">
-                    <img [src]="imagenProductoIA(item) || item.foto || 'assets/mallqui/producto-sin-imagen.svg'" [alt]="item.nombre_producto" (error)="imagenProductoPresentacionError($event,item)">
+                    <span *ngIf="imagenProductoIA(item)" class="mg-product-ai-sprite mg-product-ai-sprite--cart" role="img" [attr.aria-label]="item.nombre_producto + ' (imagen ilustrativa)'" [style.background-position]="posicionImagenProductoIA(item)"></span>
+                    <img *ngIf="!imagenProductoIA(item)" [src]="item.foto || 'assets/mallqui/producto-sin-imagen.svg'" [alt]="item.nombre_producto" (error)="imagenProductoError(item)">
                   </div>
                   <div class="mg-cart-item-info">
                     <b>{{item.nombre_producto}}</b>
@@ -760,7 +762,8 @@ import {
               <div class="mallqui-products-home-grid" *ngIf="productosDisponibles.length && productosInicioVisibles.length; else sinProductosInicio">
                 <article *ngFor="let p of productosInicioVisibles" class="mallqui-product-purchase-card">
                   <div class="mallqui-product-home-media" [class.has-photo]="!!p.foto || !!imagenProductoIA(p)" [class.mg-ai-photo]="!!imagenProductoIA(p)">
-                    <img *ngIf="p.foto || imagenProductoIA(p)" class="mallqui-product-photo-hero" [src]="imagenProductoIA(p) || p.foto" [alt]="p.nombre_producto + (imagenProductoIA(p) ? ' (imagen ilustrativa)' : '')" loading="lazy" decoding="async" (error)="imagenProductoPresentacionError($event,p)">
+                    <span *ngIf="imagenProductoIA(p)" class="mallqui-product-photo-hero mg-product-ai-sprite" role="img" [attr.aria-label]="p.nombre_producto + ' (imagen ilustrativa)'" [style.background-position]="posicionImagenProductoIA(p)"></span>
+                    <img *ngIf="p.foto && !imagenProductoIA(p)" class="mallqui-product-photo-hero" [src]="p.foto" [alt]="p.nombre_producto" loading="lazy" decoding="async" (error)="imagenProductoError(p)">
                     <small *ngIf="imagenProductoIA(p)" class="mallqui-product-ai-note">Imagen ilustrativa</small>
                     <img *ngIf="!p.foto && !imagenProductoIA(p)" class="mallqui-product-home-fallback" src="assets/mallqui/producto-sin-imagen.svg" [alt]="'Imagen no disponible para '+(p.nombre_producto || 'producto')">
                   </div>
@@ -4010,16 +4013,46 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     return null;
   }
 
-  // Fotografías ilustrativas del catálogo, generadas con IA a partir de los productos mostrados.
-  // Los datos reales del inventario y la fotografía original del backend no se modifican.
-  imagenProductoIA(p:any):string|null{
-    const nombre=String(p?.nombre_producto||'').trim().toLocaleLowerCase('es');
-    const imagenes:Record<string,string>={
-      'producto prueba 10':'/assets/mallqui/productos-ia/noxrage.png',
-      'correas para pesas an usa - azul':'/assets/mallqui/productos-ia/correas-an-usa-azul.png',
-      'an pro mass xl - sobre 60 g':'/assets/mallqui/productos-ia/pro-mass-xl.png'
+  // Los diez productos identificados por sus fotos originales (34 fotografías en
+  // la galería original) tienen una imagen de estudio ilustrativa en el catálogo.
+  // Los otros productos conservan su foto real; jamás se modifican los datos MySQL.
+  indiceImagenProductoIA(p:any):number{
+    const nombre=String(p?.nombre_producto??p?.nombre??'')
+      .trim().toLocaleLowerCase('es').replace(/\\s+/g,' ');
+    const indicePorNombre:Record<string,number>={
+      'level pro creatine monohydrate 250 g':0,
+      'shaker un 20 años - blanco':1,
+      'universe nutrition bcaa 6000 - fruit punch':2,
+      'hd blueberry 135 ml - bebida energética':3,
+      'universe nutrition bigm vainilla 2 kg':4,
+      'universe nutrition collagen pro - fruit punch':5,
+      'universe nutrition noxrage - fruit punch':6,
+      'an pro mass xl - sobre 60 g':7,
+      'correas para pesas an usa - azul':8,
+      'universe nutrition noxrage - citrus punch':9,
+      'producto prueba 10':9
     };
-    return imagenes[nombre]||null;
+    if(Object.prototype.hasOwnProperty.call(indicePorNombre,nombre)){
+      return indicePorNombre[nombre];
+    }
+    const codigo=String(p?.codigo_producto??p?.codigo??'').trim().toUpperCase();
+    const indicePorCodigo:Record<string,number>={
+      'PROD-001':0,'PROD-002':1,'PROD-003':2,'PROD-004':3,
+      'PROD-005':4,'PROD-006':5,'PROD-007':6,'PROD-008':7,
+      'PROD-009':8,'PROD-0010':9,'PROD-010':9
+    };
+    return indicePorCodigo[codigo]??-1;
+  }
+
+  imagenProductoIA(p:any):string|null{
+    return this.indiceImagenProductoIA(p)>=0
+      ? '/assets/mallqui/productos-ia/catalogo-completo.png' : null;
+  }
+
+  posicionImagenProductoIA(p:any):string{
+    const indice=this.indiceImagenProductoIA(p);
+    if(indice<0)return 'center';
+    return String((indice%5)*25)+'% '+(indice>=5?'100%':'0%');
   }
 
   imagenProductoPresentacionError(event:Event,p:any):void{
