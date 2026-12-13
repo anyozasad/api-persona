@@ -38,8 +38,8 @@ class CatalogoMarcasVerificadasSeeder extends Seeder
             ['Optimum Nutrition Serious Mass - Chocolate', 'Suplementos', 'Suplemento hipercalórico con proteínas y carbohidratos para complementar la alimentación.', 'https://static.wixstatic.com/media/9eb74e_9b1e11cc6bbb4d7cac2c52e54bd95f50~mv2.jpeg'],
             ['Optimum Nutrition Essential Amin.O. Energy - Naranja', 'Suplementos', 'Bebida para preparar con aminoácidos y cafeína; consultar las advertencias del fabricante.', 'https://static.wixstatic.com/media/9eb74e_e12034d5332a48729998de5240eb87f6~mv2.jpg'],
             ['BSN Syntha-6 - Chocolate Milkshake', 'Suplementos', 'Mezcla de proteínas para complementar la ingesta proteica y preparar batidos.', 'https://static.wixstatic.com/media/9eb74e_044ca170663847748b06c6b9575496bf~mv2.jpg'],
-            ['Dymatize ISO100 - Orange Ice Cream', 'Suplementos', 'Proteína hidrolizada de suero para complementar la alimentación.', 'https://static.wixstatic.com/media/9eb74e_c5bb256d9d6649d8be30c6efae73247a~mv2.jpg'],
-            ['Optimum Nutrition Gold Standard 100% Casein - Chocolate', 'Suplementos', 'Proteína de caseína de digestión lenta para complementar la dieta.', 'https://static.wixstatic.com/media/9eb74e_abe5d622592b4913839fe919551031b6~mv2.jpg'],
+            ['Dymatize ISO100 - Orange Ice Cream', 'Suplementos', 'Proteína hidrolizada de suero para complementar la alimentación.', 'https://static.wixstatic.com/media/9eb74e_4d84d6b746ea4c55b92444f784f6e510~mv2.jpg'],
+            ['Optimum Nutrition Gold Standard 100% Casein - Chocolate', 'Suplementos', 'Proteína de caseína de digestión lenta para complementar la dieta.', 'https://static.wixstatic.com/media/9eb74e_74d742ab94124cd382bb25041ad0a35b~mv2.jpg'],
             ['Optimum Nutrition Gold Standard 100% Isolate - Vanilla', 'Suplementos', 'Proteína aislada de suero para complementar la ingesta diaria de proteínas.', 'https://static.wixstatic.com/media/9eb74e_29421b239bb04af9a6d6ec296998ed2d~mv2.jpg'],
             ['Myprotein Creatine Monohydrate - Sin sabor', 'Suplementos', 'Creatina monohidrato en polvo para complementar ejercicios de alta intensidad.', 'https://static.wixstatic.com/media/9eb74e_1fd17a1b95d94fbe99fa2abcd45cd867~mv2.jpg'],
             ['Myprotein Impact Whey Isolate - Vanilla', 'Suplementos', 'Proteína aislada de suero para preparar batidos y complementar la dieta.', 'https://static.wixstatic.com/media/9eb74e_8e415f3f40914d5ea66aca02df4dd7f5~mv2.jpg'],
@@ -58,11 +58,39 @@ class CatalogoMarcasVerificadasSeeder extends Seeder
             ['Harbinger Pro WristWrap Gloves - Negro', 'Accesorios', 'Guantes con soporte de muñeca para entrenamientos de fuerza y ejercicios con pesas.', 'https://static.wixstatic.com/media/9eb74e_dd1a89b980cb412580b4178a01cd71e7~mv2.jpg'],
             ['Animal Pak - 44 Packs', 'Suplementos', 'Complemento multivitamínico en sobres; seguir la etiqueta y consultar advertencias.', 'https://static.wixstatic.com/media/9eb74e_01a30ba8325048d9999df7dce604500a~mv2.jpg'],
             ['Harbinger Padded Cotton Lifting Straps - Negro', 'Accesorios', 'Correas acolchadas para mejorar la sujeción en ejercicios con barras.', 'https://static.wixstatic.com/media/9eb74e_d4511ca1f0234ba69f668c178da4c237~mv2.jpg'],
-            ['Optimum Nutrition Glutamine Powder - Sin sabor', 'Suplementos', 'Glutamina en polvo para complementar la ingesta dietética de aminoácidos.', 'https://static.wixstatic.com/media/9eb74e_fc5d65fb72c64df1963e56aee9c3b93e~mv2.webp'],
-            ['Optimum Nutrition Opti-Men - 90 tabletas', 'Suplementos', 'Complemento multivitamínico formulado para adultos; consultar instrucciones de etiqueta.', 'https://static.wixstatic.com/media/9eb74e_f9219a4f89a94212968da38658e12511~mv2.jpg'],
+            ['Optimum Nutrition Glutamine Powder - Sin sabor', 'Suplementos', 'Glutamina en polvo para complementar la ingesta dietética de aminoácidos.', 'https://static.wixstatic.com/media/9eb74e_b07daef5c2b54b23ad1a08549a3f26b9~mv2.png'],
+            ['Optimum Nutrition Opti-Men - 90 tabletas', 'Suplementos', 'Complemento multivitamínico formulado para adultos; consultar instrucciones de etiqueta.', 'https://static.wixstatic.com/media/9eb74e_f2b9c812568643ee8fca9603f8cde64e~mv2.png'],
             ['Myprotein Vegan Protein Blend', 'Suplementos', 'Mezcla de proteínas vegetales para preparar batidos y complementar la alimentación.', 'https://static.wixstatic.com/media/9eb74e_ca1ec1d979ed4a929eb6699b4d78a98c~mv2.png'],
             ['BlenderBottle Strada Stainless Steel - Negro', 'Accesorios', 'Vaso mezclador de acero inoxidable para llevar bebidas y batidos.', 'https://static.wixstatic.com/media/9eb74e_bf53a0113b6d434281105ed280ff9df0~mv2.jpg'],
         ];
+
+
+        // Reparación limitada a cuatro enlaces de imagen que fallaron.
+        // No altera títulos, categoría, descripción, precio, stock, ni fotos
+        // editadas por el administrador posteriormente.
+        $reemplazosFotos = [
+            'MG-RV-07' => [
+                'https://static.wixstatic.com/media/9eb74e_c5bb256d9d6649d8be30c6efae73247a~mv2.jpg',
+                'https://static.wixstatic.com/media/9eb74e_4d84d6b746ea4c55b92444f784f6e510~mv2.jpg'
+            ],
+            'MG-RV-08' => [
+                'https://static.wixstatic.com/media/9eb74e_abe5d622592b4913839fe919551031b6~mv2.jpg',
+                'https://static.wixstatic.com/media/9eb74e_74d742ab94124cd382bb25041ad0a35b~mv2.jpg'
+            ],
+            'MG-RV-27' => [
+                'https://static.wixstatic.com/media/9eb74e_fc5d65fb72c64df1963e56aee9c3b93e~mv2.webp',
+                'https://static.wixstatic.com/media/9eb74e_b07daef5c2b54b23ad1a08549a3f26b9~mv2.png'
+            ],
+            'MG-RV-28' => [
+                'https://static.wixstatic.com/media/9eb74e_f9219a4f89a94212968da38658e12511~mv2.jpg',
+                'https://static.wixstatic.com/media/9eb74e_f2b9c812568643ee8fca9603f8cde64e~mv2.png'
+            ],
+        ];
+        foreach($reemplazosFotos as $clave=>$urls) {
+            DB::table('productos')->where($codigoCol,$clave)
+                ->where('foto',$urls[0])->where('precio_venta',0)->where('stock',0)
+                ->update(['foto'=>$urls[1]]);
+        }
 
         $agregados = 0; $existentes = 0; $sinCategoria = 0;
         DB::transaction(function() use ($productos, $categorias, $codigoCol,
