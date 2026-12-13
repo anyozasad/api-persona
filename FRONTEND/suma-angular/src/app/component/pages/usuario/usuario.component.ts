@@ -362,8 +362,8 @@ import {
                   <div *ngIf="!pedidoConfirmado; else pedidoEnviado" class="mallqui-order-details">
                     <div class="mallqui-order-product">
                       <img *ngIf="pedidoProducto.foto || imagenProductoIA(pedidoProducto)" [src]="imagenProductoIA(pedidoProducto) || pedidoProducto.foto" [alt]="pedidoProducto.nombre_producto + (imagenProductoIA(pedidoProducto) ? ' (imagen ilustrativa)' : '')" (error)="imagenProductoPresentacionError($event,pedidoProducto)">
-                       <img *ngIf="!pedidoProducto.foto" src="assets/mallqui/producto-sin-imagen.svg" [alt]="'Imagen no disponible para '+pedidoProducto.nombre_producto">
-                      <div><b>{{pedidoProducto.nombre_producto}}</b><small>Stock: {{pedidoProducto.stock}} unidades · Máximo por pedido: {{cantidadMaximaPedido}}</small><strong>S/ {{pedidoProducto.precio_venta | number:'1.2-2'}} por unidad</strong></div>
+                       <img *ngIf="!pedidoProducto.foto && !imagenProductoIA(pedidoProducto)" src="assets/mallqui/producto-sin-imagen.svg" [alt]="'Imagen no disponible para '+pedidoProducto.nombre_producto">
+                      <div><b>{{pedidoProducto.nombre_producto}}</b><small *ngIf="imagenProductoIA(pedidoProducto)">Imagen ilustrativa generada con IA. El envase real puede variar.</small><small>Stock: {{pedidoProducto.stock}} unidades · Máximo por pedido: {{cantidadMaximaPedido}}</small><strong>S/ {{pedidoProducto.precio_venta | number:'1.2-2'}} por unidad</strong></div>
                     </div>
                     <label for="mallqui-product-quantity">¿Cuántas unidades necesitas?</label>
                     <div class="mallqui-order-quantity">
@@ -761,6 +761,7 @@ import {
                 <article *ngFor="let p of productosInicioVisibles" class="mallqui-product-purchase-card">
                   <div class="mallqui-product-home-media" [class.has-photo]="!!p.foto || !!imagenProductoIA(p)" [class.mg-ai-photo]="!!imagenProductoIA(p)">
                     <img *ngIf="p.foto || imagenProductoIA(p)" class="mallqui-product-photo-hero" [src]="imagenProductoIA(p) || p.foto" [alt]="p.nombre_producto + (imagenProductoIA(p) ? ' (imagen ilustrativa)' : '')" loading="lazy" decoding="async" (error)="imagenProductoPresentacionError($event,p)">
+                    <small *ngIf="imagenProductoIA(p)" class="mallqui-product-ai-note">Imagen ilustrativa</small>
                     <img *ngIf="!p.foto && !imagenProductoIA(p)" class="mallqui-product-home-fallback" src="assets/mallqui/producto-sin-imagen.svg" [alt]="'Imagen no disponible para '+(p.nombre_producto || 'producto')">
                   </div>
                   <div class="mallqui-product-home-copy">
