@@ -16,7 +16,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
   selector: 'app-admin-integrado',
   standalone: true,
   imports: [CommonModule, FormsModule, ProductosComponent, AdminComunicacionComponent, AdminGymSuiteComponent, AdminApplicationsComponent, AdminDashboardToolsComponent, AdminEstadisticasFigmaComponent],
-  styleUrls: ['../mallqui-admin.css', '../ui-readable.css', './styles/admin-live.css', '../crossfit-final.css', './styles/admin-dashboard-polish.css', './styles/admin-dashboard-premium.css', './styles/admin-mantis-interactions.css', './styles/admin-dashboard-refined.css', './styles/admin-mantis-reference.css', './styles/admin-efsrt-validation.css', './styles/admin-mallqui-original-palette.css', './styles/admin-claridad.css', './styles/admin-efsrt-simplificado.css', './styles/admin-navegacion-clara.css', './styles/admin-usabilidad.css', './styles/admin-ux-claridad-final.css', './styles/admin-auditoria-practica.css', './styles/admin-pasos-faciles.css', './styles/admin-experiencia-amigable.css', './styles/admin-carbon-premium.css', './styles/admin-reservas-claras.css', './styles/admin-ui-product-finish.css', './styles/admin-mobile-topbar.css', './styles/admin-identidad-premium-real.css', './styles/admin-diseno-referencia-vigorlook.css', './styles/admin-vigorlook-sistema-unificado.css', './styles/admin-navegacion-interior-editorial.css', './styles/admin-menu-logout-premium-final.css', './styles/admin-notificaciones-vigorlook-premium.css', './styles/admin-cinco-modulos-refinados.css', './styles/admin-gymdash-figma-2026.css', './styles/admin-gymdash-layout-final.css', './styles/admin-gymdash-fidelidad-final.css', './styles/admin-gymdash-captura-exacta.css', './styles/admin-gymdash-usuarios-cards.css', './styles/admin-gymdash-menu-botones.css', './styles/admin-gymdash-config-fiel.css', './styles/admin-rutinas-figma-fiel.css', './styles/admin-usuarios-figma-fiel.css', './styles/admin-ejercicios-modal-figma.css', './styles/admin-gymdash-menu-colapsable.css', './styles/admin-gymdash-cuenta-final.css'],
+  styleUrls: ['../mallqui-admin.css', '../ui-readable.css', './styles/admin-live.css', '../crossfit-final.css', './styles/admin-dashboard-polish.css', './styles/admin-dashboard-premium.css', './styles/admin-mantis-interactions.css', './styles/admin-dashboard-refined.css', './styles/admin-mantis-reference.css', './styles/admin-efsrt-validation.css', './styles/admin-mallqui-original-palette.css', './styles/admin-claridad.css', './styles/admin-efsrt-simplificado.css', './styles/admin-navegacion-clara.css', './styles/admin-usabilidad.css', './styles/admin-ux-claridad-final.css', './styles/admin-auditoria-practica.css', './styles/admin-pasos-faciles.css', './styles/admin-experiencia-amigable.css', './styles/admin-carbon-premium.css', './styles/admin-reservas-claras.css', './styles/admin-ui-product-finish.css', './styles/admin-mobile-topbar.css', './styles/admin-identidad-premium-real.css', './styles/admin-diseno-referencia-vigorlook.css', './styles/admin-vigorlook-sistema-unificado.css', './styles/admin-navegacion-interior-editorial.css', './styles/admin-menu-logout-premium-final.css', './styles/admin-notificaciones-vigorlook-premium.css', './styles/admin-cinco-modulos-refinados.css', './styles/admin-gymdash-figma-2026.css', './styles/admin-gymdash-layout-final.css', './styles/admin-gymdash-fidelidad-final.css', './styles/admin-gymdash-captura-exacta.css', './styles/admin-gymdash-usuarios-cards.css', './styles/admin-gymdash-menu-botones.css', './styles/admin-gymdash-config-fiel.css', './styles/admin-rutinas-figma-fiel.css', './styles/admin-usuarios-figma-fiel.css', './styles/admin-ejercicios-modal-figma.css', './styles/admin-gymdash-menu-colapsable.css', './styles/admin-gymdash-cuenta-final.css', './styles/admin-mobile-responsive-final-2026.css'],
   encapsulation: ViewEncapsulation.None,
   template: `
   <div id="mallqui-gymdash-reference" class="admin-shell admin-home-redesign mg-admin-studio mg-admin-vigorlook" [class.admin-sidebar-collapsed]="sidebarCerrado" [class.mg-mantis-collapsed]="sidebarCerrado" [class.mg-mantis-dark]="modoDashboard==='oscuro'" [class.mg-mantis-compact]="densidadDashboard==='compacta'" [class.mg-gymdash-home]="seccion==='dashboard'" [class.gd-members-screen]="seccion==='clientes'" [class.gd-figma-primary]="gdVistaFigmaPrincipal">
@@ -179,7 +179,10 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
         <footer><button type="button" (click)="restablecerAparienciaMantis()">Restablecer apariencia</button></footer>
       </aside>
     </div>
-    <aside class="mg-current-sidebar">
+    <button type="button" class="mg-mobile-navigation-backdrop"
+      *ngIf="!sidebarCerrado" (click)="toggleSidebar()"
+      aria-label="Cerrar menú de navegación y volver al contenido"></button>
+    <aside class="mg-current-sidebar" id="mallqui-admin-menu">
       <div class="mg-brand" aria-label="Mallqui Gym, panel de administración">
         <img class="mg-brand-logo" src="/assets/mallqui-logo.svg" alt="" width="44" height="44">
         <span class="gd-plain-brand">Mallqui Gym</span>
@@ -4109,6 +4112,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   };
 
   sidebarCerrado = false;
+  private vistaMovilAdmin = false;
   actualizandoDatos = false;
   ultimaActualizacion = '';
   ultimaActualizacionTs = 0;
@@ -4811,6 +4815,8 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   constructor(public auth: AuthService, private api: AdminApiService, private router: Router, @Optional() private route?: ActivatedRoute) {}
 
   ngOnInit(): void {
+    this.vistaMovilAdmin = typeof window !== 'undefined' && window.innerWidth <= 900;
+    this.sidebarCerrado = this.vistaMovilAdmin;
     // Las rutas directas /productos, /pagos, /reservas, etc. deben abrir su módulo,
     // no volver al resumen por defecto.
     // Mantener la ubicación después de F5 sin usar rutas ocultas ni guardar datos privados.
@@ -4850,9 +4856,9 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     if (this.seccion === 'clientes' && traslado?.mallquiAbrirNuevoSocio) this.nuevoCliente();
     this.activarGrupoDeSeccion(this.seccion);
     try{
-      // Mostrar siempre nombres y módulos al entrar: el menú colapsado confundía al usuario.
-      this.sidebarCerrado = false;
-      localStorage.setItem('mallqui_admin_sidebar_closed','0');
+      // En escritorio se muestra la barra; en celular debe comenzar CERRADA.
+      this.sidebarCerrado = this.vistaMovilAdmin;
+      localStorage.setItem('mallqui_admin_sidebar_closed',this.sidebarCerrado ? '1' : '0');
       this.autoRefreshActivo = localStorage.getItem('mallqui_admin_auto_refresh') !== '0';
       const tema=localStorage.getItem('mallqui_mantis_tema');
       const color=localStorage.getItem('mallqui_mantis_color');
@@ -4863,7 +4869,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       if(color!=='plomo')localStorage.setItem('mallqui_mantis_color','plomo');
       if(densidad==='normal'||densidad==='compacta') this.densidadDashboard=densidad;
     }catch{
-      this.sidebarCerrado = false;
+      this.sidebarCerrado = this.vistaMovilAdmin;
       this.autoRefreshActivo = true;
     }
     // Cada pantalla carga solo sus datos. No consultar todos los módulos
@@ -5066,7 +5072,18 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
 
   toggleSidebar(): void {
     this.sidebarCerrado = !this.sidebarCerrado;
-    try{localStorage.setItem('mallqui_admin_sidebar_closed', this.sidebarCerrado ? '1' : '0');}catch{}
+    if(!this.vistaMovilAdmin) {
+      try{localStorage.setItem('mallqui_admin_sidebar_closed', this.sidebarCerrado ? '1' : '0');}catch{}
+    }
+    if(this.vistaMovilAdmin && typeof window !== 'undefined') window.scrollTo(0, window.scrollY);
+  }
+
+  @HostListener('window:resize')
+  ajustarVistaAdminCelular():void {
+    const ahoraMovil = typeof window !== 'undefined' && window.innerWidth <= 900;
+    if(ahoraMovil === this.vistaMovilAdmin) return;
+    this.vistaMovilAdmin = ahoraMovil;
+    this.sidebarCerrado = ahoraMovil;
   }
 
   get etiquetaModuloActual():string{
@@ -5554,6 +5571,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
 
   @HostListener('document:keydown.escape')
   cerrarControlesConEscape():void{
+    if(this.vistaMovilAdmin) this.sidebarCerrado = true;
     this.cerrarMenuReserva();
     this.cerrarMenusMantis();
     this.personalizadorAbierto=false;
@@ -5564,8 +5582,8 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     this.guardarAparienciaMantis('tema','claro');
     this.guardarAparienciaMantis('color','plomo');
     this.guardarAparienciaMantis('densidad','normal');
-    this.sidebarCerrado=false;
-    try{localStorage.setItem('mallqui_admin_sidebar_closed','0');}catch{}
+    this.sidebarCerrado=this.vistaMovilAdmin;
+    try{localStorage.setItem('mallqui_admin_sidebar_closed',this.sidebarCerrado?'1':'0');}catch{}
   }
 
   maxIngresoGrafico():number{
@@ -6821,6 +6839,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   }
 
   cambiarSegcion(id: string): void {
+    if(this.vistaMovilAdmin) this.sidebarCerrado = true;
     this.cerrarMenuReserva();
     const destino=this.normalizarSegcion(id);
     if(destino!=='reservas')this.reservaError='';
