@@ -201,3 +201,53 @@
   object-fit:contain!important;
   object-position:center!important;
 }
+
+/* UN SOLO FONDO DE ESTUDIO PARA TODAS LAS FOTOS REALES.
+   El envase llega con transparencia desde el componente; el fondo y
+   la luz se dibujan aquí, sin un segundo rectángulo dentro de la imagen. */
+.member-page .member-shop-page .mallqui-product-purchase-card
+  .mallqui-product-home-media.mg-real-brand-photo {
+  background:
+    radial-gradient(ellipse 73% 71% at 50% 36%,
+      #464b52 0%, #343941 39%, #262d34 71%, #171d24 100%)!important;
+}
+.member-page .member-shop-page .mallqui-product-purchase-card
+  .mallqui-product-home-media.mg-real-brand-photo::before {
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  z-index:0!important;
+  left:0!important;right:0!important;
+  bottom:0!important;height:17%!important;
+  border-top:1px solid rgba(221,230,237,.075)!important;
+  background:linear-gradient(180deg,#2d343c 0%,#20272e 56%,#171d23 100%)!important;
+  pointer-events:none!important;
+}
+.member-page .member-shop-page .mallqui-product-purchase-card
+  .mallqui-product-home-media.mg-real-brand-photo::after {
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  z-index:0!important;
+  left:18%!important;
+  width:64%!important;
+  bottom:10%!important;
+  height:9%!important;
+  border-radius:50%!important;
+  background:radial-gradient(ellipse at center,
+    rgba(0,0,0,.51) 0%,rgba(0,0,0,.22) 44%,transparent 78%)!important;
+  pointer-events:none!important;
+}
+.member-page .member-shop-page .mallqui-product-purchase-card
+  .mallqui-product-home-media.mg-real-brand-photo
+  img.mallqui-product-photo-hero {
+  position:relative!important;
+  z-index:2!important;
+  padding:7px!important;
+  mix-blend-mode:normal!important;
+  background:transparent!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  filter:none!important;
+  transform:none!important;
+}
