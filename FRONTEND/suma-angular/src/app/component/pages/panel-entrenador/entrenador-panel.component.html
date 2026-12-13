@@ -4,7 +4,9 @@
   [class.gd-trainer-students-view]="seccion==='clientes'"
   [class.gd-coach-schedule-mode]="seccion==='clases'"
   [class.gd-trainer-primary]="['resumen','clientes','ejercicios','rutinas','estadisticas','notificaciones','configuracion'].includes(seccion)">
-  <aside class="trainer-sidebar" aria-label="Navegación del entrenador">
+  <button *ngIf="!menuContraido" type="button" class="trainer-mobile-backdrop"
+    aria-label="Cerrar menú y volver al contenido" (click)="alternarMenu()"></button>
+  <aside class="trainer-sidebar" id="mallqui-entrenador-menu" aria-label="Navegación del entrenador">
     <div class="trainer-sidebar-head">
     <button type="button" class="brand" aria-label="Ir al inicio de mi panel de entrenador" title="Inicio del entrenador" (click)="cambiar('resumen')">
       <img src="assets/mallqui-logo.svg" alt="Mallqui Gym">
@@ -52,6 +54,9 @@
         <p *ngIf="seccion!=='clases'">{{nombreEntrenador}} <span aria-hidden="true">·</span> Tú preparas rutinas, explicas ejercicios y registras quién asistió a tus clases.</p>
       </div>
       <div class="trainer-toolbar">
+        <button type="button" class="trainer-mobile-menu-open" (click)="alternarMenu()"
+          [attr.aria-expanded]="!menuContraido" aria-controls="mallqui-entrenador-menu"
+          [attr.aria-label]="menuContraido ? 'Abrir menú del entrenador' : 'Cerrar menú del entrenador'">☰</button>
         <button type="button" class="trainer-top-notifications" (click)="cambiar('notificaciones')"
           [attr.aria-label]="'Ver notificaciones. ' + gdSolicitudesPendientesEntrenador.length + ' solicitudes pendientes'"
           [attr.aria-current]="seccion==='notificaciones' ? 'page' : null"
