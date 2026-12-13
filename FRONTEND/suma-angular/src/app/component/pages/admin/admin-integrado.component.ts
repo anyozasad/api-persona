@@ -7081,7 +7081,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   fotoProductoDisponibleDashboard(foto:any):boolean {
     const valor=String(foto||'').trim();
     return /^data:image\/(?:png|jpe?g|webp);base64,/i.test(valor) ||
-      /^\/?assets\/mallqui\/[a-zA-Z0-9_./-]+\.(?:png|jpe?g|webp)$/i.test(valor);
+      /^\/?assets\/mallqui\/[a-zA-Z0-9_./-]+\.(?:png|jpe?g|webp|svg)$/i.test(valor);
   }
 
   get productosConImagenDashboard():number {
