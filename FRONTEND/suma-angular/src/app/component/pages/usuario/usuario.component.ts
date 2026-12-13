@@ -361,7 +361,7 @@ import {
                   </div>
                   <div *ngIf="!pedidoConfirmado; else pedidoEnviado" class="mallqui-order-details">
                     <div class="mallqui-order-product">
-                      <img *ngIf="pedidoProducto.foto" [src]="pedidoProducto.foto" [alt]="pedidoProducto.nombre_producto" (error)="imagenProductoError(pedidoProducto)">
+                      <img *ngIf="pedidoProducto.foto || imagenProductoIA(pedidoProducto)" [src]="imagenProductoIA(pedidoProducto) || pedidoProducto.foto" [alt]="pedidoProducto.nombre_producto + (imagenProductoIA(pedidoProducto) ? ' (imagen ilustrativa)' : '')" (error)="imagenProductoPresentacionError($event,pedidoProducto)">
                        <img *ngIf="!pedidoProducto.foto" src="assets/mallqui/producto-sin-imagen.svg" [alt]="'Imagen no disponible para '+pedidoProducto.nombre_producto">
                       <div><b>{{pedidoProducto.nombre_producto}}</b><small>Stock: {{pedidoProducto.stock}} unidades · Máximo por pedido: {{cantidadMaximaPedido}}</small><strong>S/ {{pedidoProducto.precio_venta | number:'1.2-2'}} por unidad</strong></div>
                     </div>
@@ -410,7 +410,7 @@ import {
               <div class="mg-cart-items" *ngIf="carritoProductos.length; else carritoVacio">
                 <article *ngFor="let item of carritoProductos">
                   <div class="mg-cart-item-image">
-                    <img [src]="item.foto || 'assets/mallqui/producto-sin-imagen.svg'" [alt]="item.nombre_producto" (error)="imagenProductoError(item)">
+                    <img [src]="imagenProductoIA(item) || item.foto || 'assets/mallqui/producto-sin-imagen.svg'" [alt]="item.nombre_producto" (error)="imagenProductoPresentacionError($event,item)">
                   </div>
                   <div class="mg-cart-item-info">
                     <b>{{item.nombre_producto}}</b>
@@ -759,9 +759,9 @@ import {
               </div>
               <div class="mallqui-products-home-grid" *ngIf="productosDisponibles.length && productosInicioVisibles.length; else sinProductosInicio">
                 <article *ngFor="let p of productosInicioVisibles" class="mallqui-product-purchase-card">
-                  <div class="mallqui-product-home-media" [class.has-photo]="!!p.foto">
-                    <img *ngIf="p.foto" class="mallqui-product-photo-hero" [src]="p.foto" [alt]="p.nombre_producto" loading="lazy" decoding="async" (error)="imagenProductoError(p)">
-                    <img *ngIf="!p.foto" class="mallqui-product-home-fallback" src="assets/mallqui/producto-sin-imagen.svg" [alt]="'Imagen no disponible para '+(p.nombre_producto || 'producto')">
+                  <div class="mallqui-product-home-media" [class.has-photo]="!!p.foto || !!imagenProductoIA(p)" [class.mg-ai-photo]="!!imagenProductoIA(p)">
+                    <img *ngIf="p.foto || imagenProductoIA(p)" class="mallqui-product-photo-hero" [src]="imagenProductoIA(p) || p.foto" [alt]="p.nombre_producto + (imagenProductoIA(p) ? ' (imagen ilustrativa)' : '')" loading="lazy" decoding="async" (error)="imagenProductoPresentacionError($event,p)">
+                    <img *ngIf="!p.foto && !imagenProductoIA(p)" class="mallqui-product-home-fallback" src="assets/mallqui/producto-sin-imagen.svg" [alt]="'Imagen no disponible para '+(p.nombre_producto || 'producto')">
                   </div>
                   <div class="mallqui-product-home-copy">
                     <span>{{nombreCategoriaProductoInicio(p)}}</span>
@@ -4007,6 +4007,27 @@ export class UsuarioComponent implements OnInit, OnDestroy {
       return '/'+src;
     if(/^https?:\/\//i.test(src) || src.startsWith('/'))return src;
     return null;
+  }
+
+  // Fotografías ilustrativas del catálogo, generadas con IA a partir de los productos mostrados.
+  // Los datos reales del inventario y la fotografía original del backend no se modifican.
+  imagenProductoIA(p:any):string|null{
+    const nombre=String(p?.nombre_producto||'').trim().toLocaleLowerCase('es');
+    const imagenes:Record<string,string>={
+      'producto prueba 10':'https://static.wixstatic.com/media/9eb74e_978031a5d6b242f4b9e57628b802b61c~mv2.png',
+      'correas para pesas an usa - azul':'https://static.wixstatic.com/media/9eb74e_21f7c9a3c75d4c4cbaf3b2951aafa32a~mv2.png',
+      'an pro mass xl - sobre 60 g':'https://static.wixstatic.com/media/9eb74e_e7807b00d8f24cb9b959e493c5b3a674~mv2.png'
+    };
+    return imagenes[nombre]||null;
+  }
+
+  imagenProductoPresentacionError(event:Event,p:any):void{
+    const img=event?.target as HTMLImageElement|null;
+    if(img && this.imagenProductoIA(p) && p?.foto && img.src!==p.foto){
+      img.src=p.foto; // Si la foto ilustrativa falla, usa el original del inventario.
+      return;
+    }
+    this.imagenProductoError(p);
   }
 
   imagenProductoError(p:any):void{if(p)p.foto=null;}
