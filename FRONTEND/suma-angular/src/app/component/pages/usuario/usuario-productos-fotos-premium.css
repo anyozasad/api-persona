@@ -6,8 +6,8 @@
   display:grid!important;
   place-items:center!important;
   width:100%!important;
-  height:284px!important;
-  min-height:284px!important;
+  height:324px!important;
+  min-height:324px!important;
   margin:0 0 17px!important;
   padding:0!important;
   overflow:hidden!important;
@@ -70,9 +70,9 @@
 }
 .member-page .mallqui-order-product img.mg-product-detail-photo {
   display:block!important;
-  width:116px!important;
-  height:145px!important;
-  max-width:35%!important;
+  width:174px!important;
+  height:215px!important;
+  max-width:40%!important;
   min-width:0!important;
   flex-shrink:0!important;
   object-fit:contain!important;
@@ -98,13 +98,70 @@
 }
 @media (max-width:1100px) {
   .member-page .member-shop-page .mallqui-product-purchase-card .mallqui-product-home-media {
-    height:254px!important;
-    min-height:254px!important;
+    height:296px!important;
+    min-height:296px!important;
   }
 }
 @media (max-width:650px) {
   .member-page .member-shop-page .mallqui-product-purchase-card .mallqui-product-home-media {
-    height:242px!important;
-    min-height:242px!important;
+    height:258px!important;
+    min-height:258px!important;
+  }
+}
+
+/* Información sencilla para que el socio comprenda el uso de cada artículo. */
+.member-page .member-shop-page .mallqui-product-purchase-card .mallqui-product-home-copy p.mg-product-purpose {
+  display:block!important;
+  -webkit-line-clamp:unset!important;
+  line-clamp:unset!important;
+  height:auto!important;
+  max-height:none!important;
+  min-height:70px!important;
+  margin:3px 0 8px!important;
+  overflow:visible!important;
+  white-space:normal!important;
+  font-size:12.5px!important;
+  line-height:1.55!important;
+  color:#cbd3d9!important;
+}
+.member-page .member-shop-page .mallqui-product-purchase-card .mallqui-product-home-copy p.mg-product-purpose strong {
+  color:#ff8597!important;
+  font-weight:800!important;
+}
+.member-page .mallqui-order-details .mg-product-purpose-detail {
+  padding:14px 16px!important;
+  margin:13px 0 17px!important;
+  background:#242b32!important;
+  border:1px solid rgba(218,229,240,.17)!important;
+  border-radius:4px!important;
+  color:#e9eff5!important;
+}
+.member-page .mallqui-order-details .mg-product-purpose-detail h4 {
+  font-size:15px!important;
+  line-height:1.4!important;
+  font-weight:800!important;
+  color:#fff!important;
+  margin:0 0 7px!important;
+}
+.member-page .mallqui-order-details .mg-product-purpose-detail p {
+  margin:0 0 7px!important;
+  line-height:1.55!important;
+  font-size:13px!important;
+  color:#d2dbe3!important;
+}
+.member-page .mallqui-order-details .mg-product-purpose-detail small {
+  color:#aab5c1!important;
+  font-size:11px!important;
+  line-height:1.5!important;
+  display:block!important;
+}
+@media(max-width:520px){
+  .member-page .mallqui-order-product img.mg-product-detail-photo {
+    width:118px!important;
+    height:150px!important;
+    max-width:38%!important;
+  }
+  .member-page .member-shop-page .mallqui-product-purchase-card .mallqui-product-home-copy p.mg-product-purpose {
+    min-height:0!important;
   }
 }
