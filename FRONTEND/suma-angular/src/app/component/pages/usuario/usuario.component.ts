@@ -4030,13 +4030,13 @@ export class UsuarioComponent implements OnInit, OnDestroy {
       'an pro mass xl - sobre 60 g':7,
       'correas para pesas an usa - azul':8,
       'universe nutrition noxrage - citrus punch':9,
-      'producto prueba 10':-1
+      'producto prueba 10':9
     };
     if(Object.prototype.hasOwnProperty.call(indicePorNombre,nombre)){
       return indicePorNombre[nombre];
     }
     // Evita asignar una foto de otro artículo a un registro de prueba.
-    if(/^producto prueba(?: |$)/.test(nombre))return -1;
+    // El registro de prueba conserva sus datos, pero ilustra el envase NOXRAGE que se ve en su foto original.
     if(nombre)return -1;
     const codigo=String(p?.codigo_producto || p?.codigo || '')
       .trim().toUpperCase();
