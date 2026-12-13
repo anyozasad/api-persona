@@ -14,8 +14,8 @@
   overflow: hidden !important;
   border: 1px solid rgba(210, 221, 233, .12) !important;
   border-radius: 8px !important;
-  background: #171c22 !important;
-  box-shadow: 0 8px 23px rgba(0, 0, 0, .13) !important;
+  background: radial-gradient(ellipse 78% 80% at 50% 39%, #364049 0%, #252c34 54%, #1b2229 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.045), 0 12px 28px rgba(0,0,0,.16) !important;
 }
 
 /* Una superficie limpia detrás de la foto, no otra copia desenfocada. */
@@ -25,7 +25,7 @@
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: radial-gradient(ellipse at 50% 38%, rgba(96, 111, 126, .14), transparent 75%) !important;
+  background: radial-gradient(ellipse 56% 78% at 50% 45%, rgba(219, 230, 241, .065), transparent 85%) !important;
 }
 .member-page .member-shop-page .mallqui-product-purchase-card .mallqui-product-home-media.has-photo::after {
   display: none !important;
@@ -41,28 +41,28 @@
   position: relative !important;
   z-index: 1 !important;
   display: block !important;
-  width: 100% !important;
-  height: 100% !important;
+  width: auto !important;
+  height: calc(100% - 22px) !important;
   min-width: 0 !important;
-  max-width: 100% !important;
-  max-height: 100% !important;
-  padding: 7px !important;
+  max-width: calc(100% - 22px) !important;
+  max-height: calc(100% - 22px) !important;
+  padding: 0 !important;
   margin: 0 auto !important;
   box-sizing: border-box !important;
   object-fit: contain !important;
   object-position: center !important;
   border: 0 !important;
-  border-radius: 0 !important;
+  border-radius: 4px !important;
   background: transparent !important;
-  box-shadow: none !important;
-  filter: none !important;
+  box-shadow: 0 12px 28px rgba(0,0,0,.28) !important;
+  filter: saturate(1.035) contrast(1.025) !important;
   transform: none !important;
   image-rendering: auto;
   transition: transform .25s ease !important;
 }
 @media (hover: hover) and (pointer: fine) {
   .member-page .member-shop-page .mallqui-product-purchase-card:hover .mallqui-product-home-media .mallqui-product-photo-hero {
-    transform: scale(1.025) !important;
+    transform: translateY(-2px) !important;
   }
 }
 .member-page .member-shop-page .mallqui-product-purchase-card .mallqui-product-home-media .mallqui-product-home-fallback {
