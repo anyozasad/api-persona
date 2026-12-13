@@ -4067,152 +4067,163 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   }
 
 
-  // Las fotos reales de algunas marcas traen un fondo blanco incrustado.
-  // Lo retiramos solo de los bordes conectados al exterior, sin generar
-  // otra foto ni alterar el envase, sus logos, nombres o colores.
+  // Presentación de las fotografías auténticas sobre un fondo de estudio.
+  // Se suprime únicamente el fondo de la foto. Nunca se genera ni reemplaza
+  // el envase original, y los blancos de sus etiquetas se mantienen intactos.
   private readonly fotosMarcaSinFondo = new Map<string,string>();
 
-  prepararFondoFotoMarca(event:Event, p:any):void {
-    if(!this.esProductoReferenciaReal(p)) return;
+  prepararFondoFotoMarca(event:Event,p:any):void {
+    if(!this.esProductoReferenciaReal(p))return;
     const img=event.target as HTMLImageElement|null;
-    if(!img || !img.naturalWidth || !img.naturalHeight) return;
-    if(img.dataset['mallquiEstudioListo']==='1' && img.src.startsWith('data:image/')) return;
+    if(!img || !img.naturalWidth || !img.naturalHeight)return;
     const origen=img.currentSrc || img.src;
-    if(origen.startsWith('data:image/')) return;
-    const almacenada=this.fotosMarcaSinFondo.get(origen);
-    if(almacenada){
+    if(origen.startsWith('data:image/'))return;
+    const guardada=this.fotosMarcaSinFondo.get(origen);
+    if(guardada){
       img.dataset['mallquiEstudioListo']='1';
-      img.src=almacenada;
+      img.src=guardada;
       return;
     }
-    try {
-      const maxLado=820;
-      const escala=Math.min(1,maxLado/Math.max(img.naturalWidth,img.naturalHeight));
+    try{
+      const escala=Math.min(1,760/Math.max(img.naturalWidth,img.naturalHeight));
       const ancho=Math.max(1,Math.round(img.naturalWidth*escala));
       const alto=Math.max(1,Math.round(img.naturalHeight*escala));
+      if(ancho<50 || alto<50)return;
       const canvas=document.createElement('canvas');
       canvas.width=ancho;canvas.height=alto;
       const ctx=canvas.getContext('2d',{willReadFrequently:true});
       if(!ctx)return;
       ctx.drawImage(img,0,0,ancho,alto);
-      const pixels=ctx.getImageData(0,0,ancho,alto);
-      const datos=pixels.data;
-      const total=ancho*alto;
-      const visitados=new Uint8Array(total);
+      const pixeles=ctx.getImageData(0,0,ancho,alto);
+      const d=pixeles.data,total=ancho*alto;
+      const esquina=(x:number,y:number):boolean=>{
+        const i=(y*ancho+x)*4;
+        return d[i+3]===255 && Math.min(d[i],d[i+1],d[i+2])>212;
+      };
+      const margenX=Math.max(2,Math.round(ancho*.025));
+      const margenY=Math.max(2,Math.round(alto*.025));
+      const esquinas=[
+        esquina(margenX,margenY),esquina(ancho-margenX-1,margenY),
+        esquina(margenX,alto-margenY-1),esquina(ancho-margenX-1,alto-margenY-1)
+      ].filter(Boolean).length;
+      // No intervenir las fotografías que ya tienen estudio oscuro/transparencia.
+      if(esquinas<3)return;
+
+      // Fondo claro conectado con los bordes: se excluyen las letras y las
+      // zonas blancas interiores de los envases, que no forman parte del fondo.
+      const visitado=new Uint8Array(total);
       const cola=new Int32Array(total);
-      let entrada=0,salida=0;
-      const pareceFondoClaro=(i:number):boolean=>{
-        const k=i*4;
-        const r=datos[k],g=datos[k+1],b=datos[k+2];
-        return datos[k+3]>0
-          && Math.min(r,g,b)>213
-          && Math.max(r,g,b)-Math.min(r,g,b)<43
-          && r+g+b>669;
+      let ini=0,fin=0;
+      const fondo=(i:number):boolean=>{
+        const k=i*4,r=d[k],g=d[k+1],b=d[k+2];
+        return d[k+3]>0 && Math.min(r,g,b)>211
+          && Math.max(r,g,b)-Math.min(r,g,b)<47 && r+g+b>653;
       };
       const encolar=(i:number):void=>{
-        if(visitados[i] || !pareceFondoClaro(i))return;
-        visitados[i]=1;
-        cola[salida++]=i;
+        if(!visitado[i] && fondo(i)){
+          visitado[i]=1;
+          cola[fin++]=i;
+        }
       };
-      for(let x=0;x<ancho;x++){
-        encolar(x);
-        encolar((alto-1)*ancho+x);
-      }
-      for(let y=0;y<alto;y++){
-        encolar(y*ancho);
-        encolar(y*ancho+ancho-1);
-      }
-      while(entrada<salida){
-        const i=cola[entrada++];
-        const x=i%ancho;
+      for(let x=0;x<ancho;x++){encolar(x);encolar(total-ancho+x);}
+      for(let y=0;y<alto;y++){encolar(y*ancho);encolar(y*ancho+ancho-1);}
+      while(ini<fin){
+        const i=cola[ini++],x=i%ancho;
         if(x>0)encolar(i-1);
         if(x<ancho-1)encolar(i+1);
         if(i>=ancho)encolar(i-ancho);
         if(i<total-ancho)encolar(i+ancho);
       }
-      // Si no hay un fondo claro exterior, conservar la foto intacta.
-      if(salida<total*0.035)return;
+      if(fin<total*.025)return;
 
-      // Los envases claros (por ejemplo, una bolsa de proteína blanca)
-      // pueden confundirse con el fondo. Protegemos la silueta central
-      // delimitada por bordes y colores reales del propio envase.
-      const coloresX=new Int32Array(ancho);
-      const coloresY=new Int32Array(alto);
-      const bordeIzq=new Int32Array(alto);
-      const bordeDer=new Int32Array(alto);
-      const puntosFila=new Int32Array(alto);
-      bordeIzq.fill(ancho);
-      bordeDer.fill(-1);
-      let puntosColor=0;
+      // Algunas bolsas blancas no tienen contorno oscuro cerrado. En esos
+      // casos conservamos el interior completo de su silueta, sin agujeros.
+      const izquierda=new Int32Array(alto),derecha=new Int32Array(alto);
+      izquierda.fill(-1);derecha.fill(-1);
+      const xi=Math.floor(ancho*.08),xf=Math.ceil(ancho*.92);
       for(let y=0;y<alto;y++){
-        for(let x=0;x<ancho;x++){
+        let rr=0,gg=0,bb=0,cuenta=0;
+        const bandas=[
+          [Math.floor(ancho*.025),Math.floor(ancho*.09)],
+          [Math.floor(ancho*.91),Math.floor(ancho*.975)]
+        ];
+        for(const [a,b] of bandas){
+          for(let x=a;x<b;x++){
+            const k=(y*ancho+x)*4;
+            rr+=d[k];gg+=d[k+1];bb+=d[k+2];cuenta++;
+          }
+        }
+        if(!cuenta)continue;
+        const r=rr/cuenta,g=gg/cuenta,b=bb/cuenta;
+        let puntos=0,l=ancho,rgt=-1;
+        for(let x=xi;x<xf;x++){
           const k=(y*ancho+x)*4;
-          const r=datos[k],g=datos[k+1],b=datos[k+2];
-          const menor=Math.min(r,g,b),mayor=Math.max(r,g,b);
-          if(x>ancho*0.12 && x<ancho*0.85 &&
-              (menor<235 || mayor-menor>30)){
-            bordeIzq[y]=Math.min(bordeIzq[y],x);
-            bordeDer[y]=Math.max(bordeDer[y],x);
-            puntosFila[y]++;
-          }
-          if(x>ancho*0.15 && x<ancho*0.80 && mayor-menor>35){
-            coloresX[x]++;
-            coloresY[y]++;
-            puntosColor++;
+          const dif=Math.max(
+            Math.abs(d[k]-r),Math.abs(d[k+1]-g),Math.abs(d[k+2]-b)
+          );
+          if(dif>14){
+            puntos++;
+            if(x<l)l=x;
+            if(x>rgt)rgt=x;
           }
         }
-      }
-      const percentil=(cuentas:Int32Array,fraccion:number):number=>{
-        const objetivo=puntosColor*fraccion;
-        let acum=0;
-        for(let i=0;i<cuentas.length;i++){
-          acum+=cuentas[i];
-          if(acum>=objetivo)return i;
+        if(puntos>Math.max(7,ancho*.045) && rgt-l>ancho*.075){
+          izquierda[y]=l;derecha[y]=rgt;
         }
-        return cuentas.length-1;
-      };
-      const protegerClaro=puntosColor>total*0.008;
-      const limiteIzq=protegerClaro
-        ? percentil(coloresX,0.03)-ancho*0.14 : ancho;
-      const limiteDer=protegerClaro
-        ? percentil(coloresX,0.97)+ancho*0.012 : -1;
-      const limiteSup=protegerClaro
-        ? percentil(coloresY,0.03)-alto*0.075 : alto;
-      const limiteInf=protegerClaro
-        ? percentil(coloresY,0.97)+alto*0.002 : -1;
-      const margenFila=Math.max(2,Math.round(alto*0.006));
-      const izquierdaSuave=new Int32Array(alto);
-      const derechaSuave=new Int32Array(alto);
-      for(let y=0;y<alto;y++){
-        let izquierda=ancho,derecha=-1;
-        for(let v=Math.max(0,y-margenFila);
-            v<=Math.min(alto-1,y+margenFila);v++){
-          if(puntosFila[v]>8){
-            izquierda=Math.min(izquierda,bordeIzq[v]);
-            derecha=Math.max(derecha,bordeDer[v]);
+      }
+      let interiorQuitado=0,interiorTotal=0,filasValidas=0;
+      for(let y=Math.floor(alto*.2);y<Math.ceil(alto*.8);y++){
+        if(izquierda[y]<0)continue;
+        filasValidas++;
+        const l=izquierda[y],r=derecha[y];
+        for(let x=l;x<=r;x++){
+          interiorTotal++;
+          if(visitado[y*ancho+x])interiorQuitado++;
+        }
+      }
+      const protegerEnvaseBlanco=filasValidas>alto*.25
+        && interiorTotal>0 && interiorQuitado/interiorTotal>.17;
+
+      if(protegerEnvaseBlanco){
+        const lOriginal=izquierda.slice(),rOriginal=derecha.slice();
+        for(let y=0;y<alto;y++){
+          const li:number[]=[],rd:number[]=[];
+          for(let j=Math.max(0,y-4);j<=Math.min(alto-1,y+4);j++){
+            if(lOriginal[j]<0)continue;
+            li.push(lOriginal[j]);rd.push(rOriginal[j]);
+          }
+          if(li.length<3){izquierda[y]=-1;derecha[y]=-1;continue;}
+          li.sort((a,b)=>a-b);rd.sort((a,b)=>a-b);
+          izquierda[y]=li[Math.floor(li.length/2)];
+          derecha[y]=rd[Math.floor(rd.length/2)];
+        }
+        const suavidad=Math.max(2,Math.round(ancho*.006));
+        for(let y=0;y<alto;y++){
+          for(let x=0;x<ancho;x++){
+            const k=(y*ancho+x)*4;
+            if(izquierda[y]<0){d[k+3]=0;continue;}
+            const distancia=Math.min(x-izquierda[y],derecha[y]-x);
+            d[k+3]=distancia<=-1 ? 0
+              : distancia<suavidad
+                ? Math.round(255*Math.max(0,(distancia+1)/(suavidad+1)))
+                : 255;
           }
         }
-        izquierdaSuave[y]=Math.max(izquierda,limiteIzq);
-        derechaSuave[y]=Math.min(derecha,limiteDer);
-      }
-      for(let y=0;y<alto;y++){
-        const protegerFila=protegerClaro
-          && y>=limiteSup && y<=limiteInf
-          && derechaSuave[y]>=izquierdaSuave[y];
-        for(let x=0;x<ancho;x++){
-          const i=y*ancho+x;
-          const interiorEnvase=protegerFila
-            && x>=izquierdaSuave[y] && x<=derechaSuave[y];
-          if(visitados[i] && !interiorEnvase)datos[i*4+3]=0;
+      }else{
+        // Jarras, botes y botellas de borde definido: conservamos su
+        // silueta exacta, sin rellenar los espacios entre objetos.
+        for(let i=0;i<total;i++){
+          if(visitado[i])d[i*4+3]=0;
         }
       }
-      ctx.putImageData(pixels,0,0);
+      ctx.putImageData(pixeles,0,0);
       const resultado=canvas.toDataURL('image/png');
       this.fotosMarcaSinFondo.set(origen,resultado);
       img.dataset['mallquiEstudioListo']='1';
       img.src=resultado;
     }catch{
-      // Fotos remotas sin permiso CORS: se conserva la original.
+      // Si una foto no permite edición local se mantiene el original, sin
+      // filtros que la oscurezcan ni borren sus etiquetas.
     }
   }
 
