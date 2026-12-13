@@ -4075,7 +4075,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
       const numero=Number(codigo.slice(-2));
       const extensiones=['jpg','png','jpg','jpeg','jpg','jpg','jpg','jpg','jpg','jpg',
         'jpg','jpg','jpg','jpg','jpg','png','jpg','jpg','jpg','jpg','jpg','png',
-        'jpg','jpg','jpg','jpg','webp','jpg','png','jpg'];
+        'jpg','jpg','jpg','jpg','png','png','png','jpg'];
       const extension=extensiones[numero-1];
       if(extension)return '/assets/mallqui/marcas-reales/'+codigo.toLowerCase()+'.'+extension;
     }
