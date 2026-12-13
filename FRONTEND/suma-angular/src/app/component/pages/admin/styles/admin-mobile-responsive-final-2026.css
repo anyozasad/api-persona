@@ -1,5 +1,6 @@
 /* Mallqui Gym · ADMIN responsive 2026.
    Solo móvil/tablet; no altera la versión de escritorio ni los módulos. */
+#mallqui-gymdash-reference .mg-mobile-navigation-backdrop {display:none!important;}
 @media (max-width:900px){
   #mallqui-gymdash-reference#mallqui-gymdash-reference {
     display:block!important;
