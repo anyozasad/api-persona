@@ -166,31 +166,29 @@
   }
 }
 
-/* Fotografías de marcas reales: mismo fondo de estudio oscuro del
-   catálogo principal, incluso cuando la foto original viene sobre blanco.
-   No se recorta ni se sustituye la fotografía original de la marca. */
+/* Todos los artículos reales mantienen la foto y el mismo estudio
+   grafito de las primeras tarjetas. Sin filtros oscuros ni rectángulos blancos. */
 .member-page .member-shop-page .mallqui-product-purchase-card
   .mallqui-product-home-media.mg-real-brand-photo {
-  background:radial-gradient(ellipse at 50% 38%,#444b53 0%,#343b43 43%,#202830 100%)!important;
+  background:
+    radial-gradient(ellipse 65% 72% at 50% 41%,#454b51 0%,#343a41 52%,#20262d 100%)!important;
   border:1px solid rgba(207,220,232,.16)!important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 10px 25px rgba(0,0,0,.17)!important;
 }
-/* Integra los fondos blancos de las fotografías JPG en el panel oscuro.
-   Conserva las fotos completas, sin zoom y sin modificar las fichas. */
 .member-page .member-shop-page .mallqui-product-purchase-card
   .mallqui-product-home-media.mg-real-brand-photo img.mallqui-product-photo-hero {
-  mix-blend-mode:multiply!important;
-  filter:brightness(1.15) contrast(1.08) saturate(1.04)!important;
-}
-/* Una vez retirado el blanco de la fotografía mediante Canvas,
-   mostrar su transparencia real sobre el fondo oscuro, sin mezcla de color. */
-.member-page .member-shop-page .mallqui-product-purchase-card
-  .mallqui-product-home-media.mg-real-brand-photo
-  img.mallqui-product-photo-hero[data-mallqui-estudio-listo="1"] {
   mix-blend-mode:normal!important;
   filter:none!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  padding:12px!important;
+  image-rendering:auto!important;
 }
-
+.member-page .member-shop-page .mallqui-product-purchase-card:hover
+  .mallqui-product-home-media.mg-real-brand-photo img.mallqui-product-photo-hero {
+  filter:none!important;
+  transform:none!important;
+}
 .member-page .member-shop-page .mallqui-product-purchase-card
   .mallqui-product-home-media.mg-real-brand-photo .mallqui-product-ai-note {
   color:#fafafa!important;
