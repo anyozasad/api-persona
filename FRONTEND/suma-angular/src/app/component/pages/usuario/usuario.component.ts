@@ -6087,10 +6087,12 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     const empresa=c?.empresa||{};
     const periodoInicio=c?.periodo?.inicio||c?.periodo?.fecha_inicio||'-';
     const periodoFin=c?.periodo?.fin||c?.periodo?.fecha_fin||'-';
-    const numero=String(c?.numero_comprobante||('B001-'+String(c?.id_pago||'').padStart(8,'0')));
+    const esCpe=Boolean(c?.comprobante_electronico===true && c?.serie && c?.estado_sunat);
+    const numero=String(c?.numero_comprobante || 'PG-'+String(c?.id_pago||''));
     const monto=Math.max(0,Number(c?.monto||0));
-    const gravado=monto/1.18;
-    const igv=monto-gravado;
+    const gravado=esCpe && c?.operaciones_gravadas!==null && c?.operaciones_gravadas!==undefined
+      ? Number(c.operaciones_gravadas) : null;
+    const igv=esCpe && c?.igv!==null && c?.igv!==undefined ? Number(c.igv) : null;
 
     const entidades:Record<string,string>={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'};
     const safe=(v:any)=>String(v??'').replace(/[&<>"']/g,(m:string)=>entidades[m]||m);
@@ -6140,18 +6142,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     const ruc=String(empresa.ruc||'').trim();
     const rucValido=/^\d{11}$/.test(ruc);
     // Un RUC registrado NO demuestra que SUNAT haya aceptado un CPE.
-    const documentoTitulo='CONSTANCIA INTERNA DE PAGO';
-
-    const qrContenido=[
-      'MALLQUI GYM',
-      'COMPROBANTE '+numero,
-      'DNI '+String(c?.dni||''),
-      'FECHA '+fechaTexto,
-      'TOTAL '+monto.toFixed(2),
-      'OPERACION '+String(c?.numero_operacion||'')
-    ].join('|');
-    // Código de barras Data URI generado localmente: funciona también sin Internet.
-    const codigoLocal=code128DataUri(qrContenido,{height:72,module:2,quiet:12,text:false});
+    const documentoTitulo=esCpe ? 'BOLETA DE VENTA ELECTRÓNICA' : 'CONSTANCIA INTERNA DE PAGO';
 
     const html=`<!doctype html>
 <html>
@@ -6335,10 +6326,10 @@ export class UsuarioComponent implements OnInit, OnDestroy {
 <section class="ticket">
   <header class="center">
     <div class="empresa">${safe(empresa.nombre||'MALLQUI GYM')}</div>
-    <div class="empresa-sub">${safe(empresa.direccion||'JR. LOS LAURELES MZ 17 LT 18')}<br>PUCALLPA - UCAYALI - PERÚ</div>
+    <div class="empresa-sub">${safe(empresa.direccion||'Dirección no configurada')}<br>PUCALLPA - UCAYALI - PERÚ</div>
     ${rucValido ? '<div class="ruc">RUC '+safe(ruc)+'</div>' : ''}
     <div class="contacto">
-      ${empresa.telefono ? 'TELÉFONO '+safe(empresa.telefono) : 'TELÉFONO 939398148'}
+      ${empresa.telefono ? 'TELÉFONO '+safe(empresa.telefono) : ''}
       ${empresa.correo ? '<br>'+safe(empresa.correo) : ''}
     </div>
     <div class="doc-title">${safe(documentoTitulo)}</div>
@@ -6352,7 +6343,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     <div><span class="label">FECHA EMISIÓN:</span> ${safe(fechaTexto)} &nbsp; ${safe(horaTexto)}</div>
     <div><span class="label">VIGENCIA HASTA:</span> ${safe(periodoFin)}</div>
     <div><span class="label">MONEDA:</span> SOLES</div>
-    <div><span class="label">IGV:</span> 18.00 %</div>
+    ${esCpe && igv !== null ? '<div><span class="label">IGV registrado:</span> S/ '+igv.toFixed(2)+'</div>' : ''}
   </section>
 
   <div class="sep"></div>
@@ -6382,8 +6373,8 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   </table>
 
   <section class="totals">
-    <div class="total-line"><span>GRAVADA</span><span>S/</span><span>${gravado.toFixed(2)}</span></div>
-    <div class="total-line"><span>IGV</span><span>S/</span><span>${igv.toFixed(2)}</span></div>
+    ${esCpe && gravado!==null ? '<div class="total-line"><span>OPERACIÓN GRAVADA</span><span>S/</span><span>'+gravado.toFixed(2)+'</span></div>' : ''}
+    ${esCpe && igv!==null ? '<div class="total-line"><span>IGV</span><span>S/</span><span>'+igv.toFixed(2)+'</span></div>' : ''}
     <div class="total-line"><span>TOTAL</span><span>S/</span><span>${monto.toFixed(2)}</span></div>
   </section>
 
@@ -6397,16 +6388,12 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   </section>
 
   <footer class="footer">
-    Representación impresa de la ${safe(documentoTitulo)}.<br>
-    Conserva este comprobante como constancia de tu pago.
-    <div class="qr">
-      <img src="${safe(codigoLocal)}" alt="Código de barras interno del comprobante">
-      <div class="qr-fallback">Identificador interno: ${safe(numero)}</div>
-    </div>
+    ${esCpe ? 'Representación impresa de la boleta de venta electrónica registrada por el emisor.' : 'Constancia interna de pago de Mallqui Gym. No constituye boleta electrónica SUNAT.'}
     <div class="nota-legal">
-      ${rucValido
-        ? 'CONSTANCIA INTERNA: no es un comprobante electrónico autorizado por SUNAT. La emisión oficial requiere integración y respuesta de SUNAT.'
-        : 'RUC no configurado. Este documento es una constancia interna y no sustituye la boleta electrónica de SUNAT.'}
+      ${safe(c?.nota_tributaria || 'Verifica el estado de tu comprobante con el emisor.')}
+      ${esCpe ? '<div style="margin-top:8px">Consulta de validez CPE: www.sunat.gob.pe</div>' : ''}
+      ${esCpe && c?.valor_resumen ? '<div style="margin-top:6px;word-break:break-all">Valor resumen: '+safe(c.valor_resumen)+'</div>' : ''}
+      ${esCpe && c?.estado_sunat ? '<div>Estado informado: '+safe(c.estado_sunat)+'</div>' : ''}
     </div>
   </footer>
 </section>
