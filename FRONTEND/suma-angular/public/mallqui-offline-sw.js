@@ -3,7 +3,7 @@
  * NO guarda /api, perfiles, pagos, credenciales ni respuestas privadas.
  * Para acceder sin red se debe abrir una vez la aplicación con servidor activo.
  */
-const VERSION = 'mallqui-estaticos-2026-12-10-ligero-v5';
+const VERSION = 'mallqui-estaticos-2026-12-13-catalogo-unificado-v6';
 // No descargar el catálogo completo de fotos 4K al abrir la primera página.
 // Las imágenes que el cliente visita se guardan individualmente por fetch.
 const BASE_FILES = [
