@@ -362,7 +362,7 @@ import {
                   <div *ngIf="!pedidoConfirmado; else pedidoEnviado" class="mallqui-order-details">
                     <div class="mallqui-order-product">
                       <img class="mg-product-detail-photo" [src]="fotoCompletaProducto(pedidoProducto)" [alt]="pedidoProducto.nombre_producto" decoding="async" (error)="imagenProductoPresentacionError($event,pedidoProducto)">
-                      <div><b>{{pedidoProducto.nombre_producto}}</b><small *ngIf="!pedidoProducto.foto && imagenProductoIA(pedidoProducto)">Imagen ilustrativa generada con IA. El envase real puede variar.</small><small>Stock: {{pedidoProducto.stock}} unidades · Máximo por pedido: {{cantidadMaximaPedido}}</small><strong>S/ {{pedidoProducto.precio_venta | number:'1.2-2'}} por unidad</strong></div>
+                      <div><b>{{pedidoProducto.nombre_producto}}</b><small *ngIf="imagenProductoIA(pedidoProducto)">Imagen ilustrativa generada con IA. El envase real puede variar.</small><small>Stock: {{pedidoProducto.stock}} unidades · Máximo por pedido: {{cantidadMaximaPedido}}</small><strong>S/ {{pedidoProducto.precio_venta | number:'1.2-2'}} por unidad</strong></div>
                     </div>
                     <section class="mg-product-purpose-detail" aria-label="Información de uso del producto"><h4>¿Para qué sirve este producto?</h4><p>{{paraQueSirveProducto(pedidoProducto)}}</p><small *ngIf="esSuplementoProducto(pedidoProducto)">Información general. Revisa los ingredientes, las precauciones y el modo de uso en el envase original.</small></section>
                     <label for="mallqui-product-quantity">¿Cuántas unidades necesitas?</label>
@@ -761,7 +761,7 @@ import {
                 <article *ngFor="let p of productosInicioVisibles" class="mallqui-product-purchase-card">
                   <div class="mallqui-product-home-media" [class.has-photo]="!!p.foto || !!imagenProductoIA(p)" [class.mg-ai-photo]="!!imagenProductoIA(p)">
                     <img class="mallqui-product-photo-hero" style="position:absolute!important; inset:0!important; display:block!important; width:100%!important; height:100%!important; min-width:0!important; min-height:0!important; max-width:100%!important; max-height:100%!important; box-sizing:border-box!important; padding:18px!important; margin:0!important; object-fit:contain!important; object-position:center center!important; transform:none!important; filter:none!important; box-shadow:none!important; background:transparent!important;" [src]="fotoCompletaProducto(p)" [alt]="p.nombre_producto || 'Producto del gimnasio'" loading="lazy" decoding="async" (error)="imagenProductoPresentacionError($event,p)">
-                    <small *ngIf="!p.foto && imagenProductoIA(p)" class="mallqui-product-ai-note">Imagen ilustrativa</small>
+                    <small *ngIf="imagenProductoIA(p)" class="mallqui-product-ai-note">Imagen ilustrativa</small>
                   </div>
                   <div class="mallqui-product-home-copy">
                     <span>{{nombreCategoriaProductoInicio(p)}}</span>
@@ -4052,7 +4052,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   // Siempre priorizar la fotografía real, completa, del inventario de Mallqui Gym.
   // Las ilustraciones de IA se usan solo cuando no existe una foto original.
   fotoCompletaProducto(p:any):string{
-    return p?.foto || this.imagenProductoIA(p) || '/assets/mallqui/producto-sin-imagen.svg';
+    return this.imagenProductoIA(p) || p?.foto || '/assets/mallqui/producto-sin-imagen.svg';
   }
 
   private nombreInformativoProducto(p:any):string{
@@ -4110,19 +4110,20 @@ export class UsuarioComponent implements OnInit, OnDestroy {
       'un-collagen-pro','un-noxrage-fruit-punch',
       'an-pro-mass-xl','an-usa-correas-azul','un-noxrage-citrus-punch'
     ];
-    return '/assets/mallqui/productos-ia/'+archivos[indice]+'.png';
+    return '/assets/mallqui/productos-ia/'+archivos[indice]+'-studio-v2.png';
   }
 
-  // Respaldo: foto original -> ilustración de IA -> icono local.
+  // Si falla la imagen de estudio, mostrar la fotografía real del inventario.
+  // Evita ciclos infinitos al fallar ambas rutas.
   imagenProductoPresentacionError(event:Event,p:any):void{
     const img=event.target as HTMLImageElement|null;
     if(!img)return;
     const paso=img.dataset['mallquiFotoRespaldo']||'0';
     const original=String(p?.foto||'').trim();
-    const ilustracion=this.imagenProductoIA(p);
-    if(paso==='0' && original && ilustracion){
+    const estudio=this.imagenProductoIA(p);
+    if(paso==='0' && estudio && original){
       img.dataset['mallquiFotoRespaldo']='1';
-      img.src=ilustracion;
+      img.src=original;
       return;
     }
     if(paso!=='2'){
