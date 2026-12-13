@@ -4252,9 +4252,10 @@ export class UsuarioComponent implements OnInit, OnDestroy {
       }
       ctx.putImageData(pixeles,0,0);
 
-      // Foto profesional con el MISMO estudio retrato de las primeras
-      // presentaciones: luz cenital, suelo, sombra y reflejo suave.
-      // Se mantienen los colores y las etiquetas de la fotografía real.
+      // El mismo fondo de estudio se aplica desde CSS a TODAS las
+      // tarjetas mediante estudio-productos-unificado.svg. Aquí solo se
+      // presenta la fotografía original recortada y su reflejo, sin pintar
+      // otro fondo dentro de la imagen que rompa la uniformidad.
       let xMin=ancho,yMin=alto,xMax=-1,yMax=-1;
       for(let y=0;y<alto;y++){
         for(let x=0;x<ancho;x++){
@@ -4267,61 +4268,46 @@ export class UsuarioComponent implements OnInit, OnDestroy {
       if(xMax<=xMin || yMax<=yMin)return;
       const fotoW=xMax-xMin+1,fotoH=yMax-yMin+1;
       const escenario=document.createElement('canvas');
-      escenario.width=560;escenario.height=740;
+      escenario.width=560;
+      escenario.height=740;
       const ec=escenario.getContext('2d');
       if(!ec)return;
-      // Panel oscuro con foco difuso como Level Pro Creatine.
-      const pared=ec.createRadialGradient(280,300,36,280,312,460);
-      pared.addColorStop(0,'#4c4f52');
-      pared.addColorStop(.39,'#323438');
-      pared.addColorStop(.75,'#24282d');
-      pared.addColorStop(1,'#14191f');
-      ec.fillStyle=pared;ec.fillRect(0,0,560,740);
-      const halo=ec.createRadialGradient(280,318,10,280,328,300);
-      halo.addColorStop(0,'rgba(222,228,235,.09)');
-      halo.addColorStop(1,'rgba(222,228,235,0)');
-      ec.fillStyle=halo;ec.fillRect(0,0,560,560);
-      // Piso de fotografía y horizonte casi imperceptible.
-      const piso=ec.createLinearGradient(0,576,0,740);
-      piso.addColorStop(0,'#292c30');
-      piso.addColorStop(.33,'#21252a');
-      piso.addColorStop(1,'#151b21');
-      ec.fillStyle=piso;ec.fillRect(0,576,560,164);
-      ec.fillStyle='rgba(209,220,232,.045)';
-      ec.fillRect(0,576,560,1);
-      // Producto completo: base alineada y escalado sin deformación.
-      const escalaProducto=Math.min(375/fotoW,440/fotoH);
+      const escalaProducto=Math.min(390/fotoW,445/fotoH);
       const anchoFoto=Math.max(1,Math.round(fotoW*escalaProducto));
       const altoFoto=Math.max(1,Math.round(fotoH*escalaProducto));
       const fotoX=Math.round((560-anchoFoto)/2);
-      const fotoY=578-altoFoto;
-      // Sombra de contacto, bajo el envase y nunca encima de la etiqueta.
+      const fotoY=576-altoFoto;
+      // Sombra neutra y reflejo del producto, sobre fondo transparente.
       ec.save();
-      ec.translate(280,580);
+      ec.translate(280,578);
       ec.scale(1,.13);
-      const radioSombra=Math.max(128,anchoFoto*.57);
-      const sombra=ec.createRadialGradient(0,0,8,0,0,radioSombra);
+      const r=Math.max(125,anchoFoto*.52);
+      const sombra=ec.createRadialGradient(0,0,5,0,0,r);
       sombra.addColorStop(0,'rgba(0,0,0,.57)');
       sombra.addColorStop(1,'rgba(0,0,0,0)');
       ec.fillStyle=sombra;
-      ec.beginPath();ec.arc(0,0,radioSombra,0,Math.PI*2);ec.fill();
+      ec.beginPath();ec.arc(0,0,r,0,Math.PI*2);ec.fill();
       ec.restore();
-      // Reflejo discreto de la FOTO REAL (no imagen inventada).
       ec.save();
-      ec.translate(0,1158);
+      ec.translate(0,1152);
       ec.scale(1,-1);
-      ec.globalAlpha=.15;
+      ec.globalAlpha=.18;
       ec.filter='blur(3px)';
       ec.drawImage(canvas,xMin,yMin,fotoW,fotoH,fotoX,fotoY,anchoFoto,altoFoto);
       ec.restore();
-      const difuminar=ec.createLinearGradient(0,578,0,740);
-      difuminar.addColorStop(0,'rgba(22,27,33,.02)');
-      difuminar.addColorStop(.43,'rgba(22,27,33,.56)');
-      difuminar.addColorStop(1,'rgba(22,27,33,1)');
-      ec.fillStyle=difuminar;ec.fillRect(0,578,560,162);
+      // Desvanecer el reflejo en el suelo sin tocar el envase principal.
       ec.save();
-      ec.shadowColor='rgba(200,214,227,.14)';
-      ec.shadowBlur=9;
+      ec.globalCompositeOperation='destination-out';
+      const difuminar=ec.createLinearGradient(0,579,0,740);
+      difuminar.addColorStop(0,'rgba(0,0,0,0)');
+      difuminar.addColorStop(.52,'rgba(0,0,0,.70)');
+      difuminar.addColorStop(1,'rgba(0,0,0,1)');
+      ec.fillStyle=difuminar;
+      ec.fillRect(0,579,560,161);
+      ec.restore();
+      ec.save();
+      ec.shadowColor='rgba(220,225,235,.10)';
+      ec.shadowBlur=8;
       ec.drawImage(canvas,xMin,yMin,fotoW,fotoH,fotoX,fotoY,anchoFoto,altoFoto);
       ec.restore();
       const resultado=escenario.toDataURL('image/webp',.94);
