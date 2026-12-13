@@ -1818,36 +1818,59 @@ import {
                 <span class="mg-checkout-status-icon approved" aria-hidden="true">✓</span>
                 <h3>¡Pago aprobado!</h3>
                 <p>Tu pago fue confirmado por el gimnasio. La membresía figura como activa o programada según el periodo indicado.</p>
-                <p class="mg-checkout-result-info">Pago #PG-{{ultimaBoleta.id_pago}} confirmado. Comprobante N.º {{ultimaBoleta.numero_comprobante}}.</p>
+                <p class="mg-checkout-result-info">Pago #PG-{{ultimaBoleta.id_pago}} confirmado. {{ultimaBoleta.comprobante_electronico ? 'Boleta electrónica' : 'Referencia interna'}}: {{ultimaBoleta.numero_comprobante}}.</p>
                 <button type="button" class="mg-checkout-secondary" (click)="abrirModulo('inicio')">Ir al inicio</button>
               </article>
 
               <!-- La boleta existente se presenta como último paso y conserva el
                    mismo método imprimirBoleta para imprimir o guardar en PDF. -->
-              <article class="mg-checkout-receipt" aria-label="Boleta de pago confirmada">
-                <header><span>COMPROBANTE CONFIRMADO</span><h3>Tu boleta de Mallqui Gym</h3></header>
-                <div class="mg-checkout-receipt-paper">
-                  <div class="mg-receipt-center">
+              <article class="mg-checkout-receipt mg-cpe-peru" aria-label="Comprobante del pago">
+                <header>
+                  <span>{{ultimaBoleta.comprobante_electronico ? 'COMPROBANTE ELECTRÓNICO PERÚ' : 'PAGO CONFIRMADO'}}</span>
+                  <h3>{{ultimaBoleta.comprobante_electronico ? 'Boleta de venta electrónica' : 'Constancia de pago del gimnasio'}}</h3>
+                </header>
+                <div class="mg-checkout-receipt-paper mg-boleta-pe">
+                  <div class="mg-receipt-center mg-boleta-pe-heading">
                     <strong>{{ultimaBoleta.empresa?.nombre || 'MALLQUI GYM'}}</strong>
-                    <small>{{ultimaBoleta.empresa?.direccion || 'Pucallpa, Perú'}}</small>
+                    <small *ngIf="ultimaBoleta.empresa?.direccion">{{ultimaBoleta.empresa.direccion}}</small>
                     <small *ngIf="ultimaBoleta.empresa?.ruc">RUC: {{ultimaBoleta.empresa.ruc}}</small>
-                    <b>CONSTANCIA INTERNA DE PAGO</b>
+                    <b>{{ultimaBoleta.tipo_comprobante}}</b>
                     <strong>{{ultimaBoleta.numero_comprobante}}</strong>
                   </div>
-                  <div class="mg-receipt-row"><span>Fecha</span><b>{{fechaCortaPortal(ultimaBoleta.fecha_pago || ultimaBoleta.fecha)}}</b></div>
-                  <div class="mg-receipt-row"><span>Socio</span><b>{{ultimaBoleta.cliente || 'Socio Mallqui Gym'}}</b></div>
-                  <div class="mg-receipt-row"><span>Membresía</span><b>{{ultimaBoleta.membresia}}</b></div>
-                  <div class="mg-receipt-row"><span>Periodo</span><b>{{ultimaBoleta.periodo?.inicio || ultimaBoleta.periodo?.fecha_inicio}} al {{ultimaBoleta.periodo?.fin || ultimaBoleta.periodo?.fecha_fin}}</b></div>
-                  <div class="mg-receipt-row"><span>Método</span><b>{{ultimaBoleta.metodo_pago}}</b></div>
-                  <div class="mg-receipt-row mg-receipt-total"><span>Total pagado</span><b>S/ {{ultimaBoleta.monto | number:'1.2-2'}}</b></div>
-                  <div *ngIf="ultimaBoletaBarcode" class="mg-receipt-barcode">
-                    <img [src]="ultimaBoletaBarcode" alt="Código de barras de la constancia de pago">
+
+                  <p class="mg-boleta-pe-status" *ngIf="ultimaBoleta.comprobante_electronico">
+                    Documento electrónico registrado · Estado informado: {{ultimaBoleta.estado_sunat}}.
+                    Verifica los datos en SUNAT antes de utilizarlo para trámites.
+                  </p>
+                  <p class="mg-boleta-pe-warning" *ngIf="!ultimaBoleta.comprobante_electronico">
+                    Este documento acredita un pago registrado en Mallqui Gym.
+                    No es una boleta electrónica emitida ante SUNAT; no tiene serie ni correlativo tributario.
+                  </p>
+
+                  <div class="mg-receipt-row"><span>Fecha de {{ultimaBoleta.comprobante_electronico ? 'emisión' : 'pago'}}</span><b>{{fechaCortaPortal(ultimaBoleta.fecha_emision || ultimaBoleta.fecha_pago || ultimaBoleta.fecha)}}</b></div>
+                  <div class="mg-receipt-row"><span>Adquirente</span><b>{{ultimaBoleta.cliente || 'Sin nombre registrado'}}</b></div>
+                  <div class="mg-receipt-row" *ngIf="ultimaBoleta.dni"><span>Documento</span><b>{{ultimaBoleta.dni}}</b></div>
+                  <div class="mg-boleta-pe-items">
+                    <div class="mg-boleta-pe-items-head"><span>Cant.</span><span>Descripción</span><span>Importe</span></div>
+                    <div class="mg-boleta-pe-items-line">
+                      <span>1</span><span>{{ultimaBoleta.membresia || 'Membresía del gimnasio'}}</span>
+                      <b>S/ {{ultimaBoleta.monto | number:'1.2-2'}}</b>
+                    </div>
                   </div>
-                  <small class="mg-checkout-muted">{{ultimaBoleta.nota_tributaria}}</small>
+                  <div class="mg-receipt-row"><span>Periodo</span><b>{{ultimaBoleta.periodo?.inicio || ultimaBoleta.periodo?.fecha_inicio}} al {{ultimaBoleta.periodo?.fin || ultimaBoleta.periodo?.fecha_fin}}</b></div>
+                  <div class="mg-receipt-row"><span>Medio de pago</span><b>{{ultimaBoleta.metodo_pago}}</b></div>
+                  <div class="mg-receipt-row" *ngIf="ultimaBoleta.comprobante_electronico && ultimaBoleta.operaciones_gravadas !== null"><span>Operación gravada</span><b>S/ {{ultimaBoleta.operaciones_gravadas | number:'1.2-2'}}</b></div>
+                  <div class="mg-receipt-row" *ngIf="ultimaBoleta.comprobante_electronico && ultimaBoleta.igv !== null"><span>IGV informado</span><b>S/ {{ultimaBoleta.igv | number:'1.2-2'}}</b></div>
+                  <div class="mg-receipt-row mg-receipt-total"><span>Total pagado</span><b>S/ {{ultimaBoleta.monto | number:'1.2-2'}}</b></div>
+                  <div class="mg-boleta-pe-verify" *ngIf="ultimaBoleta.comprobante_electronico">
+                    <small *ngIf="ultimaBoleta.valor_resumen">Valor resumen: {{ultimaBoleta.valor_resumen}}</small>
+                    <a href="https://ww3.sunat.gob.pe/ol-ti-itconsvalicpe/ConsValiCpe.htm" target="_blank" rel="noopener noreferrer">Consultar validez del CPE en SUNAT</a>
+                  </div>
+                  <small class="mg-checkout-muted mg-boleta-pe-footer">{{ultimaBoleta.nota_tributaria}}</small>
                 </div>
                 <div class="mg-checkout-result-actions">
                   <button type="button" class="mg-checkout-submit" (click)="imprimirBoleta(ultimaBoleta)">
-                    Imprimir / guardar boleta en PDF
+                    {{ultimaBoleta.comprobante_electronico ? 'Imprimir boleta electrónica' : 'Imprimir constancia del pago'}}
                   </button>
                   <button type="button" class="mg-checkout-secondary" (click)="regresarHistorialPagos()">Volver a Mis pagos</button>
                 </div>
