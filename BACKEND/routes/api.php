@@ -29,6 +29,7 @@ use App\Http\Controllers\ReporteController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DashboardRapidoController;
 use App\Http\Controllers\PortalClienteController;
+use App\Http\Controllers\ComprobanteElectronicoController;
 use App\Http\Controllers\PortalEntrenadorController;
 use App\Http\Controllers\ReservaController;
 use App\Http\Controllers\CajaController;
@@ -279,6 +280,8 @@ Route::middleware(['auth:sanctum', 'rol:Administrador', 'auditoria'])->group(fun
     Route::apiResource('/pagos-membresia', PagoMembresiaController::class)->only(['index', 'show']);
     Route::post('/pagos-membresia/{idPago}/confirmar', [SolicitudPagoMembresiaController::class, 'confirmar']);
     Route::post('/pagos-membresia/{idPago}/rechazar', [SolicitudPagoMembresiaController::class, 'rechazar']);
+    // Registro de un CPE ya emitido por SUNAT/PSE; no genera boletas ficticias.
+    Route::post('/pagos-membresia/{idPago}/boleta-electronica', [ComprobanteElectronicoController::class, 'registrar']);
     Route::post('/membresias/contratar', [MembresiaProcesoController::class, 'contratar']);
     Route::post('/membresias/renovar', [MembresiaProcesoController::class, 'renovar']);
     Route::get('/clientes/{idCliente}/estado-membresia', [MembresiaProcesoController::class, 'estadoCliente']);
