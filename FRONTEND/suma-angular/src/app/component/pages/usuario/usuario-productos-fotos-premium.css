@@ -182,6 +182,15 @@
   mix-blend-mode:multiply!important;
   filter:brightness(1.15) contrast(1.08) saturate(1.04)!important;
 }
+/* Una vez retirado el blanco de la fotografía mediante Canvas,
+   mostrar su transparencia real sobre el fondo oscuro, sin mezcla de color. */
+.member-page .member-shop-page .mallqui-product-purchase-card
+  .mallqui-product-home-media.mg-real-brand-photo
+  img.mallqui-product-photo-hero[data-mallqui-estudio-listo="1"] {
+  mix-blend-mode:normal!important;
+  filter:none!important;
+}
+
 .member-page .member-shop-page .mallqui-product-purchase-card
   .mallqui-product-home-media.mg-real-brand-photo .mallqui-product-ai-note {
   color:#fafafa!important;
