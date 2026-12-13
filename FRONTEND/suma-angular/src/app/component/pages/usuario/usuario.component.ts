@@ -4073,7 +4073,9 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   private readonly fotosMarcaSinFondo = new Map<string,string>();
 
   prepararFondoFotoMarca(event:Event,p:any):void {
-    if(!this.esProductoReferenciaReal(p))return;
+    // Conservar las fotos de estudio existentes; aplicar el mismo acabado a
+    // todas las fotografías reales del catálogo y las nuevas del inventario.
+    if(this.imagenProductoIA(p))return;
     const img=event.target as HTMLImageElement|null;
     if(!img || !img.naturalWidth || !img.naturalHeight)return;
     const origen=img.currentSrc || img.src;
