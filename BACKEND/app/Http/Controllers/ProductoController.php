@@ -379,7 +379,7 @@ class ProductoController extends Controller
         if (array_key_exists('foto', $datos) && $datos['foto'] !== null && $datos['foto'] !== '') {
             abort_unless(
                 (preg_match('/^data:image\\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+\\/=]+$/i', $datos['foto']) === 1
-                || preg_match('~^/assets/mallqui/catalogo-ampliado/mg-n30-[0-9]{2}\\.svg$~D', $datos['foto']) === 1),
+                || preg_match('#^https://static\\.wixstatic\\.com/media/9eb74e_[a-f0-9]{32}~mv2\\.(?:jpg|jpeg|png|webp)$#Di', $datos['foto']) === 1),
                 422,
                 'La imagen del producto no tiene un formato válido.'
             );
@@ -433,7 +433,7 @@ class ProductoController extends Controller
         if (array_key_exists('foto', $datos) && $datos['foto'] !== null && $datos['foto'] !== '') {
             abort_unless(
                 (preg_match('/^data:image\\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+\\/=]+$/i', $datos['foto']) === 1
-                || preg_match('~^/assets/mallqui/catalogo-ampliado/mg-n30-[0-9]{2}\\.svg$~D', $datos['foto']) === 1),
+                || preg_match('#^https://static\\.wixstatic\\.com/media/9eb74e_[a-f0-9]{32}~mv2\\.(?:jpg|jpeg|png|webp)$#Di', $datos['foto']) === 1),
                 422,
                 'La imagen del producto no tiene un formato válido.'
             );
