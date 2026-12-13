@@ -1625,31 +1625,14 @@ import {
                 <h2>Mis pagos</h2>
               </div>
               <div class="mg-pay-reference-top-actions">
-                <button *ngIf="pagos.length" type="button" class="mg-pay-reference-view-real"
-                        (click)="mostrarPagosReales=!mostrarPagosReales;cerrarBoletaReferencia()">
-                  {{mostrarPagosReales ? 'Ver ejemplo' : 'Ver pagos reales'}}
-                </button>
+                
                 <button type="button" class="mg-pay-reference-action" (click)="alternarPagoDirecto()">▤ Pagar membresía</button>
               </div>
             </header>
 
-            <p class="mg-pay-reference-note" *ngIf="!mostrarPagosReales || !pagos.length" role="status">
-              Vista de ejemplo basada en tu referencia. No representa pagos efectuados ni comprobantes reales.
-            </p>
+            <p class="mg-pay-reference-note" *ngIf="!pagos.length" role="status">No hay pagos en tu cuenta. Aquí aparecerán operaciones confirmadas y comprobantes disponibles.</p>
 
-            <article class="mg-pay-reference-next" *ngIf="!mostrarPagosReales || !pagos.length">
-              <span class="mg-pay-reference-calendar" aria-hidden="true">▣</span>
-              <div class="mg-pay-reference-next-date">
-                <small>Próximo pago</small>
-                <strong>01 de abril de 2026</strong>
-              </div>
-              <div class="mg-pay-reference-next-plan">
-                <small>Plan Pro</small>
-                <strong>$40 / mes</strong>
-              </div>
-            </article>
-
-            <article class="mg-pay-reference-next" *ngIf="mostrarPagosReales && pagos.length">
+            <article class="mg-pay-reference-next" *ngIf="pagos.length">
               <span class="mg-pay-reference-calendar" aria-hidden="true">▣</span>
               <div class="mg-pay-reference-next-date">
                 <small>{{membresiaActual ? 'Fin de vigencia de tu membresía' : 'Próximo pago no programado'}}</small>
@@ -1667,7 +1650,7 @@ import {
                   <h3>Historial de pagos</h3>
                   <p>Transacciones recientes y comprobantes</p>
                 </div>
-                <button type="button" (click)="mostrarPagosReales && pagos.length ? descargarHistorialPagosReales() : descargarHistorialPagosReferencia()">
+                <button type="button" (click)="descargarHistorialPagosReales()">
                   Descargar
                 </button>
               </header>
@@ -1676,22 +1659,8 @@ import {
                   <thead>
                     <tr><th>Referencia</th><th>Fecha</th><th>Concepto</th><th>Total</th><th>Estado</th><th aria-label="Comprobante"></th></tr>
                   </thead>
-                  <tbody *ngIf="!mostrarPagosReales || !pagos.length">
-                    <tr *ngFor="let p of pagosVisualReferencia">
-                      <td class="mg-pay-reference-id">{{p.referencia}}</td>
-                      <td>{{p.fecha}}</td>
-                      <td>{{p.concepto}}</td>
-                      <td>{{p.total}}</td>
-                      <td><span class="mg-pay-reference-status" [class.rejected]="p.estado==='Rechazado'">{{p.estado}}</span></td>
-                      <td>
-                        <button type="button" class="mg-pay-reference-receipt mg-pay-reference-demo-button"
-                                [attr.aria-label]="p.estado==='Aprobado' ? 'Ver boleta de ejemplo de ' + p.referencia : 'Consultar pago rechazado ' + p.referencia"
-                                [attr.title]="p.estado==='Aprobado' ? 'Ver boleta de ejemplo' : 'Pago rechazado: no tiene boleta'"
-                                (click)="verBoletaReferencia(p)">▤</button>
-                      </td>
-                    </tr>
-                  </tbody>
-                  <tbody *ngIf="mostrarPagosReales && pagos.length">
+                  <tbody *ngIf="!pagos.length"><tr><td colspan="6" class="mg-pay-reference-empty">Aún no tienes pagos registrados. Cuando se confirme un pago, aquí podrás consultar su constancia y, si fue emitida, su boleta electrónica.</td></tr></tbody>
+                  <tbody *ngIf="pagos.length">
                     <tr *ngFor="let p of pagos">
                       <td class="mg-pay-reference-id">#PG-{{p.id_pago}}</td>
                       <td>{{fechaCortaPortal(p.fecha_pago)}}</td>
@@ -1706,7 +1675,7 @@ import {
                       </td>
                       <td>
                         <button type="button" *ngIf="p.estado_pago==='Completado'"
-                                class="mg-pay-reference-receipt" title="Ver comprobante real" (click)="abrirBoletaConfirmada(p)">▤</button>
+                                class="mg-pay-reference-receipt" title="Consultar comprobante del pago" (click)="abrirBoletaConfirmada(p)">▤</button>
                         <span *ngIf="p.estado_pago!=='Completado'" class="mg-pay-reference-receipt"
                               title="Sin comprobante confirmado" aria-label="Comprobante no disponible">▤</span>
                       </td>
@@ -1714,7 +1683,7 @@ import {
                   </tbody>
                 </table>
               </div>
-              <div class="mg-pay-reference-extra-actions" *ngIf="mostrarPagosReales && pagosPendientesCliente.length">
+              <div class="mg-pay-reference-extra-actions" *ngIf="pagosPendientesCliente.length">
                 <strong>Solicitudes pendientes</strong>
                 <div *ngFor="let p of pagosPendientesCliente">
                   <span>#PG-{{p.id_pago}} · {{p.metodo_pago}}</span>
@@ -1726,41 +1695,7 @@ import {
               </div>
             </article>
 
-            <!-- Las cuatro referencias de la captura son datos de demostración.
-                 Se muestran como vista previa, nunca se confunden con boletas de Laravel. -->
-            <article *ngIf="boletaEjemploSeleccionada" id="boleta-referencia-ejemplo" class="mg-pay-demo-receipt"
-                     aria-label="Vista previa de boleta de ejemplo">
-              <header class="mg-pay-demo-receipt-heading">
-                <div>
-                  <span>DOCUMENTO DE DEMOSTRACIÓN</span>
-                  <h3>{{boletaEjemploSeleccionada.estado==='Aprobado' ? 'Boleta de ejemplo' : 'Detalle del pago rechazado'}}</h3>
-                </div>
-                <button type="button" class="mg-pay-demo-close" (click)="cerrarBoletaReferencia()">Cerrar ×</button>
-              </header>
-              <p class="mg-pay-demo-warning" role="status">
-                Datos ilustrativos de la captura: no son un pago real, ni una boleta emitida por Mallqui Gym o SUNAT.
-              </p>
-              <div class="mg-pay-demo-paper" *ngIf="boletaEjemploSeleccionada.estado==='Aprobado'; else ejemploRechazado">
-                <div class="mg-pay-demo-stamp" aria-hidden="true">EJEMPLO · SIN VALIDEZ</div>
-                <div class="mg-pay-demo-center">
-                  <strong>MALLQUI GYM</strong>
-                  <small>Pucallpa, Perú</small>
-                  <h4>VISTA PREVIA DE BOLETA</h4>
-                  <span>Referencia de la captura: {{boletaEjemploSeleccionada.referencia}}</span>
-                </div>
-                <div class="mg-pay-demo-item"><span>Fecha del ejemplo</span><b>{{boletaEjemploSeleccionada.fecha}}</b></div>
-                <div class="mg-pay-demo-item"><span>Concepto</span><b>{{boletaEjemploSeleccionada.concepto}}</b></div>
-                <div class="mg-pay-demo-item"><span>Estado ilustrativo</span><b>{{boletaEjemploSeleccionada.estado}}</b></div>
-                <div class="mg-pay-demo-item mg-pay-demo-total"><span>Total ilustrativo</span><strong>{{boletaEjemploSeleccionada.total}}</strong></div>
-                <p>Esta vista solo reproduce los datos proporcionados en la referencia. No tiene serie fiscal, número de boleta real ni cliente verificado.</p>
-              </div>
-              <ng-template #ejemploRechazado>
-                <div class="mg-pay-demo-rejected" role="status">
-                  <strong>Pago rechazado · {{boletaEjemploSeleccionada.referencia}}</strong>
-                  <p>La fila muestra un pago rechazado en la referencia. No existe boleta aprobada para esta operación de ejemplo.</p>
-                </div>
-              </ng-template>
-            </article>
+            
           </section>
 
           <!-- Checkout de membresía. Ningún dato de tarjeta se recopila.
@@ -2495,7 +2430,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
 
   /** Datos exactos de la captura (GymFIT), exclusivamente para la vista ilustrativa.
    *  No se insertan en MySQL ni se usan para acreditar cobros de Mallqui Gym. */
-  mostrarPagosReales = false;
+  mostrarPagosReales = true;
   boletaEjemploSeleccionada: {referencia:string;fecha:string;concepto:string;total:string;estado:string}|null=null;
   get pagosPendientesCliente():any[]{return this.pagos.filter(p=>p.estado_pago==='Pendiente');}
 
