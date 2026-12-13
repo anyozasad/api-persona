@@ -4018,7 +4018,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   // Los otros productos conservan su foto real; jamás se modifican los datos MySQL.
   indiceImagenProductoIA(p:any):number{
     const nombre=String(p?.nombre_producto??p?.nombre??'')
-      .trim().toLocaleLowerCase('es').replace(/\\s+/g,' ');
+      .trim().toLocaleLowerCase('es').replace(/\s+/g,' ');
     const indicePorNombre:Record<string,number>={
       'level pro creatine monohydrate 250 g':0,
       'shaker un 20 años - blanco':1,
