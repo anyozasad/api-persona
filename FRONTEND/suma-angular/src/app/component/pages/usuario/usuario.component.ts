@@ -713,7 +713,7 @@ import {
                 <div>
                   <span>CATÁLOGO</span>
                    <h3>Elige tus productos</h3>
-                   <p>Productos reales del gimnasio. Puedes filtrar, añadir al carrito o hacer tu pedido en un solo paso.</p>
+                   <p>Productos del gimnasio y artículos de marcas reales. Compra los disponibles; en los de referencia, consulta primero el precio y las existencias.</p>
                 </div>
                 <div class="mallqui-products-home-meta">
                   <b>{{productosDisponibles.length}}</b>
@@ -759,9 +759,10 @@ import {
               </div>
               <div class="mallqui-products-home-grid" *ngIf="productosDisponibles.length && productosInicioVisibles.length; else sinProductosInicio">
                 <article *ngFor="let p of productosInicioVisibles" class="mallqui-product-purchase-card">
-                  <div class="mallqui-product-home-media" [class.has-photo]="!!p.foto || !!imagenProductoIA(p)" [class.mg-ai-photo]="!!imagenProductoIA(p)">
+                  <div class="mallqui-product-home-media" [class.has-photo]="!!p.foto || !!imagenProductoIA(p)" [class.mg-ai-photo]="!!imagenProductoIA(p)" [class.mg-real-brand-photo]="esProductoReferenciaReal(p)">
                     <img class="mallqui-product-photo-hero" style="position:absolute!important; inset:0!important; display:block!important; width:100%!important; height:100%!important; min-width:0!important; min-height:0!important; max-width:100%!important; max-height:100%!important; box-sizing:border-box!important; padding:18px!important; margin:0!important; object-fit:contain!important; object-position:center center!important; transform:none!important; filter:none!important; box-shadow:none!important; background:transparent!important;" [src]="fotoCompletaProducto(p)" [alt]="p.nombre_producto || 'Producto del gimnasio'" loading="lazy" decoding="async" (error)="imagenProductoPresentacionError($event,p)">
                     <small *ngIf="imagenProductoIA(p)" class="mallqui-product-ai-note">Imagen de presentación</small>
+                    <small *ngIf="esProductoReferenciaReal(p)" class="mallqui-product-ai-note">Foto real del producto · Referencia</small>
                   </div>
                   <div class="mallqui-product-home-copy">
                     <span>{{nombreCategoriaProductoInicio(p)}}</span>
@@ -773,7 +774,7 @@ import {
                     </div>
                   </div>
                   <span class="mallqui-product-home-status" [class.sin-stock]="p.stock<=0 || p.precio_venta<=0">
-                    {{esProductoPorConfirmar(p) ? 'PRÓXIMAMENTE' : (p.stock>0 && p.precio_venta>0 ? 'DISPONIBLE' : 'AGOTADO')}}
+                    {{esProductoPorConfirmar(p) ? 'POR CONFIRMAR' : (p.stock>0 && p.precio_venta>0 ? 'DISPONIBLE' : 'AGOTADO')}}
                   </span>
                   <button *ngIf="esProductoPorConfirmar(p)" type="button" class="mallqui-product-order-button mg-product-coming-soon"
                     (click)="abrirModulo('soporte')" title="Consultar disponibilidad de este artículo al personal">
@@ -3991,10 +3992,14 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     });
   }
 
-  // Nuevas fichas de catálogo sin disponibilidad ni precio confirmado.
-  // Cuando el administrador registre precio y stock, pasan a venta normal.
+  // Las referencias añadidas son productos de marcas reales, pero no se
+  // consideran disponibles en Mallqui Gym hasta confirmar precio y stock.
+  esProductoReferenciaReal(p:any):boolean {
+    return /^MG-RV-[0-9]{2}$/.test(String(p?.codigo_producto || p?.codigo || '').trim());
+  }
+
   esProductoPorConfirmar(p:any):boolean {
-    return /^MG-N30-/.test(String(p?.codigo_producto||''))
+    return this.esProductoReferenciaReal(p)
       && !(Number(p?.precio_venta)>0 && Number(p?.stock)>0);
   }
 
