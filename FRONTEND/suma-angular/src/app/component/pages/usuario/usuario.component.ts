@@ -361,9 +361,10 @@ import {
                   </div>
                   <div *ngIf="!pedidoConfirmado; else pedidoEnviado" class="mallqui-order-details">
                     <div class="mallqui-order-product">
-                      <img class="mg-product-detail-photo" [src]="imagenProductoIA(pedidoProducto) || pedidoProducto.foto || '/assets/mallqui/producto-sin-imagen.svg'" [alt]="pedidoProducto.nombre_producto" decoding="async" (error)="imagenProductoPresentacionError($event,pedidoProducto)">
-                      <div><b>{{pedidoProducto.nombre_producto}}</b><small *ngIf="imagenProductoIA(pedidoProducto)">Imagen ilustrativa generada con IA. El envase real puede variar.</small><small>Stock: {{pedidoProducto.stock}} unidades · Máximo por pedido: {{cantidadMaximaPedido}}</small><strong>S/ {{pedidoProducto.precio_venta | number:'1.2-2'}} por unidad</strong></div>
+                      <img class="mg-product-detail-photo" [src]="fotoCompletaProducto(pedidoProducto)" [alt]="pedidoProducto.nombre_producto" decoding="async" (error)="imagenProductoPresentacionError($event,pedidoProducto)">
+                      <div><b>{{pedidoProducto.nombre_producto}}</b><small *ngIf="!pedidoProducto.foto && imagenProductoIA(pedidoProducto)">Imagen ilustrativa generada con IA. El envase real puede variar.</small><small>Stock: {{pedidoProducto.stock}} unidades · Máximo por pedido: {{cantidadMaximaPedido}}</small><strong>S/ {{pedidoProducto.precio_venta | number:'1.2-2'}} por unidad</strong></div>
                     </div>
+                    <section class="mg-product-purpose-detail" aria-label="Información de uso del producto"><h4>¿Para qué sirve este producto?</h4><p>{{paraQueSirveProducto(pedidoProducto)}}</p><small *ngIf="esSuplementoProducto(pedidoProducto)">Información general. Revisa los ingredientes, las precauciones y el modo de uso en el envase original.</small></section>
                     <label for="mallqui-product-quantity">¿Cuántas unidades necesitas?</label>
                     <div class="mallqui-order-quantity">
                       <button type="button" aria-label="Quitar una unidad" [disabled]="pedidoCantidad<=1" (click)="pedidoCantidad=pedidoCantidad-1">−</button>
@@ -409,7 +410,7 @@ import {
               <div class="mg-cart-items" *ngIf="carritoProductos.length; else carritoVacio">
                 <article *ngFor="let item of carritoProductos">
                   <div class="mg-cart-item-image">
-                    <img class="mg-product-cart-photo" [src]="imagenProductoIA(item) || item.foto || '/assets/mallqui/producto-sin-imagen.svg'" [alt]="item.nombre_producto" decoding="async" (error)="imagenProductoPresentacionError($event,item)">
+                    <img class="mg-product-cart-photo" [src]="fotoCompletaProducto(item)" [alt]="item.nombre_producto" decoding="async" (error)="imagenProductoPresentacionError($event,item)">
                   </div>
                   <div class="mg-cart-item-info">
                     <b>{{item.nombre_producto}}</b>
@@ -759,13 +760,13 @@ import {
               <div class="mallqui-products-home-grid" *ngIf="productosDisponibles.length && productosInicioVisibles.length; else sinProductosInicio">
                 <article *ngFor="let p of productosInicioVisibles" class="mallqui-product-purchase-card">
                   <div class="mallqui-product-home-media" [class.has-photo]="!!p.foto || !!imagenProductoIA(p)" [class.mg-ai-photo]="!!imagenProductoIA(p)">
-                    <img class="mallqui-product-photo-hero" style="position:absolute!important; inset:0!important; display:block!important; width:100%!important; height:100%!important; min-width:0!important; min-height:0!important; max-width:100%!important; max-height:100%!important; box-sizing:border-box!important; padding:18px!important; margin:0!important; object-fit:contain!important; object-position:center center!important; transform:none!important; filter:none!important; box-shadow:none!important; background:transparent!important;" [src]="imagenProductoIA(p) || p.foto || '/assets/mallqui/producto-sin-imagen.svg'" [alt]="p.nombre_producto || 'Producto del gimnasio'" loading="lazy" decoding="async" (error)="imagenProductoPresentacionError($event,p)">
-                    <small *ngIf="imagenProductoIA(p)" class="mallqui-product-ai-note">Imagen ilustrativa</small>
+                    <img class="mallqui-product-photo-hero" style="position:absolute!important; inset:0!important; display:block!important; width:100%!important; height:100%!important; min-width:0!important; min-height:0!important; max-width:100%!important; max-height:100%!important; box-sizing:border-box!important; padding:18px!important; margin:0!important; object-fit:contain!important; object-position:center center!important; transform:none!important; filter:none!important; box-shadow:none!important; background:transparent!important;" [src]="fotoCompletaProducto(p)" [alt]="p.nombre_producto || 'Producto del gimnasio'" loading="lazy" decoding="async" (error)="imagenProductoPresentacionError($event,p)">
+                    <small *ngIf="!p.foto && imagenProductoIA(p)" class="mallqui-product-ai-note">Imagen ilustrativa</small>
                   </div>
                   <div class="mallqui-product-home-copy">
                     <span>{{nombreCategoriaProductoInicio(p)}}</span>
                     <h4>{{p.nombre_producto}}</h4>
-                    <p>{{p.descripcion || 'Producto disponible en recepción de Mallqui Gym.'}}</p>
+                    <p class="mg-product-purpose"><strong>¿Para qué sirve?</strong> {{paraQueSirveProducto(p)}}</p>
                     <div>
                       <b>S/ {{p.precio_venta | number:'1.2-2'}}</b>
                       <small>{{p.stock>0 ? (p.stock+' '+(p.unidad_medida || 'unidad')+(p.stock===1 ? '' : 'es')+' disponibles') : 'Temporalmente agotado'}}</small>
@@ -4028,14 +4029,14 @@ export class UsuarioComponent implements OnInit, OnDestroy {
       'an pro mass xl - sobre 60 g':7,
       'correas para pesas an usa - azul':8,
       'universe nutrition noxrage - citrus punch':9,
-      'producto prueba 10':9
+      'producto prueba 10':-1
     };
     if(Object.prototype.hasOwnProperty.call(indicePorNombre,nombre)){
       return indicePorNombre[nombre];
     }
-    // El código se usa solo para registros de demostración identificados:
-    // nunca mostrar una fotografía distinta a un producto real renombrado.
-    if(nombre && !/^producto prueba(?: |$)/.test(nombre))return -1;
+    // Evita asignar una foto de otro artículo a un registro de prueba.
+    if(/^producto prueba(?: |$)/.test(nombre))return -1;
+    if(nombre)return -1;
     const codigo=String(p?.codigo_producto || p?.codigo || '')
       .trim().toUpperCase();
     const indicePorCodigo:Record<string,number>={
@@ -4044,6 +4045,57 @@ export class UsuarioComponent implements OnInit, OnDestroy {
       'PROD-009':8,'PROD-0010':9,'PROD-010':9
     };
     return indicePorCodigo[codigo]??-1;
+  }
+
+
+  // Siempre priorizar la fotografía real, completa, del inventario de Mallqui Gym.
+  // Las ilustraciones de IA se usan solo cuando no existe una foto original.
+  fotoCompletaProducto(p:any):string{
+    return p?.foto || this.imagenProductoIA(p) || '/assets/mallqui/producto-sin-imagen.svg';
+  }
+
+  private nombreInformativoProducto(p:any):string{
+    return String(p?.nombre_producto || p?.nombre || '')
+      .normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+      .toLocaleLowerCase('es').replace(/\s+/g,' ').trim();
+  }
+
+  esSuplementoProducto(p:any):boolean{
+    const n=this.nombreInformativoProducto(p);
+    return /creatine|bcaa|bigm|collagen|noxrage|pro mass/.test(n);
+  }
+
+  paraQueSirveProducto(p:any):string{
+    const n=this.nombreInformativoProducto(p);
+    if(/^producto prueba/.test(n)){
+      return 'Registro de prueba. El uso y la identidad del producto no están confirmados; consulta en recepción antes de pedirlo.';
+    }
+    const explicaciones:Record<string,string>={
+      'level pro creatine monohydrate 250 g':
+        'Creatina monohidrato: se utiliza para complementar la dieta y apoyar el rendimiento en ejercicios breves e intensos.',
+      'shaker un 20 anos - blanco':
+        'Vaso mezclador reutilizable para preparar y transportar batidos de proteína, creatina u otras bebidas.',
+      'universe nutrition bcaa 6000 - fruit punch':
+        'Suplemento de aminoácidos de cadena ramificada (BCAA) para complementar el aporte de aminoácidos de la alimentación.',
+      'hd blueberry 135 ml - bebida energetica':
+        'Bebida energética sabor arándano. Revisa en su etiqueta la cafeína, los azúcares y las advertencias antes de consumirla.',
+      'universe nutrition bigm vainilla 2 kg':
+        'Ganador de masa con proteínas y carbohidratos, pensado para complementar la ingesta diaria de calorías.',
+      'universe nutrition collagen pro - fruit punch':
+        'Complemento alimenticio que aporta colágeno; consulta la etiqueta para conocer sus ingredientes y porciones.',
+      'universe nutrition noxrage - fruit punch':
+        'Preentreno para usar antes de la actividad física. Revisa sus ingredientes, estimulantes y dosis indicadas.',
+      'an pro mass xl - sobre 60 g':
+        'Suplemento en sobre para preparar una bebida nutricional y complementar la alimentación, según su etiquetado.',
+      'correas para pesas an usa - azul':
+        'Correas de agarre para mejorar la sujeción de barras o mancuernas al realizar ejercicios de fuerza.',
+      'universe nutrition noxrage - citrus punch':
+        'Preentreno sabor cítrico para antes de entrenar; verifica la composición y las precauciones del fabricante.'
+    };
+    if(explicaciones[n])return explicaciones[n];
+    const descr=String(p?.descripcion||'').trim();
+    if(descr && !/^producto disponible en recepci[oó]n/i.test(descr))return descr;
+    return 'Consulta en recepción las características y el uso indicado de este producto.';
   }
 
   // Cada producto tiene su propio archivo PNG. El resto usa la foto de MySQL.
