@@ -2451,45 +2451,10 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   consultandoEstadoCheckout = false;
   mensajeResultadoCheckout = '';
 
-  /** Datos exactos de la captura (GymFIT), exclusivamente para la vista ilustrativa.
-   *  No se insertan en MySQL ni se usan para acreditar cobros de Mallqui Gym. */
+  /** El historial de pagos siempre muestra los registros reales del socio. */
   mostrarPagosReales = true;
-  boletaEjemploSeleccionada: {referencia:string;fecha:string;concepto:string;total:string;estado:string}|null=null;
   get pagosPendientesCliente():any[]{return this.pagos.filter(p=>p.estado_pago==='Pendiente');}
-
-  readonly pagosVisualReferencia = [
-    {referencia:'#GF-84112',fecha:'04 Mar 2026',concepto:'Plan Pro',total:'$40.00',estado:'Aprobado'},
-    {referencia:'#GF-81608',fecha:'03 Feb 2026',concepto:'Plan Pro',total:'$40.00',estado:'Aprobado'},
-    {referencia:'#GF-79552',fecha:'03 Ene 2026',concepto:'Plan Base',total:'$25.00',estado:'Aprobado'},
-    {referencia:'#GF-77103',fecha:'02 Dic 2025',concepto:'Plan Base',total:'$25.00',estado:'Rechazado'}
-  ];
-
-  /** Abre el detalle de la fila ilustrativa sin llamar a pagos reales ni crear una boleta fiscal. */
-  verBoletaReferencia(p:{referencia:string;fecha:string;concepto:string;total:string;estado:string}):void{
-    if(!this.pagosVisualReferencia.some(item=>item.referencia===p.referencia))return;
-    this.boletaEjemploSeleccionada=p;
-    setTimeout(()=>document.getElementById('boleta-referencia-ejemplo')?.scrollIntoView({behavior:'smooth',block:'center'}),0);
-  }
-
-  cerrarBoletaReferencia():void{
-    this.boletaEjemploSeleccionada=null;
-  }
-
-  /** Exporta únicamente el ejemplo, marcado expresamente como tal. */
-  descargarHistorialPagosReferencia(): void {
-    const celdas=[
-      ['TIPO DE REGISTRO','REFERENCIA','FECHA','CONCEPTO','TOTAL','ESTADO'],
-      ...this.pagosVisualReferencia.map(p=>['EJEMPLO - NO ES COMPROBANTE',p.referencia,p.fecha,p.concepto,p.total,p.estado])
-    ];
-    const csv='\uFEFF'+celdas.map(fila=>fila.map(valor=>'"'+String(valor).replace(/"/g,'""')+'"').join(';')).join('\r\n');
-    const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
-    const enlace=document.createElement('a');
-    enlace.href=url;
-    enlace.download='historial_pagos_EJEMPLO_no_comprobante.csv';
-    enlace.click();
-    URL.revokeObjectURL(url);
-  }
-
+  cerrarBoletaReferencia():void{}
 
   /** Exporta pagos del socio; este CSV no sustituye a las boletas confirmadas. */
   descargarHistorialPagosReales():void{
