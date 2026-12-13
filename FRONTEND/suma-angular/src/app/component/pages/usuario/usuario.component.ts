@@ -4184,7 +4184,8 @@ export class UsuarioComponent implements OnInit, OnDestroy {
       const nombreParaRecorte=String(p?.nombre_producto||'').toLowerCase();
       // Solo las bolsas claras necesitan conservar el blanco del envase.
       // En guantes y correas el espacio entre piezas debe ser transparente.
-      const protegerEnvaseBlanco=/vegan protein blend|myprotein|bolsa de proteina/.test(nombreParaRecorte)
+      const esAccesorioAbierto=/guantes|gloves|correas|straps|wristwrap|lifting straps|grips|cinturon|cinturón/i.test(nombreParaRecorte);
+      const protegerEnvaseBlanco=!esAccesorioAbierto
         && filasValidas>alto*.25
         && interiorTotal>0 && interiorQuitado/interiorTotal>.17;
 
@@ -4269,20 +4270,29 @@ export class UsuarioComponent implements OnInit, OnDestroy {
       if(!ec)return;
 
       // Pared de estudio grafito, luz suave y superficie oscura reflectante.
-      const pared=ec.createRadialGradient(280,255,20,280,275,470);
+      const pared=ec.createRadialGradient(280,280,15,280,290,440);
       pared.addColorStop(0,'#45484d');
-      pared.addColorStop(.48,'#2c3037');
+      pared.addColorStop(.32,'#31353a');
+      pared.addColorStop(.74,'#22272d');
       pared.addColorStop(1,'#141a20');
       ec.fillStyle=pared;ec.fillRect(0,0,560,690);
+      // Luces de estudio suaves; mantienen los envases legibles.
+      const halo=ec.createRadialGradient(280,315,25,280,315,310);
+      halo.addColorStop(0,'rgba(217,228,238,.075)');
+      halo.addColorStop(1,'rgba(217,228,238,0)');
+      ec.fillStyle=halo;ec.fillRect(0,0,560,530);
       const piso=ec.createLinearGradient(0,523,0,690);
-      piso.addColorStop(0,'#25292f');
-      piso.addColorStop(.65,'#1a2026');
-      piso.addColorStop(1,'#13191f');
+      piso.addColorStop(0,'#2e3339');
+      piso.addColorStop(.22,'#242b32');
+      piso.addColorStop(.65,'#1b2229');
+      piso.addColorStop(1,'#141a21');
       ec.fillStyle=piso;ec.fillRect(0,523,560,167);
       ec.fillStyle='rgba(255,255,255,.055)';
       ec.fillRect(0,523,560,1);
 
-      const factor=Math.min(405/fotoW,440/fotoH);
+      // Escala uniforme: ninguna botella, bolsa o accesorio queda cortado.
+      // Visualmente equivale al encuadre de la primera foto de Creatine.
+      const factor=Math.min(380/fotoW,405/fotoH);
       const anchoFoto=Math.round(fotoW*factor);
       const altoFoto=Math.round(fotoH*factor);
       const fotoX=Math.round((560-anchoFoto)/2);
@@ -4303,7 +4313,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
       ec.save();
       ec.translate(0,1038);
       ec.scale(1,-1);
-      ec.globalAlpha=.16;
+      ec.globalAlpha=.13;
       ec.filter='blur(3px)';
       ec.drawImage(canvas,xMin,yMin,fotoW,fotoH,fotoX,fotoY,anchoFoto,altoFoto);
       ec.restore();
@@ -4314,8 +4324,8 @@ export class UsuarioComponent implements OnInit, OnDestroy {
       ec.fillStyle=difuminar;ec.fillRect(0,530,560,160);
 
       ec.save();
-      ec.shadowColor='rgba(215,226,239,.18)';
-      ec.shadowBlur=14;
+      ec.shadowColor='rgba(215,226,239,.13)';
+      ec.shadowBlur=9;
       ec.drawImage(canvas,xMin,yMin,fotoW,fotoH,fotoX,fotoY,anchoFoto,altoFoto);
       ec.restore();
 
