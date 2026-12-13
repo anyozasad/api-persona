@@ -283,3 +283,52 @@
     min-height:0!important;
   }
 }
+
+/* UN ÚNICO FONDO para los 34 productos y para cualquier foto nueva.
+   Fondo compartido, no un gradiente diferente detrás de cada envase.
+   Respeta el retrato central de la referencia Level Pro Creatine. */
+.member-page .member-shop-page .mallqui-product-purchase-card
+  .mallqui-product-home-media::before,
+.member-page .member-shop-page .mallqui-product-purchase-card
+  .mallqui-product-home-media.mg-real-brand-photo::before,
+.member-page .member-shop-page .mallqui-product-purchase-card
+  .mallqui-product-home-media.mg-ai-photo::before {
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  z-index:0!important;
+  top:3%!important;
+  left:17%!important;
+  width:66%!important;
+  height:94%!important;
+  border:0!important;
+  border-radius:1px!important;
+  background:#24282d url('/assets/mallqui/estudio-productos-unificado.svg') center / 100% 100% no-repeat!important;
+  box-shadow:0 12px 24px rgba(0,0,0,.11)!important;
+  pointer-events:none!important;
+}
+.member-page .member-shop-page .mallqui-product-purchase-card
+  .mallqui-product-home-media::after {
+  content:none!important;
+  display:none!important;
+}
+/* Se dibuja por encima de ese mismo escenario, nunca se crea otro
+   marco ni un fondo por producto. La foto real procesada ya es transparente. */
+.member-page .member-shop-page .mallqui-product-purchase-card
+  .mallqui-product-home-media img.mallqui-product-photo-hero {
+  position:absolute!important;
+  z-index:2!important;
+  top:3%!important;
+  left:17%!important;
+  width:66%!important;
+  height:94%!important;
+  max-width:66%!important;
+  max-height:94%!important;
+  padding:0!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  filter:none!important;
+  mix-blend-mode:normal!important;
+  transform:none!important;
+  background:transparent!important;
+}
