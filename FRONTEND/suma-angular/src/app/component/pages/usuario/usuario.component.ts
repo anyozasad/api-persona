@@ -3851,7 +3851,8 @@ export class UsuarioComponent implements OnInit, OnDestroy {
       (!this.soloProductosConStock || (Number(p.stock)>0 && Number(p.precio_venta)>0)) &&
       (!q || this.normalizarTextoGym(p?.nombre_producto).includes(q) ||
       this.normalizarTextoGym(p?.descripcion).includes(q) ||
-      this.normalizarTextoGym(this.nombreCategoriaProductoInicio(p)).includes(q)))
+      this.normalizarTextoGym(this.nombreCategoriaProductoInicio(p)).includes(q) ||
+      this.normalizarTextoGym(this.paraQueSirveProducto(p)).includes(q)))
       .sort((a:any,b:any)=>{
         if(this.ordenarProductosCliente==='precio-asc')return Number(a.precio_venta)-Number(b.precio_venta);
         if(this.ordenarProductosCliente==='precio-desc')return Number(b.precio_venta)-Number(a.precio_venta);
