@@ -2063,17 +2063,15 @@ import {
           (navegar)="abrirModulo($event)">
         </app-cliente-experiencia>
 
-        <!-- Herramientas opcionales: se mantienen disponibles pero no saturan
-             el formulario principal ni la navegación del socio. -->
+        <!-- Herramientas del historial de asistencias; se omiten por completo en Mi perfil. -->
         <details class="member-tools-disclosure"
-          [class.mg-account-tools]="moduloActivo==='perfil'"
-          [class.mg-utility-tools]="moduloActivo==='asistencias'"
-          *ngIf="(moduloActivo==='asistencias' && asistencias.length>0) || moduloActivo==='perfil'">
+          [class.mg-utility-tools]="true"
+          *ngIf="moduloActivo==='asistencias' && asistencias.length>0">
           <summary>
             <span class="member-tools-summary-icon" aria-hidden="true">+</span>
             <span>
-              <b>{{moduloActivo==='perfil' ? 'Copiar o descargar mis datos' : ('Filtrar y exportar visitas')}}</b>
-              <small>{{moduloActivo==='perfil' ? 'Elige cómo compartir tu información personal' : (moduloActivo==='reservas' ? 'Solo si necesitas localizar una clase o descargar registros' : 'Consulta fechas y descarga tu historial registrado')}}</small>
+              <b>Filtrar y exportar visitas</b>
+              <small>Consulta fechas y descarga tu historial registrado</small>
             </span>
             <span class="member-tools-summary-action">
               <span class="mg-tools-closed">Ver opciones</span>
@@ -2081,16 +2079,16 @@ import {
               <span class="mg-tools-chevron" aria-hidden="true">⌄</span>
             </span>
           </summary>
-        <app-cliente-herramientas
-          [modulo]="moduloActivo"
-          [clases]="clases"
-          [reservas]="reservas"
-          [asistencias]="asistencias"
-          [pagos]="pagos"
-          [perfil]="perfil"
-          [membresiaActual]="membresiaActual"
-          [enfoque]="enfoqueInicioSeleccionado">
-        </app-cliente-herramientas>
+          <app-cliente-herramientas
+            [modulo]="'asistencias'"
+            [clases]="clases"
+            [reservas]="reservas"
+            [asistencias]="asistencias"
+            [pagos]="pagos"
+            [perfil]="perfil"
+            [membresiaActual]="membresiaActual"
+            [enfoque]="enfoqueInicioSeleccionado">
+          </app-cliente-herramientas>
         </details>
       </main>
 
