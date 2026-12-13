@@ -45,6 +45,12 @@ if [ -n "${DB_HOST:-}" ] && [ -n "${DB_USERNAME:-}" ] && [ -n "${DB_PASSWORD:-}"
     php artisan db:seed --class=Database\\Seeders\\RetirarCatalogoFicticioSeeder --force --no-interaction \
         || echo "[Mallqui Gym] Revisar retiro de fichas ficticias del catalogo." >&2
 
+    # 30 productos que sí existen: fotografías reales de catálogos de marcas.
+    # Son referencias sin precio ni stock hasta confirmación del gimnasio.
+    echo "[Mallqui Gym] Verificando 30 referencias de marcas auténticas."
+    php artisan db:seed --class=Database\\Seeders\\CatalogoMarcasVerificadasSeeder --force --no-interaction \
+        || echo "[Mallqui Gym] No se pudo completar el catalogo de marcas verificadas." >&2
+
     # Procesador de avisos programados mientras la instancia esté activa.
     php artisan schedule:work > storage/logs/notificaciones-scheduler.log 2>&1 &
 fi
