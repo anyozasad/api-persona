@@ -149,7 +149,7 @@ import { GymApiService } from '../../../core/services/gym-api.service';
                     aria-label="Ampliar el cartel de IA de nuestras victorias en 2023">
               <img src="/assets/mallqui/victorias-mallqui-ia-2023.avif"
                    alt="Fotografía de los atletas de Mallqui Gym en la II Copa Santuario, Pucallpa, 2023"
-                   width="1200" height="675" loading="lazy" decoding="async">
+                   width="1672" height="941" loading="lazy" decoding="async">
             </button>
             <div class="mq-victory-details">
               <div class="mq-victory-details-copy">
