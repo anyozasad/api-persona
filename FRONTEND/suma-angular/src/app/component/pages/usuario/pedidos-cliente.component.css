@@ -693,3 +693,7 @@
 .mg-orders-cpe-actions button,.mg-orders-cpe-actions a{font:inherit;text-decoration:none;background:#2b2c30;color:#fff;padding:11px 14px;border:0;border-radius:2px;cursor:pointer}
 .mg-orders-cpe-actions a{background:#4c4e53}
 @media(max-width:600px){.mg-orders-cpe-paper{margin:8px;padding:18px 14px}.mg-orders-cpe-meta{grid-template-columns:1fr}.mg-orders-cpe-dialog{max-height:98vh}}
+
+.mg-orders-cpe-qr{display:flex;align-items:center;flex-direction:column;gap:7px;padding:15px 0}
+.mg-orders-cpe-qr-svg{width:140px;height:140px;display:block;background:#fff;image-rendering:pixelated;flex-shrink:0}
+.mg-orders-cpe-qr small{color:#52545c;font-size:10px;text-align:center}

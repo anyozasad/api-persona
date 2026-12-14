@@ -57,9 +57,13 @@ class VentaController extends Controller
             throw ValidationException::withMessages(['numero_operacion' => ['El número de operación es obligatorio para pagos que no son en efectivo.']]);
         }
 
+        // El registro de venta NO emite un CPE. Sólo el emisor SUNAT/PSE asigna Bxxx/Fxxx.
+        // No aceptamos numeración fiscal suministrada desde el navegador.
         $numeroSolicitado = trim((string) ($datos['numero_comprobante'] ?? ''));
-        if ($numeroSolicitado !== '' && Venta::where('numero_comprobante', $numeroSolicitado)->exists()) {
-            throw ValidationException::withMessages(['numero_comprobante' => ['Ese comprobante de venta ya fue registrado.']]);
+        if ($numeroSolicitado !== '') {
+            throw ValidationException::withMessages([
+                'numero_comprobante' => ['No ingreses series de SUNAT aquí. Registra la venta y vincula después la boleta realmente emitida.'],
+            ]);
         }
 
         if (!blank($datos['numero_operacion'] ?? null) && Venta::where('numero_operacion', $datos['numero_operacion'])->exists()) {
@@ -102,7 +106,8 @@ class VentaController extends Controller
 
             $numeroComprobante = trim((string) ($datos['numero_comprobante'] ?? ''));
             if ($numeroComprobante === '') {
-                $prefijo = mb_strtolower((string) $datos['tipo_comprobante']) === 'factura' ? 'F001' : 'B001';
+                // VTA es un identificador interno, no una serie electrónica SUNAT.
+                $prefijo = 'VTA';
                 // En la antigua gym_system el ID real sigue siendo ventas.id.
                 // No generar el comprobante a partir de un alias id_venta vacío.
                 $ultimoId = Schema::hasColumn('ventas', 'id') && Schema::hasColumn('ventas', 'caja_id')
@@ -176,8 +181,10 @@ class VentaController extends Controller
         });
 
         return response()->json([
-            'mensaje' => 'Venta registrada; el precio final ya incluye IGV, y stock/Kardex fueron actualizados.',
-            'numero_comprobante' => $venta->numero_comprobante,
+            'mensaje' => 'Venta registrada. La boleta electrónica SUNAT todavía no ha sido emitida o vinculada.',
+            'numero_comprobante' => null,
+            'numero_venta' => $venta->numero_comprobante,
+            'boleta_electronica_emitida' => false,
             'venta' => $venta->load(['cliente', 'usuario', 'detalles.producto']),
         ], 201);
     }

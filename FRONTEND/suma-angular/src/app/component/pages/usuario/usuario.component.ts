@@ -5575,6 +5575,10 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     const periodoFin=c?.periodo?.fin||c?.periodo?.fecha_fin||'-';
     const esCpe=c?.comprobante_electronico===true && ['01','03'].includes(String(c?.tipo_documento||''))
       && ['ACEPTADA','INFORMADA'].includes(String(c?.estado_sunat||''));
+    if (!esCpe) {
+      this.error = 'La boleta de venta electrónica todavía no está emitida ni vinculada por el emisor autorizado. Consulta en recepción.';
+      return;
+    }
     const numero=String(c?.numero_comprobante||('PG-'+String(c?.id_pago||'')));
     const monto=Math.max(0,Number(c?.monto||0));
     const gravado=esCpe ? Number(c?.operaciones_gravadas ?? 0) : monto/1.18;

@@ -127,11 +127,12 @@ class ComprobanteMembresiaTest extends TestCase
         $pago = PagoMembresia::findOrFail(15);
         $data = app(ComprobanteMembresiaService::class)->formatear($pago);
 
-        $this->assertSame('B001-00000015', $data['numero_comprobante']);
+        $this->assertSame('PG-15', $data['numero_comprobante']);
         $this->assertSame('20123456789', $data['empresa']['ruc']);
         $this->assertSame('Cliente Boleta', $data['cliente']);
         $this->assertSame('Pro', $data['membresia']);
-        $this->assertStringContainsString('B001|00000015|179.00', $data['codigo_barras']);
+        $this->assertNull($data['codigo_barras']);
+        $this->assertFalse($data['comprobante_electronico']);
         $this->assertSame('Completado', $data['estado']);
     }
 
@@ -143,7 +144,7 @@ class ComprobanteMembresiaTest extends TestCase
         $this->assertSame(200, $respuesta->getStatusCode());
         $datos = $respuesta->getData(true);
         $this->assertSame('constancia_interna_membresia', $datos['tipo']);
-        $this->assertSame('B001-00000015', $datos['comprobante']['numero_comprobante']);
+        $this->assertSame('PG-15', $datos['comprobante']['numero_comprobante']);
         $this->assertSame(179.0, (float) $datos['datos']['precio']);
     }
 

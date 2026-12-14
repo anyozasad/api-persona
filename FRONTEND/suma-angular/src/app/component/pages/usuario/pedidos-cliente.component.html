@@ -75,13 +75,13 @@
               <small>VENTA #{{compra.id_venta}} · {{compra.fecha_venta | date:'dd/MM/yyyy'}}</small>
               <span class="mg-orders-status">{{estadoVisible(compra.estado)}}</span>
             </div>
-            <h3>{{compra.numero_comprobante || 'Compra registrada'}}</h3>
+            <h3>Compra registrada · {{compra.numero_comprobante || ('VTA-'+compra.id_venta)}}</h3>
             <p *ngFor="let item of compra.detalles">{{item.producto?.nombre_producto || 'Producto'}} · {{item.cantidad}} × S/ {{item.precio_unitario | number:'1.2-2'}}</p>
             <p class="mg-orders-total"><span>Total registrado</span> <strong>S/ {{compra.total | number:'1.2-2'}}</strong></p>
           </div>
           <button type="button" class="mg-orders-card-action" (click)="verComprobante(compra)"
                   [disabled]="consultandoComprobanteId>0">
-            {{consultandoComprobanteId===compra.id_venta ? 'Consultando…' : 'Ver factura electrónica'}} <span aria-hidden="true">→</span>
+            {{consultandoComprobanteId===compra.id_venta ? 'Consultando…' : 'Consultar boleta electrónica'}} <span aria-hidden="true">→</span>
           </button>
         </article>
         <div *ngIf="!compras.length" class="mg-orders-empty">
@@ -105,7 +105,7 @@
              aria-labelledby="mg-orders-cpe-heading" tabindex="-1">
       <header class="mg-orders-cpe-toolbar">
         <strong>COMPROBANTE DE LA COMPRA</strong>
-        <button type="button" (click)="cerrarComprobante()" aria-label="Cerrar factura">×</button>
+        <button type="button" (click)="cerrarComprobante()" aria-label="Cerrar boleta">×</button>
       </header>
       <div id="mg-orders-cpe-document" class="mg-orders-cpe-paper">
         <div class="mg-orders-cpe-head">
@@ -138,9 +138,17 @@
           <strong>TOTAL: S/ {{c.total | number:'1.2-2'}}</strong>
         </div>
         <div class="mg-orders-cpe-fiscal">
-          <small>CDR: {{c.cdr_codigo}} · Resumen: {{c.valor_resumen}}</small>
-          <p class="mg-orders-cpe-qr-data">Datos QR proporcionados por el emisor: {{c.qr_texto}}</p>
-          <p>La validez del comprobante se consulta en SUNAT usando RUC, serie, número, fecha e importe.</p>
+          <small>CDR informado por el emisor: {{c.cdr_codigo}} · Resumen: {{c.valor_resumen}}</small>
+          <div class="mg-orders-cpe-qr" *ngIf="qrFiscal as qr">
+            <svg class="mg-orders-cpe-qr-svg" [attr.viewBox]="'0 0 '+qr.size+' '+qr.size"
+                 role="img" aria-label="Código QR fiscal de la boleta electrónica">
+              <rect x="0" y="0" [attr.width]="qr.size" [attr.height]="qr.size" fill="#fff"></rect>
+              <path [attr.d]="qr.path" fill="#000"></path>
+            </svg>
+            <small>QR generado con los datos fiscales suministrados por el emisor.</small>
+          </div>
+          <p>{{c.verificado_directamente_sunat ? 'Validación SUNAT registrada.' : 'Emisión declarada por el proveedor. Verifica su registro y validez en SUNAT.'}}</p>
+          <p>Consulta con RUC, serie, número, fecha e importe.</p>
         </div>
       </div>
       <footer class="mg-orders-cpe-actions">

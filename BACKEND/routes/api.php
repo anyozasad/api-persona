@@ -285,7 +285,6 @@ Route::middleware(['auth:sanctum', 'rol:Administrador', 'auditoria'])->group(fun
     Route::post('/pagos-membresia/{idPago}/rechazar', [SolicitudPagoMembresiaController::class, 'rechazar']);
     // Registro de un CPE ya emitido por SUNAT/PSE; no genera boletas ficticias.
     Route::post('/pagos-membresia/{idPago}/boleta-electronica', [ComprobanteElectronicoController::class, 'registrar']);
-    Route::post('/pagos-membresia/{idPago}/factura-electronica', [ComprobanteElectronicoController::class, 'registrar']);
     Route::post('/membresias/contratar', [MembresiaProcesoController::class, 'contratar']);
     Route::post('/membresias/renovar', [MembresiaProcesoController::class, 'renovar']);
     Route::get('/clientes/{idCliente}/estado-membresia', [MembresiaProcesoController::class, 'estadoCliente']);
@@ -310,7 +309,6 @@ Route::middleware(['auth:sanctum', 'rol:Administrador', 'auditoria'])->group(fun
     Route::post('/ventas/{id}/anular', [VentaController::class, 'anular']);
     // Asociación de factura o boleta ya emitida por el emisor autorizado.
     Route::post('/ventas/{idVenta}/boleta-electronica', [ComprobanteProductoController::class, 'registrar']);
-    Route::post('/ventas/{idVenta}/factura-electronica', [ComprobanteProductoController::class, 'registrar']);
 
     // CAJA EMPRESARIAL
     Route::get('/caja/actual', [CajaController::class, 'actual']);

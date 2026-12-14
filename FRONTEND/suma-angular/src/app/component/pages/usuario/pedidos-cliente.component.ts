@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { GymApiService } from '../../../core/services/gym-api.service';
+import { crearQrFiscal, QrFiscal } from '../../../shared/boleta-qr';
 
 /** Pedidos de recepción y ventas efectivas del socio autenticado. */
 @Component({
@@ -20,6 +21,7 @@ export class PedidosClienteComponent implements OnInit {
   avisoCompras = '';
   avisoComprobante = '';
   comprobanteSeleccionado: any = null;
+  qrFiscal: QrFiscal | null = null;
   consultandoComprobanteId = 0;
   cargando = true;
   error = '';
@@ -57,6 +59,7 @@ export class PedidosClienteComponent implements OnInit {
     const id = Number(compra?.id_venta || 0);
     if (!Number.isInteger(id) || id <= 0 || this.consultandoComprobanteId) return;
     this.comprobanteSeleccionado = null;
+    this.qrFiscal = null;
     this.avisoComprobante = '';
     this.consultandoComprobanteId = id;
     this.api.comprobanteCompraCliente(id).subscribe({
@@ -64,6 +67,7 @@ export class PedidosClienteComponent implements OnInit {
         this.consultandoComprobanteId = 0;
         if (respuesta?.disponible === true) {
           this.comprobanteSeleccionado = respuesta;
+          this.qrFiscal = crearQrFiscal(String(respuesta.qr_texto || ''));
         } else {
           this.avisoComprobante = respuesta?.mensaje || 'El comprobante aún no está disponible para esta compra.';
         }
@@ -77,10 +81,11 @@ export class PedidosClienteComponent implements OnInit {
 
   cerrarComprobante(): void {
     this.comprobanteSeleccionado = null;
+    this.qrFiscal = null;
   }
 
   imprimirComprobante(): void {
-    if (!this.comprobanteSeleccionado?.disponible) return;
+    if (!this.comprobanteSeleccionado?.disponible || !this.qrFiscal) return;
     const elemento = document.getElementById('mg-orders-cpe-document');
     if (!elemento) return;
     const ventana = window.open('', '_blank');

@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\ConfiguracionSistema;
 use App\Models\PagoMembresia;
+use App\Support\BoletaElectronicaValidator;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
@@ -48,20 +49,12 @@ class ComprobanteMembresiaService
         $estado = strtoupper(trim((string) ($cpe?->estado_sunat ?? '')));
         $cdrCodigo = trim((string) ($cpe?->cdr_codigo ?? ''));
         $tipoCpe = (string) ($cpe?->tipo_documento ?? '');
-        $esFactura = $tipoCpe === '01';
         $esComprobanteElectronico = $cpe !== null
-            && in_array($tipoCpe, ['01', '03'], true)
-            && preg_match('/^\\d{11}$/', $ruc) === 1
-            && preg_match($esFactura ? '/^F[A-Z0-9]{3}$/' : '/^B[A-Z0-9]{3}$/', $serie) === 1
-            && (!$esFactura || (
-                (string) ($cpe->documento_adquirente_tipo ?? '') === '6'
-                && preg_match('/^\\d{11}$/', (string) ($cpe->documento_adquirente_numero ?? '')) === 1
-            ))
-            && $correlativo >= 1 && $correlativo <= 99999999
-            && abs(round((float) $cpe->total, 2) - $monto) < 0.01
-            && in_array($estado, ['ACEPTADA', 'INFORMADA'], true)
-            && $cdrCodigo !== ''
-            && trim((string) ($cpe->qr_texto ?? '')) !== '';
+            && $tipoCpe === '03'
+            && BoletaElectronicaValidator::esCoherente(
+                (array) $cpe, 'documento_adquirente_tipo', 'documento_adquirente_numero'
+            )
+            && abs(round((float) $cpe->total, 2) - $monto) < 0.01;
 
         $numero = $esComprobanteElectronico
             ? $serie.'-'.str_pad((string) $correlativo, 8, '0', STR_PAD_LEFT)
@@ -71,7 +64,7 @@ class ComprobanteMembresiaService
             'id_pago' => $pago->id_pago,
             'comprobante_electronico' => $esComprobanteElectronico,
             'tipo_comprobante' => $esComprobanteElectronico
-                ? ($esFactura ? 'FACTURA ELECTRÓNICA' : 'BOLETA DE VENTA ELECTRÓNICA')
+                ? 'BOLETA DE VENTA ELECTRÓNICA'
                 : 'CONSTANCIA INTERNA DE PAGO',
             'tipo_documento' => $esComprobanteElectronico ? $tipoCpe : null,
             'serie' => $esComprobanteElectronico ? $serie : null,
@@ -125,9 +118,7 @@ class ComprobanteMembresiaService
             // Un código de barras interno no es el QR fiscal de SUNAT.
             'codigo_barras' => null,
             'nota_tributaria' => $esComprobanteElectronico
-                ? ($esFactura
-                    ? 'Factura electrónica vinculada al emisor. Verifica su validez en SUNAT mediante RUC, serie, número, fecha e importe.'
-                    : 'Boleta electrónica vinculada al emisor. Verifica su validez en SUNAT mediante RUC, serie, número, fecha e importe.')
+                ? 'Boleta electrónica vinculada a su emisor. Verifica su validez en SUNAT mediante RUC, serie, número, fecha e importe.'
                 : 'Constancia de pago del gimnasio. No constituye una boleta de venta electrónica. La emisión tributaria requiere RUC habilitado, un emisor autorizado y el registro del CPE ante SUNAT.',
         ];
     }
