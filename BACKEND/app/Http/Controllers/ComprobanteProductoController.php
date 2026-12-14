@@ -45,7 +45,7 @@ class ComprobanteProductoController extends Controller
             'operaciones_exoneradas' => 'nullable|numeric|min:0',
             'moneda' => ['required','in:PEN'],
             'estado_sunat' => ['required','in:ACEPTADA,INFORMADA'],
-            'cdr_codigo' => 'required|string|max:20',
+            'cdr_codigo' => 'nullable|string|max:20',
             'cdr_descripcion' => 'nullable|string|max:2000',
             'valor_resumen' => 'required|string|max:180',
             'qr_texto' => 'required|string|max:2500',

@@ -41,3 +41,5 @@ idempotentes, reintentos y validación de respuesta.
 El sistema no inventa datos fiscales ni declara aceptación de SUNAT por su cuenta.
 
 Fuente: https://cpe.sunat.gob.pe/tipos_de_comprobantes/boleta
+
+Nota: en SEE-SOL SUNAT emite y conserva directamente. No se requiere una CDR independiente como en ciertos flujos del contribuyente/PSE; se conserva la referencia del portal. La vinculación manual requiere comprobar su validez en SUNAT.

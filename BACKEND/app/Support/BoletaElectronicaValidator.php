@@ -22,13 +22,19 @@ final class BoletaElectronicaValidator
         $resumen = trim((string) ($datos['valor_resumen'] ?? ''));
         $estado = strtoupper(trim((string) ($datos['estado_sunat'] ?? '')));
         $cdr = trim((string) ($datos['cdr_codigo'] ?? ''));
+        $proveedor = strtoupper(trim((string) ($datos['proveedor_emision'] ?? '')));
+        $esSeeSol = in_array($proveedor, ['SUNAT SEE-SOL', 'SUNAT SOL', 'SEE-SOL'], true)
+            && $estado === 'INFORMADA'
+            && trim((string) ($datos['referencia_proveedor'] ?? '')) !== '';
+        // Una boleta emitida en el portal SUNAT SEE-SOL puede no tener CDR independiente.
+        // Si el emisor es PSE/OSE/SEE del contribuyente, exigir acuse auténtico.
 
         if ($tipo !== '03' || preg_match('/^\d{11}$/', $ruc) !== 1 ||
             preg_match('/^B[A-Z0-9]{3}$/', $serie) !== 1 ||
             !ctype_digit($correlativo) || (int) $correlativo < 1 ||
             !is_numeric($datos['total'] ?? null) ||
             !in_array($estado, ['ACEPTADA', 'INFORMADA'], true) ||
-            $cdr === '' || $qr === '' || $resumen === '') {
+            ($cdr === '' && !$esSeeSol) || $qr === '' || $resumen === '') {
             return false;
         }
 

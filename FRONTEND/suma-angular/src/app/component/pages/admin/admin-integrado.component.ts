@@ -1987,12 +1987,12 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
                     Comprobante
                     <select [(ngModel)]="ventaForm.tipo_comprobante" name="vtipo">
                       <option>Boleta</option>
-                      <option>Factura</option>
+                      <!-- El flujo de venta al consumidor final registra BOLETA, no factura. -->
                     </select>
                   </label>
                   <label>
                     Número
-                    <input [value]="ventaForm.numero_comprobante || 'Se genera al cobrar'" name="vnumero" readonly>
+                    <input [value]="'VTA: se registra al confirmar el pago'" name="vnumero" readonly>
                   </label>
                   <label>
                     Método de pago
@@ -2075,21 +2075,83 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
             </p>
             <div class="table-wrap">
             <table class="management-table">
-              <thead><tr><th>ID</th><th>Cliente</th><th>Comprobante</th><th>Fecha</th><th>Método</th><th>Total</th><th>Estado</th></tr></thead>
+              <thead><tr><th>ID</th><th>Cliente</th><th>Registro de venta</th><th>Fecha</th><th>Método</th><th>Total</th><th>Estado</th><th>Boleta SUNAT</th></tr></thead>
               <tbody>
                 <tr *ngFor="let v of ventasBuscadas">
                   <td>{{v.id_venta || v.id || '—'}}</td>
                   <td>{{nombreClienteVenta(v.cliente)}}</td>
-                  <td>{{v.numero_comprobante ? ((v.tipo_comprobante || 'Comprobante') + ' ' + v.numero_comprobante) : 'No registrado'}}</td>
+                  <td>Venta: {{v.numero_comprobante || (v.id_venta || v.id)}}<small> · Número fiscal solo tras emisión SUNAT</small></td>
                   <td>{{fecha(v.fecha_venta || v.fecha)}}</td>
                   <td>{{v.metodo_pago}}</td>
                   <td><b>S/ {{v.total | number:'1.2-2'}}</b></td>
                   <td>{{v.estado || 'Registrado'}}</td>
+                  <td><button class="admin-secondary" type="button" (click)="abrirRegistroBoletaVenta(v)">Vincular boleta emitida</button></td>
                 </tr>
-                <tr *ngIf="!ventas.length"><td colspan="7">Aún no hay ventas registradas.</td></tr>
+                <tr *ngIf="!ventas.length"><td colspan="8">Aún no hay ventas registradas.</td></tr>
               </tbody>
+
             </table>
           </div>
+          <section *ngIf="ventaBoletaSeleccionada" class="admin-form-card" aria-label="Vincular boleta electrónica SUNAT">
+            <div class="management-heading">
+              <div>
+                <small>BOLETA DE VENTA ELECTRÓNICA · SUNAT</small>
+                <h2>Vincular boleta original de la venta #{{ventaBoletaSeleccionada.id_venta || ventaBoletaSeleccionada.id}}</h2>
+                <p>Primero emite la boleta oficialmente en SUNAT SEE-SOL o en el sistema de emisión autorizado. Después copia los datos fiscales originales. Esto no genera una boleta por sí solo.</p>
+                <a href="https://www.gob.pe/7334-sistema-de-emision-electronica-sol-emitir-boleta-de-venta-electronica"
+                   target="_blank" rel="noopener noreferrer">Cómo emitir la boleta en SUNAT</a>
+              </div>
+              <button type="button" class="admin-secondary" [disabled]="guardandoBoletaSunat" (click)="cerrarRegistroBoletaVenta()">Cerrar</button>
+            </div>
+            <form (ngSubmit)="vincularBoletaElectronicaVenta()" class="member-form">
+              <div class="form-row">
+                <label>RUC emisor<input name="boletaRuc" [(ngModel)]="boletaSunatForm.ruc_emisor" maxlength="11" required></label>
+                <label>Razón social emisora<input name="boletaRazon" [(ngModel)]="boletaSunatForm.razon_social_emisor" required></label>
+                <label>Dirección del emisor<input name="boletaDireccion" [(ngModel)]="boletaSunatForm.direccion_emisor"></label>
+              </div>
+              <div class="form-row">
+                <label>Serie oficial<input name="boletaSerie" [(ngModel)]="boletaSunatForm.serie" placeholder="B001" maxlength="4" required></label>
+                <label>Correlativo oficial<input name="boletaCorrelativo" type="number" min="1" [(ngModel)]="boletaSunatForm.correlativo" required></label>
+                <label>Fecha de emisión<input name="boletaFecha" type="date" [(ngModel)]="boletaSunatForm.fecha_emision" required></label>
+              </div>
+              <div class="form-row">
+                <label>Documento del cliente<input name="boletaDni" [(ngModel)]="boletaSunatForm.numero_documento_cliente"></label>
+                <label>Nombre del cliente<input name="boletaCliente" [(ngModel)]="boletaSunatForm.nombre_cliente"></label>
+                <label>Total S/<input name="boletaTotal" type="number" step="0.01" [(ngModel)]="boletaSunatForm.total" readonly></label>
+                <label>IGV S/<input name="boletaIgv" type="number" step="0.01" [(ngModel)]="boletaSunatForm.igv" readonly></label>
+              </div>
+              <div class="form-row">
+                <label>Emisor autorizado
+                  <select name="boletaProveedor" [(ngModel)]="boletaSunatForm.proveedor_emision">
+                    <option value="SUNAT SEE-SOL">SUNAT SEE-SOL</option>
+                    <option value="PSE">PSE / proveedor autorizado</option>
+                    <option value="OSE">OSE / operador autorizado</option>
+                  </select>
+                </label>
+                <label>Estado reportado por el emisor
+                  <select name="boletaEstado" [(ngModel)]="boletaSunatForm.estado_sunat">
+                    <option value="INFORMADA">Informada</option>
+                    <option value="ACEPTADA">Aceptada</option>
+                  </select>
+                </label>
+                <label>Referencia oficial del emisor<input name="boletaReferencia" [(ngModel)]="boletaSunatForm.referencia_proveedor" required></label>
+                <label>CDR del emisor (si aplica)<input name="boletaCdr" [(ngModel)]="boletaSunatForm.cdr_codigo"></label>
+              </div>
+              <div class="form-row">
+                <label>Valor resumen del XML / emisor<input name="boletaResumen" [(ngModel)]="boletaSunatForm.valor_resumen" required></label>
+              </div>
+              <div class="form-row">
+                <label>Contenido ORIGINAL del código QR SUNAT
+                  <textarea name="boletaQrOriginal" rows="3" [(ngModel)]="boletaSunatForm.qr_texto" required
+                    placeholder="RUC|03|B001|NÚMERO|IGV|TOTAL|FECHA|TIPO_DOC|DOC|VALOR_RESUMEN"></textarea>
+                </label>
+              </div>
+              <p>El sistema verificará que el QR coincida con el RUC, serie, número, fecha, cliente, IGV, total y resumen. Para acreditar validez tributaria, consulta también en SUNAT.</p>
+              <button class="admin-primary" type="submit" [disabled]="guardandoBoletaSunat">
+                {{guardandoBoletaSunat ? 'Vinculando boleta...' : 'Vincular boleta original'}}
+              </button>
+            </form>
+          </section>
         </section>
       </ng-container>
 
@@ -4576,6 +4638,9 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   compraItems: any[] = [];
   ventaForm: any = {id_cliente:0,id_producto:0,cantidad:1,tipo_comprobante:'Boleta',numero_comprobante:'',metodo_pago:'Efectivo',numero_operacion:'',igv_porcentaje:18};
   ventaItems: any[] = [];
+  ventaBoletaSeleccionada:any = null;
+  guardandoBoletaSunat=false;
+  boletaSunatForm:any={};
   confirmandoSalida=false;
   saliendo=false;
   planEditandoId = 0;
@@ -7687,13 +7752,66 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     this.api.registrarVenta(datos).subscribe({
       next:r=>{
         this.ventaGuardando=false;
-        const numero=r?.numero_comprobante ? ` · ${this.ventaForm.tipo_comprobante} ${r.numero_comprobante}` : '';
+        const numero=r?.numero_venta ? ` · Referencia interna ${r.numero_venta}` : '';
         this.ok((r.mensaje||'Venta registrada')+numero);
         this.ventaForm={id_cliente:0,id_producto:0,cantidad:1,tipo_comprobante:'Boleta',numero_comprobante:'',metodo_pago:'Efectivo',numero_operacion:'',igv_porcentaje:18};
         this.ventaItems=[];
         this.cargarVentas();this.cargarProductos();this.cargarKardex();this.cargarCaja();this.cargarDashboard();
       },
       error:e=>{this.ventaGuardando=false;this.mostrarError(e);}
+    });
+  }
+  abrirRegistroBoletaVenta(venta:any):void{
+    if(!venta || String(venta.estado||'').toLowerCase()==='anulado')return;
+    const id=Number(venta.id_venta || venta.id || 0);
+    if(!id)return;
+    this.ventaBoletaSeleccionada=venta;
+    this.boletaSunatForm={
+      tipo_documento:'03',
+      serie:'',
+      correlativo:null,
+      fecha_emision:this.fechaLocalHoy(),
+      ruc_emisor:'',
+      razon_social_emisor:'',
+      direccion_emisor:'',
+      tipo_documento_cliente:venta.cliente?.dni?'1':'',
+      numero_documento_cliente:String(venta.cliente?.dni||''),
+      nombre_cliente:this.nombreClienteVenta(venta.cliente),
+      total:Number(venta.total||0),
+      operaciones_gravadas:Number(venta.subtotal||0),
+      igv:Number(venta.igv||0),
+      operaciones_inafectas:0,
+      operaciones_exoneradas:0,
+      moneda:'PEN',
+      estado_sunat:'INFORMADA',
+      cdr_codigo:'',
+      valor_resumen:'',
+      qr_texto:'',
+      proveedor_emision:'SUNAT SEE-SOL',
+      referencia_proveedor:''
+    };
+    this.error='';
+  }
+  cerrarRegistroBoletaVenta():void{
+    if(this.guardandoBoletaSunat)return;
+    this.ventaBoletaSeleccionada=null;
+    this.boletaSunatForm={};
+  }
+  vincularBoletaElectronicaVenta():void{
+    if(this.guardandoBoletaSunat || !this.ventaBoletaSeleccionada)return;
+    const id=Number(this.ventaBoletaSeleccionada.id_venta||this.ventaBoletaSeleccionada.id);
+    if(!id)return;
+    this.guardandoBoletaSunat=true;
+    this.error='';
+    this.api.registrarBoletaElectronicaVenta(id,{...this.boletaSunatForm}).subscribe({
+      next:r=>{
+        this.guardandoBoletaSunat=false;
+        this.ventaBoletaSeleccionada=null;
+        this.boletaSunatForm={};
+        this.ok(r?.mensaje||'Boleta electrónica vinculada. Verifica su validez en SUNAT.');
+        this.cargarVentas();
+      },
+      error:e=>{this.guardandoBoletaSunat=false;this.mostrarError(e);}
     });
   }
   anularVenta(id:number){const motivo=prompt('Motivo de la anulación (mínimo 5 caracteres):');if(!motivo||motivo.trim().length<5)return;this.api.anularVenta(id,motivo.trim()).subscribe({next:r=>{this.ok(r.mensaje||'Venta anulada');this.cargarVentas();this.cargarProductos();this.cargarKardex();this.cargarCaja();this.cargarDashboard();},error:e=>this.mostrarError(e)});}

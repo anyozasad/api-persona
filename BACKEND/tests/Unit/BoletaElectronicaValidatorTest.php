@@ -52,6 +52,23 @@ class BoletaElectronicaValidatorTest extends TestCase
         self::assertFalse(BoletaElectronicaValidator::esCoherente($datos));
     }
 
+    public function test_see_sol_no_necesita_cdr_independiente(): void
+    {
+        $datos = $this->datos();
+        $datos['cdr_codigo'] = null;
+        $datos['proveedor_emision'] = 'SUNAT SEE-SOL';
+        $datos['referencia_proveedor'] = 'B001-00000025';
+        self::assertTrue(BoletaElectronicaValidator::esCoherente($datos));
+    }
+
+    public function test_otro_emisor_no_omite_cdr(): void
+    {
+        $datos = $this->datos();
+        $datos['cdr_codigo'] = null;
+        $datos['proveedor_emision'] = 'PSE';
+        self::assertFalse(BoletaElectronicaValidator::esCoherente($datos));
+    }
+
     public function test_factura_no_es_boleta(): void
     {
         $datos = $this->datos();
