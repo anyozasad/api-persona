@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -16,6 +16,7 @@ import { AuthService } from '../../../auth.service';
   styleUrl: './productos.css'
 })
 export class ProductosComponent implements OnInit {
+  @Output() productosActualizados = new EventEmitter<void>();
   productos: Producto[] = [];
   diagnosticoFotos: DiagnosticoFotosProducto | null = null;
   errorDiagnostico = '';
@@ -135,6 +136,7 @@ export class ProductosComponent implements OnInit {
             ? 'Producto y fotografía guardados correctamente en MySQL.'
             : 'Producto registrado correctamente.';
         }
+        this.productosActualizados.emit();
         this.limpiarFormulario();
         // No borrar la advertencia si el backend no confirmó la fotografía.
         this.listar(false);
@@ -204,6 +206,7 @@ export class ProductosComponent implements OnInit {
             ? 'Producto y fotografía actualizados correctamente en MySQL.'
             : 'Producto actualizado correctamente.';
         }
+        this.productosActualizados.emit();
         this.limpiarFormulario();
         // No borrar la advertencia si el backend no confirmó la fotografía.
         this.listar(false);
@@ -218,7 +221,7 @@ export class ProductosComponent implements OnInit {
   eliminar(id: number): void {
     if (!confirm('¿Deseas desactivar este producto?')) return;
     this.productoService.eliminar(id).subscribe({
-      next: r => { this.mensaje = r.mensaje; this.listar(); },
+      next: r => { this.mensaje = r.mensaje; this.productosActualizados.emit(); this.listar(false); },
       error: e => this.error = this.mensajeError(e, 'No se pudo desactivar el producto.')
     });
   }
@@ -342,6 +345,7 @@ export class ProductosComponent implements OnInit {
             return;
           }
           this.productos = this.productos.map(p => p.id_producto === id ? guardado : p);
+          this.productosActualizados.emit();
           this.galeriaProducto = null;
           this.mensaje = 'Fotografía guardada en MySQL para ' + item.nombre_producto + '.';
           this.cargarDiagnosticoFotos();
