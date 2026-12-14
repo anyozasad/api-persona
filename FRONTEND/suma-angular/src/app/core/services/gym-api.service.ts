@@ -132,7 +132,7 @@ export class GymApiService {
   }
 
   checkoutMembresiaMercadoPago(datos:{id_membresia:number;fecha_inicio?:string}):Observable<{url_pago:string;id_pago:number}> {
-    return this.http.post<{url_pago:string;id_pago:number}>('/api/mi-cuenta/membresias/checkout-mercadopago',datos);
+    return this.http.post<{url_pago:string;id_pago:number}>('/api/mi-cuenta/membresias/checkout-mercadopago',datos).pipe(timeout(30000));
   }
 
   comprarMembresiaCliente(datos: {
