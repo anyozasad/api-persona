@@ -30,8 +30,8 @@ class ComprobanteElectronicoController extends Controller
         abort_unless($pago->estado_pago === 'Completado', 409, 'Solo se permite asociar una boleta a un pago confirmado.');
 
         $datos = $request->validate([
-            'tipo_documento' => ['required', 'in:03'],
-            'serie' => ['required', 'regex:/^B[A-Z0-9]{3}$/'],
+            'tipo_documento' => ['required', 'in:01,03'],
+            'serie' => ['required', 'regex:/^[BF][A-Z0-9]{3}$/'],
             'correlativo' => 'required|integer|min:1|max:99999999',
             'fecha_emision' => 'required|date|before_or_equal:tomorrow',
             'ruc_emisor' => ['required', 'regex:/^\d{11}$/'],
@@ -55,6 +55,18 @@ class ComprobanteElectronicoController extends Controller
             'referencia_proveedor' => 'required|string|max:150',
         ]);
 
+        // La factura (01) requiere serie Fxxx y RUC del adquirente; la boleta (03), serie Bxxx.
+        $esFactura = $datos['tipo_documento'] === '01';
+        if (($esFactura && $datos['serie'][0] !== 'F') || (!$esFactura && $datos['serie'][0] !== 'B')) {
+            throw ValidationException::withMessages(['serie' => ['La serie no corresponde al tipo de comprobante.']]);
+        }
+        if ($esFactura && (
+            ($datos['documento_adquirente_tipo'] ?? '') !== '6'
+            || !preg_match('/^\\d{11}$/', (string) ($datos['documento_adquirente_numero'] ?? ''))
+            || empty(trim((string) ($datos['nombre_adquirente'] ?? '')))
+        )) {
+            throw ValidationException::withMessages(['documento_adquirente_numero' => ['Para emitir factura electrónica se necesita RUC y razón social del comprador.']]);
+        }
         $rucConfigurado = trim((string) ConfiguracionSistema::query()->value('ruc'));
         if (!preg_match('/^\d{11}$/', $rucConfigurado) || $rucConfigurado !== $datos['ruc_emisor']) {
             throw ValidationException::withMessages([
