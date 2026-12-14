@@ -1774,8 +1774,8 @@ import {
               <form *ngIf="portalCargado && modulosConsultados.has('pagos') && planesRenovacion.length"
                     class="mg-checkout-grid" (ngSubmit)="comprarMembresia()" aria-label="Formulario de pago">
                 <article class="mg-checkout-panel">
-                  <h3>Método de pago</h3>
-                  <p class="mg-checkout-muted">Selecciona tu método. El personal verificará el pago antes de aprobarlo.</p>
+                  <h3>Pago seguro de membresía</h3>
+                  <p class="mg-checkout-muted">Paga tu plan en el sitio oficial de Mercado Pago, igual que los productos del gimnasio. Allí podrás elegir los medios de pago disponibles.</p>
 
                   <label>Membresía
                     <select name="id_membresia" [(ngModel)]="pagoForm.id_membresia" required>
@@ -1785,31 +1785,16 @@ import {
                       </option>
                     </select>
                   </label>
-
-                  <label>Forma de pago
-                    <select name="metodoPago" [(ngModel)]="pagoForm.metodo_pago">
-                      <option>Yape</option><option>Plin</option><option>Transferencia</option><option>Tarjeta</option><option>Efectivo</option>
-                    </select>
-                  </label>
                   <div class="mg-checkout-method-summary">
                     <span aria-hidden="true">▤</span>
-                    <div><b>{{pagoForm.metodo_pago}}</b>
-                      <small>{{pagoForm.metodo_pago==='Efectivo' ? 'Se confirma cuando pagues en recepción.' : (pagoForm.metodo_pago==='Tarjeta' ? 'Indica únicamente el número de operación del terminal de pago.' : 'Registra la referencia de tu operación ya realizada.')}}</small>
+                    <div><b>Mercado Pago · Checkout Pro</b>
+                      <small>Serás dirigido al pago oficial. No solicitamos datos de tarjeta en Mallqui Gym.</small>
                     </div>
-                    <span class="mg-checkout-radio" aria-hidden="true"></span>
                   </div>
-
                   <label>Fecha solicitada de inicio
                     <input type="date" name="fechaPago" [(ngModel)]="pagoForm.fecha_inicio" [min]="fechaMinimaPago">
                   </label>
-                  <label *ngIf="pagoForm.metodo_pago!=='Efectivo'">N.º de operación
-                    <input name="operacionPago" [(ngModel)]="pagoForm.numero_operacion"
-                           placeholder="Referencia de pago" required autocomplete="off" maxlength="100">
-                  </label>
-                  <p class="mg-checkout-muted mg-checkout-caution">
-                    🔒 Nunca ingreses el número completo, CVV ni fecha de vencimiento de tu tarjeta.
-                    Esta pantalla registra solicitudes; no cobra directamente una tarjeta.
-                  </p>
+                  <p *ngIf="error" class="mg-checkout-alert" role="alert">{{error}}</p>
                 </article>
 
                 <article class="mg-checkout-panel mg-checkout-summary">
@@ -1831,10 +1816,10 @@ import {
                     <strong>{{planPagoSeleccionado ? 'S/ ' : ''}}{{planPagoSeleccionado?.precio != null ? (planPagoSeleccionado.precio | number:'1.2-2') : '—'}}</strong>
                   </div>
                   <button type="submit" class="mg-checkout-submit"
-                          [disabled]="procesandoCompra || !planPagoSeleccionado || (pagoForm.metodo_pago!=='Efectivo' && !pagoForm.numero_operacion.trim())">
-                    {{procesandoCompra ? 'Registrando solicitud...' : 'Enviar pago para verificación'}} 🔒
+                          [disabled]="procesandoCompra || !planPagoSeleccionado">
+                    {{procesandoCompra ? 'Abriendo Mercado Pago...' : 'Pagar plan con Mercado Pago'}} 🔒
                   </button>
-                  <p class="mg-checkout-muted mg-checkout-legal">La membresía se activará solo después de que recepción confirme el abono.</p>
+                  <p class="mg-checkout-muted mg-checkout-legal">El plan se activará cuando Mercado Pago confirme un cobro real. La boleta electrónica se emite por separado mediante SUNAT.</p>
                 </article>
               </form>
             </ng-container>
@@ -6358,30 +6343,30 @@ export class UsuarioComponent implements OnInit, OnDestroy {
 
   comprarMembresia(){
     if(this.procesandoCompra)return;
-    if(!this.planPagoSeleccionado){
-      this.error='Selecciona una mensualidad o promoción disponible.';
+    const plan=this.planPagoSeleccionado;
+    if(!plan){
+      this.error='Selecciona una membresía disponible.';
       return;
     }
-    this.pagoForm.numero_operacion=this.pagoForm.metodo_pago==='Efectivo'
-      ? ''
-      : normalizeOperationNumber(this.pagoForm.numero_operacion);
-    if(this.pagoForm.metodo_pago!=='Efectivo' && !String(this.pagoForm.numero_operacion||'').trim()){
-      this.error='Ingresa el número de operación del pago.';
-      return;
-    }
-
     this.procesandoCompra=true;
     this.error='';
-    this.api.comprarMembresiaCliente({...this.pagoForm}).subscribe({
+    this.api.checkoutMembresiaMercadoPago({
+      id_membresia:Number(plan.id_membresia),
+      fecha_inicio:String(this.pagoForm.fecha_inicio||this.fechaMinimaPago)
+    }).subscribe({
       next:r=>{
+        const url=String(r?.url_pago||'');
+        let destino:URL|null=null;
+        try{destino=new URL(url);}catch{}
+        const host=destino?.hostname.toLowerCase()||'';
+        if(destino?.protocol==='https:' &&
+            (host==='mercadopago.com' || host==='mercadopago.com.pe' ||
+              host.endsWith('.mercadopago.com') || host.endsWith('.mercadopago.com.pe'))){
+          window.location.assign(destino.href);
+          return;
+        }
         this.procesandoCompra=false;
-        // El backend crea un pago Pendiente, no cobra ni emite boletas automáticamente.
-        this.ultimaBoleta=null;
-        this.pagoEnSeguimientoId=Number(r?.pago?.id_pago||0);
-        this.pasoCheckoutPago='pendiente';
-        this.mensajeResultadoCheckout=String(r?.mensaje||'La solicitud de pago fue recibida.').trim();
-        this.pagoForm.numero_operacion='';
-        this.sincronizarDatosCliente(false);
+        this.error='No se recibió el enlace oficial de Mercado Pago. No se realizó ningún cobro.';
       },
       error:e=>{
         this.procesandoCompra=false;
