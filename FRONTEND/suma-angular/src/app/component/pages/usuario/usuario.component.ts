@@ -1915,10 +1915,6 @@ import {
                     Documento electrónico registrado · Estado informado: {{ultimaBoleta.estado_sunat}}.
                     Verifica los datos en SUNAT antes de utilizarlo para trámites.
                   </p>
-                  <p class="mg-boleta-pe-warning mg-boleta-pe-internal-status" *ngIf="!ultimaBoleta.comprobante_electronico">
-                    <strong>Pago registrado</strong> · Emisión de boleta electrónica pendiente.
-                  </p>
-
                   <div class="mg-receipt-row"><span>Fecha de {{ultimaBoleta.comprobante_electronico ? 'emisión' : 'pago'}}</span><b>{{fechaCortaPortal(ultimaBoleta.fecha_emision || ultimaBoleta.fecha_pago || ultimaBoleta.fecha)}}</b></div>
                   <div class="mg-receipt-row"><span>Adquirente</span><b>{{ultimaBoleta.cliente || 'Sin nombre registrado'}}</b></div>
                   <div class="mg-receipt-row" *ngIf="ultimaBoleta.dni"><span>Documento</span><b>{{ultimaBoleta.dni}}</b></div>
