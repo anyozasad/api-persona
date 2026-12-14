@@ -412,7 +412,7 @@ import {
                         </label>
                         <p class="mg-buy-payment-warning" role="note">
                           Esta pantalla <b>no cobra automáticamente</b>. Para Yape, Plin o transferencia usa únicamente los datos oficiales que te proporcione el gimnasio.
-                          No ingreses datos de tarjeta. La boleta electrónica aparecerá en <b>Mis pedidos → Compras realizadas</b> después del cobro y la emisión real del comprobante.
+                          No ingreses datos de tarjeta. La boleta electrónica aparecerá en <b>Mis pagos</b> después del cobro y la emisión real del comprobante.
                         </p>
                         <p *ngIf="pedidoError" class="mallqui-order-error" role="alert">{{pedidoError}}</p>
                         <div class="mallqui-order-buttons mg-buy-payment-actions">
@@ -434,10 +434,10 @@ import {
                          <div><small>FORMA DE PAGO</small><b>{{pedidoConfirmado?.metodo_pago || metodoPagoProducto}}</b></div>
                          <div><small>ESTADO</small><b>Pendiente de confirmación</b></div>
                        </div>
-                      <p>Tu solicitud fue recibida. Recepción confirmará el cobro y la entrega. Cuando la venta esté registrada y se emita su boleta electrónica, podrás consultarla en Mis pedidos → Compras realizadas.</p>
+                      <p>Tu solicitud fue recibida. Recepción confirmará el cobro y la entrega. Cuando la venta esté registrada y se emita su boleta electrónica, podrás consultarla en Mis pagos.</p>
                       <div class="mallqui-order-buttons">
                         <button type="button" class="mallqui-order-cancel" (click)="cerrarPedidoProducto()">Cerrar</button>
-                        <button type="button" class="mallqui-order-confirm" (click)="cerrarPedidoProducto(); abrirModulo('pedidos')">Ver mis pedidos</button>
+                        <button type="button" class="mallqui-order-confirm" (click)="cerrarPedidoProducto(); abrirModulo('pagos')">Ver mis pagos</button>
                       </div>
                     </div>
                   </ng-template>
@@ -515,7 +515,7 @@ import {
                     Referencia de operación (opcional, solo si ya pagaste)
                     <input type="text" maxlength="80" autocomplete="off" [(ngModel)]="referenciaPagoCarrito" [disabled]="carritoProcesando" placeholder="Número de operación, si lo tienes">
                   </label>
-                  <p class="mg-buy-payment-warning">Esta pantalla no cobra automáticamente. Recepción verificará el pago. La boleta electrónica se consulta después en <b>Mis pedidos → Compras realizadas</b>, cuando se haya emitido ante SUNAT.</p>
+                  <p class="mg-buy-payment-warning">Esta pantalla no cobra automáticamente. Recepción verificará el pago. La boleta electrónica se consulta después en <b>Mis pagos</b>, cuando se haya emitido ante SUNAT.</p>
                   <p *ngIf="carritoError" class="mallqui-order-error" role="alert">{{carritoError}}</p>
                   <div class="mallqui-order-buttons mg-buy-payment-actions">
                     <button type="button" class="mallqui-order-cancel" [disabled]="carritoProcesando" (click)="volverResumenCarrito()">← Volver al carrito</button>
@@ -537,11 +537,11 @@ import {
                   <div><small>FORMA DE PAGO</small><b>{{carritoConfirmado?.metodo_pago || metodoPagoCarrito}}</b></div>
                   <div><small>ESTADO</small><b>Pendiente de confirmación</b></div>
                 </div>
-                <p>Recepción revisará tu pedido. Todavía no se ha cobrado ni descontado stock. La boleta electrónica del Perú estará disponible en Mis pedidos → Compras realizadas después del cobro y su emisión tributaria.</p>
+                <p>Recepción revisará tu pedido. Todavía no se ha cobrado ni descontado stock. La boleta electrónica del Perú estará disponible en Mis pagos después del cobro y su emisión tributaria.</p>
                 <div class="mallqui-order-buttons">
                   <button type="button" class="mallqui-order-cancel" (click)="cerrarCarritoProductos()">Cerrar</button>
                   <button type="button" class="mallqui-order-confirm"
-                    (click)="cerrarCarritoProductos();abrirModulo('pedidos')">Ver seguimiento de mi pedido</button>
+                    (click)="cerrarCarritoProductos();abrirModulo('pagos')">Ver mis pagos</button>
                 </div>
               </div>
             </ng-template>
@@ -841,7 +841,6 @@ import {
                 <article *ngFor="let p of productosInicioVisibles" class="mallqui-product-purchase-card">
                   <div class="mallqui-product-home-media" [class.has-photo]="!!p.foto || !!imagenProductoIA(p)" [class.mg-ai-photo]="!!imagenProductoIA(p)" [class.mg-real-brand-photo]="!imagenProductoIA(p)">
                     <img class="mallqui-product-photo-hero" [src]="fotoCompletaProducto(p)" [alt]="p.nombre_producto || 'Producto del gimnasio'" loading="lazy" decoding="async" (load)="prepararFondoFotoMarca($event,p)" (error)="imagenProductoPresentacionError($event,p)">
-                    <small *ngIf="imagenProductoIA(p)" class="mallqui-product-ai-note">Imagen de presentación</small>
                   </div>
                   <div class="mallqui-product-home-copy">
                     <span>{{nombreCategoriaProductoInicio(p)}}</span>
@@ -849,7 +848,6 @@ import {
                     <p class="mg-product-purpose"><strong>¿Para qué sirve?</strong> {{paraQueSirveProducto(p)}}</p>
                     <div>
                       <b>{{p.precio_venta>0 ? ('S/ '+(p.precio_venta | number:'1.2-2')) : 'Precio por confirmar'}}</b>
-                      <small>{{esProductoPorConfirmar(p) ? 'Disponibilidad por confirmar' : (p.stock>0 ? (p.stock+' '+(p.unidad_medida || 'unidad')+(p.stock===1 ? '' : 'es')+' disponibles') : 'Temporalmente agotado')}}</small>
                     </div>
                   </div>
                   <span class="mallqui-product-home-status" [class.sin-stock]="p.stock<=0 || p.precio_venta<=0">
@@ -1703,7 +1701,9 @@ import {
               </div>
             </header>
 
-            <p class="mg-pay-reference-note" *ngIf="!pagos.length" role="status">No hay pagos en tu cuenta. Aquí aparecerán operaciones confirmadas y comprobantes disponibles.</p>
+            <p class="mg-pay-reference-note" *ngIf="consultandoHistorialProductos && !pagos.length" role="status">Consultando historial de compras y pagos...</p>
+            <p class="mg-pay-reference-note" *ngIf="!consultandoHistorialProductos && !historialPagosCompleto.length" role="status">No hay pagos ni pedidos de productos registrados en tu cuenta.</p>
+            <p class="mg-pay-reference-note" *ngIf="errorHistorialProductos" role="alert">{{errorHistorialProductos}}</p>
 
             <article class="mg-pay-reference-next" *ngIf="pagos.length">
               <span class="mg-pay-reference-calendar" aria-hidden="true">▣</span>
@@ -1721,7 +1721,7 @@ import {
               <header class="mg-pay-reference-history-header">
                 <div>
                   <h3>Historial de pagos</h3>
-                  <p>Transacciones recientes y comprobantes</p>
+                  <p>Membresías, compras de productos y pedidos a recepción</p>
                 </div>
                 <button type="button" (click)="descargarHistorialPagosReales()">
                   Descargar
@@ -1732,25 +1732,34 @@ import {
                   <thead>
                     <tr><th>Referencia</th><th>Fecha</th><th>Concepto</th><th>Total</th><th>Estado</th><th aria-label="Comprobante"></th></tr>
                   </thead>
-                  <tbody *ngIf="!pagos.length"><tr><td colspan="6" class="mg-pay-reference-empty">Aún no tienes pagos registrados. Cuando se confirme un pago, aquí podrás consultar su constancia y, si fue emitida, su boleta electrónica.</td></tr></tbody>
-                  <tbody *ngIf="pagos.length">
-                    <tr *ngFor="let p of pagos">
-                      <td class="mg-pay-reference-id">#PG-{{p.id_pago}}</td>
-                      <td>{{fechaCortaPortal(p.fecha_pago)}}</td>
-                      <td>{{nombreMembresiaVisible(p.cliente_membresia)}}</td>
-                      <td>S/ {{p.monto | number:'1.2-2'}}</td>
+                  <tbody *ngIf="!historialPagosCompleto.length">
+                    <tr><td colspan="6" class="mg-pay-reference-empty">{{consultandoHistorialProductos ? 'Consultando tus movimientos...' : 'Cuando registres un pedido o se confirme una compra de producto, aparecerá aquí junto a los pagos de tu membresía.'}}</td></tr>
+                  </tbody>
+                  <tbody *ngIf="historialPagosCompleto.length">
+                    <tr *ngFor="let movimiento of historialPagosCompleto">
+                      <td class="mg-pay-reference-id">#{{movimiento.referencia}}</td>
+                      <td>{{fechaCortaPortal(movimiento.fecha)}}</td>
+                      <td>{{movimiento.concepto}}</td>
+                      <td>{{movimiento.total===null ? 'Por confirmar' : ('S/ '+(movimiento.total | number:'1.2-2'))}}</td>
                       <td>
                         <span class="mg-pay-reference-status"
-                              [class.rejected]="p.estado_pago==='Rechazado' || p.estado_pago==='Cancelado'"
-                              [class.pending]="p.estado_pago==='Pendiente'">
-                          {{p.estado_pago==='Completado' ? 'Aprobado' : p.estado_pago}}
+                              [class.rejected]="movimiento.estado==='Rechazado' || movimiento.estado==='Cancelado' || movimiento.estado==='Anulado'"
+                              [class.pending]="movimiento.estado==='Pendiente' || movimiento.estado==='En revisión'">
+                          {{movimiento.estado}}
                         </span>
                       </td>
                       <td>
-                        <button type="button" *ngIf="p.estado_pago==='Completado'"
-                                class="mg-pay-reference-receipt" title="Consultar comprobante del pago" (click)="abrirBoletaConfirmada(p)">▤</button>
-                        <span *ngIf="p.estado_pago!=='Completado'" class="mg-pay-reference-receipt"
-                              title="Sin comprobante confirmado" aria-label="Comprobante no disponible">▤</span>
+                        <button type="button" *ngIf="movimiento.tipo==='membresia' && movimiento.estado==='Aprobado'"
+                                class="mg-pay-reference-receipt" title="Consultar comprobante de membresía"
+                                aria-label="Consultar comprobante de membresía" (click)="abrirBoletaConfirmada(movimiento.registro)">▤</button>
+                        <button type="button" *ngIf="movimiento.tipo==='venta' && movimiento.estado==='Aprobado'"
+                                class="mg-pay-reference-receipt" title="Consultar boleta electrónica del producto"
+                                aria-label="Consultar boleta electrónica de la compra" (click)="abrirBoletaProductoDesdePagos(movimiento.registro)">▤</button>
+                        <button type="button" *ngIf="movimiento.tipo==='pedido'"
+                                class="mg-pay-reference-receipt" title="Consultar seguimiento del pedido"
+                                aria-label="Consultar seguimiento del pedido" (click)="abrirModulo('pedidos')">▤</button>
+                        <span *ngIf="(movimiento.tipo==='membresia' || movimiento.tipo==='venta') && movimiento.estado!=='Aprobado'"
+                              title="Comprobante no disponible todavía" aria-label="Comprobante pendiente">—</span>
                       </td>
                     </tr>
                   </tbody>
@@ -2475,6 +2484,7 @@ import {
 })
 export class UsuarioComponent implements OnInit, OnDestroy {
   @ViewChild('filtrosClases') private filtrosClasesEl?:ElementRef<HTMLDetailsElement>;
+  @ViewChild(PedidosClienteComponent) private pedidosClienteView?:PedidosClienteComponent;
   moduloActivo='inicio'; cargando=true; portalCargado=false; error=''; toast='';
   // Solo muestra datos tras recibir la sección real; evita mensajes falsos de "sin registros".
   modulosConsultados = new Set<string>();
@@ -2515,6 +2525,105 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   dbMotor='MySQL';
   resumen:any=null; perfil:any={}; membresiaActual:any=null; membresiaProxima:any=null; historialMembresias:any[]=[]; membresiasDisponibles:any[]=[]; gymInfo:any={};
   pagos:any[]=[]; rutinas:any[]=[]; asistencias:any[]=[]; reservas:any[]=[]; clases:any[]=[]; compras:any[]=[]; productosDisponibles:any[]=[];
+  solicitudesProductos:any[]=[];
+  consultandoHistorialProductos=false;
+  errorHistorialProductos='';
+  /** Historial único: cada movimiento conserva su origen (membresía, venta o pedido). */
+  get historialPagosCompleto():Array<{tipo:'membresia'|'venta'|'pedido';referencia:string;fecha:string;concepto:string;total:number|null;estado:string;registro:any}>{
+    const membresias=this.pagos.map((p:any)=>({
+      tipo:'membresia' as const,
+      referencia:'PG-'+p.id_pago,
+      fecha:String(p.fecha_pago||''),
+      concepto:this.nombreMembresiaVisible(p.cliente_membresia),
+      total:Number(p.monto||0),
+      estado:p.estado_pago==='Completado'?'Aprobado':String(p.estado_pago||'Pendiente'),
+      registro:p
+    }));
+    const ventas=this.compras
+      .filter((v:any)=>Number(v?.id_venta||v?.id)>0)
+      .map((v:any)=>{
+        const estadoOriginal=String(v?.estado||'Registrado').trim().toLowerCase();
+        const estado=['anulado','cancelado'].includes(estadoOriginal) ? 'Anulado'
+          : ['registrado','pagado','completado','confirmado'].includes(estadoOriginal) ? 'Aprobado'
+          : 'En revisión';
+        return {
+          tipo:'venta' as const,
+          referencia:'VTA-'+Number(v.id_venta||v.id),
+          fecha:String(v.fecha_venta||v.fecha||''),
+          concepto:this.conceptoCompraProducto(v),
+          total:Number(v.total||0),
+          estado,
+          registro:v
+        };
+      });
+    const pedidos=this.solicitudesProductos
+      .filter((s:any)=>Number(s?.id_pedido)>0)
+      .map((s:any)=>{
+        const estadoOriginal=String(s?.estado||'Pendiente').toLowerCase();
+        const estado=estadoOriginal.includes('rechaz') || estadoOriginal.includes('cancel') ? 'Rechazado'
+          : estadoOriginal==='pendiente' || estadoOriginal==='nuevo' || estadoOriginal==='abierto' ? 'Pendiente'
+          : 'En revisión';
+        return {
+          tipo:'pedido' as const,
+          referencia:'PED-'+Number(s.id_pedido),
+          fecha:String(s.fecha||''),
+          concepto:this.conceptoPedidoProducto(s),
+          total:s.total_referencial==null ? null : Number(s.total_referencial),
+          estado,
+          registro:s
+        };
+      });
+    return [...membresias,...ventas,...pedidos].sort((a,b)=>
+      (Date.parse(b.fecha)||0)-(Date.parse(a.fecha)||0) || b.referencia.localeCompare(a.referencia)
+    );
+  }
+
+  conceptoCompraProducto(venta:any):string{
+    const items=Array.isArray(venta?.detalles) ? venta.detalles : [];
+    const nombres=items.map((item:any)=>{
+      const nombre=String(item?.producto?.nombre_producto||item?.producto?.nombre||item?.nombre_producto||item?.nombre||'').trim();
+      return nombre ? (Number(item?.cantidad)>1 ? Number(item.cantidad)+' × ' : '')+nombre : '';
+    }).filter(Boolean);
+    return nombres.length ? nombres.join(', ') : 'Compra de productos del gimnasio';
+  }
+
+  conceptoPedidoProducto(pedido:any):string{
+    const items=Array.isArray(pedido?.items) ? pedido.items : [];
+    const nombres=items.map((item:any)=>String(item?.nombre_producto||'').trim()).filter(Boolean);
+    if(nombres.length)return 'Pedido: '+nombres.join(', ');
+    const producto=String(pedido?.producto||'').trim();
+    return 'Pedido: '+(producto||'Producto del gimnasio');
+  }
+
+  cargarHistorialComprasYPedidos():void{
+    if(this.consultandoHistorialProductos)return;
+    this.consultandoHistorialProductos=true;
+    this.errorHistorialProductos='';
+    this.api.pedidosCliente().subscribe({
+      next:r=>{
+        this.consultandoHistorialProductos=false;
+        this.solicitudesProductos=Array.isArray(r?.solicitudes)?r.solicitudes:[];
+        this.compras=sortNewest(uniqueById(safeArray(r?.compras),['id_venta']),'fecha_venta');
+        this.errorHistorialProductos=String(r?.aviso_compras||'');
+      },
+      error:()=>{
+        this.consultandoHistorialProductos=false;
+        this.errorHistorialProductos='No pudimos actualizar las compras de productos. Vuelve a ingresar a Mis pagos.';
+      }
+    });
+  }
+
+  abrirBoletaProductoDesdePagos(venta:any):void{
+    if(!venta || !Number(venta.id_venta||venta.id))return;
+    this.abrirModulo('pedidos');
+    setTimeout(()=>{
+      const pedidos=this.pedidosClienteView;
+      if(!pedidos)return;
+      pedidos.vista='compras';
+      pedidos.consultarBoletaProducto(venta);
+    },0);
+  }
+
   mostrarTodosProductosInicio=false;
   busquedaProducto='';
   categoriaProductoSeleccionada='Todas';
@@ -2535,12 +2644,12 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   descargarHistorialPagosReales():void{
     const filas=[
       ['REFERENCIA','FECHA','CONCEPTO','TOTAL_S/','ESTADO'],
-      ...this.pagos.map(p=>[
-        'PG-'+p.id_pago,
-        this.fechaCortaPortal(p.fecha_pago),
-        this.nombreMembresiaVisible(p.cliente_membresia),
-        Number(p.monto||0).toFixed(2),
-        p.estado_pago || 'Sin estado'
+      ...this.historialPagosCompleto.map(movimiento=>[
+        movimiento.referencia,
+        this.fechaCortaPortal(movimiento.fecha),
+        movimiento.concepto,
+        movimiento.total===null?'':movimiento.total.toFixed(2),
+        movimiento.estado
       ])
     ];
     const csv='\uFEFF'+filas.map(f=>f.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n');
@@ -2729,6 +2838,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     // El diagnóstico integral comprueba caja/ventas y puede tardar decenas de
     // segundos; no bloquear ni competir con los datos del socio al iniciar.
     this.cargar();
+    if(this.moduloActivo==='pagos')this.cargarHistorialComprasYPedidos();
     // Solo consultar solicitudes si esta pantalla las usa.
     if (this.moduloActivo==='inicio' || this.moduloActivo==='rutinas') this.cargarSolicitudRutina();
 
@@ -2942,7 +3052,10 @@ export class UsuarioComponent implements OnInit, OnDestroy {
       this.filtroReservasPortal='proximas';
     }
     this.moduloActivo=m;
-    if(m==='pagos')this.pestanaMembresia='pagos';
+    if(m==='pagos'){
+      this.pestanaMembresia='pagos';
+      this.cargarHistorialComprasYPedidos();
+    }
     try{localStorage.setItem('mallqui_modulo_cliente',m);}catch{}
     if(!desdeUrl){
       // Guardar el módulo en la URL. F5, Atrás y Adelante abren la pantalla
@@ -4020,6 +4133,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
         this.carritoProcesando=false;
         this.carritoConfirmado=pedido;
         this.carritoProductos=[];
+        this.cargarHistorialComprasYPedidos();
         this.sincronizarDatosCliente(false);
       },
       error:e=>{
@@ -4041,6 +4155,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
       next:(pedido:any)=>{
         this.pedidoProcesando=false;
         this.pedidoConfirmado=pedido;
+        this.cargarHistorialComprasYPedidos();
         this.sincronizarDatosCliente(false);
       },
       error:(e:any)=>{
