@@ -813,3 +813,24 @@
   background:#fff6e9!important;
   border:1px solid #ead0ac!important;
 }
+
+/* Una constancia interna nunca se anuncia como CPE ya emitido.
+   Estado compacto: la leyenda tributaria completa permanece al pie. */
+.member-page .mg-boleta-pe .mg-boleta-pe-warning.mg-boleta-pe-internal-status {
+  display:block!important;
+  max-width:100%!important;
+  margin:5px 0 13px!important;
+  padding:5px 2px 10px!important;
+  color:#47515b!important;
+  background:transparent!important;
+  border:0!important;
+  border-bottom:1px dashed #bbc5cd!important;
+  border-radius:0!important;
+  text-align:center!important;
+  font-size:11px!important;
+  line-height:1.45!important;
+}
+.member-page .mg-boleta-pe .mg-boleta-pe-internal-status strong {
+  color:#263743!important;
+  font-weight:800!important;
+}
