@@ -761,7 +761,6 @@ import {
                   [attr.aria-pressed]="categoriaProductoSeleccionada===categoria"
                   (click)="categoriaProductoSeleccionada=categoria">{{categoria}}</button>
               </div>
-              <p *ngIf="errorPagoEnLinea" class="mallqui-order-error mg-online-payment-error" role="alert">{{errorPagoEnLinea}}</p>
               <div class="mallqui-products-home-grid" *ngIf="productosDisponibles.length && productosInicioVisibles.length; else sinProductosInicio">
                 <article *ngFor="let p of productosInicioVisibles" class="mallqui-product-purchase-card">
                   <div class="mallqui-product-home-media" [class.has-photo]="!!p.foto || !!imagenProductoIA(p)" [class.mg-ai-photo]="!!imagenProductoIA(p)" [class.mg-real-brand-photo]="!imagenProductoIA(p)">
@@ -787,6 +786,8 @@ import {
                     (click)="pagarProductoDirecto(p,1)">
                     {{compraDirectaProcesandoId===p.id_producto ? 'Abriendo pago seguro...' : (p.stock>0 && p.precio_venta>0 ? 'Comprar ahora' : 'Agotado')}} <span>→</span>
                   </button>
+                  <p *ngIf="errorPagoEnLinea && errorPagoProductoId===NumberProductoId(p)"
+                     class="mg-product-pay-error" role="alert">{{errorPagoEnLinea}}</p>
                   <button *ngIf="!esProductoPorConfirmar(p) && p.stock>0 && p.precio_venta>0" type="button"
                     class="mg-product-detail-secondary" [disabled]="compraDirectaProcesandoId>0"
                     (click)="abrirPedidoProducto(p)">Ver detalles y elegir cantidad</button>
@@ -2434,6 +2435,7 @@ import {
     @media(max-width:700px){.member-page .mallqui-wellbeing-section{padding:36px 14px 42px}.member-page .mallqui-wellbeing-head{align-items:flex-start;flex-direction:column}.member-page .mallqui-wellbeing-head h2{font-size:31px}.member-page .mallqui-wellbeing-head>b{white-space:normal}.member-page .mallqui-wellbeing-grid{grid-template-columns:1fr}}
     @media(max-width:900px){.member-page .training-profile-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.member-page .training-profile-actions{grid-template-columns:1fr}}
     @media(max-width:620px){.member-page .training-profile-guide{margin:14px;padding:18px}.member-page .training-profile-guide-head{flex-direction:column}.member-page .training-profile-cards,.member-page .training-exercise-preview-list{grid-template-columns:1fr}.member-page .training-level-selector button{flex:1}.member-page .training-exercise-preview-list>div.training-reference-exercise{grid-template-columns:96px minmax(0,1fr)!important}.member-page .training-reference-photo{width:96px!important;height:72px!important}}
+    .mg-product-pay-error{padding:12px 14px;margin:9px 0 11px;border-left:3px solid #f36b87;background:#34242c;color:#fff;font-size:12px;line-height:1.55}
     .mg-online-payment-error{margin:12px 0 18px;padding:13px 17px;border:1px solid #a84b64;background:#2b1d27;color:#fff}
     .member-page .mg-product-detail-secondary{display:block;width:100%;margin-top:7px;padding:10px 12px;background:transparent;border:1px solid #50565f;color:#e5e5e5;font:inherit;font-size:12px;font-weight:700;cursor:pointer;border-radius:3px}
     .member-page .mg-product-detail-secondary:hover{border-color:#fc6381;color:#fff;background:#292b33}
@@ -4044,15 +4046,19 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   }
   compraDirectaProcesandoId=0;
   errorPagoEnLinea='';
+  errorPagoProductoId=0;
+
+  NumberProductoId(p:any):number { return Number(p?.id_producto||0); }
 
   /** Un solo paso: comprobar disponibilidad y abrir el checkout oficial. */
   pagarProductoDirecto(producto:any,cantidad:number=1):void{
     const id=Number(producto?.id_producto||0);
     const maximo=Math.min(10,Math.floor(Number(producto?.stock||0)));
     if(this.compraDirectaProcesandoId || this.pedidoProcesando)return;
+    this.errorPagoProductoId=id;
     if(!Number.isInteger(id)||id<=0||!Number.isInteger(cantidad)||cantidad<1||cantidad>maximo||
        !Number.isFinite(Number(producto?.precio_venta))||Number(producto?.precio_venta)<=0){
-      this.errorPagoEnLinea='Este producto o cantidad no está disponible para comprar.';
+      this.errorPagoEnLinea='El producto o la cantidad seleccionada no está disponible.';
       this.pedidoError=this.errorPagoEnLinea;
       return;
     }
@@ -4070,7 +4076,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     this.api.disponibilidadPagoOnlineProducto().subscribe({
       next:(estado)=>{
         if(!estado?.habilitado){
-          falla(String(estado?.mensaje||'El comercio aún no habilita pagos en línea.'));
+          falla('Pago en línea aún no disponible: falta completar la conexión de Mercado Pago del gimnasio. No se realizó ningún cobro.');
           return;
         }
         this.api.solicitarProductoCliente(id,cantidad,'MercadoPago').subscribe({
@@ -4085,8 +4091,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
           error:(e:any)=>falla(this.errorApi(e))
         });
       },
-      error:(e:any)=>falla(String(e?.error?.mensaje||
-        'No se pudo conectar con la pasarela de pago. Vuelve a intentarlo.'))
+      error:()=>falla('No pudimos conectar con el pago seguro. Comprueba la conexión y vuelve a intentarlo; no se realizó ningún cobro.')
     });
   }
 
@@ -4224,8 +4229,13 @@ export class UsuarioComponent implements OnInit, OnDestroy {
         if(destino?.protocol==='https:' &&
           (host==='mercadopago.com' || host==='mercadopago.com.pe' ||
            host.endsWith('.mercadopago.com') || host.endsWith('.mercadopago.com.pe'))){
-          window.location.assign(destino.href);
-          return;
+          try{
+            window.location.assign(destino.href);
+            return;
+          }catch{
+            this.falloPagoOnlineProducto(idPedido,esCarrito,'No fue posible abrir la página segura de Mercado Pago.');
+            return;
+          }
         }
         this.falloPagoOnlineProducto(idPedido,esCarrito,'El proveedor no entregó un enlace seguro.');
       },
@@ -4236,11 +4246,17 @@ export class UsuarioComponent implements OnInit, OnDestroy {
 
   falloPagoOnlineProducto(idPedido:number,esCarrito:boolean,mensaje:string):void{
     this.compraDirectaProcesandoId=0;
-    this.errorPagoEnLinea=mensaje;
-    if(esCarrito){this.carritoProcesando=false;this.carritoProductos=[];this.cerrarCarritoProductos();}
-    else{this.pedidoProcesando=false;this.cerrarPedidoProducto();}
-    this.abrirModulo('pagos');
-    this.ok('Pedido #'+idPedido+' guardado. '+mensaje+' No se realizó ningún cobro.');
+    this.pedidoProcesando=false;
+    const aviso='No se abrió Mercado Pago. '+mensaje+' El pedido #'+idPedido+' queda pendiente y no se realizó ningún cobro.';
+    if(esCarrito){
+      this.carritoProcesando=false;
+      this.carritoError=aviso;
+    }else{
+      this.errorPagoEnLinea=aviso;
+      this.pedidoError=aviso;
+    }
+    // Conservar el producto y la posición de desplazamiento: la persona puede
+    // ver el fallo y reintentar sin perder lo que había seleccionado.
   }
 
   enviarCarritoProductos():void{
