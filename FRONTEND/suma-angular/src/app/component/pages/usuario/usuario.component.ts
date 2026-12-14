@@ -1782,7 +1782,6 @@ import {
                 <span>{{pasoCheckoutPago==='formulario' ? 'PAGO DE MEMBRESÍA' : 'ESTADO DE TU PAGO'}}</span>
                 <h2>{{pasoCheckoutPago==='formulario' ? 'Completa tu pago' : (pasoCheckoutPago==='pendiente' ? 'Solicitud recibida' : (pasoCheckoutPago==='aprobado' ? '¡Pago aprobado!' : 'Pago rechazado'))}}</h2>
               </div>
-              <small class="mg-checkout-security">🔒 Conexión segura · Mallqui Gym</small>
             </div>
 
             <ng-container *ngIf="pasoCheckoutPago==='formulario'">
