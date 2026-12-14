@@ -413,21 +413,60 @@ class PortalClienteController extends Controller
             })
             ->values();
 
-        // Las bases antiguas de algunos institutos no tienen id_cliente en ventas.
-        // En ese caso NO consultar compras ajenas ni bloquear los pedidos a recepción.
+        // El dashboard histórico registra ventas con socios.id. El portal usa
+        // clientes.id_cliente. Se coteja exclusivamente el DNI del propio socio.
         $columnaClienteVenta = !Schema::hasTable('ventas') ? null
             : (Schema::hasColumn('ventas', 'id_cliente') ? 'id_cliente'
                 : (Schema::hasColumn('ventas', 'cliente_id') ? 'cliente_id' : null));
-        $compras = $columnaClienteVenta
-            ? Venta::with('detalles.producto')->where($columnaClienteVenta, $cliente->id_cliente)
-                ->orderByDesc('fecha_venta')->limit(100)->get()
-            : collect();
+        $socioId = null;
+        if (Schema::hasTable('ventas') && Schema::hasColumn('ventas', 'socio_id')
+            && Schema::hasTable('socios') && $cliente->dni) {
+            $socioId = DB::table('socios')->where('dni', trim((string) $cliente->dni))->value('id');
+        }
+        $compras = collect();
+        if ($columnaClienteVenta || $socioId) {
+            $compras = Venta::with('detalles.producto')
+                ->where(function ($query) use ($columnaClienteVenta, $cliente, $socioId) {
+                    if ($columnaClienteVenta) {
+                        $query->where($columnaClienteVenta, $cliente->id_cliente);
+                    }
+                    if ($socioId) {
+                        if ($columnaClienteVenta) {
+                            $query->orWhere('socio_id', $socioId);
+                        } else {
+                            $query->where('socio_id', $socioId);
+                        }
+                    }
+                })
+                ->orderByDesc('fecha_venta')->limit(100)->get();
+
+            // Compras realizadas desde el dashboard antiguo usan detalle_ventas,
+            // mientras que la caja nueva usa detalle_venta.
+            if (Schema::hasTable('detalle_ventas') && Schema::hasColumn('detalle_ventas', 'venta_id')) {
+                $compras = $compras->map(function ($venta) {
+                    if ($venta->detalles->isNotEmpty()) return $venta;
+                    $idLegacy = (int) ($venta->getAttribute('id') ?: $venta->id_venta);
+                    $detalle = DB::table('detalle_ventas as d')
+                        ->leftJoin('productos as p', 'p.id', '=', 'd.producto_id')
+                        ->where('d.venta_id', $idLegacy)
+                        ->select('d.cantidad', 'd.precio_unitario', 'd.subtotal', 'p.nombre')
+                        ->get()->map(fn ($item) => [
+                            'cantidad' => (int) $item->cantidad,
+                            'precio_unitario' => (float) $item->precio_unitario,
+                            'subtotal' => (float) $item->subtotal,
+                            'producto' => ['nombre_producto' => $item->nombre ?: 'Producto'],
+                        ]);
+                    $venta->setRelation('detalles', $detalle);
+                    return $venta;
+                });
+            }
+        }
 
         return response()->json([
             'solicitudes' => $solicitudes,
             'compras' => $compras,
-            'aviso_compras' => $columnaClienteVenta ? null
-                : 'El historial de ventas no está vinculado al cliente en esta base de datos; las solicitudes a recepción sí están disponibles.',
+            'aviso_compras' => ($columnaClienteVenta || $socioId) ? null
+                : 'No se encontraron ventas vinculadas a tu cuenta. Recepción puede registrar tu compra con tu identificación.',
         ]);
     }
 
