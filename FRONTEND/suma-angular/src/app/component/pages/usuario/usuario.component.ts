@@ -6268,7 +6268,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     print-color-adjust:exact;
   }
   .ticket{
-    width:104mm;
+    width:80mm;
     margin:0 auto;
     padding:4mm 5mm 6mm;
     background:#fff;
@@ -6319,7 +6319,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   }
   .row{
     display:grid;
-    grid-template-columns:42mm 1fr;
+    grid-template-columns:30mm 1fr;
     gap:3mm;
     margin-top:2px;
   }
@@ -6423,8 +6423,8 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   @media print{
     html,body{width:auto!important;min-width:0!important;background:#fff!important}
     .ticket{
-      width:104mm!important;
-      max-width:104mm!important;
+      width:80mm!important;
+      max-width:80mm!important;
       margin:0 auto!important;
       padding:0!important;
     }
