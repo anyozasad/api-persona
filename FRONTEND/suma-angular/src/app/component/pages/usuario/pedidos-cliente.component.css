@@ -699,3 +699,51 @@
 .mg-orders-cpe-actions button{min-height:44px;border:1px solid #ff7c93;background:#ff647d;color:#1b2025;border-radius:4px;padding:12px 18px;font-weight:850}
 .mg-orders-cpe-actions a{color:#e6f1f5;text-decoration:underline;font-size:13px;padding:12px}
 @media(max-width:700px){.mg-orders-cpe-actual{padding:12px}.mg-orders-cpe-heading{flex-wrap:wrap}.mg-cpe-product-paper{padding:17px 12px}.mg-cpe-product-paper table{font-size:10px}.mg-cpe-product-paper td,.mg-cpe-product-paper th{padding:9px 3px}.mg-orders-cpe-action{width:100%;max-width:100%}}
+
+/* QR real recibido con el CPE, no un identificador inventado del pedido. */
+.mg-cpe-product-paper .mg-cpe-product-qr {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  margin:19px auto 12px;
+  padding:14px;
+  max-width:100%;
+  border-top:1px solid #bdc7d0;
+  border-bottom:1px solid #bdc7d0;
+  background:#fff;
+}
+.mg-cpe-product-paper .mg-cpe-product-qr img {
+  display:block;
+  width:190px;
+  height:190px;
+  max-width:100%;
+  object-fit:contain;
+  image-rendering:pixelated;
+  background:#fff;
+  border:0;
+}
+.mg-cpe-product-paper .mg-cpe-product-qr small {
+  text-align:center;
+  font-size:10px;
+  line-height:1.5;
+  color:#4d5e6d;
+}
+.mg-cpe-product-paper .mg-cpe-product-qr-pending {
+  text-align:center;
+  margin:17px 0 9px;
+  padding:12px;
+  font-size:11px;
+  line-height:1.5;
+  background:#fff6e7;
+  color:#6b4b21;
+  border:1px solid #e4cda7;
+}
+@media print {
+  .mg-cpe-product-paper .mg-cpe-product-qr img {
+    width:39mm;
+    height:39mm;
+    margin:auto;
+  }
+}
