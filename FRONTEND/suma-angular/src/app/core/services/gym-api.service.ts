@@ -148,6 +148,9 @@ export class GymApiService {
   comprobantePagoCliente(id_pago: number): Observable<any> {
     return this.http.get(`/api/mi-cuenta/pagos/${id_pago}/comprobante`);
   }
+  comprobanteCompraCliente(idVenta: number): Observable<any> {
+    return this.http.get(`/api/mi-cuenta/ventas/${idVenta}/factura-electronica`);
+  }
 
   entrenamientoCasaCliente(): Observable<any> {
     return this.http.get('/api/mi-cuenta/entrenamiento-gym');
