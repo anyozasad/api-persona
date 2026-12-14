@@ -175,6 +175,12 @@ export class RegisterComponent {
             void this.router.navigate(['/reservar'],{queryParams});
             return;
           }
+          if(destino==='checkout-plan' && /^\d+$/.test(this.parametrosRegreso['plan']||'')){
+            void this.router.navigate(['/planes'],{
+              queryParams:{plan:this.parametrosRegreso['plan'],checkout:'1'}
+            });
+            return;
+          }
           const queryParams:Record<string,string>={};
           if(destino && destino!=='reservar')queryParams['modulo']=destino;
           if(this.parametrosRegreso['plan'])queryParams['plan']=this.parametrosRegreso['plan'];
