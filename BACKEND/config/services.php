@@ -28,6 +28,13 @@ return [
         'key' => env('RESEND_KEY'),
     ],
 
+    'mercadopago' => [
+        'access_token' => env('MERCADOPAGO_ACCESS_TOKEN', ''),
+        'webhook_secret' => env('MERCADOPAGO_WEBHOOK_SECRET', ''),
+        'frontend_url' => env('MERCADOPAGO_FRONTEND_URL', 'https://mallqui-gym-gymdash-frontend.onrender.com'),
+        'notification_url' => env('MERCADOPAGO_NOTIFICATION_URL', 'https://mallqui-gym-api.onrender.com/api/pagos/mercadopago/webhook'),
+    ],
+
     'slack' => [
         'notifications' => [
             'bot_user_oauth_token' => env('SLACK_BOT_USER_OAUTH_TOKEN'),

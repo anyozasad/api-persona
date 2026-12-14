@@ -31,6 +31,7 @@ use App\Http\Controllers\DashboardRapidoController;
 use App\Http\Controllers\PortalClienteController;
 use App\Http\Controllers\ComprobanteElectronicoController;
 use App\Http\Controllers\ComprobanteProductoController;
+use App\Http\Controllers\MercadoPagoProductoController;
 use App\Http\Controllers\PortalEntrenadorController;
 use App\Http\Controllers\ReservaController;
 use App\Http\Controllers\CajaController;
@@ -173,6 +174,9 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::apiResource('/clases', ClaseController::class)->only(['index', 'show']);
 });
 
+// Sólo se concilia una notificación firmada y verificada contra la API oficial.
+Route::post('/pagos/mercadopago/webhook', [MercadoPagoProductoController::class, 'webhook'])->middleware('throttle:60,1');
+
 // PORTAL DEL CLIENTE: SOLO SUS PROPIOS DATOS
 Route::middleware(['auth:sanctum', 'rol:Cliente', 'auditoria'])->prefix('mi-cuenta')->group(function () {
     Route::get('/portal', [PortalClienteController::class, 'portal']);
@@ -194,6 +198,7 @@ Route::middleware(['auth:sanctum', 'rol:Cliente', 'auditoria'])->prefix('mi-cuen
     Route::get('/productos', [PortalClienteController::class, 'productos']);
     Route::post('/productos/solicitar', [PortalClienteController::class, 'solicitarProducto']);
     Route::post('/productos/solicitar-carrito', [PortalClienteController::class, 'solicitarCarrito']);
+    Route::post('/productos/pedidos/{idPedido}/checkout-mercadopago', [MercadoPagoProductoController::class, 'iniciar'])->middleware('throttle:10,1');
 
     // Flujo actual: entrenamiento guiado dentro del gimnasio.
     Route::get('/entrenamiento-gym', [PortalClienteController::class, 'entrenamientoCasa']);

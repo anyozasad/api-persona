@@ -554,7 +554,7 @@ class PortalClienteController extends Controller
         $datos = $request->validate([
             'id_producto' => 'required|integer|min:1',
             'cantidad' => 'required|integer|min:1|max:10',
-            'metodo_pago' => 'nullable|string|in:Efectivo,Yape,Plin,Transferencia,Tarjeta',
+            'metodo_pago' => 'nullable|string|in:Efectivo,Yape,Plin,Transferencia,MercadoPago',
             'numero_operacion' => 'nullable|string|max:80',
         ]);
         $producto = collect($this->productos($request)->getData(true))
@@ -616,7 +616,7 @@ class PortalClienteController extends Controller
             'items' => 'required|array|min:1|max:15',
             'items.*.id_producto' => 'required|integer|min:1|distinct',
             'items.*.cantidad' => 'required|integer|min:1|max:10',
-            'metodo_pago' => 'nullable|string|in:Efectivo,Yape,Plin,Transferencia,Tarjeta',
+            'metodo_pago' => 'nullable|string|in:Efectivo,Yape,Plin,Transferencia,MercadoPago',
             'numero_operacion' => 'nullable|string|max:80',
         ]);
 
