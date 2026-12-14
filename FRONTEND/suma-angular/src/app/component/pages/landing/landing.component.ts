@@ -137,27 +137,17 @@ import { GymApiService } from '../../../core/services/gym-api.service';
           </div>
         </section>
 
-        <section id="victorias" class="mq-victories mq-victories-mallqui-2023" aria-labelledby="mq-victory-title">
+        <section id="victorias"
+                 class="mq-victories mq-victories-mallqui-2023"
+                 aria-label="Nuestras Victorias · Atletas Mallqui Gym 2023">
           <div class="mq-victory-shell">
-            <div class="mq-victory-heading">
-              <span class="mq-victory-eyebrow">MALLQUI GYM · PUCALLPA, PERÚ</span>
-              <h2 id="mq-victory-title">NUESTRAS VICTORIAS</h2>
-              <p>Reconocemos la disciplina y el esfuerzo de nuestros atletas que nos representaron en un torneo local.</p>
-            </div>
             <button type="button" class="mq-victory-cover"
                     (click)="abrirFotoVictoria()"
-                    aria-label="Ampliar el cartel de IA de nuestras victorias en 2023">
+                    aria-label="Ampliar la imagen completa de Nuestras Victorias">
               <img src="/assets/mallqui/victorias-mallqui-ia-2023.avif"
-                   alt="Fotografía de los atletas de Mallqui Gym en la II Copa Santuario, Pucallpa, 2023"
-                   width="1672" height="941" loading="lazy" decoding="async">
+                   alt="Nuestras Victorias Mallqui Gym, atletas de la II Copa Santuario en Pucallpa"
+                   width="1672" height="941" loading="eager" decoding="async">
             </button>
-            <div class="mq-victory-details">
-              <div class="mq-victory-details-copy">
-                <strong>Orgullo Mallqui Gym · 2023</strong>
-                <span>II Copa Santuario · Pucallpa. Gracias a nuestros atletas por representarnos.</span>
-              </div>
-
-            </div>
           </div>
         </section>
 
