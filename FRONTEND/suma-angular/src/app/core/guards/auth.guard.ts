@@ -49,8 +49,14 @@ export const logoutOnLoginGuard: CanActivateFn = () => {
   if (auth.rol === 'Administrador') return router.createUrlTree(['/admin']);
   if (auth.rol === 'Cliente') {
     // Si ya tenía sesión, conservar la elección del plan al volver desde login.
-    const plan=String(router.getCurrentNavigation()?.extractedUrl.queryParams['plan']||'');
-    const destino=String(router.getCurrentNavigation()?.extractedUrl.queryParams['destino']||'');
+    const params=router.getCurrentNavigation()?.extractedUrl.queryParams||{};
+    const plan=String(params['plan']||'');
+    const destino=String(params['destino']||'');
+    const compra=String(params['compra']||'');
+    const payment_id=String(params['payment_id']||'');
+    if(destino==='checkout-invitado' && /^[0-9a-f-]{36}$/i.test(compra)){
+      return router.createUrlTree(['/planes'],{queryParams:{compra,payment_id}});
+    }
     if(destino==='checkout-plan' && /^\d+$/.test(plan)){
       return router.createUrlTree(['/planes'],{queryParams:{plan,checkout:'1'}});
     }
