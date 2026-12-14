@@ -222,6 +222,15 @@ export class LoginComponent implements OnDestroy {
             return;
           }
 
+          // Cuando llega desde Planes, volver al plan elegido e iniciar Mercado Pago
+          // sin pasar por el portal pesado ni pedir que elija dos veces.
+          if(this.destinoSeleccionado==='checkout-plan' && /^\d+$/.test(this.planSeleccionado)){
+            void this.router.navigate(['/planes'],{
+              queryParams:{plan:this.planSeleccionado,checkout:'1'}
+            });
+            return;
+          }
+
           // Tras un inicio de sesión normal, ir a la pantalla principal.
           // Respetar los accesos específicos a módulos y planes solicitados.
           const queryParams: Record<string, string> = {
