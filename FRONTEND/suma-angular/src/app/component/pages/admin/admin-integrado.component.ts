@@ -16,10 +16,10 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
   selector: 'app-admin-integrado',
   standalone: true,
   imports: [CommonModule, FormsModule, ProductosComponent, AdminComunicacionComponent, AdminGymSuiteComponent, AdminApplicationsComponent, AdminDashboardToolsComponent, AdminEstadisticasFigmaComponent],
-  styleUrls: ['../mallqui-admin.css', '../ui-readable.css', './styles/admin-live.css', '../crossfit-final.css', './styles/admin-dashboard-polish.css', './styles/admin-dashboard-premium.css', './styles/admin-mantis-interactions.css', './styles/admin-dashboard-refined.css', './styles/admin-mantis-reference.css', './styles/admin-efsrt-validation.css', './styles/admin-mallqui-original-palette.css', './styles/admin-claridad.css', './styles/admin-efsrt-simplificado.css', './styles/admin-navegacion-clara.css', './styles/admin-usabilidad.css', './styles/admin-ux-claridad-final.css', './styles/admin-auditoria-practica.css', './styles/admin-pasos-faciles.css', './styles/admin-experiencia-amigable.css', './styles/admin-carbon-premium.css', './styles/admin-reservas-claras.css', './styles/admin-ui-product-finish.css', './styles/admin-mobile-topbar.css', './styles/admin-identidad-premium-real.css', './styles/admin-diseno-referencia-vigorlook.css', './styles/admin-vigorlook-sistema-unificado.css', './styles/admin-navegacion-interior-editorial.css', './styles/admin-menu-logout-premium-final.css', './styles/admin-notificaciones-vigorlook-premium.css', './styles/admin-cinco-modulos-refinados.css', './styles/admin-gymdash-figma-2026.css', './styles/admin-gymdash-layout-final.css', './styles/admin-gymdash-fidelidad-final.css', './styles/admin-gymdash-captura-exacta.css', './styles/admin-gymdash-usuarios-cards.css', './styles/admin-gymdash-menu-botones.css', './styles/admin-gymdash-config-fiel.css', './styles/admin-rutinas-figma-fiel.css', './styles/admin-usuarios-figma-fiel.css', './styles/admin-ejercicios-modal-figma.css', './styles/admin-gymdash-menu-colapsable.css', './styles/admin-gymdash-cuenta-final.css', './styles/admin-mobile-responsive-final-2026.css'],
+  styleUrls: ['../mallqui-admin.css', '../ui-readable.css', './styles/admin-live.css', '../crossfit-final.css', './styles/admin-dashboard-polish.css', './styles/admin-dashboard-premium.css', './styles/admin-mantis-interactions.css', './styles/admin-dashboard-refined.css', './styles/admin-mantis-reference.css', './styles/admin-efsrt-validation.css', './styles/admin-mallqui-original-palette.css', './styles/admin-claridad.css', './styles/admin-efsrt-simplificado.css', './styles/admin-navegacion-clara.css', './styles/admin-usabilidad.css', './styles/admin-ux-claridad-final.css', './styles/admin-auditoria-practica.css', './styles/admin-pasos-faciles.css', './styles/admin-experiencia-amigable.css', './styles/admin-carbon-premium.css', './styles/admin-reservas-claras.css', './styles/admin-ui-product-finish.css', './styles/admin-mobile-topbar.css', './styles/admin-identidad-premium-real.css', './styles/admin-diseno-referencia-vigorlook.css', './styles/admin-vigorlook-sistema-unificado.css', './styles/admin-navegacion-interior-editorial.css', './styles/admin-menu-logout-premium-final.css', './styles/admin-notificaciones-vigorlook-premium.css', './styles/admin-cinco-modulos-refinados.css', './styles/admin-gymdash-figma-2026.css', './styles/admin-gymdash-layout-final.css', './styles/admin-gymdash-fidelidad-final.css', './styles/admin-gymdash-captura-exacta.css', './styles/admin-gymdash-usuarios-cards.css', './styles/admin-gymdash-menu-botones.css', './styles/admin-gymdash-config-fiel.css', './styles/admin-rutinas-figma-fiel.css', './styles/admin-usuarios-figma-fiel.css', './styles/admin-ejercicios-modal-figma.css', './styles/admin-gymdash-menu-colapsable.css', './styles/admin-gymdash-cuenta-final.css', './styles/admin-mobile-responsive-final-2026.css', './styles/admin-gymdash-productos-final.css'],
   encapsulation: ViewEncapsulation.None,
   template: `
-  <div id="mallqui-gymdash-reference" class="admin-shell admin-home-redesign mg-admin-studio mg-admin-vigorlook" [class.admin-sidebar-collapsed]="sidebarCerrado" [class.mg-mantis-collapsed]="sidebarCerrado" [class.mg-mantis-dark]="modoDashboard==='oscuro'" [class.mg-mantis-compact]="densidadDashboard==='compacta'" [class.mg-gymdash-home]="seccion==='dashboard'" [class.gd-members-screen]="seccion==='clientes'" [class.gd-figma-primary]="gdVistaFigmaPrincipal">
+  <div id="mallqui-gymdash-reference" class="admin-shell admin-home-redesign mg-admin-studio mg-admin-vigorlook" [class.admin-sidebar-collapsed]="sidebarCerrado" [class.mg-mantis-collapsed]="sidebarCerrado" [class.mg-mantis-dark]="modoDashboard==='oscuro'" [class.mg-mantis-compact]="densidadDashboard==='compacta'" [class.mg-gymdash-home]="seccion==='dashboard'" [class.gd-members-screen]="seccion==='clientes'" [class.gd-figma-primary]="gdVistaFigmaPrincipal" [class.gd-products-screen]="seccion==='productos'">
     <header class="mg-current-topbar">
       <div class="mg-mantis-identity">
         <button type="button" class="mg-mantis-icon-button mg-mantis-nav-toggle" (click)="toggleSidebar()"
@@ -1792,7 +1792,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
       </ng-container>
 
       <ng-container *ngIf="seccion==='productos'">
-        <div class="embedded-productos"><app-productos></app-productos></div>
+        <div class="embedded-productos"><app-productos (productosActualizados)="sincronizarCatalogoProductos()"></app-productos></div>
       </ng-container>
 
       <ng-container *ngIf="seccion==='proveedores'">
@@ -3513,6 +3513,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
 })
 export class AdminIntegradoComponent implements OnInit, OnDestroy {
   @ViewChild(AdminApplicationsComponent) panelAplicaciones?: AdminApplicationsComponent;
+  @ViewChild(ProductosComponent) panelProductos?: ProductosComponent;
   @Input() seccionInicial = 'dashboard';
   private navegacionRuta?: Subscription;
   seccion = 'dashboard';
@@ -5151,7 +5152,8 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   }
 
   get puedeAutoActualizar(): boolean {
-    return this.seccion === 'dashboard';
+    return this.seccion === 'dashboard' ||
+      (this.seccion === 'productos' && !this.panelProductos?.formularioVisible && !this.panelProductos?.galeriaProducto);
   }
 
   get datosDesactualizados(): boolean {
@@ -6907,6 +6909,14 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       this.error = '';
     }
     this.cargarSegcion(this.seccion);
+    // El panel hijo también debe recibir las actualizaciones de MySQL.
+    // No interrumpir ediciones ni reemplazar formularios sin guardar.
+    if (this.seccion === 'productos' && this.panelProductos &&
+        !this.panelProductos.sincronizando && !this.panelProductos.guardando &&
+        !this.panelProductos.procesandoImagen && this.panelProductos.fotoCargandoId === null &&
+        !this.panelProductos.formularioVisible && !this.panelProductos.galeriaProducto) {
+      this.panelProductos.listar(false, true);
+    }
     if (this.seccion !== 'dashboard') {
       this.actualizandoDatos = false;
       return;
@@ -7422,6 +7432,13 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       next:r=>{this.auditorias=Array.isArray(r)?r:[];this.auditoriaPagina=1;this.auditoriaCargando=false;},
       error:()=>{this.auditoriaCargando=false;this.auditoriaError='No se pudo recuperar el historial de Laravel/MySQL. Se conservan los registros de la última consulta correcta.';}
     });
+  }
+  sincronizarCatalogoProductos():void {
+    // Solo después de confirmar POST/PUT/PATCH/DELETE se actualizan indicadores,
+    // inventario y datos que utiliza el resto del administrador.
+    this.cargarProductos();
+    this.cargarCategorias();
+    this.cargarDashboard();
   }
   cargarProductos(){ this.api.productos().subscribe({next:r=>this.productos=Array.isArray(r)?r:[],error:e=>this.mostrarError(e)}); }
   cargarStockPanel():void {
