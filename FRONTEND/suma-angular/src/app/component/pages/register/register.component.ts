@@ -114,7 +114,7 @@ export class RegisterComponent {
 
   constructor(private router: Router, private auth: AuthService, private route: ActivatedRoute) {
     // La inscripción no debe perder el plan o la clase seleccionada antes del registro.
-    for(const clave of ['plan','destino','clase','fecha','servicio']){
+    for(const clave of ['plan','destino','clase','fecha','servicio','compra','payment_id']){
       const valor=String(this.route.snapshot.queryParamMap.get(clave)||'').trim();
       if(valor)this.parametrosRegreso[clave]=valor;
     }
@@ -173,6 +173,15 @@ export class RegisterComponent {
               if(this.parametrosRegreso[clave])queryParams[clave]=this.parametrosRegreso[clave];
             }
             void this.router.navigate(['/reservar'],{queryParams});
+            return;
+          }
+          if(destino==='checkout-invitado' && /^[0-9a-f-]{36}$/i.test(this.parametrosRegreso['compra']||'')){
+            void this.router.navigate(['/planes'],{
+              queryParams:{
+                compra:this.parametrosRegreso['compra'],
+                payment_id:this.parametrosRegreso['payment_id']||''
+              }
+            });
             return;
           }
           if(destino==='checkout-plan' && /^\d+$/.test(this.parametrosRegreso['plan']||'')){
