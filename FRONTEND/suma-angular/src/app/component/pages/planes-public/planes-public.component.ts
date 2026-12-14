@@ -81,11 +81,6 @@ import { GymApiService } from '../../../core/services/gym-api.service';
                 </button>
                 <p *ngIf="errorPago && errorPagoPlanId===p.id_membresia"
                    class="plan-payment-error" role="alert">{{errorPago}}</p>
-                <a *ngIf="enlacePagoSeguro && enlacePagoPlanId===p.id_membresia"
-                   class="plan-payment-fallback"
-                   [href]="enlacePagoSeguro" rel="noopener noreferrer">
-                  Continuar al pago oficial de Mercado Pago →
-                </a>
               </article>
             </div>
             <div *ngIf="!cargandoPlanes && !errorPlanes && !planes.length" class="planes-feedback" role="status">
@@ -196,8 +191,6 @@ export class PlanesPublicComponent implements OnInit {
   procesandoPlanId:number|null=null;
   errorPago='';
   errorPagoPlanId=0;
-  enlacePagoSeguro='';
-  enlacePagoPlanId=0;
   codigoCompraInvitado='';
   idPagoCompraInvitado='';
   avisoCompraInvitado='';
@@ -220,10 +213,6 @@ export class PlanesPublicComponent implements OnInit {
 
     if(this.auth.estaAutenticado() && this.auth.rol!=='Cliente'){
       this.errorPago='Para adquirir una membresía debes entrar con una cuenta de socio.';
-      return;
-    }
-    if(this.enlacePagoSeguro && this.enlacePagoPlanId===id){
-      window.location.assign(this.enlacePagoSeguro);
       return;
     }
     this.procesandoPlanId=id;
@@ -259,8 +248,6 @@ export class PlanesPublicComponent implements OnInit {
             return;
           }
         }
-        this.enlacePagoSeguro=destino.href;
-        this.enlacePagoPlanId=id;
         // No abrir una ventana propia. Ir a la página real del proveedor.
         window.location.assign(destino.href);
       },
@@ -278,14 +265,22 @@ export class PlanesPublicComponent implements OnInit {
   private procesarRetornoDeMercadoPago():void{
     const codigo=String(this.route.snapshot.queryParamMap.get('compra')||'');
     if(!/^[0-9a-f-]{36}$/i.test(codigo))return;
+    const estado=String(this.route.snapshot.queryParamMap.get('estado')||'').toLowerCase();
+    const estadoMp=String(this.route.snapshot.queryParamMap.get('status')||'').toLowerCase();
+    if(estado==='fallido' || estadoMp==='failure' || estadoMp==='rejected' || estadoMp==='cancelled'){
+      // No mostrar acciones de pago ni avisos de compra al regresar de una cancelación.
+      // Un nuevo clic en «Elegir plan» iniciará un checkout nuevo.
+      this.codigoCompraInvitado='';
+      this.idPagoCompraInvitado='';
+      this.avisoCompraInvitado='';
+      void this.router.navigate(['/planes'], {replaceUrl:true});
+      return;
+    }
     this.codigoCompraInvitado=codigo;
     const id=String(this.route.snapshot.queryParamMap.get('payment_id')||
       this.route.snapshot.queryParamMap.get('collection_id')||'');
     this.idPagoCompraInvitado=/^\d{1,30}$/.test(id)?id:'';
-    const estado=String(this.route.snapshot.queryParamMap.get('estado')||'');
-    this.avisoCompraInvitado=estado==='fallido'
-      ? 'El pago no fue completado. No se activó ninguna membresía.'
-      : 'Estamos verificando tu pago. Inicia sesión con tu cuenta de socio para asociar la membresía después de la confirmación oficial.';
+    this.avisoCompraInvitado='Estamos verificando tu pago. Inicia sesión con tu cuenta de socio para asociar la membresía después de la confirmación oficial.';
     if(this.auth.estaAutenticado() && this.auth.rol==='Cliente'){
       this.revisarEstadoPago();
     }
