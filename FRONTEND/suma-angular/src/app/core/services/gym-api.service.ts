@@ -57,7 +57,7 @@ export class GymApiService {
   }
 
   iniciarCheckoutMercadoPagoProducto(idPedido:number):Observable<{url_pago:string;id_pedido:number}> {
-    return this.http.post<{url_pago:string;id_pedido:number}>('/api/mi-cuenta/productos/pedidos/'+idPedido+'/checkout-mercadop',{}).pipe(timeout(25000));
+    return this.http.post<{url_pago:string;id_pedido:number}>('/api/mi-cuenta/productos/pedidos/'+idPedido+'/checkout-mercadopago',{}).pipe(timeout(25000));
   }
   reservasCliente(): Observable<any[]> { return this.http.get<any[]>('/api/mi-cuenta/reservas'); }
 
