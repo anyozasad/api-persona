@@ -667,3 +667,35 @@
     transform:none!important;
   }
 }
+
+/* Boleta de productos: documento A4 legible, coherente con estilo Mallqui Gym.
+   Solo aparece para una venta con CPE previamente registrado. */
+.mg-orders-cpe-info{display:block;margin-top:10px;color:#cad6dc;font-size:11px;line-height:1.5}
+.mg-orders-cpe-action{max-width:240px;white-space:normal;line-height:1.4;text-align:center}
+.mg-orders-cpe-message{margin:15px 0;padding:17px 20px;border:1px solid #997348;background:#302a24;color:#f4d5aa;font-size:13px;line-height:1.6;border-radius:5px}
+.mg-orders-cpe-actual{max-width:820px;margin:25px auto;padding:24px;background:#1b252b;border:1px solid #4a5c66;border-radius:6px}
+.mg-orders-cpe-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 20px}
+.mg-orders-cpe-heading h3{margin:0;color:#fff;font-size:19px}
+.mg-orders-cpe-heading button{min-height:42px;border:1px solid #64737c;border-radius:4px;padding:10px 15px;color:white;background:#314049}
+.mg-cpe-product-paper{background:#fff;color:#16222c;padding:clamp(22px,4vw,40px);max-width:720px;margin:0 auto;border:1px solid #d4dce2;border-radius:3px;box-shadow:0 14px 38px rgba(0,0,0,.24);font-family:Arial,sans-serif}
+.mg-cpe-product-paper header{text-align:center;border-bottom:2px solid #23333f;padding-bottom:20px;margin-bottom:20px}
+.mg-cpe-product-paper header h2{font-size:20px;font-weight:900;margin:9px 0;color:#15232c}
+.mg-cpe-product-paper header h3{font-size:15px;margin:20px 0 7px;color:#182a36}
+.mg-cpe-product-paper header p{font-size:12px;margin:7px 0;color:#364954}
+.mg-cpe-product-paper .mg-cpe-product-legal{font-size:11px;line-height:1.6;color:#53616c;margin:13px 0;text-align:center;overflow-wrap:anywhere}
+.mg-cpe-product-data{margin:20px 0}
+.mg-cpe-product-data>p{display:flex;align-items:start;justify-content:space-between;gap:15px;margin:0;padding:9px 0;border-bottom:1px dashed #bfc9d0;color:#344651;font-size:12px}
+.mg-cpe-product-data b{color:#16232e;text-align:right}
+.mg-cpe-product-paper table{width:100%;border-collapse:collapse;margin:21px 0;color:#21313d;font-size:12px}
+.mg-cpe-product-paper th{border-top:1px solid #364852;border-bottom:1px solid #364852;padding:11px 6px;font-weight:800;text-align:left}
+.mg-cpe-product-paper td{border-bottom:1px dashed #b7c2ca;padding:13px 6px;vertical-align:top;overflow-wrap:anywhere}
+.mg-cpe-product-paper td:nth-child(3),.mg-cpe-product-paper td:last-child,.mg-cpe-product-paper th:nth-child(3),.mg-cpe-product-paper th:last-child{text-align:right}
+.mg-cpe-product-totals{border-top:1px solid #34444e;padding-top:9px}
+.mg-cpe-product-totals p{display:flex;justify-content:space-between;gap:15px;font-size:12px;margin:0;padding:10px 0;color:#354853}
+.mg-cpe-product-totals b{color:#13242e}
+.mg-cpe-product-totals .mg-cpe-product-summary{font-weight:900;font-size:17px;color:#172936;border-top:2px solid #283c49;margin-top:8px}
+.mg-cpe-product-summary b{font-size:20px}
+.mg-orders-cpe-actions{display:flex;justify-content:center;align-items:center;gap:13px;flex-wrap:wrap;margin-top:18px}
+.mg-orders-cpe-actions button{min-height:44px;border:1px solid #ff7c93;background:#ff647d;color:#1b2025;border-radius:4px;padding:12px 18px;font-weight:850}
+.mg-orders-cpe-actions a{color:#e6f1f5;text-decoration:underline;font-size:13px;padding:12px}
+@media(max-width:700px){.mg-orders-cpe-actual{padding:12px}.mg-orders-cpe-heading{flex-wrap:wrap}.mg-cpe-product-paper{padding:17px 12px}.mg-cpe-product-paper table{font-size:10px}.mg-cpe-product-paper td,.mg-cpe-product-paper th{padding:9px 3px}.mg-orders-cpe-action{width:100%;max-width:100%}}
