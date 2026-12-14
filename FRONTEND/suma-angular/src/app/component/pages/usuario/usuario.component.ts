@@ -394,7 +394,7 @@ import {
                          <div><small>PRODUCTO</small><b>{{pedidoConfirmado?.producto?.nombre_producto || pedidoProducto.nombre_producto}}</b></div>
                          <div><small>CANTIDAD</small><b>{{pedidoConfirmado?.cantidad || pedidoCantidad}} unidad(es)</b></div>
                        </div>
-                      <p>Tu solicitud fue recibida. El pago y la entrega se coordinan en recepción. Guarda el número de pedido para cualquier consulta.</p>
+                      <p>Tu solicitud fue recibida. Recepción confirmará el cobro y la entrega. Cuando la venta esté registrada y se emita su boleta electrónica, podrás consultarla en Mis pedidos → Compras realizadas.</p>
                       <div class="mallqui-order-buttons">
                         <button type="button" class="mallqui-order-cancel" (click)="cerrarPedidoProducto()">Cerrar</button>
                         <button type="button" class="mallqui-order-confirm" (click)="cerrarPedidoProducto(); abrirModulo('pedidos')">Ver mis pedidos</button>
@@ -464,7 +464,7 @@ import {
                   <div><small>ARTÍCULOS</small><b>{{carritoConfirmado?.cantidad}}</b></div>
                   <div><small>TOTAL REFERENCIAL</small><b>S/ {{carritoConfirmado?.total_referencial | number:'1.2-2'}}</b></div>
                 </div>
-                <p>Recepción revisará tu pedido. No se ha realizado un pago ni se ha descontado el stock todavía.</p>
+                <p>Recepción revisará tu pedido. Todavía no se ha cobrado ni descontado stock. La boleta electrónica del Perú estará disponible en Mis pedidos → Compras realizadas después del cobro y su emisión tributaria.</p>
                 <div class="mallqui-order-buttons">
                   <button type="button" class="mallqui-order-cancel" (click)="cerrarCarritoProductos()">Cerrar</button>
                   <button type="button" class="mallqui-order-confirm"
