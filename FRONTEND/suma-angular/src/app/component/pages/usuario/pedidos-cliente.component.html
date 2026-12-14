@@ -74,11 +74,76 @@
               <small>VENTA #{{compra.id_venta}} · {{compra.fecha_venta | date:'dd/MM/yyyy'}}</small>
               <span class="mg-orders-status">{{estadoVisible(compra.estado)}}</span>
             </div>
-            <h3>{{compra.numero_comprobante || 'Compra registrada'}}</h3>
+            <h3>Compra registrada · Venta #{{compra.id_venta}}</h3>
             <p *ngFor="let item of compra.detalles">{{item.producto?.nombre_producto || 'Producto'}} · {{item.cantidad}} × S/ {{item.precio_unitario | number:'1.2-2'}}</p>
             <p class="mg-orders-total"><span>Total registrado</span> <strong>S/ {{compra.total | number:'1.2-2'}}</strong></p>
+            <small class="mg-orders-cpe-info">La boleta electrónica se consulta después de registrar el cobro y la emisión tributaria.</small>
           </div>
+          <button type="button" class="mg-orders-card-action mg-orders-cpe-action"
+             [disabled]="boletaCargandoId===compra.id_venta"
+             (click)="consultarBoletaProducto(compra)">
+             {{boletaCargandoId===compra.id_venta ? 'Consultando…' : 'Consultar boleta electrónica'}}
+          </button>
         </article>
+
+        <p *ngIf="boletaMensaje" class="mg-orders-cpe-message" role="status">{{boletaMensaje}}</p>
+
+        <section *ngIf="boletaProducto as boleta" class="mg-orders-cpe-actual"
+                 role="region" aria-label="Boleta electrónica de la compra">
+          <div class="mg-orders-cpe-heading">
+            <h3>Boleta electrónica de tu compra</h3>
+            <button type="button" (click)="cerrarBoletaProducto()" aria-label="Cerrar boleta">Cerrar ×</button>
+          </div>
+
+          <article id="mg-boleta-producto-real" class="mg-cpe-product-paper">
+            <header>
+              <h2>{{boleta.razon_social}}</h2>
+              <p *ngIf="boleta.direccion">{{boleta.direccion}}</p>
+              <p><strong>RUC {{boleta.ruc}}</strong></p>
+              <h3>BOLETA DE VENTA ELECTRÓNICA</h3>
+              <h2>{{boleta.numero}}</h2>
+            </header>
+            <p class="mg-cpe-product-legal">
+              Representación impresa de un comprobante registrado por el emisor electrónico.
+              Consulta su autenticidad en SUNAT.
+            </p>
+            <div class="mg-cpe-product-data">
+              <p><span>Fecha de emisión</span><b>{{boleta.fecha_emision | date:'dd/MM/yyyy HH:mm'}}</b></p>
+              <p><span>Adquirente</span><b>{{boleta.cliente || 'Consumidor final'}}</b></p>
+              <p *ngIf="boleta.numero_documento_cliente"><span>Documento</span><b>{{boleta.numero_documento_cliente}}</b></p>
+              <p><span>Moneda</span><b>Soles (PEN)</b></p>
+              <p><span>Estado informado por el emisor</span><b>{{boleta.estado_emisor}}</b></p>
+            </div>
+            <table aria-label="Productos comprados">
+              <thead><tr><th>Cant.</th><th>Producto</th><th>Precio unitario</th><th>Importe</th></tr></thead>
+              <tbody>
+                <tr *ngFor="let item of boleta.items">
+                  <td>{{item.cantidad}}</td>
+                  <td>{{item.nombre}}</td>
+                  <td>S/ {{item.precio_unitario | number:'1.2-2'}}</td>
+                  <td>S/ {{item.subtotal | number:'1.2-2'}}</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="mg-cpe-product-totals">
+              <p *ngIf="boleta.subtotal !== null"><span>Operaciones gravadas</span><b>S/ {{boleta.subtotal | number:'1.2-2'}}</b></p>
+              <p *ngIf="boleta.igv !== null"><span>IGV informado</span><b>S/ {{boleta.igv | number:'1.2-2'}}</b></p>
+              <p class="mg-cpe-product-summary"><span>IMPORTE TOTAL</span><b>S/ {{boleta.total | number:'1.2-2'}}</b></p>
+            </div>
+            <p class="mg-cpe-product-legal" *ngIf="boleta.valor_resumen">
+              Valor resumen: {{boleta.valor_resumen}}
+            </p>
+            <p class="mg-cpe-product-legal">{{boleta.nota}}</p>
+            <p class="mg-cpe-product-legal" *ngIf="!boleta.verificado_directamente_sunat">
+              La plataforma todavía no ha verificado este CPE directamente contra SUNAT.
+            </p>
+          </article>
+          <div class="mg-orders-cpe-actions">
+            <button type="button" (click)="imprimirBoletaProducto()">Imprimir / guardar boleta en PDF</button>
+            <a href="https://www.sunat.gob.pe/" target="_blank" rel="noopener noreferrer">Consultar autenticidad en SUNAT</a>
+          </div>
+        </section>
+
         <div *ngIf="!compras.length" class="mg-orders-empty">
           <span aria-hidden="true">◷</span>
           <h3>Todavía no hay compras registradas</h3>
