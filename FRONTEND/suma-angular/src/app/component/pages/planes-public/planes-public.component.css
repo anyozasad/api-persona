@@ -158,7 +158,12 @@ nav a:hover{
   color:#2c282d;
   font:400 13px/1.35 Arial,sans-serif;
 }
-.plan-grid article>a{
+.plan-grid article>.plan-select-action{
+  border:0;
+  width:100%;
+  cursor:pointer;
+  font:inherit;
+  font-weight:700;
   position:relative;
   min-height:54px;
   display:flex;
@@ -172,7 +177,7 @@ nav a:hover{
   font-weight:700;
   transition:transform .2s ease,box-shadow .2s ease;
 }
-.plan-grid article>a:after{
+.plan-grid article>.plan-select-action:after{
   content:'';
   position:absolute;
   left:50%;bottom:0;
@@ -181,11 +186,11 @@ nav a:hover{
   background:var(--accent);
   transition:width .25s ease;
 }
-.plan-grid article>a:hover{
+.plan-grid article>.plan-select-action:hover{
   transform:translateY(-3px);
   box-shadow:0 12px 26px rgba(0,0,0,.22);
 }
-.plan-grid article>a:hover:after{width:100%}
+.plan-grid article>.plan-select-action:hover:after{width:100%}
 @media(max-width:980px){
   .nav-inner{padding:0 90px}
   nav{overflow-x:auto;justify-content:flex-start}
@@ -1436,3 +1441,10 @@ nav a:hover{
 .planes-page .planes-feedback.planes-error{border-color:#f27a7380}
 .planes-page .planes-feedback button{min-height:42px;padding:12px 20px;background:#ff6047;color:white;border:0;border-radius:10px;font-weight:800;cursor:pointer}
 .planes-page a:focus-visible,.planes-page button:focus-visible{outline:3px solid #ffd2c5;outline-offset:3px}
+
+/* Pago oficial de membresías: avisos solo en el plan seleccionado. */
+.plan-grid article>.plan-select-action:disabled{opacity:.72;cursor:progress;transform:none}
+.plan-grid article>.plan-select-action:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.plan-grid article>.plan-payment-error{margin:12px 0 0;color:#301419;background:#ffe6e0;padding:10px 12px;font:600 12px/1.45 Arial,sans-serif}
+.plan-grid article>.plan-payment-fallback{display:block;margin:11px 0 0;padding:12px 10px;background:#211f26;color:#fff;text-decoration:none;text-align:center;font:700 12px/1.45 Arial,sans-serif}
+.plan-grid article>.plan-payment-fallback:hover,.plan-grid article>.plan-payment-fallback:focus-visible{outline:2px solid #fff;outline-offset:2px}
