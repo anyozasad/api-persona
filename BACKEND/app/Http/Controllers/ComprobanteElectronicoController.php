@@ -50,7 +50,7 @@ class ComprobanteElectronicoController extends Controller
             'cdr_codigo' => 'required|string|max:20',
             'cdr_descripcion' => 'nullable|string|max:2000',
             'valor_resumen' => 'required|string|max:180',
-            'qr_texto' => 'nullable|string|max:2500',
+            'qr_texto' => 'required|string|max:2500',
             'proveedor_emision' => 'required|string|max:120',
             'referencia_proveedor' => 'required|string|max:150',
         ]);
