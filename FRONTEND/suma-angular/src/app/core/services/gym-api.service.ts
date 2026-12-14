@@ -131,6 +131,10 @@ export class GymApiService {
     return this.http.post(`/api/mi-cuenta/reservas/${id_reserva}/cancelar`, {});
   }
 
+  checkoutMembresiaMercadoPago(datos:{id_membresia:number;fecha_inicio?:string}):Observable<{url_pago:string;id_pago:number}> {
+    return this.http.post<{url_pago:string;id_pago:number}>('/api/mi-cuenta/membresias/checkout-mercadopago',datos);
+  }
+
   comprarMembresiaCliente(datos: {
     id_membresia: number;
     fecha_inicio?: string;
