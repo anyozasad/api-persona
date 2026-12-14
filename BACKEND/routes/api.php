@@ -190,6 +190,7 @@ Route::middleware(['auth:sanctum', 'rol:Cliente', 'auditoria'])->prefix('mi-cuen
     Route::get('/compras', [PortalClienteController::class, 'compras']);
     Route::get('/pedidos', [PortalClienteController::class, 'pedidos']);
     Route::get('/ventas/{idVenta}/boleta-electronica', [ComprobanteProductoController::class, 'verMia']);
+    Route::get('/ventas/{idVenta}/factura-electronica', [ComprobanteProductoController::class, 'verMia']);
     Route::get('/productos', [PortalClienteController::class, 'productos']);
     Route::post('/productos/solicitar', [PortalClienteController::class, 'solicitarProducto']);
     Route::post('/productos/solicitar-carrito', [PortalClienteController::class, 'solicitarCarrito']);
@@ -284,6 +285,7 @@ Route::middleware(['auth:sanctum', 'rol:Administrador', 'auditoria'])->group(fun
     Route::post('/pagos-membresia/{idPago}/rechazar', [SolicitudPagoMembresiaController::class, 'rechazar']);
     // Registro de un CPE ya emitido por SUNAT/PSE; no genera boletas ficticias.
     Route::post('/pagos-membresia/{idPago}/boleta-electronica', [ComprobanteElectronicoController::class, 'registrar']);
+    Route::post('/pagos-membresia/{idPago}/factura-electronica', [ComprobanteElectronicoController::class, 'registrar']);
     Route::post('/membresias/contratar', [MembresiaProcesoController::class, 'contratar']);
     Route::post('/membresias/renovar', [MembresiaProcesoController::class, 'renovar']);
     Route::get('/clientes/{idCliente}/estado-membresia', [MembresiaProcesoController::class, 'estadoCliente']);
@@ -306,8 +308,9 @@ Route::middleware(['auth:sanctum', 'rol:Administrador', 'auditoria'])->group(fun
 
     Route::apiResource('/ventas', VentaController::class)->only(['index', 'store', 'show']);
     Route::post('/ventas/{id}/anular', [VentaController::class, 'anular']);
-    // Boleta REAL de una compra: asociar CPE ya emitido por el emisor autorizado.
+    // Asociación de factura o boleta ya emitida por el emisor autorizado.
     Route::post('/ventas/{idVenta}/boleta-electronica', [ComprobanteProductoController::class, 'registrar']);
+    Route::post('/ventas/{idVenta}/factura-electronica', [ComprobanteProductoController::class, 'registrar']);
 
     // CAJA EMPRESARIAL
     Route::get('/caja/actual', [CajaController::class, 'actual']);
