@@ -33,6 +33,7 @@ use App\Http\Controllers\ComprobanteElectronicoController;
 use App\Http\Controllers\ComprobanteProductoController;
 use App\Http\Controllers\MercadoPagoProductoController;
 use App\Http\Controllers\MercadoPagoMembresiaController;
+use App\Http\Controllers\MercadoPagoInvitadoController;
 use App\Http\Controllers\PortalEntrenadorController;
 use App\Http\Controllers\ReservaController;
 use App\Http\Controllers\CajaController;
@@ -177,6 +178,8 @@ Route::middleware('auth:sanctum')->group(function () {
 
 // Sólo se concilia una notificación firmada y verificada contra la API oficial.
 Route::post('/pagos/mercadopago/webhook', [MercadoPagoProductoController::class, 'webhook'])->middleware('throttle:60,1');
+// Checkout de planes sin sesión. Sólo crea una preferencia oficial, nunca activa una membresía.
+Route::post('/pagos/mercadopago/planes/invitado', [MercadoPagoInvitadoController::class, 'iniciar'])->middleware('throttle:6,1');
 
 // PORTAL DEL CLIENTE: SOLO SUS PROPIOS DATOS
 Route::middleware(['auth:sanctum', 'rol:Cliente', 'auditoria'])->prefix('mi-cuenta')->group(function () {
@@ -212,6 +215,7 @@ Route::middleware(['auth:sanctum', 'rol:Cliente', 'auditoria'])->prefix('mi-cuen
 
     Route::post('/pagos/comprar', [SolicitudPagoMembresiaController::class, 'comprar']);
     Route::post('/membresias/checkout-mercadopago', [MercadoPagoMembresiaController::class, 'iniciar'])->middleware('throttle:10,1');
+    Route::post('/membresias/checkout-invitado/reclamar', [MercadoPagoInvitadoController::class, 'reclamar'])->middleware('throttle:10,1');
     // Alias temporal para clientes antiguos del frontend.
     Route::post('/pagos/solicitar', [SolicitudPagoMembresiaController::class, 'comprar']);
     Route::post('/pagos/{idPago}/cancelar', [SolicitudPagoMembresiaController::class, 'cancelarPropia']);
