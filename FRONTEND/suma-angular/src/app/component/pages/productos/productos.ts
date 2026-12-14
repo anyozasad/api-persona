@@ -24,6 +24,7 @@ export class ProductosComponent implements OnInit {
   editando = false;
   formularioVisible = false;
   cargando = false;
+  sincronizando = false;
   mensaje = '';
   error = '';
   busqueda = '';
@@ -62,13 +63,20 @@ export class ProductosComponent implements OnInit {
     this.listar();
   }
 
-  listar(limpiarError = true): void {
-    this.cargando = true;
+  listar(limpiarError = true, silencioso = false): void {
+    if (this.sincronizando) return;
+    this.sincronizando = true;
+    if (!silencioso) this.cargando = true;
     if (limpiarError) this.error = '';
     this.productoService.listar().subscribe({
       next: d => {
-        this.productos = Array.isArray(d) ? d : [];
+        this.sincronizando = false;
         this.cargando = false;
+        if (!Array.isArray(d)) {
+          this.error = 'El servidor devolvió un catálogo inválido. Se conservan los datos de la consulta anterior.';
+          return;
+        }
+        this.productos = d;
         this.cargarDiagnosticoFotos();
 
         // Consultar inventario y fotos debe ser de solo lectura.
@@ -76,6 +84,7 @@ export class ProductosComponent implements OnInit {
         // categorías ni imágenes sin una acción explícita del administrador.
       },
       error: e => {
+        this.sincronizando = false;
         this.cargando = false;
         this.diagnosticoFotos = null;
         this.error = this.mensajeError(e, 'No se pudieron obtener los productos. Comprueba la conexión con Laravel y la base MySQL.');
