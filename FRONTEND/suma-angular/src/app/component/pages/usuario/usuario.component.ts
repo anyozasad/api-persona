@@ -6203,7 +6203,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     const entidades:Record<string,string>={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'};
     const safe=(v:any)=>String(v??'').replace(/[&<>"']/g,(m:string)=>entidades[m]||m);
 
-    const fechaRaw=String(c?.fecha||c?.fecha_pago||'');
+    const fechaRaw=String((esCpe && c?.fecha_emision) || c?.fecha || c?.fecha_pago || '');
     let fechaTexto=fechaRaw||'-';
     let horaTexto='-';
     if(fechaRaw){
