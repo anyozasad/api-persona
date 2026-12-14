@@ -373,20 +373,27 @@ class PortalClienteController extends Controller
     {
         $cliente = $this->clienteDelUsuario($request);
 
+        $pagosMercadoPago = Schema::hasTable('pagos_mercadopago_productos')
+            ? DB::table('pagos_mercadopago_productos')
+                ->where('id_cliente', $cliente->id_cliente)
+                ->where('estado', 'PAGADO')
+                ->pluck('id_soporte')->map(fn ($id) => (int) $id)->all()
+            : [];
+
         $solicitudes = SolicitudSoporte::query()
             ->where('id_cliente', $cliente->id_cliente)
             ->where('asunto', 'like', 'Pedido de producto #%')
             ->orderByDesc('fecha')
             ->limit(100)
             ->get()
-            ->map(function (SolicitudSoporte $solicitud) {
+            ->map(function (SolicitudSoporte $solicitud) use ($pagosMercadoPago) {
                 $asunto = (string) $solicitud->asunto;
                 $mensaje = (string) $solicitud->mensaje;
                 preg_match('/^Pedido de producto #(\d+) - (.+)$/u', $asunto, $producto);
                 preg_match('/Cantidad: (\d+)/u', $mensaje, $cantidad);
                 preg_match('/Precio unitario: S\/ ([\d.]+)/u', $mensaje, $precio);
                 preg_match('/Total referencial: S\/ ([\d.]+)/u', $mensaje, $total);
-                preg_match('/Metodo de pago elegido: (Efectivo|Yape|Plin|Transferencia|Tarjeta|Por definir)/u', $mensaje, $metodoElegido);
+                preg_match('/Metodo de pago elegido: (Efectivo|Yape|Plin|Transferencia|Tarjeta|MercadoPago|Por definir)/u', $mensaje, $metodoElegido);
                 // El pedido de carrito usa una línea por artículo, sin crear
                 // ventas cobradas ni exponer pedidos de otros socios.
                 preg_match_all('/^#(\d+) (.+?) · (\d+) x S\/ ([\d.]+) = S\/ ([\d.]+)$/mu',
@@ -408,7 +415,7 @@ class PortalClienteController extends Controller
                     'precio_unitario' => isset($precio[1]) ? (float) $precio[1] : null,
                     'total_referencial' => isset($total[1]) ? (float) $total[1] : null,
                     'metodo_pago' => $metodoElegido[1] ?? null,
-                    'pago_confirmado' => false,
+                    'pago_confirmado' => in_array((int) $solicitud->id_soporte, $pagosMercadoPago, true),
                     'estado' => $solicitud->estado,
                     'fecha' => $solicitud->fecha,
                     'respuesta' => $solicitud->respuesta,
