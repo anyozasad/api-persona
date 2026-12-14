@@ -14,6 +14,30 @@ use Illuminate\Validation\ValidationException;
 class MercadoPagoProductoController extends Controller
 {
     /**
+     * Verifica la disponibilidad del checkout antes de crear un pedido. Nunca
+     * devuelve credenciales ni crea ventas, pagos o cobros ficticios.
+     */
+    public function disponibilidad()
+    {
+        $frontend = rtrim((string) config('services.mercadopago.frontend_url'), '/');
+        $notificacion = trim((string) config('services.mercadopago.notification_url'));
+        $configurado = trim((string) config('services.mercadopago.access_token')) !== ''
+            && trim((string) config('services.mercadopago.webhook_secret')) !== ''
+            && filter_var($frontend, FILTER_VALIDATE_URL)
+            && str_starts_with($frontend, 'https://')
+            && filter_var($notificacion, FILTER_VALIDATE_URL)
+            && str_starts_with($notificacion, 'https://')
+            && Schema::hasTable('pagos_mercadopago_productos');
+
+        return response()->json([
+            'habilitado' => (bool) $configurado,
+            'mensaje' => $configurado
+                ? 'Puedes continuar al pago seguro de Mercado Pago.'
+                : 'El gimnasio todavía no ha habilitado los cobros reales en Mercado Pago. No se registró ningún pedido ni se realizó ningún cobro.',
+        ]);
+    }
+
+    /**
      * Crea Checkout Pro SOLO para un pedido propio ya registrado.
      * El registro de pedido no implica cobro; sólo la API de Mercado Pago puede confirmar.
      */
