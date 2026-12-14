@@ -69,6 +69,12 @@ if [ -n "${DB_HOST:-}" ] && [ -n "${DB_USERNAME:-}" ] && [ -n "${DB_PASSWORD:-}"
     php artisan migrate --path=database/migrations/2026_12_14_160000_create_pagos_mercadopago_membresias_table.php --force --no-interaction \
         || echo "[Mallqui Gym] No se pudo preparar la tabla de cobros de membresías." >&2
 
+    # Checkout Pro público de membresías: crear su tabla de conciliación.
+    # Es idempotente y no modifica pagos ni membresías anteriores.
+    echo "[Mallqui Gym] Verificando conciliacion de checkout Mercado Pago para visitantes."
+    php artisan migrate --path=database/migrations/2026_12_14_183000_create_pagos_mercadopago_invitados_table.php --force --no-interaction \
+        || echo "[Mallqui Gym] Error preparando tabla para checkout de planes de visitantes." >&2
+
     # Procesador de avisos programados mientras la instancia esté activa.
     php artisan schedule:work > storage/logs/notificaciones-scheduler.log 2>&1 &
 fi
