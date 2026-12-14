@@ -130,6 +130,13 @@
               <p *ngIf="boleta.igv !== null"><span>IGV informado</span><b>S/ {{boleta.igv | number:'1.2-2'}}</b></p>
               <p class="mg-cpe-product-summary"><span>IMPORTE TOTAL</span><b>S/ {{boleta.total | number:'1.2-2'}}</b></p>
             </div>
+            <div class="mg-cpe-product-qr" *ngIf="qrBoletaProducto">
+              <img [src]="qrBoletaProducto" width="185" height="185" alt="Código QR suministrado con la boleta electrónica del producto">
+              <small>Código QR del comprobante electrónico recibido del emisor</small>
+            </div>
+            <p class="mg-cpe-product-qr-pending" *ngIf="!qrBoletaProducto">
+              El emisor no proporcionó el QR original. Solicita la representación completa de la boleta a recepción.
+            </p>
             <p class="mg-cpe-product-legal" *ngIf="boleta.valor_resumen">
               Valor resumen: {{boleta.valor_resumen}}
             </p>
