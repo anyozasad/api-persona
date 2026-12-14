@@ -184,7 +184,9 @@ class MercadoPagoProductoController extends Controller
             return response()->json(['mensaje' => 'Notificación no autorizada'], 401);
         }
         $momento = (int) $ts[1];
-        if (abs((int) floor(microtime(true) * 1000) - $momento) > 10 * 60 * 1000) {
+        // En webhooks el campo ts puede llegar en segundos o milisegundos.
+        $tsMilisegundos = $momento < 100000000000 ? $momento * 1000 : $momento;
+        if (abs((int) floor(microtime(true) * 1000) - $tsMilisegundos) > 10 * 60 * 1000) {
             return response()->json(['mensaje' => 'Firma fuera de ventana'], 401);
         }
         $manifest = 'id:'.strtolower($id).';request-id:'.$reqId.';ts:'.$ts[1].';';
@@ -198,6 +200,9 @@ class MercadoPagoProductoController extends Controller
         }
         $pago = $respuesta->json();
         $ref = (string) ($pago['external_reference'] ?? '');
+        if (preg_match('/^MG-MEM-(\d+)$/', $ref)) {
+            return app(MercadoPagoMembresiaController::class)->confirmarVerificado($ref, $id, $pago);
+        }
         if (!preg_match('/^MG-PED-(\d+)$/', $ref, $matches)) return response()->json(['recibido' => true]);
         $registro = DB::table('pagos_mercadopago_productos')
             ->where('id_soporte', (int) $matches[1])->where('external_reference', $ref)->first();

@@ -32,6 +32,7 @@ use App\Http\Controllers\PortalClienteController;
 use App\Http\Controllers\ComprobanteElectronicoController;
 use App\Http\Controllers\ComprobanteProductoController;
 use App\Http\Controllers\MercadoPagoProductoController;
+use App\Http\Controllers\MercadoPagoMembresiaController;
 use App\Http\Controllers\PortalEntrenadorController;
 use App\Http\Controllers\ReservaController;
 use App\Http\Controllers\CajaController;
@@ -210,6 +211,7 @@ Route::middleware(['auth:sanctum', 'rol:Cliente', 'auditoria'])->prefix('mi-cuen
     Route::post('/entrenamiento-gym/sesiones', [PortalClienteController::class, 'registrarSesionEntrenamientoCasa']);
 
     Route::post('/pagos/comprar', [SolicitudPagoMembresiaController::class, 'comprar']);
+    Route::post('/membresias/checkout-mercadopago', [MercadoPagoMembresiaController::class, 'iniciar'])->middleware('throttle:10,1');
     // Alias temporal para clientes antiguos del frontend.
     Route::post('/pagos/solicitar', [SolicitudPagoMembresiaController::class, 'comprar']);
     Route::post('/pagos/{idPago}/cancelar', [SolicitudPagoMembresiaController::class, 'cancelarPropia']);
