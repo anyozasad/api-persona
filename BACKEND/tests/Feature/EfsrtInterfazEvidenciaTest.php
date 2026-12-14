@@ -128,10 +128,14 @@ class EfsrtInterfazEvidenciaTest extends TestCase
         $archivo = base_path('../FRONTEND/suma-angular/src/app/component/pages/usuario/usuario.component.ts');
         $pagina = (string) file_get_contents($archivo);
 
-        $this->assertStringContainsString("CONSTANCIA INTERNA DE PAGO", $pagina);
-        $this->assertStringContainsString('code128DataUri(qrContenido', $pagina);
+        // El botón nunca debe imprimir un comprobante interno como boleta real.
+        $this->assertStringContainsString('if (!esCpe)', $pagina);
+        $this->assertStringContainsString('BOLETA DE VENTA ELECTRÓNICA', $pagina);
         $this->assertStringNotContainsString('quickchart.io/qr', $pagina);
-        $this->assertStringContainsString('no es un comprobante electrónico autorizado por SUNAT', $pagina);
+
+        $pedidos = (string) file_get_contents(base_path('../FRONTEND/suma-angular/src/app/component/pages/usuario/pedidos-cliente.component.html'));
+        $this->assertStringContainsString('qrFiscal as qr', $pedidos);
+        $this->assertStringContainsString('Consultar validez en SUNAT', $pedidos);
     }
 
     public function test_comprobante_interno_no_se_presenta_como_cpe_autorizado_sin_sunat(): void
@@ -139,6 +143,9 @@ class EfsrtInterfazEvidenciaTest extends TestCase
         $servicio = (string) file_get_contents(app_path('Services/ComprobanteMembresiaService.php'));
 
         $this->assertStringContainsString("'nota_tributaria'", $servicio);
-        $this->assertStringContainsString('se requiere emisión autorizada por SUNAT', $servicio);
+        $this->assertStringContainsString('BoletaElectronicaValidator::esCoherente', $servicio);
+        $this->assertStringContainsString("'CONSTANCIA INTERNA DE PAGO'", $servicio);
+        // Una constancia solo se usa internamente: no se confunde con la boleta SUNAT.
+        $this->assertStringContainsString("'comprobante_electronico' =>", $servicio);
     }
 }
