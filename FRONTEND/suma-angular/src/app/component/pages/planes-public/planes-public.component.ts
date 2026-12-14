@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Component, OnInit } from '@angular/core';
+import { Observable } from 'rxjs';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../auth.service';
 import { GymApiService } from '../../../core/services/gym-api.service';
@@ -227,7 +228,7 @@ export class PlanesPublicComponent implements OnInit {
     }
     this.procesandoPlanId=id;
     const sesionSocio=this.auth.estaAutenticado() && this.auth.rol==='Cliente';
-    const solicitud=sesionSocio
+    const solicitud:Observable<any>=sesionSocio
       ? this.api.checkoutMembresiaMercadoPago({id_membresia:id})
       : this.api.checkoutPlanInvitado(id);
     solicitud.subscribe({
