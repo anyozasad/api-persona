@@ -1915,9 +1915,8 @@ import {
                     Documento electrónico registrado · Estado informado: {{ultimaBoleta.estado_sunat}}.
                     Verifica los datos en SUNAT antes de utilizarlo para trámites.
                   </p>
-                  <p class="mg-boleta-pe-warning" *ngIf="!ultimaBoleta.comprobante_electronico">
-                    Este documento acredita un pago registrado en Mallqui Gym.
-                    No es una boleta electrónica emitida ante SUNAT; no tiene serie ni correlativo tributario.
+                  <p class="mg-boleta-pe-warning mg-boleta-pe-internal-status" *ngIf="!ultimaBoleta.comprobante_electronico">
+                    <strong>Pago registrado</strong> · Emisión de boleta electrónica pendiente.
                   </p>
 
                   <div class="mg-receipt-row"><span>Fecha de {{ultimaBoleta.comprobante_electronico ? 'emisión' : 'pago'}}</span><b>{{fechaCortaPortal(ultimaBoleta.fecha_emision || ultimaBoleta.fecha_pago || ultimaBoleta.fecha)}}</b></div>
