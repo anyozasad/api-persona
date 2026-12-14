@@ -4391,6 +4391,9 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     return uniqueById(safeArray(items),['id_producto'])
       // Un producto agotado sigue mostrando su foto y ficha: solo se desactiva su disponibilidad.
       .filter((p:any)=>!p?.estado || String(p.estado).trim().toLowerCase()==='activo')
+      // Los registros de prueba no representan un artículo comercial identificado.
+      // No publicarlos con una foto o precio como si fueran productos reales.
+      .filter((p:any)=>!/^producto\s+prueba(?:\s+\d+)?$/i.test(String(p?.nombre_producto||p?.nombre||'').trim()))
       .map((p:any)=>({...p,foto:this.fotoProductoSegura(p?.foto)}));
   }
 
@@ -4424,13 +4427,11 @@ export class UsuarioComponent implements OnInit, OnDestroy {
       'universe nutrition noxrage - fruit punch':6,
       'an pro mass xl - sobre 60 g':7,
       'correas para pesas an usa - azul':8,
-      'universe nutrition noxrage - citrus punch':9,
-      'producto prueba 10':6
+      'universe nutrition noxrage - citrus punch':9
     };
     if(Object.prototype.hasOwnProperty.call(indicePorNombre,nombre)){
       return indicePorNombre[nombre];
     }
-    // Registro de prueba 10 conserva la identidad pendiente; la foto original enviada muestra NOXRAGE Fruit Punch.
     if(nombre)return -1;
     const codigo=String(p?.codigo_producto || p?.codigo || '')
       .trim().toUpperCase();
@@ -4725,9 +4726,6 @@ export class UsuarioComponent implements OnInit, OnDestroy {
 
   paraQueSirveProducto(p:any):string{
     const n=this.nombreInformativoProducto(p);
-    if(/^producto prueba/.test(n)){
-      return 'Registro de prueba. El uso y la identidad del producto no están confirmados; consulta en recepción antes de pedirlo.';
-    }
     const explicaciones:Record<string,string>={
       'level pro creatine monohydrate 250 g':
         'Creatina monohidrato: se utiliza para complementar la dieta y apoyar el rendimiento en ejercicios breves e intensos.',
