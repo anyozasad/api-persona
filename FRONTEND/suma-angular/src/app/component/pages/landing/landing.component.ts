@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit } from '@angular/core';
+import { AfterViewInit, Component, HostListener, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -8,7 +8,7 @@ import { GymApiService } from '../../../core/services/gym-api.service';
   selector: 'app-landing',
   standalone: true,
   imports: [CommonModule, RouterLink, FormsModule],
-  styleUrls: ['../mallqui-landing.css', '../mallqui-landing-mobile.css'],
+  styleUrls: ['../mallqui-landing.css', '../mallqui-landing-mobile.css', '../mallqui-victorias-wix.css'],
   template: `
     <div class="mq-public-home">
       <svg class="mq-photo-filters" aria-hidden="true" focusable="false">
@@ -41,7 +41,7 @@ import { GymApiService } from '../../../core/services/gym-api.service';
             <a href="#inicio" (click)="irA('inicio', $event)">INICIO</a>
             <a href="#entrenamiento" (click)="irA('entrenamiento', $event)">ENTRENAMIENTO</a>
             <a href="#entrenador" (click)="irA('entrenador', $event)">SOBRE MÍ</a>
-            <a href="#victorias" (click)="irA('victorias', $event)">VICTORIAS</a>
+            <a href="#victorias" class="mq-menu-victorias" [class.mq-menu-victorias-active]="seccionActiva==='victorias'" [attr.aria-current]="seccionActiva==='victorias' ? 'location' : null" (click)="irA('victorias', $event)">VICTORIAS</a>
             <a href="#gimnasio" (click)="irA('gimnasio', $event)">GIMNASIO</a>
             <a routerLink="/clases-gym">RESERVAR SESIÓN</a>
             <a routerLink="/planes">PLANES Y PRECIOS</a>
@@ -137,23 +137,30 @@ import { GymApiService } from '../../../core/services/gym-api.service';
           </div>
         </section>
 
-        <section id="victorias" class="mq-victories">
-          <div class="mq-gallery-cta">
-            <p>COMIENZA HOY A ENTRENAR</p>
-            <a routerLink="/clases-gym">Reservar sesión</a>
-          </div>
-
-          <div class="mq-gallery">
-            <button
-              type="button"
-              class="mq-gallery-item"
-              *ngFor="let foto of galeria; let i = index"
-              [class.mq-gallery-wide]="i === 1 || i === 4"
-              (click)="abrirGaleria(i)"
-              [attr.aria-label]="'Abrir ' + foto.texto">
-              <img [src]="foto.img" [alt]="foto.alt" loading="lazy" decoding="async" (error)="imagenAlternativa($event)">
-              <span>{{foto.texto}}</span>
+        <section id="victorias" class="mq-victories mq-victories-mallqui-2023" aria-labelledby="mq-victory-title">
+          <div class="mq-victory-shell">
+            <div class="mq-victory-heading">
+              <span class="mq-victory-eyebrow">MALLQUI GYM · PUCALLPA, PERÚ</span>
+              <h2 id="mq-victory-title">NUESTRAS VICTORIAS</h2>
+              <p>Reconocemos la disciplina y el esfuerzo de nuestros atletas que nos representaron en un torneo local.</p>
+            </div>
+            <button type="button" class="mq-victory-cover"
+                    (click)="abrirFotoVictoria()"
+                    aria-label="Ver completa la fotografía original de nuestros atletas en el torneo local 2023">
+              <img src="/assets/mallqui/victorias-mallqui-2023.avif"
+                   alt="Fotografía de los atletas de Mallqui Gym en la II Copa Santuario, Pucallpa, 2023"
+                   width="1600" height="1103" loading="lazy" decoding="async">
             </button>
+            <div class="mq-victory-details">
+              <div class="mq-victory-details-copy">
+                <strong>Orgullo Mallqui Gym · 2023</strong>
+                <span>II Copa Santuario · Pucallpa. Gracias a nuestros atletas por representarnos.</span>
+              </div>
+              <div class="mq-victory-buttons">
+                <button type="button" (click)="abrirFotoVictoria()">Ver fotografía completa</button>
+                <a href="#gimnasio" (click)="irA('gimnasio', $event)">Conoce nuestro gimnasio</a>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -244,6 +251,17 @@ import { GymApiService } from '../../../core/services/gym-api.service';
         </section>
       </main>
 
+      <div class="mq-victory-lightbox" *ngIf="fotoVictoriaAbierta"
+           role="dialog" aria-modal="true" aria-label="Fotografía de nuestros atletas Mallqui Gym 2023"
+           (click)="cerrarFotoVictoria()">
+        <div class="mq-victory-lightbox-inner" (click)="$event.stopPropagation()">
+          <button type="button" class="mq-victory-lightbox-close"
+                  aria-label="Cerrar fotografía" (click)="cerrarFotoVictoria()">×</button>
+          <img src="/assets/mallqui/victorias-mallqui-2023.avif"
+               alt="Fotografía completa de los atletas de Mallqui Gym en el torneo local de 2023">
+        </div>
+      </div>
+
       <div
         class="mq-lightbox"
         *ngIf="galeriaActiva !== null"
@@ -323,6 +341,8 @@ import { GymApiService } from '../../../core/services/gym-api.service';
 })
 export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
   menuMovilAbierto = false;
+  seccionActiva = 'inicio';
+  fotoVictoriaAbierta = false;
   gymInfo: any = {};
   toast = '';
   heroIndex = 0;
@@ -334,6 +354,7 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
   private toastTimer?: ReturnType<typeof setTimeout>;
   private readonly hashChangeHandler = (): void => {
     const id = window.location.hash.replace('#', '').trim();
+    this.seccionActiva = id || 'inicio';
     if (id) {
       this.scrollToSection(id, 'smooth');
     }
@@ -503,6 +524,7 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
     this.parallaxHandler();
 
     const id = window.location.hash.replace('#', '').trim();
+    this.seccionActiva = id || 'inicio';
     if (id) {
       setTimeout(() => this.scrollToSection(id, 'auto', true), 60);
     } else {
@@ -545,6 +567,7 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
 
   irA(id: string, event?: Event): void {
     event?.preventDefault();
+    this.seccionActiva = id;
 
     if (window.location.hash !== '#' + id) {
       window.history.pushState(null, '', '#' + id);
@@ -594,6 +617,21 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
     }
     imagen.dataset['imagenAlternativaAplicada']='si';
     imagen.src=alternativa;
+  }
+
+  abrirFotoVictoria(): void {
+    this.fotoVictoriaAbierta = true;
+    document.body.style.overflow = 'hidden';
+  }
+
+  cerrarFotoVictoria(): void {
+    this.fotoVictoriaAbierta = false;
+    document.body.style.overflow = '';
+  }
+
+  @HostListener('document:keydown.escape')
+  cerrarFotografiaConEscape(): void {
+    if (this.fotoVictoriaAbierta) this.cerrarFotoVictoria();
   }
 
   abrirGaleria(index: number): void {
