@@ -3038,6 +3038,9 @@ export class UsuarioComponent implements OnInit, OnDestroy {
       this.mostrarFormularioPago=true;
       try{localStorage.setItem('mallqui_modulo_cliente','pagos');}catch{}
       this.planSolicitadoRuta='';
+      // El socio acaba de elegir este plan desde Inicio y de iniciar sesión:
+      // ir al mismo checkout oficial que se usa en compras de productos.
+      setTimeout(()=>this.comprarMembresia(),0);
     }
   }
 
