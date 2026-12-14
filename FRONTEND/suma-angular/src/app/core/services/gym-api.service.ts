@@ -135,6 +135,18 @@ export class GymApiService {
     return this.http.post<{url_pago:string;id_pago:number}>('/api/mi-cuenta/membresias/checkout-mercadopago',datos).pipe(timeout(30000));
   }
 
+  // Checkout Pro real para planes elegidos desde la página pública sin iniciar sesión.
+  checkoutPlanInvitado(id_membresia:number):Observable<{url_pago:string;codigo:string;clave:string}> {
+    return this.http.post<{url_pago:string;codigo:string;clave:string}>(
+      '/api/pagos/mercadopago/planes/invitado',{id_membresia}).pipe(timeout(30000));
+  }
+
+  // Vincular una compra invitada únicamente cuando Mercado Pago confirmó el pago.
+  reclamarPlanInvitado(datos:{codigo:string;clave:string;payment_id?:string}):Observable<{vinculado:boolean;id_pago:number}> {
+    return this.http.post<{vinculado:boolean;id_pago:number}>(
+      '/api/mi-cuenta/membresias/checkout-invitado/reclamar',datos).pipe(timeout(30000));
+  }
+
   comprarMembresiaCliente(datos: {
     id_membresia: number;
     fecha_inicio?: string;
