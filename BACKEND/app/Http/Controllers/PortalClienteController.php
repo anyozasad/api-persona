@@ -507,6 +507,8 @@ class PortalClienteController extends Controller
             return response()->json(
                 collect($productos)
                     ->filter(fn ($p) => strcasecmp((string) ($p['estado'] ?? ''), 'Activo') === 0)
+                    // Los registros de prueba no se pueden ofrecer como artículos verificables.
+                    ->filter(fn ($p) => preg_match('/^producto\s+prueba(?:\s+\d+)?$/iu', trim((string) ($p['nombre_producto'] ?? $p['nombre'] ?? ''))) !== 1)
                     ->map(fn ($p) => [
                         'id_producto' => (int) ($p['id_producto'] ?? 0),
                         'codigo_producto' => (string) ($p['codigo_producto'] ?? ''),
@@ -531,6 +533,7 @@ class PortalClienteController extends Controller
                 // El stock determina disponibilidad, NO si el catálogo existe.
                 ->orderBy('nombre_producto')
                 ->get()
+                ->filter(fn ($producto) => preg_match('/^producto\s+prueba(?:\s+\d+)?$/iu', trim((string) $producto->nombre_producto)) !== 1)
                 ->map(fn ($producto) => [
                     'id_producto' => $producto->id_producto,
                     'codigo_producto' => $producto->codigo_producto,
