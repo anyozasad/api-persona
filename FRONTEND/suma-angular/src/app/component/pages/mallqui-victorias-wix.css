@@ -1,120 +1,129 @@
-/* Mallqui Gym — Victorias reales 2023. Sección pública Wix, aislada del Dashboard. */
+/* Mallqui Gym · Victorias, imagen completa a todo el ancho, estilo Wix. */
 .mq-public-home .mq-menu a.mq-menu-victorias{
-  position:relative;transition:color .2s ease,opacity .2s ease;
+  position:relative;
+  transition:color .2s ease;
 }
 .mq-public-home .mq-menu a.mq-menu-victorias:hover,
 .mq-public-home .mq-menu a.mq-menu-victorias.mq-menu-victorias-active{
-  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
 }
 .mq-public-home .mq-menu a.mq-menu-victorias::after{
-  content:'';position:absolute;bottom:-10px;left:50%;width:0;height:2px;
-  background:#e2534a;transform:translateX(-50%);transition:width .22s ease;
+  content:'';
+  position:absolute;
+  left:50%;
+  bottom:-10px;
+  width:0;
+  height:2px;
+  transform:translateX(-50%);
+  background:#e2534a;
+  transition:width .22s ease;
 }
 .mq-public-home .mq-menu a.mq-menu-victorias:hover::after,
-.mq-public-home .mq-menu a.mq-menu-victorias.mq-menu-victorias-active::after{width:100%}
+.mq-public-home .mq-menu a.mq-menu-victorias.mq-menu-victorias-active::after{
+  width:100%;
+}
+
+/* Eliminar las bandas laterales, el margen superior e inferior y todo el texto duplicado.
+   No recortar la composición de la imagen IA: mantener su proporción natural 1672 x 941. */
 .mq-public-home #victorias.mq-victories-mallqui-2023{
-  position:relative;isolation:isolate;
-  min-height:unset;margin:0;padding:65px 0 78px;
-  background:#28262b!important;background-image:none!important;
-  color:#f6f5f4;scroll-margin-top:84px;
+  position:relative!important;
+  display:block!important;
+  isolation:isolate;
+  width:100%!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  background:#211f26!important;
+  background-image:none!important;
+  scroll-margin-top:82px;
 }
-.mq-public-home #victorias .mq-victory-shell{
-  width:min(1200px,calc(100% - 60px));margin:0 auto;
+.mq-public-home #victorias.mq-victories-mallqui-2023 .mq-victory-shell{
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
 }
-.mq-public-home #victorias .mq-victory-heading{
-  text-align:center;max-width:840px;margin:0 auto 31px;
+.mq-public-home #victorias.mq-victories-mallqui-2023 .mq-victory-cover{
+  appearance:none!important;
+  -webkit-appearance:none!important;
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  height:auto!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  outline-offset:-4px;
+  background:transparent!important;
+  text-align:left;
+  overflow:hidden!important;
+  cursor:zoom-in;
+  transform:none!important;
+  transition:none!important;
 }
-.mq-public-home #victorias .mq-victory-eyebrow{
-  display:block;color:#f3ad62;font:600 11px/1.5 Inter,Arial,sans-serif;
-  letter-spacing:.23em;text-transform:uppercase;margin-bottom:12px;
+.mq-public-home #victorias.mq-victories-mallqui-2023 .mq-victory-cover:hover{
+  transform:none!important;
+  box-shadow:none!important;
 }
-.mq-public-home #victorias .mq-victory-heading h2{
-  margin:0;color:#fff;font:500 clamp(29px,4vw,54px)/1.1 Inter,Arial,sans-serif;
-  letter-spacing:.13em;text-transform:uppercase;
+.mq-public-home #victorias.mq-victories-mallqui-2023 .mq-victory-cover:focus-visible{
+  outline:3px solid #f3ae62!important;
 }
-.mq-public-home #victorias .mq-victory-heading p{
-  margin:16px auto 0;max-width:720px;color:#d3cfd3;
-  font:400 clamp(13px,1.2vw,16px)/1.7 Inter,Arial,sans-serif;
+.mq-public-home #victorias.mq-victories-mallqui-2023 .mq-victory-cover img{
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  height:auto!important;
+  min-height:0!important;
+  aspect-ratio:auto!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  filter:none!important;
+  transform:none!important;
+  background:transparent!important;
 }
-.mq-public-home #victorias .mq-victory-cover{
-  display:block;width:100%;margin:0;padding:0;overflow:hidden;
-  border:1px solid rgba(255,255,255,.16);border-radius:3px;
-  background:#171719;box-shadow:0 26px 60px rgba(0,0,0,.24);
-  cursor:zoom-in;text-align:initial;
-  transition:transform .2s ease,box-shadow .2s ease;
-}
-.mq-public-home #victorias .mq-victory-cover:hover,
-.mq-public-home #victorias .mq-victory-cover:focus-visible{
-  transform:translateY(-3px);box-shadow:0 30px 66px rgba(0,0,0,.35);
-}
-.mq-public-home #victorias .mq-victory-cover:focus-visible{
-  outline:2px solid #ec926f;outline-offset:5px;
-}
-.mq-public-home #victorias .mq-victory-cover img{
-  display:block;width:100%;height:auto;
-  aspect-ratio:1672/941;object-fit:contain;object-position:center;
-  background:#efb538;
-}
-.mq-public-home #victorias .mq-victory-details{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:22px;flex-wrap:wrap;padding:24px 3px 0;
-}
-.mq-public-home #victorias .mq-victory-details-copy{
-  flex:1 1 290px;display:flex;flex-direction:column;gap:7px;
-}
-.mq-public-home #victorias .mq-victory-details-copy strong{
-  font:550 18px/1.35 Inter,Arial,sans-serif;color:#fff;letter-spacing:.01em;
-}
-.mq-public-home #victorias .mq-victory-details-copy span{
-  font:400 13px/1.6 Inter,Arial,sans-serif;color:#c7c2c7;
-}
-.mq-public-home #victorias .mq-victory-buttons{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
-.mq-public-home #victorias .mq-victory-buttons button,
-.mq-public-home #victorias .mq-victory-buttons a{
-  display:inline-flex;align-items:center;justify-content:center;
-  min-height:43px;padding:0 21px;border-radius:2px;
-  font:500 12px/1.3 Inter,Arial,sans-serif;text-decoration:none;
-  transition:background .2s ease,border-color .2s ease,color .2s ease;
-}
-.mq-public-home #victorias .mq-victory-buttons button{
-  background:#f1eee9;color:#262428;border:1px solid #f1eee9;cursor:pointer;
-}
-.mq-public-home #victorias .mq-victory-buttons button:hover{background:#fff}
-.mq-public-home #victorias .mq-victory-buttons a{
-  border:1px solid #79767a;color:#fff;background:transparent;
-}
-.mq-public-home #victorias .mq-victory-buttons a:hover{background:#3e3a3f;border-color:#aaa4aa}
+
+/* Visor opcional al pulsar directamente sobre la foto; no agrega botones a la página. */
 .mq-victory-lightbox{
-  position:fixed;inset:0;z-index:99999;display:flex;align-items:center;
-  justify-content:center;padding:56px 25px 34px;
-  background:rgba(12,11,14,.94);backdrop-filter:blur(10px);
+  position:fixed;inset:0;z-index:99999;
+  display:flex;align-items:center;justify-content:center;
+  padding:56px 25px 34px;
+  background:rgba(12,11,14,.94);
+  backdrop-filter:blur(10px);
 }
 .mq-victory-lightbox .mq-victory-lightbox-inner{
-  width:min(1300px,100%);max-height:100%;display:flex;justify-content:center;
-  align-items:center;position:relative;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;width:min(1400px,100%);max-height:100%;
 }
 .mq-victory-lightbox .mq-victory-lightbox-inner img{
   display:block;max-width:100%;max-height:calc(100dvh - 90px);
-  object-fit:contain;box-shadow:0 20px 70px rgba(0,0,0,.45);
+  width:auto;height:auto;object-fit:contain;
 }
 .mq-victory-lightbox .mq-victory-lightbox-close{
   position:fixed;top:14px;right:19px;
   display:grid;place-items:center;width:42px;height:42px;
-  font:400 30px/1 Arial,sans-serif;
-  color:#fff;background:#3a343b;border:1px solid #888;
-  border-radius:2px;cursor:pointer;
+  border:1px solid #888;border-radius:2px;
+  background:#3a343b;color:#fff;
+  font:400 30px/1 Arial,sans-serif;cursor:pointer;
 }
 .mq-victory-lightbox .mq-victory-lightbox-close:hover{background:#5f535c}
 @media(max-width:700px){
-  .mq-public-home #victorias.mq-victories-mallqui-2023{padding:43px 0 54px;scroll-margin-top:68px}
-  .mq-public-home #victorias .mq-victory-shell{width:calc(100% - 28px)}
-  .mq-public-home #victorias .mq-victory-heading{margin-bottom:21px}
-  .mq-public-home #victorias .mq-victory-heading h2{font-size:clamp(25px,7.1vw,38px);letter-spacing:.07em}
-  .mq-public-home #victorias .mq-victory-heading p{font-size:12.5px}
-  .mq-public-home #victorias .mq-victory-details{gap:14px;padding-top:17px}
-  .mq-public-home #victorias .mq-victory-buttons{width:100%}
-  .mq-public-home #victorias .mq-victory-buttons button,
-  .mq-public-home #victorias .mq-victory-buttons a{flex:1 1 180px}
+  .mq-public-home #victorias.mq-victories-mallqui-2023{
+    margin:0!important;padding:0!important;scroll-margin-top:68px;
+  }
+  .mq-public-home #victorias.mq-victories-mallqui-2023 .mq-victory-shell{
+    width:100%!important;
+  }
   .mq-public-home .mq-menu a.mq-menu-victorias::after{bottom:0}
   .mq-victory-lightbox{padding:54px 8px 16px}
 }
