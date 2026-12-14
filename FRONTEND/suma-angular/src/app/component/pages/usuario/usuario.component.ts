@@ -5,6 +5,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription, finalize, timeout } from 'rxjs';
 import { AuthService } from '../../../auth.service';
 import { GymApiService } from '../../../core/services/gym-api.service';
+import { qrCpeOriginalDesdeEmisor } from '../../../core/utils/cpe-qr';
 import { ClienteExperienciaComponent } from './cliente-experiencia.component';
 import { ClienteHerramientasComponent } from './cliente-herramientas.component';
 import { PedidosClienteComponent } from './pedidos-cliente.component';
@@ -1934,6 +1935,14 @@ import {
                   <div class="mg-receipt-row" *ngIf="ultimaBoleta.comprobante_electronico && ultimaBoleta.operaciones_gravadas !== null"><span>Operación gravada</span><b>S/ {{ultimaBoleta.operaciones_gravadas | number:'1.2-2'}}</b></div>
                   <div class="mg-receipt-row" *ngIf="ultimaBoleta.comprobante_electronico && ultimaBoleta.igv !== null"><span>IGV informado</span><b>S/ {{ultimaBoleta.igv | number:'1.2-2'}}</b></div>
                   <div class="mg-receipt-row mg-receipt-total"><span>Total pagado</span><b>S/ {{ultimaBoleta.monto | number:'1.2-2'}}</b></div>
+                  <div class="mg-boleta-pe-qr" *ngIf="qrOriginalBoleta(ultimaBoleta) as qrEmitido">
+                    <img [src]="qrEmitido" alt="Código QR del comprobante de pago electrónico emitido" width="185" height="185">
+                    <small>QR proporcionado en los datos del comprobante electrónico</small>
+                  </div>
+                  <p class="mg-boleta-pe-qr-pendiente"
+                    *ngIf="ultimaBoleta.comprobante_electronico && !qrOriginalBoleta(ultimaBoleta)">
+                    El emisor electrónico no proporcionó un QR para esta boleta. Solicita el documento original en recepción.
+                  </p>
                   <div class="mg-boleta-pe-verify" *ngIf="ultimaBoleta.comprobante_electronico">
                     <small *ngIf="ultimaBoleta.valor_resumen">Valor resumen: {{ultimaBoleta.valor_resumen}}</small>
                     <a href="https://ww3.sunat.gob.pe/ol-ti-itconsvalicpe/ConsValiCpe.htm" target="_blank" rel="noopener noreferrer">Consultar validez del CPE en SUNAT</a>
@@ -6172,6 +6181,12 @@ export class UsuarioComponent implements OnInit, OnDestroy {
       error:e=>{this.cancelandoSolicitudPagoId=0;this.error=this.errorApi(e);}
     });
   }
+  qrOriginalBoleta(c:any): string|null {
+    // Mostrar exclusivamente el texto QR recibido del emisor electrónico.
+    if(!c?.comprobante_electronico || !c?.qr_texto) return null;
+    return qrCpeOriginalDesdeEmisor(c.qr_texto);
+  }
+
   imprimirBoleta(c:any){
     if(!c)return;
 
@@ -6234,6 +6249,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     const rucValido=/^\d{11}$/.test(ruc);
     // Un RUC registrado NO demuestra que SUNAT haya aceptado un CPE.
     const documentoTitulo=esCpe ? 'BOLETA DE VENTA ELECTRÓNICA' : 'CONSTANCIA INTERNA DE PAGO';
+    const qrOriginal=esCpe ? this.qrOriginalBoleta(c) : null;
 
     const html=`<!doctype html>
 <html>
@@ -6385,9 +6401,11 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     min-height:48mm;
   }
   .qr img{
-    width:82mm;
+    display:block;
+    width:39mm;
     max-width:100%;
-    height:24mm;
+    height:39mm;
+    margin:0 auto 4mm;
     object-fit:contain;
     image-rendering:pixelated;
   }
@@ -6479,6 +6497,9 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   </section>
 
   <footer class="footer">
+    ${qrOriginal
+      ? '<div class="qr"><img src="'+safe(qrOriginal)+'" alt="QR original del comprobante electrónico"/><div>QR incluido por el emisor del CPE</div></div>'
+      : (esCpe ? '<div class="nota-legal">El emisor no proporcionó el QR original. Solicita el comprobante completo a recepción.</div>' : '')}
     ${esCpe ? 'Representación impresa de la boleta de venta electrónica registrada por el emisor.' : 'Constancia interna de pago de Mallqui Gym. No constituye boleta electrónica SUNAT.'}
     <div class="nota-legal">
       ${safe(c?.nota_tributaria || 'Verifica el estado de tu comprobante con el emisor.')}
