@@ -198,6 +198,7 @@ Route::middleware(['auth:sanctum', 'rol:Cliente', 'auditoria'])->prefix('mi-cuen
     Route::get('/productos', [PortalClienteController::class, 'productos']);
     Route::post('/productos/solicitar', [PortalClienteController::class, 'solicitarProducto']);
     Route::post('/productos/solicitar-carrito', [PortalClienteController::class, 'solicitarCarrito']);
+    Route::get('/productos/pago-online/disponibilidad', [MercadoPagoProductoController::class, 'disponibilidad'])->middleware('throttle:30,1');
     Route::post('/productos/pedidos/{idPedido}/checkout-mercadopago', [MercadoPagoProductoController::class, 'iniciar'])->middleware('throttle:10,1');
 
     // Flujo actual: entrenamiento guiado dentro del gimnasio.
