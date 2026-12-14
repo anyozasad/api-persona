@@ -386,6 +386,7 @@ class PortalClienteController extends Controller
                 preg_match('/Cantidad: (\d+)/u', $mensaje, $cantidad);
                 preg_match('/Precio unitario: S\/ ([\d.]+)/u', $mensaje, $precio);
                 preg_match('/Total referencial: S\/ ([\d.]+)/u', $mensaje, $total);
+                preg_match('/Metodo de pago elegido: (Efectivo|Yape|Plin|Transferencia|Tarjeta|Por definir)/u', $mensaje, $metodoElegido);
                 // El pedido de carrito usa una línea por artículo, sin crear
                 // ventas cobradas ni exponer pedidos de otros socios.
                 preg_match_all('/^#(\d+) (.+?) · (\d+) x S\/ ([\d.]+) = S\/ ([\d.]+)$/mu',
@@ -406,6 +407,8 @@ class PortalClienteController extends Controller
                     'cantidad' => isset($cantidad[1]) ? (int) $cantidad[1] : null,
                     'precio_unitario' => isset($precio[1]) ? (float) $precio[1] : null,
                     'total_referencial' => isset($total[1]) ? (float) $total[1] : null,
+                    'metodo_pago' => $metodoElegido[1] ?? null,
+                    'pago_confirmado' => false,
                     'estado' => $solicitud->estado,
                     'fecha' => $solicitud->fecha,
                     'respuesta' => $solicitud->respuesta,
@@ -551,6 +554,8 @@ class PortalClienteController extends Controller
         $datos = $request->validate([
             'id_producto' => 'required|integer|min:1',
             'cantidad' => 'required|integer|min:1|max:10',
+            'metodo_pago' => 'nullable|string|in:Efectivo,Yape,Plin,Transferencia,Tarjeta',
+            'numero_operacion' => 'nullable|string|max:80',
         ]);
         $producto = collect($this->productos($request)->getData(true))
             ->first(fn ($p) => (int) ($p['id_producto'] ?? 0) === (int) $datos['id_producto']);
@@ -567,12 +572,18 @@ class PortalClienteController extends Controller
         $id = (int) $producto['id_producto'];
         $nombre = (string) $producto['nombre_producto'];
         $total = round($precio * $cantidad, 2);
+        $metodo = $datos['metodo_pago'] ?? 'Por definir';
+        $referencia = trim((string) ($datos['numero_operacion'] ?? ''));
+        $textoPago = 'Metodo de pago elegido: '.$metodo.'. '
+            .($referencia !== '' ? 'Referencia indicada por socio (SIN VERIFICAR): '.$referencia.'. ' : '')
+            .'Estado del cobro: PENDIENTE DE VERIFICACION. ';
         $solicitud = SolicitudSoporte::create([
             'id_cliente' => $cliente->id_cliente,
             'asunto' => mb_substr('Pedido de producto #'.$id.' - '.$nombre, 0, 150),
             'mensaje' => 'PEDIDO PARA RECEPCIÓN - Producto: '.$nombre.' (ID '.$id.'). '
                 .'Cantidad: '.$cantidad.'. Precio unitario: S/ '.number_format($precio, 2, '.', '').'. '
                 .'Total referencial: S/ '.number_format($total, 2, '.', '').'. '
+                .$textoPago
                 .'El socio solicita reservar la compra en recepción. '
                 .'PENDIENTE de confirmación, cobro y entrega por el administrador. '
                 .'No se ha cobrado ni descontado stock automáticamente.',
@@ -587,6 +598,9 @@ class PortalClienteController extends Controller
             'producto' => ['id_producto' => $id, 'nombre_producto' => $nombre],
             'cantidad' => $cantidad,
             'total_referencial' => $total,
+            'metodo_pago' => $metodo,
+            'pago_confirmado' => false,
+            'boleta_electronica_emitida' => false,
         ], 201);
     }
 
@@ -602,6 +616,8 @@ class PortalClienteController extends Controller
             'items' => 'required|array|min:1|max:15',
             'items.*.id_producto' => 'required|integer|min:1|distinct',
             'items.*.cantidad' => 'required|integer|min:1|max:10',
+            'metodo_pago' => 'nullable|string|in:Efectivo,Yape,Plin,Transferencia,Tarjeta',
+            'numero_operacion' => 'nullable|string|max:80',
         ]);
 
         return DB::transaction(function () use ($request, $cliente, $datos) {
@@ -643,6 +659,11 @@ class PortalClienteController extends Controller
                     .' = S/ '.number_format($p['subtotal'], 2, '.', ''),
                 $detalle
             );
+            $metodo = $datos['metodo_pago'] ?? 'Por definir';
+            $referencia = trim((string) ($datos['numero_operacion'] ?? ''));
+            $textoPago = 'Metodo de pago elegido: '.$metodo.".\n"
+                .($referencia !== '' ? 'Referencia indicada por socio (SIN VERIFICAR): '.$referencia.".\n" : '')
+                .'Estado del cobro: PENDIENTE DE VERIFICACION.'."\n";
             $solicitud = SolicitudSoporte::create([
                 'id_cliente' => $cliente->id_cliente,
                 // Se mantiene el prefijo que consulta Mis pedidos y el dashboard de atención.
@@ -651,6 +672,7 @@ class PortalClienteController extends Controller
                     .implode("\n", $lineas)."\n"
                     .'Cantidad: '.array_sum(array_column($detalle, 'cantidad'))."\n"
                     .'Total referencial: S/ '.number_format($total, 2, '.', '')."\n"
+                    .$textoPago
                     .'PENDIENTE de confirmación, cobro y entrega por recepción. '
                     .'No se ha cobrado ni descontado inventario automáticamente.',
                 'estado' => 'Pendiente',
@@ -664,6 +686,9 @@ class PortalClienteController extends Controller
                 'items' => $detalle,
                 'cantidad' => array_sum(array_column($detalle, 'cantidad')),
                 'total_referencial' => $total,
+                'metodo_pago' => $metodo,
+                'pago_confirmado' => false,
+                'boleta_electronica_emitida' => false,
             ], 201);
         });
     }
