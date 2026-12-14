@@ -27,8 +27,8 @@ class ComprobanteProductoController extends Controller
         abort_unless((int) ($venta->id_cliente ?? 0) > 0, 422,
             'Para que el socio reciba el comprobante, la venta debe tener cliente identificado.');
         $datos = $request->validate([
-            'tipo_documento' => ['required','in:03'],
-            'serie' => ['required','regex:/^B[A-Z0-9]{3}$/'],
+            'tipo_documento' => ['required','in:01,03'],
+            'serie' => ['required','regex:/^[BF][A-Z0-9]{3}$/'],
             'correlativo' => 'required|integer|min:1|max:99999999',
             'fecha_emision' => 'required|date',
             'ruc_emisor' => ['required','regex:/^\d{11}$/'],
@@ -51,6 +51,18 @@ class ComprobanteProductoController extends Controller
             'proveedor_emision' => 'required|string|max:120',
             'referencia_proveedor' => 'required|string|max:180',
         ]);
+        // Comprobar correspondencia de tipo/serie y RUC del comprador para facturas.
+        $esFactura = $datos['tipo_documento'] === '01';
+        if (($esFactura && $datos['serie'][0] !== 'F') || (!$esFactura && $datos['serie'][0] !== 'B')) {
+            throw ValidationException::withMessages(['serie' => ['La serie no corresponde al tipo de comprobante electrónico.']]);
+        }
+        if ($esFactura && (
+            ($datos['tipo_documento_cliente'] ?? '') !== '6'
+            || !preg_match('/^\\d{11}$/', (string) ($datos['numero_documento_cliente'] ?? ''))
+            || empty(trim((string) ($datos['nombre_cliente'] ?? '')))
+        )) {
+            throw ValidationException::withMessages(['numero_documento_cliente' => ['Para una factura electrónica se requiere el RUC y la razón social del comprador.']]);
+        }
         $rucReal = trim((string) ConfiguracionSistema::query()->value('ruc'));
         if (!preg_match('/^\d{11}$/', $rucReal) || $rucReal !== $datos['ruc_emisor']) {
             throw ValidationException::withMessages([
@@ -63,7 +75,7 @@ class ComprobanteProductoController extends Controller
             ]);
         }
         if (DB::table('comprobantes_electronicos_ventas')->where('id_venta', $venta->id_venta)->exists()) {
-            return response()->json(['mensaje' => 'Esta venta ya tiene boleta vinculada. No se permiten sustituciones.'], 409);
+            return response()->json(['mensaje' => 'Esta venta ya tiene un comprobante electrónico vinculado. No se permiten sustituciones.'], 409);
         }
         DB::table('comprobantes_electronicos_ventas')->insert(array_merge($datos, [
             'id_venta' => $venta->id_venta,
@@ -73,7 +85,7 @@ class ComprobanteProductoController extends Controller
             'updated_at' => now(),
         ]));
         return response()->json([
-            'mensaje' => 'Boleta previamente emitida vinculada a la venta. Verifica su autenticidad en SUNAT.',
+            'mensaje' => 'Comprobante previamente emitido vinculado a la venta. Verifica su autenticidad en SUNAT.',
             'id_venta' => $venta->id_venta,
         ], 201);
     }
@@ -113,7 +125,7 @@ class ComprobanteProductoController extends Controller
         if (!$cpe || !in_array((string) $cpe->estado_sunat, ['ACEPTADA','INFORMADA'], true)) {
             return response()->json([
                 'disponible' => false,
-                'mensaje' => 'La venta está registrada, pero todavía no hay boleta electrónica emitida y vinculada a esta compra. Consulta en recepción.',
+                'mensaje' => 'La venta está registrada, pero aún no se ha vinculado una factura o boleta electrónica emitida. Consulta en recepción.',
             ]);
         }
 
@@ -140,7 +152,8 @@ class ComprobanteProductoController extends Controller
 
         return response()->json([
             'disponible' => true,
-            'tipo_comprobante' => 'BOLETA DE VENTA ELECTRÓNICA',
+            'tipo_comprobante' => $cpe->tipo_documento === '01' ? 'FACTURA ELECTRÓNICA' : 'BOLETA DE VENTA ELECTRÓNICA',
+            'tipo_documento' => $cpe->tipo_documento,
             'numero' => $cpe->serie.'-'.str_pad((string) $cpe->correlativo, 8, '0', STR_PAD_LEFT),
             'ruc' => $cpe->ruc_emisor,
             'razon_social' => $cpe->razon_social_emisor,
@@ -161,7 +174,7 @@ class ComprobanteProductoController extends Controller
             'valor_resumen' => $cpe->valor_resumen,
             'qr_texto' => $cpe->qr_texto,
             'verificado_directamente_sunat' => $cpe->verificado_sunat_at !== null,
-            'nota' => 'Representación de un CPE previamente emitido. Consulta su autenticidad y estado en SUNAT.',
+            'nota' => 'Representación del comprobante previamente emitido. Consulta su autenticidad y estado en SUNAT.',
         ]);
     }
 }
