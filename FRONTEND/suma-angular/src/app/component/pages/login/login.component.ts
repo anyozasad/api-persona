@@ -167,6 +167,8 @@ export class LoginComponent implements OnDestroy {
   claseSeleccionada = '';
   fechaSeleccionada = '';
   servicioSeleccionado = '';
+  compraSeleccionada = '';
+  pagoSeleccionado = '';
 
   constructor(
     private router: Router,
@@ -178,6 +180,8 @@ export class LoginComponent implements OnDestroy {
     this.claseSeleccionada = this.route.snapshot.queryParamMap.get('clase') ?? '';
     this.fechaSeleccionada = this.route.snapshot.queryParamMap.get('fecha') ?? '';
     this.servicioSeleccionado = this.route.snapshot.queryParamMap.get('servicio') ?? '';
+    this.compraSeleccionada = this.route.snapshot.queryParamMap.get('compra') ?? '';
+    this.pagoSeleccionado = this.route.snapshot.queryParamMap.get('payment_id') ?? '';
   }
 
   get registroQueryParams(): Record<string,string> {
@@ -187,7 +191,9 @@ export class LoginComponent implements OnDestroy {
       destino: this.destinoSeleccionado,
       clase: this.claseSeleccionada,
       fecha: this.fechaSeleccionada,
-      servicio: this.servicioSeleccionado
+      servicio: this.servicioSeleccionado,
+      compra: this.compraSeleccionada,
+      payment_id: this.pagoSeleccionado
     };
     return Object.fromEntries(Object.entries(campos).filter(([,valor])=>Boolean(valor)));
   }
@@ -213,6 +219,12 @@ export class LoginComponent implements OnDestroy {
           return;
         }
         if (res.usuario.rol === 'Cliente') {
+          if(this.destinoSeleccionado==='checkout-invitado' && /^[0-9a-f-]{36}$/i.test(this.compraSeleccionada)){
+            void this.router.navigate(['/planes'],{
+              queryParams:{compra:this.compraSeleccionada,payment_id:this.pagoSeleccionado}
+            });
+            return;
+          }
           if (this.destinoSeleccionado === 'reservar' && (this.claseSeleccionada || this.servicioSeleccionado)) {
             const queryParams: Record<string, string> = {};
             if (this.claseSeleccionada) queryParams['clase'] = this.claseSeleccionada;
