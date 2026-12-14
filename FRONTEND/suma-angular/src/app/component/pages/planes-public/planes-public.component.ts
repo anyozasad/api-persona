@@ -40,6 +40,17 @@ import { GymApiService } from '../../../core/services/gym-api.service';
               <h1>PLANES Y PRECIOS</h1>
             </div>
 
+            <div *ngIf="codigoCompraInvitado" class="planes-feedback plan-guest-result" role="status">
+              <strong>Tu compra de membresía</strong>
+              <p>{{avisoCompraInvitado}}</p>
+              <a *ngIf="!auth.estaAutenticado()" routerLink="/login"
+                 [queryParams]="{destino:'checkout-invitado',compra:codigoCompraInvitado,payment_id:idPagoCompraInvitado}">
+                Iniciar sesión para vincular el pago →
+              </a>
+              <button *ngIf="auth.estaAutenticado() && !procesandoVinculacion"
+                      type="button" (click)="revisarEstadoPago()">Verificar pago con Mercado Pago</button>
+            </div>
+
             <div *ngIf="cargandoPlanes" class="planes-feedback" role="status">Consultando membresías y precios reales...</div>
             <div *ngIf="!cargandoPlanes && errorPlanes" class="planes-feedback planes-error" role="alert">
               <p>{{errorPlanes}}</p>
@@ -122,52 +133,6 @@ import { GymApiService } from '../../../core/services/gym-api.service';
         </section>
       </main>
 
-      <!-- La selección abre esta ventana sin enviar el usuario a una pantalla de revisión extra.
-           El formulario oficial de Mercado Pago SOLO se abre tras identificar al socio. -->
-      <div class="plan-pay-overlay" *ngIf="mostrarModalPago" role="presentation" (click)="cerrarModalPago()">
-        <section class="plan-pay-dialog" role="dialog" aria-modal="true" aria-labelledby="plan-pay-title"
-                 (click)="$event.stopPropagation()">
-          <button type="button" class="plan-pay-close" (click)="cerrarModalPago()"
-                  [disabled]="procesandoPlanId!==null" aria-label="Cerrar ventana">×</button>
-          <div class="plan-pay-eyebrow">MALLQUI GYM · MEMBRESÍAS</div>
-          <h2 id="plan-pay-title">Pagar membresía</h2>
-          <p class="plan-pay-intro">Tu plan seleccionado</p>
-          <div class="plan-pay-summary" *ngIf="planSeleccionado">
-            <div>
-              <strong>{{planSeleccionado.nombre}}</strong>
-              <small>{{planSeleccionado.duracion_meses}} mes{{planSeleccionado.duracion_meses===1?'':'es'}} de acceso al gimnasio</small>
-            </div>
-            <b>S/ {{planSeleccionado.precio | number:'1.2-2'}}</b>
-          </div>
-          <div class="plan-pay-method">
-            <strong>Mercado Pago</strong>
-            <span>Elige Yape, tarjeta u otros medios disponibles en la página oficial de Mercado Pago.</span>
-          </div>
-          <p *ngIf="!auth.estaAutenticado()" class="plan-pay-help">
-            Para asociar tu membresía a tu cuenta y activar el plan después del pago,
-            primero debes iniciar sesión.
-          </p>
-          <p *ngIf="auth.estaAutenticado() && auth.rol!=='Cliente'" class="plan-pay-error">
-            Solo una cuenta de socio puede contratar una membresía.
-          </p>
-          <p *ngIf="errorPago" class="plan-pay-error" role="alert">{{errorPago}}</p>
-          <a *ngIf="enlacePagoSeguro && enlacePagoPlanId===planSeleccionado?.id_membresia"
-             [href]="enlacePagoSeguro" class="plan-pay-direct" rel="noopener noreferrer">
-            Abrir pago oficial de Mercado Pago →
-          </a>
-          <button type="button" class="plan-pay-primary"
-                  [disabled]="procesandoPlanId!==null || (auth.estaAutenticado() && auth.rol!=='Cliente')"
-                  (click)="continuarPagoSeleccionado()">
-            {{procesandoPlanId!==null ? 'Preparando pago seguro...' :
-              (!auth.estaAutenticado() || debeReiniciarSesion ? 'Iniciar sesión y continuar' : 'Continuar a Mercado Pago')}}
-          </button>
-          <button type="button" class="plan-pay-secondary" (click)="cerrarModalPago()"
-                  [disabled]="procesandoPlanId!==null">Cambiar plan</button>
-          <small class="plan-pay-legal">El plan se activa únicamente después de confirmar el pago real.
-            No se hará ningún cobro al abrir esta ventana.</small>
-        </section>
-      </div>
-
       <section class="planes-chat-panel" *ngIf="chatAbierto" aria-label="Chat Mallqui Gym">
         <header class="planes-chat-header">
           <div>
@@ -228,13 +193,14 @@ export class PlanesPublicComponent implements OnInit {
   cargandoPlanes = true;
   errorPlanes = '';
   procesandoPlanId:number|null=null;
-  mostrarModalPago=false;
-  planSeleccionado:any=null;
-  debeReiniciarSesion=false;
   errorPago='';
   errorPagoPlanId=0;
   enlacePagoSeguro='';
   enlacePagoPlanId=0;
+  codigoCompraInvitado='';
+  idPagoCompraInvitado='';
+  avisoCompraInvitado='';
+  procesandoVinculacion=false;
 
   constructor(
     private api:GymApiService,
@@ -243,89 +209,126 @@ export class PlanesPublicComponent implements OnInit {
     private route:ActivatedRoute
   ){}
 
-  /** Muestra inmediatamente la selección del plan. El cobro es siempre en Mercado Pago. */
+  /** Elegir plan abre directamente Checkout Pro de Mercado Pago, sin modales. */
   elegirPlan(plan:any):void{
     if(this.procesandoPlanId!==null)return;
     const id=Number(plan?.id_membresia||0);
     if(!Number.isInteger(id)||id<=0)return;
-    this.planSeleccionado=plan;
     this.errorPagoPlanId=id;
     this.errorPago='';
-    this.debeReiniciarSesion=false;
-    this.mostrarModalPago=true;
-    if(this.auth.estaAutenticado() && this.auth.rol==='Cliente'){
-      this.iniciarMercadoPago(id);
-    }
-  }
 
-  cerrarModalPago():void{
-    if(this.procesandoPlanId!==null)return;
-    this.mostrarModalPago=false;
-  }
-
-  continuarPagoSeleccionado():void{
-    if(!this.planSeleccionado || this.procesandoPlanId!==null)return;
-    const id=Number(this.planSeleccionado.id_membresia);
-    if(!Number.isInteger(id)||id<=0)return;
-    if(!this.auth.estaAutenticado() || this.debeReiniciarSesion){
-      if(this.debeReiniciarSesion)this.auth.limpiarSesion();
-      void this.router.navigate(['/login'],{
-        queryParams:{plan:id,destino:'checkout-plan'}
-      });
+    if(this.auth.estaAutenticado() && this.auth.rol!=='Cliente'){
+      this.errorPago='Para adquirir una membresía debes entrar con una cuenta de socio.';
       return;
     }
-    if(this.auth.rol!=='Cliente'){
-      this.errorPago='Debes iniciar sesión con una cuenta de socio para pagar este plan.';
-      return;
-    }
-    this.iniciarMercadoPago(id);
-  }
-
-  private iniciarMercadoPago(id:number):void{
-    if(this.procesandoPlanId!==null)return;
-    this.errorPago='';
     if(this.enlacePagoSeguro && this.enlacePagoPlanId===id){
-      try{window.location.assign(this.enlacePagoSeguro);}
-      catch{this.errorPago='Abre el enlace oficial de Mercado Pago que aparece arriba.';}
+      window.location.assign(this.enlacePagoSeguro);
       return;
     }
     this.procesandoPlanId=id;
-    this.enlacePagoSeguro='';
-    this.enlacePagoPlanId=0;
-    this.api.checkoutMembresiaMercadoPago({id_membresia:id}).subscribe({
-      next:r=>{
+    const sesionSocio=this.auth.estaAutenticado() && this.auth.rol==='Cliente';
+    const solicitud=sesionSocio
+      ? this.api.checkoutMembresiaMercadoPago({id_membresia:id})
+      : this.api.checkoutPlanInvitado(id);
+    solicitud.subscribe({
+      next:(r:any)=>{
+        this.procesandoPlanId=null;
         const raw=String(r?.url_pago||'');
         let destino:URL|null=null;
         try{destino=new URL(raw);}catch{}
         const host=destino?.hostname.toLowerCase()||'';
-        const esOficial=destino?.protocol==='https:' &&
+        const oficial=destino?.protocol==='https:' &&
           (host==='mercadopago.com.pe'||host==='mercadopago.com'||
            host.endsWith('.mercadopago.com.pe')||host.endsWith('.mercadopago.com'));
-        this.procesandoPlanId=null;
-        if(!destino||!esOficial){
-          this.errorPago='No se obtuvo un enlace de Mercado Pago válido. No se realizó ningún cobro.';
+        if(!destino||!oficial){
+          this.errorPago='El proveedor no entregó un enlace oficial de Mercado Pago. No se realizó ningún cobro.';
           return;
+        }
+        if(!sesionSocio){
+          const codigo=String(r?.codigo||'');
+          const clave=String(r?.clave||'');
+          if(!/^[0-9a-f-]{36}$/i.test(codigo)||!/^[a-f0-9]{64}$/i.test(clave)){
+            this.errorPago='No se pudo guardar la referencia segura de tu pago. No se realizó ningún cobro.';
+            return;
+          }
+          try{
+            sessionStorage.setItem('mallqui_mp_invitado_'+codigo,clave);
+          }catch{
+            this.errorPago='El navegador bloquea el almacenamiento necesario para vincular tu membresía. No se realizó ningún cobro.';
+            return;
+          }
         }
         this.enlacePagoSeguro=destino.href;
         this.enlacePagoPlanId=id;
-        try{window.location.assign(destino.href);}
-        catch{this.errorPago='Abre el enlace oficial de Mercado Pago que aparece arriba.';}
+        // No abrir una ventana propia. Ir a la página real del proveedor.
+        window.location.assign(destino.href);
       },
-      error:e=>{
+      error:(e:any)=>{
         this.procesandoPlanId=null;
-        if(e?.status===401){
-          this.debeReiniciarSesion=true;
-          this.errorPago='Tu sesión venció. Inicia sesión otra vez para continuar con este mismo plan.';
-          return;
-        }
-        if(e?.status===403){
-          this.errorPago='Este usuario no tiene una cuenta de socio activa para contratar el plan.';
-          return;
-        }
         this.errorPago=e?.name==='TimeoutError'
-          ? 'La conexión demoró demasiado. Puedes intentar nuevamente sin confirmar ningún cobro.'
+          ? 'La conexión tardó demasiado. Intenta de nuevo.'
           : String(e?.error?.mensaje||e?.error?.message||
             'No se pudo abrir Mercado Pago. No se realizó ningún cobro.');
+      }
+    });
+  }
+
+  /** Retorno de Mercado Pago: NO representa un pago aprobado por sí solo. */
+  private procesarRetornoDeMercadoPago():void{
+    const codigo=String(this.route.snapshot.queryParamMap.get('compra')||'');
+    if(!/^[0-9a-f-]{36}$/i.test(codigo))return;
+    this.codigoCompraInvitado=codigo;
+    const id=String(this.route.snapshot.queryParamMap.get('payment_id')||
+      this.route.snapshot.queryParamMap.get('collection_id')||'');
+    this.idPagoCompraInvitado=/^\d{1,30}$/.test(id)?id:'';
+    const estado=String(this.route.snapshot.queryParamMap.get('estado')||'');
+    this.avisoCompraInvitado=estado==='fallido'
+      ? 'El pago no fue completado. No se activó ninguna membresía.'
+      : 'Estamos verificando tu pago. Inicia sesión con tu cuenta de socio para asociar la membresía después de la confirmación oficial.';
+    if(this.auth.estaAutenticado() && this.auth.rol==='Cliente'){
+      this.revisarEstadoPago();
+    }
+  }
+
+  revisarEstadoPago():void{
+    if(this.procesandoVinculacion||!this.codigoCompraInvitado)return;
+    if(!this.auth.estaAutenticado()){
+      void this.router.navigate(['/login'],{
+        queryParams:{
+          destino:'checkout-invitado',
+          compra:this.codigoCompraInvitado,
+          payment_id:this.idPagoCompraInvitado
+        }
+      });
+      return;
+    }
+    if(this.auth.rol!=='Cliente'){
+      this.avisoCompraInvitado='Inicia sesión como socio para vincular una compra de membresía.';
+      return;
+    }
+    let clave='';
+    try{clave=String(sessionStorage.getItem('mallqui_mp_invitado_'+this.codigoCompraInvitado)||'');}
+    catch{}
+    if(!/^[a-f0-9]{64}$/i.test(clave)){
+      this.avisoCompraInvitado='No se encontró la clave privada de esta compra en este navegador. Conserva el comprobante de Mercado Pago y solicita al gimnasio que identifique la operación.';
+      return;
+    }
+    this.procesandoVinculacion=true;
+    this.avisoCompraInvitado='Verificando el cobro directamente con Mercado Pago...';
+    this.api.reclamarPlanInvitado({
+      codigo:this.codigoCompraInvitado,clave,
+      ...(this.idPagoCompraInvitado?{payment_id:this.idPagoCompraInvitado}:{})
+    }).subscribe({
+      next:()=>{
+        this.procesandoVinculacion=false;
+        try{sessionStorage.removeItem('mallqui_mp_invitado_'+this.codigoCompraInvitado);}catch{}
+        void this.router.navigate(['/usuario'],{queryParams:{modulo:'pagos'}});
+      },
+      error:(e:any)=>{
+        this.procesandoVinculacion=false;
+        this.avisoCompraInvitado=e?.error?.codigo==='PAGO_PENDIENTE'
+          ? 'Mercado Pago todavía no confirmó el cobro. No se activó tu plan. Puedes verificar nuevamente cuando el pago sea aprobado.'
+          : String(e?.error?.mensaje||'No pudimos verificar este pago. Conserva tu comprobante oficial.');
       }
     });
   }
@@ -372,6 +375,7 @@ export class PlanesPublicComponent implements OnInit {
   ngOnInit():void {
     window.scrollTo({top:0,left:0,behavior:'auto'});
     this.cargarPlanes();
+    this.procesarRetornoDeMercadoPago();
   }
 
   /** Recuperar el plan exacto que escogió antes de iniciar sesión. */
