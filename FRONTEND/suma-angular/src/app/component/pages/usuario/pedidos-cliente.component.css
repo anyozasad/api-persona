@@ -667,3 +667,29 @@
     transform:none!important;
   }
 }
+
+/* Factura / boleta asociada a una venta real; el estado proviene del emisor. */
+.mg-orders-cpe-overlay{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:18px;background:rgba(6,8,11,.85);backdrop-filter:blur(8px)}
+.mg-orders-cpe-dialog{width:min(100%,760px);max-height:94vh;overflow:auto;background:#eee;color:#202124;border:1px solid #65666a;box-shadow:0 26px 70px #0009;border-radius:4px}
+.mg-orders-cpe-toolbar{padding:14px 22px;display:flex;align-items:center;justify-content:space-between;background:#23252a;color:#fff;letter-spacing:.08em}
+.mg-orders-cpe-toolbar button{background:transparent;color:#fff;border:0;font-size:26px;cursor:pointer}
+.mg-orders-cpe-paper{background:#fff;margin:20px;padding:25px 27px;font-size:13px}
+.mg-orders-cpe-head{border-bottom:2px solid #2c2c2c;padding-bottom:13px}
+.mg-orders-cpe-head small{letter-spacing:.08em;font-size:10px}
+.mg-orders-cpe-head h2{font-size:22px;margin:7px 0}
+.mg-orders-cpe-head h3{font-size:15px;margin:12px 0 3px}
+.mg-orders-cpe-head p{margin:4px 0}
+.mg-orders-cpe-meta{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:15px 0}
+.mg-orders-cpe-meta div{display:grid;gap:3px;overflow-wrap:anywhere}
+.mg-orders-cpe-meta small{color:#60636b;font-size:10px;letter-spacing:.05em}
+.mg-orders-cpe-items{border-collapse:collapse;width:100%}
+.mg-orders-cpe-items th,.mg-orders-cpe-items td{text-align:left;border-bottom:1px solid #ddd;padding:8px 4px;font-size:12px}
+.mg-orders-cpe-total{text-align:right;margin:18px 0}
+.mg-orders-cpe-total p{margin:4px 0;font-size:12px}
+.mg-orders-cpe-total strong{font-size:18px}
+.mg-orders-cpe-fiscal{border-top:1px dashed #999;padding-top:13px;font-size:11px}
+.mg-orders-cpe-qr-data{overflow-wrap:anywhere;color:#555;font-size:10px}
+.mg-orders-cpe-actions{padding:0 20px 20px;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.mg-orders-cpe-actions button,.mg-orders-cpe-actions a{font:inherit;text-decoration:none;background:#2b2c30;color:#fff;padding:11px 14px;border:0;border-radius:2px;cursor:pointer}
+.mg-orders-cpe-actions a{background:#4c4e53}
+@media(max-width:600px){.mg-orders-cpe-paper{margin:8px;padding:18px 14px}.mg-orders-cpe-meta{grid-template-columns:1fr}.mg-orders-cpe-dialog{max-height:98vh}}
