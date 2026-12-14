@@ -356,10 +356,11 @@ import {
         <section *ngIf="pedidoProducto" class="mallqui-order-overlay" role="presentation" (keydown.escape)="!pedidoProcesando && cerrarPedidoProducto()">
                 <div class="mallqui-order-dialog" role="dialog" aria-modal="true" aria-labelledby="mallqui-order-heading" tabindex="-1">
                   <div class="mallqui-order-heading">
-                    <div><span>PEDIDO DEL SOCIO</span><h3 id="mallqui-order-heading">{{pedidoConfirmado ? 'Pedido enviado' : 'Confirmar producto'}}</h3></div>
+                    <div><span>PEDIDO DEL SOCIO</span><h3 id="mallqui-order-heading">{{pedidoConfirmado ? 'Pedido enviado' : (pasoCompraProducto==='pago' ? 'Elegir cómo pagar' : 'Confirmar producto')}}</h3></div>
                     <button type="button" (click)="cerrarPedidoProducto()" [disabled]="pedidoProcesando" aria-label="Cerrar pedido">×</button>
                   </div>
                   <div *ngIf="!pedidoConfirmado; else pedidoEnviado" class="mallqui-order-details">
+                    <ng-container *ngIf="pasoCompraProducto==='detalle'; else pagoProductoPaso">
                     <div class="mallqui-order-product">
                       <div class="mg-order-detail-image-wrap">
                         <img class="mg-product-detail-photo" [src]="fotoCompletaProducto(pedidoProducto)" [alt]="pedidoProducto.nombre_producto" decoding="async" (error)="imagenProductoPresentacionError($event,pedidoProducto)">
@@ -383,8 +384,44 @@ import {
                     <p *ngIf="pedidoError" class="mallqui-order-error" role="alert">{{pedidoError}}</p>
                     <div class="mallqui-order-buttons">
                       <button type="button" class="mallqui-order-cancel" (click)="agregarAlCarrito()" [disabled]="pedidoProcesando">Añadir al carrito</button>
-                      <button type="button" class="mallqui-order-confirm" (click)="enviarPedidoProducto()" [disabled]="pedidoProcesando || pedidoCantidad<1 || pedidoCantidad>cantidadMaximaPedido || pedidoCantidad%1!==0">{{pedidoProcesando ? 'Enviando…' : 'Enviar pedido a recepción'}}</button>
+                      <button type="button" class="mallqui-order-confirm" (click)="avanzarPagoProducto()" [disabled]="pedidoProcesando || pedidoCantidad<1 || pedidoCantidad>cantidadMaximaPedido || pedidoCantidad%1!==0">Continuar al pago</button>
                     </div>
+                    </ng-container>
+                    <ng-template #pagoProductoPaso>
+                      <section class="mg-buy-payment" aria-label="Seleccionar cómo pagar el producto">
+                        <div class="mg-buy-payment-progress"><span>1. Producto confirmado</span><b>2. Forma de pago</b><span>3. Boleta electrónica</span></div>
+                        <div class="mg-buy-payment-summary">
+                          <small>ESTÁS COMPRANDO</small>
+                          <h4>{{pedidoProducto.nombre_producto}}</h4>
+                          <p>{{pedidoCantidad}} unidad(es) · S/ {{pedidoProducto.precio_venta | number:'1.2-2'}} por unidad</p>
+                          <strong>Total: S/ {{pedidoProducto.precio_venta * pedidoCantidad | number:'1.2-2'}}</strong>
+                        </div>
+                        <h4>¿Cómo deseas pagar?</h4>
+                        <p class="mg-buy-payment-lead">Selecciona el método que utilizarás. Recepción verificará el pago antes de entregar el producto.</p>
+                        <div class="mg-buy-payment-methods" role="radiogroup" aria-label="Método de pago">
+                          <label *ngFor="let opcion of opcionesPagoCompra" class="mg-buy-payment-option" [class.active]="metodoPagoProducto===opcion.valor">
+                            <input type="radio" name="metodo-pago-producto" [value]="opcion.valor" [(ngModel)]="metodoPagoProducto" [disabled]="pedidoProcesando">
+                            <span class="mg-buy-payment-method"><b>{{opcion.titulo}}</b><small>{{opcion.detalle}}</small></span>
+                          </label>
+                        </div>
+                        <label *ngIf="metodoPagoProducto==='Yape' || metodoPagoProducto==='Plin' || metodoPagoProducto==='Transferencia'" class="mg-buy-payment-ref">
+                          Referencia de operación (opcional, solo si ya pagaste)
+                          <input type="text" maxlength="80" [(ngModel)]="referenciaPagoProducto" [disabled]="pedidoProcesando"
+                            autocomplete="off" placeholder="Número de operación, si lo tienes">
+                        </label>
+                        <p class="mg-buy-payment-warning" role="note">
+                          Esta pantalla <b>no cobra automáticamente</b>. Para Yape, Plin o transferencia usa únicamente los datos oficiales que te proporcione el gimnasio.
+                          No ingreses datos de tarjeta. La boleta electrónica aparecerá en <b>Mis pedidos → Compras realizadas</b> después del cobro y la emisión real del comprobante.
+                        </p>
+                        <p *ngIf="pedidoError" class="mallqui-order-error" role="alert">{{pedidoError}}</p>
+                        <div class="mallqui-order-buttons mg-buy-payment-actions">
+                          <button type="button" class="mallqui-order-cancel" (click)="volverDetalleProducto()" [disabled]="pedidoProcesando">← Volver al producto</button>
+                          <button type="button" class="mallqui-order-confirm" (click)="enviarPedidoProducto()" [disabled]="pedidoProcesando">
+                            {{pedidoProcesando ? 'Registrando…' : 'Confirmar pedido y método de pago'}}
+                          </button>
+                        </div>
+                      </section>
+                    </ng-template>
                   </div>
                   <ng-template #pedidoEnviado>
                     <div class="mallqui-order-success" role="status">
@@ -393,6 +430,8 @@ import {
                          <div><small>NÚMERO DE PEDIDO</small><b>#{{pedidoConfirmado?.id_pedido || 'Por asignar'}}</b></div>
                          <div><small>PRODUCTO</small><b>{{pedidoConfirmado?.producto?.nombre_producto || pedidoProducto.nombre_producto}}</b></div>
                          <div><small>CANTIDAD</small><b>{{pedidoConfirmado?.cantidad || pedidoCantidad}} unidad(es)</b></div>
+                         <div><small>FORMA DE PAGO</small><b>{{pedidoConfirmado?.metodo_pago || metodoPagoProducto}}</b></div>
+                         <div><small>ESTADO</small><b>Pendiente de confirmación</b></div>
                        </div>
                       <p>Tu solicitud fue recibida. Recepción confirmará el cobro y la entrega. Cuando la venta esté registrada y se emita su boleta electrónica, podrás consultarla en Mis pedidos → Compras realizadas.</p>
                       <div class="mallqui-order-buttons">
@@ -409,10 +448,11 @@ import {
           <div class="mallqui-order-dialog mg-cart-dialog" role="dialog" aria-modal="true"
             aria-labelledby="mg-cart-title" tabindex="-1">
             <header class="mallqui-order-heading">
-              <div><span>PRODUCTOS · MALLQUI GYM</span><h3 id="mg-cart-title">{{carritoConfirmado ? 'Solicitud registrada' : 'Mi carrito'}}</h3></div>
+              <div><span>PRODUCTOS · MALLQUI GYM</span><h3 id="mg-cart-title">{{carritoConfirmado ? 'Solicitud registrada' : (pasoCarritoProducto==='pago' ? 'Forma de pago del carrito' : 'Mi carrito')}}</h3></div>
               <button type="button" [disabled]="carritoProcesando" (click)="cerrarCarritoProductos()" aria-label="Cerrar carrito">×</button>
             </header>
             <ng-container *ngIf="!carritoConfirmado; else carritoEnviado">
+              <ng-container *ngIf="pasoCarritoProducto==='resumen'; else pagoCarritoPaso">
               <p class="mg-cart-description">Revisa las cantidades y el importe referencial. Los productos se pagan y retiran en recepción después de su confirmación.</p>
               <div class="mg-cart-items" *ngIf="carritoProductos.length; else carritoVacio">
                 <article *ngFor="let item of carritoProductos">
@@ -450,10 +490,40 @@ import {
                 <button type="button" class="mallqui-order-cancel" [disabled]="carritoProcesando"
                   (click)="cerrarCarritoProductos()">Seguir viendo productos</button>
                 <button type="button" class="mallqui-order-confirm" [disabled]="carritoProcesando || !carritoProductos.length"
-                  (click)="enviarCarritoProductos()">
-                  {{carritoProcesando ? 'Registrando…' : 'Enviar carrito a recepción'}}
+                  (click)="avanzarPagoCarrito()">
+                  Continuar al pago
                 </button>
               </div>
+              </ng-container>
+              <ng-template #pagoCarritoPaso>
+                <section class="mg-buy-payment mg-cart-checkout" aria-label="Elegir forma de pago de carrito">
+                  <div class="mg-buy-payment-progress"><span>1. Carrito</span><b>2. Forma de pago</b><span>3. Boleta electrónica</span></div>
+                  <div class="mg-buy-payment-summary">
+                    <small>RESUMEN DE LA COMPRA</small>
+                    <h4>{{carritoCantidadTotal}} producto(s)</h4>
+                    <strong>Total: S/ {{carritoTotalReferencial | number:'1.2-2'}}</strong>
+                  </div>
+                  <h4>¿Cómo deseas pagar?</h4>
+                  <div class="mg-buy-payment-methods" role="radiogroup" aria-label="Método de pago del carrito">
+                    <label *ngFor="let opcion of opcionesPagoCompra" class="mg-buy-payment-option" [class.active]="metodoPagoCarrito===opcion.valor">
+                      <input type="radio" name="metodo-pago-carrito" [value]="opcion.valor" [(ngModel)]="metodoPagoCarrito" [disabled]="carritoProcesando">
+                      <span class="mg-buy-payment-method"><b>{{opcion.titulo}}</b><small>{{opcion.detalle}}</small></span>
+                    </label>
+                  </div>
+                  <label *ngIf="metodoPagoCarrito==='Yape' || metodoPagoCarrito==='Plin' || metodoPagoCarrito==='Transferencia'" class="mg-buy-payment-ref">
+                    Referencia de operación (opcional, solo si ya pagaste)
+                    <input type="text" maxlength="80" autocomplete="off" [(ngModel)]="referenciaPagoCarrito" [disabled]="carritoProcesando" placeholder="Número de operación, si lo tienes">
+                  </label>
+                  <p class="mg-buy-payment-warning">Esta pantalla no cobra automáticamente. Recepción verificará el pago. La boleta electrónica se consulta después en <b>Mis pedidos → Compras realizadas</b>, cuando se haya emitido ante SUNAT.</p>
+                  <p *ngIf="carritoError" class="mallqui-order-error" role="alert">{{carritoError}}</p>
+                  <div class="mallqui-order-buttons mg-buy-payment-actions">
+                    <button type="button" class="mallqui-order-cancel" [disabled]="carritoProcesando" (click)="volverResumenCarrito()">← Volver al carrito</button>
+                    <button type="button" class="mallqui-order-confirm" [disabled]="carritoProcesando" (click)="enviarCarritoProductos()">
+                      {{carritoProcesando ? 'Registrando…' : 'Confirmar carrito y método de pago'}}
+                    </button>
+                  </div>
+                </section>
+              </ng-template>
             </ng-container>
             <ng-template #carritoEnviado>
               <div class="mallqui-order-success" role="status">
@@ -463,6 +533,8 @@ import {
                   <div><small>N.º DE SOLICITUD</small><b>#{{carritoConfirmado?.id_pedido}}</b></div>
                   <div><small>ARTÍCULOS</small><b>{{carritoConfirmado?.cantidad}}</b></div>
                   <div><small>TOTAL REFERENCIAL</small><b>S/ {{carritoConfirmado?.total_referencial | number:'1.2-2'}}</b></div>
+                  <div><small>FORMA DE PAGO</small><b>{{carritoConfirmado?.metodo_pago || metodoPagoCarrito}}</b></div>
+                  <div><small>ESTADO</small><b>Pendiente de confirmación</b></div>
                 </div>
                 <p>Recepción revisará tu pedido. Todavía no se ha cobrado ni descontado stock. La boleta electrónica del Perú estará disponible en Mis pedidos → Compras realizadas después del cobro y su emisión tributaria.</p>
                 <div class="mallqui-order-buttons">
