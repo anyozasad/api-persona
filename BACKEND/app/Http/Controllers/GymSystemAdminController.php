@@ -698,7 +698,21 @@ class GymSystemAdminController extends Controller
             abort_if(!$this->db->table('socios')->where('id',$d['id_cliente'])->exists(),422,'El socio seleccionado no existe.');
         }
 
-        return $this->db->transaction(function()use($d,$c){
+        // En la interfaz Admin el selector usa socios.id. Vincular también
+        // el cliente autenticado por DNI para que vea la compra y su CPE.
+        $clientePortalId = null;
+        if (!empty($d['id_cliente']) && $this->schema->hasTable('clientes')
+            && $this->schema->hasColumn('ventas', 'id_cliente')
+            && $this->schema->hasColumn('socios', 'dni')) {
+            $dniSocio = trim((string) $this->db->table('socios')
+                ->where('id', (int) $d['id_cliente'])->value('dni'));
+            if ($dniSocio !== '') {
+                $clientePortalId = $this->db->table('clientes')
+                    ->where('dni', $dniSocio)->value('id_cliente');
+            }
+        }
+
+        return $this->db->transaction(function()use($d,$c,$clientePortalId){
             $total=0;$detalle=[];
             foreach($d['items'] as $item){
                 $p=$this->db->table('productos')->where('id',$item['id_producto'])->lockForUpdate()->first();
@@ -716,7 +730,7 @@ class GymSystemAdminController extends Controller
             $igv=round($total-$subtotal,2);
 
             $fechaVenta=now();
-            $id=$this->db->table('ventas')->insertGetId([
+            $datosNuevaVenta=[
                 'caja_id'=>$c->id,
                 'socio_id'=>!empty($d['id_cliente'])?(int)$d['id_cliente']:null,
                 'subtotal'=>$subtotal,
@@ -730,7 +744,11 @@ class GymSystemAdminController extends Controller
                 'numero_comprobante'=>null,
                 'numero_operacion'=>$d['metodo_pago']==='Efectivo'?null:($d['numero_operacion']??null),
                 'estado'=>'Registrado'
-            ]);
+            ];
+            if ($this->schema->hasColumn('ventas', 'id_cliente')) {
+                $datosNuevaVenta['id_cliente'] = $clientePortalId;
+            }
+            $id=$this->db->table('ventas')->insertGetId($datosNuevaVenta);
 
             // El número nace del ID real de la venta: no se repite y no depende del usuario.
             $numero=str_pad((string)$id,6,'0',STR_PAD_LEFT);
