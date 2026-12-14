@@ -93,9 +93,16 @@ class ComprobanteProductoController extends Controller
         abort_unless($cliente && mb_strtolower((string) $cliente->estado) === 'activo', 403,
             'No existe un cliente activo asociado a esta cuenta.');
         $venta = Venta::with('detalles.producto')
-            ->where('id_venta', $idVenta)
-            ->where('id_cliente', $cliente->id_cliente)
-            ->firstOrFail();
+            ->where('id_venta', $idVenta)->firstOrFail();
+        $socioId = Schema::hasTable('socios') && Schema::hasColumn('ventas', 'socio_id')
+            && $cliente->dni
+            ? DB::table('socios')->where('dni', trim((string) $cliente->dni))->value('id')
+            : null;
+        $ventaDeCliente = Schema::hasColumn('ventas', 'id_cliente')
+            && (int) $venta->getAttribute('id_cliente') === (int) $cliente->id_cliente;
+        $ventaDeSocio = $socioId && (int) $venta->getAttribute('socio_id') === (int) $socioId;
+        // Nunca mostrar comprobantes de otros clientes aunque conozcan su ID.
+        abort_unless($ventaDeCliente || $ventaDeSocio, 404, 'Compra no encontrada.');
         if (mb_strtolower((string) ($venta->estado ?? '')) === 'anulado') {
             return response()->json(['disponible' => false, 'mensaje' => 'Esta venta está anulada.'], 409);
         }
@@ -116,6 +123,20 @@ class ComprobanteProductoController extends Controller
             'precio_unitario' => (float) $d->precio_unitario,
             'subtotal' => (float) $d->subtotal,
         ])->values();
+        // Detalles del módulo administrativo antiguo (detalle_ventas).
+        if ($detalles->isEmpty() && Schema::hasTable('detalle_ventas')) {
+            $idLegacy = (int) ($venta->getAttribute('id') ?: $venta->id_venta);
+            $detalles = DB::table('detalle_ventas as d')
+                ->leftJoin('productos as p', 'p.id', '=', 'd.producto_id')
+                ->where('d.venta_id', $idLegacy)
+                ->select('d.cantidad', 'd.precio_unitario', 'd.subtotal', 'p.nombre')
+                ->get()->map(fn ($d) => [
+                    'nombre' => (string) ($d->nombre ?: 'Producto'),
+                    'cantidad' => (int) $d->cantidad,
+                    'precio_unitario' => (float) $d->precio_unitario,
+                    'subtotal' => (float) $d->subtotal,
+                ])->values();
+        }
 
         return response()->json([
             'disponible' => true,
