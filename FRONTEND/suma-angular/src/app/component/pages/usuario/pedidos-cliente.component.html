@@ -67,6 +67,7 @@
       </ng-container>
 
       <ng-container *ngIf="vista==='compras'">
+        <p *ngIf="avisoComprobante" class="mg-orders-message" role="status">{{avisoComprobante}}</p>
         <article class="mg-orders-card mg-orders-sale" *ngFor="let compra of compras">
           <div class="mg-orders-card-icon" aria-hidden="true">✓</div>
           <div class="mg-orders-card-body">
@@ -78,6 +79,10 @@
             <p *ngFor="let item of compra.detalles">{{item.producto?.nombre_producto || 'Producto'}} · {{item.cantidad}} × S/ {{item.precio_unitario | number:'1.2-2'}}</p>
             <p class="mg-orders-total"><span>Total registrado</span> <strong>S/ {{compra.total | number:'1.2-2'}}</strong></p>
           </div>
+          <button type="button" class="mg-orders-card-action" (click)="verComprobante(compra)"
+                  [disabled]="consultandoComprobanteId>0">
+            {{consultandoComprobanteId===compra.id_venta ? 'Consultando…' : 'Ver factura electrónica'}} <span aria-hidden="true">→</span>
+          </button>
         </article>
         <div *ngIf="!compras.length" class="mg-orders-empty">
           <span aria-hidden="true">◷</span>
@@ -92,5 +97,58 @@
       <span aria-hidden="true">i</span>
       Solicitar un producto no realiza un pago ni descuenta stock automáticamente. La compra se confirma en recepción.
     </footer>
+  </div>
+
+  <div *ngIf="comprobanteSeleccionado as c" class="mg-orders-cpe-overlay" role="presentation"
+       (keydown.escape)="cerrarComprobante()">
+    <section class="mg-orders-cpe-dialog" role="dialog" aria-modal="true"
+             aria-labelledby="mg-orders-cpe-heading" tabindex="-1">
+      <header class="mg-orders-cpe-toolbar">
+        <strong>COMPROBANTE DE LA COMPRA</strong>
+        <button type="button" (click)="cerrarComprobante()" aria-label="Cerrar factura">×</button>
+      </header>
+      <div id="mg-orders-cpe-document" class="mg-orders-cpe-paper">
+        <div class="mg-orders-cpe-head">
+          <small>REPRESENTACIÓN IMPRESA DEL COMPROBANTE ELECTRÓNICO</small>
+          <h2 id="mg-orders-cpe-heading">{{c.tipo_comprobante}}</h2>
+          <b>{{c.numero}}</b>
+          <h3>{{c.razon_social}}</h3>
+          <p>RUC: {{c.ruc}} · {{c.direccion}}</p>
+        </div>
+        <div class="mg-orders-cpe-meta">
+          <div><small>CLIENTE</small><strong>{{c.cliente}}</strong></div>
+          <div><small>{{c.tipo_documento==='01' ? 'RUC DEL COMPRADOR' : 'DOCUMENTO DEL COMPRADOR'}}</small><strong>{{c.numero_documento_cliente}}</strong></div>
+          <div><small>FECHA DE EMISIÓN</small><strong>{{c.fecha_emision | date:'dd/MM/yyyy HH:mm'}}</strong></div>
+          <div><small>ESTADO DEL EMISOR</small><strong>{{c.estado_emisor}}</strong></div>
+        </div>
+        <table class="mg-orders-cpe-items">
+          <thead><tr><th>Producto</th><th>Cant.</th><th>Precio</th><th>Importe</th></tr></thead>
+          <tbody>
+            <tr *ngFor="let item of c.items">
+              <td>{{item.nombre}}</td>
+              <td>{{item.cantidad}}</td>
+              <td>S/ {{item.precio_unitario | number:'1.2-2'}}</td>
+              <td>S/ {{item.subtotal | number:'1.2-2'}}</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="mg-orders-cpe-total">
+          <p>Gravadas: S/ {{c.subtotal || 0 | number:'1.2-2'}}</p>
+          <p>IGV: S/ {{c.igv || 0 | number:'1.2-2'}}</p>
+          <strong>TOTAL: S/ {{c.total | number:'1.2-2'}}</strong>
+        </div>
+        <div class="mg-orders-cpe-fiscal">
+          <small>CDR: {{c.cdr_codigo}} · Resumen: {{c.valor_resumen}}</small>
+          <p class="mg-orders-cpe-qr-data">Datos QR proporcionados por el emisor: {{c.qr_texto}}</p>
+          <p>La validez del comprobante se consulta en SUNAT usando RUC, serie, número, fecha e importe.</p>
+        </div>
+      </div>
+      <footer class="mg-orders-cpe-actions">
+        <a href="https://ww3.sunat.gob.pe/ol-ti-itconsvalicpe/ConsValiCpe.htm"
+           target="_blank" rel="noopener noreferrer">Consultar validez en SUNAT</a>
+        <button type="button" (click)="imprimirComprobante()">Imprimir / guardar PDF</button>
+        <button type="button" (click)="cerrarComprobante()">Cerrar</button>
+      </footer>
+    </section>
   </div>
 </section>
