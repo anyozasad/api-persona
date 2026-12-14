@@ -2496,6 +2496,19 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   carritoConfirmado:any=null;
   pedidoProducto:any=null;
   pedidoCantidad=1;
+  pasoCompraProducto:'detalle'|'pago'='detalle';
+  metodoPagoProducto:'Efectivo'|'Yape'|'Plin'|'Transferencia'|'Tarjeta'='Efectivo';
+  referenciaPagoProducto='';
+  pasoCarritoProducto:'resumen'|'pago'='resumen';
+  metodoPagoCarrito:'Efectivo'|'Yape'|'Plin'|'Transferencia'|'Tarjeta'='Efectivo';
+  referenciaPagoCarrito='';
+  readonly opcionesPagoCompra=[
+    {valor:'Efectivo',titulo:'Efectivo en recepción',detalle:'Paga al recoger tu compra.'},
+    {valor:'Yape',titulo:'Yape',detalle:'Recepción te indicará el QR o número oficial.'},
+    {valor:'Plin',titulo:'Plin',detalle:'Recepción te indicará los datos oficiales.'},
+    {valor:'Transferencia',titulo:'Transferencia bancaria',detalle:'Solicita la cuenta oficial a recepción.'},
+    {valor:'Tarjeta',titulo:'Tarjeta en recepción',detalle:'Pago con POS, sin ingresar datos de tarjeta aquí.'}
+  ];
   pedidoProcesando=false;
   pedidoError='';
   pedidoConfirmado:any=null;
@@ -3815,6 +3828,9 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     }
     this.pedidoProducto={...p};
     this.pedidoCantidad=1;
+    this.pasoCompraProducto='detalle';
+    this.metodoPagoProducto='Efectivo';
+    this.referenciaPagoProducto='';
     this.pedidoConfirmado=null;
     this.pedidoError='';
   }
@@ -3824,6 +3840,9 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     this.pedidoConfirmado=null;
     this.pedidoError='';
     this.pedidoCantidad=1;
+    this.pasoCompraProducto='detalle';
+    this.metodoPagoProducto='Efectivo';
+    this.referenciaPagoProducto='';
   }
   get carritoCantidadTotal():number{
     return this.carritoProductos.reduce((sum,item)=>sum+item.cantidad,0);
@@ -3871,6 +3890,9 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     this.carritoAbierto=true;
     this.carritoError='';
     this.carritoConfirmado=null;
+    this.pasoCarritoProducto='resumen';
+    this.metodoPagoCarrito='Efectivo';
+    this.referenciaPagoCarrito='';
     setTimeout(()=>{
       if(this.carritoAbierto)document.querySelector<HTMLElement>('.mg-cart-dialog')?.focus();
     },0);
@@ -3880,13 +3902,45 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     this.carritoAbierto=false;
     this.carritoError='';
     this.carritoConfirmado=null;
+    this.pasoCarritoProducto='resumen';
+    this.metodoPagoCarrito='Efectivo';
+    this.referenciaPagoCarrito='';
   }
-  enviarCarritoProductos():void{
+  avanzarPagoProducto():void {
+    if(!this.pedidoProducto || this.pedidoProcesando)return;
+    const cantidad=Number(this.pedidoCantidad);
+    if(!Number.isInteger(cantidad)||cantidad<1||cantidad>this.cantidadMaximaPedido){
+      this.pedidoError='Elige una cantidad válida dentro del stock disponible.';
+      return;
+    }
+    this.pedidoError='';
+    this.pasoCompraProducto='pago';
+  }
+
+  volverDetalleProducto():void {
+    if(this.pedidoProcesando)return;
+    this.pedidoError='';
+    this.pasoCompraProducto='detalle';
+  }
+
+  avanzarPagoCarrito():void {
     if(this.carritoProcesando || !this.carritoProductos.length)return;
+    this.carritoError='';
+    this.pasoCarritoProducto='pago';
+  }
+
+  volverResumenCarrito():void {
+    if(this.carritoProcesando)return;
+    this.carritoError='';
+    this.pasoCarritoProducto='resumen';
+  }
+
+  enviarCarritoProductos():void{
+    if(this.carritoProcesando || !this.carritoProductos.length || this.pasoCarritoProducto!=='pago')return;
     const items=this.carritoProductos.map(x=>({id_producto:x.id_producto,cantidad:x.cantidad}));
     this.carritoProcesando=true;
     this.carritoError='';
-    this.api.solicitarCarritoCliente(items).subscribe({
+    this.api.solicitarCarritoCliente(items,this.metodoPagoCarrito,this.referenciaPagoCarrito.trim() || undefined).subscribe({
       next:pedido=>{
         this.carritoProcesando=false;
         this.carritoConfirmado=pedido;
@@ -3901,14 +3955,14 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   }
 
   enviarPedidoProducto():void {
-    if(this.pedidoProcesando||!this.pedidoProducto)return;
+    if(this.pedidoProcesando||!this.pedidoProducto||this.pasoCompraProducto!=='pago')return;
     const cantidad=Number(this.pedidoCantidad);
     if(!Number.isInteger(cantidad)||cantidad<1||cantidad>this.cantidadMaximaPedido){
       this.pedidoError='Elige entre 1 y '+this.cantidadMaximaPedido+' unidades disponibles.';return;
     }
     this.pedidoProcesando=true;
     this.pedidoError='';
-    this.api.solicitarProductoCliente(Number(this.pedidoProducto.id_producto),cantidad).subscribe({
+    this.api.solicitarProductoCliente(Number(this.pedidoProducto.id_producto),cantidad,this.metodoPagoProducto,this.referenciaPagoProducto.trim() || undefined).subscribe({
       next:(pedido:any)=>{
         this.pedidoProcesando=false;
         this.pedidoConfirmado=pedido;
