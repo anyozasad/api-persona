@@ -85,7 +85,13 @@ class ComprobanteProductoController extends Controller
     public function verMia(Request $request, string $idVenta)
     {
         $usuario = $request->user();
-        $cliente = Cliente::query()->where('id_usuario', $usuario->id_usuario)->firstOrFail();
+        $cliente = $usuario?->id_cliente
+            ? Cliente::find($usuario->id_cliente) : null;
+        if (!$cliente && $usuario?->dni) {
+            $cliente = Cliente::where('dni', trim((string) $usuario->dni))->first();
+        }
+        abort_unless($cliente && mb_strtolower((string) $cliente->estado) === 'activo', 403,
+            'No existe un cliente activo asociado a esta cuenta.');
         $venta = Venta::with('detalles.producto')
             ->where('id_venta', $idVenta)
             ->where('id_cliente', $cliente->id_cliente)
