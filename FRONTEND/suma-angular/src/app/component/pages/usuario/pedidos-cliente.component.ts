@@ -18,6 +18,9 @@ export class PedidosClienteComponent implements OnInit {
   solicitudes: any[] = [];
   compras: any[] = [];
   avisoCompras = '';
+  avisoComprobante = '';
+  comprobanteSeleccionado: any = null;
+  consultandoComprobanteId = 0;
   cargando = true;
   error = '';
 
@@ -48,6 +51,57 @@ export class PedidosClienteComponent implements OnInit {
         this.cargando = false;
       }
     });
+  }
+
+  verComprobante(compra: any): void {
+    const id = Number(compra?.id_venta || 0);
+    if (!Number.isInteger(id) || id <= 0 || this.consultandoComprobanteId) return;
+    this.comprobanteSeleccionado = null;
+    this.avisoComprobante = '';
+    this.consultandoComprobanteId = id;
+    this.api.comprobanteCompraCliente(id).subscribe({
+      next: (respuesta: any) => {
+        this.consultandoComprobanteId = 0;
+        if (respuesta?.disponible === true) {
+          this.comprobanteSeleccionado = respuesta;
+        } else {
+          this.avisoComprobante = respuesta?.mensaje || 'El comprobante aún no está disponible para esta compra.';
+        }
+      },
+      error: () => {
+        this.consultandoComprobanteId = 0;
+        this.avisoComprobante = 'No fue posible consultar el comprobante de esta compra. Vuelve a intentarlo.';
+      }
+    });
+  }
+
+  cerrarComprobante(): void {
+    this.comprobanteSeleccionado = null;
+  }
+
+  imprimirComprobante(): void {
+    if (!this.comprobanteSeleccionado?.disponible) return;
+    const elemento = document.getElementById('mg-orders-cpe-document');
+    if (!elemento) return;
+    const ventana = window.open('', '_blank');
+    if (!ventana) {
+      this.avisoComprobante = 'El navegador bloqueó la ventana de impresión.';
+      return;
+    }
+    ventana.document.open();
+    ventana.document.write('<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Comprobante electrónico · Mallqui Gym</title><style>'+
+      '@page{size:A4;margin:14mm}body{font:14px Arial,sans-serif;color:#111;background:#fff}'+
+      '.mg-orders-cpe-paper{max-width:720px;margin:0 auto;padding:20px}'+
+      '.mg-orders-cpe-head{border-bottom:2px solid #333;padding-bottom:12px}'+
+      '.mg-orders-cpe-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}'+
+      '.mg-orders-cpe-items{width:100%;border-collapse:collapse}'+
+      '.mg-orders-cpe-items th,.mg-orders-cpe-items td{border-bottom:1px solid #bbb;text-align:left;padding:7px}'+
+      '.mg-orders-cpe-total{text-align:right;font-size:19px;margin:16px 0}'+
+      '.mg-orders-cpe-qr-data{overflow-wrap:anywhere;font-size:9px}'+
+      '</style></head><body>'+elemento.outerHTML+'</body></html>');
+    ventana.document.close();
+    ventana.focus();
+    ventana.print();
   }
 
   estadoVisible(valor: unknown): string {
