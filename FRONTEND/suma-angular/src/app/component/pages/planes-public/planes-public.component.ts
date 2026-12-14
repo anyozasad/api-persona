@@ -1,7 +1,8 @@
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Component, OnInit } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
+import { AuthService } from '../../../auth.service';
 import { GymApiService } from '../../../core/services/gym-api.service';
 
 @Component({
@@ -60,8 +61,18 @@ import { GymApiService } from '../../../core/services/gym-api.service';
                   <li *ngFor="let item of p.items">✓ {{item}}</li>
                 </ul>
 
-                <a routerLink="/checkout" [queryParams]="{plan:p.id_membresia || p.nombre}">
-                  Elegir plan
+                <button type="button" class="plan-select-action"
+                        [disabled]="procesandoPlanId!==null"
+                        (click)="elegirPlan(p)"
+                        [attr.aria-label]="'Elegir '+p.nombre+' para pagar con Mercado Pago'">
+                  {{procesandoPlanId===p.id_membresia ? 'Abriendo Mercado Pago...' : 'Elegir plan'}}
+                </button>
+                <p *ngIf="errorPago && errorPagoPlanId===p.id_membresia"
+                   class="plan-payment-error" role="alert">{{errorPago}}</p>
+                <a *ngIf="enlacePagoSeguro && enlacePagoPlanId===p.id_membresia"
+                   class="plan-payment-fallback"
+                   [href]="enlacePagoSeguro" rel="noopener noreferrer">
+                  Continuar al pago oficial de Mercado Pago →
                 </a>
               </article>
             </div>
@@ -170,8 +181,67 @@ export class PlanesPublicComponent implements OnInit {
   planes:any[] = [];
   cargandoPlanes = true;
   errorPlanes = '';
+  procesandoPlanId:number|null=null;
+  errorPago = '';
+  errorPagoPlanId = 0;
+  enlacePagoSeguro = '';
+  enlacePagoPlanId = 0;
 
-  constructor(private api:GymApiService){}
+  constructor(private api:GymApiService, private auth:AuthService, private router:Router){}
+
+  /** Un mismo checkout real para los planes de 1, 2 y 3 meses. */
+  elegirPlan(plan:any):void {
+    if(this.procesandoPlanId!==null)return;
+    const id=Number(plan?.id_membresia||0);
+    if(!Number.isInteger(id)||id<=0)return;
+    this.errorPago='';
+    this.errorPagoPlanId=id;
+
+    // Mercado Pago necesita asociar cada compra a un socio real.
+    // Después del login se conserva el ID del plan y se abre el checkout.
+    if(!this.auth.estaAutenticado()){
+      void this.router.navigate(['/login'],{queryParams:{plan:id,destino:'pagos'}});
+      return;
+    }
+    if(this.auth.rol!=='Cliente'){
+      this.errorPago='Para comprar una membresía debes ingresar con una cuenta de socio.';
+      return;
+    }
+    if(this.enlacePagoSeguro && this.enlacePagoPlanId===id){
+      try{window.location.assign(this.enlacePagoSeguro);}
+      catch{this.errorPago='Puedes abrir el pago seguro desde el enlace que aparece aquí.';}
+      return;
+    }
+    this.procesandoPlanId=id;
+    this.enlacePagoSeguro='';
+    this.enlacePagoPlanId=0;
+    this.api.checkoutMembresiaMercadoPago({id_membresia:id}).subscribe({
+      next:r=>{
+        const raw=String(r?.url_pago||'');
+        let destino:URL|null=null;
+        try{destino=new URL(raw);}catch{}
+        const host=destino?.hostname.toLowerCase()||'';
+        const esOficial=destino?.protocol==='https:' &&
+          (host==='mercadopago.com.pe'||host==='mercadopago.com'||
+           host.endsWith('.mercadopago.com.pe')||host.endsWith('.mercadopago.com'));
+        this.procesandoPlanId=null;
+        if(!esOficial || !destino){
+          this.errorPago='No se obtuvo un enlace oficial de Mercado Pago. No se realizó ningún cobro.';
+          return;
+        }
+        this.enlacePagoSeguro=destino.href;
+        this.enlacePagoPlanId=id;
+        // Misma pestaña: evita el bloqueo de ventanas emergentes del navegador.
+        try{window.location.assign(destino.href);}
+        catch{this.errorPago='Abre el enlace oficial que aparece debajo para completar el pago.';}
+      },
+      error:e=>{
+        this.procesandoPlanId=null;
+        this.errorPago=String(e?.error?.mensaje||e?.error?.message||
+          'No se pudo abrir Mercado Pago. No se realizó ningún cobro.');
+      }
+    });
+  }
 
   irAContacto(event: Event): void {
     event.preventDefault();
