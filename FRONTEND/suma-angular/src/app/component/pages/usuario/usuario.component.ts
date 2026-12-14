@@ -358,7 +358,6 @@ import {
                     <button type="button" (click)="cerrarPedidoProducto()" [disabled]="pedidoProcesando" aria-label="Cerrar pedido">×</button>
                   </div>
                   <div *ngIf="!pedidoConfirmado; else pedidoEnviado" class="mallqui-order-details">
-                    <ng-container *ngIf="pasoCompraProducto==='detalle'; else pagoProductoPaso">
                     <div class="mallqui-order-product">
                       <div class="mg-order-detail-image-wrap">
                         <img class="mg-product-detail-photo" [src]="fotoCompletaProducto(pedidoProducto)" [alt]="pedidoProducto.nombre_producto" decoding="async" (error)="imagenProductoPresentacionError($event,pedidoProducto)">
@@ -384,38 +383,6 @@ import {
                       <button type="button" class="mallqui-order-cancel" (click)="agregarAlCarrito()" [disabled]="pedidoProcesando">Añadir al carrito</button>
                       <button type="button" class="mallqui-order-confirm" (click)="avanzarPagoProducto()" [disabled]="pedidoProcesando || pedidoCantidad<1 || pedidoCantidad>cantidadMaximaPedido || pedidoCantidad%1!==0">{{pedidoProcesando ? 'Conectando...' : 'Pagar ahora'}}</button>
                     </div>
-                    </ng-container>
-                    <ng-template #pagoProductoPaso>
-                      <section class="mg-buy-payment" aria-label="Seleccionar cómo pagar el producto">
-                        <div class="mg-buy-payment-progress"><span>1. Producto confirmado</span><b>2. Forma de pago</b><span>3. Boleta electrónica</span></div>
-                        <div class="mg-buy-payment-summary">
-                          <small>ESTÁS COMPRANDO</small>
-                          <h4>{{pedidoProducto.nombre_producto}}</h4>
-                          <p>{{pedidoCantidad}} unidad(es) · S/ {{pedidoProducto.precio_venta | number:'1.2-2'}} por unidad</p>
-                          <strong>Total: S/ {{pedidoProducto.precio_venta * pedidoCantidad | number:'1.2-2'}}</strong>
-                        </div>
-                        <h4>¿Cómo deseas pagar?</h4>
-                        <p class="mg-buy-payment-lead">Selecciona el método que utilizarás. Recepción verificará el pago antes de entregar el producto.</p>
-                        <div class="mg-buy-payment-methods" role="radiogroup" aria-label="Método de pago">
-                          <label *ngFor="let opcion of opcionesPagoCompra" class="mg-buy-payment-option" [class.active]="metodoPagoProducto===opcion.valor">
-                            <input type="radio" name="metodo-pago-producto" [value]="opcion.valor" [(ngModel)]="metodoPagoProducto" [disabled]="pedidoProcesando">
-                            <span class="mg-buy-payment-method"><b>{{opcion.titulo}}</b><small>{{opcion.detalle}}</small></span>
-                          </label>
-                        </div>
-                        <label *ngIf="metodoPagoProducto==='Yape' || metodoPagoProducto==='Plin' || metodoPagoProducto==='Transferencia'" class="mg-buy-payment-ref">
-                          Referencia de operación (opcional, solo si ya pagaste)
-                          <input type="text" maxlength="80" [(ngModel)]="referenciaPagoProducto" [disabled]="pedidoProcesando"
-                            autocomplete="off" placeholder="Número de operación, si lo tienes">
-                        </label>
-                        <p *ngIf="pedidoError" class="mallqui-order-error" role="alert">{{pedidoError}}</p>
-                        <div class="mallqui-order-buttons mg-buy-payment-actions">
-                          <button type="button" class="mallqui-order-cancel" (click)="volverDetalleProducto()" [disabled]="pedidoProcesando">← Volver al producto</button>
-                          <button type="button" class="mallqui-order-confirm" (click)="enviarPedidoProducto()" [disabled]="pedidoProcesando">
-                            {{pedidoProcesando ? 'Procesando…' : (metodoPagoProducto==='MercadoPago' ? 'Continuar a Mercado Pago' : 'Registrar pedido en Mis pagos')}}
-                          </button>
-                        </div>
-                      </section>
-                    </ng-template>
                   </div>
                   <ng-template #pedidoEnviado>
                     <div class="mallqui-order-success" role="status">
@@ -446,7 +413,6 @@ import {
               <button type="button" [disabled]="carritoProcesando" (click)="cerrarCarritoProductos()" aria-label="Cerrar carrito">×</button>
             </header>
             <ng-container *ngIf="!carritoConfirmado; else carritoEnviado">
-              <ng-container *ngIf="pasoCarritoProducto==='resumen'; else pagoCarritoPaso">
               <p class="mg-cart-description">Revisa las cantidades y el importe antes de abrir directamente el pago oficial de Mercado Pago.</p>
               <div class="mg-cart-items" *ngIf="carritoProductos.length; else carritoVacio">
                 <article *ngFor="let item of carritoProductos">
@@ -488,35 +454,6 @@ import {
                   {{carritoProcesando ? 'Conectando al pago...' : 'Pagar ahora'}}
                 </button>
               </div>
-              </ng-container>
-              <ng-template #pagoCarritoPaso>
-                <section class="mg-buy-payment mg-cart-checkout" aria-label="Elegir forma de pago de carrito">
-                  <div class="mg-buy-payment-progress"><span>1. Carrito</span><b>2. Forma de pago</b><span>3. Boleta electrónica</span></div>
-                  <div class="mg-buy-payment-summary">
-                    <small>RESUMEN DE LA COMPRA</small>
-                    <h4>{{carritoCantidadTotal}} producto(s)</h4>
-                    <strong>Total: S/ {{carritoTotalReferencial | number:'1.2-2'}}</strong>
-                  </div>
-                  <h4>¿Cómo deseas pagar?</h4>
-                  <div class="mg-buy-payment-methods" role="radiogroup" aria-label="Método de pago del carrito">
-                    <label *ngFor="let opcion of opcionesPagoCompra" class="mg-buy-payment-option" [class.active]="metodoPagoCarrito===opcion.valor">
-                      <input type="radio" name="metodo-pago-carrito" [value]="opcion.valor" [(ngModel)]="metodoPagoCarrito" [disabled]="carritoProcesando">
-                      <span class="mg-buy-payment-method"><b>{{opcion.titulo}}</b><small>{{opcion.detalle}}</small></span>
-                    </label>
-                  </div>
-                  <label *ngIf="metodoPagoCarrito==='Yape' || metodoPagoCarrito==='Plin' || metodoPagoCarrito==='Transferencia'" class="mg-buy-payment-ref">
-                    Referencia de operación (opcional, solo si ya pagaste)
-                    <input type="text" maxlength="80" autocomplete="off" [(ngModel)]="referenciaPagoCarrito" [disabled]="carritoProcesando" placeholder="Número de operación, si lo tienes">
-                  </label>
-                  <p *ngIf="carritoError" class="mallqui-order-error" role="alert">{{carritoError}}</p>
-                  <div class="mallqui-order-buttons mg-buy-payment-actions">
-                    <button type="button" class="mallqui-order-cancel" [disabled]="carritoProcesando" (click)="volverResumenCarrito()">← Volver al carrito</button>
-                    <button type="button" class="mallqui-order-confirm" [disabled]="carritoProcesando" (click)="enviarCarritoProductos()">
-                      {{carritoProcesando ? 'Procesando…' : (metodoPagoCarrito==='MercadoPago' ? 'Continuar a Mercado Pago' : 'Registrar pedido en Mis pagos')}}
-                    </button>
-                  </div>
-                </section>
-              </ng-template>
             </ng-container>
             <ng-template #carritoEnviado>
               <div class="mallqui-order-success" role="status">
@@ -4310,6 +4247,8 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   }
 
   falloPagoOnlineProducto(idPedido:number,esCarrito:boolean,mensaje:string):void{
+    this.compraDirectaProcesandoId=0;
+    this.errorPagoEnLinea=mensaje;
     if(esCarrito){this.carritoProcesando=false;this.carritoProductos=[];this.cerrarCarritoProductos();}
     else{this.pedidoProcesando=false;this.cerrarPedidoProducto();}
     this.abrirModulo('pagos');
