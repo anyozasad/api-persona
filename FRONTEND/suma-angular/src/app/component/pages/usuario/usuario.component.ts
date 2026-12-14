@@ -410,15 +410,11 @@ import {
                           <input type="text" maxlength="80" [(ngModel)]="referenciaPagoProducto" [disabled]="pedidoProcesando"
                             autocomplete="off" placeholder="Número de operación, si lo tienes">
                         </label>
-                        <p class="mg-buy-payment-warning" role="note">
-                          Esta pantalla <b>no cobra automáticamente</b>. Para Yape, Plin o transferencia usa únicamente los datos oficiales que te proporcione el gimnasio.
-                          No ingreses datos de tarjeta. La boleta electrónica aparecerá en <b>Mis pagos</b> después del cobro y la emisión real del comprobante.
-                        </p>
                         <p *ngIf="pedidoError" class="mallqui-order-error" role="alert">{{pedidoError}}</p>
                         <div class="mallqui-order-buttons mg-buy-payment-actions">
                           <button type="button" class="mallqui-order-cancel" (click)="volverDetalleProducto()" [disabled]="pedidoProcesando">← Volver al producto</button>
                           <button type="button" class="mallqui-order-confirm" (click)="enviarPedidoProducto()" [disabled]="pedidoProcesando">
-                            {{pedidoProcesando ? 'Registrando…' : 'Confirmar pedido y método de pago'}}
+                            {{pedidoProcesando ? 'Procesando…' : (metodoPagoProducto==='MercadoPago' ? 'Continuar a Mercado Pago' : 'Registrar pedido en Mis pagos')}}
                           </button>
                         </div>
                       </section>
@@ -515,12 +511,11 @@ import {
                     Referencia de operación (opcional, solo si ya pagaste)
                     <input type="text" maxlength="80" autocomplete="off" [(ngModel)]="referenciaPagoCarrito" [disabled]="carritoProcesando" placeholder="Número de operación, si lo tienes">
                   </label>
-                  <p class="mg-buy-payment-warning">Esta pantalla no cobra automáticamente. Recepción verificará el pago. La boleta electrónica se consulta después en <b>Mis pagos</b>, cuando se haya emitido ante SUNAT.</p>
                   <p *ngIf="carritoError" class="mallqui-order-error" role="alert">{{carritoError}}</p>
                   <div class="mallqui-order-buttons mg-buy-payment-actions">
                     <button type="button" class="mallqui-order-cancel" [disabled]="carritoProcesando" (click)="volverResumenCarrito()">← Volver al carrito</button>
                     <button type="button" class="mallqui-order-confirm" [disabled]="carritoProcesando" (click)="enviarCarritoProductos()">
-                      {{carritoProcesando ? 'Registrando…' : 'Confirmar carrito y método de pago'}}
+                      {{carritoProcesando ? 'Procesando…' : (metodoPagoCarrito==='MercadoPago' ? 'Continuar a Mercado Pago' : 'Registrar pedido en Mis pagos')}}
                     </button>
                   </div>
                 </section>
@@ -1705,17 +1700,6 @@ import {
             <p class="mg-pay-reference-note" *ngIf="!consultandoHistorialProductos && !historialPagosCompleto.length" role="status">No hay pagos ni pedidos de productos registrados en tu cuenta.</p>
             <p class="mg-pay-reference-note" *ngIf="errorHistorialProductos" role="alert">{{errorHistorialProductos}}</p>
 
-            <article class="mg-pay-reference-next" *ngIf="pagos.length">
-              <span class="mg-pay-reference-calendar" aria-hidden="true">▣</span>
-              <div class="mg-pay-reference-next-date">
-                <small>{{membresiaActual ? 'Fin de vigencia de tu membresía' : 'Próximo pago no programado'}}</small>
-                <strong>{{membresiaActual ? fechaCortaPortal(membresiaActual.fecha_fin) : 'Sin fecha registrada'}}</strong>
-              </div>
-              <div class="mg-pay-reference-next-plan">
-                <small>{{membresiaActual ? nombreMembresiaVisible(membresiaActual) : 'Sin membresía activa'}}</small>
-                <strong>{{precioMembresiaVigente !== null ? 'S/ ' : ''}}{{precioMembresiaVigente !== null ? (precioMembresiaVigente | number:'1.2-2') : '—'}}</strong>
-              </div>
-            </article>
 
             <article class="mg-pay-reference-history" id="membresia-historial">
               <header class="mg-pay-reference-history-header">
@@ -2560,7 +2544,8 @@ export class UsuarioComponent implements OnInit, OnDestroy {
       .filter((s:any)=>Number(s?.id_pedido)>0)
       .map((s:any)=>{
         const estadoOriginal=String(s?.estado||'Pendiente').toLowerCase();
-        const estado=estadoOriginal.includes('rechaz') || estadoOriginal.includes('cancel') ? 'Rechazado'
+        const estado=estadoOriginal==='pagado' ? 'Pago confirmado'
+          : estadoOriginal.includes('rechaz') || estadoOriginal.includes('cancel') ? 'Rechazado'
           : estadoOriginal==='pendiente' || estadoOriginal==='nuevo' || estadoOriginal==='abierto' ? 'Pendiente'
           : 'En revisión';
         return {
@@ -2681,17 +2666,17 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   pedidoProducto:any=null;
   pedidoCantidad=1;
   pasoCompraProducto:'detalle'|'pago'='detalle';
-  metodoPagoProducto:'Efectivo'|'Yape'|'Plin'|'Transferencia'|'Tarjeta'='Efectivo';
+  metodoPagoProducto:'Efectivo'|'Yape'|'Plin'|'Transferencia'|'MercadoPago'='Efectivo';
   referenciaPagoProducto='';
   pasoCarritoProducto:'resumen'|'pago'='resumen';
-  metodoPagoCarrito:'Efectivo'|'Yape'|'Plin'|'Transferencia'|'Tarjeta'='Efectivo';
+  metodoPagoCarrito:'Efectivo'|'Yape'|'Plin'|'Transferencia'|'MercadoPago'='Efectivo';
   referenciaPagoCarrito='';
   readonly opcionesPagoCompra=[
     {valor:'Efectivo',titulo:'Efectivo en recepción',detalle:'Paga al recoger tu compra.'},
     {valor:'Yape',titulo:'Yape',detalle:'Recepción te indicará el QR o número oficial.'},
     {valor:'Plin',titulo:'Plin',detalle:'Recepción te indicará los datos oficiales.'},
     {valor:'Transferencia',titulo:'Transferencia bancaria',detalle:'Solicita la cuenta oficial a recepción.'},
-    {valor:'Tarjeta',titulo:'Tarjeta en recepción',detalle:'Pago con POS, sin ingresar datos de tarjeta aquí.'}
+    {valor:'MercadoPago',titulo:'Pago en línea · Mercado Pago',detalle:'Paga en la página oficial. Se confirma cuando el proveedor valide el cobro.'}
   ];
   pedidoProcesando=false;
   pedidoError='';
@@ -4123,6 +4108,33 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     this.pasoCarritoProducto='resumen';
   }
 
+  iniciarPagoOnlineProducto(idPedido:number,esCarrito:boolean):void{
+    this.api.iniciarCheckoutMercadoPagoProducto(idPedido).subscribe({
+      next:r=>{
+        const url=String(r?.url_pago||'');
+        let destino:URL|null=null;
+        try{destino=new URL(url);}catch{}
+        const host=destino?.hostname.toLowerCase()||'';
+        if(destino?.protocol==='https:' &&
+          (host==='mercadopago.com' || host==='mercadopago.com.pe' ||
+           host.endsWith('.mercadopago.com') || host.endsWith('.mercadopago.com.pe'))){
+          window.location.assign(destino.href);
+          return;
+        }
+        this.falloPagoOnlineProducto(idPedido,esCarrito,'El proveedor no entregó un enlace seguro.');
+      },
+      error:e=>this.falloPagoOnlineProducto(idPedido,esCarrito,
+        String(e?.error?.mensaje||'El gimnasio aún no ha activado el pago en línea.'))
+    });
+  }
+
+  falloPagoOnlineProducto(idPedido:number,esCarrito:boolean,mensaje:string):void{
+    if(esCarrito){this.carritoProcesando=false;this.carritoProductos=[];this.cerrarCarritoProductos();}
+    else{this.pedidoProcesando=false;this.cerrarPedidoProducto();}
+    this.abrirModulo('pagos');
+    this.ok('Pedido #'+idPedido+' guardado. '+mensaje+' No se realizó ningún cobro.');
+  }
+
   enviarCarritoProductos():void{
     if(this.carritoProcesando || !this.carritoProductos.length || this.pasoCarritoProducto!=='pago')return;
     const items=this.carritoProductos.map(x=>({id_producto:x.id_producto,cantidad:x.cantidad}));
@@ -4130,11 +4142,15 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     this.carritoError='';
     this.api.solicitarCarritoCliente(items,this.metodoPagoCarrito,this.referenciaPagoCarrito.trim() || undefined).subscribe({
       next:pedido=>{
+        const id=Number(pedido?.id_pedido||0);
+        if(this.metodoPagoCarrito==='MercadoPago' && id){
+          this.iniciarPagoOnlineProducto(id,true); return;
+        }
         this.carritoProcesando=false;
-        this.carritoConfirmado=pedido;
         this.carritoProductos=[];
-        this.cargarHistorialComprasYPedidos();
-        this.sincronizarDatosCliente(false);
+        this.cerrarCarritoProductos();
+        this.abrirModulo('pagos');
+        this.ok('Pedido guardado en Mis pagos. Recepción confirmará el cobro y la entrega.');
       },
       error:e=>{
         this.carritoProcesando=false;
@@ -4153,10 +4169,14 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     this.pedidoError='';
     this.api.solicitarProductoCliente(Number(this.pedidoProducto.id_producto),cantidad,this.metodoPagoProducto,this.referenciaPagoProducto.trim() || undefined).subscribe({
       next:(pedido:any)=>{
+        const id=Number(pedido?.id_pedido||0);
+        if(this.metodoPagoProducto==='MercadoPago' && id){
+          this.iniciarPagoOnlineProducto(id,false); return;
+        }
         this.pedidoProcesando=false;
-        this.pedidoConfirmado=pedido;
-        this.cargarHistorialComprasYPedidos();
-        this.sincronizarDatosCliente(false);
+        this.cerrarPedidoProducto();
+        this.abrirModulo('pagos');
+        this.ok('Pedido guardado en Mis pagos. Recepción confirmará el cobro y la entrega.');
       },
       error:(e:any)=>{
         this.pedidoProcesando=false;
