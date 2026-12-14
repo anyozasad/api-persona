@@ -30,6 +30,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DashboardRapidoController;
 use App\Http\Controllers\PortalClienteController;
 use App\Http\Controllers\ComprobanteElectronicoController;
+use App\Http\Controllers\ComprobanteProductoController;
 use App\Http\Controllers\PortalEntrenadorController;
 use App\Http\Controllers\ReservaController;
 use App\Http\Controllers\CajaController;
@@ -188,6 +189,7 @@ Route::middleware(['auth:sanctum', 'rol:Cliente', 'auditoria'])->prefix('mi-cuen
     Route::get('/asistencias', [PortalClienteController::class, 'asistencias']);
     Route::get('/compras', [PortalClienteController::class, 'compras']);
     Route::get('/pedidos', [PortalClienteController::class, 'pedidos']);
+    Route::get('/ventas/{idVenta}/boleta-electronica', [ComprobanteProductoController::class, 'verMia']);
     Route::get('/productos', [PortalClienteController::class, 'productos']);
     Route::post('/productos/solicitar', [PortalClienteController::class, 'solicitarProducto']);
     Route::post('/productos/solicitar-carrito', [PortalClienteController::class, 'solicitarCarrito']);
@@ -304,6 +306,8 @@ Route::middleware(['auth:sanctum', 'rol:Administrador', 'auditoria'])->group(fun
 
     Route::apiResource('/ventas', VentaController::class)->only(['index', 'store', 'show']);
     Route::post('/ventas/{id}/anular', [VentaController::class, 'anular']);
+    // Boleta REAL de una compra: asociar CPE ya emitido por el emisor autorizado.
+    Route::post('/ventas/{idVenta}/boleta-electronica', [ComprobanteProductoController::class, 'registrar']);
 
     // CAJA EMPRESARIAL
     Route::get('/caja/actual', [CajaController::class, 'actual']);
