@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { GymApiService } from '../../../core/services/gym-api.service';
+import { qrCpeOriginalDesdeEmisor } from '../../../core/utils/cpe-qr';
 
 /** Pedidos de recepción y ventas efectivas del socio autenticado. */
 @Component({
@@ -19,6 +20,7 @@ export class PedidosClienteComponent implements OnInit {
   compras: any[] = [];
   avisoCompras = '';
   boletaProducto: any | null = null;
+  qrBoletaProducto: string | null = null;
   boletaCargandoId: number | null = null;
   boletaMensaje = '';
 
@@ -67,20 +69,26 @@ export class PedidosClienteComponent implements OnInit {
         this.boletaCargandoId=null;
         if(data?.disponible===true && data?.numero && data?.items){
           this.boletaProducto=data;
+          this.qrBoletaProducto=qrCpeOriginalDesdeEmisor(data.qr_texto);
         }else{
           this.boletaProducto=null;
+          this.qrBoletaProducto=null;
           this.boletaMensaje=String(data?.mensaje || 'La boleta electrónica de esta compra aún no está emitida.');
         }
       },
       error:(e)=>{
         this.boletaCargandoId=null;
+        this.qrBoletaProducto=null;
         this.boletaMensaje=String(e?.error?.mensaje ||
           'No se pudo consultar la boleta electrónica. Actualiza tus compras o solicita ayuda en recepción.');
       }
     });
   }
 
-  cerrarBoletaProducto():void {this.boletaProducto=null;}
+  cerrarBoletaProducto():void {
+    this.boletaProducto=null;
+    this.qrBoletaProducto=null;
+  }
 
   imprimirBoletaProducto():void {
     if(!this.boletaProducto)return;
