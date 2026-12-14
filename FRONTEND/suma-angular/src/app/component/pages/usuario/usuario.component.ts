@@ -1819,12 +1819,12 @@ import {
             <button type="button" role="tab" [attr.aria-selected]="pestanaMembresia==='planes'" [class.active]="pestanaMembresia==='planes'"
               (click)="pestanaMembresia='planes'">Planes y precios</button>
             <button type="button" role="tab" [attr.aria-selected]="pestanaMembresia==='pagos'" [class.active]="pestanaMembresia==='pagos'"
-              (click)="pestanaMembresia='pagos'">Mis pagos y boletas</button>
+              (click)="pestanaMembresia='pagos'">Mis pagos y comprobantes</button>
           </nav>
           <div class="member-module-hero hero-photo hero-photo-pagos">
             <div>
               <span>MEMBRESÍA</span>
-              <h1>{{pestanaMembresia==='suscripciones' ? 'Mis suscripciones' : (pestanaMembresia==='planes' ? 'Planes y precios' : 'Mis pagos y boletas')}}</h1>
+              <h1>{{pestanaMembresia==='suscripciones' ? 'Mis suscripciones' : (pestanaMembresia==='planes' ? 'Planes y precios' : 'Mis pagos y comprobantes')}}</h1>
               <p>{{pestanaMembresia==='suscripciones' ? 'Consulta los detalles y la vigencia de tu membresía.' : (pestanaMembresia==='planes' ? 'Elige tu mensualidad. Revisa el precio y registra el pago para verificación.' : 'Revisa los movimientos guardados en tu cuenta y descarga tus comprobantes confirmados.')}}</p>
             </div>
             <button type="button" class="module-refresh-btn" (click)="sincronizarDatosCliente()" [disabled]="actualizandoModulo">
@@ -2056,7 +2056,7 @@ import {
                     <ng-container *ngIf="pagoForm.metodo_pago!=='Efectivo'; else pagoEfectivoInfo">
                       El número de operación no confirma que se recibió el dinero.
                       Recepción verificará el abono real y, si corresponde, activará o programará tu membresía.
-                      <strong>La boleta aparecerá después de confirmar el pago.</strong>
+                      <strong>La factura o boleta electrónica aparecerá cuando el emisor la registre.</strong>
                     </ng-container>
                     <ng-template #pagoEfectivoInfo>
                       El pago en <b>Efectivo</b> queda pendiente hasta que recepción confirme el dinero.
@@ -2066,7 +2066,7 @@ import {
                 </div>
 
                 <div class="membership-payment-review receipt-preview" *ngIf="ultimaBoleta">
-                  <p><span>CONSTANCIA DE PAGO</span><b>{{ultimaBoleta.numero_comprobante || ('B001-'+ultimaBoleta.id_pago)}}</b></p>
+                  <p><span>{{ultimaBoleta.comprobante_electronico ? ultimaBoleta.tipo_comprobante : 'CONSTANCIA DE PAGO'}}</span><b>{{ultimaBoleta.numero_comprobante}}</b></p>
                   <p><span>Membresía</span><b>{{ultimaBoleta.membresia}}</b></p>
                   <p><span>Periodo</span><b>{{ultimaBoleta.periodo?.inicio || ultimaBoleta.periodo?.fecha_inicio}} - {{ultimaBoleta.periodo?.fin || ultimaBoleta.periodo?.fecha_fin}}</b></p>
                   <p><span>Método</span><b>{{ultimaBoleta.metodo_pago}} · Op. {{ultimaBoleta.numero_operacion || '-'}}</b></p>
@@ -2101,7 +2101,7 @@ import {
                   </p>
                   <strong>S/ {{p.monto | number:'1.2-2'}}</strong>
                   <em [class.pending]="p.estado_pago==='Pendiente'">{{p.estado_pago}}</em>
-                  <button *ngIf="p.estado_pago==='Completado'" type="button" (click)="comprobante(p)">Ver boleta</button>
+                  <button *ngIf="p.estado_pago==='Completado'" type="button" (click)="comprobante(p)">Ver comprobante</button>
                   <button *ngIf="p.estado_pago==='Pendiente' && p.metodo_pago!=='Efectivo'"
                           type="button"
                           class="payment-cancel"
@@ -2120,7 +2120,7 @@ import {
                 <div class="member-empty-state compact-empty" *ngIf="!pagos.length">
                   <span>▤</span>
                   <h3>Sin pagos registrados</h3>
-                  <p>Cuando compres o renueves una membresía, el pago completado aparecerá aquí con su boleta.</p>
+                  <p>Aquí encontrarás tus pagos y los comprobantes electrónicos disponibles.</p>
                 </div>
               </div>
           </article>
@@ -3489,7 +3489,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
       calendario:'Ten tus próximas actividades y fechas importantes en un solo lugar.',
       club:'Consulta las rutinas publicadas por tu entrenador.',
       avisos:'Mensajes importantes del gimnasio y recordatorios.',
-      pagos:'Revisa tu membresía, compras realizadas y boletas generadas.',
+      pagos:'Revisa tu membresía, compras realizadas y comprobantes registrados.',
       soporte:'Escríbenos cuando necesites ayuda y revisa nuestras respuestas.',
       perfil:'Actualiza tus datos y protege tu cuenta.',
       pedidos:'Consulta los pedidos enviados a recepción y las compras efectivamente registradas.'
@@ -5573,15 +5573,19 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     const empresa=c?.empresa||{};
     const periodoInicio=c?.periodo?.inicio||c?.periodo?.fecha_inicio||'-';
     const periodoFin=c?.periodo?.fin||c?.periodo?.fecha_fin||'-';
-    const numero=String(c?.numero_comprobante||('B001-'+String(c?.id_pago||'').padStart(8,'0')));
+    const esCpe=c?.comprobante_electronico===true && ['01','03'].includes(String(c?.tipo_documento||''))
+      && ['ACEPTADA','INFORMADA'].includes(String(c?.estado_sunat||''));
+    const numero=String(c?.numero_comprobante||('PG-'+String(c?.id_pago||'')));
     const monto=Math.max(0,Number(c?.monto||0));
-    const gravado=monto/1.18;
-    const igv=monto-gravado;
+    const gravado=esCpe ? Number(c?.operaciones_gravadas ?? 0) : monto/1.18;
+    const igv=esCpe ? Number(c?.igv ?? 0) : monto-gravado;
+    const exonerado=esCpe ? Number(c?.operaciones_exoneradas ?? 0) : 0;
+    const inafecto=esCpe ? Number(c?.operaciones_inafectas ?? 0) : 0;
 
     const entidades:Record<string,string>={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'};
     const safe=(v:any)=>String(v??'').replace(/[&<>"']/g,(m:string)=>entidades[m]||m);
 
-    const fechaRaw=String(c?.fecha||c?.fecha_pago||'');
+    const fechaRaw=String((esCpe && c?.fecha_emision) || c?.fecha || c?.fecha_pago || '');
     let fechaTexto=fechaRaw||'-';
     let horaTexto='-';
     if(fechaRaw){
@@ -5626,7 +5630,9 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     const ruc=String(empresa.ruc||'').trim();
     const rucValido=/^\d{11}$/.test(ruc);
     // Un RUC registrado NO demuestra que SUNAT haya aceptado un CPE.
-    const documentoTitulo='CONSTANCIA INTERNA DE PAGO';
+    const documentoTitulo=esCpe
+      ? (c?.tipo_documento==='01' ? 'FACTURA ELECTRÓNICA' : 'BOLETA DE VENTA ELECTRÓNICA')
+      : 'CONSTANCIA DE PAGO';
 
     const qrContenido=[
       'MALLQUI GYM',
@@ -5833,7 +5839,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
 
   <section class="buyer">
     <b>ADQUIRIENTE</b>
-    <div><span class="label">DNI:</span> ${safe(c?.dni||'-')}</div>
+    <div><span class="label">${esCpe && c?.tipo_documento==='01' ? 'RUC:' : 'DNI:'}</span> ${safe(c?.dni||'-')}</div>
     <div><span class="label">NOMBRE:</span> ${safe(c?.cliente||'-')}</div>
     <div><span class="label">FECHA EMISIÓN:</span> ${safe(fechaTexto)} &nbsp; ${safe(horaTexto)}</div>
     <div><span class="label">VIGENCIA HASTA:</span> ${safe(periodoFin)}</div>
@@ -5870,6 +5876,8 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   <section class="totals">
     <div class="total-line"><span>GRAVADA</span><span>S/</span><span>${gravado.toFixed(2)}</span></div>
     <div class="total-line"><span>IGV</span><span>S/</span><span>${igv.toFixed(2)}</span></div>
+    ${exonerado ? '<div class="total-line"><span>EXONERADA</span><span>S/</span><span>'+exonerado.toFixed(2)+'</span></div>' : ''}
+    ${inafecto ? '<div class="total-line"><span>INAFECTA</span><span>S/</span><span>'+inafecto.toFixed(2)+'</span></div>' : ''}
     <div class="total-line"><span>TOTAL</span><span>S/</span><span>${monto.toFixed(2)}</span></div>
   </section>
 
@@ -5883,17 +5891,16 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   </section>
 
   <footer class="footer">
-    Representación impresa de la ${safe(documentoTitulo)}.<br>
-    Conserva este comprobante como constancia de tu pago.
-    <div class="qr">
-      <img src="${safe(codigoLocal)}" alt="Código de barras interno del comprobante">
-      <div class="qr-fallback">Identificador interno: ${safe(numero)}</div>
-    </div>
-    <div class="nota-legal">
-      ${rucValido
-        ? 'CONSTANCIA INTERNA: no es un comprobante electrónico autorizado por SUNAT. La emisión oficial requiere integración y respuesta de SUNAT.'
-        : 'RUC no configurado. Este documento es una constancia interna y no sustituye la boleta electrónica de SUNAT.'}
-    </div>
+    Representación impresa de ${safe(documentoTitulo)}.
+    ${esCpe
+      ? '<div class="nota-legal">CPE vinculado al emisor: '+safe(c?.estado_sunat||'')+
+        ' · CDR: '+safe(c?.cdr_codigo||'-')+
+        '. Consulta su validez en el portal SUNAT con RUC, serie, número, fecha e importe.</div>'+
+        '<div class="qr-fallback">Datos del QR fiscal proporcionados por el emisor: '+safe(c?.qr_texto||'-')+'</div>'+
+        '<div class="nota-legal"><a href="https://ww3.sunat.gob.pe/ol-ti-itconsvalicpe/ConsValiCpe.htm">Consultar validez en SUNAT</a></div>'
+      : '<div class="qr"><img src="'+safe(codigoLocal)+'" alt="Identificador interno del pago">'+
+        '<div class="qr-fallback">Referencia interna: '+safe(numero)+'</div></div>'+
+        '<div class="nota-legal">Documento de pago interno. Solicita la factura o boleta electrónica emitida en recepción.</div>'}
   </footer>
 </section>
 
