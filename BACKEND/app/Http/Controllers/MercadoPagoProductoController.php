@@ -203,6 +203,9 @@ class MercadoPagoProductoController extends Controller
         if (preg_match('/^MG-MEM-(\d+)$/', $ref)) {
             return app(MercadoPagoMembresiaController::class)->confirmarVerificado($ref, $id, $pago);
         }
+        if (preg_match('/^MG-GST-[0-9a-f-]{36}$/i', $ref)) {
+            return app(MercadoPagoInvitadoController::class)->confirmarVerificado($ref, $id, $pago);
+        }
         if (!preg_match('/^MG-PED-(\d+)$/', $ref, $matches)) return response()->json(['recibido' => true]);
         $registro = DB::table('pagos_mercadopago_productos')
             ->where('id_soporte', (int) $matches[1])->where('external_reference', $ref)->first();
