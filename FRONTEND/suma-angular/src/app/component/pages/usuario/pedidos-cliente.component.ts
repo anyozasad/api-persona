@@ -86,10 +86,11 @@ export class PedidosClienteComponent implements OnInit {
     if(!this.boletaProducto)return;
     const recibo=document.getElementById('mg-boleta-producto-real');
     if(!recibo)return;
-    const popup=window.open('','_blank','noopener,noreferrer,width=750,height=850');
+    const popup=window.open('','_blank','width=750,height=850');
     if(!popup){this.boletaMensaje='Permite las ventanas emergentes para imprimir esta boleta.';return;}
     // El HTML proviene de bindings escapados por Angular, no de una cadena
     // construida concatenando campos de usuario.
+    popup.opener = null;
     popup.document.write('<!doctype html><html lang="es"><head><meta charset="utf-8">'
       +'<title>Boleta de venta electrónica · Mallqui Gym</title>'
       +'<style>html,body{margin:0;padding:0;background:white;color:#151e26;font:13px Arial,sans-serif}'
