@@ -46,11 +46,11 @@ export class GymApiService {
     return this.http.get<{ solicitudes: any[]; compras: any[]; aviso_compras?:string|null }>('/api/mi-cuenta/pedidos');
   }
   productosCliente(): Observable<any[]> { return this.http.get<any[]>('/api/mi-cuenta/productos'); }
-  solicitarProductoCliente(id_producto:number,cantidad:number):Observable<any> {
-    return this.http.post('/api/mi-cuenta/productos/solicitar',{id_producto,cantidad});
+  solicitarProductoCliente(id_producto:number,cantidad:number,metodo_pago?:string,numero_operacion?:string):Observable<any> {
+    return this.http.post('/api/mi-cuenta/productos/solicitar',{id_producto,cantidad,metodo_pago,numero_operacion});
   }
-  solicitarCarritoCliente(items: Array<{id_producto:number;cantidad:number}>): Observable<any> {
-    return this.http.post('/api/mi-cuenta/productos/solicitar-carrito',{items});
+  solicitarCarritoCliente(items: Array<{id_producto:number;cantidad:number}>,metodo_pago?:string,numero_operacion?:string): Observable<any> {
+    return this.http.post('/api/mi-cuenta/productos/solicitar-carrito',{items,metodo_pago,numero_operacion});
   }
   reservasCliente(): Observable<any[]> { return this.http.get<any[]>('/api/mi-cuenta/reservas'); }
 
