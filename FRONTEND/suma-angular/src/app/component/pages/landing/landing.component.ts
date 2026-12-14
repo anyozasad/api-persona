@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, HostListener, OnDestroy, OnInit } from '@angular/core';
+import { AfterViewInit, Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -137,17 +137,19 @@ import { GymApiService } from '../../../core/services/gym-api.service';
           </div>
         </section>
 
-        <section id="victorias"
-                 class="mq-victories mq-victories-mallqui-2023"
-                 aria-label="Nuestras Victorias · Atletas Mallqui Gym 2023">
-          <div class="mq-victory-shell">
-            <button type="button" class="mq-victory-cover"
-                    (click)="abrirFotoVictoria()"
-                    aria-label="Ampliar la imagen completa de Nuestras Victorias">
-              <img src="/assets/mallqui/victorias-mallqui-ia-2023.avif"
-                   alt="Nuestras Victorias Mallqui Gym, atletas de la II Copa Santuario en Pucallpa"
-                   width="1672" height="941" loading="eager" decoding="async">
-            </button>
+        <!-- Victorias: fondo local de boxeo inspirado en la referencia Wix,
+             contenido HTML accesible en lugar de afiche, sin logo ni cintas naranjas. -->
+        <section id="victorias" class="mq-victories mq-victories-mallqui-2023"
+                 aria-labelledby="mq-victorias-title">
+          <div class="mq-victorias-wix-backdrop" aria-hidden="true"></div>
+          <div class="mq-victorias-wix-inner">
+            <h2 id="mq-victorias-title" class="mq-victorias-wix-title">
+              NUESTRAS <span>VICTORIAS</span>
+            </h2>
+            <p class="mq-victorias-wix-message">
+              Gracias a nuestros atletas por representarnos en este torneo local.
+            </p>
+            <p class="mq-victorias-wix-place">PUCALLPA · PERÚ</p>
           </div>
         </section>
 
@@ -238,17 +240,6 @@ import { GymApiService } from '../../../core/services/gym-api.service';
         </section>
       </main>
 
-      <div class="mq-victory-lightbox" *ngIf="fotoVictoriaAbierta"
-           role="dialog" aria-modal="true" aria-label="Fotografía de nuestros atletas Mallqui Gym 2023"
-           (click)="cerrarFotoVictoria()">
-        <div class="mq-victory-lightbox-inner" (click)="$event.stopPropagation()">
-          <button type="button" class="mq-victory-lightbox-close"
-                  aria-label="Cerrar fotografía" (click)="cerrarFotoVictoria()">×</button>
-          <img src="/assets/mallqui/victorias-mallqui-ia-2023.avif"
-               alt="Fotografía completa de los atletas de Mallqui Gym en el torneo local de 2023">
-        </div>
-      </div>
-
       <div
         class="mq-lightbox"
         *ngIf="galeriaActiva !== null"
@@ -329,7 +320,6 @@ import { GymApiService } from '../../../core/services/gym-api.service';
 export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
   menuMovilAbierto = false;
   seccionActiva = 'inicio';
-  fotoVictoriaAbierta = false;
   gymInfo: any = {};
   toast = '';
   heroIndex = 0;
@@ -604,21 +594,6 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
     }
     imagen.dataset['imagenAlternativaAplicada']='si';
     imagen.src=alternativa;
-  }
-
-  abrirFotoVictoria(): void {
-    this.fotoVictoriaAbierta = true;
-    document.body.style.overflow = 'hidden';
-  }
-
-  cerrarFotoVictoria(): void {
-    this.fotoVictoriaAbierta = false;
-    document.body.style.overflow = '';
-  }
-
-  @HostListener('document:keydown.escape')
-  cerrarFotografiaConEscape(): void {
-    if (this.fotoVictoriaAbierta) this.cerrarFotoVictoria();
   }
 
   abrirGaleria(index: number): void {
