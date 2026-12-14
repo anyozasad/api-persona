@@ -60,6 +60,11 @@ if [ -n "${DB_HOST:-}" ] && [ -n "${DB_USERNAME:-}" ] && [ -n "${DB_PASSWORD:-}"
     php artisan migrate --path=database/migrations/2026_12_14_070000_create_comprobantes_electronicos_ventas_table.php --force --no-interaction \
         || echo "[Mallqui Gym] La tabla opcional de CPE por ventas no pudo migrarse." >&2
 
+    # Checkout real de productos: crear la tabla de conciliacion de Mercado Pago
+    # sin modificar pagos, pedidos ni ventas existentes.
+    php artisan migrate --path=database/migrations/2026_12_14_150000_create_pagos_mercadopago_productos_table.php --force --no-interaction \
+        || echo "[Mallqui Gym] No se pudo preparar la tabla de pagos Mercado Pago; el checkout permanecera deshabilitado." >&2
+
     # Procesador de avisos programados mientras la instancia esté activa.
     php artisan schedule:work > storage/logs/notificaciones-scheduler.log 2>&1 &
 fi
