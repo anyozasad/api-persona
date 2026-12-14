@@ -354,7 +354,7 @@ import {
         <section *ngIf="pedidoProducto" class="mallqui-order-overlay" role="presentation" (keydown.escape)="!pedidoProcesando && cerrarPedidoProducto()">
                 <div class="mallqui-order-dialog" role="dialog" aria-modal="true" aria-labelledby="mallqui-order-heading" tabindex="-1">
                   <div class="mallqui-order-heading">
-                    <div><span>PEDIDO DEL SOCIO</span><h3 id="mallqui-order-heading">{{pedidoConfirmado ? 'Pedido enviado' : (pasoCompraProducto==='pago' ? 'Elegir cómo pagar' : 'Confirmar producto')}}</h3></div>
+                    <div><span>COMPRA · MALLQUI GYM</span><h3 id="mallqui-order-heading">Detalles del producto</h3></div>
                     <button type="button" (click)="cerrarPedidoProducto()" [disabled]="pedidoProcesando" aria-label="Cerrar pedido">×</button>
                   </div>
                   <div *ngIf="!pedidoConfirmado; else pedidoEnviado" class="mallqui-order-details">
@@ -378,11 +378,11 @@ import {
                       <button type="button" aria-label="Agregar una unidad" [disabled]="pedidoCantidad>=cantidadMaximaPedido" (click)="pedidoCantidad=pedidoCantidad+1">+</button>
                     </div>
                     <div class="mallqui-order-total" aria-live="polite"><span>Total estimado</span><strong>S/ {{pedidoProducto.precio_venta * pedidoCantidad | number:'1.2-2'}}</strong></div>
-                    <p class="mallqui-order-note">El pedido se envía a recepción. <b>No se cobra automáticamente</b> ni se descuenta el inventario hasta que el personal confirme la compra.</p>
+                    <p class="mallqui-order-note">Al continuar, se abrirá la página oficial de Mercado Pago para completar el cobro. La boleta estará disponible después de su emisión oficial.</p>
                     <p *ngIf="pedidoError" class="mallqui-order-error" role="alert">{{pedidoError}}</p>
                     <div class="mallqui-order-buttons">
                       <button type="button" class="mallqui-order-cancel" (click)="agregarAlCarrito()" [disabled]="pedidoProcesando">Añadir al carrito</button>
-                      <button type="button" class="mallqui-order-confirm" (click)="avanzarPagoProducto()" [disabled]="pedidoProcesando || pedidoCantidad<1 || pedidoCantidad>cantidadMaximaPedido || pedidoCantidad%1!==0">Continuar al pago</button>
+                      <button type="button" class="mallqui-order-confirm" (click)="avanzarPagoProducto()" [disabled]="pedidoProcesando || pedidoCantidad<1 || pedidoCantidad>cantidadMaximaPedido || pedidoCantidad%1!==0">{{pedidoProcesando ? 'Conectando...' : 'Pagar ahora'}}</button>
                     </div>
                     </ng-container>
                     <ng-template #pagoProductoPaso>
@@ -447,7 +447,7 @@ import {
             </header>
             <ng-container *ngIf="!carritoConfirmado; else carritoEnviado">
               <ng-container *ngIf="pasoCarritoProducto==='resumen'; else pagoCarritoPaso">
-              <p class="mg-cart-description">Revisa las cantidades y el importe referencial. Los productos se pagan y retiran en recepción después de su confirmación.</p>
+              <p class="mg-cart-description">Revisa las cantidades y el importe antes de abrir directamente el pago oficial de Mercado Pago.</p>
               <div class="mg-cart-items" *ngIf="carritoProductos.length; else carritoVacio">
                 <article *ngFor="let item of carritoProductos">
                   <div class="mg-cart-item-image">
@@ -478,14 +478,14 @@ import {
                 <span>{{carritoCantidadTotal}} {{carritoCantidadTotal===1 ? 'producto' : 'productos'}} · Total referencial</span>
                 <strong>S/ {{carritoTotalReferencial | number:'1.2-2'}}</strong>
               </div>
-              <p class="mg-cart-disclaimer">No se realizará ningún cobro desde esta pantalla. Recepción confirmará el stock, el pago y la entrega.</p>
+              <p class="mg-cart-disclaimer">El cobro se procesa exclusivamente en Mercado Pago. Tu compra aparecerá pagada cuando el proveedor confirme la transacción.</p>
               <p *ngIf="carritoError" class="mallqui-order-error" role="alert">{{carritoError}}</p>
               <div class="mallqui-order-buttons">
                 <button type="button" class="mallqui-order-cancel" [disabled]="carritoProcesando"
                   (click)="cerrarCarritoProductos()">Seguir viendo productos</button>
                 <button type="button" class="mallqui-order-confirm" [disabled]="carritoProcesando || !carritoProductos.length"
                   (click)="avanzarPagoCarrito()">
-                  Continuar al pago
+                  {{carritoProcesando ? 'Conectando al pago...' : 'Pagar ahora'}}
                 </button>
               </div>
               </ng-container>
@@ -824,6 +824,7 @@ import {
                   [attr.aria-pressed]="categoriaProductoSeleccionada===categoria"
                   (click)="categoriaProductoSeleccionada=categoria">{{categoria}}</button>
               </div>
+              <p *ngIf="errorPagoEnLinea" class="mallqui-order-error mg-online-payment-error" role="alert">{{errorPagoEnLinea}}</p>
               <div class="mallqui-products-home-grid" *ngIf="productosDisponibles.length && productosInicioVisibles.length; else sinProductosInicio">
                 <article *ngFor="let p of productosInicioVisibles" class="mallqui-product-purchase-card">
                   <div class="mallqui-product-home-media" [class.has-photo]="!!p.foto || !!imagenProductoIA(p)" [class.mg-ai-photo]="!!imagenProductoIA(p)" [class.mg-real-brand-photo]="!imagenProductoIA(p)">
@@ -845,9 +846,13 @@ import {
                     Consultar disponibilidad <span>→</span>
                   </button>
                   <button *ngIf="!esProductoPorConfirmar(p)" type="button" class="mallqui-product-order-button"
-                    [disabled]="p.stock<=0 || p.precio_venta<=0 || pedidoProcesando" (click)="abrirPedidoProducto(p)">
-                    {{p.stock>0 && p.precio_venta>0 ? 'Ver detalles y elegir cantidad' : 'Agotado'}} <span>→</span>
+                    [disabled]="p.stock<=0 || p.precio_venta<=0 || compraDirectaProcesandoId>0"
+                    (click)="pagarProductoDirecto(p,1)">
+                    {{compraDirectaProcesandoId===p.id_producto ? 'Abriendo pago seguro...' : (p.stock>0 && p.precio_venta>0 ? 'Comprar ahora' : 'Agotado')}} <span>→</span>
                   </button>
+                  <button *ngIf="!esProductoPorConfirmar(p) && p.stock>0 && p.precio_venta>0" type="button"
+                    class="mg-product-detail-secondary" [disabled]="compraDirectaProcesandoId>0"
+                    (click)="abrirPedidoProducto(p)">Ver detalles y elegir cantidad</button>
                 </article>
               </div>
 
@@ -2507,6 +2512,10 @@ import {
     @media(max-width:700px){.member-page .mallqui-wellbeing-section{padding:36px 14px 42px}.member-page .mallqui-wellbeing-head{align-items:flex-start;flex-direction:column}.member-page .mallqui-wellbeing-head h2{font-size:31px}.member-page .mallqui-wellbeing-head>b{white-space:normal}.member-page .mallqui-wellbeing-grid{grid-template-columns:1fr}}
     @media(max-width:900px){.member-page .training-profile-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.member-page .training-profile-actions{grid-template-columns:1fr}}
     @media(max-width:620px){.member-page .training-profile-guide{margin:14px;padding:18px}.member-page .training-profile-guide-head{flex-direction:column}.member-page .training-profile-cards,.member-page .training-exercise-preview-list{grid-template-columns:1fr}.member-page .training-level-selector button{flex:1}.member-page .training-exercise-preview-list>div.training-reference-exercise{grid-template-columns:96px minmax(0,1fr)!important}.member-page .training-reference-photo{width:96px!important;height:72px!important}}
+    .mg-online-payment-error{margin:12px 0 18px;padding:13px 17px;border:1px solid #a84b64;background:#2b1d27;color:#fff}
+    .member-page .mg-product-detail-secondary{display:block;width:100%;margin-top:7px;padding:10px 12px;background:transparent;border:1px solid #50565f;color:#e5e5e5;font:inherit;font-size:12px;font-weight:700;cursor:pointer;border-radius:3px}
+    .member-page .mg-product-detail-secondary:hover{border-color:#fc6381;color:#fff;background:#292b33}
+    .member-page .mg-product-detail-secondary:disabled{opacity:.5;cursor:not-allowed}
     .mg-pay-detail-message{padding:15px 18px;background:#1d252f;border-top:1px solid #39414b;color:#f5f5f5;font-size:13px}
     .mg-pay-detail-message p{margin:7px 0}.mg-pay-detail-message small{color:#cbd0d4}
     .mg-pay-detail-heading{display:flex;justify-content:space-between;align-items:center;gap:14px}
@@ -4108,6 +4117,54 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   get cantidadMaximaPedido():number {
     return Math.max(0,Math.min(10,Math.floor(Number(this.pedidoProducto?.stock||0))));
   }
+  compraDirectaProcesandoId=0;
+  errorPagoEnLinea='';
+
+  /** Un solo paso: comprobar disponibilidad y abrir el checkout oficial. */
+  pagarProductoDirecto(producto:any,cantidad:number=1):void{
+    const id=Number(producto?.id_producto||0);
+    const maximo=Math.min(10,Math.floor(Number(producto?.stock||0)));
+    if(this.compraDirectaProcesandoId || this.pedidoProcesando)return;
+    if(!Number.isInteger(id)||id<=0||!Number.isInteger(cantidad)||cantidad<1||cantidad>maximo||
+       !Number.isFinite(Number(producto?.precio_venta))||Number(producto?.precio_venta)<=0){
+      this.errorPagoEnLinea='Este producto o cantidad no está disponible para comprar.';
+      this.pedidoError=this.errorPagoEnLinea;
+      return;
+    }
+    this.errorPagoEnLinea='';
+    this.pedidoError='';
+    this.compraDirectaProcesandoId=id;
+    this.pedidoProcesando=true;
+    const falla=(mensaje:string)=>{
+      this.compraDirectaProcesandoId=0;
+      this.pedidoProcesando=false;
+      this.errorPagoEnLinea=mensaje;
+      this.pedidoError=mensaje;
+    };
+    // Evitar pedidos pendientes si todavía no existen credenciales reales.
+    this.api.disponibilidadPagoOnlineProducto().subscribe({
+      next:(estado)=>{
+        if(!estado?.habilitado){
+          falla(String(estado?.mensaje||'El comercio aún no habilita pagos en línea.'));
+          return;
+        }
+        this.api.solicitarProductoCliente(id,cantidad,'MercadoPago').subscribe({
+          next:(pedido:any)=>{
+            const idPedido=Number(pedido?.id_pedido||0);
+            if(!Number.isInteger(idPedido)||idPedido<=0){
+              falla('No se registró el pedido correctamente. No se realizó ningún cobro.');
+              return;
+            }
+            this.iniciarPagoOnlineProducto(idPedido,false);
+          },
+          error:(e:any)=>falla(this.errorApi(e))
+        });
+      },
+      error:(e:any)=>falla(String(e?.error?.mensaje||
+        'No se pudo conectar con la pasarela de pago. Vuelve a intentarlo.'))
+    });
+  }
+
   abrirPedidoProducto(p:any):void {
     if(this.pedidoProcesando)return;
     if(!Number(p?.id_producto)||Number(p?.stock)<=0||Number(p?.precio_venta)<=0){
@@ -4194,14 +4251,8 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     this.referenciaPagoCarrito='';
   }
   avanzarPagoProducto():void {
-    if(!this.pedidoProducto || this.pedidoProcesando)return;
-    const cantidad=Number(this.pedidoCantidad);
-    if(!Number.isInteger(cantidad)||cantidad<1||cantidad>this.cantidadMaximaPedido){
-      this.pedidoError='Elige una cantidad válida dentro del stock disponible.';
-      return;
-    }
-    this.pedidoError='';
-    this.pasoCompraProducto='pago';
+    if(!this.pedidoProducto||this.pedidoProcesando)return;
+    this.pagarProductoDirecto(this.pedidoProducto,Number(this.pedidoCantidad));
   }
 
   volverDetalleProducto():void {
@@ -4213,7 +4264,23 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   avanzarPagoCarrito():void {
     if(this.carritoProcesando || !this.carritoProductos.length)return;
     this.carritoError='';
-    this.pasoCarritoProducto='pago';
+    this.carritoProcesando=true;
+    this.api.disponibilidadPagoOnlineProducto().subscribe({
+      next:(estado)=>{
+        this.carritoProcesando=false;
+        if(!estado?.habilitado){
+          this.carritoError=String(estado?.mensaje||'El pago en línea todavía no está disponible.');
+          return;
+        }
+        this.metodoPagoCarrito='MercadoPago';
+        this.enviarCarritoProductos();
+      },
+      error:(e:any)=>{
+        this.carritoProcesando=false;
+        this.carritoError=String(e?.error?.mensaje||
+          'No se pudo abrir el checkout seguro. No se realizó ningún cobro.');
+      }
+    });
   }
 
   volverResumenCarrito():void {
@@ -4250,7 +4317,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   }
 
   enviarCarritoProductos():void{
-    if(this.carritoProcesando || !this.carritoProductos.length || this.pasoCarritoProducto!=='pago')return;
+    if(this.carritoProcesando || !this.carritoProductos.length)return;
     const items=this.carritoProductos.map(x=>({id_producto:x.id_producto,cantidad:x.cantidad}));
     this.carritoProcesando=true;
     this.carritoError='';
