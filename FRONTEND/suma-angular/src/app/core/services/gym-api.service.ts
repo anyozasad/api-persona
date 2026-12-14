@@ -52,6 +52,9 @@ export class GymApiService {
   solicitarCarritoCliente(items: Array<{id_producto:number;cantidad:number}>,metodo_pago?:string,numero_operacion?:string): Observable<any> {
     return this.http.post('/api/mi-cuenta/productos/solicitar-carrito',{items,metodo_pago,numero_operacion});
   }
+  iniciarCheckoutMercadoPagoProducto(idPedido:number):Observable<{url_pago:string;id_pedido:number}> {
+    return this.http.post<{url_pago:string;id_pedido:number}>('/api/mi-cuenta/productos/pedidos/'+idPedido+'/checkout-mercadopago',{});
+  }
   reservasCliente(): Observable<any[]> { return this.http.get<any[]>('/api/mi-cuenta/reservas'); }
 
   cargarPortalCliente(vista?: string): Observable<any> {
