@@ -146,20 +146,17 @@ import { GymApiService } from '../../../core/services/gym-api.service';
             </div>
             <button type="button" class="mq-victory-cover"
                     (click)="abrirFotoVictoria()"
-                    aria-label="Ver completa la fotografía original de nuestros atletas en el torneo local 2023">
-              <img src="/assets/mallqui/victorias-mallqui-2023.avif"
+                    aria-label="Ampliar el cartel de IA de nuestras victorias en 2023">
+              <img src="/assets/mallqui/victorias-mallqui-ia-2023.avif"
                    alt="Fotografía de los atletas de Mallqui Gym en la II Copa Santuario, Pucallpa, 2023"
-                   width="1600" height="1103" loading="lazy" decoding="async">
+                   width="1200" height="675" loading="lazy" decoding="async">
             </button>
             <div class="mq-victory-details">
               <div class="mq-victory-details-copy">
                 <strong>Orgullo Mallqui Gym · 2023</strong>
                 <span>II Copa Santuario · Pucallpa. Gracias a nuestros atletas por representarnos.</span>
               </div>
-              <div class="mq-victory-buttons">
-                <button type="button" (click)="abrirFotoVictoria()">Ver fotografía completa</button>
-                <a href="#gimnasio" (click)="irA('gimnasio', $event)">Conoce nuestro gimnasio</a>
-              </div>
+
             </div>
           </div>
         </section>
@@ -257,7 +254,7 @@ import { GymApiService } from '../../../core/services/gym-api.service';
         <div class="mq-victory-lightbox-inner" (click)="$event.stopPropagation()">
           <button type="button" class="mq-victory-lightbox-close"
                   aria-label="Cerrar fotografía" (click)="cerrarFotoVictoria()">×</button>
-          <img src="/assets/mallqui/victorias-mallqui-2023.avif"
+          <img src="/assets/mallqui/victorias-mallqui-ia-2023.avif"
                alt="Fotografía completa de los atletas de Mallqui Gym en el torneo local de 2023">
         </div>
       </div>
