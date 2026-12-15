@@ -676,11 +676,6 @@ import {
               </article>
             </div>
 
-            <div class="mg-overview-secondary">
-              <button type="button" (click)="abrirModulo('progreso')">Ver mi progreso <span aria-hidden="true">→</span></button>
-              <button type="button" (click)="abrirModulo('productos')">Ver productos <span aria-hidden="true">→</span></button>
-              <button type="button" (click)="abrirModulo('soporte')">Ayuda <span aria-hidden="true">→</span></button>
-            </div>
           </section>
 
         </section>
@@ -966,8 +961,8 @@ import {
 
         </section>
 
-        <details *ngIf="moduloActivo==='inicio' && portalCargado" class="mg-home-gym-details">
-          <summary><strong>Horario, ubicación y contacto del gimnasio</strong><span class="mg-home-info-closed">Ver información <span aria-hidden="true">→</span></span><span class="mg-home-info-open">Ocultar información <span aria-hidden="true">⌃</span></span></summary>
+        <section *ngIf="moduloActivo==='inicio' && portalCargado" class="mg-home-gym-details">
+          <header class="mg-home-info-heading"><strong>Horario, ubicación y contacto del gimnasio</strong></header>
         <section class="gym-real-info-panel member-enter-up">
           <div class="gym-real-info-head">
             <div>
@@ -1014,7 +1009,7 @@ import {
             </div>
           </ng-template>
         </section>
-        </details>
+        </section>
 
         <section *ngIf="moduloActivo==='casa'" class="member-module home-training-module module-training-v34 member-enter-up">
 
