@@ -107,3 +107,32 @@
 @media(prefers-reduced-motion:reduce){
   .mq-public-home .mq-menu a.mq-menu-victorias::after{transition:none}
 }
+/* Entrada escalonada de letras al pulsar VICTORIAS.
+   Se reutiliza mq-section-enter: la navegación del proyecto reinicia
+   esa clase al pulsar de nuevo, sin mover el fondo ni cambiar el diseño. */
+@keyframes mqVictoriasEntradaTexto{
+  0%{opacity:0;transform:translate3d(0,28px,0)}
+  100%{opacity:1;transform:translate3d(0,0,0)}
+}
+@keyframes mqVictoriasEntradaTitulo{
+  0%{opacity:0;transform:translate3d(0,34px,0)}
+  100%{opacity:1;transform:translate3d(0,0,0)}
+}
+.mq-public-home #victorias.mq-section-enter .mq-victorias-wix-title{
+  animation:mqVictoriasEntradaTitulo .82s .08s cubic-bezier(.2,.75,.25,1) both;
+}
+.mq-public-home #victorias.mq-section-enter .mq-victorias-wix-message{
+  animation:mqVictoriasEntradaTexto .72s .40s cubic-bezier(.22,.8,.24,1) both;
+}
+.mq-public-home #victorias.mq-section-enter .mq-victorias-wix-place{
+  animation:mqVictoriasEntradaTexto .72s .66s cubic-bezier(.22,.8,.24,1) both;
+}
+@media(prefers-reduced-motion:reduce){
+  .mq-public-home #victorias.mq-section-enter :is(
+    .mq-victorias-wix-title,.mq-victorias-wix-message,.mq-victorias-wix-place
+  ){
+    animation:none!important;
+    opacity:1!important;
+    transform:none!important;
+  }
+}
