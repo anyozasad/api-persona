@@ -1256,3 +1256,31 @@
     grid-template-columns:minmax(0,1fr)!important;
   }
 }
+
+
+/* PRODUCTOS: buscador y ordenar ovalados, contador eliminado 2026-12-15 */
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen
+.productos-page .gd-admin-shop .gd-admin-shop-controls input[type="search"],
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen
+.productos-page .gd-admin-shop .gd-admin-shop-controls select{
+  border-radius:999px!important;
+  border:1px solid #d5dbe4!important;
+  min-height:44px!important;
+  height:44px!important;
+  background-color:#fff!important;
+  color:#263141!important;
+  box-shadow:none!important;
+  padding:0 16px!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen
+.productos-page .gd-admin-shop .gd-admin-shop-controls input[type="search"]:focus-visible,
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen
+.productos-page .gd-admin-shop .gd-admin-shop-controls select:focus-visible{
+  border-radius:999px!important;
+  outline:2px solid #7f8b9c!important;
+  outline-offset:1px!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen
+.productos-page .gd-shop-header-actions{
+  justify-content:flex-end!important;
+}
