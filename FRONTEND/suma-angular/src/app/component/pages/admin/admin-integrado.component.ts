@@ -261,12 +261,11 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
       </div>
 
       <!-- Las pestañas de ventas ahora viven dentro de cada vista visible. -->
-      <nav id="gd-module-pills" class="gd-module-pills" *ngIf="['productos','inventario','compras','proveedores'].includes(seccion)"
+      <nav id="gd-module-pills" class="gd-module-pills" *ngIf="['productos','inventario','compras'].includes(seccion)"
         aria-label="Secciones de productos" role="navigation">
         <button type="button" [class.active]="seccion==='productos'" [attr.aria-current]="seccion==='productos'?'page':null" (click)="cambiarSegcion('productos')">Productos</button>
         <button type="button" [class.active]="seccion==='inventario'" [attr.aria-current]="seccion==='inventario'?'page':null" (click)="cambiarSegcion('inventario')">Stock</button>
         <button type="button" [class.active]="seccion==='compras'" [attr.aria-current]="seccion==='compras'?'page':null" (click)="cambiarSegcion('compras')">Compras</button>
-        <button type="button" [class.active]="seccion==='proveedores'" [attr.aria-current]="seccion==='proveedores'?'page':null" (click)="cambiarSegcion('proveedores')">Proveedores</button>
       </nav>
       <section class="mg-focus-taskbar mg-compact-modules mg-role-nav" *ngIf="!['ventas','historial-ventas','caja','gastos','productos','inventario','compras','proveedores'].includes(seccion) && seccion!=='membresias' && areaActualAdmin as area" [attr.aria-label]="'Módulos de '+area.nombre">
         <nav class="mg-focus-task-tabs" [attr.aria-label]="'Elegir tarea en '+area.nombre">
@@ -1823,10 +1822,10 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
         <div class="embedded-productos"><app-productos (productosActualizados)="sincronizarCatalogoProductos()"></app-productos></div>
       </ng-container>
 
-      <ng-container *ngIf="seccion==='proveedores'">
-        <section class="management-grid">
+      <ng-container *ngIf="seccion==='compras' && gestionProveedoresComprasVisible">
+        <section class="management-grid" aria-label="Gestión de proveedores para compras">
           <article class="admin-form-card">
-            <div class="management-heading"><div><h2>{{proveedorEditandoId ? 'Editar proveedor' : 'Nuevo proveedor'}}</h2><p>{{proveedorEditandoId ? 'Modifica los datos y guarda los cambios.' : 'Registro directo en Laravel.'}}</p></div><span>▤</span></div>
+            <div class="management-heading"><div><h2>{{proveedorEditandoId ? 'Editar proveedor' : 'Nuevo proveedor'}}</h2><p>{{proveedorEditandoId ? 'Modifica los datos y guarda los cambios.' : 'Registro directo en Laravel.'}}</p></div><button type="button" class="admin-secondary" (click)="gestionProveedoresComprasVisible=false;cancelarEdicionProveedor()">Cerrar</button></div>
             <form (ngSubmit)="guardarProveedor()">
               <div class="form-row"><label>RUC<input [(ngModel)]="proveedorForm.ruc" name="pruc" required></label><label>Razón social<input [(ngModel)]="proveedorForm.razon_social" name="prazon" required></label></div>
               <div class="form-row"><label>Contacto<input [(ngModel)]="proveedorForm.contacto" name="pcontacto"></label><label>Teléfono<input [(ngModel)]="proveedorForm.telefono" name="ptelefono"></label></div>
@@ -1868,7 +1867,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
 
       <ng-container *ngIf="seccion==='compras'">
         <section class="management-grid">
-          <article class="admin-form-card"><div class="management-heading"><div><h2>Registrar compra</h2><p>Agrega varios productos antes de confirmar.</p></div><span>↓</span></div>
+          <article class="admin-form-card"><div class="management-heading"><div><h2>Registrar compra</h2><p>Agrega varios productos antes de confirmar.</p></div><button type="button" class="admin-secondary" [attr.aria-expanded]="gestionProveedoresComprasVisible" (click)="gestionProveedoresComprasVisible=!gestionProveedoresComprasVisible">{{gestionProveedoresComprasVisible ? 'Cerrar proveedores' : 'Gestionar proveedores'}}</button></div>
             <form (ngSubmit)="registrarCompra()">
               <label>Proveedor<select [(ngModel)]="compraForm.id_proveedor" name="coprov"><option [ngValue]="0">Seleccionar</option><option *ngFor="let p of proveedores" [ngValue]="p.id_proveedor">{{p.razon_social}}</option></select></label>
               <div class="form-row"><label>Producto<select [(ngModel)]="compraForm.id_producto" name="coprod"><option [ngValue]="0">Seleccionar</option><option *ngFor="let p of productos" [ngValue]="p.id_producto">{{p.nombre_producto}}</option></select></label><label>Cantidad<input type="number" min="1" [(ngModel)]="compraForm.cantidad" name="cocantidad"></label></div>
@@ -4253,8 +4252,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       opciones:[
         {id:'productos',nombre:'Productos'},
         {id:'inventario',nombre:'Stock'},
-        {id:'compras',nombre:'Compras'},
-        {id:'proveedores',nombre:'Proveedores'}
+        {id:'compras',nombre:'Compras'}
       ]},
     {id:'ventas',nombre:'Ventas y caja',icono:'▤',principal:'ventas',
       ayuda:'Registra ventas, consulta movimientos y controla la caja.',
@@ -4537,6 +4535,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     this.cambiarSegcion(area.principal);
   }
 
+  gestionProveedoresComprasVisible = false;
   mostrarGestionAvanzada = false;
   grupoComplementarioSeleccionado = '';
 
@@ -4558,7 +4557,6 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     {id:'operations',titulo:'Productos e inventario',icono:'▦',items:[
       {id:'productos',nombre:'Productos y fotos'},
       {id:'categorias',nombre:'Categorías'},
-      {id:'proveedores',nombre:'Proveedores'},
       {id:'compras',nombre:'Compras'},
       {id:'inventario',nombre:'Control de inventario'},
       {id:'kardex',nombre:'Movimientos de stock'},
@@ -5029,7 +5027,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       {claves:['venta','ventas','punto de venta'],seccion:'ventas'},
       {claves:['gasto','gastos','egreso','egresos'],seccion:'gastos'},
       {claves:['compra','compras'],seccion:'compras'},
-      {claves:['proveedor','proveedores'],seccion:'proveedores'},
+      {claves:['proveedor','proveedores'],seccion:'compras'},
       {claves:['kardex','movimiento inventario'],seccion:'kardex'},
       {claves:['categoria','categorias'],seccion:'categorias'},
       {claves:['inventario','stock','existencias'],seccion:'inventario'},
@@ -5241,6 +5239,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   }
 
   private normalizarSegcion(id:string):string{
+    if(id==='proveedores') return 'compras';
     if(id==='catalogo') return 'dashboard';
     if(id==='auditoria') return 'configuracion';
     if(id==='pagos' || id==='pagos-admin' || id==='pagos-legacy') return 'membresias';
@@ -5348,7 +5347,6 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
           {id:'inventario',nombre:'Inventario'},
           {id:'productos',nombre:'Productos'},
           {id:'categorias',nombre:'Categorías'},
-          {id:'proveedores',nombre:'Proveedores'},
           {id:'kardex',nombre:'Movimientos'},
           {id:'equipos',nombre:'Equipos'}
         ];
@@ -6975,6 +6973,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   }
 
   cambiarSegcion(id: string): void {
+    if(id==='proveedores')this.gestionProveedoresComprasVisible=true;
     if(this.vistaMovilAdmin) this.sidebarCerrado = true;
     this.cerrarMenuReserva();
     const destino=this.normalizarSegcion(id);
