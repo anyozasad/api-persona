@@ -1994,7 +1994,6 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
              Evita los estilos heredados que ocultaban la navegación externa. -->
         <div class="gd-ventas-pills-row">
           <nav class="gd-ventas-pills" aria-label="Opciones de Ventas">
-            <button type="button" class="gd-selected" aria-current="page" (click)="cambiarSegcion('ventas')">Vender</button>
             <button type="button"  (click)="cambiarSegcion('historial-ventas')">Historial</button>
             <button type="button"  (click)="cambiarSegcion('caja')">Caja</button>
             <button type="button"  (click)="cambiarSegcion('gastos')">Gastos</button>
@@ -2182,7 +2181,6 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
              Evita los estilos heredados que ocultaban la navegación externa. -->
         <div class="gd-ventas-pills-row">
           <nav class="gd-ventas-pills" aria-label="Opciones de Ventas">
-            <button type="button"  (click)="cambiarSegcion('ventas')">Vender</button>
             <button type="button"  (click)="cambiarSegcion('historial-ventas')">Historial</button>
             <button type="button" class="gd-selected" aria-current="page" (click)="cambiarSegcion('caja')">Caja</button>
             <button type="button"  (click)="cambiarSegcion('gastos')">Gastos</button>
@@ -2207,7 +2205,6 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
              Evita los estilos heredados que ocultaban la navegación externa. -->
         <div class="gd-ventas-pills-row">
           <nav class="gd-ventas-pills" aria-label="Opciones de Ventas">
-            <button type="button"  (click)="cambiarSegcion('ventas')">Vender</button>
             <button type="button" class="gd-selected" aria-current="page" (click)="cambiarSegcion('historial-ventas')">Historial</button>
             <button type="button"  (click)="cambiarSegcion('caja')">Caja</button>
             <button type="button"  (click)="cambiarSegcion('gastos')">Gastos</button>
@@ -2261,7 +2258,6 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
              Evita los estilos heredados que ocultaban la navegación externa. -->
         <div class="gd-ventas-pills-row">
           <nav class="gd-ventas-pills" aria-label="Opciones de Ventas">
-            <button type="button"  (click)="cambiarSegcion('ventas')">Vender</button>
             <button type="button"  (click)="cambiarSegcion('historial-ventas')">Historial</button>
             <button type="button"  (click)="cambiarSegcion('caja')">Caja</button>
             <button type="button" class="gd-selected" aria-current="page" (click)="cambiarSegcion('gastos')">Gastos</button>
@@ -4212,7 +4208,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     {id:'clientes',nombre:'Socios',icono:'♙',ayuda:'Registrar y administrar socios'},
     {id:'reservas',nombre:'Reservas',icono:'◫',ayuda:'Programar y controlar sesiones'},
     {id:'productos',nombre:'Productos',icono:'▦',ayuda:'Fotos, precios y existencias'},
-    {id:'ventas',nombre:'Ventas',icono:'▤',ayuda:'Registrar ventas y descontar stock'},
+    {id:'historial-ventas',nombre:'Ventas',icono:'▤',ayuda:'Consultar las compras de los clientes y la actividad de caja'},
   ];
   readonly accesosAdministracionAdmin: Array<{id:string;nombre:string;icono:string;ayuda:string}> = [
     {id:'reportes-admin',nombre:'Reportes',icono:'▥',ayuda:'Indicadores y análisis'},
@@ -4257,10 +4253,9 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
         {id:'productos',nombre:'Productos'},
         {id:'compras',nombre:'Compras'}
       ]},
-    {id:'ventas',nombre:'Ventas y caja',icono:'▤',principal:'ventas',
-      ayuda:'Registra ventas, consulta movimientos y controla la caja.',
+    {id:'ventas',nombre:'Ventas y caja',icono:'▤',principal:'historial-ventas',
+      ayuda:'Consulta las ventas registradas, administra la caja y los gastos.',
       opciones:[
-        {id:'ventas',nombre:'Vender'},
         {id:'historial-ventas',nombre:'Historial'},
         {id:'caja',nombre:'Caja'},
         {id:'gastos',nombre:'Gastos'}
@@ -4566,7 +4561,6 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       {id:'equipos',nombre:'Equipos'}
     ]},
     {id:'finance',titulo:'Ventas y caja',icono:'S/',items:[
-      {id:'ventas',nombre:'Registrar venta'},
       {id:'historial-ventas',nombre:'Historial de ventas'},
       {id:'caja',nombre:'Apertura y cierre de caja'},
       {id:'gastos',nombre:'Gastos'},
@@ -4895,7 +4889,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     // no volver al resumen por defecto.
     // Mantener la ubicación después de F5 sin usar rutas ocultas ni guardar datos privados.
     const moduloEnUrl=this.route?.snapshot?.queryParamMap?.get('modulo');
-    if (['auditoria','pagos','pagos-admin','pagos-legacy','renovaciones','clases','usuarios','soporte','opiniones','inventario'].includes(String(moduloEnUrl || '')) && this.route?.snapshot?.routeConfig?.path === 'admin') {
+    if (['auditoria','pagos','pagos-admin','pagos-legacy','renovaciones','clases','usuarios','soporte','opiniones','inventario','ventas'].includes(String(moduloEnUrl || '')) && this.route?.snapshot?.routeConfig?.path === 'admin') {
       void this.router.navigate([], {relativeTo:this.route, queryParams:{modulo:this.normalizarSegcion(String(moduloEnUrl))}, queryParamsHandling:'merge', replaceUrl:true});
     }
     if (moduloEnUrl === 'seguimiento' && this.route?.snapshot?.routeConfig?.path === 'admin') {
@@ -5029,7 +5023,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       {claves:['trainer profile','perfil entrenador'],seccion:'entrenador'},
       {claves:['sports components','componentes deportivos','fitness widgets'],seccion:'ejercicios-gymdash'},
       {claves:['caja','apertura','cierre'],seccion:'caja'},
-      {claves:['venta','ventas','punto de venta'],seccion:'ventas'},
+      {claves:['venta','ventas','punto de venta'],seccion:'historial-ventas'},
       {claves:['gasto','gastos','egreso','egresos'],seccion:'gastos'},
       {claves:['compra','compras'],seccion:'compras'},
       {claves:['proveedor','proveedores'],seccion:'compras'},
@@ -5244,6 +5238,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   }
 
   private normalizarSegcion(id:string):string{
+    if(id==='ventas') return 'historial-ventas';
     if(id==='inventario') return 'productos';
     if(id==='proveedores') return 'compras';
     if(id==='catalogo') return 'dashboard';
@@ -5343,7 +5338,6 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       case 'operacion':
         return [
           {id:'caja',nombre:'Caja'},
-          {id:'ventas',nombre:'Ventas'},
           {id:'historial-ventas',nombre:'Historial de ventas'},
           {id:'gastos',nombre:'Gastos'},
           {id:'compras',nombre:'Compras'}
@@ -5650,7 +5644,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
               concepto:'Compra de productos',
               monto:Number(v.total)||0,
               fecha:String(v.fecha_venta||''),
-              destino:'ventas'
+              destino:'historial-ventas'
             }))
           : anteriores.filter(x=>x.id.startsWith('v-'));
         this.notificacionesPagosRealizados=[...membresiasPagadas,...ventasRegistradas]

@@ -1451,3 +1451,54 @@
     margin-bottom:12px!important;
   }
 }
+
+
+/* Ventas sin pestaña Vender: Historial, Caja y Gastos · 2026-12-15 */
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-sales-screen
+.mg-current-workspace .gd-ventas-pills-row .gd-ventas-pills{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  grid-template-rows:44px!important;
+  align-items:center!important;
+  width:100%!important;
+  height:52px!important;min-height:52px!important;
+  padding:4px!important;gap:0!important;
+  border:0!important;
+  border-radius:999px!important;
+  background:#e9ebef!important;
+  box-shadow:0 3px 12px rgba(20,28,44,.045)!important;
+  overflow:hidden!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-sales-screen
+.mg-current-workspace .gd-ventas-pills-row .gd-ventas-pills>button{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  min-width:0!important;width:100%!important;
+  height:44px!important;min-height:44px!important;max-height:44px!important;
+  margin:0!important;padding:0 9px!important;
+  border:0!important;border-radius:999px!important;
+  background:transparent!important;
+  color:#252b36!important;-webkit-text-fill-color:#252b36!important;
+  box-shadow:none!important;
+  font:600 13px/1.2 Inter,'Segoe UI',Arial,sans-serif!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-sales-screen
+.mg-current-workspace .gd-ventas-pills-row .gd-ventas-pills>button.gd-selected{
+  background:#fff!important;
+  border:0!important;border-radius:999px!important;
+  color:#17202d!important;-webkit-text-fill-color:#17202d!important;
+  box-shadow:0 1px 5px rgba(20,28,44,.09)!important;
+}
+@media(max-width:760px){
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-sales-screen
+  .mg-current-workspace .gd-ventas-pills-row .gd-ventas-pills{
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    grid-template-rows:42px!important;
+    height:50px!important;min-height:50px!important;
+    gap:0!important;padding:4px!important;border-radius:999px!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-sales-screen
+  .mg-current-workspace .gd-ventas-pills-row .gd-ventas-pills>button{
+    height:42px!important;min-height:42px!important;max-height:42px!important;
+    font-size:12px!important;border-radius:999px!important;
+  }
+}
