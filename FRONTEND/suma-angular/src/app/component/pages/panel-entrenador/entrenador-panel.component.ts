@@ -410,7 +410,13 @@ export class EntrenadorPanelComponent implements OnInit, OnDestroy {
     this.gdRutinaDesdeSocioId=clienteId;
     this.filtroRutinas='';
     this.filtroEstadoRutinas='Todas';
-    if(planes.length){
+    // Con un solo plan editable, abrir directamente su formulario de ejercicios.
+    // Con varios planes, mostrar la selección de tarjetas de este estudiante.
+    // Si no existe ninguno, primero crear el plan: MySQL necesita su id_rutina
+    // antes de poder vincular y registrar un ejercicio.
+    if(planes.length===1 && planes[0].estado!=='Finalizado') {
+      this.seleccionarRutinaParaEjercicios(planes[0]);
+    } else if (planes.length) {
       this.cambiar('rutinas');
       this.enfocarPaso('trainer-routines-list');
     } else {
@@ -431,6 +437,17 @@ export class EntrenadorPanelComponent implements OnInit, OnDestroy {
     this.filtroEstadoRutinas='Todas';
     this.rutinaGestionAbiertaId=0;
     this.cambiar('rutinas');
+  }
+
+  /** Días reales de los ejercicios asociados al plan; nunca inventar horarios. */
+  diasRutinaResumen(r: any): string {
+    const detalles=Array.isArray(r?.detalles) ? r.detalles : [];
+    const orden=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
+    const dias=orden.filter(dia=>detalles.some((d:any)=>
+      String(d?.dia_entrenamiento||'').toLocaleLowerCase('es')===dia.toLocaleLowerCase('es')));
+    if(dias.length===7)return 'Todos los días';
+    if(dias.length)return dias.map(d=>d.slice(0,3)).join(' · ');
+    return 'Sin días asignados';
   }
 
   get nombreEstudianteGestionado(): string {

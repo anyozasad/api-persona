@@ -141,3 +141,69 @@
 @media(prefers-reduced-motion:reduce){
  #mallqui-gymdash-coach#mallqui-gymdash-coach .trainer-exercise-modal :is(button,input,select,textarea){transition:none!important;}
 }
+
+/* REGISTRAR_EJERCICIO_FIGMA_ESTRUCTURA_MALLQUI_2026 */
+/* Ejercicio real asociado a rutina: distribución de la tercera referencia,
+   fondo blanco y botones negro/plomo, sin usar el verde de la plantilla. */
+#mallqui-gymdash-coach#mallqui-gymdash-coach#mallqui-gymdash-coach
+ .trainer-exercise-modal:not(.trainer-routine-modal){
+  display:flex!important;flex-direction:column!important;
+  box-sizing:border-box!important;
+  max-height:calc(100dvh - 32px)!important;
+  width:min(505px,100%)!important;max-width:calc(100vw - 24px)!important;
+  padding:23px 25px 0!important;
+  border-radius:10px!important;
+  overflow:hidden!important;
+  background:#fff!important;
+}
+#mallqui-gymdash-coach#mallqui-gymdash-coach#mallqui-gymdash-coach
+ .trainer-exercise-modal:not(.trainer-routine-modal)>.trainer-exercise-modal-top{
+  flex:0 0 auto!important;
+  margin:0 0 14px!important;
+}
+#mallqui-gymdash-coach#mallqui-gymdash-coach#mallqui-gymdash-coach
+ .trainer-exercise-modal:not(.trainer-routine-modal)>.trainer-exercise-modal-top .trainer-exercise-modal-mark{
+  background:#e9edf2!important;color:#303a49!important;
+  -webkit-text-fill-color:#303a49!important;border-radius:50%!important;
+  width:42px!important;height:42px!important;
+}
+#mallqui-gymdash-coach#mallqui-gymdash-coach#mallqui-gymdash-coach
+ .trainer-exercise-modal:not(.trainer-routine-modal)>h2{
+  flex:0 0 auto!important;font:600 22px/1.3 Inter,"Segoe UI",sans-serif!important;
+  margin:0 0 11px!important;color:#192535!important;-webkit-text-fill-color:#192535!important;
+}
+#mallqui-gymdash-coach#mallqui-gymdash-coach#mallqui-gymdash-coach
+ .trainer-exercise-modal:not(.trainer-routine-modal)>.trainer-exercise-modal-context{
+  flex:0 0 auto!important;margin:0 0 16px!important;
+}
+#mallqui-gymdash-coach#mallqui-gymdash-coach#mallqui-gymdash-coach
+ .trainer-exercise-modal:not(.trainer-routine-modal)>.trainer-exercise-modal-form{
+  flex:1 1 auto!important;
+  min-height:0!important;overflow-y:auto!important;
+  overscroll-behavior:contain!important;
+  gap:16px!important;
+  padding:2px 2px 16px!important;
+  -webkit-overflow-scrolling:touch!important;
+}
+#mallqui-gymdash-coach#mallqui-gymdash-coach#mallqui-gymdash-coach
+ .trainer-exercise-modal:not(.trainer-routine-modal)>.trainer-exercise-modal-form>.trainer-exercise-modal-footer{
+  position:sticky!important;bottom:-16px!important;z-index:2!important;
+  margin:5px 0 0!important;
+  padding:17px 0 19px!important;
+  border-top:1px solid #e8ebf0!important;
+  background:#fff!important;
+}
+#mallqui-gymdash-coach#mallqui-gymdash-coach#mallqui-gymdash-coach
+ .trainer-exercise-modal:not(.trainer-routine-modal) .trainer-exercise-modal-label{
+  gap:7px!important;font-weight:650!important;font-size:12px!important;
+}
+@media(max-width:540px){
+  #mallqui-gymdash-coach#mallqui-gymdash-coach#mallqui-gymdash-coach
+  .trainer-exercise-modal:not(.trainer-routine-modal){
+    padding:18px 16px 0!important;max-height:calc(100dvh - 18px)!important;
+  }
+  #mallqui-gymdash-coach#mallqui-gymdash-coach#mallqui-gymdash-coach
+  .trainer-exercise-modal:not(.trainer-routine-modal)>.trainer-exercise-modal-form{
+    gap:13px!important;
+  }
+}
