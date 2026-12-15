@@ -1811,93 +1811,6 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
       </ng-container>
 
       <ng-container *ngIf="seccion==='productos'">
-        <div class="mg-products-stock-access">
-          <button type="button" class="mg-products-stock-button" [attr.aria-expanded]="mostrarStockEnProductos"
-            aria-controls="mg-stock-en-productos" (click)="alternarStockProductos()">
-            {{mostrarStockEnProductos ? 'Ocultar existencias' : 'Consultar existencias'}}
-          </button>
-        </div>
-        <div class="mg-stock-embedded" id="mg-stock-en-productos" *ngIf="mostrarStockEnProductos">
-        <section class="admin-list-card" aria-label="Control de existencias de productos">
-          <div class="management-heading">
-            <div>
-              <span class="mg-stock-label">CONTROL DE EXISTENCIAS</span>
-              <h2>Stock disponible</h2>
-              <p>Revisa cuántas unidades hay en el gimnasio. Los cambios se registran en Movimientos de stock; los datos del producto se editan en Productos.</p>
-            </div>
-            <div class="mg-stock-actions">
-              <button type="button" class="admin-secondary" (click)="cargarStockPanel()" [disabled]="stockConsultando">
-                {{stockConsultando ? 'Consultando…' : '↻ Actualizar existencias'}}
-              </button>
-              <button type="button" class="admin-primary" (click)="cambiarSegcion('kardex')">Registrar ajuste de stock</button>
-            </div>
-          </div>
-
-          <div *ngIf="stockConsultando" class="mg-stock-loading" role="status" aria-live="polite">
-            Consultando las existencias registradas en MySQL…
-          </div>
-          <div *ngIf="!stockConsultando && stockError" class="mg-stock-error" role="alert">
-            <b>No se pudo consultar el stock.</b>
-            <p>{{stockError}} No se han borrado productos ni existencias.</p>
-            <button type="button" class="admin-secondary" (click)="cargarStockPanel()">Volver a consultar</button>
-          </div>
-
-          <ng-container *ngIf="!stockConsultando && !stockError">
-            <div class="mg-stock-summary">
-              <article><small>PRODUCTOS REGISTRADOS</small><strong>{{productos.length}}</strong><span>Artículos en el catálogo</span></article>
-              <article><small>UNIDADES DISPONIBLES</small><strong>{{stockUnidadesTotales}}</strong><span>Cantidad física registrada</span></article>
-              <article><small>STOCK BAJO</small><strong>{{stockProductosBajos}}</strong><span>Al mínimo configurado o por debajo</span></article>
-              <article><small>AGOTADOS</small><strong>{{stockProductosAgotados}}</strong><span>Sin unidades disponibles</span></article>
-            </div>
-
-            <div class="mg-stock-toolbar">
-              <label class="mg-stock-search">Buscar por producto o código
-                <input type="search" [(ngModel)]="stockBusqueda" placeholder="Ej. guantes o ACC-001" autocomplete="off"
-                       aria-label="Buscar productos por nombre o código">
-              </label>
-              <label class="mg-stock-select">Mostrar
-                <select [(ngModel)]="stockFiltro" aria-label="Filtrar por nivel de stock">
-                  <option value="todos">Todos los productos</option>
-                  <option value="bajo">Stock bajo</option>
-                  <option value="agotado">Agotados</option>
-                </select>
-              </label>
-            </div>
-
-            <div class="table-wrap">
-              <table class="management-table">
-                <thead>
-                  <tr><th>Producto</th><th>Código</th><th>Existencias</th><th>Mínimo</th><th>Estado de stock</th></tr>
-                </thead>
-                <tbody>
-                  <tr *ngFor="let p of stockProductosFiltrados">
-                    <td><b>{{p.nombre_producto}}</b></td>
-                    <td>{{p.codigo_producto || 'Sin código'}}</td>
-                    <td><b>{{p.stock ?? 0}}</b> {{p.unidad_medida || 'unid.'}}</td>
-                    <td>{{p.stock_minimo ?? 0}}</td>
-                    <td>
-                      <span [class.mg-stock-warning]="stockEstadoProducto(p)!=='Disponible'">
-                        {{stockEstadoProducto(p)}}
-                      </span>
-                    </td>
-                  </tr>
-                  <tr *ngIf="!productos.length"><td colspan="5">
-                    No hay productos registrados en la base de datos consultada. Primero regístralos en Productos.
-                  </td></tr>
-                  <tr *ngIf="productos.length && !stockProductosFiltrados.length"><td colspan="5">
-                    No hay productos con los filtros seleccionados.
-                  </td></tr>
-                </tbody>
-              </table>
-            </div>
-            <p class="mg-stock-footnote">Se muestran {{stockProductosFiltrados.length}} de {{productos.length}} productos. Las compras y ventas modifican existencias según sus operaciones guardadas. Los ajustes manuales quedan en Movimientos de stock.</p>
-            <div class="mg-stock-actions mg-stock-foot-actions">
-              <button type="button" class="admin-secondary" (click)="cambiarSegcion('kardex')">Ver historial de movimientos</button>
-              <button type="button" class="admin-secondary" (click)="cambiarSegcion('productos')">Editar productos del catálogo</button>
-            </div>
-          </ng-container>
-        </section>
-        </div>
         <div class="embedded-productos"><app-productos (productosActualizados)="sincronizarCatalogoProductos()"></app-productos></div>
       </ng-container>
 
@@ -4009,7 +3922,6 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   }
 
   gestionProveedoresComprasVisible = false;
-  mostrarStockEnProductos = false;
   mostrarGestionAvanzada = false;
   grupoComplementarioSeleccionado = '';
 
@@ -4361,7 +4273,6 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       // Enlaces antiguos a Seguimiento redirigen a Socios sin borrar registros.
       void this.router.navigate([], {relativeTo:this.route, queryParams:{modulo:'clientes'}, queryParamsHandling:'merge', replaceUrl:true});
     }
-    if(String(moduloEnUrl || '')==='inventario')this.mostrarStockEnProductos=true;
     this.seccion = this.normalizarSegcion(this.route?.snapshot?.data?.['seccion'] || moduloEnUrl || this.seccionInicial || 'dashboard');
     // Las rutinas se gestionan desde el panel del entrenador.
     if (['rutinas','rutinas-admin','rutinas-legacy'].includes(String(moduloEnUrl || '')) && this.route?.snapshot?.routeConfig?.path === 'admin') {
@@ -4423,7 +4334,6 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     // La suscripción no repite consultas después de un clic normal.
     if (this.route?.snapshot?.routeConfig?.path === 'admin') {
       this.navegacionRuta = this.route.queryParamMap?.subscribe(parametros => {
-        if(parametros.get('modulo')==='inventario')this.mostrarStockEnProductos=true;
         const modulo = this.normalizarSegcion(parametros.get('modulo') || this.seccionInicial || 'dashboard');
         if (modulo === this.seccion) return;
         if (modulo !== 'clientes' && this.clienteFormularioAbierto) this.cancelarEdicionCliente();
@@ -6416,13 +6326,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     this.cambiarSegcion(id);
   }
 
-  alternarStockProductos():void {
-    this.mostrarStockEnProductos=!this.mostrarStockEnProductos;
-    if(this.mostrarStockEnProductos)this.cargarStockPanel();
-  }
-
   cambiarSegcion(id: string): void {
-    if(id==='inventario')this.mostrarStockEnProductos=true;
     if(this.vistaMovilAdmin) this.sidebarCerrado = true;
     this.cerrarMenuReserva();
     const destino=this.normalizarSegcion(id);
