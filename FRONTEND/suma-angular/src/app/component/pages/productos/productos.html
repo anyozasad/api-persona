@@ -103,7 +103,6 @@
             @if (producto.foto) {
               <button type="button" class="image-remove-button" (click)="quitarImagen()">Quitar imagen</button>
             }
-            <small>JPG, PNG o WEBP · máximo 5 MB · se optimiza automáticamente y se guarda en MySQL.</small>
             @if (fotoNuevaFormulario && producto.foto && !procesandoImagen) {
               <small class="imagen-lista-para-guardar">✓ Nueva fotografía preparada. Guarda los cambios para actualizarla.</small>
             }
