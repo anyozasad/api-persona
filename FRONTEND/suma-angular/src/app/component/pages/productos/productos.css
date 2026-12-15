@@ -2404,3 +2404,78 @@ tbody tr.stock-row-alert{background:#fffdf6!important}
     animation:none!important;
   }
 }
+
+
+/* MALLQUI GYM · PRECIO COMPRA/VENTA SIN SUPERPOSICIÓN · 2026-12-15 */
+/* Prefijo S/ dentro del campo, separado físicamente del importe:
+   no hay elementos absolutos que puedan tapar los números. */
+:host .productos-page .producto-form-dialog .producto-modal-fields .money-field{
+  position:relative!important;
+  display:flex!important;
+  align-items:stretch!important;
+  width:100%!important;
+  height:42px!important;
+  min-height:42px!important;
+  padding:0!important;
+  margin:0!important;
+  overflow:hidden!important;
+  box-sizing:border-box!important;
+  border:1px solid #dedfe4!important;
+  border-radius:7px!important;
+  background:#f6f6f8!important;
+  box-shadow:none!important;
+}
+:host .productos-page .producto-form-dialog .producto-modal-fields .money-field>span{
+  position:static!important;
+  top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;
+  z-index:auto!important;
+  display:flex!important;
+  flex:0 0 43px!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-width:43px!important;
+  height:auto!important;
+  margin:0!important;
+  padding:0!important;
+  box-sizing:border-box!important;
+  border:0!important;
+  border-right:1px solid #dfe3e8!important;
+  color:#5b6370!important;
+  background:#eef0f3!important;
+  font:700 12px/1 Inter,'Segoe UI',Arial,sans-serif!important;
+  white-space:nowrap!important;
+  pointer-events:none!important;
+}
+:host .productos-page .producto-form-dialog .producto-form .producto-modal-fields .money-field input[type="number"]{
+  display:block!important;
+  position:static!important;
+  flex:1 1 auto!important;
+  min-width:0!important;
+  width:100%!important;
+  max-width:100%!important;
+  height:40px!important;
+  min-height:40px!important;
+  margin:0!important;
+  padding:0 12px!important;
+  box-sizing:border-box!important;
+  border:0!important;
+  border-radius:0!important;
+  outline:0!important;
+  background:transparent!important;
+  color:#20252e!important;
+  box-shadow:none!important;
+  text-align:left!important;
+  font:600 13px/40px Inter,'Segoe UI',Arial,sans-serif!important;
+  letter-spacing:normal!important;
+}
+:host .productos-page .producto-form-dialog .producto-modal-fields .money-field:focus-within{
+  border-color:#8390a1!important;
+  outline:2px solid #b1b8c3!important;
+  outline-offset:1px!important;
+  background:#fff!important;
+}
+:host .productos-page .producto-form-dialog .producto-form .producto-modal-fields .money-field input[type="number"]:focus{
+  outline:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+}
