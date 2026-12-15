@@ -462,39 +462,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
             </section>
           </div>
 
-          <section class="mg-catalog-preview mg-efsrt-product-preview" aria-label="Productos y fotografías reales de MySQL">
-            <header>
-              <div>
-                <span>INVENTARIO</span>
-                <h2>Productos del gimnasio</h2>
-                <p>Productos con fotografías, precios y existencias actualizadas.</p>
-              </div>
-            </header>
-            <div class="mg-catalog-summary" *ngIf="productos.length">
-              <span><strong>{{productos.length}}</strong> productos</span>
-              <span><strong>{{productosConImagenDashboard}}</strong> con foto</span>
-              <span *ngIf="productosConImagenDashboard < productos.length" class="mg-catalog-missing">
-                <strong>{{productos.length - productosConImagenDashboard}}</strong> sin fotografía
-              </span>
-            </div>
-            <div class="mg-catalog-cards" *ngIf="productos.length; else sinProductosEfsrt">
-              <article *ngFor="let p of productosDestacadosDashboard" class="mg-catalog-product">
-                <div class="mg-catalog-product-photo">
-                  <img *ngIf="fotoProductoDisponibleDashboard(p.foto)" [src]="p.foto"
-                    [alt]="'Foto de ' + p.nombre_producto" (error)="p.foto=null">
-                  <span *ngIf="!fotoProductoDisponibleDashboard(p.foto)" class="mg-catalog-no-photo">
-                    <i>▧</i><small>Foto pendiente</small>
-                  </span>
-                </div>
-                <strong>{{p.nombre_producto}}</strong>
-                <small>{{p.codigo_producto || 'Sin código'}} · Stock {{p.stock ?? 0}}</small>
-                <b>S/ {{p.precio_venta ?? 0 | number:'1.2-2'}}</b>
-              </article>
-            </div>
-            <ng-template #sinProductosEfsrt>
-              <p class="mg-efsrt-empty" role="status">{{productosCargando ? 'Cargando productos...' : (productosError || 'Todavía no hay productos registrados. Puedes agregarlos desde Productos.')}}</p>
-            </ng-template>
-          </section>
+          
 
         </section>
       </ng-container>
@@ -4923,8 +4891,6 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       {id:'renovaciones',nombre:'Membresías por vencer',cantidad:Number(d?.membresias?.por_vencer_7_dias||0),icono:'◷'},
       {id:'pagos',nombre:'Pagos pendientes',cantidad:Number(d?.membresias?.pagos_pendientes||0),icono:'S/'},
       {id:'inventario',nombre:'Stock bajo',cantidad:Number(d?.inventario?.productos_stock_bajo||0),icono:'▣'},
-      {id:'rutinas',nombre:'Rutinas pendientes',cantidad:Number(d?.alertas?.rutinas_pendientes||0),icono:'🏋'},
-      {id:'comunicacion',nombre:'Solicitudes pendientes',cantidad:Number(d?.alertas?.soporte_pendiente||0),icono:'✉'},
       {id:'comunicacion',nombre:'Comentarios pendientes',cantidad:Number(d?.alertas?.opiniones_pendientes||0),icono:'★'}
     ].filter(aviso=>aviso.cantidad>0);
   }
@@ -5615,22 +5581,9 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   }
 
   totalAlertasDashboard(): number {
-    const nuevosPagos=this.pagosConfirmadosSinLeer;
-    const totalOriginal=this.dashboard?.alertas?.total;
-    const totalBackend=Number(totalOriginal);
-    if(totalOriginal!==null && totalOriginal!==undefined &&
-       totalOriginal!=='' && Number.isFinite(totalBackend)) {
-      return Math.max(0,totalBackend)+nuevosPagos;
-    }
-
-    const a=this.dashboard?.alertas || {};
-    return Number(a.rutinas_pendientes||0)
-      + Number(a.soporte_pendiente||0)
-      + Number(a.opiniones_pendientes||0)
-      + Number(this.dashboard?.inventario?.productos_stock_bajo||0)
-      + Number(this.dashboard?.membresias?.por_vencer_7_dias||0)
-      + Number(this.dashboard?.membresias?.pagos_pendientes||0)
-      + nuevosPagos;
+    return this.alertasRapidasDashboard.reduce(
+      (total, aviso) => total + aviso.cantidad, 0
+    ) + this.pagosConfirmadosSinLeer;
   }
 
   get sistemaSincronizado(): boolean {
