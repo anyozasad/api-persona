@@ -622,3 +622,27 @@
     min-height:205px!important;padding:18px!important;
   }
 }
+
+
+/* RUTINA_EDITAR_ABRE_MODAL_NO_EXPANDE_TARJETA_2026 */
+/* El estado sigue viéndose igual, pero da acceso voluntario a las opciones
+   avanzadas; Editar rutina abre directamente el modal de Registrar ejercicio. */
+#mallqui-gymdash-coach#mallqui-gymdash-coach#mallqui-gymdash-coach.gd-trainer-routine-mode
+ #trainer-routines-list .trainer-routine-title button.trainer-routine-status-toggle {
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:31px!important;
+  max-width:fit-content!important;
+  cursor:pointer!important;
+  font:650 11px/1.25 Inter,"Segoe UI",sans-serif!important;
+  text-align:center!important;
+  box-sizing:border-box!important;
+}
+#mallqui-gymdash-coach#mallqui-gymdash-coach#mallqui-gymdash-coach.gd-trainer-routine-mode
+ #trainer-routines-list .trainer-routine-title button.trainer-routine-status-toggle:hover,
+#mallqui-gymdash-coach#mallqui-gymdash-coach#mallqui-gymdash-coach.gd-trainer-routine-mode
+ #trainer-routines-list .trainer-routine-title button.trainer-routine-status-toggle:focus-visible {
+  outline:2px solid #8190a4!important;
+  outline-offset:2px!important;
+}

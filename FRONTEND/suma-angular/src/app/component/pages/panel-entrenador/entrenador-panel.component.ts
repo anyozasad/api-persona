@@ -956,6 +956,7 @@ export class EntrenadorPanelComponent implements OnInit, OnDestroy {
     }
     const mismaRutina=Number(this.detalleForm.id_rutina||0)===id;
     if(mismaRutina && this.seccion==='rutinas'){
+      this.rutinaGestionAbiertaId=0;
       this.enfocarPasoEjercicio();
       return;
     }
@@ -985,6 +986,7 @@ export class EntrenadorPanelComponent implements OnInit, OnDestroy {
     }
     this.cancelarEdicionRutina();
     this.cancelarEdicionEjercicio(id);
+    this.rutinaGestionAbiertaId=0;
     this.filtroEstadoRutinas='Todas';
     this.cambiar('rutinas');
     this.enfocarPasoEjercicio();
@@ -1330,7 +1332,9 @@ export class EntrenadorPanelComponent implements OnInit, OnDestroy {
             return { ...r, detalles };
           });
         }
-        this.rutinaGestionAbiertaId=datos.id_rutina;
+        // Mantener la tarjeta compacta: al guardar no se expande el bloque
+        // de detalles; el botón Editar rutina vuelve a abrir el modal.
+        this.rutinaGestionAbiertaId=0;
         this.cancelarEdicionEjercicio();
         this.ok(eraEdicion ? 'Ejercicio actualizado y guardado' : 'Ejercicio registrado y guardado');
         this.cargar();
