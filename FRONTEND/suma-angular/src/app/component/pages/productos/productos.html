@@ -187,13 +187,6 @@
           <option value="nombre">Nombre</option>
         </select>
       </label>
-      <label class="gd-shop-only-stock">
-        <input type="checkbox" [(ngModel)]="soloGaleriaStock">
-        <span>Solo con stock</span>
-      </label>
-      <button type="button" class="gd-shop-clean"
-        *ngIf="busqueda || categoriaGaleria!=='Todas' || soloGaleriaStock || ordenGaleria!=='disponibilidad'"
-        (click)="limpiarFiltrosGaleria()">Restablecer</button>
     </div>
     <nav class="gd-shop-categories" aria-label="Categorías de productos">
       <button type="button" [class.active]="categoriaGaleria==='Todas'"
