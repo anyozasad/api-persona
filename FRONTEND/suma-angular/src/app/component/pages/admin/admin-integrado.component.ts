@@ -93,6 +93,19 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
             <button type="button" class="mg-vigor-alert-close" (click)="cerrarMenusMantis()" aria-label="Cerrar notificaciones">×</button>
           </div>
         </div>
+        <div class="mg-admin-payment-alerts" *ngIf="notificacionesPagosRealizados.length" aria-label="Pagos confirmados de clientes">
+          <strong class="mg-admin-payment-alerts-title">PAGOS RECIBIDOS</strong>
+          <button type="button" class="mg-admin-payment-alert" *ngFor="let aviso of notificacionesPagosRealizados.slice(0,8)"
+                  (click)="irAAccesoRapido(aviso.destino)">
+            <span class="mg-admin-payment-alert-icon" aria-hidden="true">S/</span>
+            <span class="mg-admin-payment-alert-content">
+              <strong>{{aviso.cliente}} realizó un pago</strong>
+              <small>{{aviso.concepto}} · S/ {{aviso.monto | number:'1.2-2'}}</small>
+              <small>{{aviso.fecha | date:'dd/MM/yyyy HH:mm'}}</small>
+            </span>
+            <span class="mg-admin-payment-alert-unread" *ngIf="!pagosNotificadosVistos.has(aviso.id)" aria-label="Nuevo"></span>
+          </button>
+        </div>
         <p class="mg-mantis-dropdown-subtitle" *ngIf="alertasRapidasDashboard.length">Revisa tus tareas pendientes del gimnasio.</p>
         <div *ngIf="alertasRapidasDashboard.length" class="mg-vigor-alert-list">
           <button type="button" class="mg-vigor-alert-item" *ngFor="let aviso of alertasRapidasDashboard" (click)="irAAccesoRapido(aviso.id)">
@@ -104,7 +117,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
             <span class="mg-vigor-alert-arrow" aria-hidden="true">›</span>
           </button>
         </div>
-        <p *ngIf="!alertasRapidasDashboard.length" class="mg-mantis-no-alerts">No tienes pendientes registrados.</p>
+        <p *ngIf="!alertasRapidasDashboard.length && !notificacionesPagosRealizados.length" class="mg-mantis-no-alerts">No tienes avisos registrados.</p>
       </div>
 
       <div *ngIf="perfilAbiertoMantis" class="mg-mantis-dropdown mg-mantis-profile-dropdown gd-account-final" role="region" aria-label="Opciones de mi cuenta">
@@ -422,34 +435,6 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
                 <button type="button" (click)="cambiarSegcion('reservas')">Gestionar reservas →</button>
               </div>
             </article>
-          </section>
-
-          <!-- Resumen de solicitudes y pagos de MySQL. No marcar productos
-               como cobrados si solo existe un pedido a recepción. -->
-          <section class="mg-client-payments-live" aria-label="Pagos y pedidos de clientes">
-            <header><h2>Pagos y pedidos de clientes</h2>
-              <p>Se sincronizan con Administración. Un pedido pendiente no significa que se haya cobrado.</p>
-            </header>
-            <div class="mg-client-payments-grid">
-              <article class="mg-client-payments-card">
-                <header><h3>Pagos de membresías</h3><button type="button" (click)="cambiarSegcion('pagos')">Ver pagos</button></header>
-                <div *ngFor="let pago of pagosRecientesDashboard" class="mg-client-payment-row">
-                  <div><strong>{{clientePago(pago)}}</strong><small>{{planPago(pago)}} · {{pago.metodo_pago}}</small></div>
-                  <div><strong>S/ {{pago.monto | number:'1.2-2'}}</strong>
-                    <small>{{pago.estado_pago==='Completado' ? 'Pago confirmado' : 'Pendiente de verificación'}}</small>
-                  </div>
-                </div>
-                <p *ngIf="!pagosRecientesDashboard.length">Todavía no hay pagos registrados.</p>
-              </article>
-              <article class="mg-client-payments-card">
-                <header><h3>Pedidos de productos</h3><button type="button" (click)="cambiarSegcion('comunicacion')">Ver pedidos</button></header>
-                <div *ngFor="let pedido of pedidosClientesDashboard" class="mg-client-payment-row">
-                  <div><strong>Pedido #{{pedido.id_soporte}}</strong><small>{{pedido.asunto}}</small></div>
-                  <div><small>{{pedido.estado==='Pendiente' ? 'Pendiente de cobro' : 'Solicitud atendida'}}</small></div>
-                </div>
-                <p *ngIf="!pedidosClientesDashboard.length">{{pedidosDashboardError || (pedidosDashboardCargando ? 'Consultando pedidos...' : 'Sin pedidos registrados.')}}</p>
-              </article>
-            </div>
           </section>
 
           <section class="mg-efsrt-pulse" *ngIf="(dashboard?.membresias?.por_vencer_7_dias ?? 0)>0 || (dashboard?.inventario?.productos_stock_bajo ?? 0)>0 || (dashboard?.membresias?.pagos_pendientes ?? 0)>0" aria-label="Pendientes de la operación del gimnasio">
@@ -4150,9 +4135,10 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   estadoOperativoDashboard: any = null;
   erroresSincronizacion: string[] = [];
   autoRefreshActivo = true;
-  pedidosClientesDashboard:any[]=[];
-  pedidosDashboardCargando=false;
-  pedidosDashboardError='';
+  notificacionesPagosRealizados:Array<{id:string;cliente:string;concepto:string;monto:number;fecha:string;destino:string}>=[];
+  pagosNotificadosVistos=new Set<string>();
+  private pagosAvisosCargando=false;
+  private readonly pagosAvisosClave='mallqui_admin_pagos_confirmados_v1';
   busquedaAdmin = '';
   nutricionPreview: any[] = [];
   suiteModules = ['nutricion','equipos','eventos','galeria','noticias','salarios','ingresos','facturas'];
@@ -4910,6 +4896,13 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     if (this.seccion === 'dashboard') this.actualizarDashboardCompleto();
     else this.cargarSegcion(this.seccion);
 
+    try {
+      const guardados=JSON.parse(localStorage.getItem(this.pagosAvisosClave)||'[]');
+      if(Array.isArray(guardados))this.pagosNotificadosVistos=new Set(
+        guardados.filter((x:any)=>typeof x==='string').slice(-150));
+    }catch{this.pagosNotificadosVistos=new Set<string>();}
+    this.cargarNotificacionesPagosConfirmados();
+
     // Atrás/Adelante vuelve al módulo seleccionado, sin perder la URL.
     // La suscripción no repite consultas después de un clic normal.
     if (this.route?.snapshot?.routeConfig?.path === 'admin') {
@@ -4927,8 +4920,9 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
 
     // Refresco inteligente: no interrumpe formularios ni trabaja cuando la pestaña está oculta.
     this.autoRefreshId = setInterval(() => {
-      if (this.autoRefreshActivo && !document.hidden && !this.actualizandoDatos && this.puedeAutoActualizar) {
-        this.actualizarSegcionActual(true);
+      if(this.autoRefreshActivo && !document.hidden){
+        this.cargarNotificacionesPagosConfirmados();
+        if(!this.actualizandoDatos && this.puedeAutoActualizar)this.actualizarSegcionActual(true);
       }
     }, 15000);
   }
@@ -5568,10 +5562,63 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     this.busquedaAbierta=true;
   }
 
+  /** Consulta confirmaciones reales de MySQL, no solicitudes ni checkouts iniciados. */
+  cargarNotificacionesPagosConfirmados():void {
+    if(this.pagosAvisosCargando)return;
+    this.pagosAvisosCargando=true;
+    forkJoin({
+      membresias:this.api.pagos().pipe(timeout(20000),catchError(()=>of(null))),
+      ventas:this.api.ventas().pipe(timeout(20000),catchError(()=>of(null)))
+    }).subscribe({
+      next:({membresias,ventas}:any)=>{
+        this.pagosAvisosCargando=false;
+        const anteriores=this.notificacionesPagosRealizados;
+        const membresiasPagadas=Array.isArray(membresias)
+          ? membresias.filter((p:any)=>p?.estado_pago==='Completado' && Number(p?.id_pago)>0)
+            .map((p:any)=>({
+              id:'m-'+p.id_pago,
+              cliente:this.clientePago(p)==='-' ? 'Cliente' : this.clientePago(p),
+              concepto:'Membresía · '+this.planPago(p),
+              monto:Number(p.monto)||0,
+              fecha:String(p.fecha_pago||''),
+              destino:'pagos'
+            }))
+          : anteriores.filter(x=>x.id.startsWith('m-'));
+        const ventasRegistradas=Array.isArray(ventas)
+          ? ventas.filter((v:any)=>v?.estado==='Registrado' && Number(v?.id_venta)>0)
+            .map((v:any)=>({
+              id:'v-'+v.id_venta,
+              cliente:this.nombreCliente(v.cliente)==='-' ? 'Cliente' : this.nombreCliente(v.cliente),
+              concepto:'Compra de productos',
+              monto:Number(v.total)||0,
+              fecha:String(v.fecha_venta||''),
+              destino:'ventas'
+            }))
+          : anteriores.filter(x=>x.id.startsWith('v-'));
+        this.notificacionesPagosRealizados=[...membresiasPagadas,...ventasRegistradas]
+          .filter(x=>x.monto>0 && x.fecha)
+          .sort((a,b)=>new Date(b.fecha).getTime()-new Date(a.fecha).getTime())
+          .slice(0,12);
+      },
+      error:()=>{this.pagosAvisosCargando=false;}
+    });
+  }
+
+  get pagosConfirmadosSinLeer():number {
+    return this.notificacionesPagosRealizados.filter(x=>!this.pagosNotificadosVistos.has(x.id)).length;
+  }
+
+  marcarPagosConfirmadosVistos():void {
+    this.notificacionesPagosRealizados.forEach(x=>this.pagosNotificadosVistos.add(x.id));
+    try{localStorage.setItem(this.pagosAvisosClave,JSON.stringify([...this.pagosNotificadosVistos].slice(-150)));}
+    catch{/* La lista de avisos sigue visible en esta sesión. */}
+  }
+
   alternarAlertasMantis():void{
     const abierto=!this.avisosAbiertos;
     this.cerrarMenusMantis();
     this.avisosAbiertos=abierto;
+    if(abierto)this.marcarPagosConfirmadosVistos();
   }
 
   alternarPerfilMantis():void{
@@ -6190,11 +6237,12 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   }
 
   totalAlertasDashboard(): number {
+    const nuevosPagos=this.pagosConfirmadosSinLeer;
     const totalOriginal=this.dashboard?.alertas?.total;
     const totalBackend=Number(totalOriginal);
     if(totalOriginal!==null && totalOriginal!==undefined &&
        totalOriginal!=='' && Number.isFinite(totalBackend)) {
-      return Math.max(0,totalBackend);
+      return Math.max(0,totalBackend)+nuevosPagos;
     }
 
     const a=this.dashboard?.alertas || {};
@@ -6203,7 +6251,8 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       + Number(a.opiniones_pendientes||0)
       + Number(this.dashboard?.inventario?.productos_stock_bajo||0)
       + Number(this.dashboard?.membresias?.por_vencer_7_dias||0)
-      + Number(this.dashboard?.membresias?.pagos_pendientes||0);
+      + Number(this.dashboard?.membresias?.pagos_pendientes||0)
+      + nuevosPagos;
   }
 
   get sistemaSincronizado(): boolean {
@@ -6270,32 +6319,8 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     return 'Datos reales disponibles desde Laravel y MySQL. Los datos del instituto solo estarán aquí si se importó su base.';
   }
 
-  /** Pedidos enviados a recepción: nunca equivalen a un pago confirmado. */
-  cargarPedidosDashboard():void {
-    if(this.pedidosDashboardCargando || this.seccion!=='dashboard')return;
-    this.pedidosDashboardCargando=true;
-    this.pedidosDashboardError='';
-    this.api.solicitudesSoporte().pipe(timeout(20000)).subscribe({
-      next:(items:any[])=>{
-        this.pedidosDashboardCargando=false;
-        if(!Array.isArray(items)){this.pedidosDashboardError='Respuesta inválida de pedidos';return;}
-        this.pedidosClientesDashboard=items.filter((x:any)=>
-          /^Pedido de producto #/i.test(String(x?.asunto||'')))
-          .sort((a:any,b:any)=>new Date(b?.fecha||0).getTime()-new Date(a?.fecha||0).getTime())
-          .slice(0,5);
-      },
-      error:()=>{this.pedidosDashboardCargando=false;this.pedidosDashboardError='No se pudieron consultar los pedidos';}
-    });
-  }
-  /** Estados obtenidos de la base de datos, no de una redirección del navegador. */
-  get pagosRecientesDashboard():any[] {
-    return this.pagos.filter((x:any)=>['Pendiente','Completado'].includes(String(x?.estado_pago||'')))
-      .slice().sort((a:any,b:any)=>new Date(b?.fecha_pago||0).getTime()-new Date(a?.fecha_pago||0).getTime())
-      .slice(0,5);
-  }
   actualizarDashboardCompleto(): void {
     if(this.actualizandoDatos) return;
-    this.cargarPedidosDashboard();
     this.actualizandoDatos=true;
     this.dashboardCargando=!this.dashboard;
     this.dashboardRapidoCargando=!this.dashboard;
