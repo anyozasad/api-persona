@@ -130,15 +130,6 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
         <button type="button" class="gd-account-action" (click)="gdAbrirSeguridadCuenta()"><span class="gd-account-menu-icon" aria-hidden="true">♢</span><span>Cambiar contraseña y permisos</span></button>
         <button type="button" class="gd-account-action" (click)="gdAbrirHerramientasAvanzadas()"><span class="gd-account-menu-icon" aria-hidden="true">▤</span><span>Herramientas y diagnóstico avanzados</span></button>
         <button type="button" class="gd-account-action" (click)="actualizarSegcionActual(); cerrarMenusMantis()"><span class="gd-account-menu-icon" aria-hidden="true">↻</span><span>Actualizar pantalla</span></button>
-        <button type="button" class="gd-account-action gd-other-areas-toggle" [attr.aria-expanded]="gdOtrasAreasAbiertas" aria-controls="gd-other-account-areas"
-          (click)="gdOtrasAreasAbiertas=!gdOtrasAreasAbiertas"><span class="gd-account-menu-icon" aria-hidden="true">☷</span><span>Otras funciones del gimnasio</span><span class="gd-other-areas-chevron" aria-hidden="true">{{gdOtrasAreasAbiertas ? '⌃' : '⌄'}}</span></button>
-        <div *ngIf="gdOtrasAreasAbiertas" id="gd-other-account-areas" class="gd-other-areas" role="group" aria-label="Otras funciones de Mallqui Gym">
-          <div class="gd-other-area-group" *ngFor="let area of areasPanelAdmin">
-            <strong>{{area.nombre}}</strong>
-            <button type="button" *ngFor="let tarea of area.opciones"
-              (click)="gdOtrasAreasAbiertas=false;cambiarSegcion(tarea.id)">{{tarea.nombre}}</button>
-          </div>
-        </div>
         <button type="button" class="gd-account-action gd-account-logout" (click)="cerrarMenusMantis(); cerrarSesion()"><span class="gd-account-menu-icon" aria-hidden="true">↪</span><span>Cerrar sesión</span></button>
       </div>
     </header>
