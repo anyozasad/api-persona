@@ -182,3 +182,196 @@
 #mallqui-gymdash-reference.gd-products-screen .productos-page .gd-shop-categories>button.active{
   color:#1b2430!important;-webkit-text-fill-color:#1b2430!important;
 }
+
+
+/* FIGMA · cabecera limpia en Ventas, Productos y sus cuatro pestañas */
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-sales-screen >header.mg-current-topbar,
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen >header.mg-current-topbar {
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:16px!important;
+  height:68px!important;
+  min-height:68px!important;
+  padding:0 25px!important;
+  margin:0!important;
+  background:#fff!important;
+  border:0!important;
+  border-bottom:1px solid #e8eaee!important;
+  box-shadow:none!important;
+  box-sizing:border-box!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-sales-screen >header.mg-current-topbar .mg-mantis-identity,
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen >header.mg-current-topbar .mg-mantis-identity {
+  display:flex!important;
+  flex:1 1 auto!important;
+  min-width:0!important;
+  width:auto!important;
+  gap:8px!important;
+  align-items:center!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-sales-screen >header.mg-current-topbar .mg-top-greeting,
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen >header.mg-current-topbar .mg-top-greeting {
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:center!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-sales-screen >header.mg-current-topbar .mg-top-greeting h1,
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen >header.mg-current-topbar .mg-top-greeting h1 {
+  display:block!important;
+  width:auto!important;
+  max-width:100%!important;
+  margin:0!important;
+  font:650 24px/1.2 Inter,'Segoe UI',Arial,sans-serif!important;
+  letter-spacing:-.025em!important;
+  color:#151b26!important;
+  -webkit-text-fill-color:#151b26!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-sales-screen >header.mg-current-topbar .mg-top-greeting>span,
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen >header.mg-current-topbar .mg-top-greeting>span,
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-sales-screen >header.mg-current-topbar .mg-mantis-search-wrap,
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen >header.mg-current-topbar .mg-mantis-search-wrap {
+  display:none!important;
+}
+/* Buscar módulos y fecha no se borran del sistema: se muestran en otras vistas. */
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-sales-screen >header.mg-current-topbar .mg-mantis-top-actions,
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen >header.mg-current-topbar .mg-mantis-top-actions {
+  display:flex!important;
+  flex:0 0 auto!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  min-width:0!important;
+  width:auto!important;
+  gap:11px!important;
+  margin:0 0 0 auto!important;
+  padding:0!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-sales-screen >header.mg-current-topbar .mg-mantis-bell,
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen >header.mg-current-topbar .mg-mantis-bell {
+  display:grid!important;
+  place-items:center!important;
+  width:38px!important;height:38px!important;min-width:38px!important;
+  background:transparent!important;
+  color:#4f5868!important;
+  border:0!important;border-radius:50%!important;
+  box-shadow:none!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-sales-screen >header.mg-current-topbar .mg-mantis-bell:hover,
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen >header.mg-current-topbar .mg-mantis-bell:hover {
+  background:#f1f3f6!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-sales-screen >header.mg-current-topbar .mg-mantis-profile-button,
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen >header.mg-current-topbar .mg-mantis-profile-button {
+  display:inline-flex!important;
+  flex:0 0 auto!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  gap:9px!important;
+  width:auto!important;
+  max-width:none!important;
+  min-width:0!important;
+  height:44px!important;
+  margin:0!important;
+  padding:4px 7px!important;
+  background:transparent!important;
+  color:#273140!important;
+  border:0!important;
+  border-radius:7px!important;
+  box-shadow:none!important;
+  cursor:pointer;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-sales-screen >header.mg-current-topbar .mg-mantis-profile-button:hover,
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen >header.mg-current-topbar .mg-mantis-profile-button:hover {
+  background:#f3f4f7!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-sales-screen >header.mg-current-topbar .mg-mantis-profile-button .gd-user-avatar,
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen >header.mg-current-topbar .mg-mantis-profile-button .gd-user-avatar {
+  display:grid!important;
+  flex:0 0 35px!important;
+  place-items:center!important;
+  width:35px!important;min-width:35px!important;height:35px!important;
+  background:#edf0f3!important;
+  color:#586577!important;
+  border-radius:50%!important;
+  font:600 12px/1 Inter,'Segoe UI',Arial,sans-serif!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-sales-screen >header.mg-current-topbar .mg-mantis-profile-button .gd-profile-fullname,
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen >header.mg-current-topbar .mg-mantis-profile-button .gd-profile-fullname {
+  display:block!important;
+  max-width:180px!important;
+  min-width:0!important;
+  overflow:hidden!important;
+  white-space:nowrap!important;
+  text-overflow:ellipsis!important;
+  font:550 13px/1.2 Inter,'Segoe UI',Arial,sans-serif!important;
+  color:#303845!important;
+  -webkit-text-fill-color:#303845!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-sales-screen >header.mg-current-topbar .mg-mantis-profile-button .gd-account-chevron,
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen >header.mg-current-topbar .mg-mantis-profile-button .gd-account-chevron {
+  display:inline-block!important;
+  font-size:17px!important;
+  line-height:1!important;
+  color:#687486!important;
+  -webkit-text-fill-color:#687486!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-sales-screen >header.mg-current-topbar .mg-mantis-profile-button>svg,
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen >header.mg-current-topbar .mg-mantis-profile-button>svg {
+  display:none!important;
+}
+@media (min-width:901px){
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-sales-screen:not(.admin-sidebar-collapsed) >header.mg-current-topbar .mg-mantis-nav-toggle,
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen:not(.admin-sidebar-collapsed) >header.mg-current-topbar .mg-mantis-nav-toggle {
+    display:none!important;
+  }
+}
+@media (max-width:900px){
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-sales-screen >header.mg-current-topbar,
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen >header.mg-current-topbar {
+    height:64px!important;min-height:64px!important;
+    padding:0 13px!important;gap:9px!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-sales-screen >header.mg-current-topbar .mg-mantis-identity,
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen >header.mg-current-topbar .mg-mantis-identity {
+    flex:1 1 auto!important;min-width:0!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-sales-screen >header.mg-current-topbar .mg-mantis-top-actions,
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen >header.mg-current-topbar .mg-mantis-top-actions {
+    flex:0 0 auto!important;gap:4px!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-sales-screen >header.mg-current-topbar .mg-mantis-profile-button .gd-profile-fullname,
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen >header.mg-current-topbar .mg-mantis-profile-button .gd-profile-fullname,
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-sales-screen >header.mg-current-topbar .mg-mantis-profile-button .gd-account-chevron,
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen >header.mg-current-topbar .mg-mantis-profile-button .gd-account-chevron {
+    display:none!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-sales-screen >header.mg-current-topbar .mg-mantis-profile-button,
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen >header.mg-current-topbar .mg-mantis-profile-button {
+    width:42px!important;min-width:42px!important;max-width:42px!important;
+    height:42px!important;padding:3px!important;
+    justify-content:center!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-sales-screen >header.mg-current-topbar .mg-top-greeting h1,
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen >header.mg-current-topbar .mg-top-greeting h1 {
+    font-size:clamp(18px,4.3vw,23px)!important;
+  }
+}
+@media (max-width:540px) {
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-sales-screen >header.mg-current-topbar,
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen >header.mg-current-topbar {
+    padding:0 10px!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-sales-screen >header.mg-current-topbar .mg-mantis-nav-toggle,
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen >header.mg-current-topbar .mg-mantis-nav-toggle {
+    width:35px!important;min-width:35px!important;height:35px!important;
+  }
+}
