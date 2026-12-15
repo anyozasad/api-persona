@@ -19,7 +19,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
   styleUrls: ['../mallqui-admin.css', '../ui-readable.css', './styles/admin-live.css', '../crossfit-final.css', './styles/admin-dashboard-polish.css', './styles/admin-dashboard-premium.css', './styles/admin-mantis-interactions.css', './styles/admin-dashboard-refined.css', './styles/admin-mantis-reference.css', './styles/admin-efsrt-validation.css', './styles/admin-mallqui-original-palette.css', './styles/admin-claridad.css', './styles/admin-efsrt-simplificado.css', './styles/admin-navegacion-clara.css', './styles/admin-usabilidad.css', './styles/admin-ux-claridad-final.css', './styles/admin-auditoria-practica.css', './styles/admin-pasos-faciles.css', './styles/admin-experiencia-amigable.css', './styles/admin-carbon-premium.css', './styles/admin-reservas-claras.css', './styles/admin-ui-product-finish.css', './styles/admin-mobile-topbar.css', './styles/admin-identidad-premium-real.css', './styles/admin-diseno-referencia-vigorlook.css', './styles/admin-vigorlook-sistema-unificado.css', './styles/admin-navegacion-interior-editorial.css', './styles/admin-menu-logout-premium-final.css', './styles/admin-notificaciones-vigorlook-premium.css', './styles/admin-cinco-modulos-refinados.css', './styles/admin-gymdash-figma-2026.css', './styles/admin-gymdash-layout-final.css', './styles/admin-gymdash-fidelidad-final.css', './styles/admin-gymdash-captura-exacta.css', './styles/admin-gymdash-usuarios-cards.css', './styles/admin-gymdash-menu-botones.css', './styles/admin-gymdash-config-fiel.css', './styles/admin-rutinas-figma-fiel.css', './styles/admin-usuarios-figma-fiel.css', './styles/admin-ejercicios-modal-figma.css', './styles/admin-gymdash-menu-colapsable.css', './styles/admin-gymdash-cuenta-final.css', './styles/admin-mobile-responsive-final-2026.css', './styles/admin-gymdash-productos-final.css', './styles/admin-mobile-cards-readable-2026.css', './styles/admin-entradas-suaves-2026.css', './styles/admin-ventas-productos-figma-final-2026.css'],
   encapsulation: ViewEncapsulation.None,
   template: `
-  <div id="mallqui-gymdash-reference" class="admin-shell admin-home-redesign mg-admin-studio mg-admin-vigorlook" [class.admin-sidebar-collapsed]="sidebarCerrado" [class.mg-mantis-collapsed]="sidebarCerrado" [class.mg-mantis-dark]="modoDashboard==='oscuro'" [class.mg-mantis-compact]="densidadDashboard==='compacta'" [class.mg-gymdash-home]="seccion==='dashboard'" [class.gd-members-screen]="seccion==='clientes'" [class.gd-figma-primary]="gdVistaFigmaPrincipal" [class.gd-products-screen]="['productos','inventario','compras','proveedores'].includes(seccion)" [class.gd-sales-screen]="['ventas','historial-ventas','caja','gastos'].includes(seccion)">
+  <div id="mallqui-gymdash-reference" class="admin-shell admin-home-redesign mg-admin-studio mg-admin-vigorlook" [class.admin-sidebar-collapsed]="sidebarCerrado" [class.mg-mantis-collapsed]="sidebarCerrado" [class.mg-mantis-dark]="modoDashboard==='oscuro'" [class.mg-mantis-compact]="densidadDashboard==='compacta'" [class.mg-gymdash-home]="seccion==='dashboard'" [class.gd-members-screen]="seccion==='clientes'" [class.gd-figma-primary]="gdVistaFigmaPrincipal" [class.gd-products-screen]="seccion==='productos'">
     <header class="mg-current-topbar">
       <div class="mg-mantis-identity">
         <button type="button" class="mg-mantis-icon-button mg-mantis-nav-toggle" (click)="toggleSidebar()"
@@ -260,7 +260,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
         </button>
       </div>
 
-      <section class="mg-focus-taskbar mg-compact-modules mg-role-nav" *ngIf="!['ventas','historial-ventas','caja','gastos','productos','inventario','compras','proveedores'].includes(seccion) && seccion!=='membresias' && areaActualAdmin as area" [attr.aria-label]="'Módulos de '+area.nombre">
+      <section class="mg-focus-taskbar mg-compact-modules mg-role-nav" *ngIf="seccion!=='productos' && seccion!=='membresias' && areaActualAdmin as area" [attr.aria-label]="'Módulos de '+area.nombre">
         <nav class="mg-focus-task-tabs" [attr.aria-label]="'Elegir tarea en '+area.nombre">
           <button type="button" *ngFor="let tarea of area.opciones"
             [class.active]="seccion===tarea.id"
@@ -294,7 +294,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
           <p>{{subtituloActual}}</p>
         </div>
         <div class="mg-module-shell-actions">
-          <span class="mg-module-state" *ngIf="['configuracion','caja','gastos','verificacion-efsrt','inventario','productos','kardex'].includes(seccion)">{{estadoModuloActual}}</span>
+          <span class="mg-module-state" *ngIf="['configuracion','verificacion-efsrt','productos','kardex'].includes(seccion)">{{estadoModuloActual}}</span>
           <button type="button" class="mg-back-home"
             (click)="cambiarSegcion(['usuarios','auditoria','mantenimiento-sistema','verificacion-efsrt'].includes(seccion) ? 'configuracion' : 'dashboard')"
             [attr.aria-label]="['usuarios','auditoria','mantenimiento-sistema','verificacion-efsrt'].includes(seccion) ? 'Volver a configuración' : 'Volver al panel principal'">
@@ -1075,8 +1075,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
                 </div>
                 <p *ngIf="membresiaForm.metodo_pago==='Efectivo' && !caja?.caja_abierta"
                    class="gd-member-quick-alert" role="status">
-                  Debes abrir Caja para registrar el cobro en efectivo.
-                  <button type="button" (click)="irACajaParaContinuar('membresias')">Ir a Caja</button>
+                  Para continuar con el cobro desde esta pantalla, selecciona Yape, Plin, Transferencia o Tarjeta.
                 </p>
                 <p *ngIf="planEnMembresia" class="gd-member-quick-total">
                   <span>Total a registrar</span>
@@ -1900,315 +1899,6 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
         </section>
         </div>
         <div class="embedded-productos"><app-productos (productosActualizados)="sincronizarCatalogoProductos()"></app-productos></div>
-      </ng-container>
-
-      <ng-container *ngIf="seccion==='compras' && gestionProveedoresComprasVisible">
-        <section class="management-grid" aria-label="Gestión de proveedores para compras">
-          <article class="admin-form-card">
-            <div class="management-heading"><div><h2>{{proveedorEditandoId ? 'Editar proveedor' : 'Nuevo proveedor'}}</h2><p>{{proveedorEditandoId ? 'Modifica los datos y guarda los cambios.' : 'Registro directo en Laravel.'}}</p></div><button type="button" class="admin-secondary" (click)="gestionProveedoresComprasVisible=false;cancelarEdicionProveedor()">Cerrar</button></div>
-            <form (ngSubmit)="guardarProveedor()">
-              <div class="form-row"><label>RUC<input [(ngModel)]="proveedorForm.ruc" name="pruc" required></label><label>Razón social<input [(ngModel)]="proveedorForm.razon_social" name="prazon" required></label></div>
-              <div class="form-row"><label>Contacto<input [(ngModel)]="proveedorForm.contacto" name="pcontacto"></label><label>Teléfono<input [(ngModel)]="proveedorForm.telefono" name="ptelefono"></label></div>
-              <label>Correo<input type="email" [(ngModel)]="proveedorForm.correo" name="pcorreo"></label>
-              <label>Dirección<input [(ngModel)]="proveedorForm.direccion" name="pdireccion"></label>
-              <label>Estado<select [(ngModel)]="proveedorForm.estado" name="pestado"><option>Activo</option><option>Inactivo</option></select></label>
-              <div class="form-row">
-                <button class="admin-primary" type="submit">{{proveedorEditandoId ? 'Guardar cambios' : 'Guardar proveedor'}}</button>
-                <button *ngIf="proveedorEditandoId" class="admin-secondary" type="button" (click)="cancelarEdicionProveedor()">Cancelar</button>
-              </div>
-            </form>
-          </article>
-          <article class="admin-list-card wide-card">
-            <div class="management-heading"><div><h2>Proveedores</h2><p>{{proveedores.length}} registrados.</p></div></div>
-            
-            <div class="mg-membership-search mg-context-search" role="search" aria-label="Buscar proveedores registrados">
-              <label class="mg-membership-search-input" for="mg-buscar-proveedores">
-                <span aria-hidden="true">⌕</span>
-                <input id="mg-buscar-proveedores" type="search" [(ngModel)]="busquedasTablas['proveedores']"
-                  placeholder="RUC, razón social, contacto o teléfono" aria-label="Buscar proveedores: RUC, razón social, contacto o teléfono"
-                  autocomplete="off" spellcheck="false">
-              </label>
-              <button type="button" *ngIf="busquedasTablas['proveedores']" class="mg-membership-search-clear"
-                (click)="busquedasTablas['proveedores']=''" aria-label="Limpiar búsqueda de proveedores">Limpiar</button>
-              <span class="mg-membership-search-count" role="status" aria-live="polite">
-                {{proveedoresBuscados.length}} de {{proveedores.length}} proveedores
-              </span>
-            </div>
-            <p class="mg-context-empty" *ngIf="proveedores.length && !proveedoresBuscados.length">
-              No se encontraron proveedores con ese criterio.
-              <button type="button" (click)="busquedasTablas['proveedores']=''">Ver todos</button>
-            </p>
-            <div class="table-wrap"><table class="management-table"><thead><tr><th>RUC</th><th>Razón social</th><th>Contacto</th><th>Teléfono</th><th>Estado</th><th>Acción</th></tr></thead><tbody>
-              <tr *ngFor="let p of proveedoresBuscados"><td>{{p.ruc}}</td><td><b>{{p.razon_social}}</b></td><td>{{p.contacto}}</td><td>{{p.telefono}}</td><td>{{p.estado}}</td><td><button class="table-action" type="button" (click)="editarProveedor(p)">Editar</button> <button *ngIf="p.estado==='Activo'" class="table-danger" type="button" (click)="desactivarProveedor(p.id_proveedor)">Desactivar</button></td></tr>
-            </tbody></table></div>
-          </article>
-        </section>
-      </ng-container>
-
-      <ng-container *ngIf="seccion==='compras'">
-        <section class="management-grid">
-          <article class="admin-form-card"><div class="management-heading"><div><h2>Registrar compra</h2><p>Agrega varios productos antes de confirmar.</p></div><button type="button" class="admin-secondary" [attr.aria-expanded]="gestionProveedoresComprasVisible" (click)="gestionProveedoresComprasVisible=!gestionProveedoresComprasVisible">{{gestionProveedoresComprasVisible ? 'Cerrar proveedores' : 'Gestionar proveedores'}}</button></div>
-            <form (ngSubmit)="registrarCompra()">
-              <label>Proveedor<select [(ngModel)]="compraForm.id_proveedor" name="coprov"><option [ngValue]="0">Seleccionar</option><option *ngFor="let p of proveedores" [ngValue]="p.id_proveedor">{{p.razon_social}}</option></select></label>
-              <div class="form-row"><label>Producto<select [(ngModel)]="compraForm.id_producto" name="coprod"><option [ngValue]="0">Seleccionar</option><option *ngFor="let p of productos" [ngValue]="p.id_producto">{{p.nombre_producto}}</option></select></label><label>Cantidad<input type="number" min="1" [(ngModel)]="compraForm.cantidad" name="cocantidad"></label></div>
-              <div class="form-row"><label>Precio compra<input type="number" step="0.01" min="0.01" [(ngModel)]="compraForm.precio_compra" name="coprecio"></label><button class="admin-secondary" type="button" (click)="agregarItemCompra()">+ Agregar producto</button></div>
-              <div class="table-wrap" *ngIf="compraItems.length"><table class="management-table"><thead><tr><th>Producto</th><th>Cant.</th><th>Precio</th><th>Subtotal</th><th></th></tr></thead><tbody><tr *ngFor="let i of compraItems;let ix=index"><td>{{nombreProducto(i.id_producto)}}</td><td>{{i.cantidad}}</td><td>S/ {{i.precio_compra}}</td><td>S/ {{i.cantidad*i.precio_compra | number:'1.2-2'}}</td><td><button class="table-danger" type="button" title="Quitar de esta compra, sin borrar el producto del inventario" (click)="quitarItemCompra(ix)">Quitar de compra</button></td></tr></tbody></table></div>
-              <div class="form-row"><label>Comprobante<select [(ngModel)]="compraForm.tipo_comprobante" name="cotipo"><option>Factura</option><option>Boleta</option></select></label><label>Número<input [(ngModel)]="compraForm.numero_comprobante" name="conumero" required></label></div>
-              <p *ngIf="!compraItems.length || !compraForm.id_proveedor || !compraForm.numero_comprobante?.trim()" class="mg-boton-bloqueado-explicacion" role="status">
-                 {{!compraForm.id_proveedor ? 'Selecciona primero un proveedor.' : !compraItems.length ? 'Agrega un producto antes de registrar la compra.' : 'Escribe el número del comprobante para finalizar.'}}
-               </p>
-               <button class="admin-primary" type="submit" [disabled]="compraGuardando || !compraForm.id_proveedor || !compraItems.length || !compraForm.numero_comprobante?.trim()">{{compraGuardando ? 'Guardando compra...' : 'Registrar compra (' + compraItems.length + ' productos)'}}</button>
-            </form>
-          </article>
-          <article class="admin-list-card wide-card"><div class="management-heading"><div><h2>Compras</h2><p>{{compras.length}} registros.</p></div></div>
-            <div class="mg-membership-search mg-context-search" role="search" aria-label="Buscar compras registrados">
-              <label class="mg-membership-search-input" for="mg-buscar-compras">
-                <span aria-hidden="true">⌕</span>
-                <input id="mg-buscar-compras" type="search" [(ngModel)]="busquedasTablas['compras']"
-                  placeholder="Proveedor, comprobante, fecha o estado" aria-label="Buscar compras: Proveedor, comprobante, fecha o estado"
-                  autocomplete="off" spellcheck="false">
-              </label>
-              <button type="button" *ngIf="busquedasTablas['compras']" class="mg-membership-search-clear"
-                (click)="busquedasTablas['compras']=''" aria-label="Limpiar búsqueda de compras">Limpiar</button>
-              <span class="mg-membership-search-count" role="status" aria-live="polite">
-                {{comprasBuscadas.length}} de {{compras.length}} compras
-              </span>
-            </div>
-            <p class="mg-context-empty" *ngIf="compras.length && !comprasBuscadas.length">
-              No se encontraron compras con ese criterio.
-              <button type="button" (click)="busquedasTablas['compras']=''">Ver todos</button>
-            </p>
-            <div class="table-wrap"><table class="management-table"><thead><tr><th>ID</th><th>Proveedor</th><th>Comprobante</th><th>Fecha</th><th>Total</th><th>Estado</th><th>Acción</th></tr></thead><tbody><tr *ngFor="let c of comprasBuscadas"><td>{{c.id_compra}}</td><td>{{c.proveedor?.razon_social}}</td><td>{{c.tipo_comprobante}} {{c.numero_comprobante}}</td><td>{{fecha(c.fecha_compra)}}</td><td>S/ {{c.total | number:'1.2-2'}}</td><td>{{c.estado}}</td><td><button *ngIf="c.estado!=='Anulado'" class="table-danger" type="button" (click)="anularCompra(c.id_compra)">Anular</button></td></tr></tbody></table></div></article>
-        </section>
-      </ng-container>
-
-      <ng-container *ngIf="seccion==='ventas'">
-        <!-- Barra de ventas propia, ubicada dentro de la misma vista que el formulario.
-             Evita los estilos heredados que ocultaban la navegación externa. -->
-        <div class="gd-ventas-pills-row">
-          <nav class="gd-ventas-pills" aria-label="Opciones de Ventas">
-            <button type="button"  (click)="cambiarSegcion('historial-ventas')">Historial</button>
-          </nav>
-        </div>
-        <form class="sales-pos-form" (ngSubmit)="registrarVenta()">
-          <section class="sales-pos-layout">
-            <article class="admin-form-card sales-entry-card">
-              <div class="management-heading">
-                <div>
-                  <h2><span class="sales-step-label">Paso 1</span> Agregar productos</h2>
-                  <p>Selecciona el socio, el producto y la cantidad.</p>
-                </div>
-                <span class="sales-step-icon" aria-hidden="true">1</span>
-              </div>
-
-              <label>
-                Cliente
-                <select [(ngModel)]="ventaForm.id_cliente" name="vcliente" required>
-                  <option [ngValue]="0" disabled>Selecciona un socio</option>
-                  <option *ngFor="let c of clientes" [ngValue]="c.id_cliente">{{nombreCliente(c)}}</option>
-                </select>
-              </label>
-              <p class="sales-field-hint" *ngIf="!ventaForm.id_cliente">
-                Selecciona un socio registrado para poder emitir la boleta o factura.
-              </p>
-              <p class="sales-field-hint" *ngIf="!clientes.length">
-                No hay socios disponibles. <button class="sales-inline-link" type="button"
-                  (click)="cambiarSegcion('clientes')">Ir a Socios para registrar uno</button>
-              </p>
-
-              <div class="form-row sales-product-row">
-                <label>
-                  Producto
-                  <select [(ngModel)]="ventaForm.id_producto" name="vproducto">
-                    <option [ngValue]="0">Seleccionar producto</option>
-                    <option *ngFor="let p of productos" [ngValue]="p.id_producto">
-                      {{p.nombre_producto}} · Stock {{p.stock}}
-                    </option>
-                  </select>
-                </label>
-                <label>
-                  Cantidad
-                  <input type="number" min="1" [(ngModel)]="ventaForm.cantidad"
-                       name="vcantidad" aria-label="Cantidad de unidades del producto">
-                </label>
-              </div>
-
-              <button class="admin-secondary sales-add-button" type="button" (click)="agregarItemVenta()"
-                [disabled]="!ventaForm.id_producto || ventaForm.cantidad < 1"
-                aria-label="Agregar producto seleccionado al carrito">
-                + Agregar producto al carrito
-              </button>
-
-              <div class="sales-entry-help" role="status">
-                <span aria-hidden="true">{{ventaItems.length ? '✓' : 'i'}}</span>
-                <p>
-                  <b>{{ventaItems.length ? 'Productos agregados al carrito' : 'Primero elige un producto'}}</b>
-                  <small>{{ventaItems.length ? 'Revisa las cantidades a la derecha y continúa con el cobro.' :
-                    'Selecciona un producto y pulsa «Agregar producto al carrito».'}}</small>
-                </p>
-              </div>
-            </article>
-
-            <article class="admin-list-card sales-cart-card">
-              <div class="management-heading">
-                <div>
-                  <h2><span class="sales-step-label">Paso 2</span> Revisar carrito</h2>
-                  <p>{{ventaItems.length}} {{ventaItems.length === 1 ? 'producto agregado' : 'productos agregados'}}.</p>
-                </div>
-                <span class="sales-step-icon" aria-hidden="true">2</span>
-              </div>
-
-              <div class="sales-cart-empty" *ngIf="!ventaItems.length">
-                <span>🛒</span>
-                <div>
-                  <b>El carrito está vacío</b>
-                  <p>Elige un producto en el paso 1 y pulsa «Agregar producto al carrito».</p>
-                </div>
-              </div>
-
-              <div class="table-wrap sales-cart-table" *ngIf="ventaItems.length">
-                <table class="management-table">
-                  <thead>
-                    <tr>
-                      <th>Producto</th>
-                      <th>Cant.</th>
-                      <th>Precio</th>
-                      <th>Subtotal</th>
-                      <th>Acción</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr *ngFor="let i of ventaItems; let ix=index">
-                      <td><b>{{nombreProducto(i.id_producto)}}</b></td>
-                      <td>{{i.cantidad}}</td>
-                      <td>S/ {{precioProducto(i.id_producto) | number:'1.2-2'}}</td>
-                      <td><b>S/ {{i.cantidad*precioProducto(i.id_producto) | number:'1.2-2'}}</b></td>
-                      <td><button class="table-danger" type="button" title="Quitar del carrito, sin borrar el producto del inventario" (click)="quitarItemVenta(ix)">Quitar del carrito</button></td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </article>
-
-            <article class="admin-form-card sales-checkout-card">
-              <div class="management-heading">
-                <div>
-                  <h2><span class="sales-step-label">Paso 3</span> Confirmar cobro</h2>
-                  <p>Comprueba el importe y el método de pago antes de registrar la venta.</p>
-                </div>
-                <span class="sales-step-icon" aria-hidden="true">3</span>
-              </div>
-
-              <div class="sales-checkout-content">
-                <div class="sales-totals">
-                  <article>
-                    <p>Subtotal sin IGV</p>
-                    <h2>S/ {{subtotalVentaPreview | number:'1.2-2'}}</h2>
-                  </article>
-                  <article>
-                    <p>IGV incluido {{ventaForm.igv_porcentaje}}%</p>
-                    <h2>S/ {{igvVentaPreview | number:'1.2-2'}}</h2>
-                  </article>
-                  <article class="sales-total-main">
-                    <p>Total a cobrar</p>
-                    <h2>S/ {{totalVentaPreview | number:'1.2-2'}}</h2>
-                  </article>
-                </div>
-
-                <div class="sales-payment-fields">
-                  <label>
-                    Comprobante
-                    <select [(ngModel)]="ventaForm.tipo_comprobante" name="vtipo">
-                      <option>Boleta</option>
-                      <option>Factura</option>
-                    </select>
-                  </label>
-                  <label>
-                    Número
-                    <input [value]="ventaForm.numero_comprobante || 'Se genera al cobrar'" name="vnumero" readonly>
-                  </label>
-                  <label>
-                    Método de pago
-                    <select [(ngModel)]="ventaForm.metodo_pago" name="vmetodo">
-                      <option>Efectivo</option>
-                      <option>Yape</option>
-                      <option>Plin</option>
-                      <option>Transferencia</option>
-                      <option>Tarjeta</option>
-                    </select>
-                  </label>
-                  <label *ngIf="ventaForm.metodo_pago!=='Efectivo'">
-                    Número de operación
-                    <input [(ngModel)]="ventaForm.numero_operacion" name="voperacion"
-                      placeholder="Número obligatorio del pago" required>
-                  </label>
-                </div>
-
-                <div class="sales-checkout-actions">
-                  <p class="sales-checkout-note" *ngIf="!caja?.caja_abierta">
-                    La caja está cerrada. <button type="button" class="sales-inline-link"
-                      (click)="irACajaParaContinuar('ventas')">Abrir caja</button> antes de cobrar. Puedes regresar sin perder el carrito.
-                  </p>
-                  <p class="sales-checkout-note" *ngIf="caja?.caja_abierta && !ventaItems.length">
-                    Agrega al menos un producto al carrito para continuar.
-                  </p>
-                  <p class="sales-checkout-note" *ngIf="caja?.caja_abierta && !!ventaItems.length && !ventaForm.id_cliente">
-                    Selecciona el socio que realizará la compra.
-                  </p>
-                  <button class="admin-primary sales-charge-button" type="submit"
-                    [disabled]="ventaGuardando || !ventaItems.length || !ventaForm.id_cliente || !caja?.caja_abierta ||
-                      (ventaForm.metodo_pago!=='Efectivo' && !ventaForm.numero_operacion.trim())">
-                    {{ventaGuardando ? 'Registrando cobro en MySQL…' : 'Confirmar cobro · S/ ' + (totalVentaPreview | number:'1.2-2')}}
-                  </button>
-                </div>
-              </div>
-            </article>
-          </section>
-        </form>
-      </ng-container>
-
-      <ng-container *ngIf="seccion==='historial-ventas'">
-        <section class="admin-list-card">
-          <div class="management-heading">
-            <div><h2>Historial de ventas</h2><p>{{ventas.length}} operaciones registradas.</p></div>
-
-          </div>
-          
-            <div class="mg-membership-search mg-context-search" role="search" aria-label="Buscar ventas registrados">
-              <label class="mg-membership-search-input" for="mg-buscar-historialVentas">
-                <span aria-hidden="true">⌕</span>
-                <input id="mg-buscar-historialVentas" type="search" [(ngModel)]="busquedasTablas['historialVentas']"
-                  placeholder="Cliente, comprobante, fecha, método o estado" aria-label="Buscar ventas: Cliente, comprobante, fecha, método o estado"
-                  autocomplete="off" spellcheck="false">
-              </label>
-              <button type="button" *ngIf="busquedasTablas['historialVentas']" class="mg-membership-search-clear"
-                (click)="busquedasTablas['historialVentas']=''" aria-label="Limpiar búsqueda de ventas">Limpiar</button>
-              <span class="mg-membership-search-count" role="status" aria-live="polite">
-                {{ventasBuscadas.length}} de {{ventas.length}} ventas
-              </span>
-            </div>
-            <p class="mg-context-empty" *ngIf="ventas.length && !ventasBuscadas.length">
-              No se encontraron ventas con ese criterio.
-              <button type="button" (click)="busquedasTablas['historialVentas']=''">Ver todos</button>
-            </p>
-            <div class="table-wrap">
-            <table class="management-table">
-              <thead><tr><th>ID</th><th>Cliente</th><th>Comprobante</th><th>Fecha</th><th>Método</th><th>Total</th><th>Estado</th></tr></thead>
-              <tbody>
-                <tr *ngFor="let v of ventasBuscadas">
-                  <td>{{v.id_venta || v.id || '—'}}</td>
-                  <td>{{nombreClienteVenta(v.cliente)}}</td>
-                  <td>{{v.numero_comprobante ? ((v.tipo_comprobante || 'Comprobante') + ' ' + v.numero_comprobante) : 'No registrado'}}</td>
-                  <td>{{fecha(v.fecha_venta || v.fecha)}}</td>
-                  <td>{{v.metodo_pago}}</td>
-                  <td><b>S/ {{v.total | number:'1.2-2'}}</b></td>
-                  <td>{{v.estado || 'Registrado'}}</td>
-                </tr>
-                <tr *ngIf="!ventas.length"><td colspan="7">Aún no hay ventas registradas.</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
       </ng-container>
 
       <ng-container *ngIf="seccion==='kardex'">
@@ -4038,8 +3728,8 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   suiteModules = ['nutricion','equipos','eventos','galeria','noticias','salarios','ingresos','facturas'];
   modulosConVistaPropia = [
     'dashboard','aplicaciones','calendario-admin','tareas-admin','tablas-admin','componentes-ui','clientes','membresias','entrenador','asistencias','progreso-fisico','documentos-socio','mantenimiento-sistema',
-    'rutinas','reservas','caja','ventas','historial-ventas','gastos','inventario','productos','kardex',
-    'proveedores','compras','categorias','reportes-admin','reporte-asistencias',
+    'rutinas','reservas','productos','kardex',
+    'categorias','reportes-admin','reporte-asistencias',
     'configuracion','opiniones'
   ];
   /** Seis operaciones cotidianas y dos herramientas de administración a la vista.
@@ -4048,7 +3738,6 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     {id:'clientes',nombre:'Socios',icono:'♙',ayuda:'Registrar y administrar socios'},
     {id:'reservas',nombre:'Reservas',icono:'◫',ayuda:'Programar y controlar sesiones'},
     {id:'productos',nombre:'Productos',icono:'▦',ayuda:'Fotos, precios y existencias'},
-    {id:'historial-ventas',nombre:'Ventas',icono:'▤',ayuda:'Consultar las compras de los clientes y la actividad de caja'},
   ];
   readonly accesosAdministracionAdmin: Array<{id:string;nombre:string;icono:string;ayuda:string}> = [
     {id:'reportes-admin',nombre:'Reportes',icono:'▥',ayuda:'Indicadores y análisis'},
@@ -4088,14 +3777,9 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
         {id:'membresias',nombre:'Membresías'},
       ]},
     {id:'inventario',nombre:'Productos',icono:'▦',principal:'productos',
-      ayuda:'Registra productos, consulta el stock y administra compras.',
+      ayuda:'Administra el catálogo, las fotografías y las existencias.',
       opciones:[
         {id:'productos',nombre:'Productos'}
-      ]},
-    {id:'ventas',nombre:'Historial de ventas',icono:'▤',principal:'historial-ventas',
-      ayuda:'Consulta las ventas realizadas por los clientes y sus comprobantes.',
-      opciones:[
-        {id:'historial-ventas',nombre:'Historial'}
       ]},
     {id:'atencion',nombre:'Atención al socio',icono:'✉',principal:'comunicacion',
       ayuda:'Consulta los avisos del gimnasio y vencimientos de membresía.',
@@ -4396,8 +4080,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       {id:'kardex',nombre:'Movimientos de stock'},
       {id:'equipos',nombre:'Equipos'}
     ]},
-    {id:'finance',titulo:'Historial de ventas',icono:'S/',items:[
-      {id:'historial-ventas',nombre:'Historial de ventas'},
+    {id:'finance',titulo:'Finanzas',icono:'S/',items:[
       {id:'ingresos',nombre:'Otros ingresos'},
       {id:'facturas',nombre:'Comprobantes internos'},
       {id:'salarios',nombre:'Salarios'}
@@ -4430,7 +4113,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     members:['membresias','renovaciones'],
     training:['clases','entrenador'],
     operations:['productos'],
-    finance:['historial-ventas'],
+    finance:['ingresos'],
     communication:['comunicacion'],
     menu:['configuracion'],
     tools:['calendario-admin','tareas-admin']
@@ -4723,7 +4406,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     // no volver al resumen por defecto.
     // Mantener la ubicación después de F5 sin usar rutas ocultas ni guardar datos privados.
     const moduloEnUrl=this.route?.snapshot?.queryParamMap?.get('modulo');
-    if (['auditoria','pagos','pagos-admin','pagos-legacy','renovaciones','clases','usuarios','soporte','opiniones','inventario','ventas','caja','compras','proveedores','gastos'].includes(String(moduloEnUrl || '')) && this.route?.snapshot?.routeConfig?.path === 'admin') {
+    if (['auditoria','pagos','pagos-admin','pagos-legacy','renovaciones','clases','usuarios','soporte','opiniones','inventario','ventas','historial-ventas','caja','compras','proveedores','gastos'].includes(String(moduloEnUrl || '')) && this.route?.snapshot?.routeConfig?.path === 'admin') {
       void this.router.navigate([], {relativeTo:this.route, queryParams:{modulo:this.normalizarSegcion(String(moduloEnUrl))}, queryParamsHandling:'merge', replaceUrl:true});
     }
     if (moduloEnUrl === 'seguimiento' && this.route?.snapshot?.routeConfig?.path === 'admin') {
@@ -5072,10 +4755,8 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   }
 
   private normalizarSegcion(id:string):string{
-    if(id==='gastos' || id==='expenses') return 'historial-ventas';
+    if(['gastos','expenses','caja','ventas','historial-ventas','gestion'].includes(id)) return 'comunicacion';
     if(id==='compras') return 'productos';
-    if(id==='caja') return 'historial-ventas';
-    if(id==='ventas') return 'historial-ventas';
     if(id==='inventario') return 'productos';
     if(id==='proveedores') return 'productos';
     if(id==='catalogo') return 'dashboard';
@@ -5098,18 +4779,15 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     if(id==='seguimiento') return 'clientes';
     if(id==='sports-components') return 'ejercicios-gymdash';
     if(['invoices-list','invoice-details','add-invoice','create-invoice','edit-invoice'].includes(id)) return 'facturas';
-    if(id==='expenses') return 'historial-ventas';
     if(id==='payslip') return 'salarios';
     if(['account-settings','my-profile'].includes(id)) return 'configuracion';
     if(id==='socios-hub') return 'clientes';
     if(id==='servicios') return 'rutinas-gymdash';
     if(id==='atencion') return 'comunicacion';
-    if(id==='gestion') return 'historial-ventas';
     const validas=[
       'dashboard','ejercicios-gymdash','biblioteca-ejercicios','rutinas-gymdash','aplicaciones','calendario-admin','tareas-admin','tablas-admin','componentes-ui','clientes','membresias','planes','documentos-socio',
       'reservas','rutinas','progreso-fisico','nutricion','asistencias','reporte-asistencias','entrenador',
-      'caja','ventas','historial-ventas','gastos','compras',
-      'inventario','productos','categorias','proveedores','kardex','equipos',
+      'productos','categorias','kardex','equipos',
       'eventos','galeria','noticias','comunicacion',
       'ingresos','facturas','salarios','reportes-admin','auditoria','configuracion','mantenimiento-sistema','verificacion-efsrt'
     ];
@@ -5122,7 +4800,6 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     if(['aplicaciones','calendario-admin','tareas-admin','tablas-admin','componentes-ui'].includes(s)) return 'aplicaciones';
     if(['clientes','membresias','pagos','planes','renovaciones','documentos-socio'].includes(s)) return 'socios';
     if(['clases','reservas','rutinas','entrenador','progreso-fisico','nutricion','asistencias','reporte-asistencias'].includes(s)) return 'servicios';
-    if(['caja','ventas','historial-ventas','gastos','compras'].includes(s)) return 'operacion';
     if(['inventario','productos','kardex','proveedores','categorias','equipos'].includes(s)) return 'inventario';
     if(['eventos','galeria','noticias'].includes(s)) return 'contenido';
     if(['salarios','ingresos','facturas'].includes(s)) return 'finanzas';
@@ -5138,7 +4815,6 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       aplicaciones:'Centro de aplicaciones',
       socios:'Socios y membresías',
       servicios:'Fitness y servicios',
-      operacion:'Operación',
       inventario:'Inventario y equipos',
       contenido:'Contenido',
       finanzas:'Finanzas',
@@ -5171,10 +4847,6 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
               {id:'progreso-fisico',nombre:'Progreso'},
           {id:'nutricion',nombre:'Nutrición'},
           {id:'entrenador',nombre:'Entrenador'}
-        ];
-      case 'operacion':
-        return [
-          {id:'historial-ventas',nombre:'Historial de ventas'}
         ];
       case 'inventario':
         return [
@@ -5478,7 +5150,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
               concepto:'Compra de productos',
               monto:Number(v.total)||0,
               fecha:String(v.fecha_venta||''),
-              destino:'historial-ventas'
+              destino:'comunicacion'
             }))
           : anteriores.filter(x=>x.id.startsWith('v-'));
         this.notificacionesPagosRealizados=[...membresiasPagadas,...ventasRegistradas]
@@ -6812,7 +6484,6 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
 
   cambiarSegcion(id: string): void {
     if(id==='inventario')this.mostrarStockEnProductos=true;
-    if(id==='proveedores')this.gestionProveedoresComprasVisible=true;
     if(this.vistaMovilAdmin) this.sidebarCerrado = true;
     this.cerrarMenuReserva();
     const destino=this.normalizarSegcion(id);
