@@ -116,20 +116,17 @@
       </div>
 
       <label>
-        <span class="field-label">Precio compra</span>
-        <div class="money-field"><span>S/</span><input type="number" step="0.01" min="0" name="precio_compra" [(ngModel)]="producto.precio_compra"></div>
-      </label>
-
-      <label>
         <span class="field-label">Precio venta</span>
         <div class="money-field"><span>S/</span><input type="number" step="0.01" min="0" name="precio_venta" [(ngModel)]="producto.precio_venta" required></div>
       </label>
 
-      <label>
-        <span class="field-label">{{editando ? 'Stock actual (solo lectura)' : 'Cantidad inicial'}}</span>
-        <input type="number" min="0" name="stock" [(ngModel)]="producto.stock" [disabled]="editando">
-        <small class="field-help">{{editando ? 'Se conserva el stock registrado. No se modifica al editar.' : 'Cantidad inicial al registrar este producto.'}}</small>
-      </label>
+      @if (!editando) {
+        <label>
+          <span class="field-label">Cantidad inicial</span>
+          <input type="number" min="0" name="stock" [(ngModel)]="producto.stock">
+          <small class="field-help">Cantidad inicial al registrar este producto.</small>
+        </label>
+      }
 
       <label>
         <span class="field-label">Stock mínimo</span>
