@@ -1653,3 +1653,133 @@
   border-radius:50%!important;
   background:#ffffff!important;
 }
+
+/* Mallqui Gym: catálogo publicado visible en dashboard admin · 2026-12-15 */
+/* La ficha se alimenta del mismo GET /api/productos que usa Productos. */
+#mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home .mg-dashboard.mg-efsrt-dashboard > section.mg-catalog-preview.mg-efsrt-product-preview{
+  display:block!important;
+  order:8!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:100%!important;
+  margin:0 0 18px!important;
+  padding:22px 24px!important;
+  border:1px solid #e5e8ef!important;
+  border-radius:13px!important;
+  background:#ffffff!important;
+  background-image:none!important;
+  box-shadow:0 4px 12px rgba(35,46,64,.05)!important;
+  color:#212b3b!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home .mg-dashboard .mg-catalog-preview > header{
+  display:flex!important;
+  justify-content:space-between!important;
+  align-items:flex-start!important;
+  gap:10px!important;
+  background:transparent!important;
+  margin:0 0 15px!important;
+  padding:0 0 13px!important;
+  border:0!important;
+  border-bottom:1px solid #e7ebf1!important;
+  box-shadow:none!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home .mg-dashboard .mg-catalog-preview > header span{
+  color:#777f8f!important;
+  font:750 11px/1.4 Inter,'Segoe UI',sans-serif!important;
+  letter-spacing:.08em!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home .mg-dashboard .mg-catalog-preview > header h2{
+  color:#1d2633!important;
+  margin:5px 0 5px!important;
+  font:750 19px/1.3 Inter,'Segoe UI',sans-serif!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home .mg-dashboard .mg-catalog-preview > header p{
+  color:#727c8a!important;
+  margin:0!important;
+  font-size:12px!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home .mg-dashboard .mg-catalog-summary{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  gap:8px!important;
+  margin:0 0 15px!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home .mg-dashboard .mg-catalog-summary > span{
+  display:inline-flex!important;
+  align-items:center!important;
+  gap:5px!important;
+  border:1px solid #e6eaf0!important;
+  border-radius:5px!important;
+  padding:6px 9px!important;
+  background:#f7f9fc!important;
+  font-size:12px!important;
+  color:#465266!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home .mg-dashboard .mg-catalog-cards{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:13px!important;
+  align-items:stretch!important;
+  overflow:visible!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home .mg-dashboard .mg-catalog-product{
+  display:flex!important;
+  flex-direction:column!important;
+  gap:7px!important;
+  min-width:0!important;
+  overflow:hidden!important;
+  padding:12px!important;
+  margin:0!important;
+  border:1px solid #e7eaf0!important;
+  border-radius:8px!important;
+  background:#fff!important;
+  box-shadow:none!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home .mg-dashboard .mg-catalog-product-photo{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  height:160px!important;
+  width:100%!important;
+  border-radius:6px!important;
+  background:#f5f6f8!important;
+  overflow:hidden!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home .mg-dashboard .mg-catalog-product-photo img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  mix-blend-mode:normal!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home .mg-dashboard .mg-catalog-product > strong{
+  color:#202a39!important;
+  font-size:13px!important;
+  line-height:1.4!important;
+  white-space:normal!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home .mg-dashboard .mg-catalog-product > small{
+  color:#737e8e!important;
+  font-size:11px!important;
+  white-space:normal!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home .mg-dashboard .mg-catalog-product > b{
+  color:#263347!important;
+  font-size:14px!important;
+  margin-top:auto!important;
+}
+@media(max-width:880px){
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home .mg-dashboard .mg-catalog-cards{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+}
+@media(max-width:520px){
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home .mg-dashboard.mg-efsrt-dashboard > section.mg-catalog-preview.mg-efsrt-product-preview{
+    padding:15px!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.mg-gymdash-home .mg-dashboard .mg-catalog-cards{
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+}
