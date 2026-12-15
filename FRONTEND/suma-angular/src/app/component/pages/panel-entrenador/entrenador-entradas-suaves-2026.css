@@ -67,3 +67,40 @@
     translate:none!important;
   }
 }
+
+/* Cuenta del entrenador: el desplegable debe ocupar espacio en la cabecera.
+   Antes salía fuera de la barra fija de 74px y tapaba Crear rutina,
+   Crear horario y los indicadores de Resumen. No tocar el contenido. */
+#mallqui-gymdash-coach#mallqui-gymdash-coach#mallqui-gymdash-coach
+.trainer-content > .trainer-topbar:has(.gd-coach-account-menu) {
+  height:auto!important;
+  min-height:180px!important;
+  align-items:flex-start!important;
+  padding-top:16px!important;
+  padding-bottom:122px!important;
+  overflow:visible!important;
+  box-sizing:border-box!important;
+}
+#mallqui-gymdash-coach#mallqui-gymdash-coach#mallqui-gymdash-coach
+.trainer-content > .trainer-topbar:has(.gd-coach-account-menu)
+.trainer-toolbar {
+  position:relative!important;
+  z-index:2!important;
+}
+#mallqui-gymdash-coach#mallqui-gymdash-coach#mallqui-gymdash-coach
+.trainer-content > .trainer-topbar .gd-coach-account-menu {
+  top:calc(100% + 8px)!important;
+  right:0!important;
+}
+@media (max-width:700px) {
+  #mallqui-gymdash-coach#mallqui-gymdash-coach#mallqui-gymdash-coach
+  .trainer-content > .trainer-topbar:has(.gd-coach-account-menu) {
+    height:auto!important;
+    min-height:0!important;
+    padding-bottom:130px!important;
+  }
+  #mallqui-gymdash-coach#mallqui-gymdash-coach#mallqui-gymdash-coach
+  .trainer-content > .trainer-topbar .gd-coach-account-menu {
+    max-width:min(86vw,260px)!important;
+  }
+}
