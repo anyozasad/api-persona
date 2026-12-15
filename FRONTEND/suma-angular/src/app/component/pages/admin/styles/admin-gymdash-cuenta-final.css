@@ -581,12 +581,12 @@
   width:min(100%,520px)!important;
 }
 #mallqui-gymdash-reference .gd-member-quick-header {
-  border-bottom:0!important;
-  padding:22px 25px 4px!important;
+  border-bottom:1px solid #e4e8ef!important;
+  padding:22px 25px 16px!important;
 }
 #mallqui-gymdash-reference .gd-member-quick-intro {
-  display:grid!important;
-  gap:13px!important;
+  display:block!important;
+  min-width:0!important;
 }
 #mallqui-gymdash-reference .gd-member-quick-header h2 {
   font-size:21px!important;

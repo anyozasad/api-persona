@@ -175,3 +175,26 @@
   color:#68717d!important;font-size:14px!important;line-height:1.48!important;
   margin:8px 0 15px!important;overflow-wrap:anywhere!important;
 }
+
+/* MODALES_CENTRADOS_EJERCICIOS_2026
+   La biblioteca permanece detrás; encabezado y acciones siguen visibles. */
+#mallqui-gymdash-reference .gex-modal-overlay {
+  box-sizing:border-box!important;
+  overflow:hidden!important;
+}
+#mallqui-gymdash-reference .gex-modal {
+  margin:0!important;
+  min-height:0!important;
+  max-height:calc(100dvh - 36px)!important;
+}
+#mallqui-gymdash-reference .gex-modal-header,
+#mallqui-gymdash-reference .gex-modal-footer {flex:0 0 auto!important;}
+#mallqui-gymdash-reference .gex-modal-scroll {
+  flex:1 1 auto!important;
+  min-height:0!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain!important;
+}
+@media(max-width:700px) {
+  #mallqui-gymdash-reference .gex-modal {max-height:calc(100dvh - 18px)!important;}
+}

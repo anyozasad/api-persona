@@ -102,3 +102,15 @@
   translate:none!important;
   transform:none!important;
 }
+
+/* Modales de rutinas y ejercicios: escapar del bloque de posicionamiento animado.
+   El translate del contenedor atrapaba position:fixed y dejaba el formulario
+   de Rutinas demasiado abajo y el de Ejercicios dentro de la tabla. */
+#mallqui-gymdash-reference .mg-current-workspace > section.gf-routines:has(.gf-modal-overlay),
+#mallqui-gymdash-reference .mg-current-workspace > section.gd-exercises-page:has(.gex-modal-overlay) {
+  animation:none!important;
+  opacity:1!important;
+  translate:none!important;
+  transform:none!important;
+  filter:none!important;
+}

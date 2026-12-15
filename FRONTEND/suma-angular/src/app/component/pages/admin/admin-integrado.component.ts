@@ -930,7 +930,6 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
                    aria-labelledby="gd-member-register-title">
             <header class="gd-membership-modal-head gd-member-quick-header">
               <div class="gd-member-quick-intro">
-                <span class="gd-member-quick-check" aria-hidden="true">✓</span>
                 <h2 id="gd-member-register-title">Registrar membresía</h2>
               </div>
               <button type="button" aria-label="Cerrar formulario" (click)="gdCerrarRegistrarMembresia()"
