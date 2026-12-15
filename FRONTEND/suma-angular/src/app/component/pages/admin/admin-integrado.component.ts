@@ -3650,6 +3650,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   readonly gdMenuPrincipal = [
     {nombre:'Dashboard',destino:'dashboard',ayuda:'Resumen y actividad real',icono:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'},
     {nombre:'Usuarios',destino:'clientes',ayuda:'Socios, ficha, filtros y registro',icono:'M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8a4 4 0 0 0 0 8M17 11a3 3 0 1 0 0-6M19 15a4 4 0 0 1 3 4v1'},
+    {nombre:'Productos',destino:'productos',ayuda:'Catálogo, fotografías, precios y stock',icono:'M3 5h18v14H3zM3 10h18M9 10v9M14 10v9'},
     {nombre:'Membresías',destino:'membresias',ayuda:'Estado de membresías de los socios',icono:'M3 7h18v13H3zM3 10h18M7 15h4'},
     {nombre:'Rutinas',destino:'rutinas-gymdash',ayuda:'Rutinas publicadas y asignadas por entrenadores',icono:'M6.5 6.5 4 9l2.5 2.5m11-5L20 9l-2.5 2.5M4 9l6 6m4-6 6 6M9 18l9-9M6 15l3 3M15 6l3 3'},
     {nombre:'Estadísticas',destino:'reportes-admin',ayuda:'Gráficos y reportes con cifras reales',icono:'M4 20V9m5 11V4m5 16v-8m5 8V7M2 21h20'},
