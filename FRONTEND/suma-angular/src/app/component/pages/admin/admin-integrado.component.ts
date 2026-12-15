@@ -1908,10 +1908,10 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
              Evita los estilos heredados que ocultaban la navegación externa. -->
         <div class="gd-ventas-pills-row">
           <nav class="gd-ventas-pills" aria-label="Opciones de Ventas">
-            <button type="button" [class.gd-selected]="seccion==='ventas'" [attr.aria-current]="seccion==='ventas'?'page':null" (click)="cambiarSegcion('ventas')">Vender</button>
-            <button type="button" [class.gd-selected]="seccion==='historial-ventas'" [attr.aria-current]="seccion==='historial-ventas'?'page':null" (click)="cambiarSegcion('historial-ventas')">Historial</button>
-            <button type="button" [class.gd-selected]="seccion==='caja'" [attr.aria-current]="seccion==='caja'?'page':null" (click)="cambiarSegcion('caja')">Caja</button>
-            <button type="button" [class.gd-selected]="seccion==='gastos'" [attr.aria-current]="seccion==='gastos'?'page':null" (click)="cambiarSegcion('gastos')">Gastos</button>
+            <button type="button" class="gd-selected" aria-current="page" (click)="cambiarSegcion('ventas')">Vender</button>
+            <button type="button"  (click)="cambiarSegcion('historial-ventas')">Historial</button>
+            <button type="button"  (click)="cambiarSegcion('caja')">Caja</button>
+            <button type="button"  (click)="cambiarSegcion('gastos')">Gastos</button>
           </nav>
         </div>
         <form class="sales-pos-form" (ngSubmit)="registrarVenta()">
@@ -2096,10 +2096,10 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
              Evita los estilos heredados que ocultaban la navegación externa. -->
         <div class="gd-ventas-pills-row">
           <nav class="gd-ventas-pills" aria-label="Opciones de Ventas">
-            <button type="button" [class.gd-selected]="seccion==='ventas'" [attr.aria-current]="seccion==='ventas'?'page':null" (click)="cambiarSegcion('ventas')">Vender</button>
-            <button type="button" [class.gd-selected]="seccion==='historial-ventas'" [attr.aria-current]="seccion==='historial-ventas'?'page':null" (click)="cambiarSegcion('historial-ventas')">Historial</button>
-            <button type="button" [class.gd-selected]="seccion==='caja'" [attr.aria-current]="seccion==='caja'?'page':null" (click)="cambiarSegcion('caja')">Caja</button>
-            <button type="button" [class.gd-selected]="seccion==='gastos'" [attr.aria-current]="seccion==='gastos'?'page':null" (click)="cambiarSegcion('gastos')">Gastos</button>
+            <button type="button"  (click)="cambiarSegcion('ventas')">Vender</button>
+            <button type="button"  (click)="cambiarSegcion('historial-ventas')">Historial</button>
+            <button type="button" class="gd-selected" aria-current="page" (click)="cambiarSegcion('caja')">Caja</button>
+            <button type="button"  (click)="cambiarSegcion('gastos')">Gastos</button>
           </nav>
         </div>
         <div class="mg-wizard-attention" *ngIf="moduloPendienteTrasCaja" role="status">
@@ -2121,10 +2121,10 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
              Evita los estilos heredados que ocultaban la navegación externa. -->
         <div class="gd-ventas-pills-row">
           <nav class="gd-ventas-pills" aria-label="Opciones de Ventas">
-            <button type="button" [class.gd-selected]="seccion==='ventas'" [attr.aria-current]="seccion==='ventas'?'page':null" (click)="cambiarSegcion('ventas')">Vender</button>
-            <button type="button" [class.gd-selected]="seccion==='historial-ventas'" [attr.aria-current]="seccion==='historial-ventas'?'page':null" (click)="cambiarSegcion('historial-ventas')">Historial</button>
-            <button type="button" [class.gd-selected]="seccion==='caja'" [attr.aria-current]="seccion==='caja'?'page':null" (click)="cambiarSegcion('caja')">Caja</button>
-            <button type="button" [class.gd-selected]="seccion==='gastos'" [attr.aria-current]="seccion==='gastos'?'page':null" (click)="cambiarSegcion('gastos')">Gastos</button>
+            <button type="button"  (click)="cambiarSegcion('ventas')">Vender</button>
+            <button type="button" class="gd-selected" aria-current="page" (click)="cambiarSegcion('historial-ventas')">Historial</button>
+            <button type="button"  (click)="cambiarSegcion('caja')">Caja</button>
+            <button type="button"  (click)="cambiarSegcion('gastos')">Gastos</button>
           </nav>
         </div>
         <section class="admin-list-card">
@@ -2175,10 +2175,10 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
              Evita los estilos heredados que ocultaban la navegación externa. -->
         <div class="gd-ventas-pills-row">
           <nav class="gd-ventas-pills" aria-label="Opciones de Ventas">
-            <button type="button" [class.gd-selected]="seccion==='ventas'" [attr.aria-current]="seccion==='ventas'?'page':null" (click)="cambiarSegcion('ventas')">Vender</button>
-            <button type="button" [class.gd-selected]="seccion==='historial-ventas'" [attr.aria-current]="seccion==='historial-ventas'?'page':null" (click)="cambiarSegcion('historial-ventas')">Historial</button>
-            <button type="button" [class.gd-selected]="seccion==='caja'" [attr.aria-current]="seccion==='caja'?'page':null" (click)="cambiarSegcion('caja')">Caja</button>
-            <button type="button" [class.gd-selected]="seccion==='gastos'" [attr.aria-current]="seccion==='gastos'?'page':null" (click)="cambiarSegcion('gastos')">Gastos</button>
+            <button type="button"  (click)="cambiarSegcion('ventas')">Vender</button>
+            <button type="button"  (click)="cambiarSegcion('historial-ventas')">Historial</button>
+            <button type="button"  (click)="cambiarSegcion('caja')">Caja</button>
+            <button type="button" class="gd-selected" aria-current="page" (click)="cambiarSegcion('gastos')">Gastos</button>
           </nav>
         </div>
         <section class="operation-locked-main expense-fetch-note" *ngIf="cajaCargando">
