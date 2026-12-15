@@ -260,15 +260,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
         </button>
       </div>
 
-      <!-- Barra independiente para Ventas y Productos. Evita el conflicto con
-           estilos antiguos de mg-focus-taskbar, que podía ocultar la navegación. -->
-      <nav id="gd-module-pills" class="gd-module-pills" *ngIf="['ventas','historial-ventas','caja','gastos'].includes(seccion)"
-        aria-label="Secciones de ventas" role="navigation">
-        <button type="button" [class.active]="seccion==='ventas'" [attr.aria-current]="seccion==='ventas'?'page':null" (click)="cambiarSegcion('ventas')">Vender</button>
-        <button type="button" [class.active]="seccion==='historial-ventas'" [attr.aria-current]="seccion==='historial-ventas'?'page':null" (click)="cambiarSegcion('historial-ventas')">Historial</button>
-        <button type="button" [class.active]="seccion==='caja'" [attr.aria-current]="seccion==='caja'?'page':null" (click)="cambiarSegcion('caja')">Caja</button>
-        <button type="button" [class.active]="seccion==='gastos'" [attr.aria-current]="seccion==='gastos'?'page':null" (click)="cambiarSegcion('gastos')">Gastos</button>
-      </nav>
+      <!-- Las pestañas de ventas ahora viven dentro de cada vista visible. -->
       <nav id="gd-module-pills" class="gd-module-pills" *ngIf="['productos','inventario','compras','proveedores'].includes(seccion)"
         aria-label="Secciones de productos" role="navigation">
         <button type="button" [class.active]="seccion==='productos'" [attr.aria-current]="seccion==='productos'?'page':null" (click)="cambiarSegcion('productos')">Productos</button>
@@ -1912,6 +1904,16 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
       </ng-container>
 
       <ng-container *ngIf="seccion==='ventas'">
+        <!-- Barra de ventas propia, ubicada dentro de la misma vista que el formulario.
+             Evita los estilos heredados que ocultaban la navegación externa. -->
+        <div class="gd-ventas-pills-row">
+          <nav class="gd-ventas-pills" aria-label="Opciones de Ventas">
+            <button type="button" [class.gd-selected]="seccion==='ventas'" [attr.aria-current]="seccion==='ventas'?'page':null" (click)="cambiarSegcion('ventas')">Vender</button>
+            <button type="button" [class.gd-selected]="seccion==='historial-ventas'" [attr.aria-current]="seccion==='historial-ventas'?'page':null" (click)="cambiarSegcion('historial-ventas')">Historial</button>
+            <button type="button" [class.gd-selected]="seccion==='caja'" [attr.aria-current]="seccion==='caja'?'page':null" (click)="cambiarSegcion('caja')">Caja</button>
+            <button type="button" [class.gd-selected]="seccion==='gastos'" [attr.aria-current]="seccion==='gastos'?'page':null" (click)="cambiarSegcion('gastos')">Gastos</button>
+          </nav>
+        </div>
         <form class="sales-pos-form" (ngSubmit)="registrarVenta()">
           <section class="sales-pos-layout">
             <article class="admin-form-card sales-entry-card">
@@ -2090,6 +2092,16 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
       </ng-container>
 
       <ng-container *ngIf="seccion==='caja'">
+        <!-- Barra de ventas propia, ubicada dentro de la misma vista que el formulario.
+             Evita los estilos heredados que ocultaban la navegación externa. -->
+        <div class="gd-ventas-pills-row">
+          <nav class="gd-ventas-pills" aria-label="Opciones de Ventas">
+            <button type="button" [class.gd-selected]="seccion==='ventas'" [attr.aria-current]="seccion==='ventas'?'page':null" (click)="cambiarSegcion('ventas')">Vender</button>
+            <button type="button" [class.gd-selected]="seccion==='historial-ventas'" [attr.aria-current]="seccion==='historial-ventas'?'page':null" (click)="cambiarSegcion('historial-ventas')">Historial</button>
+            <button type="button" [class.gd-selected]="seccion==='caja'" [attr.aria-current]="seccion==='caja'?'page':null" (click)="cambiarSegcion('caja')">Caja</button>
+            <button type="button" [class.gd-selected]="seccion==='gastos'" [attr.aria-current]="seccion==='gastos'?'page':null" (click)="cambiarSegcion('gastos')">Gastos</button>
+          </nav>
+        </div>
         <div class="mg-wizard-attention" *ngIf="moduloPendienteTrasCaja" role="status">
           <strong>Estabas registrando {{moduloPendienteTrasCaja==='ventas' ? 'una venta' : 'una membresía'}}.</strong>
           <p>{{caja?.caja_abierta ? 'La caja está abierta. Puedes regresar al cobro con los datos que habías seleccionado.' : 'Abre la caja para continuar. No se han eliminado los datos de tu formulario.'}}</p>
@@ -2105,6 +2117,16 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
 
 
       <ng-container *ngIf="seccion==='historial-ventas'">
+        <!-- Barra de ventas propia, ubicada dentro de la misma vista que el formulario.
+             Evita los estilos heredados que ocultaban la navegación externa. -->
+        <div class="gd-ventas-pills-row">
+          <nav class="gd-ventas-pills" aria-label="Opciones de Ventas">
+            <button type="button" [class.gd-selected]="seccion==='ventas'" [attr.aria-current]="seccion==='ventas'?'page':null" (click)="cambiarSegcion('ventas')">Vender</button>
+            <button type="button" [class.gd-selected]="seccion==='historial-ventas'" [attr.aria-current]="seccion==='historial-ventas'?'page':null" (click)="cambiarSegcion('historial-ventas')">Historial</button>
+            <button type="button" [class.gd-selected]="seccion==='caja'" [attr.aria-current]="seccion==='caja'?'page':null" (click)="cambiarSegcion('caja')">Caja</button>
+            <button type="button" [class.gd-selected]="seccion==='gastos'" [attr.aria-current]="seccion==='gastos'?'page':null" (click)="cambiarSegcion('gastos')">Gastos</button>
+          </nav>
+        </div>
         <section class="admin-list-card">
           <div class="management-heading">
             <div><h2>Historial de ventas</h2><p>{{ventas.length}} operaciones registradas.</p></div>
@@ -2149,6 +2171,16 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
       </ng-container>
 
       <ng-container *ngIf="seccion==='gastos'">
+        <!-- Barra de ventas propia, ubicada dentro de la misma vista que el formulario.
+             Evita los estilos heredados que ocultaban la navegación externa. -->
+        <div class="gd-ventas-pills-row">
+          <nav class="gd-ventas-pills" aria-label="Opciones de Ventas">
+            <button type="button" [class.gd-selected]="seccion==='ventas'" [attr.aria-current]="seccion==='ventas'?'page':null" (click)="cambiarSegcion('ventas')">Vender</button>
+            <button type="button" [class.gd-selected]="seccion==='historial-ventas'" [attr.aria-current]="seccion==='historial-ventas'?'page':null" (click)="cambiarSegcion('historial-ventas')">Historial</button>
+            <button type="button" [class.gd-selected]="seccion==='caja'" [attr.aria-current]="seccion==='caja'?'page':null" (click)="cambiarSegcion('caja')">Caja</button>
+            <button type="button" [class.gd-selected]="seccion==='gastos'" [attr.aria-current]="seccion==='gastos'?'page':null" (click)="cambiarSegcion('gastos')">Gastos</button>
+          </nav>
+        </div>
         <section class="operation-locked-main expense-fetch-note" *ngIf="cajaCargando">
           <h2>Consultando estado de caja</h2>
           <p>Revisando la caja actual y sus movimientos guardados en MySQL.</p>
