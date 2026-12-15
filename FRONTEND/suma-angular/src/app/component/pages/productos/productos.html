@@ -122,9 +122,14 @@
 
       <label>
         <span class="field-label">Stock mínimo</span>
-        <input type="number" min="0" step="1" name="stock_minimo"
-          [(ngModel)]="producto.stock_minimo" aria-label="Stock mínimo">
-        <small class="field-help">Alerta cuando queden estas unidades.</small>
+        @if (editando) {
+          <input type="number" min="0" step="1" [value]="producto.stock" readonly
+            aria-label="Stock del catálogo" title="Misma cantidad registrada en el catálogo">
+        } @else {
+          <input type="number" min="0" step="1" name="stock_minimo"
+            [(ngModel)]="producto.stock_minimo" aria-label="Stock mínimo">
+        }
+        <small class="field-help">{{ editando ? 'Misma cantidad que aparece en el catálogo.' : 'Alerta cuando queden estas unidades.' }}</small>
       </label>
 
       <label [class.span-2]="!editando">
