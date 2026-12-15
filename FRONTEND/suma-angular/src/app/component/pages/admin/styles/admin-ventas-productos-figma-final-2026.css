@@ -1910,3 +1910,20 @@
 >header.mg-current-topbar .gd-account-final>button.gd-account-logout .gd-account-menu-icon svg{
   stroke:#ac475c!important;
 }
+
+/* PRODUCTOS_CAMPANA_ALINEADA_CON_USUARIOS_2026 */
+/* El perfil permanece en su sitio: solo la campana de Productos pasa al
+   espacio indicado, igualando su posición a la pantalla de Usuarios. */
+@media (min-width:1101px) {
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen
+  >header.mg-current-topbar .mg-mantis-top-actions > button.mg-mantis-bell {
+    margin-right:52px!important;
+    transform:none!important;
+  }
+}
+@media (max-width:1100px) {
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen
+  >header.mg-current-topbar .mg-mantis-top-actions > button.mg-mantis-bell {
+    margin-right:0!important;
+  }
+}
