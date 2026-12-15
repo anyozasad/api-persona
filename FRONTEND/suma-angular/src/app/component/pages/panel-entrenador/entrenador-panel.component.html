@@ -246,8 +246,8 @@
                 </td>
                 <td data-label="Acciones" class="gd-student-action-cell">
                   <button type="button" class="gd-trainer-member-prepare"
-                    [disabled]="gestionRutinasBloqueada"
-                    [title]="gestionRutinasBloqueada ? 'Actualiza los datos y comprueba tu cuenta de entrenador antes de modificar rutinas' : 'Abre las rutinas y ejercicios de este estudiante'"
+                    [disabled]="guardandoRutina || guardandoEjercicio || !resumen?.entrenador?.id_entrenador || erroresModulos.includes('clientes') || erroresModulos.includes('rutinas')"
+                    [title]="(!resumen?.entrenador?.id_entrenador || erroresModulos.includes('clientes') || erroresModulos.includes('rutinas')) ? 'Actualiza los datos y verifica tu sesión para gestionar rutinas' : 'Gestionar ejercicios de este estudiante sin salir de esta pantalla'"
                     (click)="gestionarRutinaEstudiante(c)"
                     [attr.aria-label]="'Gestionar rutina de '+nombre(c)">
                     {{c.solicitud_rutina ? 'Atender solicitud' : 'Gestionar rutina'}}
@@ -644,7 +644,7 @@
 
 
   <!-- Formulario de rutinas en la misma ventana centrada que Registrar ejercicio. -->
-  <div *ngIf="seccion==='rutinas' && formularioRutinaVisible" class="trainer-exercise-modal-overlay trainer-routine-modal-overlay">
+  <div *ngIf="(seccion==='rutinas' || seccion==='clientes') && formularioRutinaVisible" class="trainer-exercise-modal-overlay trainer-routine-modal-overlay">
     <section id="trainer-create-routine" class="trainer-exercise-modal trainer-routine-modal" role="dialog"
       aria-modal="true" aria-labelledby="trainer-routine-modal-title"
       [attr.aria-busy]="guardandoRutina" (keydown.escape)="cerrarModalRutina()">
@@ -701,8 +701,42 @@
     </section>
   </div>
 
+  <!-- Gestionar desde Mis estudiantes: selector de planes dentro de la misma pantalla. -->
+  <div *ngIf="seccion==='clientes' && gestionSocioSelectorAbierto"
+    class="trainer-exercise-modal-overlay trainer-student-plan-overlay"
+    (keydown.escape)="cerrarSelectorRutinasSocio()">
+    <section class="trainer-student-plan-dialog" role="dialog" aria-modal="true"
+      aria-labelledby="trainer-student-plan-title">
+      <header class="trainer-student-plan-heading">
+        <div>
+          <span>ESTUDIANTE SELECCIONADO</span>
+          <h2 id="trainer-student-plan-title">Gestionar rutina</h2>
+          <p>{{nombreEstudianteGestionado}} · Elige el plan que deseas trabajar.</p>
+        </div>
+        <button type="button" (click)="cerrarSelectorRutinasSocio()" aria-label="Cerrar">×</button>
+      </header>
+      <div class="trainer-student-plan-list">
+        <button *ngFor="let r of rutinasGestionSocio" type="button"
+          class="trainer-student-plan-option"
+          [disabled]="r.estado==='Finalizado'"
+          (click)="abrirEjercicioDesdeSocio(r)"
+          [attr.aria-label]="'Registrar ejercicio en '+r.nombre_rutina">
+          <span>
+            <strong>{{r.nombre_rutina}}</strong>
+            <small>{{r.detalles?.length || 0}} ejercicios · {{r.estado==='Inactivo'?'Borrador':r.estado==='Finalizado'?'Finalizada':'Activa'}}</small>
+          </span>
+          <span>{{r.estado==='Finalizado'?'Solo lectura':'Registrar ejercicio'}}</span>
+        </button>
+      </div>
+      <footer class="trainer-student-plan-footer">
+        <button type="button" (click)="cerrarSelectorRutinasSocio()">Cancelar</button>
+        <button type="button" (click)="iniciarRutinaDesdeSocio()">+ Nueva rutina</button>
+      </footer>
+    </section>
+  </div>
+
   <!-- Registro y edición de ejercicios: una sola ventana con el mismo guardado real. -->
-  <div *ngIf="seccion==='rutinas' && formularioEjercicioVisible" class="trainer-exercise-modal-overlay">
+  <div *ngIf="(seccion==='rutinas' || seccion==='clientes') && formularioEjercicioVisible" class="trainer-exercise-modal-overlay">
     <section class="trainer-exercise-modal" id="trainer-add-exercise" role="dialog" aria-modal="true"
       aria-labelledby="trainer-exercise-modal-title" [attr.aria-busy]="guardandoEjercicio"
       (keydown.escape)="cerrarModalEjercicio()">
