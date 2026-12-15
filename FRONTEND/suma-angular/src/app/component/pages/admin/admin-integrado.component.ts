@@ -435,27 +435,6 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
             </article>
           </section>
 
-          <section class="mg-efsrt-pulse" *ngIf="(dashboard?.membresias?.por_vencer_7_dias ?? 0)>0 || (dashboard?.inventario?.productos_stock_bajo ?? 0)>0 || (dashboard?.membresias?.pagos_pendientes ?? 0)>0" aria-label="Pendientes de la operación del gimnasio">
-            <div class="mg-efsrt-pulse-intro">
-              <strong>Estado de la operación</strong>
-              <small>{{sistemaSincronizado ? 'Pendientes actualizados' : 'Datos parciales: verifica la conexión y las tablas pendientes'}}</small>
-            </div>
-            <div class="mg-efsrt-pulse-items" aria-label="Alertas calculadas por MySQL">
-              <div class="mg-pulse-item" *ngIf="(dashboard?.membresias?.por_vencer_7_dias ?? 0)>0">
-                <strong>{{dashboard?.membresias?.por_vencer_7_dias}}</strong>
-                <span>Membresías por vencer<small>Busca «Vencimientos» para gestionarlas.</small></span>
-              </div>
-              <div class="mg-pulse-item" *ngIf="(dashboard?.inventario?.productos_stock_bajo ?? 0)>0">
-                <strong>{{dashboard?.inventario?.productos_stock_bajo}}</strong>
-                <span>Productos con stock bajo<small>Abre Productos e inventario para revisarlos.</small></span>
-              </div>
-              <div class="mg-pulse-item" *ngIf="(dashboard?.membresias?.pagos_pendientes ?? 0)>0">
-                <strong>{{dashboard?.membresias?.pagos_pendientes}}</strong>
-                <span>Pagos pendientes<small>Revisar en Pagos</small></span>
-              </div>
-            </div>
-          </section>
-
           <div class="mg-efsrt-grid" *ngIf="totalMembresiasPorVencerDashboard > 0 || reservasHoyDashboard().length > 0">
             <section class="mg-efsrt-panel mg-efsrt-renewals" *ngIf="totalMembresiasPorVencerDashboard > 0" [class.warning]="totalMembresiasPorVencerDashboard > 0">
               <div class="mg-efsrt-heading"><h3>Vencimientos de membresías</h3><p>Alertas para el administrador.</p></div>
@@ -6576,10 +6555,14 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     return this.productos.filter(p=>this.fotoProductoDisponibleDashboard(p?.foto)).length;
   }
 
+  /** El dashboard muestra los últimos productos publicados en MySQL.
+   *  La misma regla de activos se usa en la tienda del socio. */
   get productosDestacadosDashboard():any[] {
-    return [...this.productos]
-      .sort((a,b)=>Number(this.fotoProductoDisponibleDashboard(b?.foto))-Number(this.fotoProductoDisponibleDashboard(a?.foto)))
-      .slice(0,4);
+    return this.productos
+      .filter((p:any)=>!p?.estado || String(p.estado).trim().toLowerCase()==='activo')
+      .filter((p:any)=>!/^producto\\s+prueba(?:\\s+\\d+)?$/i.test(String(p?.nombre_producto||'').trim()))
+      .sort((a:any,b:any)=>Number(b?.id_producto||0)-Number(a?.id_producto||0))
+      .slice(0,6);
   }
 
   get cajaInconsistente():boolean {
@@ -6912,11 +6895,13 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     });
   }
   sincronizarCatalogoProductos():void {
-    // Solo después de confirmar POST/PUT/PATCH/DELETE se actualizan indicadores,
-    // inventario y datos que utiliza el resto del administrador.
+    // Al confirmar MySQL, actualizar el catálogo del dashboard y sus indicadores.
+    // El evento de almacenamiento avisa a otras pestañas del mismo sitio para
+    // que el portal del socio consulte su propio catálogo publicado desde la API.
     this.cargarProductos();
     this.cargarCategorias();
     this.cargarDashboard();
+    try{localStorage.setItem('mallqui_gym_productos_version',String(Date.now()));}catch{}
   }
   cargarProductos(){ this.api.productos().subscribe({next:r=>this.productos=Array.isArray(r)?r:[],error:e=>this.mostrarError(e)}); }
   cargarStockPanel():void {
