@@ -1,0 +1,45 @@
+/* Mallqui Gym · entrada progresiva del panel Administrador.
+   Solo presentación: no altera menús, tablas, gráficos interactivos ni guardados. */
+@keyframes mgAdminEntrada {
+  from { opacity:0; translate:0 16px; }
+  to   { opacity:1; translate:0 0; }
+}
+@keyframes mgAdminCabecera {
+  from { opacity:0; translate:0 -10px; }
+  to   { opacity:1; translate:0 0; }
+}
+#mallqui-gymdash-reference .mg-current-topbar .mg-top-greeting {
+  animation:mgAdminCabecera .46s cubic-bezier(.2,.7,.25,1) both;
+}
+/* Las vistas con *ngIf se vuelven a crear al entrar en cada módulo. */
+#mallqui-gymdash-reference .mg-current-workspace > section:not(
+  .gu-modal,.gd-membership-modal,.gd-config-loading,[role="dialog"],[role="alertdialog"]
+),
+#mallqui-gymdash-reference .mg-current-workspace > ng-container > section {
+  animation:mgAdminEntrada .42s cubic-bezier(.2,.7,.2,1) both;
+}
+#mallqui-gymdash-reference .mg-dashboard.mg-efsrt-dashboard {
+  animation:mgAdminEntrada .45s cubic-bezier(.2,.7,.25,1) both;
+}
+#mallqui-gymdash-reference .mg-dashboard .mg-efsrt-kpis > article {
+  animation:mgAdminEntrada .48s cubic-bezier(.2,.75,.25,1) both;
+}
+#mallqui-gymdash-reference .mg-dashboard .mg-efsrt-kpis > article:nth-child(1) { animation-delay:.06s; }
+#mallqui-gymdash-reference .mg-dashboard .mg-efsrt-kpis > article:nth-child(2) { animation-delay:.13s; }
+#mallqui-gymdash-reference .mg-dashboard .mg-efsrt-kpis > article:nth-child(3) { animation-delay:.20s; }
+#mallqui-gymdash-reference .mg-dashboard .mg-efsrt-kpis > article:nth-child(4) { animation-delay:.27s; }
+#mallqui-gymdash-reference .mg-dashboard .gd-live-feed > article {
+  animation:mgAdminEntrada .48s cubic-bezier(.2,.75,.25,1) both;
+  animation-delay:.25s;
+}
+#mallqui-gymdash-reference .mg-dashboard .gd-live-feed > article:nth-child(2) { animation-delay:.36s; }
+/* Las tablas y sus filas NO se desplazan ni parpadean al refrescar los datos. */
+@media (prefers-reduced-motion:reduce) {
+  #mallqui-gymdash-reference .mg-current-topbar .mg-top-greeting,
+  #mallqui-gymdash-reference .mg-current-workspace > section,
+  #mallqui-gymdash-reference .mg-dashboard.mg-efsrt-dashboard,
+  #mallqui-gymdash-reference .mg-dashboard .mg-efsrt-kpis > article,
+  #mallqui-gymdash-reference .mg-dashboard .gd-live-feed > article {
+    animation:none!important;opacity:1!important;translate:none!important;
+  }
+}

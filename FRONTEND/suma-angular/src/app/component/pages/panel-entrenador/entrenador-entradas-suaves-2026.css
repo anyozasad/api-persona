@@ -1,0 +1,42 @@
+/* Mallqui Gym · entrada al panel Entrenador.
+   El efecto solo ocurre al entrar a una vista; no anima filas ni formularios. */
+@keyframes mgCoachEntrada {
+  from { opacity:0; translate:0 15px; }
+  to   { opacity:1; translate:0 0; }
+}
+@keyframes mgCoachCabecera {
+  from { opacity:0; translate:0 -9px; }
+  to   { opacity:1; translate:0 0; }
+}
+#mallqui-gymdash-coach .trainer-topbar > div:first-child {
+  animation:mgCoachCabecera .45s cubic-bezier(.2,.7,.25,1) both;
+}
+/* Cambiar de sección recrea su contenido, de modo que se repite la entrada. */
+#mallqui-gymdash-coach .trainer-content > section:not(
+  .trainer-one-task-guide,[role="dialog"],[role="alertdialog"]
+) {
+  animation:mgCoachEntrada .44s cubic-bezier(.2,.75,.25,1) both;
+}
+#mallqui-gymdash-coach .trainer-content .trainer-one-task-guide {
+  animation:mgCoachEntrada .42s cubic-bezier(.2,.75,.25,1) both;
+}
+#mallqui-gymdash-coach .trainer-overview .trainer-kpis > article {
+  animation:mgCoachEntrada .48s cubic-bezier(.2,.75,.25,1) both;
+}
+#mallqui-gymdash-coach .trainer-overview .trainer-kpis > article:nth-child(1) { animation-delay:.05s; }
+#mallqui-gymdash-coach .trainer-overview .trainer-kpis > article:nth-child(2) { animation-delay:.12s; }
+#mallqui-gymdash-coach .trainer-overview .trainer-kpis > article:nth-child(3) { animation-delay:.19s; }
+#mallqui-gymdash-coach .trainer-overview .trainer-kpis > article:nth-child(4) { animation-delay:.26s; }
+#mallqui-gymdash-coach .trainer-overview .trainer-gd-feed > article {
+  animation:mgCoachEntrada .50s cubic-bezier(.2,.75,.25,1) both;
+  animation-delay:.24s;
+}
+#mallqui-gymdash-coach .trainer-overview .trainer-gd-feed > article:nth-child(2) { animation-delay:.34s; }
+@media (prefers-reduced-motion:reduce) {
+  #mallqui-gymdash-coach .trainer-topbar > div:first-child,
+  #mallqui-gymdash-coach .trainer-content > section,
+  #mallqui-gymdash-coach .trainer-overview .trainer-kpis > article,
+  #mallqui-gymdash-coach .trainer-overview .trainer-gd-feed > article {
+    animation:none!important;opacity:1!important;translate:none!important;
+  }
+}
