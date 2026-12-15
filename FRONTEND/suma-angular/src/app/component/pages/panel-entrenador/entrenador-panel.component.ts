@@ -1,4 +1,4 @@
-import { Component, HostListener, OnInit } from '@angular/core';
+import { Component, HostListener, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -24,7 +24,7 @@ interface ConfirmacionEntrenador {
   templateUrl: './entrenador-panel.component.html',
   styleUrls: ['./entrenador-panel.component.css', './entrenador-experience-premium.css', './entrenador-ux-profesional.css', './entrenador-carbon-premium.css', './entrenador-ui-product-finish.css', './entrenador-mobile-topbar.css', './entrenador-identidad-vibrante.css', './entrenador-direccion-arte-premium.css', './entrenador-vigorlook-unificado.css', './entrenador-gymdash-figma-2026.css', './entrenador-gymdash-layout-final.css', './entrenador-gymdash-fidelidad-final.css', './entrenador-gymdash-captura-exacta.css', './entrenador-gymdash-usuarios-cards.css', './entrenador-gymdash-menu-botones.css', './entrenador-gymdash-menu-colapsable.css', './entrenador-menu-orden-final.css', './entrenador-rutinas-dashboard-final.css', './entrenador-ejercicio-modal.css', './entrenador-rutina-modal.css', './entrenador-estudiantes-tabla-final.css', './entrenador-topbar-sin-raya.css', './entrenador-menu-tamano-fidelidad.css', './entrenador-mobile-responsive-final-2026.css', './entrenador-mobile-cards-readable-2026.css', './entrenador-entradas-suaves-2026.css']
 })
-export class EntrenadorPanelComponent implements OnInit {
+export class EntrenadorPanelComponent implements OnInit, OnDestroy {
   menuContraido = false;
   private vistaMovilEntrenador = false;
   alternarMenu(): void { this.menuContraido = !this.menuContraido; }
@@ -134,9 +134,42 @@ export class EntrenadorPanelComponent implements OnInit {
   detalleForm: any = this.nuevoEjercicio();
   readonly diasEntrenamiento=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
 
+  // Sincroniza desde el servidor sin descartar formularios en edición.
+  private actualizacionAutomaticaId: ReturnType<typeof setInterval> | null = null;
+  private readonly refrescarAlVolver = () => this.actualizarDesdeServidor();
+
   constructor(private api: GymApiService, private auth: AuthService, private router: Router) {}
 
-  ngOnInit(): void { this.vistaMovilEntrenador=typeof window!=='undefined' && window.innerWidth<=900; this.menuContraido=this.vistaMovilEntrenador; this.cargar(); }
+  ngOnInit(): void {
+    this.vistaMovilEntrenador=typeof window!=='undefined' && window.innerWidth<=900;
+    this.menuContraido=this.vistaMovilEntrenador;
+    this.cargar();
+    if (typeof window !== 'undefined') {
+      this.actualizacionAutomaticaId = setInterval(() => this.actualizarDesdeServidor(), 30000);
+      window.addEventListener('focus', this.refrescarAlVolver);
+      document.addEventListener('visibilitychange', this.refrescarAlVolver);
+    }
+  }
+
+  ngOnDestroy(): void {
+    if(this.actualizacionAutomaticaId !== null) {
+      clearInterval(this.actualizacionAutomaticaId);
+      this.actualizacionAutomaticaId = null;
+    }
+    if(typeof window !== 'undefined') {
+      window.removeEventListener('focus', this.refrescarAlVolver);
+      document.removeEventListener('visibilitychange', this.refrescarAlVolver);
+    }
+  }
+
+  actualizarDesdeServidor(): void {
+    if(typeof document !== 'undefined' && document.hidden)return;
+    if(this.cargando || this.cerrandoSesion || this.guardandoHorario || this.guardandoRutina ||
+      this.guardandoEjercicio || !!this.actualizandoReservaId || !!this.confirmacion ||
+      this.formularioHorarioAbierto || this.creandoNuevaRutina || this.rutinaEditandoId > 0 ||
+      this.detalleEditandoId > 0 || !!String(this.detalleForm.ejercicio||'').trim())return;
+    this.cargar();
+  }
 
   private nuevaRutina() {
     return {

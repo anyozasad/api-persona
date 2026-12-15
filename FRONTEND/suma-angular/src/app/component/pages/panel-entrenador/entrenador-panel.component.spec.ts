@@ -33,6 +33,26 @@ describe('Portal Entrenador - funcionalidad real y acceso seguro', () => {
   });
 
 
+  it('actualiza el panel con los registros de Laravel al volver sin formularios abiertos', () => {
+    const cargar=spyOn(component, 'cargar');
+    component.actualizarDesdeServidor();
+    expect(cargar).toHaveBeenCalledTimes(1);
+  });
+
+  it('no interrumpe una rutina en edición al sincronizar', () => {
+    const cargar=spyOn(component, 'cargar');
+    component.creandoNuevaRutina=true;
+    component.actualizarDesdeServidor();
+    expect(cargar).not.toHaveBeenCalled();
+    component.creandoNuevaRutina=false;
+    component.rutinaEditandoId=21;
+    component.actualizarDesdeServidor();
+    expect(cargar).not.toHaveBeenCalled();
+    component.rutinaEditandoId=0;
+    component.actualizarDesdeServidor();
+    expect(cargar).toHaveBeenCalledTimes(1);
+  });
+
   it('abre una rutina exacta, sin mezclar otras con el mismo nombre', () => {
     component.rutinas.push({...component.rutinas[0],id_rutina:22});
     component.verRutinaDesdeInicio(component.rutinas[0]);

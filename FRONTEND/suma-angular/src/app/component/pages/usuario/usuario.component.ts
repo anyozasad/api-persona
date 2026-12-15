@@ -708,10 +708,6 @@ import {
                    <h3>Elige tus productos</h3>
                    <p>Productos del gimnasio y artículos de marcas reales. Compra los disponibles; en los de referencia, consulta primero el precio y las existencias.</p>
                 </div>
-                <div class="mallqui-products-home-meta">
-                  <b>{{productosDisponibles.length}}</b>
-                  <span>en catálogo</span>
-                </div>
               </header>
 
               <div class="mg-shop-search">
@@ -2817,8 +2813,9 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   private navegacionPortal?:Subscription;
   private portalCarga?:Subscription;
   private autoSyncPortal:any=null;
-  // Evita consultas largas de todo el portal cada 30 segundos mientras el socio navega.
-  private readonly autoSyncCadaMs=120000;
+  // Datos de Usuario, Dashboard y Entrenador provienen de Laravel/MySQL.
+  // No consultar si la pestaña está oculta o hay acciones en curso.
+  private readonly autoSyncCadaMs=60000;
   private consultaPortalEnCurso=false;
   private sincronizacionPendiente=false;
   private onWindowFocus=()=>this.sincronizarPortalAutomatico();
