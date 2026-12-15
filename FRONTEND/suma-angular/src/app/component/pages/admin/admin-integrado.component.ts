@@ -2168,27 +2168,6 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
       </ng-container>
 
       <ng-container *ngIf="seccion==='historial-ventas'">
-        <div class="mg-gastos-caja-action">
-          <button type="button" class="mg-gastos-caja-toggle" [attr.aria-expanded]="mostrarControlCajaEnGastos"
-            aria-controls="mg-gestion-caja-gastos" (click)="alternarControlCajaGastos()">
-            {{mostrarControlCajaEnGastos ? 'Ocultar control de movimientos' : 'Control de movimientos'}}
-          </button>
-        </div>
-        <div class="mg-gastos-caja-panel" id="mg-gestion-caja-gastos" *ngIf="mostrarControlCajaEnGastos">
-          <div class="mg-gastos-caja-panel-title"><strong>Control de movimientos</strong>
-            <button type="button" class="admin-secondary" (click)="mostrarControlCajaEnGastos=false">Cerrar</button>
-          </div>
-        <div class="mg-wizard-attention" *ngIf="moduloPendienteTrasCaja" role="status">
-          <strong>Estabas registrando {{moduloPendienteTrasCaja==='ventas' ? 'una venta' : 'una membresía'}}.</strong>
-          <p>{{caja?.caja_abierta ? 'La caja está abierta. Puedes regresar al cobro con los datos que habías seleccionado.' : 'Abre la caja para continuar. No se han eliminado los datos de tu formulario.'}}</p>
-          <button type="button" class="admin-primary" *ngIf="caja?.caja_abierta" (click)="volverAlCobroPendiente()">Volver a {{moduloPendienteTrasCaja==='ventas' ? 'la venta' : 'la membresía'}} →</button>
-        </div>
-        <section class="management-grid">
-          <article class="admin-form-card" *ngIf="!caja?.caja_abierta"><div class="management-heading"><div><h2>Abrir caja</h2><p>Necesaria para cobrar en efectivo.</p></div><span>$</span></div><form (ngSubmit)="abrirCaja()"><label>Monto inicial<input type="number" min="0" step="0.01" [(ngModel)]="cajaAbrirForm.monto_inicial" name="camonto"></label><label>Observación<input [(ngModel)]="cajaAbrirForm.observacion" name="caobs"></label><button class="admin-primary" type="submit">Abrir caja</button></form></article>
-          <article class="admin-form-card" *ngIf="caja?.caja_abierta"><div class="management-heading"><div><h2>Caja abierta</h2><p>Monto esperado: S/ {{caja?.resumen?.monto_esperado ?? 0 | number:'1.2-2'}}</p></div><span>$</span></div><form (ngSubmit)="movimientoCaja()"><div class="form-row"><label>Tipo<select [(ngModel)]="movCajaForm.tipo" name="mctipo"><option>Ingreso</option><option>Egreso</option></select></label><label>Monto<input type="number" min="0.01" step="0.01" [(ngModel)]="movCajaForm.monto" name="mcmonto"></label></div><label>Descripción<input [(ngModel)]="movCajaForm.descripcion" name="mcdesc" required></label><button class="admin-primary" type="submit">Registrar movimiento</button></form><hr><form (ngSubmit)="cerrarCaja()"><label>Monto real contado<input type="number" min="0" step="0.01" [(ngModel)]="cajaCerrarForm.monto_real" name="ccmonto"></label><button class="admin-secondary" type="submit">Cerrar caja</button></form></article>
-          <article class="admin-list-card wide-card"><div class="management-heading"><div><h2>Historial de cajas</h2><p>{{historialCaja.length}} registros.</p></div></div><div class="table-wrap"><table class="management-table"><thead><tr><th>ID</th><th>Apertura</th><th>Cierre</th><th>Inicial</th><th>Esperado</th><th>Real</th><th>Estado</th></tr></thead><tbody><tr *ngFor="let c of historialCaja"><td>{{c.id_caja}}</td><td>{{fecha(c.fecha_apertura)}}</td><td>{{fecha(c.fecha_cierre)}}</td><td>S/ {{c.monto_inicial}}</td><td>S/ {{c.monto_esperado ?? '-'}}</td><td>S/ {{c.monto_real ?? '-'}}</td><td>{{c.estado}}</td></tr></tbody></table></div></article>
-        </section>
-        </div>
         <section class="admin-list-card">
           <div class="management-heading">
             <div><h2>Historial de ventas</h2><p>{{ventas.length}} operaciones registradas.</p></div>
@@ -4393,7 +4372,6 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
 
   gestionProveedoresComprasVisible = false;
   mostrarStockEnProductos = false;
-  mostrarControlCajaEnGastos = false;
   mostrarGestionAvanzada = false;
   grupoComplementarioSeleccionado = '';
 
@@ -4753,7 +4731,6 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       void this.router.navigate([], {relativeTo:this.route, queryParams:{modulo:'clientes'}, queryParamsHandling:'merge', replaceUrl:true});
     }
     if(String(moduloEnUrl || '')==='inventario')this.mostrarStockEnProductos=true;
-    if(String(moduloEnUrl || '')==='caja')this.mostrarControlCajaEnGastos=true;
     this.seccion = this.normalizarSegcion(this.route?.snapshot?.data?.['seccion'] || moduloEnUrl || this.seccionInicial || 'dashboard');
     // Las rutinas se gestionan desde el panel del entrenador.
     if (['rutinas','rutinas-admin','rutinas-legacy'].includes(String(moduloEnUrl || '')) && this.route?.snapshot?.routeConfig?.path === 'admin') {
@@ -4816,7 +4793,6 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     if (this.route?.snapshot?.routeConfig?.path === 'admin') {
       this.navegacionRuta = this.route.queryParamMap?.subscribe(parametros => {
         if(parametros.get('modulo')==='inventario')this.mostrarStockEnProductos=true;
-        if(parametros.get('modulo')==='caja')this.mostrarControlCajaEnGastos=true;
         const modulo = this.normalizarSegcion(parametros.get('modulo') || this.seccionInicial || 'dashboard');
         if (modulo === this.seccion) return;
         if (modulo !== 'clientes' && this.clienteFormularioAbierto) this.cancelarEdicionCliente();
@@ -6834,13 +6810,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     if(this.mostrarStockEnProductos)this.cargarStockPanel();
   }
 
-  alternarControlCajaGastos():void {
-    this.mostrarControlCajaEnGastos=!this.mostrarControlCajaEnGastos;
-    if(this.mostrarControlCajaEnGastos)this.cargarCaja();
-  }
-
   cambiarSegcion(id: string): void {
-    if(id==='caja')this.mostrarControlCajaEnGastos=true;
     if(id==='inventario')this.mostrarStockEnProductos=true;
     if(id==='proveedores')this.gestionProveedoresComprasVisible=true;
     if(this.vistaMovilAdmin) this.sidebarCerrado = true;
@@ -7033,7 +7003,6 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
         break;
       case 'historial-ventas':
         this.cargarVentas();
-        if(this.mostrarControlCajaEnGastos)this.cargarCaja();
         break;
       case 'planes':
         this.cargarMembresias(false);
