@@ -1988,7 +1988,6 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
         <div class="gd-ventas-pills-row">
           <nav class="gd-ventas-pills" aria-label="Opciones de Ventas">
             <button type="button"  (click)="cambiarSegcion('historial-ventas')">Historial</button>
-            <button type="button"  (click)="cambiarSegcion('gastos')">Gastos</button>
           </nav>
         </div>
         <form class="sales-pos-form" (ngSubmit)="registrarVenta()">
@@ -2169,13 +2168,26 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
       </ng-container>
 
       <ng-container *ngIf="seccion==='historial-ventas'">
-        <!-- Barra de ventas propia, ubicada dentro de la misma vista que el formulario.
-             Evita los estilos heredados que ocultaban la navegación externa. -->
-        <div class="gd-ventas-pills-row">
-          <nav class="gd-ventas-pills" aria-label="Opciones de Ventas">
-            <button type="button" class="gd-selected" aria-current="page" (click)="cambiarSegcion('historial-ventas')">Historial</button>
-            <button type="button"  (click)="cambiarSegcion('gastos')">Gastos</button>
-          </nav>
+        <div class="mg-gastos-caja-action">
+          <button type="button" class="mg-gastos-caja-toggle" [attr.aria-expanded]="mostrarControlCajaEnGastos"
+            aria-controls="mg-gestion-caja-gastos" (click)="alternarControlCajaGastos()">
+            {{mostrarControlCajaEnGastos ? 'Ocultar control de movimientos' : 'Control de movimientos'}}
+          </button>
+        </div>
+        <div class="mg-gastos-caja-panel" id="mg-gestion-caja-gastos" *ngIf="mostrarControlCajaEnGastos">
+          <div class="mg-gastos-caja-panel-title"><strong>Control de movimientos</strong>
+            <button type="button" class="admin-secondary" (click)="mostrarControlCajaEnGastos=false">Cerrar</button>
+          </div>
+        <div class="mg-wizard-attention" *ngIf="moduloPendienteTrasCaja" role="status">
+          <strong>Estabas registrando {{moduloPendienteTrasCaja==='ventas' ? 'una venta' : 'una membresía'}}.</strong>
+          <p>{{caja?.caja_abierta ? 'La caja está abierta. Puedes regresar al cobro con los datos que habías seleccionado.' : 'Abre la caja para continuar. No se han eliminado los datos de tu formulario.'}}</p>
+          <button type="button" class="admin-primary" *ngIf="caja?.caja_abierta" (click)="volverAlCobroPendiente()">Volver a {{moduloPendienteTrasCaja==='ventas' ? 'la venta' : 'la membresía'}} →</button>
+        </div>
+        <section class="management-grid">
+          <article class="admin-form-card" *ngIf="!caja?.caja_abierta"><div class="management-heading"><div><h2>Abrir caja</h2><p>Necesaria para cobrar en efectivo.</p></div><span>$</span></div><form (ngSubmit)="abrirCaja()"><label>Monto inicial<input type="number" min="0" step="0.01" [(ngModel)]="cajaAbrirForm.monto_inicial" name="camonto"></label><label>Observación<input [(ngModel)]="cajaAbrirForm.observacion" name="caobs"></label><button class="admin-primary" type="submit">Abrir caja</button></form></article>
+          <article class="admin-form-card" *ngIf="caja?.caja_abierta"><div class="management-heading"><div><h2>Caja abierta</h2><p>Monto esperado: S/ {{caja?.resumen?.monto_esperado ?? 0 | number:'1.2-2'}}</p></div><span>$</span></div><form (ngSubmit)="movimientoCaja()"><div class="form-row"><label>Tipo<select [(ngModel)]="movCajaForm.tipo" name="mctipo"><option>Ingreso</option><option>Egreso</option></select></label><label>Monto<input type="number" min="0.01" step="0.01" [(ngModel)]="movCajaForm.monto" name="mcmonto"></label></div><label>Descripción<input [(ngModel)]="movCajaForm.descripcion" name="mcdesc" required></label><button class="admin-primary" type="submit">Registrar movimiento</button></form><hr><form (ngSubmit)="cerrarCaja()"><label>Monto real contado<input type="number" min="0" step="0.01" [(ngModel)]="cajaCerrarForm.monto_real" name="ccmonto"></label><button class="admin-secondary" type="submit">Cerrar caja</button></form></article>
+          <article class="admin-list-card wide-card"><div class="management-heading"><div><h2>Historial de cajas</h2><p>{{historialCaja.length}} registros.</p></div></div><div class="table-wrap"><table class="management-table"><thead><tr><th>ID</th><th>Apertura</th><th>Cierre</th><th>Inicial</th><th>Esperado</th><th>Real</th><th>Estado</th></tr></thead><tbody><tr *ngFor="let c of historialCaja"><td>{{c.id_caja}}</td><td>{{fecha(c.fecha_apertura)}}</td><td>{{fecha(c.fecha_cierre)}}</td><td>S/ {{c.monto_inicial}}</td><td>S/ {{c.monto_esperado ?? '-'}}</td><td>S/ {{c.monto_real ?? '-'}}</td><td>{{c.estado}}</td></tr></tbody></table></div></article>
+        </section>
         </div>
         <section class="admin-list-card">
           <div class="management-heading">
@@ -2220,144 +2232,6 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
         </section>
       </ng-container>
 
-      <ng-container *ngIf="seccion==='gastos'">
-        <!-- Barra de ventas propia, ubicada dentro de la misma vista que el formulario.
-             Evita los estilos heredados que ocultaban la navegación externa. -->
-        <div class="gd-ventas-pills-row">
-          <nav class="gd-ventas-pills" aria-label="Opciones de Ventas">
-            <button type="button"  (click)="cambiarSegcion('historial-ventas')">Historial</button>
-            <button type="button" class="gd-selected" aria-current="page" (click)="cambiarSegcion('gastos')">Gastos</button>
-          </nav>
-        </div>
-        <div class="mg-gastos-caja-action">
-          <button type="button" class="mg-gastos-caja-toggle" [attr.aria-expanded]="mostrarControlCajaEnGastos"
-            aria-controls="mg-gestion-caja-gastos" (click)="alternarControlCajaGastos()">
-            {{mostrarControlCajaEnGastos ? 'Ocultar control de movimientos' : 'Control de movimientos'}}
-          </button>
-        </div>
-        <div class="mg-gastos-caja-panel" id="mg-gestion-caja-gastos" *ngIf="mostrarControlCajaEnGastos">
-          <div class="mg-gastos-caja-panel-title"><strong>Control de movimientos</strong>
-            <button type="button" class="admin-secondary" (click)="mostrarControlCajaEnGastos=false">Cerrar</button>
-          </div>
-        <div class="mg-wizard-attention" *ngIf="moduloPendienteTrasCaja" role="status">
-          <strong>Estabas registrando {{moduloPendienteTrasCaja==='ventas' ? 'una venta' : 'una membresía'}}.</strong>
-          <p>{{caja?.caja_abierta ? 'La caja está abierta. Puedes regresar al cobro con los datos que habías seleccionado.' : 'Abre la caja para continuar. No se han eliminado los datos de tu formulario.'}}</p>
-          <button type="button" class="admin-primary" *ngIf="caja?.caja_abierta" (click)="volverAlCobroPendiente()">Volver a {{moduloPendienteTrasCaja==='ventas' ? 'la venta' : 'la membresía'}} →</button>
-        </div>
-        <section class="management-grid">
-          <article class="admin-form-card" *ngIf="!caja?.caja_abierta"><div class="management-heading"><div><h2>Abrir caja</h2><p>Necesaria para cobrar en efectivo.</p></div><span>$</span></div><form (ngSubmit)="abrirCaja()"><label>Monto inicial<input type="number" min="0" step="0.01" [(ngModel)]="cajaAbrirForm.monto_inicial" name="camonto"></label><label>Observación<input [(ngModel)]="cajaAbrirForm.observacion" name="caobs"></label><button class="admin-primary" type="submit">Abrir caja</button></form></article>
-          <article class="admin-form-card" *ngIf="caja?.caja_abierta"><div class="management-heading"><div><h2>Caja abierta</h2><p>Monto esperado: S/ {{caja?.resumen?.monto_esperado ?? 0 | number:'1.2-2'}}</p></div><span>$</span></div><form (ngSubmit)="movimientoCaja()"><div class="form-row"><label>Tipo<select [(ngModel)]="movCajaForm.tipo" name="mctipo"><option>Ingreso</option><option>Egreso</option></select></label><label>Monto<input type="number" min="0.01" step="0.01" [(ngModel)]="movCajaForm.monto" name="mcmonto"></label></div><label>Descripción<input [(ngModel)]="movCajaForm.descripcion" name="mcdesc" required></label><button class="admin-primary" type="submit">Registrar movimiento</button></form><hr><form (ngSubmit)="cerrarCaja()"><label>Monto real contado<input type="number" min="0" step="0.01" [(ngModel)]="cajaCerrarForm.monto_real" name="ccmonto"></label><button class="admin-secondary" type="submit">Cerrar caja</button></form></article>
-          <article class="admin-list-card wide-card"><div class="management-heading"><div><h2>Historial de cajas</h2><p>{{historialCaja.length}} registros.</p></div></div><div class="table-wrap"><table class="management-table"><thead><tr><th>ID</th><th>Apertura</th><th>Cierre</th><th>Inicial</th><th>Esperado</th><th>Real</th><th>Estado</th></tr></thead><tbody><tr *ngFor="let c of historialCaja"><td>{{c.id_caja}}</td><td>{{fecha(c.fecha_apertura)}}</td><td>{{fecha(c.fecha_cierre)}}</td><td>S/ {{c.monto_inicial}}</td><td>S/ {{c.monto_esperado ?? '-'}}</td><td>S/ {{c.monto_real ?? '-'}}</td><td>{{c.estado}}</td></tr></tbody></table></div></article>
-        </section>
-        </div>
-        <section class="operation-locked-main expense-fetch-note" *ngIf="cajaCargando">
-          <h2>Consultando estado de caja</h2>
-          <p>Revisando la caja actual y sus movimientos guardados en MySQL.</p>
-        </section>
-        <section class="operation-locked-main expense-fetch-note" *ngIf="!cajaCargando && cajaError">
-          <small>NO SE PUDO CONSULTAR CAJA</small>
-          <h2>Estado de caja sin verificar</h2>
-          <p>{{cajaError}}. No se permite registrar egresos hasta confirmar el saldo.</p>
-          <button type="button" class="admin-secondary" (click)="cargarCaja()">Volver a consultar</button>
-        </section>
-        <ng-container *ngIf="!cajaCargando && !cajaError">
-          <section class="operation-locked-state" *ngIf="!caja?.caja_abierta; else gastosCajaAbierta">
-            <div class="operation-locked-main">
-              <span class="operation-locked-icon">▣</span>
-              <small>{{cajaInconsistente ? 'REVISIÓN NECESARIA' : 'CAJA SIN APERTURA ACTIVA'}}</small>
-              <h2>{{cajaInconsistente ? 'El historial y el estado actual no coinciden' : 'No hay caja abierta para registrar gastos'}}</h2>
-              <p>{{cajaInconsistente ? 'El historial registra una caja abierta, pero la consulta de la caja actual no la encontró. Revisa el control de movimientos antes de mover dinero.' : 'Para registrar un gasto primero abre una caja desde el control de movimientos, disponible aquí en Gastos.'}}</p>
-              <button type="button" class="admin-primary" (click)="cambiarSegcion('caja')">
-                {{cajaInconsistente ? 'Revisar estado de caja' : 'Abrir caja'}}
-              </button>
-            </div>
-            <article class="operation-locked-side">
-              <span>Última caja registrada</span>
-              <ng-container *ngIf="historialCaja[0] as ultima; else sinHistorialCaja">
-                <h3>{{etiquetaCaja(ultima)}}</h3>
-                <p>{{ultima.estado || 'Sin estado registrado'}} · Apertura: {{fecha(ultima.fecha_apertura)}}</p>
-                <div><small>Monto inicial</small><b>S/ {{ultima.monto_inicial ?? 0 | number:'1.2-2'}}</b></div>
-                <div *ngIf="ultima.fecha_cierre && ultima.monto_real != null">
-                  <small>Monto contado al cierre</small><b>S/ {{ultima.monto_real | number:'1.2-2'}}</b>
-                </div>
-                <p class="expense-no-close" *ngIf="!ultima.fecha_cierre">Esta caja no tiene cierre confirmado en el historial.</p>
-              </ng-container>
-              <ng-template #sinHistorialCaja>
-                <h3>Sin cajas registradas</h3>
-                <p>Al abrir la primera caja aparecerá aquí.</p>
-              </ng-template>
-            </article>
-          </section>
-          <section class="expense-history-card" *ngIf="!caja?.caja_abierta && historialCaja.length">
-            <div class="management-heading">
-              <div><h2>Historial reciente de caja</h2><p>Registros conservados en MySQL; consultar no modifica ningún movimiento.</p></div>
-              <button type="button" class="admin-secondary" (click)="cambiarSegcion('caja')">Ver caja y movimientos</button>
-            </div>
-            <div class="table-wrap">
-              <table class="management-table">
-                <thead><tr><th>Caja</th><th>Apertura</th><th>Cierre</th><th>Estado</th><th>Monto inicial</th><th>Contado al cierre</th></tr></thead>
-                <tbody>
-                  <tr *ngFor="let fila of historialCaja.slice(0,5)">
-                    <td>{{etiquetaCaja(fila)}}</td>
-                    <td>{{fecha(fila.fecha_apertura)}}</td>
-                    <td>{{fila.fecha_cierre ? fecha(fila.fecha_cierre) : 'Sin cierre'}}</td>
-                    <td>{{fila.estado || 'Sin información'}}</td>
-                    <td>S/ {{fila.monto_inicial ?? 0 | number:'1.2-2'}}</td>
-                    <td>{{fila.fecha_cierre && fila.monto_real != null ? 'S/ ' + (fila.monto_real | number:'1.2-2') : 'Pendiente de cierre'}}</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </section>
-          <ng-template #gastosCajaAbierta>
-            <section class="management-grid">
-              <article class="admin-form-card">
-                <div class="management-heading">
-                  <div>
-                    <h2>Registrar gasto</h2>
-                    <p>{{etiquetaCaja(caja?.caja)}} · saldo esperado S/ {{caja?.resumen?.monto_esperado ?? 0 | number:'1.2-2'}}</p>
-                  </div>
-                  <span>↓</span>
-                </div>
-                <form (ngSubmit)="registrarGasto()">
-                  <label>Descripción
-                    <input [(ngModel)]="gastoForm.descripcion" name="gasto_descripcion" required minlength="3" placeholder="Ej. compra de productos de limpieza">
-                  </label>
-                  <label>Monto S/
-                    <input type="number" min="0.01" step="0.01" [(ngModel)]="gastoForm.monto" name="gasto_monto" required>
-                  </label>
-                  <button class="admin-primary" type="submit" [disabled]="!gastoForm.descripcion.trim() || gastoForm.monto<=0">Registrar gasto</button>
-                </form>
-              </article>
-              <article class="admin-list-card wide-card">
-                <div class="management-heading">
-                  <div><h2>Gastos de la caja actual</h2><p>{{gastosActuales.length}} egresos registrados.</p></div>
-                  <strong class="expense-total">S/ {{totalGastosCajaActual | number:'1.2-2'}}</strong>
-                </div>
-                <div class="table-wrap" *ngIf="gastosActuales.length; else sinGastosCaja">
-                  <table class="management-table">
-                    <thead><tr><th>Fecha</th><th>Descripción</th><th>Origen</th><th>Monto</th><th>Estado</th></tr></thead>
-                    <tbody>
-                      <tr *ngFor="let g of gastosActuales">
-                        <td>{{fecha(g.fecha_movimiento)}}</td>
-                        <td><b>{{g.descripcion}}</b></td>
-                        <td>{{g.origen}}</td>
-                        <td><b>S/ {{g.monto | number:'1.2-2'}}</b></td>
-                        <td>{{g.estado}}</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-                <ng-template #sinGastosCaja>
-                  <div class="admin-empty-state compact">
-                    <span>✓</span><b>Sin gastos en esta caja</b><p>Aún no se han registrado egresos durante la caja actual.</p>
-                  </div>
-                </ng-template>
-              </article>
-            </section>
-          </ng-template>
-        </ng-container>
-      </ng-container>
       <ng-container *ngIf="seccion==='kardex'">
         <section class="management-grid">
           <article class="admin-form-card">
@@ -4239,11 +4113,10 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       opciones:[
         {id:'productos',nombre:'Productos'}
       ]},
-    {id:'ventas',nombre:'Ventas y caja',icono:'▤',principal:'historial-ventas',
-      ayuda:'Consulta las ventas registradas, administra la caja y los gastos.',
+    {id:'ventas',nombre:'Historial de ventas',icono:'▤',principal:'historial-ventas',
+      ayuda:'Consulta las ventas realizadas por los clientes y sus comprobantes.',
       opciones:[
-        {id:'historial-ventas',nombre:'Historial'},
-        {id:'gastos',nombre:'Gastos'}
+        {id:'historial-ventas',nombre:'Historial'}
       ]},
     {id:'atencion',nombre:'Atención al socio',icono:'✉',principal:'comunicacion',
       ayuda:'Consulta los avisos del gimnasio y vencimientos de membresía.',
@@ -4545,9 +4418,8 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       {id:'kardex',nombre:'Movimientos de stock'},
       {id:'equipos',nombre:'Equipos'}
     ]},
-    {id:'finance',titulo:'Ventas y caja',icono:'S/',items:[
+    {id:'finance',titulo:'Historial de ventas',icono:'S/',items:[
       {id:'historial-ventas',nombre:'Historial de ventas'},
-      {id:'gastos',nombre:'Gastos'},
       {id:'ingresos',nombre:'Otros ingresos'},
       {id:'facturas',nombre:'Comprobantes internos'},
       {id:'salarios',nombre:'Salarios'}
@@ -4580,7 +4452,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     members:['membresias','renovaciones'],
     training:['clases','entrenador'],
     operations:['productos'],
-    finance:['historial-ventas','gastos'],
+    finance:['historial-ventas'],
     communication:['comunicacion'],
     menu:['configuracion'],
     tools:['calendario-admin','tareas-admin']
@@ -4873,7 +4745,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     // no volver al resumen por defecto.
     // Mantener la ubicación después de F5 sin usar rutas ocultas ni guardar datos privados.
     const moduloEnUrl=this.route?.snapshot?.queryParamMap?.get('modulo');
-    if (['auditoria','pagos','pagos-admin','pagos-legacy','renovaciones','clases','usuarios','soporte','opiniones','inventario','ventas','caja','compras','proveedores'].includes(String(moduloEnUrl || '')) && this.route?.snapshot?.routeConfig?.path === 'admin') {
+    if (['auditoria','pagos','pagos-admin','pagos-legacy','renovaciones','clases','usuarios','soporte','opiniones','inventario','ventas','caja','compras','proveedores','gastos'].includes(String(moduloEnUrl || '')) && this.route?.snapshot?.routeConfig?.path === 'admin') {
       void this.router.navigate([], {relativeTo:this.route, queryParams:{modulo:this.normalizarSegcion(String(moduloEnUrl))}, queryParamsHandling:'merge', replaceUrl:true});
     }
     if (moduloEnUrl === 'seguimiento' && this.route?.snapshot?.routeConfig?.path === 'admin') {
@@ -5008,9 +4880,9 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       {claves:['entrenador','entrenadores'],seccion:'entrenador'},
       {claves:['trainer profile','perfil entrenador'],seccion:'entrenador'},
       {claves:['sports components','componentes deportivos','fitness widgets'],seccion:'ejercicios-gymdash'},
-      {claves:['caja','apertura','cierre'],seccion:'gastos'},
+      {claves:['caja','apertura','cierre'],seccion:'historial-ventas'},
       {claves:['venta','ventas','punto de venta'],seccion:'historial-ventas'},
-      {claves:['gasto','gastos','egreso','egresos'],seccion:'gastos'},
+      {claves:['gasto','gastos','egreso','egresos'],seccion:'historial-ventas'},
       {claves:['compra','compras'],seccion:'productos'},
       {claves:['proveedor','proveedores'],seccion:'productos'},
       {claves:['kardex','movimiento inventario'],seccion:'kardex'},
@@ -5224,8 +5096,9 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   }
 
   private normalizarSegcion(id:string):string{
+    if(id==='gastos' || id==='expenses') return 'historial-ventas';
     if(id==='compras') return 'productos';
-    if(id==='caja') return 'gastos';
+    if(id==='caja') return 'historial-ventas';
     if(id==='ventas') return 'historial-ventas';
     if(id==='inventario') return 'productos';
     if(id==='proveedores') return 'productos';
@@ -5249,13 +5122,13 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     if(id==='seguimiento') return 'clientes';
     if(id==='sports-components') return 'ejercicios-gymdash';
     if(['invoices-list','invoice-details','add-invoice','create-invoice','edit-invoice'].includes(id)) return 'facturas';
-    if(id==='expenses') return 'gastos';
+    if(id==='expenses') return 'historial-ventas';
     if(id==='payslip') return 'salarios';
     if(['account-settings','my-profile'].includes(id)) return 'configuracion';
     if(id==='socios-hub') return 'clientes';
     if(id==='servicios') return 'rutinas-gymdash';
     if(id==='atencion') return 'comunicacion';
-    if(id==='gestion') return 'gastos';
+    if(id==='gestion') return 'historial-ventas';
     const validas=[
       'dashboard','ejercicios-gymdash','biblioteca-ejercicios','rutinas-gymdash','aplicaciones','calendario-admin','tareas-admin','tablas-admin','componentes-ui','clientes','membresias','planes','documentos-socio',
       'reservas','rutinas','progreso-fisico','nutricion','asistencias','reporte-asistencias','entrenador',
@@ -5325,8 +5198,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
         ];
       case 'operacion':
         return [
-          {id:'historial-ventas',nombre:'Historial de ventas'},
-          {id:'gastos',nombre:'Gastos'}
+          {id:'historial-ventas',nombre:'Historial de ventas'}
         ];
       case 'inventario':
         return [
@@ -7161,6 +7033,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
         break;
       case 'historial-ventas':
         this.cargarVentas();
+        if(this.mostrarControlCajaEnGastos)this.cargarCaja();
         break;
       case 'planes':
         this.cargarMembresias(false);
