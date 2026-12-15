@@ -680,3 +680,115 @@
     transition:none!important;
   }
 }
+
+
+/* NOTIFICACIONES CAMPANA ROSADA · 2026-12-15 */
+#mallqui-gymdash-reference#mallqui-gymdash-reference >header.mg-current-topbar .mg-mantis-alerts.mg-mantis-dropdown {
+  background:#ed405f!important;
+  background-image:linear-gradient(160deg,#f34c6a 0%,#e73c5b 52%,#d63255 100%)!important;
+  border-color:#e73f5d!important;
+  border-top-color:#ffb6c4!important;
+  color:#ffffff!important;
+  box-shadow:0 16px 42px rgba(174,28,70,.24)!important;
+  scrollbar-color:rgba(255,255,255,.50) rgba(255,255,255,.12)!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference >header.mg-current-topbar .mg-mantis-alerts .mg-mantis-dropdown-heading {
+  background:rgba(255,255,255,.08)!important;
+  border-bottom:1px solid rgba(255,255,255,.27)!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference >header.mg-current-topbar .mg-mantis-alerts .mg-vigor-alert-eyebrow {
+  color:#ffe3e9!important;
+  -webkit-text-fill-color:#ffe3e9!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference >header.mg-current-topbar .mg-mantis-alerts .mg-mantis-dropdown-heading .mg-vigor-alert-heading-copy>strong {
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference >header.mg-current-topbar .mg-mantis-alerts .mg-vigor-alert-total {
+  border:1px solid rgba(255,255,255,.52)!important;
+  background:#ffffff!important;
+  color:#bd2750!important;
+  -webkit-text-fill-color:#bd2750!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference >header.mg-current-topbar .mg-mantis-alerts .mg-mantis-dropdown-heading>div>button.mg-vigor-alert-close {
+  background:rgba(255,255,255,.16)!important;
+  border:1px solid rgba(255,255,255,.42)!important;
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference >header.mg-current-topbar .mg-mantis-alerts .mg-mantis-dropdown-heading>div>button.mg-vigor-alert-close:hover {
+  background:rgba(255,255,255,.28)!important;
+  border-color:#ffffff!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference >header.mg-current-topbar .mg-mantis-alerts .mg-admin-payment-alerts,
+#mallqui-gymdash-reference#mallqui-gymdash-reference >header.mg-current-topbar .mg-mantis-alerts .mg-vigor-alert-list {
+  background:transparent!important;
+  color:#ffffff!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference >header.mg-current-topbar .mg-mantis-alerts .mg-admin-payment-alerts-title {
+  color:#fff2f5!important;
+  -webkit-text-fill-color:#fff2f5!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference >header.mg-current-topbar .mg-mantis-alerts button.mg-admin-payment-alert {
+  background:rgba(255,255,255,.10)!important;
+  border:1px solid rgba(255,255,255,.24)!important;
+  border-radius:5px!important;
+  margin:0 0 6px!important;
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference >header.mg-current-topbar .mg-mantis-alerts button.mg-admin-payment-alert:hover {
+  background:rgba(255,255,255,.22)!important;
+  border-color:rgba(255,255,255,.54)!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference >header.mg-current-topbar .mg-mantis-alerts button.mg-admin-payment-alert .mg-admin-payment-alert-icon,
+#mallqui-gymdash-reference#mallqui-gymdash-reference >header.mg-current-topbar .mg-mantis-alerts .mg-vigor-alert-list .mg-mantis-alert-icon {
+  background:rgba(255,255,255,.18)!important;
+  border:1px solid rgba(255,255,255,.38)!important;
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference >header.mg-current-topbar .mg-mantis-alerts button.mg-admin-payment-alert .mg-admin-payment-alert-content>strong,
+#mallqui-gymdash-reference#mallqui-gymdash-reference >header.mg-current-topbar .mg-mantis-alerts .mg-vigor-alert-item-copy>strong {
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference >header.mg-current-topbar .mg-mantis-alerts button.mg-admin-payment-alert .mg-admin-payment-alert-content>small,
+#mallqui-gymdash-reference#mallqui-gymdash-reference >header.mg-current-topbar .mg-mantis-alerts button.mg-admin-payment-alert .mg-admin-payment-alert-content>small:last-child,
+#mallqui-gymdash-reference#mallqui-gymdash-reference >header.mg-current-topbar .mg-mantis-alerts .mg-vigor-alert-item-copy>small {
+  color:#ffe9ee!important;
+  -webkit-text-fill-color:#ffe9ee!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference >header.mg-current-topbar .mg-mantis-alerts button.mg-admin-payment-alert .mg-admin-payment-alert-unread {
+  background:#ffffff!important;
+  box-shadow:0 0 0 3px rgba(255,255,255,.18)!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference >header.mg-current-topbar .mg-mantis-alerts>p.mg-mantis-dropdown-subtitle {
+  background:transparent!important;
+  border-top:1px solid rgba(255,255,255,.3)!important;
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference >header.mg-current-topbar .mg-mantis-alerts .mg-vigor-alert-list>button.mg-vigor-alert-item {
+  background:rgba(255,255,255,.10)!important;
+  border:1px solid rgba(255,255,255,.23)!important;
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference >header.mg-current-topbar .mg-mantis-alerts .mg-vigor-alert-list>button.mg-vigor-alert-item:hover {
+  background:rgba(255,255,255,.24)!important;
+  border-color:rgba(255,255,255,.54)!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference >header.mg-current-topbar .mg-mantis-alerts .mg-vigor-alert-arrow {
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference >header.mg-current-topbar .mg-mantis-alerts>p.mg-mantis-no-alerts {
+  background:transparent!important;
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference >header.mg-current-topbar .mg-mantis-alerts :is(button,a):focus-visible {
+  outline:2px solid #ffffff!important;
+  outline-offset:2px!important;
+}
