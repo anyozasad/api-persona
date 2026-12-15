@@ -1783,3 +1783,130 @@
     grid-template-columns:minmax(0,1fr)!important;
   }
 }
+
+/* Mallqui Gym · Menú lateral uniforme e iconos de Mi cuenta · 2026-12-15 */
+/* La zona lateral conserva el ancho de Dashboard (256 px) en Productos,
+   Usuarios y los otros módulos. No se cambian las rutas ni las funciones. */
+@media (min-width:901px){
+  #mallqui-gymdash-reference#mallqui-gymdash-reference:not(.admin-sidebar-collapsed){
+    --mg-sidebar:256px!important;
+    grid-template-columns:256px minmax(0,1fr)!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference:not(.admin-sidebar-collapsed)
+  >aside.mg-current-sidebar{
+    box-sizing:border-box!important;
+    width:256px!important;
+    min-width:256px!important;
+    max-width:256px!important;
+    padding:0!important;
+    overflow-x:hidden!important;
+    scrollbar-width:none!important;
+    -ms-overflow-style:none!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference:not(.admin-sidebar-collapsed)
+  >header.mg-current-topbar{
+    box-sizing:border-box!important;
+    left:256px!important;
+    right:0!important;
+    width:calc(100% - 256px)!important;
+    max-width:calc(100% - 256px)!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference:not(.admin-sidebar-collapsed)
+  >main.mg-current-content{
+    box-sizing:border-box!important;
+    grid-column:2!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:none!important;
+    margin-left:0!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference:not(.admin-sidebar-collapsed)
+  >aside.mg-current-sidebar nav.admin-main-nav.gd-figma-nav{
+    box-sizing:border-box!important;
+    width:100%!important;
+    max-width:100%!important;
+    padding:17px 16px 0!important;
+    margin:0!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    scrollbar-width:none!important;
+    -ms-overflow-style:none!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference:not(.admin-sidebar-collapsed)
+  >aside.mg-current-sidebar nav.admin-main-nav.gd-figma-nav>button.mg-focus-nav-button{
+    box-sizing:border-box!important;
+    flex:0 0 43px!important;
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+    height:43px!important;
+    min-height:43px!important;
+    margin:0!important;
+    padding:9px 13px!important;
+    border-radius:10px!important;
+    text-align:left!important;
+  }
+}
+/* Ocultar solo la raya gris de desplazamiento del menú, conservando
+   el desplazamiento con rueda, táctil y teclado cuando sea necesario. */
+#mallqui-gymdash-reference#mallqui-gymdash-reference>aside.mg-current-sidebar::-webkit-scrollbar,
+#mallqui-gymdash-reference#mallqui-gymdash-reference>aside.mg-current-sidebar nav.admin-main-nav.gd-figma-nav::-webkit-scrollbar{
+  display:none!important;
+  width:0!important;
+  height:0!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference>aside.mg-current-sidebar nav.admin-main-nav.gd-figma-nav{
+  scrollbar-width:none!important;
+  -ms-overflow-style:none!important;
+}
+
+/* Iconos vectoriales coherentes con el diseño claro de la cuenta. */
+#mallqui-gymdash-reference#mallqui-gymdash-reference
+>header.mg-current-topbar .gd-account-final .gd-account-menu-icon{
+  box-sizing:border-box!important;
+  display:grid!important;
+  place-items:center!important;
+  flex:0 0 30px!important;
+  width:30px!important;
+  min-width:30px!important;
+  height:30px!important;
+  min-height:30px!important;
+  margin:0!important;
+  padding:5px!important;
+  border:1px solid #e4e9f0!important;
+  border-radius:7px!important;
+  background:#f5f7fa!important;
+  color:#526174!important;
+  -webkit-text-fill-color:#526174!important;
+  font-size:0!important;
+  box-shadow:none!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference
+>header.mg-current-topbar .gd-account-final .gd-account-menu-icon svg{
+  display:block!important;
+  width:18px!important;
+  height:18px!important;
+  min-width:18px!important;
+  min-height:18px!important;
+  fill:none!important;
+  stroke:#516074!important;
+  stroke-width:1.85!important;
+  stroke-linecap:round!important;
+  stroke-linejoin:round!important;
+  opacity:1!important;
+  visibility:visible!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference
+>header.mg-current-topbar .gd-account-final>button.gd-account-action:hover .gd-account-menu-icon{
+  background:#ebeff5!important;
+  border-color:#d5dfea!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference
+>header.mg-current-topbar .gd-account-final>button.gd-account-logout .gd-account-menu-icon{
+  background:#fff1f3!important;
+  border-color:#f4d8df!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference
+>header.mg-current-topbar .gd-account-final>button.gd-account-logout .gd-account-menu-icon svg{
+  stroke:#ac475c!important;
+}
