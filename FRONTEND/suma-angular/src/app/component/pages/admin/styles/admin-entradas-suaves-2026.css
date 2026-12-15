@@ -61,9 +61,21 @@
 #mallqui-gymdash-reference > .mg-current-topbar {
   animation:mgAdminCabecera .48s .04s cubic-bezier(.2,.75,.25,1) both;
 }
-/* El catálogo fotográfico es una vista Angular independiente. */
+/* Productos mantiene la entrada suave, pero sin translate/transform:
+   las transformaciones en un ancestro cambian el bloque de posicionamiento
+   de un dialogo position:fixed y provocan un modal cortado dentro del catalogo. */
+@keyframes mgAdminProductosOpacidad2026 {
+  from { opacity:0; }
+  to   { opacity:1; }
+}
 #mallqui-gymdash-reference .mg-current-workspace > .embedded-productos {
-  animation:mgAdminEntrada .46s cubic-bezier(.2,.75,.25,1) both;
+  animation:mgAdminProductosOpacidad2026 .42s ease-out both;
+  translate:none!important;
+  transform:none!important;
+}
+#mallqui-gymdash-reference .mg-current-workspace > .embedded-productos:has(.producto-form-overlay) {
+  animation:none!important;
+  opacity:1!important;
 }
 @media (prefers-reduced-motion:reduce) {
   #mallqui-gymdash-reference.admin-shell,
