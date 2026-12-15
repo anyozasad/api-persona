@@ -311,3 +311,21 @@
   transition:none!important;
  }
 }
+
+/* Inicio: información del gimnasio visible permanentemente, sin botón desplegable. */
+.member-page .mg-home-gym-details > .mg-home-info-heading {
+  display: flex !important;
+  align-items: center !important;
+  min-height: 65px !important;
+  padding: 21px clamp(18px, 2.8vw, 30px) !important;
+  background: #1a2a32 !important;
+  color: #fff !important;
+  border-bottom: 1px solid #3e5059 !important;
+  cursor: default !important;
+}
+.member-page .mg-home-gym-details > .mg-home-info-heading strong {
+  color: #fff !important;
+  font-size: 16px !important;
+  line-height: 1.45 !important;
+  font-weight: 840 !important;
+}
