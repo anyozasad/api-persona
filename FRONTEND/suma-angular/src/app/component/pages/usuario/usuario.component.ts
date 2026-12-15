@@ -2889,13 +2889,25 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     if(this.autoSyncPortal)clearInterval(this.autoSyncPortal);
     if(this.fotoPerfilObjectUrl)URL.revokeObjectURL(this.fotoPerfilObjectUrl);
     window.removeEventListener('focus',this.onWindowFocus);
+    window.removeEventListener('storage',this.alActualizarProductosDeOtraPestana);
     document.removeEventListener('visibilitychange',this.onVisibilityChange);
   }
+
+  /** Cuando otro administrador guarda un producto en otra pestaña del mismo
+   *  navegador, consultar los datos de la tienda de nuevo desde Laravel/MySQL.
+   *  No trasladar datos de catálogo mediante localStorage. */
+  private readonly alActualizarProductosDeOtraPestana = (evento:StorageEvent):void => {
+    if(evento.key!=='mallqui_gym_productos_version' || this.moduloActivo!=='productos')return;
+    if(this.cargando || this.actualizandoModulo || this.consultaPortalEnCurso ||
+       this.pedidoProcesando || this.carritoProcesando)return;
+    this.sincronizarDatosCliente(false);
+  };
 
   iniciarSincronizacionAutomatica():void{
     if(this.autoSyncPortal)clearInterval(this.autoSyncPortal);
     this.autoSyncPortal=setInterval(()=>this.sincronizarPortalAutomatico(),this.autoSyncCadaMs);
     window.addEventListener('focus',this.onWindowFocus);
+    window.addEventListener('storage',this.alActualizarProductosDeOtraPestana);
     document.addEventListener('visibilitychange',this.onVisibilityChange);
   }
 
