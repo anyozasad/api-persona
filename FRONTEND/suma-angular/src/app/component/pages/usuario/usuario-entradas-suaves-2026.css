@@ -124,3 +124,62 @@
     padding-bottom:env(safe-area-inset-bottom,0px)!important;
   }
 }
+
+
+/* ANIMACION_CONFIRMACION_CERRAR_SESION_TRES_PANELES_20261215 */
+@keyframes mgCerrarSesionBackdrop2026 {
+  from { opacity:0; }
+  to { opacity:1; }
+}
+@keyframes mgCerrarSesionVentana2026 {
+  from { opacity:0; transform:translate3d(0,16px,0) scale(.967); }
+  to { opacity:1; transform:translate3d(0,0,0) scale(1); }
+}
+@keyframes mgCerrarSesionPuerta2026 {
+  from { opacity:0; transform:translate3d(0,9px,0) scale(.81); }
+  72% { opacity:1; transform:translate3d(0,-2px,0) scale(1.025); }
+  to { opacity:1; transform:translate3d(0,0,0) scale(1); }
+}
+@keyframes mgCerrarSesionTexto2026 {
+  from { opacity:0; transform:translate3d(0,8px,0); }
+  to { opacity:1; transform:translate3d(0,0,0); }
+}
+
+/* Portal Usuario: se respetan su propia paleta e imagen; solo animación. */
+#mallqui-mobile-member#mallqui-mobile-member#mallqui-mobile-member
+ .mallqui-logout-overlay {
+  animation:mgCerrarSesionBackdrop2026 .25s ease-out both!important;
+}
+#mallqui-mobile-member#mallqui-mobile-member#mallqui-mobile-member
+ .mallqui-logout-overlay .mallqui-logout-dialog {
+  animation:mgCerrarSesionVentana2026 .38s cubic-bezier(.2,.76,.24,1) both!important;
+  transform-origin:50% 52%!important;
+}
+#mallqui-mobile-member#mallqui-mobile-member#mallqui-mobile-member
+ .mallqui-logout-dialog .mallqui-logout-icon {
+  animation:mgCerrarSesionPuerta2026 .48s .08s cubic-bezier(.2,.76,.24,1) both!important;
+}
+#mallqui-mobile-member#mallqui-mobile-member#mallqui-mobile-member
+ .mallqui-logout-dialog :is(h2#mallqui-logout-titulo,p#mallqui-logout-descripcion) {
+  animation:mgCerrarSesionTexto2026 .35s .10s ease-out both!important;
+}
+#mallqui-mobile-member#mallqui-mobile-member#mallqui-mobile-member
+ .mallqui-logout-dialog .mallqui-logout-buttons {
+  animation:mgCerrarSesionTexto2026 .35s .16s ease-out both!important;
+}
+#mallqui-mobile-member#mallqui-mobile-member#mallqui-mobile-member
+ .mallqui-logout-dialog .mallqui-logout-buttons button:not(:disabled) {
+  transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease!important;
+}
+@media(prefers-reduced-motion:reduce) {
+  #mallqui-mobile-member#mallqui-mobile-member#mallqui-mobile-member
+  :is(.mallqui-logout-overlay,.mallqui-logout-dialog),
+  #mallqui-mobile-member#mallqui-mobile-member#mallqui-mobile-member
+  .mallqui-logout-dialog :is(.mallqui-logout-icon,h2#mallqui-logout-titulo,p#mallqui-logout-descripcion,.mallqui-logout-buttons) {
+    animation:none!important;opacity:1!important;transform:none!important;
+  }
+  #mallqui-mobile-member#mallqui-mobile-member#mallqui-mobile-member
+  .mallqui-logout-dialog .mallqui-logout-buttons button {
+    transition:none!important;
+  }
+}
