@@ -40,3 +40,33 @@
     animation:none!important;opacity:1!important;translate:none!important;
   }
 }
+/* Entrada inicial visible del portal Usuario, sin modificar el diseño. */
+@keyframes mgMemberVistaInicio2026 {
+  from { opacity:0; }
+  to   { opacity:1; }
+}
+@keyframes mgMemberBarraInicio2026 {
+  from { opacity:0; translate:0 -10px; }
+  to   { opacity:1; translate:0 0; }
+}
+#mallqui-mobile-member.member-page {
+  animation:mgMemberVistaInicio2026 .42s ease-out both;
+}
+#mallqui-mobile-member > .member-topbar {
+  animation:mgMemberBarraInicio2026 .50s cubic-bezier(.2,.75,.25,1) both;
+}
+#mallqui-mobile-member .member-main > section.member-enter-up {
+  animation-duration:.52s;
+}
+#mallqui-mobile-member .member-main > .member-one-task-guide {
+  animation:mgMemberEntrada .38s cubic-bezier(.2,.75,.25,1) both;
+}
+@media (prefers-reduced-motion:reduce) {
+  #mallqui-mobile-member.member-page,
+  #mallqui-mobile-member > .member-topbar,
+  #mallqui-mobile-member .member-main > .member-one-task-guide {
+    animation:none!important;
+    opacity:1!important;
+    translate:none!important;
+  }
+}
