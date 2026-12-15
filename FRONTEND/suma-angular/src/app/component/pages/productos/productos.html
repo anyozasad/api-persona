@@ -136,7 +136,9 @@
 
       <label>
         <span class="field-label">Unidad</span>
-        <input name="unidad_medida" [(ngModel)]="producto.unidad_medida" placeholder="Unidad" required>
+        <input type="number" name="unidad_numero" inputmode="numeric" min="1" step="1"
+          [(ngModel)]="unidadNumeroEntrada" [required]="!editando"
+          aria-label="Número de unidades">
       </label>
 
       <label>

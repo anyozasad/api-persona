@@ -23,6 +23,7 @@ export class ProductosComponent implements OnInit {
   categorias: Categoria[] = [];
   editando = false;
   formularioVisible = false;
+  unidadNumeroEntrada: number | null = null;
   fotoNuevaFormulario = false;
   fotoFormularioQuitada = false;
   cargando = false;
@@ -139,7 +140,11 @@ export class ProductosComponent implements OnInit {
     this.error = '';
     this.guardando = true;
     const fotoEsperada = this.producto.foto;
-    this.productoService.guardar(this.producto).subscribe({
+    const datosParaGuardar: Producto = {
+      ...this.producto,
+      unidad_medida: this.unidadMedidaParaGuardar()
+    };
+    this.productoService.guardar(datosParaGuardar).subscribe({
       next: registrado => {
         this.guardando = false;
         if (fotoEsperada && registrado.foto !== fotoEsperada) {
@@ -172,6 +177,8 @@ export class ProductosComponent implements OnInit {
     this.imagenSolicitud++;
     this.procesandoImagen = false;
     this.producto = { ...p };
+    const unidadGuardada = String(p.unidad_medida || '').trim();
+    this.unidadNumeroEntrada = /^[1-9]\d*$/.test(unidadGuardada) ? Number(unidadGuardada) : null;
     this.fotoNuevaFormulario = false;
     this.fotoFormularioQuitada = false;
     this.editando = true;
@@ -194,6 +201,15 @@ export class ProductosComponent implements OnInit {
     this.limpiarFormulario();
   }
 
+  /** Permite ingresar un número sin mostrar el texto antiguo «Unidad».
+   * Si se edita otro dato sin introducir número, conserva la unidad guardada. */
+  private unidadMedidaParaGuardar(): string {
+    const entrada = this.unidadNumeroEntrada;
+    return entrada !== null && Number.isSafeInteger(entrada) && entrada > 0
+      ? String(entrada)
+      : String(this.producto.unidad_medida || 'Unidad');
+  }
+
   actualizar(): void {
     if (!this.producto.id_producto || this.guardando) return;
     if (this.procesandoImagen) {
@@ -211,7 +227,7 @@ export class ProductosComponent implements OnInit {
       precio_compra: this.producto.precio_compra,
       precio_venta: this.producto.precio_venta,
       stock_minimo: this.producto.stock_minimo,
-      unidad_medida: this.producto.unidad_medida,
+      unidad_medida: this.unidadMedidaParaGuardar(),
       estado: this.producto.estado
     };
     this.productoService.actualizar(id, datos).subscribe({
@@ -636,6 +652,7 @@ export class ProductosComponent implements OnInit {
     this.procesandoImagen = false;
     this.fotoNuevaFormulario = false;
     this.fotoFormularioQuitada = false;
+    this.unidadNumeroEntrada = null;
     const cat = this.categorias[0]?.id_categoria ?? 0;
     this.producto = this.productoVacio();
     this.producto.id_categoria = cat;
