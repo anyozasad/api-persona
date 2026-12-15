@@ -1,22 +1,4 @@
 <div class="productos-page">
-  <section class="inventario-intro">
-    <div class="inventario-intro-copy">
-      <span class="inventario-kicker">CATÁLOGO DE PRODUCTOS</span>
-      <h2>Productos del gimnasio</h2>
-      <p>Registra artículos, fotografías, categorías y precios. Para consultar o ajustar cantidades, utiliza la pestaña Stock.</p>
-    </div>
-    <button *ngIf="!formularioVisible" type="button" class="productos-nuevo-boton"
-      (click)="mostrarFormularioNuevo()" aria-controls="mallqui-formulario-producto"
-      aria-label="Abrir formulario para agregar producto">＋ Nuevo producto</button>
-    <div class="inventario-status" [attr.aria-busy]="cargando" role="status">
-      <span class="status-dot"></span>
-      <div>
-        <b>{{ cargando ? 'Cargando catálogo…' : (error ? 'Revisar conexión' : 'Catálogo actualizado') }}</b>
-        <small>{{ cargando ? 'Consultando registros reales' : (totalProductos + (totalProductos === 1 ? ' producto registrado' : ' productos registrados')) }}</small>
-      </div>
-    </div>
-  </section>
-
   <section class="inventario-resumen" aria-label="Resumen del catálogo de productos">
     <article class="resumen-card">
       <span class="resumen-icon resumen-blue">▦</span>
@@ -214,7 +196,12 @@
     <header class="gd-admin-shop-head">
       <div><span>CATÁLOGO FOTOGRÁFICO</span><h3>Productos disponibles para los socios</h3>
         <p>Busca y filtra los artículos que aparecen en Usuario. Los datos y precios provienen de MySQL.</p></div>
-      <span class="gd-admin-shop-count">{{productosGaleria.length}} de {{totalProductos}} registros</span>
+      <div class="gd-shop-header-actions">
+        <button *ngIf="!formularioVisible" type="button" class="productos-nuevo-boton"
+          (click)="mostrarFormularioNuevo()" aria-controls="mallqui-formulario-producto"
+          aria-label="Abrir formulario para agregar producto">＋ Nuevo producto</button>
+        <span class="gd-admin-shop-count">{{productosGaleria.length}} de {{totalProductos}} registros</span>
+      </div>
     </header>
     <div class="gd-admin-shop-controls">
       <label class="gd-shop-search"><span>Buscar producto</span>
