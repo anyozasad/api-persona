@@ -599,3 +599,72 @@
     transition:none!important;
   }
 }
+
+
+/* VENTAS: barra integrada en cada vista, sin dependencia de navegación global. */
+#mallqui-gymdash-reference .mg-current-workspace .gd-ventas-pills-row {
+  display:block!important;visibility:visible!important;opacity:1!important;
+  position:relative!important;z-index:2!important;
+  width:100%!important;min-width:0!important;max-width:100%!important;
+  height:auto!important;min-height:0!important;
+  margin:0 0 19px!important;padding:0!important;
+  background:none!important;border:0!important;box-shadow:none!important;
+  box-sizing:border-box!important;overflow:visible!important;transform:none!important;
+}
+#mallqui-gymdash-reference .mg-current-workspace .gd-ventas-pills-row .gd-ventas-pills {
+  display:grid!important;visibility:visible!important;opacity:1!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  grid-template-rows:38px!important;align-items:stretch!important;
+  width:100%!important;min-width:0!important;max-width:100%!important;
+  height:44px!important;min-height:44px!important;
+  margin:0!important;padding:3px!important;gap:0!important;
+  box-sizing:border-box!important;
+  background:#e9ebef!important;background-image:none!important;
+  border:0!important;border-radius:999px!important;
+  box-shadow:none!important;position:relative!important;transform:none!important;
+}
+#mallqui-gymdash-reference .mg-current-workspace .gd-ventas-pills-row .gd-ventas-pills>button {
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  visibility:visible!important;opacity:1!important;
+  appearance:none!important;-webkit-appearance:none!important;
+  width:100%!important;min-width:0!important;max-width:100%!important;
+  height:38px!important;min-height:38px!important;max-height:38px!important;
+  margin:0!important;padding:0 10px!important;
+  background:transparent!important;background-image:none!important;
+  border:0!important;border-radius:999px!important;
+  outline:0!important;box-shadow:none!important;
+  color:#252b36!important;-webkit-text-fill-color:#252b36!important;
+  font:500 13px/1.25 Inter,'Segoe UI',Arial,sans-serif!important;
+  letter-spacing:0!important;text-align:center!important;text-decoration:none!important;
+  cursor:pointer!important;position:relative!important;transform:none!important;
+  white-space:nowrap!important;word-break:normal!important;
+  transition:background-color .18s ease!important;
+}
+#mallqui-gymdash-reference .mg-current-workspace .gd-ventas-pills-row .gd-ventas-pills>button.gd-selected {
+  background:#ffffff!important;background-image:none!important;
+  color:#121925!important;-webkit-text-fill-color:#121925!important;
+  border:0!important;border-radius:999px!important;
+  box-shadow:0 1px 4px rgba(15,23,42,.075)!important;
+  font-weight:650!important;
+}
+#mallqui-gymdash-reference .mg-current-workspace .gd-ventas-pills-row .gd-ventas-pills>button:hover:not(.gd-selected) {
+  background:#dde1e7!important;
+}
+#mallqui-gymdash-reference .mg-current-workspace .gd-ventas-pills-row .gd-ventas-pills>button:focus-visible {
+  outline:2px solid #64748b!important;outline-offset:1px!important;
+}
+@media(max-width:760px){
+  #mallqui-gymdash-reference .mg-current-workspace .gd-ventas-pills-row .gd-ventas-pills{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    grid-template-rows:repeat(2,42px)!important;
+    height:94px!important;min-height:94px!important;
+    gap:4px!important;padding:3px!important;border-radius:24px!important;
+  }
+  #mallqui-gymdash-reference .mg-current-workspace .gd-ventas-pills-row .gd-ventas-pills>button {
+    height:42px!important;min-height:42px!important;max-height:42px!important;
+    font-size:12.5px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #mallqui-gymdash-reference .mg-current-workspace .gd-ventas-pills-row .gd-ventas-pills>button{transition:none!important}
+}
