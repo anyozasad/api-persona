@@ -1342,3 +1342,112 @@
     padding:12px!important;
   }
 }
+
+
+/* PRODUCTOS: dos pestañas y existencias integradas · 2026-12-15 */
+/* Productos y Compras comparten una sola barra ovalada con dos segmentos iguales. */
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen
+>main.mg-current-content .mg-current-workspace
+>nav#gd-module-pills.gd-module-pills{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  grid-template-rows:44px!important;
+  align-items:center!important;
+  height:52px!important;min-height:52px!important;max-height:none!important;
+  width:100%!important;
+  gap:0!important;padding:4px!important;
+  border:0!important;border-radius:999px!important;
+  background:#e9ebef!important;
+  overflow:hidden!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen
+>main.mg-current-content .mg-current-workspace
+>nav#gd-module-pills.gd-module-pills>button{
+  width:100%!important;min-width:0!important;
+  height:44px!important;min-height:44px!important;max-height:44px!important;
+  margin:0!important;
+  border:0!important;border-radius:999px!important;
+  background:transparent!important;
+  font-size:13px!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen
+>main.mg-current-content .mg-current-workspace
+>nav#gd-module-pills.gd-module-pills>button.active{
+  background:#fff!important;
+  border-radius:999px!important;
+  box-shadow:0 1px 5px rgba(20,28,40,.07)!important;
+}
+#mallqui-gymdash-reference.gd-products-screen
+.mg-products-stock-access{
+  display:flex!important;align-items:center!important;
+  justify-content:flex-end!important;
+  gap:12px!important;
+  margin:0 0 14px!important;
+  padding:0!important;
+}
+#mallqui-gymdash-reference.gd-products-screen
+.mg-products-stock-button{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  height:39px!important;min-height:39px!important;
+  min-width:0!important;
+  padding:0 18px!important;
+  border:1px solid #d6dbe3!important;
+  border-radius:999px!important;
+  background:#fff!important;
+  color:#323d4d!important;-webkit-text-fill-color:#323d4d!important;
+  font:670 12px/1.2 Inter,'Segoe UI',Arial,sans-serif!important;
+  box-shadow:0 2px 8px rgba(21,31,43,.035)!important;
+  cursor:pointer!important;
+}
+#mallqui-gymdash-reference.gd-products-screen
+.mg-products-stock-button[aria-expanded="true"]{
+  border-color:#343c48!important;
+  background:#343c48!important;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+#mallqui-gymdash-reference.gd-products-screen
+.mg-products-stock-button:focus-visible{
+  outline:2px solid #67768a!important;outline-offset:2px!important;
+}
+#mallqui-gymdash-reference.gd-products-screen
+.mg-stock-embedded{
+  width:100%!important;
+  margin:0 0 18px!important;
+}
+#mallqui-gymdash-reference.gd-products-screen
+.mg-stock-embedded>.admin-list-card{
+  margin:0!important;
+  width:100%!important;
+  border:1px solid #e1e5eb!important;
+  border-radius:11px!important;
+  background:#fff!important;
+  box-shadow:0 5px 20px rgba(20,28,40,.04)!important;
+  overflow:visible!important;
+}
+#mallqui-gymdash-reference.gd-products-screen
+.mg-stock-embedded .mg-stock-actions button,
+#mallqui-gymdash-reference.gd-products-screen
+.mg-stock-embedded .mg-stock-toolbar :is(input,select){
+  border-radius:9px!important;
+}
+@media(max-width:760px){
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen
+  >main.mg-current-content .mg-current-workspace
+  >nav#gd-module-pills.gd-module-pills{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    grid-template-rows:42px!important;
+    height:50px!important;min-height:50px!important;
+    padding:4px!important;
+    gap:0!important;
+    border-radius:999px!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen
+  >main.mg-current-content .mg-current-workspace
+  >nav#gd-module-pills.gd-module-pills>button{
+    height:42px!important;min-height:42px!important;max-height:42px!important;
+    border-radius:999px!important;
+  }
+  #mallqui-gymdash-reference.gd-products-screen .mg-products-stock-access{
+    margin-bottom:12px!important;
+  }
+}
