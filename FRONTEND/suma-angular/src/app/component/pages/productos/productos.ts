@@ -28,6 +28,9 @@ export class ProductosComponent implements OnInit {
   mensaje = '';
   error = '';
   busqueda = '';
+  categoriaGaleria = 'Todas';
+  soloGaleriaStock = false;
+  ordenGaleria: 'disponibilidad'|'precio-asc'|'precio-desc'|'nombre' = 'disponibilidad';
   procesandoImagen = false;
   guardando = false;
   fotoCargandoId: number | null = null;
@@ -251,18 +254,99 @@ export class ProductosComponent implements OnInit {
     return this.productos.reduce((total, p) => total + (Number(p.stock || 0) * Number(p.precio_compra || 0)), 0);
   }
 
+  /** Los filtros de Administración equivalen a los que usa Usuario.
+   * El inventario conserva todos los registros reales de MySQL. */
+  private textoFiltroCatalogo(valor:any):string {
+    return String(valor??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+      .toLocaleLowerCase('es').trim();
+  }
+
+  categoriaVisibleCatalogo(p:Producto):string {
+    const relacion=String(p.categoria?.nombre_categoria||'').trim();
+    if(relacion)return relacion;
+    return this.categorias.find(c=>Number(c.id_categoria)===Number(p.id_categoria))?.nombre_categoria || 'Sin categoría';
+  }
+
+  get categoriasGaleria():string[] {
+    return [...new Set(this.productos
+      .filter(p=>!/^producto\s+prueba(?:\s+\d+)?$/i.test(String(p.nombre_producto||'').trim()))
+      .map(p=>this.categoriaVisibleCatalogo(p)))]
+      .sort((x,y)=>x.localeCompare(y,'es'));
+  }
+
   get productosFiltrados(): Producto[] {
-    const termino = this.busqueda.trim().toLowerCase();
-    if (!termino) return this.productos;
-    return this.productos.filter(p => {
-      const categoria = String(p.categoria?.nombre_categoria ?? p.id_categoria ?? '').toLowerCase();
-      return [
-        p.nombre_producto,
-        p.codigo_producto,
-        p.descripcion,
-        categoria
-      ].some(valor => String(valor ?? '').toLowerCase().includes(termino));
+    const q=this.textoFiltroCatalogo(this.busqueda);
+    const filtrados=this.productos.filter(p=>{
+      const categoria=this.categoriaVisibleCatalogo(p);
+      const validoBusqueda=!q || [p.nombre_producto,p.codigo_producto,p.descripcion,categoria]
+        .some(s=>this.textoFiltroCatalogo(s).includes(q));
+      return validoBusqueda &&
+        (this.categoriaGaleria==='Todas' || categoria===this.categoriaGaleria) &&
+        (!this.soloGaleriaStock || (Number(p.stock)>0 && Number(p.precio_venta)>0));
     });
+    return filtrados.sort((a,b)=>{
+      if(this.ordenGaleria==='precio-asc')return Number(a.precio_venta)-Number(b.precio_venta);
+      if(this.ordenGaleria==='precio-desc')return Number(b.precio_venta)-Number(a.precio_venta);
+      if(this.ordenGaleria==='nombre')return String(a.nombre_producto||'').localeCompare(String(b.nombre_producto||''),'es');
+      return Number(Number(b.stock)>0 && Number(b.precio_venta)>0) -
+             Number(Number(a.stock)>0 && Number(a.precio_venta)>0);
+    });
+  }
+
+  get productosGaleria():Producto[] {
+    return this.productosFiltrados.filter(p=>
+      !p.estado || String(p.estado).toLowerCase()==='activo')
+      .filter(p=>!/^producto\s+prueba(?:\s+\d+)?$/i.test(String(p.nombre_producto||'').trim()));
+  }
+
+  trackProductoGaleria(_index:number,p:Producto):number { return Number(p.id_producto||0); }
+
+  limpiarFiltrosGaleria():void {
+    this.busqueda='';
+    this.categoriaGaleria='Todas';
+    this.soloGaleriaStock=false;
+    this.ordenGaleria='disponibilidad';
+  }
+
+  /** Reutilizar los mismos archivos fotográficos que muestra el portal Usuario,
+   * sin asignar imágenes ficticias ni modificar imágenes almacenadas en MySQL. */
+  fotoGaleriaUsuario(p:Producto):string {
+    const codigo=String(p.codigo_producto||'').trim().toUpperCase();
+    if(/^MG-RV-\d{2}$/.test(codigo)){
+      const numero=Number(codigo.slice(-2));
+      const extensiones=['jpg','png','jpg','jpeg','jpg','jpg','jpg','jpg','jpg','jpg',
+        'jpg','jpg','jpg','jpg','jpg','png','jpg','jpg','jpg','jpg','jpg','png',
+        'jpg','jpg','jpg','jpg','png','png','png','jpg'];
+      if(numero>=1&&numero<=extensiones.length)
+        return '/assets/mallqui/marcas-reales/'+codigo.toLowerCase()+'.'+extensiones[numero-1];
+    }
+    const nombre=this.textoFiltroCatalogo(p.nombre_producto).replace(/\s+/g,' ');
+    const conocidos:Record<string,string>={
+      'level pro creatine monohydrate 250 g':'level-pro-creatine',
+      'shaker un 20 anos - blanco':'shaker-un-blanco',
+      'universe nutrition bcaa 6000 - fruit punch':'un-bcaa-6000',
+      'hd blueberry 135 ml - bebida energetica':'hd-blueberry-135',
+      'universe nutrition bigm vainilla 2 kg':'un-bigm-vainilla',
+      'universe nutrition collagen pro - fruit punch':'un-collagen-pro',
+      'universe nutrition noxrage - fruit punch':'un-noxrage-fruit-punch',
+      'an pro mass xl - sobre 60 g':'an-pro-mass-xl',
+      'correas para pesas an usa - azul':'an-usa-correas-azul',
+      'universe nutrition noxrage - citrus punch':'un-noxrage-citrus-punch'
+    };
+    const estudio=conocidos[nombre];
+    if(estudio)return '/assets/mallqui/productos-ia/'+estudio+'-studio-v2.png';
+    return this.fotoVisible(p.foto) ? String(p.foto) : '/assets/mallqui/producto-sin-imagen.svg';
+  }
+
+  fotoGaleriaError(e:Event,p:Producto):void{
+    const img=e.target as HTMLImageElement|null;
+    if(!img)return;
+    const fotoReal=this.fotoVisible(p.foto) ? String(p.foto) : '';
+    if(img.dataset['respaldo']!=='1' && fotoReal && img.src!==fotoReal){
+      img.dataset['respaldo']='1';img.src=fotoReal;return;
+    }
+    img.onerror=null;
+    img.src='/assets/mallqui/producto-sin-imagen.svg';
   }
 
   esStockBajo(p: Producto): boolean {

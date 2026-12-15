@@ -1955,3 +1955,139 @@ tbody tr.stock-row-alert{background:#fffdf6!important}
 .productos-page .inventario-verificacion-contadores .con-foto{
   border:1px solid #d3dce6!important;
 }
+
+/* Presentación fotográfica compartida con Usuario, dentro de Administración.
+   La galería usa los mismos archivos reales/de estudio; los precios y el stock
+   corresponden siempre a los registros cargados desde la API de MySQL. */
+.productos-page .gd-admin-shop{
+  width:100%;min-width:0;box-sizing:border-box;
+  padding:23px;margin:0 0 17px;
+  color:#eff2f6;background:#20252e;border:0;border-radius:3px;
+  font-family:Inter,'Segoe UI',Arial,sans-serif;
+}
+.productos-page .gd-admin-shop-head{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:14px;flex-wrap:wrap;margin:0 0 19px;
+}
+.productos-page .gd-admin-shop-head>div{flex:1;min-width:250px}
+.productos-page .gd-admin-shop-head span:first-child{
+  display:block;color:#a9b4c3;letter-spacing:.12em;font-size:10px;
+  font-weight:650;margin:0 0 8px;
+}
+.productos-page .gd-admin-shop-head h3{
+  margin:0;color:#fff;font-size:clamp(19px,2.1vw,26px);
+  line-height:1.2;font-weight:650;
+}
+.productos-page .gd-admin-shop-head p{
+  margin:8px 0 0;color:#a7b0bd;font:400 12px/1.5 Inter,Arial,sans-serif;
+}
+.productos-page .gd-admin-shop-count{
+  flex:0 0 auto;color:#d1d8e0!important;font:600 12px/1.3 Inter,Arial,sans-serif!important;
+  letter-spacing:normal!important;background:#323c49;padding:10px 12px;border-radius:2px;
+}
+.productos-page .gd-admin-shop-controls{
+  display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:0 0 14px;
+}
+.productos-page .gd-admin-shop-controls>label{
+  display:flex;flex-direction:column;gap:6px;color:#cbd2dc;
+  font-size:11px;font-weight:600;
+}
+.productos-page .gd-shop-search{flex:2 1 240px}
+.productos-page .gd-shop-order{flex:1 1 160px}
+.productos-page .gd-admin-shop-controls input[type='search'],
+.productos-page .gd-admin-shop-controls select{
+  width:100%;height:43px;box-sizing:border-box;
+  background:#303742!important;color:#fff!important;border:1px solid #414b58!important;
+  border-radius:2px!important;padding:0 13px;font:500 13px/1.4 Inter,Arial,sans-serif;
+  box-shadow:none!important;outline-offset:2px;
+}
+.productos-page .gd-shop-only-stock{
+  flex-direction:row!important;align-items:center!important;gap:8px!important;
+  min-height:43px;white-space:nowrap;
+}
+.productos-page .gd-shop-only-stock input{width:16px;height:16px;accent-color:#c4ccd6}
+.productos-page .gd-shop-clean{
+  height:43px;padding:0 13px;color:#fff;background:#3a4656;
+  border:0;border-radius:2px;cursor:pointer;
+}
+.productos-page .gd-shop-categories{
+  display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 20px;
+}
+.productos-page .gd-shop-categories button{
+  min-height:34px;padding:7px 13px;border:0;border-radius:2px;
+  color:#c3cbd5;background:#303a46;
+  font:550 11px/1.3 Inter,Arial,sans-serif;cursor:pointer;
+}
+.productos-page .gd-shop-categories button.active{
+  color:#17202a;background:#d6dde7;font-weight:700;
+}
+.productos-page .gd-admin-shop-grid{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:13px;min-width:0;
+}
+.productos-page .gd-admin-shop-product{
+  min-width:0;overflow:hidden;display:flex;flex-direction:column;
+  color:#f6f8fa;background:#2b323d;border:0;border-radius:2px;
+  box-sizing:border-box;
+}
+.productos-page .gd-shop-media{
+  width:100%;height:230px;min-width:0;display:flex;align-items:center;
+  justify-content:center;overflow:hidden;box-sizing:border-box;
+  padding:13px;
+  background:#22282e url('/assets/mallqui/estudio-productos-unificado.svg') center / 100% 100% no-repeat;
+}
+.productos-page .gd-shop-media img{
+  display:block;max-width:100%;max-height:100%;width:100%;height:100%;
+  object-fit:contain;object-position:center;background:transparent;
+  filter:none;transition:scale .23s ease;
+}
+.productos-page .gd-admin-shop-product:hover .gd-shop-media img{scale:1.035}
+.productos-page .gd-shop-card-info{
+  flex:1;display:flex;flex-direction:column;align-items:stretch;min-width:0;
+  padding:14px;
+}
+.productos-page .gd-shop-card-info>small{
+  color:#aebccc;font-size:10px;text-transform:uppercase;letter-spacing:.08em;
+}
+.productos-page .gd-shop-card-info h4{
+  color:#fff;margin:8px 0;min-height:39px;line-height:1.3;
+  font-size:13px;font-weight:600;overflow-wrap:break-word;
+}
+.productos-page .gd-shop-code{font-size:10px;color:#96a4b6;margin:0 0 12px}
+.productos-page .gd-shop-bottom{
+  display:flex;align-items:flex-start;justify-content:space-between;
+  gap:9px;margin-top:auto;
+}
+.productos-page .gd-shop-bottom strong{
+  color:#fff;font-weight:700;font-size:16px;white-space:nowrap;
+}
+.productos-page .gd-shop-bottom span{
+  color:#c2d0dc;font-size:10px;line-height:1.3;text-align:right;
+}
+.productos-page .gd-shop-bottom span.gd-shop-out{color:#d6babc}
+.productos-page .gd-shop-card-info button{
+  width:100%;margin:13px 0 0;padding:10px;min-height:40px;
+  color:#1c2835;background:#dce3ee;border:0;border-radius:2px;cursor:pointer;
+  font-size:12px;font-weight:650;
+}
+.productos-page .gd-shop-card-info button:hover{background:#fff}
+.productos-page .gd-admin-shop-empty{
+  color:#c1cad4;font-size:13px;padding:18px 0;
+}
+@media(max-width:1150px){
+  .productos-page .gd-admin-shop-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:860px){
+  .productos-page .gd-admin-shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .productos-page .gd-shop-media{height:210px}
+}
+@media(max-width:490px){
+  .productos-page .gd-admin-shop{padding:14px}
+  .productos-page .gd-admin-shop-grid{grid-template-columns:minmax(0,1fr);gap:11px}
+  .productos-page .gd-shop-media{height:270px}
+  .productos-page .gd-admin-shop-head>div{min-width:0}
+  .productos-page .gd-shop-card-info h4{min-height:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .productos-page .gd-shop-media img{transition:none;scale:1!important}
+}

@@ -208,6 +208,65 @@
     </form>
   </section>
 
+  <!-- Catálogo de venta: mismos filtros y presentación de imágenes que Usuario.
+       Se consulta MySQL; no se crean productos, precios ni existencias ficticios. -->
+  <section class="gd-admin-shop" aria-label="Catálogo fotográfico de productos de Mallqui Gym">
+    <header class="gd-admin-shop-head">
+      <div><span>CATÁLOGO FOTOGRÁFICO</span><h3>Productos disponibles para los socios</h3>
+        <p>Busca y filtra los artículos que aparecen en Usuario. Los datos y precios provienen de MySQL.</p></div>
+      <span class="gd-admin-shop-count">{{productosGaleria.length}} de {{totalProductos}} registros</span>
+    </header>
+    <div class="gd-admin-shop-controls">
+      <label class="gd-shop-search"><span>Buscar producto</span>
+        <input type="search" [(ngModel)]="busqueda" placeholder="Nombre, código o categoría" aria-label="Buscar producto en el catálogo">
+      </label>
+      <label class="gd-shop-order"><span>Ordenar por</span>
+        <select [(ngModel)]="ordenGaleria" aria-label="Ordenar catálogo">
+          <option value="disponibilidad">Disponibilidad</option>
+          <option value="precio-asc">Menor precio</option>
+          <option value="precio-desc">Mayor precio</option>
+          <option value="nombre">Nombre</option>
+        </select>
+      </label>
+      <label class="gd-shop-only-stock">
+        <input type="checkbox" [(ngModel)]="soloGaleriaStock">
+        <span>Solo con stock</span>
+      </label>
+      <button type="button" class="gd-shop-clean"
+        *ngIf="busqueda || categoriaGaleria!=='Todas' || soloGaleriaStock || ordenGaleria!=='disponibilidad'"
+        (click)="limpiarFiltrosGaleria()">Restablecer</button>
+    </div>
+    <nav class="gd-shop-categories" aria-label="Categorías de productos">
+      <button type="button" [class.active]="categoriaGaleria==='Todas'"
+        [attr.aria-pressed]="categoriaGaleria==='Todas'" (click)="categoriaGaleria='Todas'">Todos</button>
+      <button type="button" *ngFor="let cat of categoriasGaleria"
+        [class.active]="categoriaGaleria===cat" [attr.aria-pressed]="categoriaGaleria===cat"
+        (click)="categoriaGaleria=cat">{{cat}}</button>
+    </nav>
+    <div class="gd-admin-shop-grid" *ngIf="!cargando && productosGaleria.length">
+      <article class="gd-admin-shop-product" *ngFor="let p of productosGaleria; trackBy: trackProductoGaleria">
+        <div class="gd-shop-media">
+          <img [src]="fotoGaleriaUsuario(p)" [alt]="p.nombre_producto"
+               (error)="fotoGaleriaError($event,p)" loading="lazy" decoding="async">
+        </div>
+        <div class="gd-shop-card-info">
+          <small>{{categoriaVisibleCatalogo(p)}}</small>
+          <h4>{{p.nombre_producto}}</h4>
+          <span class="gd-shop-code">{{p.codigo_producto}}</span>
+          <div class="gd-shop-bottom">
+            <strong>S/ {{p.precio_venta | number:'1.2-2'}}</strong>
+            <span [class.gd-shop-out]="!(p.stock>0 && p.precio_venta>0)">{{p.stock>0 ? ('Stock: '+p.stock) : 'Agotado'}}</span>
+          </div>
+          <button type="button" (click)="editar(p)">Editar producto</button>
+        </div>
+      </article>
+    </div>
+    <p class="gd-admin-shop-empty" *ngIf="!cargando && !productosGaleria.length">
+      {{error ? error : 'No hay productos comerciales para los filtros seleccionados.'}}
+    </p>
+    <p class="gd-admin-shop-empty" *ngIf="cargando">Cargando catálogo de MySQL…</p>
+  </section>
+
   <section class="producto-card producto-list-card">
     <div class="list-heading">
       <div>
