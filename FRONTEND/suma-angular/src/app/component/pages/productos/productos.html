@@ -16,14 +16,6 @@
         <p>Disponibles para venta</p>
       </div>
     </article>
-    <article class="resumen-card" [class.resumen-alerta]="productosStockBajo > 0">
-      <span class="resumen-icon resumen-orange">!</span>
-      <div>
-        <small>SIN FOTOGRAFÍA</small>
-        <strong>{{ cargando ? '—' : productosSinFoto }}</strong>
-        <p>Con imagen pendiente</p>
-      </div>
-    </article>
     <article class="resumen-card">
       <span class="resumen-icon resumen-red">S/</span>
       <div>
@@ -33,34 +25,6 @@
       </div>
     </article>
   </section>
-
-  @if (diagnosticoFotos; as revision) {
-    <section class="inventario-verificacion" aria-label="Verificación de fotos en base de datos">
-      <div class="inventario-verificacion-titulo">
-        <div>
-          <strong>Fotografías en MySQL</strong>
-          <span>Base conectada: <b>{{ revision.base_datos }}</b> ·
-            {{ revision.esquema === 'original' ? 'Esquema original gym_system' : 'Esquema Laravel' }}</span>
-        </div>
-        <button type="button" (click)="cargarDiagnosticoFotos()">↻ Comprobar fotos</button>
-      </div>
-      <div class="inventario-verificacion-contadores">
-        <span class="con-foto">✓ {{ revision.fotos_guardadas_en_mysql }} con foto guardada</span>
-        <span [class.pendiente]="revision.sin_foto > 0">{{ revision.sin_foto }} sin foto</span>
-        @if (revision.referencias_antiguas > 0) {
-          <span class="pendiente">{{ revision.referencias_antiguas }} con ruta o imagen antigua</span>
-        }
-      </div>
-      @if (revision.sin_foto > 0 || revision.referencias_antiguas > 0) {
-        <p>Las fotografías pendientes no están guardadas como imagen en MySQL.
-          Abre <b>Editar</b> en cada producto, selecciona su archivo JPG/PNG/WEBP y guarda los cambios.
-          No se reemplazarán imágenes con fotos inventadas.</p>
-      }
-    </section>
-  }
-  @if (errorDiagnostico) {
-    <p class="inventario-verificacion-error">{{ errorDiagnostico }}</p>
-  }
 
   @if (mensaje) { <div class="mensaje-ok"><span>✓</span>{{ mensaje }}</div> }
   @if (error) { <div class="mensaje-error"><span>!</span>{{ error }}</div> }
