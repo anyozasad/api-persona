@@ -87,3 +87,18 @@
     translate:none!important;
   }
 }
+
+/* Membresías: los modales tienen position:fixed y deben usar la ventana real.
+   La animación con translate en la sección creaba un bloque contenedor,
+   cortando el encabezado de Registrar membresía y limitando su scroll. */
+#mallqui-gymdash-reference .mg-current-workspace > section.gd-memberships-page {
+  animation:mgAdminProductosOpacidad2026 .42s ease-out both!important;
+  translate:none!important;
+  transform:none!important;
+}
+#mallqui-gymdash-reference .mg-current-workspace > section.gd-memberships-page:has(.gd-membership-modal-backdrop) {
+  animation:none!important;
+  opacity:1!important;
+  translate:none!important;
+  transform:none!important;
+}
