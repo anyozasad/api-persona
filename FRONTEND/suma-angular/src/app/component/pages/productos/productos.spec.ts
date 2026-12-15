@@ -53,6 +53,29 @@ describe('Semana 05 EFSRT - fotografía del producto', () => {
     expect(component.formularioVisible).toBeFalse();
   });
 
+  it('muestra en Editar la misma foto del catálogo aunque MySQL tenga una referencia antigua', () => {
+    const item: Producto = {
+      id_producto:10, id_categoria:1, codigo_producto:'MG-RV-10',
+      nombre_producto:'Suplemento', precio_compra:8, precio_venta:20,
+      stock:5, stock_minimo:1, unidad_medida:'Unidad', estado:'Activo',
+      foto:'https://ejemplo.invalid/imagen-anticuada.jpg'
+    };
+    component.editar(item);
+    expect(component.fotoFormularioVista).toBe(component.fotoGaleriaUsuario(item));
+    expect(component.fotoFormularioVista).toContain('/assets/mallqui/marcas-reales/');
+    expect(component.producto.foto).toBe(item.foto);
+
+    const nueva='data:image/png;base64,AA==';
+    component.producto.foto=nueva;
+    component.fotoNuevaFormulario=true;
+    expect(component.fotoFormularioVista).toBe(nueva);
+
+    component.quitarImagen();
+    expect(component.fotoFormularioVista).toBe('');
+    component.limpiarFormulario();
+    expect(component.fotoFormularioQuitada).toBeFalse();
+  });
+
   it('muestra solo fotos de productos y permite asignarlas de forma explícita', () => {
     const nombres=component.fotosProductosMallqui.map(f => f.descripcion);
     const archivos=component.fotosProductosMallqui.map(f => f.archivo);
