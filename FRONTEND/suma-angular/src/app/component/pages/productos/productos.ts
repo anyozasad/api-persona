@@ -23,6 +23,8 @@ export class ProductosComponent implements OnInit {
   categorias: Categoria[] = [];
   editando = false;
   formularioVisible = false;
+  stockEditable: number | null = null;
+  private stockAlAbrirFormulario = 0;
   fotoNuevaFormulario = false;
   fotoFormularioQuitada = false;
   cargando = false;
@@ -173,6 +175,8 @@ export class ProductosComponent implements OnInit {
     this.imagenSolicitud++;
     this.procesandoImagen = false;
     this.producto = { ...p };
+    this.stockAlAbrirFormulario = Number(p.stock || 0);
+    this.stockEditable = this.stockAlAbrirFormulario;
     this.fotoNuevaFormulario = false;
     this.fotoFormularioQuitada = false;
     this.editando = true;
@@ -201,8 +205,18 @@ export class ProductosComponent implements OnInit {
       this.error = 'La fotografía todavía se está preparando. Guarda los cambios cuando termine.';
       return;
     }
+    // La cifra visible corresponde al inventario real, no al mínimo de alerta.
+    const stockDeseado = this.stockEditable;
+    if (stockDeseado === null || !Number.isSafeInteger(stockDeseado) || stockDeseado < 0) {
+      this.error = 'Escribe una cantidad válida de unidades (0 o un número entero positivo).';
+      return;
+    }
+
     const id = this.producto.id_producto;
+    const cambioDeExistencias = stockDeseado !== this.stockAlAbrirFormulario;
     this.guardando = true;
+    this.mensaje = '';
+    this.error = '';
     const datos: Partial<Producto> = {
       id_categoria: this.producto.id_categoria,
       codigo_producto: this.producto.codigo_producto,
@@ -211,24 +225,65 @@ export class ProductosComponent implements OnInit {
       foto: this.producto.foto ?? null,
       precio_compra: this.producto.precio_compra,
       precio_venta: this.producto.precio_venta,
+      // Preservar el umbral de alerta: no confundirlo con el stock del catálogo.
       stock_minimo: this.producto.stock_minimo,
       unidad_medida: this.producto.unidad_medida,
       estado: this.producto.estado
     };
+
+    const finalizar = (actualizado: Producto): void => {
+      this.guardando = false;
+      if (datos.foto && actualizado.foto !== datos.foto) {
+        this.error = 'Se guardaron los datos, pero el servidor no confirmó la fotografía. Verifica el registro.';
+      } else {
+        this.mensaje = cambioDeExistencias
+          ? 'Producto y cantidad del catálogo actualizados correctamente.'
+          : (datos.foto ? 'Producto y fotografía actualizados correctamente en MySQL.' : 'Producto actualizado correctamente.');
+      }
+      this.productosActualizados.emit();
+      this.limpiarFormulario();
+      this.listar(false);
+    };
+
+    const mostrarFalloStock = (e: any): void => {
+      this.guardando = false;
+      this.error = 'Los datos del producto se actualizaron, pero NO se pudo cambiar el stock. ' +
+        this.mensajeError(e, 'Revisa la cantidad y vuelve a intentarlo.');
+      this.productosActualizados.emit();
+      this.listar(false);
+    };
+
     this.productoService.actualizar(id, datos).subscribe({
       next: actualizado => {
-        this.guardando = false;
-        if (datos.foto && actualizado.foto !== datos.foto) {
-          this.error = 'Se guardaron los datos, pero el servidor no confirmó la fotografía. Verifica el registro.';
-        } else {
-          this.mensaje = datos.foto
-            ? 'Producto y fotografía actualizados correctamente en MySQL.'
-            : 'Producto actualizado correctamente.';
+        if (!cambioDeExistencias) {
+          finalizar(actualizado);
+          return;
         }
-        this.productosActualizados.emit();
-        this.limpiarFormulario();
-        // No borrar la advertencia si el backend no confirmó la fotografía.
-        this.listar(false);
+        // Leer el inventario real otra vez antes de calcular un ajuste.
+        this.productoService.buscar(id).subscribe({
+          next: actual => {
+            const stockActual = Number(actual.stock);
+            if (!Number.isSafeInteger(stockActual) || stockActual < 0) {
+              mostrarFalloStock({error:{message:'El servidor devolvió una cantidad no válida.'}});
+              return;
+            }
+            const diferencia = stockDeseado - stockActual;
+            if (diferencia === 0) {
+              finalizar(actualizado);
+              return;
+            }
+            this.productoService.ajustarStock({
+              id_producto: id,
+              tipo: diferencia > 0 ? 'Entrada' : 'Salida',
+              cantidad: Math.abs(diferencia),
+              motivo: 'Corrección manual de existencias desde Editar producto'
+            }).subscribe({
+              next: () => finalizar(actualizado),
+              error: mostrarFalloStock
+            });
+          },
+          error: mostrarFalloStock
+        });
       },
       error: e => {
         this.guardando = false;
@@ -639,6 +694,8 @@ export class ProductosComponent implements OnInit {
     this.fotoFormularioQuitada = false;
     const cat = this.categorias[0]?.id_categoria ?? 0;
     this.producto = this.productoVacio();
+    this.stockEditable = null;
+    this.stockAlAbrirFormulario = 0;
     this.producto.id_categoria = cat;
     this.editando = false;
     this.formularioVisible = false;

@@ -7,7 +7,7 @@ describe('Semana 05 EFSRT - fotografía del producto', () => {
   let productosApi: jasmine.SpyObj<any>;
 
   beforeEach(() => {
-    productosApi = jasmine.createSpyObj('ProductoService', ['guardar','actualizar','listar','eliminar','diagnosticoFotos','completarFotosIniciales']);
+    productosApi = jasmine.createSpyObj('ProductoService', ['guardar','actualizar','buscar','ajustarStock','listar','eliminar','diagnosticoFotos','completarFotosIniciales']);
     productosApi.listar.and.returnValue(of([]));
     productosApi.diagnosticoFotos.and.returnValue(of({
       base_datos:'gym_system', esquema:'laravel', total_productos:0,
@@ -40,6 +40,62 @@ describe('Semana 05 EFSRT - fotografía del producto', () => {
     expect(component.producto.id_producto).toBe(18);
     component.limpiarFormulario();
     expect(component.formularioVisible).toBeFalse();
+  });
+
+  it('permite escribir y guardar una cantidad distinta a la mostrada en el catálogo', () => {
+    const articulo: Producto = {
+      id_producto: 49, id_categoria: 1, codigo_producto: 'PROD-049',
+      nombre_producto: 'Colágeno', foto: null, precio_compra: 20,
+      precio_venta: 40, stock: 96, stock_minimo: 5,
+      unidad_medida: 'Unidad', estado: 'Activo'
+    };
+    component.editar(articulo);
+    expect(component.stockEditable).toBe(96);
+    component.stockEditable = 101;
+    productosApi.actualizar.and.returnValue(of({...articulo}));
+    productosApi.buscar.and.returnValue(of({...articulo}));
+    productosApi.ajustarStock.and.returnValue(of({mensaje:'Ajuste registrado',stock:101}));
+    component.actualizar();
+    expect(productosApi.ajustarStock).toHaveBeenCalledWith(jasmine.objectContaining({
+      id_producto:49,tipo:'Entrada',cantidad:5
+    }));
+    expect(productosApi.actualizar).toHaveBeenCalledWith(49,
+      jasmine.objectContaining({stock_minimo:5}));
+    expect(component.guardando).toBeFalse();
+  });
+
+  it('registra una Salida al reducir unidades y permite dejar el stock en cero', () => {
+    const articulo: Producto = {
+      id_producto: 50, id_categoria: 1, codigo_producto: 'PROD-050',
+      nombre_producto: 'Guantes', foto: null, precio_compra: 20,
+      precio_venta: 40, stock: 35, stock_minimo: 5,
+      unidad_medida: 'Unidad', estado: 'Activo'
+    };
+    component.editar(articulo);
+    component.stockEditable = 0;
+    productosApi.actualizar.and.returnValue(of({...articulo}));
+    productosApi.buscar.and.returnValue(of({...articulo}));
+    productosApi.ajustarStock.and.returnValue(of({mensaje:'Ajuste registrado',stock:0}));
+    component.actualizar();
+    expect(productosApi.ajustarStock).toHaveBeenCalledWith(jasmine.objectContaining({
+      id_producto:50,tipo:'Salida',cantidad:35
+    }));
+  });
+
+  it('impide guardar cantidades negativas o fraccionarias', () => {
+    const articulo: Producto = {
+      id_producto: 51, id_categoria: 1, codigo_producto: 'PROD-051',
+      nombre_producto: 'Proteína', foto: null, precio_compra: 20,
+      precio_venta: 40, stock: 30, stock_minimo: 5,
+      unidad_medida: 'Unidad', estado: 'Activo'
+    };
+    component.editar(articulo);
+    component.stockEditable = -1;
+    component.actualizar();
+    expect(productosApi.actualizar).not.toHaveBeenCalled();
+    component.stockEditable = 2.5;
+    component.actualizar();
+    expect(productosApi.actualizar).not.toHaveBeenCalled();
   });
 
   it('no modifica la unidad numérica registrada al editar el producto', () => {
