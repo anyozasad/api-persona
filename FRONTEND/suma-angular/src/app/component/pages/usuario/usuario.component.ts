@@ -528,8 +528,8 @@ import {
               </div>
 
               <div class="mallqui-apex-actions" *ngIf="portalCargado">
-                <button type="button" class="apex-primary" (click)="irSiguientePaso()">
-                  <span>{{siguientePasoBoton}}</span><em>→</em>
+                <button type="button" class="apex-primary" (click)="irMasInformacionInicio()" title="Bajar a la información de mi entrenamiento">
+                  <span>Más información</span><em>↓</em>
                 </button>
                 <button type="button" class="apex-secondary" (click)="abrirModulo(tieneRutinaAsignadaGym ? 'rutinas' : 'progreso')">
                   <span>{{tieneRutinaAsignadaGym ? 'Mis ejercicios' : 'Mi progreso'}}</span><em>↗</em>
@@ -591,7 +591,7 @@ import {
 
           <!-- Resumen real del socio: referencias funcionales de GymFIT, identidad Mallqui.
                El carrusel mallqui-apex-hero de arriba permanece intacto. -->
-          <section class="mallqui-apex-dashboard mg-overview-home" *ngIf="portalCargado" aria-label="Resumen de mi entrenamiento">
+          <section id="mg-informacion-inicio" class="mallqui-apex-dashboard mg-overview-home" *ngIf="portalCargado" aria-label="Resumen de mi entrenamiento" style="scroll-margin-top: 90px;">
             <header class="mg-overview-heading">
               <div class="mg-overview-heading-copy">
                 <span>MI ESPACIO · MALLQUI GYM</span>
@@ -3742,6 +3742,10 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     return '◎';
   }
   irSiguientePaso(){this.abrirModulo(this.siguientePasoModulo);}
+
+  irMasInformacionInicio():void{
+    document.getElementById('mg-informacion-inicio')?.scrollIntoView({behavior:'smooth',block:'start'});
+  }
 
   /** El socio ve únicamente planes publicados o finalizados, nunca borradores internos. */
   get rutinasVisiblesCliente(): any[] {
