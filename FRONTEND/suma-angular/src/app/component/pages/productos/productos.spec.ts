@@ -42,34 +42,36 @@ describe('Semana 05 EFSRT - fotografía del producto', () => {
     expect(component.formularioVisible).toBeFalse();
   });
 
-  it('muestra Unidad vacía cuando el producto antiguo guarda texto y admite números', () => {
-    const antiguo: Producto = {
+  it('no modifica la unidad numérica registrada al editar el producto', () => {
+    const anterior: Producto = {
       id_producto: 44, id_categoria: 1, codigo_producto: 'PROD-044',
       nombre_producto: 'Guantes', foto: null, precio_compra: 12,
       precio_venta: 25, stock: 5, stock_minimo: 1,
-      unidad_medida: 'Unidad', estado: 'Activo'
+      unidad_medida: '18', estado: 'Activo'
     };
-    component.editar(antiguo);
-    expect(component.unidadNumeroEntrada).toBeNull();
-    component.unidadNumeroEntrada = 12;
-    productosApi.actualizar.and.callFake((_id: number, datos: Partial<Producto>) => of({...antiguo, ...datos}));
+    component.editar(anterior);
+    productosApi.actualizar.and.callFake((_id: number, datos: Partial<Producto>) =>
+      of({ ...anterior, ...datos }));
     component.actualizar();
     expect(productosApi.actualizar).toHaveBeenCalledWith(44,
-      jasmine.objectContaining({unidad_medida: '12'}));
+      jasmine.objectContaining({ unidad_medida: '18', precio_venta: 25 }));
   });
 
-  it('conserva la unidad guardada si no se introduce otro número al editar', () => {
-    const antiguo: Producto = {
+  it('conserva la unidad antigua y usa el valor predeterminado al crear', () => {
+    const anterior: Producto = {
       id_producto: 45, id_categoria: 1, codigo_producto: 'PROD-045',
       nombre_producto: 'Proteína', foto: null, precio_compra: 10,
       precio_venta: 30, stock: 4, stock_minimo: 1,
       unidad_medida: 'Unidad', estado: 'Activo'
     };
-    component.editar(antiguo);
-    productosApi.actualizar.and.callFake((_id: number, datos: Partial<Producto>) => of({...antiguo, ...datos}));
+    component.editar(anterior);
+    productosApi.actualizar.and.callFake((_id: number, datos: Partial<Producto>) =>
+      of({ ...anterior, ...datos }));
     component.actualizar();
     expect(productosApi.actualizar).toHaveBeenCalledWith(45,
-      jasmine.objectContaining({unidad_medida: 'Unidad'}));
+      jasmine.objectContaining({ unidad_medida: 'Unidad' }));
+    component.mostrarFormularioNuevo();
+    expect(component.producto.unidad_medida).toBe('Unidad');
   });
 
   it('cierra el modal al cancelar, pero evita perder datos durante un guardado', () => {

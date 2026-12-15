@@ -134,14 +134,7 @@
         <small class="field-help">Se mostrará una alerta al llegar a este nivel.</small>
       </label>
 
-      <label>
-        <span class="field-label">Unidad</span>
-        <input type="number" name="unidad_numero" inputmode="numeric" min="1" step="1"
-          [(ngModel)]="unidadNumeroEntrada" [required]="!editando"
-          aria-label="Número de unidades">
-      </label>
-
-      <label>
+      <label [class.span-2]="editando">
         <span class="field-label">Estado</span>
         <select name="estado" [(ngModel)]="producto.estado">
           <option value="Activo">Activo</option>
