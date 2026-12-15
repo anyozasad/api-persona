@@ -167,3 +167,58 @@
     animation:none!important;
   }
 }
+
+
+/* AJUSTE_RESPONSIVO_TRES_PANTALLAS_20261215 */
+/* Entrenador: contenido y formularios legibles en celular sin desplazar menú. */
+@media(max-width:900px) {
+  #mallqui-gymdash-coach#mallqui-gymdash-coach#mallqui-gymdash-coach
+  .trainer-content :is(.trainer-overview,.trainer-workspace-head,.trainer-gd-feed,
+    .trainer-operations-grid,.trainer-home-grid,.trainer-gd-card,.trainer-card) {
+    min-width:0!important;
+    max-width:100%!important;
+    box-sizing:border-box!important;
+  }
+  #mallqui-gymdash-coach#mallqui-gymdash-coach#mallqui-gymdash-coach
+  .trainer-content :is(.trainer-gd-feed,.trainer-operations-grid,.trainer-home-grid) {
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  #mallqui-gymdash-coach#mallqui-gymdash-coach#mallqui-gymdash-coach
+  .trainer-content :is(.trainer-table-wrap,.mg-coach-schedule-table-wrap,
+    .trainer-table-container,.table-responsive) {
+    max-width:100%!important;
+    overflow-x:auto!important;
+    -webkit-overflow-scrolling:touch!important;
+  }
+  #mallqui-gymdash-coach#mallqui-gymdash-coach#mallqui-gymdash-coach
+  .trainer-content :is(input:not([type="radio"]):not([type="checkbox"]),select,textarea) {
+    max-width:100%!important;
+    min-width:0!important;
+    box-sizing:border-box!important;
+  }
+}
+@media(max-width:620px) {
+  #mallqui-gymdash-coach#mallqui-gymdash-coach#mallqui-gymdash-coach
+  .trainer-content .trainer-overview .trainer-kpis {
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:12px!important;
+  }
+  #mallqui-gymdash-coach#mallqui-gymdash-coach#mallqui-gymdash-coach
+  .trainer-content>.trainer-topbar:has(.gd-coach-account-menu) .trainer-toolbar {
+    display:flex!important;
+    flex:1 1 100%!important;
+    width:100%!important;
+    flex-wrap:wrap!important;
+    justify-content:flex-end!important;
+  }
+  #mallqui-gymdash-coach#mallqui-gymdash-coach#mallqui-gymdash-coach
+  .trainer-content>.trainer-topbar .trainer-toolbar>.gd-coach-account-menu {
+    max-width:100%!important;
+    width:100%!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+  #mallqui-gymdash-coach#mallqui-gymdash-coach#mallqui-gymdash-coach
+  .trainer-content :is(input:not([type="radio"]):not([type="checkbox"]),select,textarea) {
+    font-size:16px!important;
+  }
+}

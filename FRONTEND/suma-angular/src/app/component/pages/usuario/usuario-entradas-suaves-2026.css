@@ -70,3 +70,57 @@
     translate:none!important;
   }
 }
+
+
+/* AJUSTE_RESPONSIVO_TRES_PANTALLAS_20261215 */
+/* Usuario: mantener imágenes Wix y fondo; mejorar lectura y pulsación en móvil. */
+@media(max-width:900px){
+  #mallqui-mobile-member#mallqui-mobile-member#mallqui-mobile-member .member-main,
+  #mallqui-mobile-member#mallqui-mobile-member#mallqui-mobile-member
+  :is(.mallqui-apex-home,.mallqui-apex-dashboard,.member-workspace,
+      .member-products-section,.member-shop-page,.member-profile-content) {
+    min-width:0!important;
+    max-width:100%!important;
+    box-sizing:border-box!important;
+  }
+  #mallqui-mobile-member#mallqui-mobile-member#mallqui-mobile-member
+  .member-main :is(.mg-overview-grid,.mallqui-apex-grid,.mallqui-products-home-grid) > * {
+    min-width:0!important;
+    max-width:100%!important;
+    box-sizing:border-box!important;
+  }
+  #mallqui-mobile-member#mallqui-mobile-member#mallqui-mobile-member
+  :is(.member-table-wrap,.member-table-scroll,.member-payments-table,
+    .member-history-wrap,.mg-table-responsive,.member-responsive-table) {
+    max-width:100%!important;
+    overflow-x:auto!important;
+    -webkit-overflow-scrolling:touch!important;
+  }
+  #mallqui-mobile-member#mallqui-mobile-member#mallqui-mobile-member
+  :is(.mallqui-apex-actions button,.member-mobile-bottom-nav button) {
+    min-height:44px!important;
+    max-width:100%!important;
+    box-sizing:border-box!important;
+  }
+}
+@media(max-width:620px){
+  #mallqui-mobile-member#mallqui-mobile-member#mallqui-mobile-member
+  :is(.mg-overview-grid,.mallqui-apex-grid,.mallqui-products-home-grid) {
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:13px!important;
+  }
+  #mallqui-mobile-member#mallqui-mobile-member#mallqui-mobile-member .member-main {
+    padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))!important;
+  }
+  #mallqui-mobile-member#mallqui-mobile-member#mallqui-mobile-member
+  .member-main :is(input:not([type="radio"]):not([type="checkbox"]),select,textarea) {
+    max-width:100%!important;
+    min-width:0!important;
+    font-size:16px!important;
+    box-sizing:border-box!important;
+  }
+  #mallqui-mobile-member#mallqui-mobile-member#mallqui-mobile-member
+  .member-mobile-bottom-nav {
+    padding-bottom:env(safe-area-inset-bottom,0px)!important;
+  }
+}

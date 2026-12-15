@@ -1927,3 +1927,160 @@
     margin-right:0!important;
   }
 }
+
+
+/* AJUSTE_RESPONSIVO_TRES_PANTALLAS_20261215 */
+/* Escritorio: misma separación visual de perfil y campana que en Usuarios.
+   El grupo queda anclado a la derecha, su flecha conserva su posición;
+   agregar espacio antes de la flecha desplaza campana, avatar y nombre
+   hacia la izquierda sin mover el borde derecho. */
+@media (min-width:901px){
+  #mallqui-gymdash-reference#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen
+  >header.mg-current-topbar .mg-mantis-profile-button .gd-account-chevron {
+    margin-left:12px!important;
+  }
+}
+/* Pantallas Administrador: sin cambiar ningún dato, módulo ni CSS escritorio. */
+@media (max-width:900px){
+  #mallqui-gymdash-reference#mallqui-gymdash-reference#mallqui-gymdash-reference
+  >header.mg-current-topbar {
+    display:flex!important;
+    flex-flow:row nowrap!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    min-height:64px!important;
+    height:auto!important;
+    padding:8px 12px!important;
+    gap:8px!important;
+    box-sizing:border-box!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference#mallqui-gymdash-reference
+  >header.mg-current-topbar .mg-mantis-identity {
+    display:flex!important;
+    flex:1 1 auto!important;
+    min-width:0!important;
+    max-width:100%!important;
+    align-items:center!important;
+    gap:7px!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference#mallqui-gymdash-reference
+  >header.mg-current-topbar .mg-top-greeting {
+    min-width:0!important;
+    flex:1 1 auto!important;
+    max-width:100%!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference#mallqui-gymdash-reference
+  >header.mg-current-topbar .mg-top-greeting h1 {
+    font-size:clamp(16px,3.9vw,23px)!important;
+    max-width:100%!important;
+    white-space:nowrap!important;
+    overflow:hidden!important;
+    text-overflow:ellipsis!important;
+    margin:0!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference#mallqui-gymdash-reference
+  >header.mg-current-topbar .mg-mantis-top-actions {
+    display:flex!important;
+    flex:0 0 auto!important;
+    width:auto!important;
+    min-width:0!important;
+    align-items:center!important;
+    justify-content:flex-end!important;
+    gap:5px!important;
+    margin:0 0 0 auto!important;
+    padding:0!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference#mallqui-gymdash-reference
+  >header.mg-current-topbar .mg-mantis-top-actions >button.mg-mantis-bell {
+    display:grid!important;
+    place-items:center!important;
+    flex:0 0 38px!important;
+    width:38px!important;
+    min-width:38px!important;
+    height:38px!important;
+    min-height:38px!important;
+    margin:0!important;
+    transform:none!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference#mallqui-gymdash-reference
+  >header.mg-current-topbar .mg-mantis-profile-button {
+    display:inline-flex!important;
+    flex:0 0 auto!important;
+    min-width:40px!important;
+    max-width:46px!important;
+    width:42px!important;
+    height:42px!important;
+    padding:3px!important;
+    align-items:center!important;
+    justify-content:center!important;
+    box-sizing:border-box!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference#mallqui-gymdash-reference
+  >header.mg-current-topbar .mg-mantis-profile-button .gd-profile-fullname,
+  #mallqui-gymdash-reference#mallqui-gymdash-reference#mallqui-gymdash-reference
+  >header.mg-current-topbar .mg-mantis-profile-button .gd-account-chevron {
+    display:none!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference#mallqui-gymdash-reference
+  .mg-dashboard :is(.mg-efsrt-grid,.mg-efsrt-charts-first,.gd-live-feed,.gd-feed-card),
+  #mallqui-gymdash-reference#mallqui-gymdash-reference#mallqui-gymdash-reference
+  :is(.gd-memberships-page,.gf-routines,.gd-exercises-page,.gu-users,.embedded-productos) {
+    min-width:0!important;
+    max-width:100%!important;
+    box-sizing:border-box!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference#mallqui-gymdash-reference
+  .mg-dashboard :is(.mg-efsrt-grid,.mg-efsrt-charts-first,.gd-live-feed) {
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference#mallqui-gymdash-reference
+  :is(.gu-cards,.gf-grid,.gd-fitness-kpis,.gd-membership-kpis,.inventario-resumen) {
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    max-width:100%!important;
+    min-width:0!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference#mallqui-gymdash-reference
+  :is(.gd-membership-table-scroll,.gf-routines .gf-grid,.admin-table-wrap,
+      .mg-table-wrapper,.table-responsive,.gu-table-wrap) {
+    max-width:100%!important;
+    min-width:0!important;
+    box-sizing:border-box!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference#mallqui-gymdash-reference
+  :is(.gd-membership-table-scroll,.admin-table-wrap,.mg-table-wrapper,.table-responsive,.gu-table-wrap) {
+    overflow-x:auto!important;
+    -webkit-overflow-scrolling:touch!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference#mallqui-gymdash-reference
+  :is(.mg-dashboard,.gd-memberships-page,.gd-exercises-page,.gf-routines)
+  :is(input:not([type="checkbox"]):not([type="radio"]),select,textarea) {
+    max-width:100%!important;
+    box-sizing:border-box!important;
+  }
+}
+@media (max-width:620px){
+  #mallqui-gymdash-reference#mallqui-gymdash-reference#mallqui-gymdash-reference
+  :is(.gu-cards,.gf-grid,.gd-fitness-kpis,.gd-membership-kpis,.inventario-resumen),
+  #mallqui-gymdash-reference#mallqui-gymdash-reference#mallqui-gymdash-reference
+  .mg-dashboard .mg-efsrt-kpis {
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:12px!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference#mallqui-gymdash-reference
+  .mg-dashboard .mg-efsrt-kpis >article {
+    min-width:0!important;
+    max-width:100%!important;
+    height:auto!important;
+    min-height:112px!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference#mallqui-gymdash-reference
+  .admin-mobile-modules.mg-efsrt-mobile-menu {
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:8px!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference#mallqui-gymdash-reference
+  .mg-current-workspace :is(input:not([type="checkbox"]):not([type="radio"]),select,textarea) {
+    font-size:16px!important;
+  }
+}
