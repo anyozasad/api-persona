@@ -1461,7 +1461,7 @@ import {
                   <button type="button" class="mg-ref-check" role="checkbox"
                     [attr.aria-checked]="ejercicioCompletadoVista(e)"
                     [attr.aria-label]="(ejercicioCompletadoVista(e) ? 'Desmarcar ' : 'Marcar como completado: ') + e.ejercicio"
-                    [disabled]="!membresiaActual || rutinaVistaGuardandoId>0 || rutinaVistaCerradaHoy || !!rutinaVistaCompletadosGuardados[Number(e.id_detalle_rutina)]"
+                    [disabled]="!membresiaActual || rutinaVistaGuardandoId>0 || rutinaVistaCerradaHoy || !!rutinaVistaCompletadosGuardados[e.id_detalle_rutina]"
                     (click)="alternarEjercicioVista(e)">
                     <span *ngIf="ejercicioCompletadoVista(e)" aria-hidden="true">✓</span>
                   </button>
