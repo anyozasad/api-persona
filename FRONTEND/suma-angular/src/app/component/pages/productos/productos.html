@@ -80,14 +80,15 @@
 
       <div class="image-field span-2">
         <span class="field-label">Imagen del producto</span>
-        <div class="image-uploader" [class.has-image]="fotoVisible(producto.foto)">
+        <div class="image-uploader" [class.has-image]="fotoFormularioVista">
           <div class="image-preview">
-            @if (fotoVisible(producto.foto)) {
-              <img [src]="producto.foto" [alt]="producto.nombre_producto || 'Vista previa del producto'">
+            @if (fotoFormularioVista) {
+              <img [src]="fotoFormularioVista" [alt]="'Fotografía de ' + (producto.nombre_producto || 'producto')"
+                   (error)="fotoFormularioError($event)">
             } @else {
               <span>▧</span>
               <b>Sin imagen</b>
-              <small>{{ producto.foto ? 'La foto anterior no se puede mostrar. Selecciona otra imagen.' : 'Agrega una foto para identificar mejor el producto.' }}</small>
+              <small>Selecciona una fotografía para identificar este producto.</small>
             }
           </div>
           <div class="image-actions">
@@ -97,14 +98,14 @@
                 accept="image/jpeg,image/png,image/webp"
                 (change)="seleccionarImagen($event)"
                 [disabled]="procesandoImagen">
-              <span>{{ procesandoImagen ? 'Procesando...' : (producto.foto ? 'Cambiar imagen' : 'Seleccionar imagen') }}</span>
+              <span>{{ procesandoImagen ? 'Procesando...' : (fotoFormularioVista ? 'Cambiar imagen' : 'Seleccionar imagen') }}</span>
             </label>
             @if (producto.foto) {
               <button type="button" class="image-remove-button" (click)="quitarImagen()">Quitar imagen</button>
             }
             <small>JPG, PNG o WEBP · máximo 5 MB · se optimiza automáticamente y se guarda en MySQL.</small>
-            @if (producto.foto && !procesandoImagen) {
-              <small class="imagen-lista-para-guardar">✓ Fotografía preparada: guarda el producto para publicarla en el catálogo.</small>
+            @if (fotoNuevaFormulario && producto.foto && !procesandoImagen) {
+              <small class="imagen-lista-para-guardar">✓ Nueva fotografía preparada. Guarda los cambios para actualizarla.</small>
             }
           </div>
         </div>
