@@ -40,3 +40,30 @@
     animation:none!important;opacity:1!important;translate:none!important;
   }
 }
+/* Entrada del portal Entrenador; las tablas, formularios y modales no se animan. */
+@keyframes mgCoachVistaInicio2026 {
+  from { opacity:0; }
+  to   { opacity:1; }
+}
+@keyframes mgCoachMenuInicio2026 {
+  from { opacity:0; translate:-12px 0; }
+  to   { opacity:1; translate:0 0; }
+}
+#mallqui-gymdash-coach.trainer-page {
+  animation:mgCoachVistaInicio2026 .42s ease-out both;
+}
+#mallqui-gymdash-coach > .trainer-sidebar {
+  animation:mgCoachMenuInicio2026 .52s cubic-bezier(.2,.75,.25,1) both;
+}
+#mallqui-gymdash-coach .trainer-topbar {
+  animation:mgCoachCabecera .48s .04s cubic-bezier(.2,.75,.25,1) both;
+}
+@media (prefers-reduced-motion:reduce) {
+  #mallqui-gymdash-coach.trainer-page,
+  #mallqui-gymdash-coach > .trainer-sidebar,
+  #mallqui-gymdash-coach .trainer-topbar {
+    animation:none!important;
+    opacity:1!important;
+    translate:none!important;
+  }
+}
