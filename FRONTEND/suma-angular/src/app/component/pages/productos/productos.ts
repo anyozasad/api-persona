@@ -176,16 +176,19 @@ export class ProductosComponent implements OnInit {
     this.llevarAlFormulario();
   }
 
-  /** El usuario debe llegar al formulario, no volver al inicio del panel. */
+  /** El modal se abre centrado sin desplazar ni ocultar el catálogo de Productos. */
   private llevarAlFormulario(): void {
     if (typeof document === 'undefined') return;
     setTimeout(() => {
-      const formulario = document.getElementById('mallqui-formulario-producto');
-      if (!formulario) return;
-      formulario.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      formulario.querySelector<HTMLSelectElement>('select[name="id_categoria"]')
+      document.getElementById('mallqui-formulario-producto')
+        ?.querySelector<HTMLSelectElement>('select[name="id_categoria"]')
         ?.focus({ preventScroll: true });
     }, 0);
+  }
+
+  cerrarFormulario(): void {
+    if (this.guardando || this.procesandoImagen) return;
+    this.limpiarFormulario();
   }
 
   actualizar(): void {

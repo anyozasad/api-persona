@@ -42,6 +42,17 @@ describe('Semana 05 EFSRT - fotografía del producto', () => {
     expect(component.formularioVisible).toBeFalse();
   });
 
+  it('cierra el modal al cancelar, pero evita perder datos durante un guardado', () => {
+    component.mostrarFormularioNuevo();
+    expect(component.formularioVisible).toBeTrue();
+    component.guardando = true;
+    component.cerrarFormulario();
+    expect(component.formularioVisible).toBeTrue();
+    component.guardando = false;
+    component.cerrarFormulario();
+    expect(component.formularioVisible).toBeFalse();
+  });
+
   it('muestra solo fotos de productos y permite asignarlas de forma explícita', () => {
     const nombres=component.fotosProductosMallqui.map(f => f.descripcion);
     const archivos=component.fotosProductosMallqui.map(f => f.archivo);

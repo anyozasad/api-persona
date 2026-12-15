@@ -29,19 +29,25 @@
   @if (mensaje) { <div class="mensaje-ok"><span>✓</span>{{ mensaje }}</div> }
   @if (error) { <div class="mensaje-error"><span>!</span>{{ error }}</div> }
 
-  <section class="producto-card producto-form-card" id="mallqui-formulario-producto"
-           *ngIf="formularioVisible" aria-label="Formulario de producto">
-    <div class="card-heading">
-      <div>
-        <span class="card-kicker">{{ editando ? 'EDICIÓN' : 'NUEVO REGISTRO' }}</span>
-        <h3>{{ editando ? 'Editar producto' : 'Registrar nuevo producto' }}</h3>
-        <p>{{ editando ? 'Actualiza la información del producto seleccionado.' : 'Completa los datos para agregar un producto al inventario.' }}</p>
-      </div>
-      <button type="button" class="producto-form-cerrar" (click)="limpiarFormulario()"
-        aria-label="Cerrar el formulario de producto">Cerrar formulario <span aria-hidden="true">×</span></button>
-    </div>
+  <!-- Mismo patrón de diálogo centrado de Figma (Notificaciones), con los datos reales del producto. -->
+  <div class="producto-form-overlay" *ngIf="formularioVisible"
+       (click)="cerrarFormulario()" (keydown.escape)="cerrarFormulario()" tabindex="-1">
+    <section class="producto-card producto-form-card producto-form-dialog"
+             id="mallqui-formulario-producto" role="dialog" aria-modal="true"
+             aria-labelledby="mg-producto-modal-titulo" aria-describedby="mg-producto-modal-subtitulo"
+             (click)="$event.stopPropagation()">
+      <header class="card-heading producto-modal-heading">
+        <div>
+          <h3 id="mg-producto-modal-titulo">{{ editando ? 'Editar producto' : 'Crear producto' }}</h3>
+          <p id="mg-producto-modal-subtitulo">{{ editando ? 'Actualiza la información del producto seleccionado.' : 'Agrega un producto para los socios de Mallqui Gym.' }}</p>
+        </div>
+        <button type="button" class="producto-form-cerrar" (click)="cerrarFormulario()"
+          [disabled]="guardando || procesandoImagen" aria-label="Cerrar ventana de producto"
+          title="Cerrar">×</button>
+      </header>
 
-    <form (ngSubmit)="editando ? actualizar() : guardar()" class="producto-form">
+      <form (ngSubmit)="editando ? actualizar() : guardar()" class="producto-form">
+        <div class="producto-modal-fields">
       <div class="form-section-title span-2">
         <span>1</span>
         <div><b>Identificación</b><small>Datos principales del producto</small></div>
@@ -106,7 +112,7 @@
 
       <div class="form-section-title span-2">
         <span>2</span>
-        <div><b>Precio y configuración</b><small>Las existencias de productos registrados se ajustan desde Stock.</small></div>
+        <div><b>Precio y configuración</b><small>Conserva las existencias actuales del producto.</small></div>
       </div>
 
       <label>
@@ -122,7 +128,7 @@
       <label>
         <span class="field-label">{{editando ? 'Stock actual (solo lectura)' : 'Cantidad inicial'}}</span>
         <input type="number" min="0" name="stock" [(ngModel)]="producto.stock" [disabled]="editando">
-        <small class="field-help">{{editando ? 'Para ajustar cantidades, ve a Stock → Registrar ajuste.' : 'Solo al registrar el producto. Después utiliza Stock para ajustar existencias.'}}</small>
+        <small class="field-help">{{editando ? 'Se conserva el stock registrado. No se modifica al editar.' : 'Cantidad inicial al registrar este producto.'}}</small>
       </label>
 
       <label>
@@ -144,15 +150,18 @@
         </select>
       </label>
 
-      <div class="acciones-form span-2">
-        <button class="boton-secundario" type="button" (click)="limpiarFormulario()">Cancelar</button>
-        <button class="boton-principal" type="submit" [disabled]="procesandoImagen || guardando">
-          <span>{{ editando ? '✓' : '+' }}</span>
-          {{ guardando ? 'Guardando en MySQL...' : (procesandoImagen ? 'Preparando fotografía...' : (editando ? 'Guardar cambios' : 'Registrar producto')) }}
-        </button>
-      </div>
-    </form>
-  </section>
+        </div>
+        <footer class="acciones-form">
+          <button class="boton-principal" type="submit" [disabled]="procesandoImagen || guardando">
+            <span>{{ editando ? '✓' : '+' }}</span>
+            {{ guardando ? 'Guardando...' : (procesandoImagen ? 'Preparando foto...' : (editando ? 'Guardar cambios' : 'Crear producto')) }}
+          </button>
+          <button class="boton-secundario" type="button" (click)="cerrarFormulario()"
+            [disabled]="guardando || procesandoImagen">Cancelar</button>
+        </footer>
+      </form>
+    </section>
+  </div>
 
   <!-- Catálogo de venta: mismos filtros y presentación de imágenes que Usuario.
        Se consulta MySQL; no se crean productos, precios ni existencias ficticios. -->
@@ -161,7 +170,7 @@
       <div><span>CATÁLOGO FOTOGRÁFICO</span><h3>Productos disponibles para los socios</h3>
         <p>Busca y filtra los artículos que aparecen en Usuario. Los datos y precios provienen de MySQL.</p></div>
       <div class="gd-shop-header-actions">
-        <button *ngIf="!formularioVisible" type="button" class="productos-nuevo-boton"
+        <button type="button" class="productos-nuevo-boton"
           (click)="mostrarFormularioNuevo()" aria-controls="mallqui-formulario-producto"
           aria-label="Abrir formulario para agregar producto">＋ Nuevo producto</button>
       </div>
@@ -222,7 +231,7 @@
       <div>
         <span class="card-kicker">CATÁLOGO</span>
         <h3>Productos registrados</h3>
-        <p>Consulta los artículos, fotografías y precios. El control de existencias está en Stock.</p>
+        <p>Consulta los artículos, fotografías, precios y cantidades disponibles.</p>
       </div>
       <div class="buscador-productos">
         <span>⌕</span>
