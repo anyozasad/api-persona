@@ -6560,7 +6560,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   get productosDestacadosDashboard():any[] {
     return this.productos
       .filter((p:any)=>!p?.estado || String(p.estado).trim().toLowerCase()==='activo')
-      .filter((p:any)=>!/^producto\\s+prueba(?:\\s+\\d+)?$/i.test(String(p?.nombre_producto||'').trim()))
+      .filter((p:any)=>!/^producto\s+prueba(?:\s+\d+)?$/i.test(String(p?.nombre_producto||'').trim()))
       .sort((a:any,b:any)=>Number(b?.id_producto||0)-Number(a?.id_producto||0))
       .slice(0,6);
   }
