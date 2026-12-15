@@ -424,6 +424,34 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
             </article>
           </section>
 
+          <!-- Resumen de solicitudes y pagos de MySQL. No marcar productos
+               como cobrados si solo existe un pedido a recepción. -->
+          <section class="mg-client-payments-live" aria-label="Pagos y pedidos de clientes">
+            <header><h2>Pagos y pedidos de clientes</h2>
+              <p>Se sincronizan con Administración. Un pedido pendiente no significa que se haya cobrado.</p>
+            </header>
+            <div class="mg-client-payments-grid">
+              <article class="mg-client-payments-card">
+                <header><h3>Pagos de membresías</h3><button type="button" (click)="cambiarSegcion('pagos')">Ver pagos</button></header>
+                <div *ngFor="let pago of pagosRecientesDashboard" class="mg-client-payment-row">
+                  <div><strong>{{clientePago(pago)}}</strong><small>{{planPago(pago)}} · {{pago.metodo_pago}}</small></div>
+                  <div><strong>S/ {{pago.monto | number:'1.2-2'}}</strong>
+                    <small>{{pago.estado_pago==='Completado' ? 'Pago confirmado' : 'Pendiente de verificación'}}</small>
+                  </div>
+                </div>
+                <p *ngIf="!pagosRecientesDashboard.length">Todavía no hay pagos registrados.</p>
+              </article>
+              <article class="mg-client-payments-card">
+                <header><h3>Pedidos de productos</h3><button type="button" (click)="cambiarSegcion('comunicacion')">Ver pedidos</button></header>
+                <div *ngFor="let pedido of pedidosClientesDashboard" class="mg-client-payment-row">
+                  <div><strong>Pedido #{{pedido.id_soporte}}</strong><small>{{pedido.asunto}}</small></div>
+                  <div><small>{{pedido.estado==='Pendiente' ? 'Pendiente de cobro' : 'Solicitud atendida'}}</small></div>
+                </div>
+                <p *ngIf="!pedidosClientesDashboard.length">{{pedidosDashboardError || (pedidosDashboardCargando ? 'Consultando pedidos...' : 'Sin pedidos registrados.')}}</p>
+              </article>
+            </div>
+          </section>
+
           <section class="mg-efsrt-pulse" *ngIf="(dashboard?.membresias?.por_vencer_7_dias ?? 0)>0 || (dashboard?.inventario?.productos_stock_bajo ?? 0)>0 || (dashboard?.membresias?.pagos_pendientes ?? 0)>0" aria-label="Pendientes de la operación del gimnasio">
             <div class="mg-efsrt-pulse-intro">
               <strong>Estado de la operación</strong>
@@ -4122,6 +4150,9 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   estadoOperativoDashboard: any = null;
   erroresSincronizacion: string[] = [];
   autoRefreshActivo = true;
+  pedidosClientesDashboard:any[]=[];
+  pedidosDashboardCargando=false;
+  pedidosDashboardError='';
   busquedaAdmin = '';
   nutricionPreview: any[] = [];
   suiteModules = ['nutricion','equipos','eventos','galeria','noticias','salarios','ingresos','facturas'];
@@ -6239,9 +6270,32 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     return 'Datos reales disponibles desde Laravel y MySQL. Los datos del instituto solo estarán aquí si se importó su base.';
   }
 
+  /** Pedidos enviados a recepción: nunca equivalen a un pago confirmado. */
+  cargarPedidosDashboard():void {
+    if(this.pedidosDashboardCargando || this.seccion!=='dashboard')return;
+    this.pedidosDashboardCargando=true;
+    this.pedidosDashboardError='';
+    this.api.solicitudesSoporte().pipe(timeout(20000)).subscribe({
+      next:(items:any[])=>{
+        this.pedidosDashboardCargando=false;
+        if(!Array.isArray(items)){this.pedidosDashboardError='Respuesta inválida de pedidos';return;}
+        this.pedidosClientesDashboard=items.filter((x:any)=>
+          /^Pedido de producto #/i.test(String(x?.asunto||'')))
+          .sort((a:any,b:any)=>new Date(b?.fecha||0).getTime()-new Date(a?.fecha||0).getTime())
+          .slice(0,5);
+      },
+      error:()=>{this.pedidosDashboardCargando=false;this.pedidosDashboardError='No se pudieron consultar los pedidos';}
+    });
+  }
+  /** Estados obtenidos de la base de datos, no de una redirección del navegador. */
+  get pagosRecientesDashboard():any[] {
+    return this.pagos.filter((x:any)=>['Pendiente','Completado'].includes(String(x?.estado_pago||'')))
+      .slice().sort((a:any,b:any)=>new Date(b?.fecha_pago||0).getTime()-new Date(a?.fecha_pago||0).getTime())
+      .slice(0,5);
+  }
   actualizarDashboardCompleto(): void {
     if(this.actualizandoDatos) return;
-
+    this.cargarPedidosDashboard();
     this.actualizandoDatos=true;
     this.dashboardCargando=!this.dashboard;
     this.dashboardRapidoCargando=!this.dashboard;
