@@ -3685,17 +3685,12 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     clientes:['Socios','Registro y administración de socios'],
     membresias:['Membresías','Asignación, renovación y vigencia de socios'], pagos:['Pagos','Pagos de membresías y compras de socios'],
     planes:['Planes y Precios','Precios, duración y beneficios de membresía'],
-    gastos:['Gastos','Registro de egresos de la caja activa'],
-    inventario:['Stock','Existencias disponibles, mínimos y ajustes registrados'],
     kardex:['Movimientos de inventario','Entradas, salidas y ajustes realizados al stock'],
-    'historial-ventas':['Historial de Ventas','Consulta de todas las ventas registradas'],
     'reporte-asistencias':['Reporte de Asistencias','Resumen y detalle de asistencias registradas'],
     entrenador:['Entrenadores','Administración del entrenador principal'], clases:['Clases','Programación, horarios y cupos'],
     asistencias:['Asistencias','Control de entradas y salidas'], rutinas:['Rutinas de Entrenamiento','Asignación, ejercicios y seguimiento de rutinas de los socios'], 'progreso-fisico':['Progreso Físico','Medidas y evolución del socio'], renovaciones:['Renovaciones y Avisos','Vencimientos y comunicación con socios'], 'documentos-socio':['Documentos del Socio','Carnet y comprobantes'], 'mantenimiento-sistema':['Mantenimiento del Sistema','Backups y tareas técnicas'],
     reservas:['Reservas','Reservas creadas desde el portal y control de asistencia'], categorias:['Categorías','Clasificación de productos'],
-    productos:['Productos','Catálogo: nombre, categoría, fotografía y precios'], proveedores:['Proveedores','Proveedores de productos'],
-    compras:['Compras','Ingreso de productos e inventario'], ventas:['Ventas','Ventas de productos y stock'],
-    caja:['Caja','Apertura, movimientos y cierre'],
+    productos:['Productos','Catálogo: nombre, categoría, fotografía y precios'],
     reportes:['Reportes','Indicadores de rendimiento del gimnasio'], 'reportes-admin':['Reportes Administrativos','Indicadores generales de operación, ventas, socios y asistencia'], usuarios:['Usuarios','Cuentas internas y permisos'],
     comunicacion:['Notificaciones','Avisos que reciben los clientes en su portal'], soporte:['Consultas','Mensajes y solicitudes de los socios'],
     configuracion:['Ajustes','Configuración y mantenimiento del gimnasio'],
@@ -3762,7 +3757,6 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     socios:'M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8a4 4 0 0 0 0 8M17 11a3 3 0 1 0 0-6M19 15a4 4 0 0 1 3 4v1',
     entrenamiento:'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4M8 15h3M14 15h3M8 18h3',
     inventario:'M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10',
-    ventas:'M3 5h2l2 11h12l2-8H6M9 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2M18 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2',
     atencion:'M3 5h18v14H3zM3 7l9 7 9-7',
     administracion:'M4 5h16v14H4zM4 10h16M8 15h8M8 18h5'
   };
@@ -3810,19 +3804,12 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     clases:['Selecciona o crea la clase.','Define su entrenador, día, horario y cupos.','Guarda y verifica la disponibilidad.'],
     asistencias:['Busca el socio o su código.','Registra la entrada o salida correspondiente.','Comprueba el movimiento en el historial.'],
     rutinas:['Busca la rutina del socio que necesitas revisar.','Comprueba qué ejercicios están publicados.','El entrenador prepara y publica las rutinas desde su propia pantalla.'],
-    productos:['Busca el producto antes de registrar otro.','Completa nombre, categoría, fotografía y precio.','Guarda y comprueba el catálogo; ajusta cantidades desde Stock.'],
-    inventario:['Busca el producto y comprueba su cantidad disponible.','Si ingresan artículos por compra, utiliza Compras.','Si hay una corrección, abre Registrar ajuste de stock e indica el motivo.'],
-    proveedores:['Busca al proveedor.','Registra o modifica sus datos de contacto.','Guarda y comprueba el resultado.'],
-    compras:['Selecciona proveedor y productos.','Agrega cada cantidad a la compra.','Revisa el total y registra la compra.'],
-    ventas:['Selecciona el socio y los productos.','Agrega los artículos al carrito y comprueba las cantidades.','Confirma la venta y revisa su registro.'],
-    caja:['Comprueba si la caja está abierta.','Registra los movimientos de tu turno.','Verifica los importes antes de cerrar Caja.'],
-    gastos:['Indica el motivo.','Escribe el monto y revisa los datos.','Registra el gasto y comprueba el movimiento.'],
+    productos:['Busca el producto antes de registrar otro.','Completa nombre, categoría, fotografía y precio.','Guarda y consulta existencias desde esta pantalla.'],
     'reportes-admin':['Selecciona el reporte que necesitas.','Revisa el período y los resultados.','Exporta únicamente si necesitas el archivo.'],
     usuarios:['Busca el usuario existente.','Crea o edita su cuenta y rol.','Guarda y verifica los permisos.'],
     configuracion:['Encuentra el ajuste que vas a cambiar.','Modifica solo los campos necesarios.','Guarda y verifica que el cambio se mantenga.'],
     soporte:['Abre la consulta recibida.','Lee el mensaje del socio.','Responde o registra la atención según el módulo.'],
     comunicacion:['Selecciona destinatarios.','Revisa el mensaje antes de enviarlo.','Comprueba el resultado del envío.'],
-    'historial-ventas':['Busca la venta por fecha o cliente.','Revisa productos e importe.','Consulta el comprobante o los detalles.']
   };
 
   get pasosFacilesActuales(): string[] {
@@ -3891,14 +3878,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     clases: 'Programa las clases con sus horarios y entrenador; después estarán disponibles para las reservas.',
     asistencias: 'Consulta el registro de entrada y salida de los socios y revisa las asistencias del gimnasio.',
     rutinas: 'Revisa rutinas y asignaciones; el entrenador prepara los ejercicios y publica los cambios desde su propia pantalla.',
-    productos: 'Registra productos, categorías, precios y fotografías. Para existencias, entra a Stock.',
-    inventario: 'Consulta existencias. Compras agrega unidades; Movimientos registra ajustes justificados.',
-    compras: 'Registra compras a proveedores para llevar el control de las entradas de productos.',
-    proveedores: 'Registra y consulta los proveedores del gimnasio.',
-    ventas: 'Selecciona los productos y completa la venta; consulta las operaciones anteriores en Historial.',
-    'historial-ventas': 'Busca las ventas por cliente, fecha o comprobante sin alterar su registro.',
-    caja: 'Consulta el estado de caja y sus movimientos antes de iniciar o cerrar una jornada.',
-    gastos: 'Registra los gastos del gimnasio y revisa los movimientos asociados a caja.',
+    productos: 'Registra productos, categorías, precios y fotografías. Consulta existencias desde Productos.',
     soporte: 'Consulta las solicitudes enviadas por los socios y responde desde este módulo.',
     comunicacion: 'Redacta y consulta los avisos dirigidos a los socios.',
     opiniones: 'Revisa los comentarios y opiniones recibidos por el gimnasio.',
@@ -3959,39 +3939,13 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     ],
     productos: [
       {nombre:'Agregar / Guardar producto', descripcion:'Registra datos y fotografía de un producto.'},
-      {nombre:'Editar producto', descripcion:'Actualiza nombre, categoría, precio o fotografía; las cantidades se gestionan en Stock.'},
+      {nombre:'Editar producto', descripcion:'Actualiza nombre, categoría, precio o fotografía; consulta las existencias en Productos.'},
       {nombre:'Buscar', descripcion:'Filtra los productos mostrados sin cambiar su información.'}
     ],
     inventario: [
       {nombre:'Actualizar existencias', descripcion:'Consulta las cantidades reales guardadas en MySQL, sin modificarlas.'},
       {nombre:'Registrar ajuste de stock', descripcion:'Abre Movimientos para registrar una entrada o salida con motivo. No edita el catálogo.'},
       {nombre:'Ver historial de movimientos', descripcion:'Permite revisar las entradas, salidas y ajustes registrados.'}
-    ],
-    compras: [
-      {nombre:'Agregar producto', descripcion:'Añade un artículo a la compra antes de registrarla.'},
-      {nombre:'Quitar', descripcion:'Retira un artículo de la compra en preparación, no del catálogo.'},
-      {nombre:'Registrar compra', descripcion:'Guarda la compra y sus productos en el sistema.'}
-    ],
-    proveedores: [
-      {nombre:'Guardar proveedor', descripcion:'Registra los datos del proveedor.'},
-      {nombre:'Editar / Guardar cambios', descripcion:'Actualiza la información del proveedor seleccionado.'},
-      {nombre:'Limpiar', descripcion:'Solo borra el texto usado para buscar proveedores.'}
-    ],
-    ventas: [
-      {nombre:'Agregar al carrito', descripcion:'Añade el producto y cantidad elegidos a la venta en preparación.'},
-      {nombre:'Quitar', descripcion:'Retira un producto del carrito; no lo elimina del inventario.'},
-      {nombre:'Cobrar / Registrar venta', descripcion:'Confirma la venta con la caja abierta y los datos requeridos.'}
-    ],
-    'historial-ventas': [
-      {nombre:'Limpiar / Ver todos', descripcion:'Quita filtros de la tabla de ventas; no borra operaciones.'}
-    ],
-    caja: [
-      {nombre:'Abrir caja', descripcion:'Inicia la jornada de caja con el monto que indiques.'},
-      {nombre:'Cerrar caja', descripcion:'Registra el cierre de la caja abierta.'}
-    ],
-    gastos: [
-      {nombre:'Registrar gasto', descripcion:'Guarda un gasto con descripción y monto.'},
-      {nombre:'Ver caja y movimientos', descripcion:'Abre la información de caja sin crear un gasto.'}
     ],
     categorias: [
       {nombre:'Guardar categoría', descripcion:'Crea una categoría para organizar los productos.'},
@@ -4043,7 +3997,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     const grupo=this.menuPrincipal.find(area=>area.items.some(item=>item.id===this.seccion))?.id;
     const equivalencias:Record<string,string>={
       members:'socios', training:'entrenamiento', operations:'inventario',
-      finance:'ventas', communication:'atencion', menu:'administracion', tools:'administracion'
+      finance:'administracion', communication:'atencion', menu:'administracion', tools:'administracion'
     };
     return this.areasPanelAdmin.find(area=>area.id===equivalencias[grupo||'']);
   }
@@ -4205,13 +4159,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       clases:'Horarios, entrenadores y cupos',
       rutinas:'Asignar ejercicios y entrenamientos',
       productos:'Registrar productos y fotografías',
-      inventario:'Consultar existencias reales',
-      compras:'Ingresar compras y actualizar stock',
       kardex:'Revisar movimientos de almacén',
-      ventas:'Registrar venta y descontar stock',
-      'historial-ventas':'Consultar las ventas registradas',
-      caja:'Abrir, registrar y cerrar caja',
-      gastos:'Registrar egresos de caja',
       comunicacion:'Gestionar avisos y mensajes',
       opiniones:'Revisar comentarios de socios',
       'reportes-admin':'Consultar indicadores y reportes',
@@ -4523,7 +4471,6 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     }
 
     const destinos:Array<{claves:string[],seccion:string}>=[
-      {claves:['historial venta','historial ventas'],seccion:'historial-ventas'},
       {claves:['reporte asistencia','reporte asistencias'],seccion:'reporte-asistencias'},
       {claves:['matricular','matricula','nuevo socio','registrar socio'],seccion:'clientes'},
       {claves:['seguimiento','seguimiento socio','seguimiento socios'],seccion:'clientes'},
@@ -4539,11 +4486,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       {claves:['entrenador','entrenadores'],seccion:'entrenador'},
       {claves:['trainer profile','perfil entrenador'],seccion:'entrenador'},
       {claves:['sports components','componentes deportivos','fitness widgets'],seccion:'ejercicios-gymdash'},
-      {claves:['caja','apertura','cierre'],seccion:'historial-ventas'},
-      {claves:['venta','ventas','punto de venta'],seccion:'historial-ventas'},
-      {claves:['gasto','gastos','egreso','egresos'],seccion:'historial-ventas'},
-      {claves:['compra','compras'],seccion:'productos'},
-      {claves:['proveedor','proveedores'],seccion:'productos'},
+      {claves:['pedido','pedidos','compra de socio','compras de socios'],seccion:'comunicacion'},
       {claves:['kardex','movimiento inventario'],seccion:'kardex'},
       {claves:['categoria','categorias'],seccion:'categorias'},
       {claves:['inventario','stock','existencias'],seccion:'productos'},
@@ -4620,7 +4563,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       return;
     }
 
-    this.error='No encontré esa función. Prueba con socios, reservas, caja, ventas, inventario, reportes o sistema.';
+    this.error='No encontré esa función. Prueba con socios, membresías, productos, notificaciones o configuración.';
   }
 
   navegarMenu(item:{id:string;nombre:string;accion?:'nuevoSocio'}):void{
@@ -4686,10 +4629,8 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       clientes:'GESTIÓN DE SOCIOS',membresias:'MEMBRESÍAS',renovaciones:'RENOVACIONES Y AVISOS',pagos:'PAGOS Y COBROS',
       asistencias:'CONTROL DE ASISTENCIA','reporte-asistencias':'REPORTE DE ASISTENCIA',
       entrenador:'EQUIPO DE ENTRENADORES',clases:'CLASES DEL GIMNASIO',reservas:'RESERVAS',rutinas:'RUTINAS', 'progreso-fisico':'PROGRESO FÍSICO',nutricion:'NUTRICIÓN',
-      planes:'PLANES Y PRECIOS',ventas:'VENTAS', 'historial-ventas':'HISTORIAL DE VENTAS',
-      caja:'CONTROL DE CAJA',gastos:'GASTOS',inventario:'INVENTARIO',productos:'PRODUCTOS',
-      kardex:'MOVIMIENTOS DE STOCK',categorias:'CATEGORÍAS',proveedores:'PROVEEDORES',
-      compras:'COMPRAS',equipos:'EQUIPOS DEL GIMNASIO',eventos:'EVENTOS',galeria:'GALERÍA',
+      planes:'PLANES Y PRECIOS',productos:'PRODUCTOS',
+      kardex:'MOVIMIENTOS DE STOCK',categorias:'CATEGORÍAS',equipos:'EQUIPOS DEL GIMNASIO',eventos:'EVENTOS',galeria:'GALERÍA',
       noticias:'NOTICIAS',salarios:'SALARIOS',ingresos:'INGRESOS',facturas:'FACTURACIÓN',
       soporte:'ATENCIÓN AL CLIENTE',opiniones:'OPINIONES',comunicacion:'COMUNICACIÓN',
       usuarios:'USUARIOS',auditoria:'AUDITORÍA',configuracion:'CONFIGURACIÓN','documentos-socio':'DOCUMENTOS DEL SOCIO','mantenimiento-sistema':'MANTENIMIENTO DEL SISTEMA','reportes-admin':'REPORTES ADMINISTRATIVOS'
@@ -4708,12 +4649,11 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
         : 'Revisión pendiente';
     }
     if(this.seccion==='configuracion')return this.estadoConfiguracionTexto;
-    if(['caja','gastos'].includes(this.seccion))return this.cajaCargando?'Consultando caja':this.cajaError?'Caja sin verificar':this.caja?.caja_abierta?'Caja abierta':'Caja sin apertura activa';
     if(['inventario','productos','kardex'].includes(this.seccion)) {
       const cantidad=this.dashboard?.inventario?.productos_stock_bajo;
       return typeof cantidad==='number' ? cantidad+' alertas de stock' : 'Stock sin verificar';
     }
-    if(['pagos','ventas','ingresos','facturas','salarios','gastos'].includes(this.seccion)) return 'Control financiero';
+    if(['pagos','ingresos','facturas','salarios'].includes(this.seccion)) return 'Control financiero';
     if(['clientes','membresias','ejercicios-gymdash','asistencias','entrenador','clases','reservas','planes'].includes(this.seccion)) return 'Gestión activa';
     return this.estadoOperativoDashboard?.operativo===true?'Sistema verificado'
       :this.estadoOperativoDashboard?.database===true?'MySQL conectado · esquema pendiente':'Estado sin verificar';
@@ -4742,7 +4682,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     return this.seccion==='comunicacion';
   }
   get esSegcionGestionSegundaria(): boolean {
-    return ['entrenador','planes','gastos','reportes','reporte-asistencias','usuarios','auditoria','configuracion','caja','ventas','historial-ventas','inventario','kardex','proveedores','compras','categorias','productos','nutricion','equipos','eventos','galeria','noticias','salarios','ingresos','facturas'].includes(this.seccion);
+    return ['entrenador','planes','reportes','reporte-asistencias','usuarios','auditoria','configuracion','kardex','categorias','productos','nutricion','equipos','eventos','galeria','noticias','salarios','ingresos','facturas'].includes(this.seccion);
   }
 
   get puedeAutoActualizar(): boolean {
@@ -4893,7 +4833,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       socios:'clientes',
       servicios:'clases',
       fitness:'rutinas',
-      operacion:'caja',
+      operacion:'comunicacion',
       inventario:'inventario',
       contenido:'eventos',
       finanzas:'ingresos',
@@ -5064,9 +5004,8 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       asistencias:['asistencia','entrada','salida','control de acceso'],
       reservas:['reservar','agenda','sesion','sesiones'],
       pagos:['cobrar','cobro','mensualidad','pago'],
-      productos:['fotografia producto','foto producto'],
-      inventario:['stock','existencias','almacen'],
-      ventas:['vender','venta','punto de venta'],
+      productos:['fotografia producto','foto producto','stock','existencias','almacen'],
+
       'reportes-admin':['reporte','reportes','estadistica','graficos'],
       configuracion:['ajustes','sistema'],
       membresias:['membresia','membresias','planes contratados'],
@@ -7770,17 +7709,6 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   ventaGuardando = false;
   compraGuardando = false;
   asistenciaGuardando = false;
-  moduloPendienteTrasCaja: 'membresias' | 'ventas' | null = null;
-  irACajaParaContinuar(modulo: 'membresias' | 'ventas'):void {
-    this.moduloPendienteTrasCaja=modulo;
-    this.cambiarSegcion('caja');
-  }
-  volverAlCobroPendiente():void {
-    const pendiente=this.moduloPendienteTrasCaja;
-    if(!pendiente)return;
-    this.moduloPendienteTrasCaja=null;
-    this.cambiarSegcion(pendiente);
-  }
   revisarMembresiaDesdeReserva():void {
     const socio=Number(this.reservaForm?.id_cliente||0);
     this.cambiarSegcion('membresias');
@@ -8802,20 +8730,14 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   atenderPedidoProducto(s:any):void{
     const idCliente=Number(s?.id_cliente ?? s?.cliente?.id_cliente ?? 0);
     const asunto=String(s?.asunto||'');
-    const mensaje=String(s?.mensaje||'');
     const idProducto=Number((asunto.match(/^Pedido de producto #(\d+)\s*-/i)||[])[1]||0);
-    const cantidad=Math.max(1,Math.min(10,Number((mensaje.match(/Cantidad:\s*(\d+)/i)||[])[1]||1)));
-    if(!idCliente||!idProducto||!Number.isInteger(cantidad)){
-      this.error='El pedido no contiene datos suficientes para preparar una venta.';
+    if(!idCliente || !idProducto){
+      this.error='La solicitud no contiene datos suficientes del socio o producto.';
       return;
     }
-    if(this.ventaItems.length && !confirm('Hay productos pendientes en el carrito. ¿Reemplazarlos con el pedido del socio?'))return;
-    this.ventaItems=[];
-    this.ventaForm={...this.ventaForm,id_cliente:idCliente,id_producto:idProducto,cantidad};
-    this.cambiarSegcion('ventas');
-    this.ok('Pedido #'+Number(s.id_soporte||0)+' preparado. Revisa stock, agrega el producto al carrito y registra el cobro.');
+    this.cambiarSegcion('comunicacion');
+    this.ok('Solicitud de producto recibida. Verifica el pago antes de entregarla al socio.');
   }
-
   atenderSolicitudRutina(s:any):void{
     const idCliente=Number(s?.id_cliente ?? s?.cliente?.id_cliente ?? 0);
     if(!idCliente){
