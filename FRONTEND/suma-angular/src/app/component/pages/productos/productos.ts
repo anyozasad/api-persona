@@ -29,7 +29,6 @@ export class ProductosComponent implements OnInit {
   error = '';
   busqueda = '';
   categoriaGaleria = 'Todas';
-  soloGaleriaStock = false;
   ordenGaleria: 'disponibilidad'|'precio-asc'|'precio-desc'|'nombre' = 'disponibilidad';
   procesandoImagen = false;
   guardando = false;
@@ -284,8 +283,7 @@ export class ProductosComponent implements OnInit {
       const validoBusqueda=!q || [p.nombre_producto,p.codigo_producto,p.descripcion,categoria]
         .some(s=>this.textoFiltroCatalogo(s).includes(q));
       return validoBusqueda &&
-        (this.categoriaGaleria==='Todas' || categoria===this.categoriaGaleria) &&
-        (!this.soloGaleriaStock || (Number(p.stock)>0 && Number(p.precio_venta)>0));
+        (this.categoriaGaleria==='Todas' || categoria===this.categoriaGaleria);
     });
     return filtrados.sort((a,b)=>{
       if(this.ordenGaleria==='precio-asc')return Number(a.precio_venta)-Number(b.precio_venta);
@@ -303,13 +301,6 @@ export class ProductosComponent implements OnInit {
   }
 
   trackProductoGaleria(_index:number,p:Producto):number { return Number(p.id_producto||0); }
-
-  limpiarFiltrosGaleria():void {
-    this.busqueda='';
-    this.categoriaGaleria='Todas';
-    this.soloGaleriaStock=false;
-    this.ordenGaleria='disponibilidad';
-  }
 
   /** Reutilizar los mismos archivos fotográficos que muestra el portal Usuario,
    * sin asignar imágenes ficticias ni modificar imágenes almacenadas en MySQL. */
