@@ -590,7 +590,7 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
                 {{marcandoAvisoId===n.id_notificacion ? 'Guardando…' : 'Marcar leída'}}
               </button>
               <button *ngIf="esAvisoClase(n) && (!n.id_notificacion || n.leida)"
-                type="button" (click)="navegar.emit('clases')">Ver clases →</button>
+                type="button" (click)="navegar.emit('rutinas')">Ver clases →</button>
               <em *ngIf="n.leida && !esAvisoClase(n)">Leída</em>
               <em *ngIf="!n.leida && !n.id_notificacion && !esAvisoClase(n)" class="mg-notice-reminder-label">Recordatorio</em>
             </article>
@@ -1310,6 +1310,8 @@ export class ClienteExperienciaComponent implements OnInit, OnChanges, OnDestroy
   }
   @Input() modulo = 'progreso';
   @Input() gymInfo: any = {};
+  /** Tema solicitado desde el botón Consultar membresía del Inicio. */
+  @Input() consultaInicial: 'membresia' | '' = '';
   @Output() notificacionesCambio = new EventEmitter<number>();
   @Output() navegar = new EventEmitter<string>();
 
@@ -1376,6 +1378,9 @@ export class ClienteExperienciaComponent implements OnInit, OnChanges, OnDestroy
   constructor(private api: GymApiService) {}
 
   ngOnInit(): void {
+    if(this.modulo==='soporte' && this.consultaInicial==='membresia'){
+      this.prepararConsulta('membresia');
+    }
     this.cargarModulo();
     this.iniciarActualizacionAutomatica();
   }
@@ -1389,6 +1394,11 @@ export class ClienteExperienciaComponent implements OnInit, OnChanges, OnDestroy
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['modulo'] && !changes['modulo'].firstChange) {
       this.cargarModulo();
+    }
+    if(this.modulo==='soporte' && this.consultaInicial==='membresia'
+      && ((changes['consultaInicial'] && !changes['consultaInicial'].firstChange)
+        || (changes['modulo'] && !changes['modulo'].firstChange))){
+      this.prepararConsulta('membresia');
     }
   }
 
@@ -2115,8 +2125,20 @@ export class ClienteExperienciaComponent implements OnInit, OnChanges, OnDestroy
   cargarSoporte(): void {
     this.cargando = true;
     this.api.soporteCliente().subscribe({
-      next: r => { this.soporte = r || []; this.cargando = false; },
-      error: e => { this.error = this.mensajeError(e); this.cargando = false; }
+      next: r => {
+        this.soporte = r || [];
+        this.cargando = false;
+        // La consulta se monta después de cargar los datos: dirigir al
+        // formulario visible de la segunda captura, sin enviar nada solo.
+        if(this.modulo==='soporte' && this.consultaInicial==='membresia'){
+          setTimeout(()=>document.querySelector('.support-compose-card')
+            ?.scrollIntoView({behavior:'smooth',block:'start'}),70);
+        }
+      },
+      error: e => {
+        this.error = this.mensajeError(e);
+        this.cargando = false;
+      }
     });
   }
 

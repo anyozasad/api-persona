@@ -672,7 +672,7 @@ import {
                   <div><dt>Días restantes</dt><dd>{{membresiaActual ? diasRestantesMembresia : 0}}</dd></div>
                   <div><dt>Entrenamiento</dt><dd>{{tieneRutinaAsignadaGym ? 'Rutina asignada' : 'Por asignar'}}</dd></div>
                 </dl>
-                <button type="button" (click)="abrirModulo('pagos')">Consultar membresía <span aria-hidden="true">→</span></button>
+                <button type="button" (click)="abrirConsultaMembresiaDesdeInicio()">Consultar membresía <span aria-hidden="true">→</span></button>
               </article>
             </div>
 
@@ -2057,6 +2057,7 @@ import {
           *ngIf="moduloActivo==='progreso' || moduloActivo==='calendario' || moduloActivo==='avisos' || moduloActivo==='soporte'"
           [modulo]="moduloActivo"
           [gymInfo]="gymInfo"
+          [consultaInicial]="consultaInicialSocio"
           (notificacionesCambio)="avisosNoLeidos=$event"
           (navegar)="abrirModulo($event)">
         </app-cliente-experiencia>
@@ -3081,6 +3082,14 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     }
   }
 
+  /** Acceso directo desde Inicio: abre la consulta de membresía ya preparada. */
+  consultaInicialSocio: 'membresia' | '' = '';
+
+  abrirConsultaMembresiaDesdeInicio():void {
+    this.consultaInicialSocio='membresia';
+    this.abrirModulo('soporte');
+  }
+
   abrirModulo(m:string,desdeUrl=false){
     this.mobileMenuAbierto=false;
     m=m==='pedidos' ? 'pagos' : ['clases','reservas'].includes(m) ? 'inicio'
@@ -3091,6 +3100,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
       this.filtroReservasPortal='proximas';
     }
     this.moduloActivo=m;
+    if(m!=='soporte')this.consultaInicialSocio='';
     if(m==='pagos'){
       this.pestanaMembresia='pagos';
       this.cargarHistorialComprasYPedidos();
