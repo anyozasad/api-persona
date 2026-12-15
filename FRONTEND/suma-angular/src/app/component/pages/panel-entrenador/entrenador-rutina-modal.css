@@ -38,3 +38,23 @@
   grid-template-columns:1fr!important;
  }
 }
+
+/* MODAL_RUTINA_SIN_CHECK_Y_CON_CONTEXTO_2026 */
+#mallqui-gymdash-coach#mallqui-gymdash-coach .trainer-routine-modal .trainer-routine-modal-top{
+  align-items:center!important;
+  justify-content:flex-end!important;
+  min-height:33px!important;
+  margin:0 0 2px!important;
+}
+#mallqui-gymdash-coach#mallqui-gymdash-coach .trainer-routine-modal h2#trainer-routine-modal-title{
+  margin:0 0 11px!important;
+}
+#mallqui-gymdash-coach#mallqui-gymdash-coach .trainer-routine-modal .trainer-routine-modal-context{
+  margin:0 0 20px!important;
+  padding:12px 13px!important;
+  background:#f5f7fa!important;
+  border:1px solid #e4e9ef!important;
+  border-left:3px solid #3c4657!important;
+  border-radius:5px!important;
+  line-height:1.45!important;
+}

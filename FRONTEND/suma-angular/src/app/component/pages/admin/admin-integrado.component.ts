@@ -106,7 +106,6 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
             <span class="mg-admin-payment-alert-unread" *ngIf="!pagosNotificadosVistos.has(aviso.id)" aria-label="Nuevo"></span>
           </button>
         </div>
-        <p class="mg-mantis-dropdown-subtitle" *ngIf="alertasRapidasDashboard.length">Revisa tus tareas pendientes del gimnasio.</p>
         <div *ngIf="alertasRapidasDashboard.length" class="mg-vigor-alert-list">
           <button type="button" class="mg-vigor-alert-item" *ngFor="let aviso of alertasRapidasDashboard" (click)="irAAccesoRapido(aviso.id)">
             <span class="mg-mantis-alert-icon" aria-hidden="true">{{aviso.icono}}</span>
