@@ -1233,3 +1233,26 @@
     justify-content:space-between!important;margin-left:0!important;width:100%!important;
   }
 }
+
+
+/* PRODUCTOS: tres tarjetas sin diagnostico de fotos (2026-12-15) */
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen .productos-page .inventario-resumen {
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:15px!important;
+  align-items:stretch!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen .productos-page .inventario-resumen>.resumen-card{
+  min-width:0!important;
+  width:100%!important;
+}
+@media(max-width:750px){
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen .productos-page .inventario-resumen{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+}
+@media(max-width:480px){
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen .productos-page .inventario-resumen{
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+}
