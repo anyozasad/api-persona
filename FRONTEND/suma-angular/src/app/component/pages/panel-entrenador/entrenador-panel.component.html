@@ -858,11 +858,13 @@
 
   <!-- Diálogo propio de Mallqui Gym: nunca más ventanas genéricas de localhost. -->
   <div *ngIf="confirmacion as c" class="trainer-confirm-overlay">
-    <section class="trainer-confirm-dialog" role="dialog" aria-modal="true"
+    <section class="trainer-confirm-dialog" [class.trainer-confirm-dialog-logout]="c.tipo==='salir'" role="dialog" aria-modal="true"
       aria-labelledby="trainer-confirm-title" aria-describedby="trainer-confirm-description"
       (keydown.escape)="cerrarConfirmacion()">
-      <div class="trainer-confirm-icon" [class.destructive]="c.peligro" aria-hidden="true">
-        {{c.peligro ? '!' : '✓'}}
+      <div class="trainer-confirm-icon" [class.destructive]="c.peligro"
+        [class.trainer-confirm-icon-logout]="c.tipo==='salir'" aria-hidden="true">
+        <ng-container *ngIf="c.tipo==='salir'; else trainerOtherConfirmationIcon"><svg class="mallqui-exit-door-svg" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12.5 3.5H19a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1h-6.5"/><path d="M3.5 12h12"/><path d="m10.5 7 5 5-5 5"/></svg></ng-container>
+        <ng-template #trainerOtherConfirmationIcon>{{c.peligro ? '!' : '✓'}}</ng-template>
       </div>
       <div class="trainer-confirm-copy">
         <span>CONFIRMAR ACCIÓN</span>
@@ -874,7 +876,8 @@
           (click)="cerrarConfirmacion()"><svg class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-1"/></svg> Cancelar</button>
         <button type="button" class="trainer-confirm-submit"
           [class.destructive]="c.peligro" (click)="confirmarOperacion()">
-          <svg class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg> {{c.boton}}
+          <svg *ngIf="c.tipo!=='salir'" class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
+          <svg *ngIf="c.tipo==='salir'" class="trainer-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H18a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-8"/><path d="m13 8 4 4-4 4M17 12H4"/></svg> {{c.boton}}
         </button>
       </div>
     </section>

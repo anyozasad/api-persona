@@ -137,7 +137,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
       <section class="mallqui-logout-dialog" role="dialog" aria-modal="true"
                aria-labelledby="mallqui-logout-titulo" aria-describedby="mallqui-logout-descripcion"
                tabindex="-1" (keydown.escape)="!saliendo && (confirmandoSalida=false)">
-        <div class="mallqui-logout-icon" aria-hidden="true">↪</div>
+        <div class="mallqui-logout-icon" aria-hidden="true"><svg class="mallqui-exit-door-svg" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12.5 3.5H19a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1h-6.5"/><path d="M3.5 12h12"/><path d="m10.5 7 5 5-5 5"/></svg></div>
         <span class="mallqui-logout-eyebrow">CUENTA Y SEGURIDAD</span>
         <h2 id="mallqui-logout-titulo">¿Deseas cerrar sesión?</h2>
         <p id="mallqui-logout-descripcion">¿Estás seguro de que deseas salir de tu cuenta?</p>
