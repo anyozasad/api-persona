@@ -260,12 +260,6 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
         </button>
       </div>
 
-      <!-- Las pestañas de ventas ahora viven dentro de cada vista visible. -->
-      <nav id="gd-module-pills" class="gd-module-pills" *ngIf="['productos','compras'].includes(seccion)"
-        aria-label="Secciones de productos" role="navigation">
-        <button type="button" [class.active]="seccion==='productos'" [attr.aria-current]="seccion==='productos'?'page':null" (click)="cambiarSegcion('productos')">Productos</button>
-        <button type="button" [class.active]="seccion==='compras'" [attr.aria-current]="seccion==='compras'?'page':null" (click)="cambiarSegcion('compras')">Compras</button>
-      </nav>
       <section class="mg-focus-taskbar mg-compact-modules mg-role-nav" *ngIf="!['ventas','historial-ventas','caja','gastos','productos','inventario','compras','proveedores'].includes(seccion) && seccion!=='membresias' && areaActualAdmin as area" [attr.aria-label]="'Módulos de '+area.nombre">
         <nav class="mg-focus-task-tabs" [attr.aria-label]="'Elegir tarea en '+area.nombre">
           <button type="button" *ngFor="let tarea of area.opciones"
@@ -1836,7 +1830,6 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
               <button type="button" class="admin-secondary" (click)="cargarStockPanel()" [disabled]="stockConsultando">
                 {{stockConsultando ? 'Consultando…' : '↻ Actualizar existencias'}}
               </button>
-              <button type="button" class="admin-secondary" (click)="cambiarSegcion('compras')">Registrar compra</button>
               <button type="button" class="admin-primary" (click)="cambiarSegcion('kardex')">Registrar ajuste de stock</button>
             </div>
           </div>
@@ -4244,8 +4237,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     {id:'inventario',nombre:'Productos',icono:'▦',principal:'productos',
       ayuda:'Registra productos, consulta el stock y administra compras.',
       opciones:[
-        {id:'productos',nombre:'Productos'},
-        {id:'compras',nombre:'Compras'}
+        {id:'productos',nombre:'Productos'}
       ]},
     {id:'ventas',nombre:'Ventas y caja',icono:'▤',principal:'historial-ventas',
       ayuda:'Consulta las ventas registradas, administra la caja y los gastos.',
@@ -4550,7 +4542,6 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     {id:'operations',titulo:'Productos e inventario',icono:'▦',items:[
       {id:'productos',nombre:'Productos y fotos'},
       {id:'categorias',nombre:'Categorías'},
-      {id:'compras',nombre:'Compras'},
       {id:'kardex',nombre:'Movimientos de stock'},
       {id:'equipos',nombre:'Equipos'}
     ]},
@@ -4588,7 +4579,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   readonly opcionesFrecuentesMenu: Record<string,string[]> = {
     members:['membresias','renovaciones'],
     training:['clases','entrenador'],
-    operations:['inventario','compras'],
+    operations:['productos'],
     finance:['historial-ventas','gastos'],
     communication:['comunicacion'],
     menu:['configuracion'],
@@ -4882,7 +4873,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     // no volver al resumen por defecto.
     // Mantener la ubicación después de F5 sin usar rutas ocultas ni guardar datos privados.
     const moduloEnUrl=this.route?.snapshot?.queryParamMap?.get('modulo');
-    if (['auditoria','pagos','pagos-admin','pagos-legacy','renovaciones','clases','usuarios','soporte','opiniones','inventario','ventas','caja'].includes(String(moduloEnUrl || '')) && this.route?.snapshot?.routeConfig?.path === 'admin') {
+    if (['auditoria','pagos','pagos-admin','pagos-legacy','renovaciones','clases','usuarios','soporte','opiniones','inventario','ventas','caja','compras','proveedores'].includes(String(moduloEnUrl || '')) && this.route?.snapshot?.routeConfig?.path === 'admin') {
       void this.router.navigate([], {relativeTo:this.route, queryParams:{modulo:this.normalizarSegcion(String(moduloEnUrl))}, queryParamsHandling:'merge', replaceUrl:true});
     }
     if (moduloEnUrl === 'seguimiento' && this.route?.snapshot?.routeConfig?.path === 'admin') {
@@ -5020,8 +5011,8 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       {claves:['caja','apertura','cierre'],seccion:'gastos'},
       {claves:['venta','ventas','punto de venta'],seccion:'historial-ventas'},
       {claves:['gasto','gastos','egreso','egresos'],seccion:'gastos'},
-      {claves:['compra','compras'],seccion:'compras'},
-      {claves:['proveedor','proveedores'],seccion:'compras'},
+      {claves:['compra','compras'],seccion:'productos'},
+      {claves:['proveedor','proveedores'],seccion:'productos'},
       {claves:['kardex','movimiento inventario'],seccion:'kardex'},
       {claves:['categoria','categorias'],seccion:'categorias'},
       {claves:['inventario','stock','existencias'],seccion:'productos'},
@@ -5233,10 +5224,11 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   }
 
   private normalizarSegcion(id:string):string{
+    if(id==='compras') return 'productos';
     if(id==='caja') return 'gastos';
     if(id==='ventas') return 'historial-ventas';
     if(id==='inventario') return 'productos';
-    if(id==='proveedores') return 'compras';
+    if(id==='proveedores') return 'productos';
     if(id==='catalogo') return 'dashboard';
     if(id==='auditoria') return 'configuracion';
     if(id==='pagos' || id==='pagos-admin' || id==='pagos-legacy') return 'membresias';
@@ -5334,8 +5326,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       case 'operacion':
         return [
           {id:'historial-ventas',nombre:'Historial de ventas'},
-          {id:'gastos',nombre:'Gastos'},
-          {id:'compras',nombre:'Compras'}
+          {id:'gastos',nombre:'Gastos'}
         ];
       case 'inventario':
         return [
