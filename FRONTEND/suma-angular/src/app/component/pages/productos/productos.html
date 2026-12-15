@@ -112,7 +112,7 @@
 
       <div class="form-section-title span-2">
         <span>2</span>
-        <div><b>Precio y estado</b><small>Información visible para los socios.</small></div>
+        <div><b>Precio y configuración</b><small>Configura el precio, la alerta de existencias y el estado.</small></div>
       </div>
 
       <label>
@@ -121,6 +121,13 @@
       </label>
 
       <label>
+        <span class="field-label">Stock mínimo</span>
+        <input type="number" min="0" step="1" name="stock_minimo"
+          [(ngModel)]="producto.stock_minimo" aria-label="Stock mínimo">
+        <small class="field-help">Se mostrará una alerta al llegar a este nivel.</small>
+      </label>
+
+      <label class="span-2">
         <span class="field-label">Estado</span>
         <select name="estado" [(ngModel)]="producto.estado">
           <option value="Activo">Activo</option>
