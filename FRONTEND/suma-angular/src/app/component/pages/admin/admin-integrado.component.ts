@@ -259,7 +259,24 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
           {{reparandoMysql ? 'Respaldando y reparando...' : 'Respaldar y reparar base de datos'}}
         </button>
       </div>
-      <section class="mg-focus-taskbar mg-compact-modules mg-role-nav" *ngIf="seccion!=='membresias' && areaActualAdmin as area" [attr.aria-label]="'Módulos de '+area.nombre">
+
+      <!-- Barra independiente para Ventas y Productos. Evita el conflicto con
+           estilos antiguos de mg-focus-taskbar, que podía ocultar la navegación. -->
+      <nav id="gd-module-pills" class="gd-module-pills" *ngIf="['ventas','historial-ventas','caja','gastos'].includes(seccion)"
+        aria-label="Secciones de ventas" role="navigation">
+        <button type="button" [class.active]="seccion==='ventas'" [attr.aria-current]="seccion==='ventas'?'page':null" (click)="cambiarSegcion('ventas')">Vender</button>
+        <button type="button" [class.active]="seccion==='historial-ventas'" [attr.aria-current]="seccion==='historial-ventas'?'page':null" (click)="cambiarSegcion('historial-ventas')">Historial</button>
+        <button type="button" [class.active]="seccion==='caja'" [attr.aria-current]="seccion==='caja'?'page':null" (click)="cambiarSegcion('caja')">Caja</button>
+        <button type="button" [class.active]="seccion==='gastos'" [attr.aria-current]="seccion==='gastos'?'page':null" (click)="cambiarSegcion('gastos')">Gastos</button>
+      </nav>
+      <nav id="gd-module-pills" class="gd-module-pills" *ngIf="['productos','inventario','compras','proveedores'].includes(seccion)"
+        aria-label="Secciones de productos" role="navigation">
+        <button type="button" [class.active]="seccion==='productos'" [attr.aria-current]="seccion==='productos'?'page':null" (click)="cambiarSegcion('productos')">Productos</button>
+        <button type="button" [class.active]="seccion==='inventario'" [attr.aria-current]="seccion==='inventario'?'page':null" (click)="cambiarSegcion('inventario')">Stock</button>
+        <button type="button" [class.active]="seccion==='compras'" [attr.aria-current]="seccion==='compras'?'page':null" (click)="cambiarSegcion('compras')">Compras</button>
+        <button type="button" [class.active]="seccion==='proveedores'" [attr.aria-current]="seccion==='proveedores'?'page':null" (click)="cambiarSegcion('proveedores')">Proveedores</button>
+      </nav>
+      <section class="mg-focus-taskbar mg-compact-modules mg-role-nav" *ngIf="!['ventas','historial-ventas','caja','gastos','productos','inventario','compras','proveedores'].includes(seccion) && seccion!=='membresias' && areaActualAdmin as area" [attr.aria-label]="'Módulos de '+area.nombre">
         <nav class="mg-focus-task-tabs" [attr.aria-label]="'Elegir tarea en '+area.nombre">
           <button type="button" *ngFor="let tarea of area.opciones"
             [class.active]="seccion===tarea.id"
