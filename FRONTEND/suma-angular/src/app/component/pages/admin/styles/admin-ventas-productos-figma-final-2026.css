@@ -1153,3 +1153,83 @@
   #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen
   .productos-page .gd-admin-shop-product{transition:none!important;}
 }
+
+
+/* PRODUCTOS 2026-12-15: barra ovalada y cabecera limpia */
+/* Restaurar las cuatro pestañas tipo cápsula de la referencia.
+   Mantener el área seleccionada clara, sin transformar ni mover sus botones. */
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen
+>main.mg-current-content .mg-current-workspace
+>nav#gd-module-pills.gd-module-pills{
+  border-radius:999px!important;
+  background:#e9ebef!important;
+  border:0!important;
+  padding:3px!important;gap:0!important;
+  box-shadow:0 2px 9px rgba(20,27,39,.045)!important;
+  overflow:hidden!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen
+>main.mg-current-content .mg-current-workspace
+>nav#gd-module-pills.gd-module-pills>button{
+  border-radius:999px!important;
+  border:0!important;
+  box-shadow:none!important;
+  transition:background-color .18s ease,color .18s ease!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen
+>main.mg-current-content .mg-current-workspace
+>nav#gd-module-pills.gd-module-pills>button.active{
+  border-radius:999px!important;
+  background:#fff!important;
+  color:#1d2734!important;-webkit-text-fill-color:#1d2734!important;
+  box-shadow:0 1px 4px rgba(22,30,43,.055)!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen
+.productos-page .gd-shop-header-actions{
+  display:flex!important;align-items:center!important;justify-content:flex-end!important;
+  flex-wrap:wrap!important;gap:11px!important;
+  min-width:0!important;margin-left:auto!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen
+.productos-page .gd-shop-header-actions .productos-nuevo-boton{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-height:40px!important;
+  margin:0!important;padding:0 17px!important;
+  border-radius:999px!important;
+  background:#171d28!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+  border:0!important;box-shadow:none!important;
+  font:700 12px/1.2 Inter,'Segoe UI',Arial,sans-serif!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen
+.productos-page .gd-shop-header-actions .productos-nuevo-boton:hover{
+  background:#303947!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen
+.productos-page .gd-shop-header-actions .gd-admin-shop-count{
+  display:inline-flex!important;align-items:center!important;
+  min-height:40px!important;margin:0!important;padding:0 13px!important;
+  border-radius:999px!important;background:#f0f2f5!important;
+}
+@media (max-width:860px){
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen
+  >main.mg-current-content .mg-current-workspace
+  >nav#gd-module-pills.gd-module-pills{
+    border-radius:26px!important;
+    padding:4px!important;gap:4px!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen
+  >main.mg-current-content .mg-current-workspace
+  >nav#gd-module-pills.gd-module-pills>button{
+    border-radius:999px!important;
+  }
+}
+@media(max-width:560px){
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen
+  .productos-page .gd-admin-shop-head{
+    flex-direction:column!important;align-items:stretch!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen
+  .productos-page .gd-shop-header-actions{
+    justify-content:space-between!important;margin-left:0!important;width:100%!important;
+  }
+}
