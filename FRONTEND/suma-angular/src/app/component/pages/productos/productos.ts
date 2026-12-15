@@ -23,6 +23,8 @@ export class ProductosComponent implements OnInit {
   categorias: Categoria[] = [];
   editando = false;
   formularioVisible = false;
+  fotoNuevaFormulario = false;
+  fotoFormularioQuitada = false;
   cargando = false;
   sincronizando = false;
   mensaje = '';
@@ -170,6 +172,8 @@ export class ProductosComponent implements OnInit {
     this.imagenSolicitud++;
     this.procesandoImagen = false;
     this.producto = { ...p };
+    this.fotoNuevaFormulario = false;
+    this.fotoFormularioQuitada = false;
     this.editando = true;
     this.formularioVisible = true;
     this.llevarAlFormulario();
@@ -330,6 +334,24 @@ export class ProductosComponent implements OnInit {
     const estudio=conocidos[nombre];
     if(estudio)return '/assets/mallqui/productos-ia/'+estudio+'-studio-v2.png';
     return this.fotoVisible(p.foto) ? String(p.foto) : '/assets/mallqui/producto-sin-imagen.svg';
+  }
+
+  /** Muestra en Editar la fotografía real que YA aparece en el catálogo.
+   * No cambia el campo foto de MySQL salvo que el administrador suba otra imagen. */
+  get fotoFormularioVista():string {
+    if(this.fotoFormularioQuitada)return '';
+    if(this.fotoNuevaFormulario && this.fotoVisible(this.producto.foto))
+      return String(this.producto.foto);
+    if(this.editando){
+      const imagenCatalogo=this.fotoGaleriaUsuario(this.producto);
+      if(imagenCatalogo!=='/assets/mallqui/producto-sin-imagen.svg')
+        return imagenCatalogo;
+    }
+    return this.fotoVisible(this.producto.foto) ? String(this.producto.foto) : '';
+  }
+
+  fotoFormularioError(e:Event):void {
+    this.fotoGaleriaError(e,this.producto);
   }
 
   fotoGaleriaError(e:Event,p:Producto):void{
@@ -563,6 +585,8 @@ export class ProductosComponent implements OnInit {
             this.producto.foto = null;
           } else {
             this.producto.foto = fotoValida;
+            this.fotoNuevaFormulario = true;
+            this.fotoFormularioQuitada = false;
           }
         } catch {
           this.error = 'No se pudo procesar la imagen seleccionada.';
@@ -596,6 +620,8 @@ export class ProductosComponent implements OnInit {
     this.imagenSolicitud++;
     this.procesandoImagen = false;
     this.producto.foto = null;
+    this.fotoNuevaFormulario = false;
+    this.fotoFormularioQuitada = true;
   }
 
   cerrarSesion(): void {
@@ -608,6 +634,8 @@ export class ProductosComponent implements OnInit {
   limpiarFormulario(): void {
     this.imagenSolicitud++;
     this.procesandoImagen = false;
+    this.fotoNuevaFormulario = false;
+    this.fotoFormularioQuitada = false;
     const cat = this.categorias[0]?.id_categoria ?? 0;
     this.producto = this.productoVacio();
     this.producto.id_categoria = cat;
