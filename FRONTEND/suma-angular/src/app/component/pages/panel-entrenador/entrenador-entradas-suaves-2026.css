@@ -68,39 +68,102 @@
   }
 }
 
-/* Cuenta del entrenador: el desplegable debe ocupar espacio en la cabecera.
-   Antes salía fuera de la barra fija de 74px y tapaba Crear rutina,
-   Crear horario y los indicadores de Resumen. No tocar el contenido. */
+/* CUENTA_ENTRENADOR_SIN_ESPACIO_BLANCO_2026
+   El menú se integra horizontalmente a la izquierda del perfil en escritorio,
+   sin superponer tarjetas ni reservar un bloque alto. En móvil pasa a una
+   segunda fila dentro de la cabecera, sin cubrir el contenido. */
 #mallqui-gymdash-coach#mallqui-gymdash-coach#mallqui-gymdash-coach
 .trainer-content > .trainer-topbar:has(.gd-coach-account-menu) {
-  height:auto!important;
-  min-height:180px!important;
-  align-items:flex-start!important;
-  padding-top:16px!important;
-  padding-bottom:122px!important;
+  height:74px!important;
+  min-height:74px!important;
+  max-height:none!important;
+  padding-top:0!important;
+  padding-bottom:0!important;
+  align-items:center!important;
   overflow:visible!important;
   box-sizing:border-box!important;
 }
 #mallqui-gymdash-coach#mallqui-gymdash-coach#mallqui-gymdash-coach
-.trainer-content > .trainer-topbar:has(.gd-coach-account-menu)
-.trainer-toolbar {
+.trainer-content > .trainer-topbar .trainer-toolbar {
   position:relative!important;
   z-index:2!important;
 }
 #mallqui-gymdash-coach#mallqui-gymdash-coach#mallqui-gymdash-coach
-.trainer-content > .trainer-topbar .gd-coach-account-menu {
-  top:calc(100% + 8px)!important;
-  right:0!important;
+.trainer-content > .trainer-topbar .trainer-toolbar > .gd-coach-account-menu {
+  position:static!important;
+  inset:auto!important;
+  top:auto!important;
+  right:auto!important;
+  bottom:auto!important;
+  left:auto!important;
+  order:-1!important;
+  flex:0 0 auto!important;
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:3px!important;
+  width:auto!important;
+  min-width:0!important;
+  max-width:none!important;
+  height:auto!important;
+  margin:0 9px 0 0!important;
+  padding:5px!important;
+  transform:none!important;
+  box-sizing:border-box!important;
+  border:1px solid #e4e8ef!important;
+  border-radius:7px!important;
+  background:#fff!important;
+  box-shadow:0 3px 12px rgba(13,23,40,.09)!important;
 }
-@media (max-width:700px) {
+#mallqui-gymdash-coach#mallqui-gymdash-coach#mallqui-gymdash-coach
+.trainer-content > .trainer-topbar .trainer-toolbar > .gd-coach-account-menu > button {
+  flex:0 0 auto!important;
+  width:auto!important;
+  min-width:0!important;
+  min-height:34px!important;
+  height:auto!important;
+  padding:7px 10px!important;
+  text-align:center!important;
+  white-space:nowrap!important;
+}
+@media (max-width:900px) {
   #mallqui-gymdash-coach#mallqui-gymdash-coach#mallqui-gymdash-coach
   .trainer-content > .trainer-topbar:has(.gd-coach-account-menu) {
     height:auto!important;
-    min-height:0!important;
-    padding-bottom:130px!important;
+    min-height:74px!important;
+    padding-top:9px!important;
+    padding-bottom:10px!important;
+    align-items:center!important;
   }
   #mallqui-gymdash-coach#mallqui-gymdash-coach#mallqui-gymdash-coach
-  .trainer-content > .trainer-topbar .gd-coach-account-menu {
-    max-width:min(86vw,260px)!important;
+  .trainer-content > .trainer-topbar:has(.gd-coach-account-menu) .trainer-toolbar {
+    flex-wrap:wrap!important;
+    justify-content:flex-end!important;
+    gap:7px!important;
+    max-width:100%!important;
+  }
+  #mallqui-gymdash-coach#mallqui-gymdash-coach#mallqui-gymdash-coach
+  .trainer-content > .trainer-topbar .trainer-toolbar > .gd-coach-account-menu {
+    order:10!important;
+    flex:1 0 100%!important;
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    width:100%!important;
+    max-width:100%!important;
+    margin:5px 0 0!important;
+    padding:5px!important;
+    box-sizing:border-box!important;
+  }
+  #mallqui-gymdash-coach#mallqui-gymdash-coach#mallqui-gymdash-coach
+  .trainer-content > .trainer-topbar .trainer-toolbar > .gd-coach-account-menu > button {
+    width:100%!important;
+    white-space:normal!important;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  #mallqui-gymdash-coach#mallqui-gymdash-coach#mallqui-gymdash-coach
+  .trainer-content > .trainer-topbar:has(.gd-coach-account-menu) {
+    animation:none!important;
   }
 }
