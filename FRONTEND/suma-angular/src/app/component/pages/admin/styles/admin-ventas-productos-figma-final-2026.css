@@ -4,72 +4,99 @@
 #mallqui-gymdash-reference.gd-products-screen .mg-role-task-guide {
   display:none!important;
 }
-/* Barra segmentada de referencia Figma: fondo gris suave y selección blanca. */
-#mallqui-gymdash-reference.gd-sales-screen .mg-focus-taskbar,
-#mallqui-gymdash-reference.gd-products-screen .mg-focus-taskbar {
+/* La referencia Figma muestra una barra baja de 4 segmentos IGUALES, sin
+   borde doble. Estas reglas se usan tanto en Productos como en Ventas y
+   se mantienen al navegar entre sus cuatro submódulos. */
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen .mg-focus-taskbar,
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-sales-screen .mg-focus-taskbar {
   display:block!important;
   width:100%!important;max-width:100%!important;min-width:0!important;
-  margin:0 0 19px!important;padding:6px!important;
-  border:0!important;border-radius:999px!important;
+  height:auto!important;min-height:0!important;
+  margin:0 0 20px!important;
+  padding:3px!important;
+  box-sizing:border-box!important;
   background:#e9ebef!important;background-image:none!important;
-  box-shadow:none!important;box-sizing:border-box!important;
+  border:0!important;border-radius:999px!important;
+  box-shadow:none!important;outline:none!important;
   overflow:visible!important;
 }
-#mallqui-gymdash-reference.gd-sales-screen .mg-focus-task-tabs,
-#mallqui-gymdash-reference.gd-products-screen .mg-focus-task-tabs {
-  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
-  width:100%!important;max-width:100%!important;min-width:0!important;
-  margin:0!important;padding:0!important;gap:4px!important;
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen .mg-focus-task-tabs,
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-sales-screen .mg-focus-task-tabs {
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  grid-template-rows:36px!important;grid-auto-rows:36px!important;
+  align-items:stretch!important;justify-content:stretch!important;
+  width:100%!important;height:36px!important;min-height:36px!important;
+  max-width:100%!important;min-width:0!important;
+  padding:0!important;margin:0!important;gap:0!important;
   background:transparent!important;background-image:none!important;
-  box-shadow:none!important;border:0!important;border-radius:999px!important;
+  border:0!important;border-radius:999px!important;box-shadow:none!important;
+  overflow:visible!important;
 }
-#mallqui-gymdash-reference.gd-sales-screen .mg-focus-task-tabs>button,
-#mallqui-gymdash-reference.gd-products-screen .mg-focus-task-tabs>button {
-  appearance:none!important;-webkit-appearance:none!important;
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen .mg-focus-task-tabs>button,
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-sales-screen .mg-focus-task-tabs>button {
+  -webkit-appearance:none!important;appearance:none!important;
   display:flex!important;align-items:center!important;justify-content:center!important;
-  min-width:0!important;width:100%!important;min-height:42px!important;height:auto!important;
-  margin:0!important;padding:11px 12px!important;gap:0!important;
+  position:relative!important;flex:0 0 auto!important;
+  width:100%!important;max-width:100%!important;min-width:0!important;
+  height:36px!important;min-height:36px!important;max-height:36px!important;
+  margin:0!important;padding:0 9px!important;gap:0!important;
+  box-sizing:border-box!important;
   border:0!important;border-radius:999px!important;
+  outline:0!important;outline-offset:0!important;
+  box-shadow:none!important;filter:none!important;
   background:transparent!important;background-image:none!important;
-  box-shadow:none!important;outline-offset:2px!important;
-  color:#20252e!important;-webkit-text-fill-color:#20252e!important;
-  font:550 13px/1.4 Inter,'Segoe UI',Arial,sans-serif!important;
-  text-align:center!important;letter-spacing:0!important;
-  transition:background-color .2s ease,box-shadow .2s ease,color .2s ease!important;
+  color:#2e3340!important;-webkit-text-fill-color:#2e3340!important;
+  font:500 13px/1.2 Inter,'Segoe UI',Arial,sans-serif!important;
+  text-align:center!important;text-shadow:none!important;
+  letter-spacing:0!important;
+  transition:background-color .18s ease,color .18s ease!important;
+  -webkit-tap-highlight-color:transparent;
 }
-#mallqui-gymdash-reference.gd-sales-screen .mg-focus-task-tabs>button.active,
-#mallqui-gymdash-reference.gd-products-screen .mg-focus-task-tabs>button.active {
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen .mg-focus-task-tabs>button.active,
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-sales-screen .mg-focus-task-tabs>button.active {
   background:#fff!important;background-image:none!important;
-  border:0!important;border-radius:999px!important;
-  box-shadow:0 2px 8px rgba(22,30,43,.09)!important;
+  border:0!important;border-radius:999px!important;outline:0!important;
+  box-shadow:0 1px 3px rgba(22,30,43,.055)!important;
   color:#111827!important;-webkit-text-fill-color:#111827!important;
   font-weight:650!important;
 }
-#mallqui-gymdash-reference.gd-sales-screen .mg-focus-task-tabs>button:hover:not(.active),
-#mallqui-gymdash-reference.gd-products-screen .mg-focus-task-tabs>button:hover:not(.active) {
-  background:#dee2e8!important;color:#141a25!important;
-  -webkit-text-fill-color:#141a25!important;
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen .mg-focus-task-tabs>button:is(:hover,:focus):not(.active),
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-sales-screen .mg-focus-task-tabs>button:is(:hover,:focus):not(.active){
+  background:#e1e4e9!important;color:#1c2330!important;
+  -webkit-text-fill-color:#1c2330!important;
 }
-#mallqui-gymdash-reference.gd-sales-screen .mg-focus-task-tabs>button:focus-visible,
-#mallqui-gymdash-reference.gd-products-screen .mg-focus-task-tabs>button:focus-visible {
-  outline:2px solid #66758a!important;outline-offset:2px!important;
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen .mg-focus-task-tabs>button:focus:not(:focus-visible),
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-sales-screen .mg-focus-task-tabs>button:focus:not(:focus-visible) {
+  outline:0!important;box-shadow:none!important;
 }
-#mallqui-gymdash-reference.gd-sales-screen .mg-focus-task-tabs>button.active::after,
-#mallqui-gymdash-reference.gd-products-screen .mg-focus-task-tabs>button.active::after {
-  display:none!important;content:none!important;
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen .mg-focus-task-tabs>button.active:focus:not(:focus-visible),
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-sales-screen .mg-focus-task-tabs>button.active:focus:not(:focus-visible) {
+  box-shadow:0 1px 3px rgba(22,30,43,.055)!important;
 }
-/* La barra segmentada del Figma es solo texto, sin símbolos decorativos. */
-#mallqui-gymdash-reference.gd-sales-screen .mg-focus-task-tabs .gd-task-icon,
-#mallqui-gymdash-reference.gd-products-screen .mg-focus-task-tabs .gd-task-icon {
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen .mg-focus-task-tabs>button:focus-visible,
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-sales-screen .mg-focus-task-tabs>button:focus-visible {
+  outline:0!important;
+  box-shadow:inset 0 0 0 1px #98a3b4!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen .mg-focus-task-tabs>button::before,
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-sales-screen .mg-focus-task-tabs>button::before,
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen .mg-focus-task-tabs>button::after,
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-sales-screen .mg-focus-task-tabs>button::after {
+  display:none!important;content:none!important;border:0!important;box-shadow:none!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen .mg-focus-task-tabs .gd-task-icon,
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-sales-screen .mg-focus-task-tabs .gd-task-icon {
   display:none!important;
 }
-#mallqui-gymdash-reference.gd-sales-screen .mg-focus-task-tabs .gd-task-label,
-#mallqui-gymdash-reference.gd-products-screen .mg-focus-task-tabs .gd-task-label {
-  display:block!important;max-width:100%!important;min-width:0!important;
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen .mg-focus-task-tabs .gd-task-label,
+#mallqui-gymdash-reference#mallqui-gymdash-reference.gd-sales-screen .mg-focus-task-tabs .gd-task-label {
+  display:block!important;min-width:0!important;max-width:100%!important;
+  margin:0!important;padding:0!important;
   color:inherit!important;-webkit-text-fill-color:inherit!important;
-  white-space:normal!important;overflow-wrap:normal!important;
-  word-break:keep-all!important;hyphens:none!important;
-  line-height:1.4!important;
+  white-space:nowrap!important;word-break:normal!important;
+  overflow:hidden!important;text-overflow:ellipsis!important;hyphens:none!important;
+  text-align:center!important;line-height:1.2!important;
 }
 /* El área marcada en rojo tenía cuatro controles apretados: dejar
    únicamente campana funcional y acceso a la cuenta; salir está dentro del perfil. */
@@ -109,29 +136,49 @@
 #mallqui-gymdash-reference.gd-products-screen >header.mg-current-topbar{
   min-width:0!important;
 }
-@media(max-width:620px){
-  #mallqui-gymdash-reference.gd-sales-screen .mg-focus-taskbar,
-  #mallqui-gymdash-reference.gd-products-screen .mg-focus-taskbar{
-    border-radius:23px!important;padding:6px!important;
+
+@media (max-width:760px){
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen .mg-focus-taskbar,
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-sales-screen .mg-focus-taskbar {
+    border-radius:24px!important;padding:4px!important;
   }
-  #mallqui-gymdash-reference.gd-sales-screen .mg-focus-task-tabs,
-  #mallqui-gymdash-reference.gd-products-screen .mg-focus-task-tabs{
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen .mg-focus-task-tabs,
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-sales-screen .mg-focus-task-tabs {
     grid-template-columns:repeat(2,minmax(0,1fr))!important;
-    gap:5px!important;
+    grid-template-rows:repeat(2,44px)!important;
+    grid-auto-rows:44px!important;
+    height:auto!important;min-height:92px!important;
+    gap:4px!important;
   }
-  #mallqui-gymdash-reference.gd-sales-screen .mg-focus-task-tabs>button,
-  #mallqui-gymdash-reference.gd-products-screen .mg-focus-task-tabs>button{
-    min-height:43px!important;padding:10px 8px!important;
-    font-size:12.5px!important;border-radius:999px!important;
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen .mg-focus-task-tabs>button,
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-sales-screen .mg-focus-task-tabs>button {
+    height:44px!important;min-height:44px!important;max-height:44px!important;
+    border-radius:999px!important;font-size:12.5px!important;
   }
 }
-@media(max-width:460px){
-  #mallqui-gymdash-reference.gd-sales-screen .mg-focus-task-tabs,
-  #mallqui-gymdash-reference.gd-products-screen .mg-focus-task-tabs{
-    gap:6px!important;
+@media (prefers-reduced-motion:reduce){
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-products-screen .mg-focus-task-tabs>button,
+  #mallqui-gymdash-reference#mallqui-gymdash-reference.gd-sales-screen .mg-focus-task-tabs>button {
+    transition:none!important;
   }
-  #mallqui-gymdash-reference.gd-sales-screen >header.mg-current-topbar .mg-mantis-top-actions,
-  #mallqui-gymdash-reference.gd-products-screen >header.mg-current-topbar .mg-mantis-top-actions{
-    gap:6px!important;
-  }
+}
+/* Corrección de contraste en el catálogo fotográfico: el CSS general del
+   Dashboard heredaba texto oscuro sobre la tarjeta gris de Productos. */
+#mallqui-gymdash-reference.gd-products-screen .productos-page .gd-admin-shop,
+#mallqui-gymdash-reference.gd-products-screen .productos-page .gd-admin-shop-head h3,
+#mallqui-gymdash-reference.gd-products-screen .productos-page .gd-admin-shop-count{
+  color:#f4f6fa!important;-webkit-text-fill-color:#f4f6fa!important;
+}
+#mallqui-gymdash-reference.gd-products-screen .productos-page .gd-admin-shop-head p,
+#mallqui-gymdash-reference.gd-products-screen .productos-page .gd-admin-shop-controls>label,
+#mallqui-gymdash-reference.gd-products-screen .productos-page .gd-shop-search>span,
+#mallqui-gymdash-reference.gd-products-screen .productos-page .gd-shop-order>span,
+#mallqui-gymdash-reference.gd-products-screen .productos-page .gd-shop-only-stock>span {
+  color:#c5cedb!important;-webkit-text-fill-color:#c5cedb!important;
+}
+#mallqui-gymdash-reference.gd-products-screen .productos-page .gd-shop-categories>button:not(.active){
+  color:#e0e6ee!important;-webkit-text-fill-color:#e0e6ee!important;
+}
+#mallqui-gymdash-reference.gd-products-screen .productos-page .gd-shop-categories>button.active{
+  color:#1b2430!important;-webkit-text-fill-color:#1b2430!important;
 }
