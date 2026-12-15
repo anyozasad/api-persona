@@ -183,3 +183,50 @@
     transition:none!important;
   }
 }
+
+/* ANIMACIONES_BOTONES_ACCION_TRES_PANTALLAS_20261215 */
+@keyframes mgBotonAccionAparece2026{
+  from{opacity:.6;transform:translate3d(0,9px,0)}
+  to{opacity:1;transform:translate3d(0,0,0)}
+}
+
+/* Usuario: botones principales en Inicio, reservas, planes y productos.
+   El diseño y las imágenes permanecen sin cambios. */
+#mallqui-mobile-member#mallqui-mobile-member
+ .member-main button:not(:disabled):not([aria-label*="Cerrar"]){
+  transition:translate .23s cubic-bezier(.2,.75,.28,1),scale .16s ease,
+    box-shadow .23s ease,background-color .2s ease,border-color .2s ease,
+    color .2s ease!important;
+}
+#mallqui-mobile-member#mallqui-mobile-member
+ .member-main :is(.mg-booking-submit,.mallqui-order-confirm,
+     .member-primary,.mg-primary,.mg-home-shortcuts-grid>button,
+     .mallqui-apex-actions>button,.member-shop-buy,
+     .mg-calendar-retry,.member-sync-retry) {
+  animation:mgBotonAccionAparece2026 .4s cubic-bezier(.2,.75,.28,1) both!important;
+}
+@media(hover:hover) and (pointer:fine){
+  #mallqui-mobile-member#mallqui-mobile-member
+  .member-main button:not(:disabled):not([aria-label*="Cerrar"]):hover{
+    translate:0 -2px!important;
+  }
+  #mallqui-mobile-member#mallqui-mobile-member
+  .member-main :is(.mg-booking-submit,.mallqui-order-confirm,
+      .member-primary,.mg-primary,.mg-home-shortcuts-grid>button,
+      .mallqui-apex-actions>button,.member-shop-buy):not(:disabled):hover{
+    box-shadow:0 9px 20px rgba(13,21,35,.16)!important;
+    filter:brightness(1.045)!important;
+  }
+}
+#mallqui-mobile-member#mallqui-mobile-member
+ .member-main button:not(:disabled):not([aria-label*="Cerrar"]):active{
+  translate:0 0!important;scale:.977!important;filter:brightness(.97)!important;
+  transition-duration:.095s!important;
+}
+@media(prefers-reduced-motion:reduce){
+  #mallqui-mobile-member#mallqui-mobile-member
+  .member-main button{
+    animation:none!important;transition:none!important;
+    translate:none!important;scale:none!important;filter:none!important;
+  }
+}

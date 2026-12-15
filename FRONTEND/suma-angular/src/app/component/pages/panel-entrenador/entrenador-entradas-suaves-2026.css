@@ -507,3 +507,56 @@
     transition:none!important;
   }
 }
+
+/* ANIMACIONES_BOTONES_ACCION_TRES_PANTALLAS_20261215 */
+@keyframes mgBotonAccionAparece2026{
+  from{opacity:.6;transform:translate3d(0,9px,0)}
+  to{opacity:1;transform:translate3d(0,0,0)}
+}
+
+/* Botones funcionales del Entrenador, en particular Crear horario y Crear rutina.
+   No modificar posición, tamaño, color ni animar filas de tabla. */
+#mallqui-gymdash-coach#mallqui-gymdash-coach .trainer-content
+ :is(.mg-coach-schedule,.trainer-section,.trainer-overview,.trainer-one-task-guide)
+ button:not(:disabled):not(.trainer-routine-status-toggle){
+  transition:translate .23s cubic-bezier(.2,.75,.28,1),scale .16s ease,
+    box-shadow .23s ease,background-color .2s ease,border-color .2s ease,
+    color .2s ease!important;
+}
+#mallqui-gymdash-coach#mallqui-gymdash-coach .trainer-content
+ :is(.mg-coach-schedule-create,.trainer-new-routine,
+     .trainer-primary,.mg-coach-horario-save,
+     .trainer-routine-add,.trainer-action-view) {
+  animation:mgBotonAccionAparece2026 .4s cubic-bezier(.2,.75,.28,1) both!important;
+}
+@media(hover:hover) and (pointer:fine){
+  #mallqui-gymdash-coach#mallqui-gymdash-coach .trainer-content
+  :is(.mg-coach-schedule,.trainer-section,.trainer-overview,.trainer-one-task-guide)
+  button:not(:disabled):not(.trainer-routine-status-toggle):hover{
+    translate:0 -2px!important;
+  }
+  #mallqui-gymdash-coach#mallqui-gymdash-coach .trainer-content
+  :is(.mg-coach-schedule-create,.trainer-new-routine,.trainer-primary,
+      .mg-coach-horario-save):not(:disabled):hover{
+    box-shadow:0 9px 20px rgba(17,27,43,.17)!important;
+    filter:brightness(1.055)!important;
+  }
+}
+#mallqui-gymdash-coach#mallqui-gymdash-coach .trainer-content
+ :is(.mg-coach-schedule,.trainer-section,.trainer-overview,.trainer-one-task-guide)
+ button:not(:disabled):not(.trainer-routine-status-toggle):active {
+  translate:0 0!important;scale:.977!important;filter:brightness(.97)!important;
+  transition-duration:.095s!important;
+}
+@media(prefers-reduced-motion:reduce) {
+  #mallqui-gymdash-coach#mallqui-gymdash-coach .trainer-content
+  :is(.mg-coach-schedule,.trainer-section,.trainer-overview,.trainer-one-task-guide)
+  button,
+  #mallqui-gymdash-coach#mallqui-gymdash-coach .trainer-content
+  :is(.mg-coach-schedule-create,.trainer-new-routine,.trainer-primary,
+      .mg-coach-horario-save,.trainer-routine-add,.trainer-action-view) {
+    animation:none!important;transition:none!important;
+    translate:none!important;scale:none!important;transform:none!important;
+    filter:none!important;
+  }
+}
