@@ -1205,6 +1205,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
             <div class="gd-fitness-tags">
               <span>{{e.categoria || e.zona || 'Entrenamiento'}}</span>
               <span>{{e.dificultad || e.estado_rutina || 'Rutina'}}</span>
+              <span>{{e.completado ? '✓ Completado' : 'Pendiente'}}</span>
             </div>
             <div class="gd-fitness-meta">
               <span *ngIf="e.duracion_min">{{e.duracion_min}} min</span>
@@ -1290,6 +1291,9 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
               <span>Por {{nombreEntrenador(r.entrenador)}}</span>
               <time>{{fechaCortaLegible(r.fecha_inicio)}}</time>
             </footer>
+            <p class="gf-routine-completion-line">
+              {{r.ejercicios_completados || 0}} de {{r.detalles?.length || 0}} ejercicios completados por el socio
+            </p>
             <button type="button" class="gf-view-exercises" (click)="gdAbrirEjerciciosRutina(r)">
               Ver ejercicios <span aria-hidden="true">›</span>
             </button>
@@ -5200,7 +5204,9 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     return (this.rutinas||[]).flatMap((r:any)=>
       (Array.isArray(r?.detalles)?r.detalles:[]).map((d:any)=>({
         ...d, id_rutina:Number(r.id_rutina),nombre_rutina:String(r.nombre_rutina||''),
-        nombre_socio:this.nombreCliente(r.cliente),estado_rutina:String(r.estado||'')
+        nombre_socio:this.nombreCliente(r.cliente),estado_rutina:String(r.estado||''),
+        completado:Array.isArray(r.ejercicios_completados_ids) &&
+          r.ejercicios_completados_ids.some((id:any)=>Number(id)===Number(d.id_detalle_rutina))
       })));
   }
   get gdEjerciciosConEquipo():number {
