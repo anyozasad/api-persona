@@ -421,6 +421,12 @@
                 <h3>{{r.nombre_rutina}}</h3>
                 <p class="trainer-routine-student">{{nombre(r.cliente)}}</p>
                 <small class="trainer-routine-summary">{{diasRutinaResumen(r)}} · {{r.detalles?.length || 0}} {{r.detalles?.length===1 ? 'ejercicio' : 'ejercicios'}}</small>
+                <div class="trainer-routine-assigned-exercises" *ngIf="r.detalles?.length" [attr.aria-label]="'Ejercicios asignados a '+nombre(r.cliente)">
+                  <span *ngFor="let ejercicio of r.detalles">
+                    <b>{{ejercicio.ejercicio}}</b>
+                    <small>{{ejercicio.series}} × {{ejercicio.repeticiones}}</small>
+                  </span>
+                </div>
               </div>
               <div class="trainer-actions trainer-routine-bottom">
                 <button type="button" class="trainer-secondary trainer-action-view"
