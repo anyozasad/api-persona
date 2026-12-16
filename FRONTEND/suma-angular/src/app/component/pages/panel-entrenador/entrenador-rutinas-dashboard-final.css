@@ -695,3 +695,36 @@
     align-items:flex-start;max-width:100%;flex-direction:row;flex-wrap:wrap;
   }
 }
+
+/* Ficha de supervisión: se conservan los controles del modal, con los datos
+   procedentes del ejercicio asignado, no un formulario de nueva inscripción. */
+#mallqui-gymdash-coach .trainer-verification-dialog {
+  max-width:540px;
+}
+#mallqui-gymdash-coach .trainer-verification-dialog .trainer-exercise-modal-form input[readonly],
+#mallqui-gymdash-coach .trainer-verification-dialog .trainer-exercise-modal-form textarea[readonly] {
+  background:#f2f4f7!important;
+  color:#202b3b!important;
+  opacity:1;
+  cursor:default;
+}
+#mallqui-gymdash-coach .trainer-verification-status {
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:12px;border:1px solid #e2e7ee;border-radius:5px;
+  font:600 13px/1.4 Inter,"Segoe UI",sans-serif;color:#263248;
+}
+#mallqui-gymdash-coach .trainer-verification-status span {
+  display:inline-flex;padding:6px 10px;
+  background:#f1f3f6;color:#535f71;border-radius:4px;
+}
+#mallqui-gymdash-coach .trainer-verification-status span.trainer-compliance-done {
+  background:#e8edf4;color:#253348;
+}
+#mallqui-gymdash-coach .trainer-verification-help {
+  margin:0;font-size:12px;line-height:1.5;color:#596679;
+}
+@media(max-width:560px){
+  #mallqui-gymdash-coach .trainer-verification-dialog {
+    width:calc(100vw - 22px);max-height:calc(100dvh - 24px);
+  }
+}
