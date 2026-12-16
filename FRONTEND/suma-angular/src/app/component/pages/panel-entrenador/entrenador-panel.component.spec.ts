@@ -1009,6 +1009,46 @@ describe('Portal Entrenador - funcionalidad real y acceso seguro', () => {
     expect(component.toast).toContain('actualizada');
   });
 
+  it('en la ficha carga BRAzo ya asignado a Antonela sin abrir un registro vacío', () => {
+    const peso={id_detalle_rutina:51,id_rutina:21,ejercicio:'PESO',series:4,repeticiones:12};
+    const brazo={id_detalle_rutina:52,id_rutina:21,ejercicio:'BRAzo',series:3,repeticiones:13};
+    const rutina={
+      ...component.rutinas[0],id_cliente:11,nombre_rutina:'Brazo',estado:'Activo',
+      cliente:{id_cliente:11,nombres:'Antonela',apellidos:'Ramírez'},
+      detalles:[peso,brazo],ejercicios_completados_ids:[]
+    };
+    component.rutinas=[rutina];
+    component.abrirVerificacionRutina(rutina);
+    expect(component.verificacionRutinaId).toBe(21);
+    expect(component.ejercicioVerificacionActual?.ejercicio).toBe('BRAzo');
+    expect(component.ejercicioVerificacionActual?.series).toBe(3);
+    expect(component.ejercicioVerificacionActual?.repeticiones).toBe(13);
+    expect(api.crearDetalleRutina).not.toHaveBeenCalled();
+    component.seleccionarEjercicioVerificacion(51);
+    expect(component.ejercicioVerificacionActual?.ejercicio).toBe('PESO');
+    component.cerrarVerificacionEjercicio();
+    expect(component.ejercicioVerificacionActual).toBeNull();
+  });
+
+  it('no deja abrir fichas de ejercicios pertenecientes a otra rutina', () => {
+    const rutina={...component.rutinas[0],detalles:[
+      {id_detalle_rutina:52,id_rutina:21,ejercicio:'BRAzo'}
+    ]};
+    component.rutinas=[rutina];
+    component.abrirVerificacionEjercicio(rutina,{id_detalle_rutina:99,ejercicio:'Ajeno'});
+    expect(component.verificacionEjercicioId).toBe(0);
+    expect(component.error).toContain('no se encontró');
+  });
+
+  it('si un socio no tiene ejercicios, no inventa ninguno con el nombre de la rutina', () => {
+    const rutina={...component.rutinas[0],nombre_rutina:'BRAZO',detalles:[]};
+    component.rutinas=[rutina];
+    component.abrirVerificacionRutina(rutina);
+    expect(component.verificacionEjercicioId).toBe(0);
+    expect(component.seccion).toBe('rutinas');
+    expect(component.rutinaGestionAbiertaId).toBe(21);
+  });
+
   it('nunca marca completado un borrador ni un ejercicio de otro entrenador', () => {
     const d={id_detalle_rutina:14,ejercicio:'Sentadilla',series:3,repeticiones:12};
     const propio={...component.rutinas[0],estado:'Inactivo',detalles:[d]};
