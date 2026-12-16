@@ -1619,7 +1619,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
               <small class="gu-help">La membresía elegida se confirmará y pagará en el siguiente paso. No se realiza un cobro aquí.</small>
               <div class="gu-required">
                 <label class="gu-field">DNI <span class="gu-required-star">*</span>
-                  <input name="guDni" [(ngModel)]="clienteForm.dni" required minlength="8"
+                  <input name="guDni" [(ngModel)]="clienteForm.dni" (ngModelChange)="clienteForm.dni=limpiarDniSocio($event)" required minlength="8"
                          maxlength="8" inputmode="numeric" pattern="[0-9]{8}"
                          placeholder="8 dígitos" autocomplete="off">
                 </label>
@@ -6960,6 +6960,10 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       if(clave.length<8 || clave.length>100)pendientes.push('Contraseña temporal: entre 8 y 100 caracteres.');
     }
     return pendientes;
+  }
+
+  limpiarDniSocio(valor:any):string{
+    return String(valor||'').replace(/[^0-9]/g,'').slice(0,8);
   }
 
   nuevoCliente(){
