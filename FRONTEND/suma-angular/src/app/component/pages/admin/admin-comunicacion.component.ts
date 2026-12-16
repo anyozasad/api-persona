@@ -717,6 +717,47 @@ import { AdminApiService } from './admin-api.service';
     dialog.gd-notif-modal[open] .gd-notif-modal-form :is(input,textarea,select) {background:#f4f4f6!important;border:1px solid transparent!important;color:#191b24!important;box-shadow:none!important}
     dialog.gd-notif-modal[open] .gd-notif-modal-form :is(input,textarea,select):focus {border-color:#9ca1ae!important;outline:2px solid #a7abb3!important}
     dialog.gd-notif-modal[open] button.gd-notif-send:disabled {background:#0c0d20!important;color:#fff!important;opacity:1!important;border-color:#0c0d20!important}
+    /* MODAL_NOTIFICACIONES_CENTRADO_2026
+       Cabecera estable, formulario desplazable y acciones accesibles. */
+    dialog.gd-notif-modal[open] {
+      display:flex!important;
+      flex-direction:column!important;
+      width:min(550px,calc(100vw - 32px))!important;
+      max-height:calc(100dvh - 36px)!important;
+      margin:auto!important;
+      padding:0!important;
+      overflow:hidden!important;
+      box-sizing:border-box!important;
+      border-radius:11px!important;
+    }
+    dialog.gd-notif-modal[open] .gd-notif-modal-header {
+      flex:0 0 auto!important;
+      margin:0!important;
+      padding:21px 26px 16px!important;
+      border-bottom:1px solid #e9ebef!important;
+      background:#fff!important;
+    }
+    dialog.gd-notif-modal[open] .gd-notif-modal-form {
+      flex:1 1 auto!important;
+      min-height:0!important;
+      overflow-y:auto!important;
+      overscroll-behavior:contain!important;
+      padding:19px 26px 20px!important;
+      background:#fff!important;
+    }
+    dialog.gd-notif-modal[open] .gd-notif-modal-actions {
+      position:sticky!important;
+      bottom:-20px!important;
+      z-index:1!important;
+      padding:14px 0 4px!important;
+      background:#fff!important;
+      border-top:1px solid #e9ebef!important;
+    }
+    @media(max-width:700px) {
+      dialog.gd-notif-modal[open] {max-height:calc(100dvh - 20px)!important;}
+      dialog.gd-notif-modal[open] .gd-notif-modal-header {padding:17px 17px 13px!important;}
+      dialog.gd-notif-modal[open] .gd-notif-modal-form {padding:16px 17px 17px!important;}
+    }
     @media(max-width:1050px){.gd-notif-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}}
     @media(max-width:700px){.gd-notifications{gap:16px!important}.gd-notif-stat{min-height:140px!important;padding:16px 8px!important}.gd-notif-top-actions button{font-size:12px!important;padding:9px 11px!important}.gd-notif-filters{grid-template-columns:1fr!important}.gd-notif-entry{padding:18px 16px!important}.gd-notif-entry-meta{gap:8px 14px!important}.gd-notif-tabs button{font-size:12px!important}.gd-notif-modal{padding:20px 17px!important}.gd-notif-stat-grid{gap:11px!important}.gd-notif-stat strong{font-size:23px!important}}
     @media(max-width:420px){.gd-notif-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.gd-notif-modal-columns{grid-template-columns:1fr!important}.gd-notif-modal-actions{grid-template-columns:1fr!important}dialog.gd-notif-modal[open]{max-height:calc(100dvh - 20px)!important}.gd-notif-entry-titles{gap:5px!important}}

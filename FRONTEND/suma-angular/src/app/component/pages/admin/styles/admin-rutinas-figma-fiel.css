@@ -346,3 +346,41 @@
   #mallqui-gymdash-reference .gf-routines .gf-template-card {min-height:310px!important}
   #mallqui-gymdash-reference .gf-routines .gf-template-card.gf-card-with-video {min-height:435px!important}
 }
+
+/* MODALES_CENTRADOS_RUTINAS_2026
+   Mismo esquema de tarjeta centrada que el panel, con scroll solo en campos. */
+#mallqui-gymdash-reference .gf-routines .gf-modal-overlay {
+  box-sizing:border-box!important;
+  overflow:hidden!important;
+  align-items:center!important;
+  justify-content:center!important;
+  padding:20px!important;
+}
+#mallqui-gymdash-reference .gf-routines .gf-modal {
+  box-sizing:border-box!important;
+  flex:0 1 auto!important;
+  margin:0!important;
+  min-height:0!important;
+  max-height:calc(100dvh - 40px)!important;
+}
+#mallqui-gymdash-reference .gf-routines .gf-modal-header,
+#mallqui-gymdash-reference .gf-routines .gf-modal-footer {
+  flex:0 0 auto!important;
+}
+#mallqui-gymdash-reference .gf-routines .gf-modal-body {
+  flex:1 1 auto!important;
+  min-height:0!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain!important;
+}
+@media(max-width:700px){
+  #mallqui-gymdash-reference .gf-routines .gf-modal-overlay {padding:10px!important;}
+  #mallqui-gymdash-reference .gf-routines .gf-modal {max-height:calc(100dvh - 20px)!important;}
+}
+
+/* Cumplimiento del socio: solo registros confirmados por MySQL. */
+.gf-routines .gf-card .gf-routine-completion-line {
+  margin:8px 0 2px;
+  font:500 11px/1.4 Inter,"Segoe UI",sans-serif;
+  color:#687383;
+}

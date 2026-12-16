@@ -106,7 +106,6 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
             <span class="mg-admin-payment-alert-unread" *ngIf="!pagosNotificadosVistos.has(aviso.id)" aria-label="Nuevo"></span>
           </button>
         </div>
-        <p class="mg-mantis-dropdown-subtitle" *ngIf="alertasRapidasDashboard.length">Revisa tus tareas pendientes del gimnasio.</p>
         <div *ngIf="alertasRapidasDashboard.length" class="mg-vigor-alert-list">
           <button type="button" class="mg-vigor-alert-item" *ngFor="let aviso of alertasRapidasDashboard" (click)="irAAccesoRapido(aviso.id)">
             <span class="mg-mantis-alert-icon" aria-hidden="true">{{aviso.icono}}</span>
@@ -138,13 +137,12 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
       <section class="mallqui-logout-dialog" role="dialog" aria-modal="true"
                aria-labelledby="mallqui-logout-titulo" aria-describedby="mallqui-logout-descripcion"
                tabindex="-1" (keydown.escape)="!saliendo && (confirmandoSalida=false)">
-        <div class="mallqui-logout-icon" aria-hidden="true">↪</div>
-        <span class="mallqui-logout-eyebrow">CUENTA Y SEGURIDAD</span>
-        <h2 id="mallqui-logout-titulo">¿Deseas cerrar sesión?</h2>
-        <p id="mallqui-logout-descripcion">¿Estás seguro de que deseas salir de tu cuenta?</p>
+        <div class="mallqui-logout-icon" aria-hidden="true"><svg class="mallqui-exit-door-svg" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12.5 3.5H19a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1h-6.5"/><path d="M3.5 12h12"/><path d="m10.5 7 5 5-5 5"/></svg></div>
+        <h2 id="mallqui-logout-titulo">¿Estás seguro de que quieres cerrar sesión?</h2>
+        <p id="mallqui-logout-descripcion">Tendrás que iniciar sesión nuevamente para continuar.</p>
         <div class="mallqui-logout-buttons">
-          <button type="button" class="mallqui-logout-cancel" [disabled]="saliendo" (click)="confirmandoSalida=false">No, cancelar</button>
-          <button type="button" class="mallqui-logout-accept" [disabled]="saliendo" (click)="confirmarCierreSesion()">{{saliendo ? 'Cerrando sesión...' : 'Sí, cerrar sesión'}}</button>
+          <button type="button" class="mallqui-logout-cancel" [disabled]="saliendo" (click)="confirmandoSalida=false">Cancelar</button>
+          <button type="button" class="mallqui-logout-accept" [disabled]="saliendo" (click)="confirmarCierreSesion()"><svg class="mallqui-logout-button-door" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 3.5H19a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1h-6.5"/><path d="M3.5 12h12"/><path d="m10.5 7 5 5-5 5"/></svg>{{saliendo ? 'Cerrando sesión...' : 'Sí, cerrar sesión'}}</button>
         </div>
       </section>
     </div>
@@ -462,39 +460,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
             </section>
           </div>
 
-          <section class="mg-catalog-preview mg-efsrt-product-preview" aria-label="Productos y fotografías reales de MySQL">
-            <header>
-              <div>
-                <span>INVENTARIO</span>
-                <h2>Productos del gimnasio</h2>
-                <p>Productos con fotografías, precios y existencias actualizadas.</p>
-              </div>
-            </header>
-            <div class="mg-catalog-summary" *ngIf="productos.length">
-              <span><strong>{{productos.length}}</strong> productos</span>
-              <span><strong>{{productosConImagenDashboard}}</strong> con foto</span>
-              <span *ngIf="productosConImagenDashboard < productos.length" class="mg-catalog-missing">
-                <strong>{{productos.length - productosConImagenDashboard}}</strong> sin fotografía
-              </span>
-            </div>
-            <div class="mg-catalog-cards" *ngIf="productos.length; else sinProductosEfsrt">
-              <article *ngFor="let p of productosDestacadosDashboard" class="mg-catalog-product">
-                <div class="mg-catalog-product-photo">
-                  <img *ngIf="fotoProductoDisponibleDashboard(p.foto)" [src]="p.foto"
-                    [alt]="'Foto de ' + p.nombre_producto" (error)="p.foto=null">
-                  <span *ngIf="!fotoProductoDisponibleDashboard(p.foto)" class="mg-catalog-no-photo">
-                    <i>▧</i><small>Foto pendiente</small>
-                  </span>
-                </div>
-                <strong>{{p.nombre_producto}}</strong>
-                <small>{{p.codigo_producto || 'Sin código'}} · Stock {{p.stock ?? 0}}</small>
-                <b>S/ {{p.precio_venta ?? 0 | number:'1.2-2'}}</b>
-              </article>
-            </div>
-            <ng-template #sinProductosEfsrt>
-              <p class="mg-efsrt-empty" role="status">{{productosCargando ? 'Cargando productos...' : (productosError || 'Todavía no hay productos registrados. Puedes agregarlos desde Productos.')}}</p>
-            </ng-template>
-          </section>
+          
 
         </section>
       </ng-container>
@@ -962,7 +928,6 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
                    aria-labelledby="gd-member-register-title">
             <header class="gd-membership-modal-head gd-member-quick-header">
               <div class="gd-member-quick-intro">
-                <span class="gd-member-quick-check" aria-hidden="true">✓</span>
                 <h2 id="gd-member-register-title">Registrar membresía</h2>
               </div>
               <button type="button" aria-label="Cerrar formulario" (click)="gdCerrarRegistrarMembresia()"
@@ -1091,7 +1056,9 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
           <button type="button" class="gd-fitness-new" (click)="gdNuevoEjercicio()">＋ Nuevo Ejercicio</button>
           <button type="button" *ngIf="gdEjerciciosRutinaSeleccionadaId"
             (click)="gdEjerciciosRutinaSeleccionadaId=0;gdEjerciciosBusqueda=''"
-            aria-label="Mostrar ejercicios de todas las rutinas">Ver todas las rutinas</button>
+            aria-label="Mostrar todos los ejercicios registrados">Ver todos los ejercicios</button>
+          <button type="button" (click)="gdVolverARutinas()"
+            aria-label="Volver a las rutinas registradas">← Volver a Rutinas</button>
         </div>
         <div *ngIf="gdEjercicioFormularioAbierto" class="gex-modal-overlay"
              (keydown.escape)="gdCerrarEjercicio()">
@@ -1238,6 +1205,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
             <div class="gd-fitness-tags">
               <span>{{e.categoria || e.zona || 'Entrenamiento'}}</span>
               <span>{{e.dificultad || e.estado_rutina || 'Rutina'}}</span>
+              <span>{{e.completado ? '✓ Completado' : 'Pendiente'}}</span>
             </div>
             <div class="gd-fitness-meta">
               <span *ngIf="e.duracion_min">{{e.duracion_min}} min</span>
@@ -1273,50 +1241,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
             <span aria-hidden="true">＋</span> Nueva Rutina
           </button>
         </div>
-        <div class="gf-grid gf-template-grid" *ngIf="gdRutinasVista==='referencia'">
-          <article class="gf-card gf-template-card" *ngFor="let p of gdRutinasPlantillaVisibles"
-                   [class.gf-card-with-video]="p.video_referencia"
-                   [attr.aria-label]="'Plantilla de referencia '+p.nombre_rutina">
-            <div class="gf-card-head">
-              <h3>{{p.nombre_rutina}}</h3>
-              <button type="button" class="gf-more" [attr.aria-label]="'Opciones de '+p.nombre_rutina"
-                      [attr.aria-expanded]="gdMenuRutinaEjemploId===p.id_rutina"
-                      (click)="gdMenuRutinaEjemploId=gdMenuRutinaEjemploId===p.id_rutina?null:p.id_rutina">⋯</button>
-              <div class="gf-card-menu" *ngIf="gdMenuRutinaEjemploId===p.id_rutina">
-                <button type="button" (click)="gdAplicarPlantillaRutina(p)">Crear rutina usando esta plantilla</button>
-                <button type="button" (click)="gdRutinasVista='reales';gdRutinasBusqueda='';gdMenuRutinaEjemploId=null;cargarRutinas()">Ver mis rutinas registradas</button>
-              </div>
-            </div>
-            <p class="gf-description">{{p.descripcion}}</p>
-            <div class="gf-video gf-video-demo" *ngIf="p.video_referencia"
-                 title="El diseño de referencia no incluye el archivo del video. Se habilita con un enlace real.">
-              <video controls playsinline preload="none"
-                     [attr.aria-label]="'Vista previa del reproductor para '+p.nombre_rutina+'; sin archivo de video'"></video>
-              <span class="gf-video-label">▣ Tutorial</span>
-            </div>
-            <div class="gf-tags" [class.gf-tags-no-video]="!p.video_referencia">
-              <span [class]="gdColorCategoria(p)">{{p.categoria}}</span>
-              <span [class]="gdColorDificultad(p)">{{p.dificultad}}</span>
-              <span class="gf-tag-video" *ngIf="p.video_referencia">▣ Con video</span>
-            </div>
-            <div class="gf-stats">
-              <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="8.3"/><path d="M12 7v5l3.3 2"/></svg>
-                <strong>{{p.duracion_min}}min</strong><small>Duración</small></div>
-              <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m7 4 3 3-3 3-3-3zm10 10 3 3-3 3-3-3zM9 15l6-6M12 19l7-7M5 12l7-7"/></svg>
-                <strong>{{p.ejercicios_previstos}}</strong><small>Ejercicios</small></div>
-              <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="9" cy="7" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m2-13a3 3 0 0 1 0 6m1 2a5 5 0 0 1 3 5v2"/></svg>
-                <strong>{{p.asignados_ejemplo}}</strong><small>Asignados</small></div>
-            </div>
-            <footer class="gf-card-footer"><span>Por {{p.entrenador_ejemplo}}</span><time>{{p.fecha_ejemplo}}</time></footer>
-          </article>
-          <div class="gf-empty" *ngIf="!gdRutinasPlantillaVisibles.length">
-            <strong>No encontramos rutinas de referencia</strong>
-            <p>Prueba con otro nombre, categoría o entrenador.</p>
-            <button type="button" (click)="gdRutinasBusqueda=''">Mostrar todas</button>
-          </div>
-        </div>
-
-        <div class="gf-grid" *ngIf="gdRutinasVista==='reales'">
+        <div class="gf-grid">
           <article class="gf-card" *ngFor="let r of gdRutinasVisibles"
                    [class.gf-card-with-video]="gdRutinaVideoDirecto(r)"
                    [attr.aria-label]="'Rutina ' + r.nombre_rutina">
@@ -1327,8 +1252,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
                       [attr.aria-expanded]="gdRutinaMenuId===r.id_rutina"
                       (click)="gdRutinaMenuId=gdRutinaMenuId===r.id_rutina?null:r.id_rutina">⋯</button>
               <div class="gf-card-menu" *ngIf="gdRutinaMenuId===r.id_rutina">
-                <button type="button" (click)="gdAbrirEjerciciosRutina(r)">Ver ejercicios de la rutina</button>
-                <button type="button" (click)="gdRutinasVista='referencia';gdRutinasBusqueda='';gdRutinaMenuId=null">Ver catálogo de rutinas</button>
+                <button type="button" (click)="gdRutinaMenuId=null;gdEjerciciosRutinaSeleccionadaId=0;gdEjerciciosBusqueda='';cambiarSegcion('biblioteca-ejercicios')">Ir a Biblioteca de ejercicios</button>
               </div>
             </div>
             <p class="gf-description">{{r.descripcion || r.objetivo || 'Rutina registrada para entrenamiento personalizado.'}}</p>
@@ -1367,6 +1291,9 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
               <span>Por {{nombreEntrenador(r.entrenador)}}</span>
               <time>{{fechaCortaLegible(r.fecha_inicio)}}</time>
             </footer>
+            <p class="gf-routine-completion-line">
+              {{r.ejercicios_completados || 0}} de {{r.detalles?.length || 0}} ejercicios completados por el socio
+            </p>
             <button type="button" class="gf-view-exercises" (click)="gdAbrirEjerciciosRutina(r)">
               Ver ejercicios <span aria-hidden="true">›</span>
             </button>
@@ -1375,21 +1302,12 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
           <div class="gf-empty" *ngIf="!gdRutinasVisibles.length">
             <strong>No se encontraron rutinas</strong>
             <p>{{gdRutinasBusqueda ? 'Prueba con otro nombre o entrenador.' : 'Registra una nueva rutina para comenzar.'}}</p>
-            <button type="button" (click)="gdRutinasVista='referencia';gdRutinasBusqueda='';gdRutinaMenuId=null">Ver catálogo de rutinas</button>
+            <button *ngIf="gdRutinasBusqueda" type="button" (click)="gdRutinasBusqueda=''">Mostrar todas las rutinas</button>
+            <button *ngIf="!gdRutinasBusqueda" type="button" (click)="gdNuevaRutina()">Nueva Rutina</button>
           </div>
         </div>
 
-        <div class="gf-summary" *ngIf="gdRutinasVista==='referencia'" aria-label="Cantidades ilustrativas de la referencia Figma">
-          <article class="gf-summary-cardio"><strong>45</strong><span>Cardio</span></article>
-          <article class="gf-summary-fuerza"><strong>38</strong><span>Fuerza</span></article>
-          <article class="gf-summary-flexibilidad"><strong>29</strong><span>Flexibilidad</span></article>
-          <article class="gf-summary-funcional"><strong>44</strong><span>Funcional</span></article>
-        </div>
-        <p *ngIf="gdRutinasVista==='referencia'" class="gf-reference-caption">
-          Plantillas ilustrativas de Figma: las fechas, los instructores, los números de asignados y los videos de muestra no pertenecen a tu base de datos.
-          Los registros reales se pueden consultar desde el menú ⋯ de cada tarjeta.
-        </p>
-        <div class="gf-summary" *ngIf="gdRutinasVista==='reales'" aria-label="Rutinas reales por categoría">
+        <div class="gf-summary" aria-label="Rutinas reales por categoría">
           <article *ngFor="let c of gdResumenRutinasPorCategoria" [class]="'gf-summary-'+c.clase">
             <strong>{{c.total}}</strong><span>{{c.nombre}}</span>
           </article>
@@ -1428,12 +1346,14 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
               <div class="gf-form-two">
                 <label>Categoría
                   <select name="gfCategoria" [(ngModel)]="gdRutinaForm.categoria" required>
+                    <option value="" disabled>Seleccionar categoría</option>
                     <option>Cardio</option><option>Fuerza</option><option>Flexibilidad</option>
                     <option>Funcional</option><option>Mixto</option>
                   </select>
                 </label>
                 <label>Dificultad
                   <select name="gfDificultad" [(ngModel)]="gdRutinaForm.dificultad" required>
+                    <option value="" disabled>Seleccionar dificultad</option>
                     <option>Principiante</option><option>Intermedio</option><option>Avanzado</option>
                   </select>
                 </label>
@@ -1654,7 +1574,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
               <small class="gu-help">La membresía elegida se confirmará y pagará en el siguiente paso. No se realiza un cobro aquí.</small>
               <div class="gu-required">
                 <label class="gu-field">DNI <span class="gu-required-star">*</span>
-                  <input name="guDni" [(ngModel)]="clienteForm.dni" required minlength="8"
+                  <input name="guDni" [(ngModel)]="clienteForm.dni" (ngModelChange)="clienteForm.dni=limpiarDniSocio($event)" required minlength="8"
                          maxlength="8" inputmode="numeric" pattern="[0-9]{8}"
                          placeholder="8 dígitos" autocomplete="off">
                 </label>
@@ -4923,8 +4843,6 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       {id:'renovaciones',nombre:'Membresías por vencer',cantidad:Number(d?.membresias?.por_vencer_7_dias||0),icono:'◷'},
       {id:'pagos',nombre:'Pagos pendientes',cantidad:Number(d?.membresias?.pagos_pendientes||0),icono:'S/'},
       {id:'inventario',nombre:'Stock bajo',cantidad:Number(d?.inventario?.productos_stock_bajo||0),icono:'▣'},
-      {id:'rutinas',nombre:'Rutinas pendientes',cantidad:Number(d?.alertas?.rutinas_pendientes||0),icono:'🏋'},
-      {id:'comunicacion',nombre:'Solicitudes pendientes',cantidad:Number(d?.alertas?.soporte_pendiente||0),icono:'✉'},
       {id:'comunicacion',nombre:'Comentarios pendientes',cantidad:Number(d?.alertas?.opiniones_pendientes||0),icono:'★'}
     ].filter(aviso=>aviso.cantidad>0);
   }
@@ -5258,36 +5176,6 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   gdEjerciciosRutinaSeleccionadaId=0;
   gdRutinasBusqueda='';
 
-  /** Plantillas de la captura Figma; NO son inscripciones ni asignaciones reales del gimnasio. */
-  gdRutinasVista:'referencia'|'reales'='referencia';
-  gdRutinasPlantillaFigma:any[]=[
-    {id_rutina:-1,nombre_rutina:'Cardio Intenso',
-     descripcion:'Rutina de cardio de alta intensidad para quemar grasa',
-     categoria:'Cardio',dificultad:'Intermedio',duracion_min:45,ejercicios_previstos:8,
-     asignados_ejemplo:156,entrenador_ejemplo:'Entrenador Juan',fecha_ejemplo:'15 Sep 2024',video_referencia:true},
-    {id_rutina:-2,nombre_rutina:'Fuerza Total',
-     descripcion:'Entrenamiento completo de fuerza para todo el cuerpo',
-     categoria:'Fuerza',dificultad:'Avanzado',duracion_min:60,ejercicios_previstos:12,
-     asignados_ejemplo:89,entrenador_ejemplo:'Entrenadora María',fecha_ejemplo:'10 Sep 2024',video_referencia:true},
-    {id_rutina:-3,nombre_rutina:'Yoga Matutino',
-     descripcion:'Sesión relajante de yoga para comenzar el día',
-     categoria:'Flexibilidad',dificultad:'Principiante',duracion_min:30,ejercicios_previstos:6,
-     asignados_ejemplo:234,entrenador_ejemplo:'Instructora Ana',fecha_ejemplo:'05 Sep 2024',video_referencia:false},
-    {id_rutina:-4,nombre_rutina:'Funcional Básico',
-     descripcion:'Ejercicios funcionales para mejorar la movilidad',
-     categoria:'Funcional',dificultad:'Principiante',duracion_min:40,ejercicios_previstos:10,
-     asignados_ejemplo:178,entrenador_ejemplo:'Entrenador Carlos',fecha_ejemplo:'01 Sep 2024',video_referencia:false},
-    {id_rutina:-5,nombre_rutina:'HIIT Extremo',
-     descripcion:'Entrenamiento de intervalos de alta intensidad',
-     categoria:'Cardio',dificultad:'Avanzado',duracion_min:25,ejercicios_previstos:6,
-     asignados_ejemplo:67,entrenador_ejemplo:'Entrenador Pedro',fecha_ejemplo:'28 Ago 2024',video_referencia:false},
-    {id_rutina:-6,nombre_rutina:'Fuerza Brazos',
-     descripcion:'Rutina específica para desarrollo de brazos y hombros',
-     categoria:'Fuerza',dificultad:'Intermedio',duracion_min:35,ejercicios_previstos:9,
-     asignados_ejemplo:123,entrenador_ejemplo:'Entrenadora Laura',fecha_ejemplo:'25 Ago 2024',video_referencia:false}
-  ];
-  gdMenuRutinaEjemploId:number|null=null;
-
   gdEjercicioMenuId:number|null=null;
   gdRutinaMenuId:number|null=null;
   gdEjercicioFormularioAbierto=false;
@@ -5308,15 +5196,17 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   }
   private gdRutinaVacia():any {
     return {id_cliente:0,id_entrenador:0,nombre_rutina:'',objetivo:'',
-      descripcion:'',fecha_inicio:this.fechaLocalHoy(),estado:'Inactivo',
-      duracion_min:45,ejercicios_previstos:8,categoria:'Cardio',
-      dificultad:'Principiante',video_url:''};
+      descripcion:'',fecha_inicio:'',estado:'Inactivo',
+      duracion_min:null,ejercicios_previstos:null,categoria:'',
+      dificultad:'',video_url:''};
   }
   get gdEjercicios():any[] {
     return (this.rutinas||[]).flatMap((r:any)=>
       (Array.isArray(r?.detalles)?r.detalles:[]).map((d:any)=>({
         ...d, id_rutina:Number(r.id_rutina),nombre_rutina:String(r.nombre_rutina||''),
-        nombre_socio:this.nombreCliente(r.cliente),estado_rutina:String(r.estado||'')
+        nombre_socio:this.nombreCliente(r.cliente),estado_rutina:String(r.estado||''),
+        completado:Array.isArray(r.ejercicios_completados_ids) &&
+          r.ejercicios_completados_ids.some((id:any)=>Number(id)===Number(d.id_detalle_rutina))
       })));
   }
   get gdEjerciciosConEquipo():number {
@@ -5342,23 +5232,6 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
         Number(e.id_rutina)===this.gdEjerciciosRutinaSeleccionadaId)
       && (!q || [e.ejercicio,e.nombre_rutina,e.zona,e.equipo,e.observaciones,e.nombre_socio]
         .map(v=>String(v||'')).join(' ').toLocaleLowerCase('es').includes(q)));
-  }
-  get gdRutinasPlantillaVisibles():any[] {
-    const q=this.gdRutinasBusqueda.trim().toLocaleLowerCase('es');
-    return this.gdRutinasPlantillaFigma.filter((r:any)=>!q ||
-      [r.nombre_rutina,r.descripcion,r.categoria,r.dificultad,r.entrenador_ejemplo]
-        .map(v=>String(v||'')).join(' ').toLocaleLowerCase('es').includes(q));
-  }
-  gdAplicarPlantillaRutina(p:any):void {
-    this.gdMenuRutinaEjemploId=null;
-    this.gdNuevaRutina();
-    this.gdRutinaForm={
-      ...this.gdRutinaForm,nombre_rutina:String(p.nombre_rutina||''),
-      descripcion:String(p.descripcion||''),duracion_min:Number(p.duracion_min||45),
-      ejercicios_previstos:Number(p.ejercicios_previstos||8),
-      categoria:String(p.categoria||'Cardio'),dificultad:String(p.dificultad||'Principiante'),
-      video_url:''
-    };
   }
   get gdRutinasVisibles():any[] {
     const q=this.gdRutinasBusqueda.trim().toLocaleLowerCase('es');
@@ -5460,6 +5333,12 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     if(esVideo)this.gdEjercicioArchivoVideo=archivo;
     else this.gdEjercicioArchivoImagen=archivo;
   }
+  /** Notificar a las pestañas Entrenador que hay datos nuevos en MySQL. */
+  private gdNotificarRutinasActualizadas():void {
+    if(typeof window==='undefined')return;
+    try { window.localStorage.setItem('mallqui-gym-rutinas-sync',String(Date.now())); }
+    catch { /* La actualización por consulta periódica sigue disponible. */ }
+  }
   gdGuardarEjercicio():void {
     if(this.gdEjercicioGuardando)return;
     this.gdEjercicioError='';
@@ -5512,6 +5391,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
         this.gdCerrarEjercicio();
         this.gdEjercicioEditandoId=0;
         this.cargarRutinas();
+        this.gdNotificarRutinasActualizadas();
         this.ok('Ejercicio guardado correctamente.');
       },
       error:(err:any)=>{
@@ -5535,9 +5415,17 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     }
     if(!confirm('¿Eliminar este ejercicio de la rutina?'))return;
     this.api.eliminarDetalleRutina(id).subscribe({
-      next:()=>{this.gdEjercicioMenuId=null;this.cargarRutinas();this.ok('Ejercicio eliminado.');},
+      next:()=>{this.gdEjercicioMenuId=null;this.cargarRutinas();this.gdNotificarRutinasActualizadas();this.ok('Ejercicio eliminado.');},
       error:(err:any)=>this.mostrarError(err)
     });
+  }
+  gdVolverARutinas():void {
+    if(this.gdEjercicioGuardando)return;
+    this.gdEjerciciosRutinaSeleccionadaId=0;
+    this.gdEjerciciosBusqueda='';
+    this.gdEjercicioMenuId=null;
+    this.gdRutinasBusqueda='';
+    this.cambiarSegcion('rutinas-gymdash');
   }
   gdAbrirEjerciciosRutina(r:any):void {
     const id=Number(r?.id_rutina||0);
@@ -5565,23 +5453,24 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       descripcion:String(this.gdRutinaForm.descripcion||'').trim(),
       duracion_min:Number(this.gdRutinaForm.duracion_min),
       ejercicios_previstos:Number(this.gdRutinaForm.ejercicios_previstos),
-      categoria:String(this.gdRutinaForm.categoria||'Cardio'),
-      dificultad:String(this.gdRutinaForm.dificultad||'Principiante'),
+      categoria:String(this.gdRutinaForm.categoria||'').trim(),
+      dificultad:String(this.gdRutinaForm.dificultad||'').trim(),
       video_url:String(this.gdRutinaForm.video_url||'').trim() || null,
       objetivo:String(this.gdRutinaForm.categoria||'')+' · '+String(this.gdRutinaForm.dificultad||''),
       estado:'Inactivo'};
     if(!this.clientes.some((c:any)=>Number(c.id_cliente)===d.id_cliente)||
        !this.entrenadores.some((e:any)=>Number(e.id_entrenador)===d.id_entrenador)||
-       !d.nombre_rutina||!/^\d{4}-\d{2}-\d{2}$/.test(String(d.fecha_inicio||'')) ||
+       !d.nombre_rutina||!d.categoria||!d.dificultad||!/^\d{4}-\d{2}-\d{2}$/.test(String(d.fecha_inicio||'')) ||
        !Number.isInteger(d.duracion_min)||d.duracion_min<1||d.duracion_min>600||
        !Number.isInteger(d.ejercicios_previstos)||d.ejercicios_previstos<1||d.ejercicios_previstos>30){
-      this.error='Selecciona un socio, un entrenador y un nombre de rutina.';
+      this.error='Completa todos los campos requeridos de la rutina antes de guardarla.';
       return;
     }
     this.gdRutinaGuardando=true;
     this.api.crearRutina(d).subscribe({next:()=>{
       this.gdRutinaGuardando=false;this.gdRutinaFormularioAbierto=false;
-      this.cargarRutinas();this.ok('Borrador asignado. El entrenador añadirá los ejercicios y lo activará.');
+      this.cargarRutinas();this.gdNotificarRutinasActualizadas();
+      this.ok('Borrador asignado al entrenador. Aparecerá en su pantalla de Rutinas para añadir ejercicios y publicarla.');
     },error:(err:any)=>{this.gdRutinaGuardando=false;this.mostrarError(err);}});
   }
 
@@ -5615,22 +5504,9 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   }
 
   totalAlertasDashboard(): number {
-    const nuevosPagos=this.pagosConfirmadosSinLeer;
-    const totalOriginal=this.dashboard?.alertas?.total;
-    const totalBackend=Number(totalOriginal);
-    if(totalOriginal!==null && totalOriginal!==undefined &&
-       totalOriginal!=='' && Number.isFinite(totalBackend)) {
-      return Math.max(0,totalBackend)+nuevosPagos;
-    }
-
-    const a=this.dashboard?.alertas || {};
-    return Number(a.rutinas_pendientes||0)
-      + Number(a.soporte_pendiente||0)
-      + Number(a.opiniones_pendientes||0)
-      + Number(this.dashboard?.inventario?.productos_stock_bajo||0)
-      + Number(this.dashboard?.membresias?.por_vencer_7_dias||0)
-      + Number(this.dashboard?.membresias?.pagos_pendientes||0)
-      + nuevosPagos;
+    return this.alertasRapidasDashboard.reduce(
+      (total, aviso) => total + aviso.cantidad, 0
+    ) + this.pagosConfirmadosSinLeer;
   }
 
   get sistemaSincronizado(): boolean {
@@ -7010,6 +6886,10 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       if(clave.length<8 || clave.length>100)pendientes.push('Contraseña temporal: entre 8 y 100 caracteres.');
     }
     return pendientes;
+  }
+
+  limpiarDniSocio(valor:any):string{
+    return String(valor||'').replace(/[^0-9]/g,'').slice(0,8);
   }
 
   nuevoCliente(){

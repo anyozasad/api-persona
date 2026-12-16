@@ -528,8 +528,8 @@ import {
               </div>
 
               <div class="mallqui-apex-actions" *ngIf="portalCargado">
-                <button type="button" class="apex-primary" (click)="irSiguientePaso()">
-                  <span>{{siguientePasoBoton}}</span><em>→</em>
+                <button type="button" class="apex-primary" (click)="irMasInformacionInicio()" title="Bajar a la información de mi entrenamiento">
+                  <span>Más información</span><em>↓</em>
                 </button>
                 <button type="button" class="apex-secondary" (click)="abrirModulo(tieneRutinaAsignadaGym ? 'rutinas' : 'progreso')">
                   <span>{{tieneRutinaAsignadaGym ? 'Mis ejercicios' : 'Mi progreso'}}</span><em>↗</em>
@@ -591,7 +591,7 @@ import {
 
           <!-- Resumen real del socio: referencias funcionales de GymFIT, identidad Mallqui.
                El carrusel mallqui-apex-hero de arriba permanece intacto. -->
-          <section class="mallqui-apex-dashboard mg-overview-home" *ngIf="portalCargado" aria-label="Resumen de mi entrenamiento">
+          <section id="mg-informacion-inicio" class="mallqui-apex-dashboard mg-overview-home" *ngIf="portalCargado" aria-label="Resumen de mi entrenamiento" style="scroll-margin-top: 90px;">
             <header class="mg-overview-heading">
               <div class="mg-overview-heading-copy">
                 <span>MI ESPACIO · MALLQUI GYM</span>
@@ -672,7 +672,7 @@ import {
                   <div><dt>Días restantes</dt><dd>{{membresiaActual ? diasRestantesMembresia : 0}}</dd></div>
                   <div><dt>Entrenamiento</dt><dd>{{tieneRutinaAsignadaGym ? 'Rutina asignada' : 'Por asignar'}}</dd></div>
                 </dl>
-                <button type="button" (click)="abrirModulo('pagos')">Consultar membresía <span aria-hidden="true">→</span></button>
+                <button type="button" (click)="abrirConsultaMembresiaDesdeInicio()">Consultar membresía <span aria-hidden="true">→</span></button>
               </article>
             </div>
 
@@ -1420,27 +1420,22 @@ import {
             <header class="mg-ref-routine-heading">
               <div>
                 <span class="mg-ref-eyebrow">ENTRENAMIENTO DE HOY</span>
-                <h1>{{tieneRutinaAsignadaGym ? rutinaActual.nombre_rutina : rutinaVisualReferencia.nombre}}</h1>
+                <h1>{{tieneRutinaAsignadaGym ? rutinaActual.nombre_rutina : 'Mi rutina'}}</h1>
               </div>
-              <span class="mg-ref-routine-week">
-                <i aria-hidden="true"></i>
-                {{tieneRutinaAsignadaGym ? ('Desde '+fechaCortaPortal(rutinaActual.fecha_inicio)) : rutinaVisualReferencia.semana}}
-                <small *ngIf="!tieneRutinaAsignadaGym" class="mg-ref-example-tag">Vista de ejemplo</small>
-              </span>
             </header>
 
             <div class="mg-ref-routine-stats">
               <article class="mg-ref-stat">
                 <span class="mg-ref-stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m5 5 14 14M7 3l2 2-4 4-2-2m14 8 2 2-4 4-2-2M18 3l3 3M3 18l3 3"/></svg></span>
-                <div><strong>{{tieneRutinaAsignadaGym ? diaEntrenamientoActual : rutinaVisualReferencia.dia}}</strong><small>{{tieneRutinaAsignadaGym ? 'Día de entrenamiento' : rutinaVisualReferencia.grupo}}</small></div>
+                <div><strong>{{tieneRutinaAsignadaGym ? diaEntrenamientoActual : 'Pendiente'}}</strong><small>Día de entrenamiento</small></div>
               </article>
               <article class="mg-ref-stat">
                 <span class="mg-ref-stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M7 3v4m10-4v4M3 10h18"/></svg></span>
-                <div><strong>{{tieneRutinaAsignadaGym ? (minutosEstimadosRutina+' min') : rutinaVisualReferencia.duracion}}</strong><small>Duración estimada</small></div>
+                <div><strong>{{tieneRutinaAsignadaGym ? (minutosEstimadosRutina+' min') : 'Por definir'}}</strong><small>Duración estimada</small></div>
               </article>
               <article class="mg-ref-stat">
                 <span class="mg-ref-stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 18V5m0 13h16M7 15l5-5 3 2 5-7"/></svg></span>
-                <div><strong>{{tieneRutinaAsignadaGym ? (nivelEntrenamiento || 'Por definir') : rutinaVisualReferencia.intensidad}}</strong><small>Nivel de intensidad</small></div>
+                <div><strong>{{tieneRutinaAsignadaGym ? (nivelEntrenamiento || 'Por definir') : 'Por definir'}}</strong><small>Nivel de intensidad</small></div>
               </article>
             </div>
 
@@ -1448,37 +1443,17 @@ import {
               <header class="mg-ref-exercises-heading">
                 <div>
                   <h2>Ejercicios de hoy</h2>
-                  <p *ngIf="tieneRutinaAsignadaGym">{{ejerciciosCompletadosVista}} de {{ejerciciosDisponiblesCliente}} completados</p>
-                  <p *ngIf="!tieneRutinaAsignadaGym">{{ejerciciosCompletadosReferencia}} de {{rutinaVisualReferencia.ejercicios.length}} completados · Ejemplo interactivo</p>
+                  <p>{{ejerciciosCompletadosVista}} de {{ejerciciosDisponiblesCliente}} completados</p>
                 </div>
-                <strong class="mg-ref-exercise-percent">{{tieneRutinaAsignadaGym ? porcentajeCompletadoVista : porcentajeCompletadoReferencia}}%</strong>
+                <strong class="mg-ref-exercise-percent">{{porcentajeCompletadoVista}}%</strong>
               </header>
 
               <div *ngIf="tieneRutinaAsignadaGym" class="mg-ref-exercise-progress" role="progressbar" [attr.aria-valuenow]="ejerciciosCompletadosVista" [attr.aria-valuemax]="ejerciciosDisponiblesCliente" aria-valuemin="0" aria-label="Ejercicios completados">
                 <span [style.width.%]="porcentajeCompletadoVista"></span>
               </div>
 
-              <div *ngIf="!tieneRutinaAsignadaGym" class="mg-ref-exercise-progress mg-ref-progress-example"
-                role="progressbar" [attr.aria-valuenow]="ejerciciosCompletadosReferencia" [attr.aria-valuemax]="rutinaVisualReferencia.ejercicios.length" aria-valuemin="0" aria-label="Ejemplo de progreso de ejercicios">
-                <span [style.width.%]="porcentajeCompletadoReferencia"></span>
-              </div>
-
-              <div *ngIf="!tieneRutinaAsignadaGym" class="mg-ref-exercise-list mg-ref-example-exercises"
-                   aria-label="Ejercicios ilustrativos de la referencia">
-                <div *ngFor="let e of rutinaVisualReferencia.ejercicios" class="mg-ref-exercise-row"
-                     [class.is-completed]="e.completado">
-                  <button type="button" class="mg-ref-check mg-ref-example-check" role="checkbox"
-                          [attr.aria-checked]="e.completado"
-                          [attr.aria-label]="(e.completado ? 'Desmarcar ' : 'Marcar como completado: ') + e.nombre"
-                          (click)="alternarEjercicioReferencia(e)">
-                    <span *ngIf="e.completado" aria-hidden="true">✓</span>
-                  </button>
-                  <div class="mg-ref-exercise-info">
-                    <strong>{{e.nombre}}</strong>
-                    <span>{{e.indicacion}}</span>
-                  </div>
-                  <span class="mg-ref-exercise-weight">{{e.peso}}</span>
-                </div>
+              <div *ngIf="!tieneRutinaAsignadaGym" class="mg-ref-info" role="status">
+                Tu entrenador todavía no ha publicado ejercicios para tu rutina. Cuando los agregue, aparecerán aquí.
               </div>
 
               <div *ngIf="tieneRutinaAsignadaGym" class="mg-ref-exercise-list">
@@ -1486,7 +1461,7 @@ import {
                   <button type="button" class="mg-ref-check" role="checkbox"
                     [attr.aria-checked]="ejercicioCompletadoVista(e)"
                     [attr.aria-label]="(ejercicioCompletadoVista(e) ? 'Desmarcar ' : 'Marcar como completado: ') + e.ejercicio"
-                    [disabled]="!membresiaActual || rutinaVistaGuardandoId>0 || rutinaVistaCerradaHoy"
+                    [disabled]="!membresiaActual || rutinaVistaGuardandoId>0 || rutinaVistaCerradaHoy || !!rutinaVistaCompletadosGuardados[e.id_detalle_rutina]"
                     (click)="alternarEjercicioVista(e)">
                     <span *ngIf="ejercicioCompletadoVista(e)" aria-hidden="true">✓</span>
                   </button>
@@ -1510,10 +1485,13 @@ import {
                 El entrenamiento de hoy ya quedó guardado en tu progreso. Puedes revisar tus resultados en Mi progreso.
                 <button type="button" (click)="abrirModulo('progreso')">Ver progreso</button>
               </div>
+              <div *ngIf="tieneRutinaAsignadaGym && ejerciciosDisponiblesCliente>0 && ejerciciosCompletadosVista===ejerciciosDisponiblesCliente && !rutinaVistaSesionId && !rutinaVistaCerradaHoy" class="mg-ref-info" role="status">
+                Ya completaste los ejercicios asignados. Tus avances se conservan hasta que tu entrenador publique otros.
+              </div>
               <p *ngIf="rutinaVistaError" class="mg-ref-error" role="alert">{{rutinaVistaError}}</p>
-              <footer class="mg-ref-exercises-footer" *ngIf="tieneRutinaAsignadaGym && !rutinaVistaCerradaHoy">
+              <footer class="mg-ref-exercises-footer" *ngIf="tieneRutinaAsignadaGym && !rutinaVistaCerradaHoy && (ejerciciosCompletadosVista<ejerciciosDisponiblesCliente || rutinaVistaSesionId>0)">
                 <span>{{ejerciciosCompletadosVista ? 'Los ejercicios marcados se guardan en tu sesión real.' : 'Marca los ejercicios cuando los termines. Se guardarán en tu cuenta.'}}</span>
-                <button type="button" [disabled]="!membresiaActual || rutinaVistaGuardandoId>0 || rutinaVistaFinalizando || ejerciciosCompletadosVista===0"
+                <button type="button" [disabled]="!membresiaActual || rutinaVistaGuardandoId>0 || rutinaVistaFinalizando || !rutinaVistaSesionId || ejerciciosCompletadosVista===0"
                   (click)="finalizarRutinaVista()">
                   {{rutinaVistaFinalizando ? 'Guardando…' : 'Guardar entrenamiento'}}
                 </button>
@@ -2057,6 +2035,7 @@ import {
           *ngIf="moduloActivo==='progreso' || moduloActivo==='calendario' || moduloActivo==='avisos' || moduloActivo==='soporte'"
           [modulo]="moduloActivo"
           [gymInfo]="gymInfo"
+          [consultaInicial]="consultaInicialSocio"
           (notificacionesCambio)="avisosNoLeidos=$event"
           (navegar)="abrirModulo($event)">
         </app-cliente-experiencia>
@@ -2724,37 +2703,10 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   procesandoCompra=false;
   procesandoSolicitudRutina=false;
   solicitudRutinaPendiente:any=null;
-  /** Referencia de la captura de GymFIT. Solo se muestra en ausencia de rutina publicada:
-   * NUNCA se envía a la API, modifica el progreso ni sustituye una rutina real. */
-  readonly rutinaVisualReferencia={
-    nombre:'Fuerza total',
-    semana:'Semana 3 de 8',
-    dia:'Día 2',
-    grupo:'Tren inferior + core',
-    duracion:'45 min',
-    intensidad:'Intermedio',
-    ejercicios:[
-      {nombre:'Sentadilla con barra',indicacion:'4 series · 8–10 reps',peso:'60 kg',completado:false},
-      {nombre:'Press de banca',indicacion:'4 series · 8–10 reps',peso:'35 kg',completado:false},
-      {nombre:'Remo con mancuerna',indicacion:'3 series · 12 reps',peso:'18 kg',completado:false},
-      {nombre:'Plancha frontal',indicacion:'3 series · 45 segundos',peso:'Peso corporal',completado:false}
-    ]
-  };
-
-  /** Marca/desmarca la demostración: no escribe avances ficticios en la base de datos. */
-  alternarEjercicioReferencia(e:{completado:boolean}):void{
-    e.completado=!e.completado;
-  }
-  get ejerciciosCompletadosReferencia():number{
-    return this.rutinaVisualReferencia.ejercicios.filter(e=>e.completado).length;
-  }
-  get porcentajeCompletadoReferencia():number{
-    const total=this.rutinaVisualReferencia.ejercicios.length;
-    return total ? Math.round(this.ejerciciosCompletadosReferencia*100/total) : 0;
-  }
-
   /** Progreso respaldado por una sesión registrada en MySQL, no datos de ejemplo. */
   rutinaVistaCompletados:Record<number,boolean>={};
+  // Las sesiones ya finalizadas permanecen completadas al publicar más ejercicios.
+  rutinaVistaCompletadosGuardados:Record<number,boolean>={};
   rutinaVistaSesionId=0;
   rutinaVistaGuardandoId=0;
   rutinaVistaFinalizando=false;
@@ -2943,7 +2895,8 @@ export class UsuarioComponent implements OnInit, OnDestroy {
         if(disponible('Productos')) this.productosDisponibles=this.normalizarProductosPortal(r.productos);
         if(disponible('Planes') && disponible('Pagos')) this.preseleccionarPlanActual();
         this.cargarContadorAvisos();
-        if(this.moduloActivo==='casa' && !this.sesionCasaActiva && !this.sesionCasaTerminada){
+        if((this.moduloActivo==='rutinas' && !this.rutinaVistaGuardandoId && !this.rutinaVistaFinalizando) ||
+           (this.moduloActivo==='casa' && !this.sesionCasaActiva && !this.sesionCasaTerminada)){
           this.cargarEntrenamientoCasa();
         }
       },
@@ -3081,6 +3034,14 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     }
   }
 
+  /** Acceso directo desde Inicio: abre la consulta de membresía ya preparada. */
+  consultaInicialSocio: 'membresia' | '' = '';
+
+  abrirConsultaMembresiaDesdeInicio():void {
+    this.consultaInicialSocio='membresia';
+    this.abrirModulo('soporte');
+  }
+
   abrirModulo(m:string,desdeUrl=false){
     this.mobileMenuAbierto=false;
     m=m==='pedidos' ? 'pagos' : ['clases','reservas'].includes(m) ? 'inicio'
@@ -3091,6 +3052,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
       this.filtroReservasPortal='proximas';
     }
     this.moduloActivo=m;
+    if(m!=='soporte')this.consultaInicialSocio='';
     if(m==='pagos'){
       this.pestanaMembresia='pagos';
       this.cargarHistorialComprasYPedidos();
@@ -3486,6 +3448,9 @@ export class UsuarioComponent implements OnInit, OnDestroy {
         if(disponible('Compras')) this.compras=sortNewest(uniqueById(safeArray(r.compras),['id_venta']),'fecha_venta');
         if(disponible('Productos')) this.productosDisponibles=this.normalizarProductosPortal(r.productos);
         this.preseleccionarPlanActual();
+        if(this.moduloActivo==='rutinas' && !this.rutinaVistaGuardandoId && !this.rutinaVistaFinalizando){
+          this.cargarEntrenamientoCasa();
+        }
         if(mostrarAviso && !this.modulosConError.length)this.ok('Información actualizada');
         else if(mostrarAviso)this.ok('Se actualizaron los módulos disponibles. Revisa los pendientes.');
         this.finalizarSincronizacionCliente();
@@ -3733,6 +3698,10 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   }
   irSiguientePaso(){this.abrirModulo(this.siguientePasoModulo);}
 
+  irMasInformacionInicio():void{
+    document.getElementById('mg-informacion-inicio')?.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+
   /** El socio ve únicamente planes publicados o finalizados, nunca borradores internos. */
   get rutinasVisiblesCliente(): any[] {
     return this.rutinas.filter((r:any) => ['activo','finalizado'].includes(
@@ -3777,22 +3746,33 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     const total=this.ejerciciosDisponiblesCliente;
     return total ? Math.round(100*this.ejerciciosCompletadosVista/total) : 0;
   }
-  /** Reconstruir los checks solo de la rutina actual y del registro guardado hoy. */
+  /** Respeta ejercicios terminados en MySQL y deja disponibles los agregados por el entrenador. */
   sincronizarRutinaVistaConServidor(activa:any,historial:any[]):void{
     const idRutina=Number(this.rutinaActual?.id_rutina||0);
     const hoy=localDateIso();
-    const esDeRutina=(sesion:any)=>Number(sesion?.id_rutina||0)===idRutina;
+    const esDeRutina=(s:any)=>idRutina>0 && Number(s?.id_rutina||0)===idRutina;
     const sesionActiva=activa && esDeRutina(activa) ? activa : null;
-    const terminada= !sesionActiva && Array.isArray(historial) ? historial.find((s:any)=>
-      esDeRutina(s) && ['Completada','Parcial'].includes(String(s?.estado||'')) &&
+    const finalizadas=(Array.isArray(historial)?historial:[]).filter((s:any)=>
+      esDeRutina(s) && ['Completada','Parcial'].includes(String(s?.estado||'')));
+    const terminadaHoy=!sesionActiva ? finalizadas.find((s:any)=>
       String(s?.fecha||'').slice(0,10)===hoy) : null;
-    const vista=sesionActiva||terminada;
     this.rutinaVistaSesionId=sesionActiva ? Number(sesionActiva.id_sesion_casa||0) : 0;
-    this.rutinaVistaCerradaHoy=Boolean(terminada);
-    this.rutinaVistaCompletados={};
-    for(const e of (vista?.detalles||[])){
-      this.rutinaVistaCompletados[Number(e?.id_detalle_rutina||0)]=Boolean(e?.completado);
+    this.rutinaVistaCompletadosGuardados={};
+    for(const sesion of finalizadas){
+      for(const e of (sesion?.detalles||[])){
+        const id=Number(e?.id_detalle_rutina||0);
+        if(id>0 && e?.completado)this.rutinaVistaCompletadosGuardados[id]=true;
+      }
     }
+    this.rutinaVistaCompletados={...this.rutinaVistaCompletadosGuardados};
+    for(const e of (sesionActiva?.detalles||[])){
+      const id=Number(e?.id_detalle_rutina||0);
+      if(id>0 && !this.rutinaVistaCompletadosGuardados[id]){
+        this.rutinaVistaCompletados[id]=Boolean(e?.completado);
+      }
+    }
+    const total=this.ejerciciosDisponiblesCliente;
+    this.rutinaVistaCerradaHoy=Boolean(terminadaHoy && total>0 && this.ejerciciosCompletadosVista===total);
     this.rutinaVistaInicioMs=sesionActiva?.fecha ? (Date.parse(sesionActiva.fecha)||Date.now()):Date.now();
     this.rutinaVistaError='';
   }
@@ -3803,7 +3783,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   alternarEjercicioVista(e:any):void{
     const idEjercicio=Number(e?.id_detalle_rutina||0);
     const idRutina=Number(this.rutinaActual?.id_rutina||0);
-    if(!idEjercicio||!idRutina||this.rutinaVistaGuardandoId||this.rutinaVistaFinalizando||this.rutinaVistaCerradaHoy)return;
+    if(!idEjercicio||!idRutina||this.rutinaVistaCompletadosGuardados[idEjercicio]||this.rutinaVistaGuardandoId||this.rutinaVistaFinalizando||this.rutinaVistaCerradaHoy)return;
     if(!this.membresiaActual){this.rutinaVistaError='Se requiere una membresía activa para registrar ejercicios.';return;}
     const nuevoEstado=!this.ejercicioCompletadoVista(e);
     this.rutinaVistaGuardandoId=idEjercicio;
@@ -3839,9 +3819,12 @@ export class UsuarioComponent implements OnInit, OnDestroy {
         if(!id){this.rutinaVistaGuardandoId=0;this.rutinaVistaError='El sistema no confirmó la sesión de entrenamiento.';return;}
         this.rutinaVistaSesionId=id;
         this.rutinaVistaInicioMs=sesion?.fecha?(Date.parse(sesion.fecha)||Date.now()):Date.now();
-        this.rutinaVistaCompletados={};
+        this.rutinaVistaCompletados={...this.rutinaVistaCompletadosGuardados};
         for(const item of (sesion?.detalles||[])){
-          this.rutinaVistaCompletados[Number(item?.id_detalle_rutina||0)]=Boolean(item?.completado);
+          const itemId=Number(item?.id_detalle_rutina||0);
+          if(itemId>0 && !this.rutinaVistaCompletadosGuardados[itemId]){
+            this.rutinaVistaCompletados[itemId]=Boolean(item?.completado);
+          }
         }
         guardar(id);
       },

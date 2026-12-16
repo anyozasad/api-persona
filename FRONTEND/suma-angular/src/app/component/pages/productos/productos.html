@@ -53,7 +53,7 @@
         <div><b>Identificación</b><small>Datos principales del producto</small></div>
       </div>
 
-      <label>
+      <label *ngIf="!editando">
         <span class="field-label">Categoría</span>
         <select name="id_categoria" [(ngModel)]="producto.id_categoria" required>
           <option [ngValue]="0" disabled>Seleccione una categoría</option>
@@ -210,111 +210,6 @@
     <p class="gd-admin-shop-empty" *ngIf="cargando">Cargando catálogo de MySQL…</p>
   </section>
 
-  <section class="producto-card producto-list-card">
-    <div class="list-heading">
-      <div>
-        <span class="card-kicker">CATÁLOGO</span>
-        <h3>Productos registrados</h3>
-        <p>Consulta los artículos, fotografías, precios y cantidades disponibles.</p>
-      </div>
-      <div class="buscador-productos">
-        <span>⌕</span>
-        <input [(ngModel)]="busqueda" aria-label="Buscar productos por nombre, código o categoría"
-               placeholder="Buscar por nombre, código o categoría">
-      </div>
-    </div>
-
-    @if (cargando) {
-      <div class="loading-productos">
-        <span class="loading-ring"></span>
-        <b>Cargando productos...</b>
-      </div>
-    } @else {
-      <div class="tabla-productos">
-        <table>
-          <thead>
-            <tr>
-              <th>Producto</th>
-              <th>Código</th>
-              <th>Categoría</th>
-              <th>Precio venta</th>
-              <th>Existencias</th>
-              <th>Estado</th>
-              <th class="th-actions">Acciones</th>
-            </tr>
-          </thead>
-          <tbody>
-            @for (item of productosFiltrados; track item.id_producto) {
-              <tr [class.stock-row-alert]="esStockBajo(item)">
-                <td>
-                  <div class="producto-identidad">
-                    @if (fotoVisible(item.foto)) {
-                      <img class="producto-foto" [src]="item.foto" [alt]="item.nombre_producto">
-                    } @else {
-                      <span class="producto-avatar">{{ inicialProducto(item.nombre_producto) }}</span>
-                    }
-                    <div>
-                      <b>{{ item.nombre_producto }}</b>
-                      <small>{{ item.unidad_medida || 'Unidad' }}</small>
-                      @if (!fotoVisible(item.foto)) {
-                        <small class="producto-foto-pendiente">Foto pendiente en MySQL</small>
-                      }
-                    </div>
-                  </div>
-                </td>
-                <td><span class="codigo-chip">{{ item.codigo_producto }}</span></td>
-                <td>{{ item.categoria?.nombre_categoria ?? item.id_categoria }}</td>
-                <td><b class="precio-tabla">S/ {{ item.precio_venta | number:'1.2-2' }}</b></td>
-                <td>
-                  <div class="stock-cell">
-                    <b>{{ item.stock }}</b>
-                    <span [class.stock-alert]="esStockBajo(item)">
-                      {{ esStockBajo(item) ? 'Stock bajo' : 'Disponible' }}
-                    </span>
-                  </div>
-                </td>
-                <td><span class="estado-chip" [class.inactivo]="item.estado !== 'Activo'">{{ item.estado }}</span></td>
-                <td class="acciones-tabla">
-                  <button type="button" class="editar-btn" [disabled]="fotoCargandoId !== null"
-                    [title]="fotoVisible(item.foto) ? 'Editar producto o cambiar su fotografía' : 'Elegir una foto real del gimnasio o subir otra desde tu equipo'"
-                    (click)="fotoVisible(item.foto) ? editar(item) : abrirGaleriaProducto(item)">{{
-                      fotoCargandoId === item.id_producto ? 'Guardando foto...' :
-                      (fotoVisible(item.foto) ? 'Editar / cambiar foto' : 'Elegir foto')
-                    }}</button>
-                  <button type="button" class="peligro" (click)="eliminar(item.id_producto!)">Desactivar</button>
-                </td>
-              </tr>
-            } @empty {
-              <tr>
-                <td colspan="7">
-                  <div class="empty-productos">
-                    <span>▦</span>
-                    @if (error) {
-                      <b>No se pudo cargar el catálogo</b>
-                      <p>{{ error }}</p>
-                    } @else if (busqueda) {
-                      <b>No hay resultados para esta búsqueda</b>
-                      <p>Prueba con otro nombre o código.</p>
-                    } @else {
-                      <b>No hay productos en la base conectada</b>
-                      <p>Base consultada: {{ diagnosticoFotos?.base_datos || 'pendiente de verificar' }}.
-                        Si registraste productos en otra laptop, necesitas recuperar su base MySQL;
-                        actualizar GitHub no transfiere registros.</p>
-                    }
-                    <button type="button" class="boton-secundario" (click)="listar()">Volver a consultar MySQL</button>
-                  </div>
-                </td>
-              </tr>
-            }
-          </tbody>
-        </table>
-      </div>
-      <div class="tabla-footer">
-        <span>Mostrando {{ productosFiltrados.length }} de {{ totalProductos }} productos</span>
-        <span *ngIf="productosSinFoto > 0" class="footer-alert">{{ productosSinFoto }} producto(s) sin fotografía</span>
-      </div>
-    }
-  </section>
   <!-- Semana 05: galería de fotografías que YA están dentro del proyecto. -->
   <div class="foto-catalogo-overlay" *ngIf="galeriaProducto as seleccionado"
        (click)="cerrarGaleriaProducto()">

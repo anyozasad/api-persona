@@ -55,7 +55,7 @@ import { AuthService } from '../../../auth.service';
             <div class="register-row">
               <label>
                 DNI
-                <div class="register-input-wrap"><span aria-hidden="true">▣</span><input name="nuevoDniGym" [(ngModel)]="dni" (input)="error=''" placeholder="Número de documento" inputmode="numeric" autocomplete="off" maxlength="15" required></div>
+                <div class="register-input-wrap"><span aria-hidden="true">▣</span><input name="nuevoDniGym" [(ngModel)]="dni" (ngModelChange)="dni = limpiarDni($event); error=''" placeholder="8 dígitos" inputmode="numeric" autocomplete="off" minlength="8" maxlength="8" pattern="[0-9]{8}" required></div>
               </label>
               <label>
                 Correo electrónico
@@ -120,6 +120,10 @@ export class RegisterComponent {
     }
   }
 
+  limpiarDni(valor: string): string {
+    return String(valor || '').replace(/[^0-9]/g, '').slice(0, 8);
+  }
+
   registrar(): void {
     if (this.cargando) return;
     this.error = '';
@@ -127,6 +131,10 @@ export class RegisterComponent {
 
     if (!this.nombre.trim() || !this.apellido.trim() || !this.dni.trim()) {
       this.error = 'Completa tus nombres, apellidos y DNI.';
+      return;
+    }
+    if (!/^[0-9]{8}$/.test(this.dni)) {
+      this.error = 'El DNI debe tener exactamente 8 números.';
       return;
     }
     if (!this.terminos) {

@@ -189,7 +189,7 @@ export class ProductosComponent implements OnInit {
     if (typeof document === 'undefined') return;
     setTimeout(() => {
       document.getElementById('mallqui-formulario-producto')
-        ?.querySelector<HTMLSelectElement>('select[name="id_categoria"]')
+        ?.querySelector<HTMLInputElement | HTMLSelectElement>(this.editando ? 'input[name="codigo_producto"]' : 'select[name="id_categoria"]')
         ?.focus({ preventScroll: true });
     }, 0);
   }

@@ -18,7 +18,7 @@ bootstrapApplication(AppComponent, {
 // Mantener recursos públicos visitados disponibles cuando el navegador pierde
 // la red, sin descargar otra vez todos los archivos después del primer render.
 // El service worker hace caché bajo demanda, no una precarga masiva.
-if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
+if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && !['localhost','127.0.0.1'].includes(location.hostname)) {
   const registrarOffline = () => {
     navigator.serviceWorker.register('/mallqui-offline-sw.js', { scope: '/' })
       .catch(() => { /* La aplicación continúa si no hay soporte PWA. */ });

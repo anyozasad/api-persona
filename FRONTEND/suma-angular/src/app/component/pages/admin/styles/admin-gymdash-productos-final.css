@@ -269,3 +269,28 @@
     font-size:27px!important;
   }
 }
+
+/* Formulario de producto centrado: el cuadro no debe heredar los 23px
+   de padding de las tarjetas del catálogo ni el margen de otros headers. */
+#mallqui-gymdash-reference.gd-products-screen .productos-page
+.producto-form-dialog.producto-card {
+  padding:0!important;
+  margin:0!important;
+  max-height:calc(100dvh - 40px)!important;
+}
+#mallqui-gymdash-reference.gd-products-screen .productos-page
+.producto-form-dialog .producto-modal-heading.card-heading {
+  margin:0!important;
+  padding:20px 24px 16px!important;
+  flex:0 0 auto!important;
+}
+@media(max-width:640px){
+  #mallqui-gymdash-reference.gd-products-screen .productos-page
+  .producto-form-dialog.producto-card {
+    max-height:calc(100dvh - 20px)!important;
+  }
+  #mallqui-gymdash-reference.gd-products-screen .productos-page
+  .producto-form-dialog .producto-modal-heading.card-heading {
+    padding:16px 17px 13px!important;
+  }
+}
