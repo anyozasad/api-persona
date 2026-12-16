@@ -1393,12 +1393,14 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
               <div class="gf-form-two">
                 <label>Categoría
                   <select name="gfCategoria" [(ngModel)]="gdRutinaForm.categoria" required>
+                    <option value="" disabled>Seleccionar categoría</option>
                     <option>Cardio</option><option>Fuerza</option><option>Flexibilidad</option>
                     <option>Funcional</option><option>Mixto</option>
                   </select>
                 </label>
                 <label>Dificultad
                   <select name="gfDificultad" [(ngModel)]="gdRutinaForm.dificultad" required>
+                    <option value="" disabled>Seleccionar dificultad</option>
                     <option>Principiante</option><option>Intermedio</option><option>Avanzado</option>
                   </select>
                 </label>
@@ -5271,9 +5273,9 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   }
   private gdRutinaVacia():any {
     return {id_cliente:0,id_entrenador:0,nombre_rutina:'',objetivo:'',
-      descripcion:'',fecha_inicio:this.fechaLocalHoy(),estado:'Inactivo',
-      duracion_min:45,ejercicios_previstos:8,categoria:'Cardio',
-      dificultad:'Principiante',video_url:''};
+      descripcion:'',fecha_inicio:'',estado:'Inactivo',
+      duracion_min:null,ejercicios_previstos:null,categoria:'',
+      dificultad:'',video_url:''};
   }
   get gdEjercicios():any[] {
     return (this.rutinas||[]).flatMap((r:any)=>
@@ -5528,17 +5530,17 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       descripcion:String(this.gdRutinaForm.descripcion||'').trim(),
       duracion_min:Number(this.gdRutinaForm.duracion_min),
       ejercicios_previstos:Number(this.gdRutinaForm.ejercicios_previstos),
-      categoria:String(this.gdRutinaForm.categoria||'Cardio'),
-      dificultad:String(this.gdRutinaForm.dificultad||'Principiante'),
+      categoria:String(this.gdRutinaForm.categoria||'').trim(),
+      dificultad:String(this.gdRutinaForm.dificultad||'').trim(),
       video_url:String(this.gdRutinaForm.video_url||'').trim() || null,
       objetivo:String(this.gdRutinaForm.categoria||'')+' · '+String(this.gdRutinaForm.dificultad||''),
       estado:'Inactivo'};
     if(!this.clientes.some((c:any)=>Number(c.id_cliente)===d.id_cliente)||
        !this.entrenadores.some((e:any)=>Number(e.id_entrenador)===d.id_entrenador)||
-       !d.nombre_rutina||!/^\d{4}-\d{2}-\d{2}$/.test(String(d.fecha_inicio||'')) ||
+       !d.nombre_rutina||!d.categoria||!d.dificultad||!/^\d{4}-\d{2}-\d{2}$/.test(String(d.fecha_inicio||'')) ||
        !Number.isInteger(d.duracion_min)||d.duracion_min<1||d.duracion_min>600||
        !Number.isInteger(d.ejercicios_previstos)||d.ejercicios_previstos<1||d.ejercicios_previstos>30){
-      this.error='Selecciona un socio, un entrenador y un nombre de rutina.';
+      this.error='Completa todos los campos requeridos de la rutina antes de guardarla.';
       return;
     }
     this.gdRutinaGuardando=true;
