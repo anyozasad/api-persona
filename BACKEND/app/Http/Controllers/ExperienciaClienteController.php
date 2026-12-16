@@ -11,6 +11,7 @@ use App\Models\ClienteMembresia;
 use App\Models\ConfiguracionSistema;
 use App\Models\NotificacionCliente;
 use App\Models\MetaCliente;
+use App\Models\MedicionCliente;
 use App\Models\PagoMembresia;
 use App\Models\PlanEntrenamientoCasa;
 use App\Models\Reserva;
@@ -19,10 +20,61 @@ use App\Models\SesionEntrenamientoCasa;
 use App\Models\SolicitudSoporte;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 class ExperienciaClienteController extends Controller
 {
+    /** Solamente el historial del socio autenticado: las cuentas nuevas empiezan sin medidas. */
+    public function mediciones(Request $request)
+    {
+        $cliente = $this->clienteDelUsuario($request);
+        $medidas = MedicionCliente::where('id_cliente', $cliente->id_cliente)
+            ->orderByDesc('fecha')->orderByDesc('id_medicion')->get()
+            ->map(fn ($m) => [
+                'id' => $m->id_medicion,
+                'fecha' => $m->fecha,
+                'peso' => $m->peso,
+                'grasa' => $m->grasa,
+                'cintura' => $m->cintura,
+                'brazo' => $m->brazo,
+            ])->values();
+        return response()->json(['medidas' => $medidas]);
+    }
+
+    public function registrarMedicion(Request $request)
+    {
+        $cliente = $this->clienteDelUsuario($request);
+        $datos = $request->validate([
+            'fecha' => 'required|date|before_or_equal:today',
+            'peso' => 'nullable|numeric|between:0.01,999.99',
+            'grasa' => 'nullable|numeric|between:0,100',
+            'cintura' => 'nullable|numeric|between:0.01,999.99',
+            'brazo' => 'nullable|numeric|between:0.01,999.99',
+        ]);
+        $valores = [];
+        $tieneMedida = false;
+        foreach (['peso', 'grasa', 'cintura', 'brazo'] as $campo) {
+            $valor = $datos[$campo] ?? null;
+            $valores[$campo] = $valor === '' ? null : $valor;
+            if ($valores[$campo] !== null) $tieneMedida = true;
+        }
+        if (!$tieneMedida) {
+            throw ValidationException::withMessages([
+                'peso' => ['Registra al menos una medida real antes de guardar.'],
+            ]);
+        }
+        $medicion = MedicionCliente::create([
+            'id_cliente' => $cliente->id_cliente,
+            'fecha' => $datos['fecha'],
+            ...$valores,
+        ]);
+        return response()->json([
+            'mensaje' => 'Medición guardada correctamente en tu cuenta.',
+            'medida' => $medicion,
+        ], 201);
+    }
+
     public function progreso(Request $request)
     {
         $cliente = $this->clienteDelUsuario($request);

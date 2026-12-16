@@ -228,6 +228,8 @@ Route::middleware(['auth:sanctum', 'rol:Cliente', 'auditoria'])->prefix('mi-cuen
     Route::get('/progreso', [ExperienciaClienteController::class, 'progreso']);
     Route::get('/mediciones', [ExperienciaClienteController::class, 'mediciones']);
     Route::post('/mediciones', [ExperienciaClienteController::class, 'registrarMedicion']);
+    Route::get('/mediciones', [ExperienciaClienteController::class, 'mediciones']);
+    Route::post('/mediciones', [ExperienciaClienteController::class, 'registrarMedicion']);
     Route::get('/meta', [ExperienciaClienteController::class, 'meta']);
     Route::put('/meta', [ExperienciaClienteController::class, 'guardarMeta']);
     Route::get('/calendario', [ExperienciaClienteController::class, 'calendario']);

@@ -75,6 +75,10 @@ if [ -n "${DB_HOST:-}" ] && [ -n "${DB_USERNAME:-}" ] && [ -n "${DB_PASSWORD:-}"
     php artisan migrate --path=database/migrations/2026_12_14_183000_create_pagos_mercadopago_invitados_table.php --force --no-interaction \
         || echo "[Mallqui Gym] Error preparando tabla para checkout de planes de visitantes." >&2
 
+    # Activar mediciones privadas de socios sin crear datos de demostración.
+    php artisan migrate --path=database/migrations/2026_12_16_100000_create_mediciones_cliente_table.php --force --no-interaction \
+        || echo "[Mallqui Gym] No se pudo habilitar la tabla de mediciones." >&2
+
     # Procesador de avisos programados mientras la instancia esté activa.
     php artisan schedule:work > storage/logs/notificaciones-scheduler.log 2>&1 &
 fi
