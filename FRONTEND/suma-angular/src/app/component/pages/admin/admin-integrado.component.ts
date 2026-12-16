@@ -5425,6 +5425,12 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     if(esVideo)this.gdEjercicioArchivoVideo=archivo;
     else this.gdEjercicioArchivoImagen=archivo;
   }
+  /** Notificar a las pestañas Entrenador que hay datos nuevos en MySQL. */
+  private gdNotificarRutinasActualizadas():void {
+    if(typeof window==='undefined')return;
+    try { window.localStorage.setItem('mallqui-gym-rutinas-sync',String(Date.now())); }
+    catch { /* La actualización por consulta periódica sigue disponible. */ }
+  }
   gdGuardarEjercicio():void {
     if(this.gdEjercicioGuardando)return;
     this.gdEjercicioError='';
@@ -5477,6 +5483,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
         this.gdCerrarEjercicio();
         this.gdEjercicioEditandoId=0;
         this.cargarRutinas();
+        this.gdNotificarRutinasActualizadas();
         this.ok('Ejercicio guardado correctamente.');
       },
       error:(err:any)=>{
@@ -5500,7 +5507,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     }
     if(!confirm('¿Eliminar este ejercicio de la rutina?'))return;
     this.api.eliminarDetalleRutina(id).subscribe({
-      next:()=>{this.gdEjercicioMenuId=null;this.cargarRutinas();this.ok('Ejercicio eliminado.');},
+      next:()=>{this.gdEjercicioMenuId=null;this.cargarRutinas();this.gdNotificarRutinasActualizadas();this.ok('Ejercicio eliminado.');},
       error:(err:any)=>this.mostrarError(err)
     });
   }
@@ -5546,7 +5553,9 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     this.gdRutinaGuardando=true;
     this.api.crearRutina(d).subscribe({next:()=>{
       this.gdRutinaGuardando=false;this.gdRutinaFormularioAbierto=false;
-      this.cargarRutinas();this.ok('Borrador asignado. El entrenador añadirá los ejercicios y lo activará.');
+      this.gdRutinasVista='reales';
+      this.cargarRutinas();this.gdNotificarRutinasActualizadas();
+      this.ok('Borrador asignado al entrenador. Aparecerá en su pantalla de Rutinas para añadir ejercicios y publicarla.');
     },error:(err:any)=>{this.gdRutinaGuardando=false;this.mostrarError(err);}});
   }
 
