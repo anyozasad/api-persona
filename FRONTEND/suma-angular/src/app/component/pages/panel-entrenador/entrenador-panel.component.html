@@ -462,6 +462,7 @@
                     </div>
                   </li>
                 </ul>
+                <p *ngIf="errorCumplimiento" class="trainer-routine-compliance-error" role="alert">{{errorCumplimiento}}</p>
                 <p *ngIf="!r.detalles?.length" class="trainer-empty trainer-empty-inline">Pendiente: Dashboard todavía no ha asignado ejercicios a este socio.</p>
                 <p *ngIf="r.estado==='Inactivo' && r.detalles?.length" class="trainer-empty trainer-empty-inline">La rutina está en borrador. Publícala antes de confirmar que el socio realizó los ejercicios.</p>
                 <div class="trainer-actions trainer-routine-bottom trainer-routine-expand-actions" *ngIf="r.estado!=='Finalizado'">
