@@ -1037,7 +1037,7 @@ describe('Portal Entrenador - funcionalidad real y acceso seguro', () => {
     component.rutinas=[rutina];
     component.abrirVerificacionEjercicio(rutina,{id_detalle_rutina:99,ejercicio:'Ajeno'});
     expect(component.verificacionEjercicioId).toBe(0);
-    expect(component.error).toContain('no se encontró');
+    expect(component.error.toLowerCase()).toContain('no se encontró');
   });
 
   it('si un socio no tiene ejercicios, no inventa ninguno con el nombre de la rutina', () => {
