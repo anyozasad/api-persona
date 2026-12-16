@@ -955,7 +955,7 @@ export class EntrenadorPanelComponent implements OnInit, OnDestroy {
     if (seccion === 'reservas') this.filtroClaseId = 0;
     this.gdMenuCuentaAbierto=false;
     if (seccion === 'ejercicios') {
-      this.gdRutinaEjercicioSeleccionada=Number(this.rutinas.find(r=>r.estado==='Inactivo')?.id_rutina||0);
+      this.gdRutinaEjercicioSeleccionada=0; // La Biblioteca abre con todos los ejercicios asignados.
     }
     this.error = '';
   }
