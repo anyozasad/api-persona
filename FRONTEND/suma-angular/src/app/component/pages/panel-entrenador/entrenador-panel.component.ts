@@ -139,6 +139,11 @@ export class EntrenadorPanelComponent implements OnInit, OnDestroy {
   // Sincroniza desde el servidor sin descartar formularios en edición.
   private actualizacionAutomaticaId: ReturnType<typeof setInterval> | null = null;
   private readonly refrescarAlVolver = () => this.actualizarDesdeServidor();
+  /** Dashboard y Entrenador pueden estar abiertos en distintas pestañas. */
+  private readonly alActualizarRutinasDashboard = (evento: StorageEvent) => {
+    if (evento.key === 'mallqui-gym-rutinas-sync') this.sincronizarRutinasAsignadas();
+  };
+  private consultandoRutinasAsignadas = false;
 
   constructor(private api: GymApiService, private auth: AuthService, private router: Router) {}
 
@@ -147,8 +152,9 @@ export class EntrenadorPanelComponent implements OnInit, OnDestroy {
     this.menuContraido=this.vistaMovilEntrenador;
     this.cargar();
     if (typeof window !== 'undefined') {
-      this.actualizacionAutomaticaId = setInterval(() => this.actualizarDesdeServidor(), 30000);
+      this.actualizacionAutomaticaId = setInterval(() => this.actualizarDesdeServidor(), 15000);
       window.addEventListener('focus', this.refrescarAlVolver);
+      window.addEventListener('storage', this.alActualizarRutinasDashboard);
       document.addEventListener('visibilitychange', this.refrescarAlVolver);
     }
   }
@@ -160,6 +166,7 @@ export class EntrenadorPanelComponent implements OnInit, OnDestroy {
     }
     if(typeof window !== 'undefined') {
       window.removeEventListener('focus', this.refrescarAlVolver);
+      window.removeEventListener('storage', this.alActualizarRutinasDashboard);
       document.removeEventListener('visibilitychange', this.refrescarAlVolver);
     }
   }
@@ -167,10 +174,36 @@ export class EntrenadorPanelComponent implements OnInit, OnDestroy {
   actualizarDesdeServidor(): void {
     if(typeof document !== 'undefined' && document.hidden)return;
     if(this.cargando || this.cerrandoSesion || this.guardandoHorario || this.guardandoRutina ||
-      this.guardandoEjercicio || !!this.actualizandoReservaId || !!this.confirmacion ||
-      this.formularioHorarioAbierto || this.creandoNuevaRutina || this.rutinaEditandoId > 0 ||
-      this.detalleEditandoId > 0 || !!String(this.detalleForm.ejercicio||'').trim())return;
+      this.guardandoEjercicio || !!this.actualizandoReservaId || !!this.confirmacion)return;
+    // Mientras se redacta una rutina no reemplazar los campos del formulario.
+    // Actualizar únicamente las asignaciones y ejercicios reales del entrenador.
+    if(this.formularioHorarioAbierto || this.creandoNuevaRutina || this.rutinaEditandoId > 0 ||
+      this.detalleEditandoId > 0 || !!String(this.detalleForm.ejercicio||'').trim()){
+      this.sincronizarRutinasAsignadas();
+      return;
+    }
     this.cargar();
+  }
+
+  /** Recibir los ejercicios guardados desde Dashboard usando la sesión del entrenador.
+   * No usar listas de ejemplo ni mezclar rutinas de otros entrenadores. */
+  sincronizarRutinasAsignadas(): void {
+    const entrenadorId = Number(this.resumen?.entrenador?.id_entrenador || 0);
+    if(!entrenadorId || this.consultandoRutinasAsignadas || this.cargando ||
+       this.cerrandoSesion || this.guardandoRutina || this.guardandoEjercicio)return;
+    this.consultandoRutinasAsignadas=true;
+    this.api.rutinasEntrenador().subscribe({
+      next: (datos:any) => {
+        this.consultandoRutinasAsignadas=false;
+        if(!Array.isArray(datos))return;
+        this.rutinas=datos.filter((r:any)=>Number(r?.id_entrenador)===entrenadorId);
+        this.erroresModulos=this.erroresModulos.filter((m:string)=>m!=='rutinas');
+      },
+      error: () => {
+        this.consultandoRutinasAsignadas=false;
+        if(!this.erroresModulos.includes('rutinas'))this.erroresModulos.push('rutinas');
+      }
+    });
   }
 
   private nuevaRutina() {
