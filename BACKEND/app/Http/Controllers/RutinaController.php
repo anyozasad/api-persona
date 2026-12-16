@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Entrenador;
+use App\Support\AvanceRutinas;
 use App\Models\Rutina;
 use App\Models\SolicitudSoporte;
 use Illuminate\Http\Request;
@@ -20,7 +21,7 @@ class RutinaController extends Controller
         if ($request->filled('id_cliente')) $query->where('id_cliente', $request->integer('id_cliente'));
         if ($request->filled('id_entrenador') && !$idEntrenador) $query->where('id_entrenador', $request->integer('id_entrenador'));
         if ($request->filled('estado')) $query->where('estado', $request->input('estado'));
-        return response()->json($query->get());
+        return response()->json(AvanceRutinas::adjuntar($query->get()));
     }
 
     public function store(Request $request)

@@ -3,6 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Clase;
+use App\Models\DetalleSesionEntrenamiento;
+use App\Models\SesionEntrenamientoCasa;
+use App\Support\AvanceRutinas;
+use Illuminate\Support\Facades\DB;
 use App\Models\Cliente;
 use App\Models\Entrenador;
 use App\Models\Reserva;
@@ -86,12 +90,113 @@ class PortalEntrenadorController extends Controller
     {
         $entrenador = $this->entrenadorDelUsuario($request);
 
-        return response()->json(
-            Rutina::with(['cliente:id_cliente,dni,nombres,apellidos,estado', 'detalles'])
-                ->where('id_entrenador', $entrenador->id_entrenador)
-                ->orderByDesc('fecha_inicio')
-                ->get()
-        );
+        $rutinas = Rutina::with(['cliente:id_cliente,dni,nombres,apellidos,estado', 'detalles'])
+            ->where('id_entrenador', $entrenador->id_entrenador)
+            ->orderByDesc('fecha_inicio')
+            ->get();
+        return response()->json(AvanceRutinas::adjuntar($rutinas));
+    }
+
+    /**
+     * El entrenador confirma la realización de UN ejercicio ya asignado.
+     * No crea ni modifica ejercicios del plan, no altera otras rutinas,
+     * y no marca nada como completado hasta guardar en MySQL.
+     */
+    public function confirmarEjercicio(Request $request, string $idRutina, string $idDetalle)
+    {
+        $entrenador = $this->entrenadorDelUsuario($request);
+        $request->validate(['completado' => 'required|accepted']);
+
+        $rutina = Rutina::with('detalles')
+            ->where('id_rutina', $idRutina)
+            ->where('id_entrenador', $entrenador->id_entrenador)
+            ->firstOrFail();
+
+        abort_unless($rutina->estado === 'Activo', 422,
+            'El entrenador solo puede confirmar ejercicios de una rutina publicada.');
+
+        $ejercicio = $rutina->detalles->firstWhere('id_detalle_rutina', (int) $idDetalle);
+        abort_unless($ejercicio, 404, 'Este ejercicio no pertenece a tu rutina.');
+
+        DB::transaction(function () use ($rutina, $ejercicio) {
+            $sesion = SesionEntrenamientoCasa::query()
+                ->where('id_cliente', $rutina->id_cliente)
+                ->where('id_rutina', $rutina->id_rutina)
+                ->whereIn('estado', ['EnCurso', 'Pausada'])
+                ->orderByDesc('fecha')
+                ->lockForUpdate()
+                ->first();
+
+            if (!$sesion) {
+                $sesion = SesionEntrenamientoCasa::create([
+                    'id_cliente' => $rutina->id_cliente,
+                    'id_rutina' => $rutina->id_rutina,
+                    'zona' => 'rutina',
+                    'fecha' => now(),
+                    'duracion_segundos' => 0,
+                    'ejercicios_total' => $rutina->detalles->count(),
+                    'ejercicios_completados' => 0,
+                    'estado' => 'EnCurso',
+                ]);
+            }
+
+            // Registrar los ejercicios nuevos si el entrenador los recibe tras iniciar sesión.
+            foreach ($rutina->detalles as $item) {
+                DetalleSesionEntrenamiento::firstOrCreate(
+                    [
+                        'id_sesion_casa' => $sesion->id_sesion_casa,
+                        'id_detalle_rutina' => $item->id_detalle_rutina,
+                    ],
+                    [
+                        'series_realizadas' => 0,
+                        'repeticiones_realizadas' => 0,
+                        'peso_utilizado' => null,
+                        'completado' => false,
+                    ]
+                );
+            }
+
+            $registro = DetalleSesionEntrenamiento::where('id_sesion_casa', $sesion->id_sesion_casa)
+                ->where('id_detalle_rutina', $ejercicio->id_detalle_rutina)
+                ->firstOrFail();
+            $registro->completado = true;
+            $registro->series_realizadas = max((int) $registro->series_realizadas, (int) $ejercicio->series);
+            $registro->repeticiones_realizadas = max((int) $registro->repeticiones_realizadas, (int) $ejercicio->repeticiones);
+            $registro->save();
+
+            $hechos = DB::table('detalle_sesion_entrenamiento as detalle')
+                ->join('sesiones_entrenamiento_casa as sesion', 'sesion.id_sesion_casa', '=', 'detalle.id_sesion_casa')
+                ->where('sesion.id_rutina', $rutina->id_rutina)
+                ->where('sesion.id_cliente', $rutina->id_cliente)
+                ->where('sesion.estado', '<>', 'Cancelada')
+                ->where('detalle.completado', true)
+                ->distinct()
+                ->pluck('detalle.id_detalle_rutina')
+                ->map(fn ($id) => (int) $id)
+                ->all();
+
+            $idsRutina = $rutina->detalles->pluck('id_detalle_rutina')->map(fn ($id) => (int) $id)->all();
+            $total = count($idsRutina);
+            $completados = count(array_intersect($idsRutina, $hechos));
+
+            $sesion->update([
+                'ejercicios_total' => $total,
+                'ejercicios_completados' => $completados,
+                // Completar la sesión NO finaliza ni despublica la rutina.
+                'estado' => $total > 0 && $completados === $total ? 'Completada' : 'EnCurso',
+            ]);
+        });
+
+        $actualizada = AvanceRutinas::adjuntar(
+            Rutina::with('detalles')->where('id_rutina', $rutina->id_rutina)->get()
+        )->first();
+
+        return response()->json([
+            'mensaje' => 'Ejercicio confirmado por el entrenador y guardado para el socio.',
+            'id_rutina' => (int) $rutina->id_rutina,
+            'ejercicios_completados_ids' => $actualizada->ejercicios_completados_ids,
+            'ejercicios_completados' => $actualizada->ejercicios_completados,
+        ]);
     }
 
     public function clases(Request $request)
