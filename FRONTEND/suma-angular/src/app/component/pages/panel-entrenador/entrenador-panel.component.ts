@@ -129,6 +129,18 @@ export class EntrenadorPanelComponent implements OnInit, OnDestroy {
   rutinaGestionAbiertaId = 0;
   verificandoEjercicioId = 0;
   errorCumplimiento = '';
+  // Identificadores de los datos existentes: jamás crear un ejercicio ficticio en el modal.
+  verificacionRutinaId = 0;
+  verificacionEjercicioId = 0;
+  get rutinaVerificacionActual():any|null {
+    return this.rutinas.find(r=>Number(r.id_rutina)===this.verificacionRutinaId
+      && Number(r.id_entrenador)===Number(this.resumen?.entrenador?.id_entrenador)) || null;
+  }
+  get ejercicioVerificacionActual():any|null {
+    const rutina=this.rutinaVerificacionActual;
+    return rutina?.detalles?.find((d:any)=>
+      Number(d.id_detalle_rutina)===this.verificacionEjercicioId) || null;
+  }
   // Un solo formulario visible por tarea: iniciar, añadir ejercicios o editar.
   creandoNuevaRutina = false;
   get formularioRutinaVisible(): boolean { return this.creandoNuevaRutina || this.rutinaEditandoId > 0; }
@@ -449,8 +461,8 @@ export class EntrenadorPanelComponent implements OnInit, OnDestroy {
     this.error='';
     const editables=planes.filter(r=>r.estado!=='Finalizado');
     if(planes.length===1 && editables.length===1){
-      // Un único plan: abrir directamente sus ejercicios y estados, sin formulario.
-      this.revisarCumplimientoDesdeSocio(editables[0]);
+      // Se abre la ficha con el ejercicio ya asignado; si no hay ejercicios, se muestra el estado vacío.
+      this.abrirVerificacionRutina(editables[0]);
     }else if(planes.length){
       // Varios planes o planes finalizados: elegir dentro del modal.
       this.gestionSocioSelectorAbierto=true;
@@ -469,9 +481,9 @@ export class EntrenadorPanelComponent implements OnInit, OnDestroy {
       Number(r.id_entrenador)===entrenador);
   }
 
-  /** Compatibilidad: el acceso antiguo muestra cumplimiento, no registro. */
+  /** Al escoger un plan desde Mis estudiantes, consultar sus ejercicios ya registrados. */
   abrirEjercicioDesdeSocio(r: any): void {
-    this.revisarCumplimientoDesdeSocio(r);
+    this.abrirVerificacionRutina(r);
   }
 
   /** Primer plan de un socio sin rutinas, sin abrir el módulo de Rutinas. */
@@ -1154,6 +1166,56 @@ export class EntrenadorPanelComponent implements OnInit, OnDestroy {
 
   /** La tarjeta abre solamente sus ejercicios: jamás abre un editor genérico.
    * Editar esta rutina es un botón aparte que carga su propio identificador. */
+  /** La ficha usa el ejercicio elegido del servidor, nunca un formulario en blanco. */
+  abrirVerificacionRutina(r:any):void {
+    const propia=this.rutinas.find(x=>Number(x.id_rutina)===Number(r?.id_rutina||0)
+      && Number(x.id_entrenador)===Number(this.resumen?.entrenador?.id_entrenador));
+    if(!propia){
+      this.error='Esta rutina no está asignada a tu cuenta de entrenador.';
+      return;
+    }
+    const detalles=Array.isArray(propia.detalles)?propia.detalles:[];
+    if(!detalles.length){
+      this.gestionSocioSelectorAbierto=false;
+      this.revisarCumplimientoDesdeSocio(propia);
+      return;
+    }
+    // Si Dashboard creó un ejercicio con el nombre de la rutina, mostrar ese.
+    // Por ejemplo, para la rutina Brazo de Antonela, el ejercicio BRAzo.
+    const titulo=String(propia.nombre_rutina||'').trim().toLocaleLowerCase('es');
+    const elegido=detalles.find((d:any)=>String(d.ejercicio||'').trim().toLocaleLowerCase('es')===titulo)
+      || detalles[0];
+    this.abrirVerificacionEjercicio(propia,elegido);
+  }
+  abrirVerificacionEjercicio(r:any,d:any):void {
+    const idRutina=Number(r?.id_rutina||0);
+    const idDetalle=Number(d?.id_detalle_rutina||0);
+    const propia=this.rutinas.find(x=>Number(x.id_rutina)===idRutina
+      && Number(x.id_entrenador)===Number(this.resumen?.entrenador?.id_entrenador));
+    if(!propia || !idDetalle ||
+      !propia.detalles?.some((x:any)=>Number(x.id_detalle_rutina)===idDetalle)){
+      this.error='No se encontró ese ejercicio entre los asignados a tu cuenta.';
+      return;
+    }
+    this.verificacionRutinaId=idRutina;
+    this.verificacionEjercicioId=idDetalle;
+    this.gestionSocioSelectorAbierto=false;
+    this.errorCumplimiento='';
+  }
+  seleccionarEjercicioVerificacion(id:number):void {
+    const nuevo=Number(id||0);
+    const rutina=this.rutinaVerificacionActual;
+    if(rutina?.detalles?.some((d:any)=>Number(d.id_detalle_rutina)===nuevo)){
+      this.verificacionEjercicioId=nuevo;
+      this.errorCumplimiento='';
+    }
+  }
+  cerrarVerificacionEjercicio():void {
+    if(this.verificandoEjercicioId)return;
+    this.verificacionRutinaId=0;
+    this.verificacionEjercicioId=0;
+    this.errorCumplimiento='';
+  }
   /** El estado Completado procede únicamente de sesiones guardadas en MySQL. */
   ejercicioCumplido(r:any,d:any):boolean {
     const ids=Array.isArray(r?.ejercicios_completados_ids)?r.ejercicios_completados_ids:[];
@@ -1219,7 +1281,10 @@ export class EntrenadorPanelComponent implements OnInit, OnDestroy {
     const id=Number(e?.id_rutina||0);
     const rutina=this.rutinas.find(r=>Number(r.id_rutina)===id);
     if(!rutina){this.error='No se encontró la rutina de este ejercicio.';return;}
-    this.revisarCumplimientoDesdeSocio(rutina);
+    const detalle=rutina.detalles?.find((d:any)=>
+      Number(d.id_detalle_rutina)===Number(e?.id_detalle_rutina));
+    if(!detalle){this.error='El ejercicio asignado ya no existe. Actualiza los datos.';return;}
+    this.abrirVerificacionEjercicio(rutina,detalle);
   }
 
   abrirGestionRutina(r: any): void {
