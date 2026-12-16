@@ -59,7 +59,7 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
             </button>
           </div>
           <p class="mg-physical-privacy">Tus medidas son privadas: solo tú y el personal autorizado del gimnasio pueden consultarlas.</p>
-          <p class="mg-physical-reference-hint" *ngIf="mostrandoMedicionesEjemplo" role="status">Datos de ejemplo de la referencia. No son mediciones guardadas en tu cuenta; al registrar tus medidas aparecerán tus datos reales.</p>
+          <p class="mg-physical-reference-hint" *ngIf="!medicionesVisibles.length && !errorMediciones" role="status">Aún no tienes mediciones registradas. Tu historial comenzará cuando tú o el personal autorizado registren una medición real.</p>
           <p class="mg-physical-error" *ngIf="errorMediciones" role="alert">{{errorMediciones}}</p>
 
           <form class="mg-physical-card mg-physical-form" *ngIf="mostrarFormularioMedicion" (ngSubmit)="registrarMedicion()">
@@ -92,7 +92,7 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
           <div class="mg-physical-grid">
             <article class="mg-physical-card">
               <div class="mg-physical-card-head">
-                <div><h3>Evolución de peso</h3><small>{{mostrandoMedicionesEjemplo ? 'Octubre de 2025 a marzo de 2026 · referencia visual' : 'Últimos 6 meses desde la última medición · kilogramos'}}</small></div>
+                <div><h3>Evolución de peso</h3><small>Últimos 6 meses desde la última medición · kilogramos</small></div>
                 <strong class="mg-physical-delta" *ngIf="variacionPesoTotal !== '—'">{{variacionPesoTotal}}</strong>
               </div>
               <div *ngIf="hayPesosGraficables; else sinEvolucionPeso" class="mg-physical-chart">
@@ -102,7 +102,7 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
                   <path *ngIf="lineaPesoGrafico" [attr.d]="lineaPesoGrafico" fill="none" stroke="#f0445e" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
                   <ng-container *ngFor="let mes of mesesPesoGrafico">
                     <circle *ngIf="mes.peso !== null" [attr.cx]="mes.x" [attr.cy]="mes.y" r="5.2" fill="#11171b" stroke="#f0445e" stroke-width="3">
-                      <title>{{mostrandoMedicionesEjemplo ? 'Valor ilustrativo de referencia' : (mes.peso + ' kg')}}</title>
+                      <title>{{mes.peso}} kg</title>
                     </circle>
                     <text [attr.x]="mes.x" y="208" text-anchor="middle">{{mes.etiqueta}}</text>
                   </ng-container>
@@ -131,7 +131,7 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
 
           <article class="mg-physical-card">
             <div class="mg-physical-card-head">
-              <div><h3>Historial de mediciones</h3><small>{{mostrandoMedicionesEjemplo ? 'Registros de ejemplo de la captura de referencia' : 'Registros reales de tu cuenta, ordenados por fecha'}}</small></div>
+              <div><h3>Historial de mediciones</h3><small>Registros reales de tu cuenta, ordenados por fecha</small></div>
             </div>
             <div class="mg-physical-table-wrap" *ngIf="medicionesVisibles.length; else sinHistorialMediciones">
               <table class="mg-physical-table">
@@ -1320,20 +1320,9 @@ export class ClienteExperienciaComponent implements OnInit, OnChanges, OnDestroy
   toast = '';
   progreso: any = null;
   mediciones: any[] = [];
-  // Valores visibles en las capturas del usuario. Solo sirven para presentar
-  // la referencia cuando la base de datos no contiene ninguna medición.
-  // No se envían a MySQL ni se atribuyen al socio autenticado.
-  readonly medicionesEjemplo: any[] = [
-    { id: -1, fecha: '2026-03-18', peso: 67.8, cintura: 72, grasa: 21.2, brazo: 29.5 },
-    { id: -2, fecha: '2026-03-04', peso: 68.5, cintura: 73, grasa: 22.1, brazo: null },
-    { id: -3, fecha: '2026-02-18', peso: 69.2, cintura: 74, grasa: 22.8, brazo: null },
-    { id: -4, fecha: '2026-02-02', peso: 70.1, cintura: 76, grasa: 23.4, brazo: null }
-  ];
-  get mostrandoMedicionesEjemplo(): boolean {
-    return this.mediciones.length === 0;
-  }
+  // Mostrar únicamente mediciones reales de la cuenta autenticada.
   get medicionesVisibles(): any[] {
-    return this.mostrandoMedicionesEjemplo ? this.medicionesEjemplo : this.mediciones;
+    return this.mediciones;
   }
   errorMediciones = '';
   guardandoMedicion = false;
@@ -1526,6 +1515,7 @@ export class ClienteExperienciaComponent implements OnInit, OnChanges, OnDestroy
         this.errorMediciones = '';
       },
       error: () => {
+        this.mediciones = [];
         this.errorMediciones = 'No se pudieron consultar las mediciones. Puedes volver a intentarlo con «Actualizar datos».';
       }
     });
@@ -1598,20 +1588,7 @@ export class ClienteExperienciaComponent implements OnInit, OnChanges, OnDestroy
   }
 
   get mesesPesoGrafico(): Array<{ etiqueta: string; peso: number | null; x: number; y: number | null }> {
-    if (this.mostrandoMedicionesEjemplo) {
-      // Las capturas proporcionan puntos visuales de octubre a marzo, pero no
-      // valores mensuales exactos para octubre-enero. Estas posiciones solo
-      // replican la forma de la curva y la diferencia rotulada de -4.8 kg.
-      const referencia = [
-        { etiqueta: 'Oct', peso: 72.6, y: 56 },
-        { etiqueta: 'Nov', peso: 71.6, y: 78 },
-        { etiqueta: 'Dic', peso: 70.6, y: 99 },
-        { etiqueta: 'Ene', peso: 69.6, y: 121 },
-        { etiqueta: 'Feb', peso: 69.2, y: 143 },
-        { etiqueta: 'Mar', peso: 67.8, y: 162 }
-      ];
-      return referencia.map((m, i) => ({ ...m, x: 40 + i * 108 }));
-    }
+    // Nunca dibujar una curva ficticia para una cuenta sin mediciones.
     const fechaUltima = this.mediciones[0]?.fecha;
     const partes = fechaUltima ? String(fechaUltima).slice(0, 10).split('-').map(Number) : [];
     const referencia = partes.length === 3 && partes.every(Number.isFinite)
