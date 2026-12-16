@@ -22,10 +22,11 @@ describe('Portal Entrenador - funcionalidad real y acceso seguro', () => {
 
   beforeEach(() => {
     api = jasmine.createSpyObj('GymApiService', [
-      'cargarPortalEntrenador','crearRutina','actualizarRutina',
+      'cargarPortalEntrenador','rutinasEntrenador','crearRutina','actualizarRutina',
       'crearDetalleRutina','actualizarDetalleRutina','eliminarDetalleRutina','cambiarEstadoReserva'
     ]);
     api.cargarPortalEntrenador.and.returnValue(of(respuesta()));
+    api.rutinasEntrenador.and.returnValue(of(respuesta().rutinas));
     const auth = { logout: jasmine.createSpy('logout'), limpiarSesion: jasmine.createSpy('limpiarSesion') } as any;
     const router = { navigate: jasmine.createSpy('navigate') } as any;
     component = new EntrenadorPanelComponent(api as any, auth, router);
@@ -51,6 +52,34 @@ describe('Portal Entrenador - funcionalidad real y acceso seguro', () => {
     component.rutinaEditandoId=0;
     component.actualizarDesdeServidor();
     expect(cargar).toHaveBeenCalledTimes(1);
+  });
+
+  it('refleja una rutina y sus ejercicios asignados desde Dashboard sin mezclar entrenadores', () => {
+    const asignadas=[
+      {id_rutina:41,id_cliente:11,id_entrenador:7,nombre_rutina:'Piernas',
+       estado:'Inactivo',detalles:[{id_detalle_rutina:72,ejercicio:'Sentadilla',series:4,repeticiones:12}]},
+      {id_rutina:42,id_cliente:25,id_entrenador:99,nombre_rutina:'No asignada',
+       estado:'Inactivo',detalles:[]}
+    ];
+    api.rutinasEntrenador.and.returnValue(of(asignadas));
+    component.sincronizarRutinasAsignadas();
+    expect(api.rutinasEntrenador).toHaveBeenCalled();
+    expect(component.rutinas.map(r=>r.id_rutina)).toEqual([41]);
+    expect(component.rutinas[0].detalles[0].ejercicio).toBe('Sentadilla');
+    expect(component.rutinasFiltradas.map(r=>r.nombre_rutina)).toEqual(['Piernas']);
+  });
+
+  it('actualiza ejercicios asignados aun mientras se redacta una rutina sin borrar el formulario', () => {
+    component.creandoNuevaRutina=true;
+    component.rutinaForm.nombre_rutina='Sin guardar aún';
+    const nueva={...respuesta().rutinas[0],detalles:[
+      {id_detalle_rutina:81,ejercicio:'Plancha',series:3,repeticiones:30}
+    ]};
+    api.rutinasEntrenador.and.returnValue(of([nueva]));
+    component.actualizarDesdeServidor();
+    expect(component.rutinaForm.nombre_rutina).toBe('Sin guardar aún');
+    expect(component.rutinas[0].detalles[0].ejercicio).toBe('Plancha');
+    expect(component.creandoNuevaRutina).toBeTrue();
   });
 
   it('abre una rutina exacta, sin mezclar otras con el mismo nombre', () => {
