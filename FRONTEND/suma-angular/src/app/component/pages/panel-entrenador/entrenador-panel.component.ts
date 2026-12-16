@@ -254,14 +254,16 @@ export class EntrenadorPanelComponent implements OnInit, OnDestroy {
     return this.rutinas.flatMap((r:any)=>
       (Array.isArray(r.detalles)?r.detalles:[]).map((d:any)=>({
         ...d,id_rutina:Number(r.id_rutina),nombre_rutina:String(r.nombre_rutina||''),
-        estado_rutina:String(r.estado||''),nombre_socio:this.nombreSocioDeRutina(r)
+        estado_rutina:String(r.estado||''),nombre_socio:this.nombreSocioDeRutina(r),
+        completado:this.ejercicioCumplido(r,d)
       })));
   }
   get gdEjerciciosEntrenadorFiltrados():any[] {
     const q=this.gdBusquedaEjercicios.trim().toLowerCase();
-    return this.gdEjerciciosEntrenador.filter(e=>!q ||
-      [e.ejercicio,e.nombre_rutina,e.zona,e.equipo,e.nombre_socio].map(v=>String(v||''))
-        .join(' ').toLowerCase().includes(q));
+    return this.gdEjerciciosEntrenador.filter(e=>
+      (!this.gdRutinaEjercicioSeleccionada || Number(e.id_rutina)===Number(this.gdRutinaEjercicioSeleccionada))
+      && (!q || [e.ejercicio,e.nombre_rutina,e.zona,e.equipo,e.nombre_socio].map(v=>String(v||''))
+        .join(' ').toLowerCase().includes(q)));
   }
   gdAbrirEdicionEjercicios():void {
     const id=Number(this.gdRutinaEjercicioSeleccionada);
@@ -366,11 +368,9 @@ export class EntrenadorPanelComponent implements OnInit, OnDestroy {
       .filter(r=>r?.estado==='Inactivo' && Number(r?.id_entrenador)===idEntrenador)
       .sort((a,b)=>Number(b?.id_rutina||0)-Number(a?.id_rutina||0))[0];
     if (borrador && !this.gestionRutinasBloqueada) {
-      this.filtroRutinas='';
-      this.filtroEstadoRutinas='Todas';
-      this.seleccionarRutinaParaEjercicios(borrador);
+      this.revisarCumplimientoDesdeSocio(borrador);
     } else {
-      this.abrirRutinasEnBlanco();
+      this.gdAbrirSeccionMenu('rutinas');
     }
   }
   verRutinaDesdeInicio(r: any): void {
