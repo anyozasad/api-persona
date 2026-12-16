@@ -1251,7 +1251,6 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
                       [attr.aria-expanded]="gdRutinaMenuId===r.id_rutina"
                       (click)="gdRutinaMenuId=gdRutinaMenuId===r.id_rutina?null:r.id_rutina">⋯</button>
               <div class="gf-card-menu" *ngIf="gdRutinaMenuId===r.id_rutina">
-                <button type="button" (click)="gdAbrirEjerciciosRutina(r)">Ver ejercicios de la rutina</button>
                 <button type="button" (click)="gdRutinaMenuId=null;gdEjerciciosRutinaSeleccionadaId=0;gdEjerciciosBusqueda='';cambiarSegcion('biblioteca-ejercicios')">Ir a Biblioteca de ejercicios</button>
               </div>
             </div>
