@@ -377,3 +377,10 @@
   #mallqui-gymdash-reference .gf-routines .gf-modal-overlay {padding:10px!important;}
   #mallqui-gymdash-reference .gf-routines .gf-modal {max-height:calc(100dvh - 20px)!important;}
 }
+
+/* Cumplimiento del socio: solo registros confirmados por MySQL. */
+.gf-routines .gf-card .gf-routine-completion-line {
+  margin:8px 0 2px;
+  font:500 11px/1.4 Inter,"Segoe UI",sans-serif;
+  color:#687383;
+}
