@@ -81,7 +81,7 @@ class ClienteController extends Controller
         }
 
         $datos = $request->validate([
-            'dni' => 'required|string|max:15|unique:clientes,dni',
+            'dni' => 'required|string|regex:/^[0-9]{8}$/|unique:clientes,dni',
             'nombres' => 'required|string|max:100',
             'apellidos' => 'required|string|max:100',
             'sexo' => 'nullable|string|max:20',
