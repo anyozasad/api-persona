@@ -1009,41 +1009,45 @@ describe('Portal Entrenador - funcionalidad real y acceso seguro', () => {
     expect(component.toast).toContain('actualizada');
   });
 
-  it('al revisar Antonela muestra BRAzo y PESO dentro de Rutinas, sin crear formularios', () => {
-    const peso={id_detalle_rutina:51,id_rutina:21,ejercicio:'PESO',series:4,repeticiones:12};
-    const brazo={id_detalle_rutina:52,id_rutina:21,ejercicio:'BRAzo',series:3,repeticiones:13};
+  it('la ventana Registrar ejercicio muestra BRAzo de Antonela con sus datos reales', () => {
+    const peso={id_detalle_rutina:51,id_rutina:21,ejercicio:'PESO',series:4,repeticiones:12,descanso_segundos:60};
+    const brazo={id_detalle_rutina:52,id_rutina:21,ejercicio:'BRAzo',series:3,repeticiones:13,descanso_segundos:64,observaciones:'ya hizo'};
     const rutina={...component.rutinas[0],id_cliente:11,nombre_rutina:'Brazo',estado:'Activo',
       cliente:{id_cliente:11,nombres:'Antonela',apellidos:'Ramírez'},
       detalles:[peso,brazo],ejercicios_completados_ids:[]};
     component.rutinas=[rutina];
     component.abrirVerificacionRutina(rutina);
-    expect(component.seccion).toBe('rutinas');
-    expect(component.rutinaGestionAbiertaId).toBe(21);
-    expect(component.rutinasFiltradas.map((r:any)=>r.id_rutina)).toEqual([21]);
-    expect(component.rutinasFiltradas[0].detalles.map((d:any)=>d.ejercicio))
-      .toEqual(['PESO','BRAzo']);
+    expect(component.verificacionRutinaId).toBe(21);
+    expect(component.ejercicioVerificacionActual?.ejercicio).toBe('BRAzo');
+    expect(component.ejercicioVerificacionActual?.series).toBe(3);
+    expect(component.ejercicioVerificacionActual?.repeticiones).toBe(13);
+    expect(component.ejercicioVerificacionActual?.descanso_segundos).toBe(64);
+    expect(component.ejercicioVerificacionActual?.observaciones).toBe('ya hizo');
+    component.seleccionarEjercicioVerificacion(51);
+    expect(component.ejercicioVerificacionActual?.ejercicio).toBe('PESO');
     expect(component.detalleEditandoId).toBe(0);
-    expect(component.detalleForm.ejercicio).toBe('');
     expect(api.crearDetalleRutina).not.toHaveBeenCalled();
+    component.cerrarVerificacionEjercicio();
+    expect(component.ejercicioVerificacionActual).toBeNull();
   });
 
-  it('no permite entrar al seguimiento de un ejercicio ajeno a la rutina', () => {
+  it('no abre la ventana con ejercicios de otra rutina o de otro entrenador', () => {
     const rutina={...component.rutinas[0],detalles:[
       {id_detalle_rutina:52,id_rutina:21,ejercicio:'BRAzo'}
     ]};
     component.rutinas=[rutina];
     component.abrirVerificacionEjercicio(rutina,{id_detalle_rutina:99,ejercicio:'Ajeno'});
-    expect(component.rutinaGestionAbiertaId).toBe(0);
+    expect(component.verificacionEjercicioId).toBe(0);
     expect(component.error).toContain('no pertenece');
   });
 
-  it('cuando aún no hay ejercicios, abre la rutina sin inventar ninguno', () => {
+  it('si Dashboard aún no asigna ejercicios, no inventa datos en el formulario', () => {
     const rutina={...component.rutinas[0],nombre_rutina:'BRAZO',detalles:[]};
     component.rutinas=[rutina];
     component.abrirVerificacionRutina(rutina);
-    expect(component.seccion).toBe('rutinas');
+    expect(component.verificacionEjercicioId).toBe(0);
     expect(component.rutinaGestionAbiertaId).toBe(21);
-    expect(component.rutinasFiltradas[0].detalles).toEqual([]);
+    expect(component.errorCumplimiento).toContain('todavía no ha asignado');
   });
 
   it('nunca marca completado un borrador ni un ejercicio de otro entrenador', () => {
