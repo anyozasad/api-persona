@@ -451,11 +451,10 @@
                       <span class="trainer-compliance-state" [class.trainer-compliance-done]="ejercicioCumplido(r,d)">
                         {{ejercicioCumplido(r,d) ? '✓ Completado' : 'Pendiente'}}
                       </span>
-                      <button *ngIf="!ejercicioCumplido(r,d) && r.estado==='Activo'"
-                        type="button" class="trainer-secondary trainer-action-small"
-                        [disabled]="verificandoEjercicioId>0 || gestionRutinasBloqueada"
-                        (click)="marcarEjercicioCompletado(r,d)">
-                        {{verificandoEjercicioId===d.id_detalle_rutina ? 'Guardando…' : 'Marcar completado'}}
+                      <button type="button" class="trainer-secondary trainer-action-small"
+                        [disabled]="verificandoEjercicioId>0"
+                        (click)="abrirVerificacionEjercicio(r,d)">
+                        Ver ejercicio
                       </button>
                     </div>
                   </li>
@@ -745,7 +744,89 @@
     </section>
   </div>
 
-  <!-- La verificación de ejercicios se hace desde la tarjeta; no existe ventana para registrarlos aquí. -->
+  <!-- Ficha informativa de ejercicio ya asignado desde Dashboard.
+       La misma ventana sirve para consultar su estado; nunca añade ejercicios duplicados. -->
+  <div *ngIf="verificacionEjercicioId && rutinaVerificacionActual as rutina"
+       class="trainer-exercise-modal-overlay trainer-verification-overlay"
+       (keydown.escape)="cerrarVerificacionEjercicio()">
+    <section class="trainer-exercise-modal trainer-verification-dialog" role="dialog" aria-modal="true"
+             aria-labelledby="trainer-verification-title" [attr.aria-busy]="verificandoEjercicioId>0">
+      <div class="trainer-exercise-modal-top">
+        <span class="trainer-exercise-modal-mark" aria-hidden="true">✓</span>
+        <button type="button" class="trainer-exercise-modal-close"
+                (click)="cerrarVerificacionEjercicio()" [disabled]="verificandoEjercicioId>0"
+                aria-label="Cerrar detalle del ejercicio" title="Cerrar">×</button>
+      </div>
+      <h2 id="trainer-verification-title">Verificar ejercicio</h2>
+      <p class="trainer-exercise-modal-context">
+        Rutina: <strong>{{rutina.nombre_rutina}}</strong> · {{nombre(rutina.cliente)}}
+      </p>
+      <div class="trainer-exercise-modal-form" *ngIf="ejercicioVerificacionActual as d">
+        <label class="trainer-exercise-modal-label" *ngIf="rutina.detalles?.length > 1">
+          Elegir ejercicio asignado
+          <select name="ejercicioAsignado" [ngModel]="verificacionEjercicioId"
+                  (ngModelChange)="seleccionarEjercicioVerificacion($event)"
+                  [disabled]="verificandoEjercicioId>0">
+            <option *ngFor="let item of rutina.detalles" [ngValue]="item.id_detalle_rutina">
+              {{item.ejercicio}}
+            </option>
+          </select>
+        </label>
+        <label class="trainer-exercise-modal-label">
+          Nombre del ejercicio
+          <input type="text" [value]="d.ejercicio" readonly
+                 aria-label="Nombre del ejercicio asignado por Dashboard"/>
+        </label>
+        <div class="trainer-exercise-modal-three">
+          <label class="trainer-exercise-modal-label">
+            Series
+            <input type="number" [value]="d.series" readonly/>
+          </label>
+          <label class="trainer-exercise-modal-label">
+            Repeticiones
+            <input type="number" [value]="d.repeticiones" readonly/>
+          </label>
+          <label class="trainer-exercise-modal-label">
+            Descanso (seg.)
+            <input type="number" [value]="d.descanso_segundos ?? 0" readonly/>
+          </label>
+        </div>
+        <label class="trainer-exercise-modal-label">
+          Día de entrenamiento
+          <input type="text" [value]="d.dia_entrenamiento || 'Sin día asignado'" readonly/>
+        </label>
+        <label class="trainer-exercise-modal-label">
+          Observaciones
+          <textarea rows="2" [value]="d.observaciones || 'Sin observaciones registradas'" readonly></textarea>
+        </label>
+        <div class="trainer-verification-status" role="status">
+          <strong>Estado del ejercicio</strong>
+          <span [class.trainer-compliance-done]="ejercicioCumplido(rutina,d)">
+            {{ejercicioCumplido(rutina,d) ? '✓ Completado' : 'Pendiente'}}
+          </span>
+        </div>
+        <p class="trainer-verification-help" *ngIf="rutina.estado==='Inactivo'">
+          Esta rutina está en borrador. Cuando se publique, podrás confirmar el ejercicio realizado.
+        </p>
+        <p class="trainer-verification-help" *ngIf="rutina.estado==='Finalizado'">
+          Esta rutina pertenece al historial y se muestra en solo lectura.
+        </p>
+        <p *ngIf="errorCumplimiento" class="trainer-exercise-modal-error" role="alert">{{errorCumplimiento}}</p>
+        <div class="trainer-exercise-modal-footer">
+          <button type="button" class="trainer-exercise-modal-cancel"
+                  (click)="cerrarVerificacionEjercicio()" [disabled]="verificandoEjercicioId>0">
+            Cerrar
+          </button>
+          <button type="button" class="trainer-exercise-modal-save"
+                  *ngIf="rutina.estado==='Activo' && !ejercicioCumplido(rutina,d)"
+                  [disabled]="verificandoEjercicioId>0 || gestionRutinasBloqueada"
+                  (click)="marcarEjercicioCompletado(rutina,d)">
+            {{verificandoEjercicioId===d.id_detalle_rutina ? 'Guardando...' : 'Marcar completado'}}
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
 
   <!-- Un horario nuevo se guarda realmente en MySQL, vinculado a la cuenta de entrenador. -->
   <div *ngIf="formularioHorarioAbierto" class="mg-coach-horario-overlay"
