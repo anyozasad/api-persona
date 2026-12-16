@@ -162,7 +162,7 @@
             <ng-template #trainerGdSinActividad>
               <p class="trainer-gd-empty">Todavía no hay rutinas registradas. Utiliza «Preparar rutina» para comenzar.</p>
             </ng-template>
-            <footer><button type="button" (click)="abrirTrabajoDeRutinas()" [disabled]="gestionRutinasBloqueada">Preparar rutina →</button></footer>
+            <footer><button type="button" (click)="abrirTrabajoDeRutinas()" [disabled]="gestionRutinasBloqueada">Revisar rutinas →</button></footer>
           </article>
           <article class="trainer-gd-card trainer-gd-upcoming">
             <header><div><h2>Próximos Eventos</h2><p>Clases asignadas en tu agenda.</p></div>
@@ -285,31 +285,29 @@
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg>
             <input type="search" [(ngModel)]="gdBusquedaEjercicios" placeholder="Buscar por nombre, categoría o rutina..." aria-label="Buscar ejercicios">
           </label>
-          <select [(ngModel)]="gdRutinaEjercicioSeleccionada" aria-label="Rutina donde agregar ejercicio">
-            <option [ngValue]="0">Seleccionar rutina</option>
-            <option *ngFor="let r of rutinas" [ngValue]="r.id_rutina" [disabled]="r.estado==='Finalizado'">{{r.nombre_rutina}}</option>
+          <select [(ngModel)]="gdRutinaEjercicioSeleccionada" aria-label="Filtrar ejercicios por rutina">
+            <option [ngValue]="0">Todas las rutinas</option>
+            <option *ngFor="let r of rutinas" [ngValue]="r.id_rutina">{{r.nombre_rutina}} · {{nombre(r.cliente)}}</option>
           </select>
-          <button type="button" class="gd-coach-special-new" [disabled]="gestionRutinasBloqueada"
-            (click)="gdAbrirEdicionEjercicios()">＋ Nuevo Ejercicio</button>
         </div>
         <div class="gd-coach-exercise-grid">
           <article *ngFor="let e of gdEjerciciosEntrenadorFiltrados" class="gd-coach-exercise-card">
             <header><div><h3>{{e.ejercicio}}</h3><small>{{e.nombre_rutina}}</small></div>
-              <button type="button" [disabled]="gestionRutinasBloqueada || e.estado_rutina==='Finalizado'"
+              <button type="button" [disabled]="gestionRutinasBloqueada"
                 (click)="revisarCumplimientoDesdeBiblioteca(e)" [attr.aria-label]="'Revisar '+e.ejercicio">⋯</button></header>
-            <div class="gd-coach-exercise-tags"><span>{{e.zona || 'Entrenamiento'}}</span><span>{{e.estado_rutina}}</span></div>
+            <div class="gd-coach-exercise-tags"><span>{{e.zona || 'Entrenamiento'}}</span><span>{{e.completado ? '✓ Completado' : 'Pendiente'}}</span></div>
             <p>{{e.observaciones || 'Asignado a '+e.nombre_socio}}</p>
             <div class="gd-coach-exercise-meta">
               <span>{{e.series}} series × {{e.repeticiones}} rep.</span>
               <span>{{e.descanso_segundos??0}} s descanso</span>
             </div>
             <footer><span>{{e.equipo || 'Sin equipo indicado'}}</span>
-              <button type="button" [disabled]="gestionRutinasBloqueada || e.estado_rutina==='Finalizado'"
+              <button type="button" [disabled]="gestionRutinasBloqueada"
                 (click)="revisarCumplimientoDesdeBiblioteca(e)">Revisar cumplimiento</button>
             </footer>
           </article>
           <div class="gd-coach-special-empty" *ngIf="!gdEjerciciosEntrenadorFiltrados.length">
-            <h3>No hay ejercicios registrados</h3><p>Registra una rutina y añade ejercicios desde el formulario del entrenador.</p>
+            <h3>No hay ejercicios asignados</h3><p>Dashboard asignará los ejercicios para que puedas revisar su cumplimiento.</p>
             <button type="button" (click)="cambiar('rutinas')">Abrir Rutinas</button>
           </div>
         </div>
