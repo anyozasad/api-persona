@@ -23,7 +23,8 @@ describe('Portal Entrenador - funcionalidad real y acceso seguro', () => {
   beforeEach(() => {
     api = jasmine.createSpyObj('GymApiService', [
       'cargarPortalEntrenador','rutinasEntrenador','crearRutina','actualizarRutina',
-      'crearDetalleRutina','actualizarDetalleRutina','eliminarDetalleRutina','cambiarEstadoReserva'
+      'crearDetalleRutina','actualizarDetalleRutina','eliminarDetalleRutina','cambiarEstadoReserva',
+      'confirmarCumplimientoEntrenador'
     ]);
     api.cargarPortalEntrenador.and.returnValue(of(respuesta()));
     api.rutinasEntrenador.and.returnValue(of(respuesta().rutinas));
@@ -1006,6 +1007,46 @@ describe('Portal Entrenador - funcionalidad real y acceso seguro', () => {
     pendiente.complete();
     expect(component.rutinas[0].detalles.map((d:any)=>d.id_detalle_rutina)).toEqual([16]);
     expect(component.toast).toContain('actualizada');
+  });
+
+  it('nunca marca completado un borrador ni un ejercicio de otro entrenador', () => {
+    const d={id_detalle_rutina:14,ejercicio:'Sentadilla',series:3,repeticiones:12};
+    const propio={...component.rutinas[0],estado:'Inactivo',detalles:[d]};
+    component.rutinas=[propio];
+    component.marcarEjercicioCompletado(propio,d);
+    expect(api.confirmarCumplimientoEntrenador).not.toHaveBeenCalled();
+    expect(component.errorCumplimiento).toContain('publicada');
+    component.errorCumplimiento='';
+    const otro={...propio,id_entrenador:88,estado:'Activo'};
+    component.marcarEjercicioCompletado(otro,d);
+    expect(api.confirmarCumplimientoEntrenador).not.toHaveBeenCalled();
+  });
+
+  it('solo muestra Completado cuando el servidor confirma que se guardó', () => {
+    const d={id_detalle_rutina:14,ejercicio:'Sentadilla',series:3,repeticiones:12};
+    const r={...component.rutinas[0],estado:'Activo',detalles:[d],ejercicios_completados_ids:[]};
+    component.rutinas=[r];
+    const pendiente=new Subject<any>();
+    api.confirmarCumplimientoEntrenador.and.returnValue(pendiente.asObservable());
+    expect(component.ejercicioCumplido(r,d)).toBeFalse();
+    component.marcarEjercicioCompletado(r,d);
+    expect(api.confirmarCumplimientoEntrenador).toHaveBeenCalledOnceWith(21,14);
+    expect(component.totalEjerciciosCompletados(component.rutinas[0])).toBe(0);
+    expect(component.verificandoEjercicioId).toBe(14);
+    pendiente.next({ejercicios_completados_ids:[14],ejercicios_completados:1});
+    pendiente.complete();
+    expect(component.ejercicioCumplido(component.rutinas[0],d)).toBeTrue();
+    expect(component.verificandoEjercicioId).toBe(0);
+  });
+
+  it('si falla el guardado, mantiene Pendiente sin inventar progreso', () => {
+    const d={id_detalle_rutina:14,ejercicio:'Sentadilla',series:3,repeticiones:12};
+    const r={...component.rutinas[0],estado:'Activo',detalles:[d],ejercicios_completados_ids:[]};
+    component.rutinas=[r];
+    api.confirmarCumplimientoEntrenador.and.returnValue(throwError(()=>({status:404})));
+    component.marcarEjercicioCompletado(r,d);
+    expect(component.ejercicioCumplido(component.rutinas[0],d)).toBeFalse();
+    expect(component.errorCumplimiento).toContain('todavía no');
   });
 
   it('Cerrar sesión muestra confirmación del portal y permite cancelar sin salir', () => {
