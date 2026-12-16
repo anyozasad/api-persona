@@ -1026,6 +1026,7 @@ describe('Portal Entrenador - funcionalidad real y acceso seguro', () => {
     const d={id_detalle_rutina:14,ejercicio:'Sentadilla',series:3,repeticiones:12};
     const r={...component.rutinas[0],estado:'Activo',detalles:[d],ejercicios_completados_ids:[]};
     component.rutinas=[r];
+    api.rutinasEntrenador.and.returnValue(of([{...r,ejercicios_completados_ids:[14],ejercicios_completados:1}]));
     const pendiente=new Subject<any>();
     api.confirmarCumplimientoEntrenador.and.returnValue(pendiente.asObservable());
     expect(component.ejercicioCumplido(r,d)).toBeFalse();
