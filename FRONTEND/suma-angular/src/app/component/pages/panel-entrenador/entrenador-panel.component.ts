@@ -127,6 +127,8 @@ export class EntrenadorPanelComponent implements OnInit, OnDestroy {
   filtroClaseId = 0;
   rutinaEditandoId = 0;
   rutinaGestionAbiertaId = 0;
+  verificandoEjercicioId = 0;
+  errorCumplimiento = '';
   // Un solo formulario visible por tarea: iniciar, añadir ejercicios o editar.
   creandoNuevaRutina = false;
   get formularioRutinaVisible(): boolean { return this.creandoNuevaRutina || this.rutinaEditandoId > 0; }
@@ -380,8 +382,7 @@ export class EntrenadorPanelComponent implements OnInit, OnDestroy {
       return;
     }
     if(propia.estado==='Inactivo'){
-      this.gdRutinaDesdeInicioId=0;
-      this.seleccionarRutinaParaEjercicios(propia);
+      this.revisarCumplimientoDesdeSocio(propia);
       return;
     }
     this.filtroRutinas='';
@@ -448,8 +449,8 @@ export class EntrenadorPanelComponent implements OnInit, OnDestroy {
     this.error='';
     const editables=planes.filter(r=>r.estado!=='Finalizado');
     if(planes.length===1 && editables.length===1){
-      // Un único plan: abrir directamente Registrar ejercicio, misma pantalla.
-      this.abrirEjercicioDesdeSocio(editables[0]);
+      // Un único plan: abrir directamente sus ejercicios y estados, sin formulario.
+      this.revisarCumplimientoDesdeSocio(editables[0]);
     }else if(planes.length){
       // Varios planes o planes finalizados: elegir dentro del modal.
       this.gestionSocioSelectorAbierto=true;
@@ -468,23 +469,9 @@ export class EntrenadorPanelComponent implements OnInit, OnDestroy {
       Number(r.id_entrenador)===entrenador);
   }
 
-  /** Abre exclusivamente los ejercicios del plan elegido, conservando clientes. */
+  /** Compatibilidad: el acceso antiguo muestra cumplimiento, no registro. */
   abrirEjercicioDesdeSocio(r: any): void {
-    const id=Number(r?.id_rutina||0);
-    const propia=this.rutinas.find(x=>Number(x.id_rutina)===id &&
-      Number(x.id_cliente)===Number(this.gdRutinaDesdeSocioId) &&
-      Number(x.id_entrenador)===Number(this.resumen?.entrenador?.id_entrenador||0));
-    if(!propia || propia.estado==='Finalizado'){
-      this.error='Elige una rutina activa o en borrador de este estudiante.';
-      return;
-    }
-    if(this.guardandoRutina || this.guardandoEjercicio)return;
-    this.gestionSocioSelectorAbierto=false;
-    this.cancelarEdicionRutina();
-    this.cancelarEdicionEjercicio(id);
-    this.error='';
-    // No llamar cambiar('rutinas'): el formulario se abre en Mis estudiantes.
-    this.enfocarPasoEjercicio();
+    this.revisarCumplimientoDesdeSocio(r);
   }
 
   /** Primer plan de un socio sin rutinas, sin abrir el módulo de Rutinas. */
@@ -1156,9 +1143,10 @@ export class EntrenadorPanelComponent implements OnInit, OnDestroy {
         }
         this.cancelarEdicionRutina();
         if (id) this.detalleForm.id_rutina = id;
-        this.ok(eraEdicion ? 'Cambios de la rutina guardados en MySQL' : 'Borrador guardado. Añade ejercicios y después activa la rutina para el socio.');
+        this.ok(eraEdicion ? 'Cambios de la rutina guardados en MySQL' : 'Borrador guardado. Los ejercicios se asignan desde Dashboard; aquí podrás revisar su cumplimiento.');
+        if(id)this.rutinaGestionAbiertaId=id;
         this.cargar();
-        if (!eraEdicion && id) this.enfocarPasoEjercicio();
+        // No abrir el formulario de registrar ejercicios desde el entrenador.
       },
       error: e => { this.guardandoRutina = false; this.error = this.err(e); }
     });
@@ -1166,6 +1154,74 @@ export class EntrenadorPanelComponent implements OnInit, OnDestroy {
 
   /** La tarjeta abre solamente sus ejercicios: jamás abre un editor genérico.
    * Editar esta rutina es un botón aparte que carga su propio identificador. */
+  /** El estado Completado procede únicamente de sesiones guardadas en MySQL. */
+  ejercicioCumplido(r:any,d:any):boolean {
+    const ids=Array.isArray(r?.ejercicios_completados_ids)?r.ejercicios_completados_ids:[];
+    return ids.some((id:any)=>Number(id)===Number(d?.id_detalle_rutina));
+  }
+  totalEjerciciosCompletados(r:any):number {
+    return (Array.isArray(r?.detalles)?r.detalles:[])
+      .filter((d:any)=>this.ejercicioCumplido(r,d)).length;
+  }
+  /** Confirmar solamente ejercicios de la rutina activa asignada a este entrenador. */
+  marcarEjercicioCompletado(r:any,d:any):void {
+    const idRutina=Number(r?.id_rutina||0);
+    const idDetalle=Number(d?.id_detalle_rutina||0);
+    const propia=this.rutinas.find(x=>Number(x.id_rutina)===idRutina
+      && Number(x.id_entrenador)===Number(this.resumen?.entrenador?.id_entrenador));
+    if(!propia || propia.estado!=='Activo' || !idDetalle ||
+       !propia.detalles?.some((x:any)=>Number(x.id_detalle_rutina)===idDetalle)){
+      this.errorCumplimiento='El ejercicio debe pertenecer a una rutina publicada y asignada a tu cuenta.';
+      return;
+    }
+    if(this.verificandoEjercicioId || this.ejercicioCumplido(propia,d))return;
+    this.verificandoEjercicioId=idDetalle;
+    this.errorCumplimiento='';
+    this.api.confirmarCumplimientoEntrenador(idRutina,idDetalle).subscribe({
+      next:(resultado:any)=>{
+        this.verificandoEjercicioId=0;
+        if(!Array.isArray(resultado?.ejercicios_completados_ids)){
+          this.errorCumplimiento='No se recibió confirmación del progreso guardado en el servidor.';
+          this.sincronizarRutinasAsignadas();
+          return;
+        }
+        this.rutinas=this.rutinas.map(x=>Number(x.id_rutina)===idRutina
+          ? {...x,ejercicios_completados_ids:resultado.ejercicios_completados_ids,
+               ejercicios_completados:Number(resultado.ejercicios_completados||0)}
+          : x);
+        this.ok('Ejercicio completado y guardado para el socio. Dashboard podrá consultar el avance.');
+        this.sincronizarRutinasAsignadas();
+      },
+      error:(err:any)=>{
+        this.verificandoEjercicioId=0;
+        this.errorCumplimiento=Number(err?.status)===404
+          ? 'No se pudo guardar: el servidor todavía no tiene publicada la función de cumplimiento.'
+          : this.err(err);
+      }
+    });
+  }
+  /** Revisar al socio sin abrir el formulario de registrar ejercicios. */
+  revisarCumplimientoDesdeSocio(r:any):void {
+    const id=Number(r?.id_rutina||0);
+    const propia=this.rutinas.find(x=>Number(x.id_rutina)===id
+      && Number(x.id_entrenador)===Number(this.resumen?.entrenador?.id_entrenador));
+    if(!propia){this.error='Esta rutina no está asignada a tu cuenta.';return;}
+    this.gestionSocioSelectorAbierto=false;
+    this.filtroRutinas='';
+    this.filtroEstadoRutinas='Todas';
+    this.gdRutinaDesdeInicioId=id;
+    this.gdRutinaDesdeSocioId=0;
+    this.cambiar('rutinas');
+    this.rutinaGestionAbiertaId=id;
+    this.errorCumplimiento='';
+  }
+  revisarCumplimientoDesdeBiblioteca(e:any):void {
+    const id=Number(e?.id_rutina||0);
+    const rutina=this.rutinas.find(r=>Number(r.id_rutina)===id);
+    if(!rutina){this.error='No se encontró la rutina de este ejercicio.';return;}
+    this.revisarCumplimientoDesdeSocio(rutina);
+  }
+
   abrirGestionRutina(r: any): void {
     const id=Number(r?.id_rutina||0);
     const propia=this.rutinas.find(x=>
