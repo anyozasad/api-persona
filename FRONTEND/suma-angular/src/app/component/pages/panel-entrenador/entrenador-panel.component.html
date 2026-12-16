@@ -432,7 +432,6 @@
                   <button type="button" class="trainer-primary" *ngIf="r.estado==='Inactivo' && r.detalles?.length"
                     (click)="activarRutina(r)" [disabled]="gestionRutinasBloqueada">Publicar rutina</button>
                 </div>
-              </ng-container>
             </article>
           </div>
           <p *ngIf="!rutinasFiltradas.length && !erroresModulos.includes('rutinas')" class="trainer-empty">
