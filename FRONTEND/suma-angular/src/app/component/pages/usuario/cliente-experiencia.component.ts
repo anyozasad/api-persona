@@ -1514,9 +1514,13 @@ export class ClienteExperienciaComponent implements OnInit, OnChanges, OnDestroy
         this.mediciones = Array.isArray(r?.medidas) ? r.medidas : [];
         this.errorMediciones = '';
       },
-      error: () => {
+      error: (err:any) => {
+        // El backend antiguo aún no publica la ruta: mostrar un historial vacío,
+        // nunca datos ficticios ni un error de la cuenta recién creada.
         this.mediciones = [];
-        this.errorMediciones = 'No se pudieron consultar las mediciones. Puedes volver a intentarlo con «Actualizar datos».';
+        this.errorMediciones = Number(err?.status) === 404
+          ? ''
+          : 'No se pudieron consultar las mediciones. Puedes volver a intentarlo con «Actualizar datos».';
       }
     });
   }
