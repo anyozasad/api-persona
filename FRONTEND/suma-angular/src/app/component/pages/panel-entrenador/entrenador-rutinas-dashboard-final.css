@@ -664,3 +664,34 @@
 #mallqui-gymdash-coach #trainer-routines-list .trainer-routine-assigned-exercises small {
   font-size:10px;white-space:nowrap;color:#798391;
 }
+
+/* Revisión de cumplimiento por socio: usar el estilo actual sin ventana modal. */
+#mallqui-gymdash-coach #trainer-routines-list .trainer-routine-compliance {
+  display:flex;flex-direction:column;align-items:flex-end;justify-content:center;
+  gap:7px;max-width:160px;min-width:104px;
+}
+#mallqui-gymdash-coach #trainer-routines-list .trainer-compliance-state {
+  font:650 11px/1.35 Inter,"Segoe UI",sans-serif;
+  color:#5e6876;background:#f1f3f6;padding:5px 9px;
+  border-radius:4px;white-space:nowrap;
+}
+#mallqui-gymdash-coach #trainer-routines-list .trainer-compliance-state.trainer-compliance-done {
+  color:#1e4d42;background:#e1f0ea;
+}
+#mallqui-gymdash-coach #trainer-routines-list .trainer-routine-compliance button {
+  min-height:34px;padding:7px 10px;
+  font:600 11px/1.3 Inter,"Segoe UI",sans-serif;
+  white-space:normal;text-align:center;
+}
+#mallqui-gymdash-coach #trainer-routines-list .trainer-routine-compliance-error {
+  margin:8px 0;padding:8px 10px;border:1px solid #efd2d2;
+  color:#a23f3f;background:#fff7f7;font-size:12px;line-height:1.45;
+}
+@media(max-width:550px){
+  #mallqui-gymdash-coach #trainer-routines-list .trainer-exercises li {
+    flex-wrap:wrap;gap:10px;
+  }
+  #mallqui-gymdash-coach #trainer-routines-list .trainer-routine-compliance {
+    align-items:flex-start;max-width:100%;flex-direction:row;flex-wrap:wrap;
+  }
+}
