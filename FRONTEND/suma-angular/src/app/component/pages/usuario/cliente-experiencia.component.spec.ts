@@ -164,31 +164,20 @@ describe('Portal del usuario - operaciones complementarias', () => {
     expect(component.error).toContain('Sin cupos');
   });
 
-  it('reproduce las cuatro mediciones visibles en la referencia cuando la cuenta está vacía, sin escribir registros falsos', () => {
+  it('no muestra mediciones ficticias al entrar a una cuenta recién creada', () => {
     expect(component.mediciones).toEqual([]);
-    expect(component.mostrandoMedicionesEjemplo).toBeTrue();
-    expect(component.medicionesVisibles.map(m=>m.peso)).toEqual([67.8,68.5,69.2,70.1]);
-    expect(component.medicionesVisibles.map(m=>m.cintura)).toEqual([72,73,74,76]);
-    expect(component.medicionesVisibles.map(m=>m.grasa)).toEqual([21.2,22.1,22.8,23.4]);
-    expect(component.ultimaMedicion?.brazo).toBe(29.5);
-    expect(component.ultimaMedicion?.fecha).toBe('2026-03-18');
-    expect(component.variacionFilaMedicion(0)).toBe('-0.7 kg');
-    expect(component.variacionFilaMedicion(1)).toBe('-0.7 kg');
-    expect(component.variacionFilaMedicion(2)).toBe('-0.9 kg');
-    expect(component.variacionFilaMedicion(3)).toBe('—');
-    expect(component.mesesPesoGrafico.map(m=>m.etiqueta)).toEqual(['Oct','Nov','Dic','Ene','Feb','Mar']);
-    expect(component.variacionPesoTotal).toBe('-4.8 kg');
-    expect(component.hayPesosGraficables).toBeTrue();
-    expect(component.lineaPesoGrafico).toContain('L ');
-    expect(component.mediciones).toEqual([]);
+    expect(component.medicionesVisibles).toEqual([]);
+    expect(component.ultimaMedicion).toBeNull();
+    expect(component.variacionPesoTotal).toBe('—');
+    expect(component.hayPesosGraficables).toBeFalse();
+    expect(component.lineaPesoGrafico).toBe('');
   });
 
-  it('prioriza las mediciones reales del socio y deja de mostrar la referencia en cuanto hay datos', () => {
+  it('muestra únicamente las mediciones reales del socio cuando existen', () => {
     component.mediciones=[{
       id: 51, fecha: '2026-12-12', peso: 78.2, cintura: 83,
       grasa: 24.1, brazo: 31
     }];
-    expect(component.mostrandoMedicionesEjemplo).toBeFalse();
     expect(component.medicionesVisibles).toBe(component.mediciones);
     expect(component.ultimaMedicion?.peso).toBe(78.2);
     expect(component.variacionFilaMedicion(0)).toBe('—');
