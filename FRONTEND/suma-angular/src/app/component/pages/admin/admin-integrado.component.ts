@@ -281,7 +281,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
             </div>
             <div class="gd-live-hero-actions">
               <button type="button" class="gd-button-primary" (click)="abrirNuevoSocioDesdeDashboard()">＋ Nuevo socio</button>
-              <button type="button" class="gd-button-outline" (click)="cambiarSegcion('pagos')">Ver pagos</button>
+              <button type="button" class="gd-button-outline" (click)="cambiarSegcion('pagos')">Pagos y SUNAT</button>
             </div>
           </header>
 
@@ -4075,7 +4075,6 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     {nombre:'Usuarios',destino:'clientes',ayuda:'Socios, ficha, filtros y registro',icono:'M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8a4 4 0 0 0 0 8M17 11a3 3 0 1 0 0-6M19 15a4 4 0 0 1 3 4v1'},
     {nombre:'Ejercicios',destino:'ejercicios-gymdash',ayuda:'Ejercicios registrados en las rutinas reales',icono:'M13 2 4 13h7l-1 9 10-12h-7z'},
     {nombre:'Rutinas',destino:'rutinas-gymdash',ayuda:'Rutinas publicadas y asignadas por entrenadores',icono:'M6.5 6.5 4 9l2.5 2.5m11-5L20 9l-2.5 2.5M4 9l6 6m4-6 6 6M9 18l9-9M6 15l3 3M15 6l3 3'},
-    {nombre:'Pagos y SUNAT',destino:'pagos',ayuda:'Membresías, ventas y emisión electrónica',icono:'M5 3h14v18l-3-2-4 2-4-2-3 2zM8 8h8M8 12h5'},
     {nombre:'Estadísticas',destino:'reportes-admin',ayuda:'Gráficos y reportes con cifras reales',icono:'M4 20V9m5 11V4m5 16v-8m5 8V7M2 21h20'},
     {nombre:'Notificaciones',destino:'comunicacion',ayuda:'Avisos y mensajes del gimnasio',icono:'M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4'},
     {nombre:'Configuración',destino:'configuracion',ayuda:'Ajustes del gimnasio y cuenta',icono:'M12 3v2M12 19v2M3 12h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0z'}
