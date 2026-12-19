@@ -6,6 +6,7 @@ use App\Models\ConfiguracionSistema;
 use App\Models\Venta;
 use App\Models\Cliente;
 use App\Support\BoletaElectronicaValidator;
+use App\Services\Sunat\EmisionSunat;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
@@ -68,16 +69,8 @@ class ComprobanteProductoController extends Controller
                 'total' => ['El total del CPE no coincide con la venta cobrada.'],
             ]);
         }
-        if (DB::table('comprobantes_electronicos_ventas')->where('id_venta', $venta->id_venta)->exists()) {
-            return response()->json(['mensaje' => 'Esta venta ya tiene un comprobante electrónico vinculado. No se permiten sustituciones.'], 409);
-        }
-        DB::table('comprobantes_electronicos_ventas')->insert(array_merge($datos, [
-            'id_venta' => $venta->id_venta,
-            // Solo un servicio que consulte directamente SUNAT podrá activar esta fecha.
-            'verificado_sunat_at' => null,
-            'created_at' => now(),
-            'updated_at' => now(),
-        ]));
+        EmisionSunat::vincular('venta', $venta->id_venta, $datos);
+
         return response()->json([
             'mensaje' => 'Comprobante previamente emitido vinculado a la venta. Verifica su autenticidad en SUNAT.',
             'id_venta' => $venta->id_venta,
@@ -146,7 +139,7 @@ class ComprobanteProductoController extends Controller
 
         return response()->json([
             'disponible' => true,
-            'tipo_comprobante' => 'BOLETA DE VENTA ELECTRÓNICA',
+            'tipo_comprobante' => $cpe->tipo_documento === '01' ? 'FACTURA ELECTRÓNICA' : 'BOLETA DE VENTA ELECTRÓNICA',
             'tipo_documento' => $cpe->tipo_documento,
             'numero' => $cpe->serie.'-'.str_pad((string) $cpe->correlativo, 8, '0', STR_PAD_LEFT),
             'ruc' => $cpe->ruc_emisor,
@@ -169,7 +162,7 @@ class ComprobanteProductoController extends Controller
             'qr_texto' => $cpe->qr_texto,
             'verificado_directamente_sunat' => $cpe->verificado_sunat_at !== null,
             'consulta_sunat_url' => 'https://ww3.sunat.gob.pe/ol-ti-itconsvalicpe/ConsValiCpe.htm',
-            'nota' => 'Boleta vinculada a un registro de emisor. Confirma la validez oficial del CPE en la consulta pública de SUNAT.',
+            'nota' => 'Comprobante vinculado a un registro de emisor. Confirma la validez oficial del CPE en la consulta pública de SUNAT.',
         ]);
     }
 }

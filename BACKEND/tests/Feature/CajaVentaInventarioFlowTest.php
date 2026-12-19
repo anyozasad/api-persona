@@ -179,7 +179,18 @@ class CajaVentaInventarioFlowTest extends TestCase
     }
 
 
-    public function test_venta_genera_numero_comprobante_si_frontend_no_lo_envia(): void
+    public function test_venta_rechaza_numeracion_fiscal_desde_el_navegador(): void
+    {
+        $this->abrirCaja();
+        $payload = $this->ventaPayload();
+        $payload['numero_comprobante'] = 'B001-00000001';
+        $this->postJson('/api/ventas', $payload)
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('numero_comprobante');
+        $this->assertDatabaseCount('ventas', 0);
+    }
+
+    public function test_venta_genera_referencia_interna_sin_asignar_un_comprobante_fiscal(): void
     {
         $this->abrirCaja();
 
@@ -188,11 +199,13 @@ class CajaVentaInventarioFlowTest extends TestCase
 
         $this->postJson('/api/ventas', $payload)
             ->assertCreated()
-            ->assertJsonPath('numero_comprobante', 'B001-00000001')
-            ->assertJsonPath('venta.numero_comprobante', 'B001-00000001');
+            ->assertJsonPath('numero_comprobante', null)
+            ->assertJsonPath('boleta_electronica_emitida', false)
+            ->assertJsonPath('numero_venta', 'VTA-00000001')
+            ->assertJsonPath('venta.numero_comprobante', 'VTA-00000001');
 
         $this->assertDatabaseHas('ventas', [
-            'numero_comprobante' => 'B001-00000001',
+            'numero_comprobante' => 'VTA-00000001',
             'estado' => 'Registrado',
         ]);
     }
@@ -366,11 +379,13 @@ class CajaVentaInventarioFlowTest extends TestCase
         $this->postJson('/api/ventas', $payload)
             ->assertCreated()
             ->assertJsonPath('venta.id_venta', 1)
-            ->assertJsonPath('numero_comprobante', 'B001-00000001');
+            ->assertJsonPath('numero_comprobante', null)
+            ->assertJsonPath('boleta_electronica_emitida', false)
+            ->assertJsonPath('numero_venta', 'VTA-00000001');
 
         $this->assertDatabaseHas('ventas', [
             'id' => 1, 'id_venta' => 1, 'caja_id' => 1, 'total' => 40,
-            'numero_comprobante' => 'B001-00000001',
+            'numero_comprobante' => 'VTA-00000001',
         ]);
         $this->assertDatabaseHas('detalle_venta', [
             'id_venta' => 1, 'cantidad' => 4,
@@ -566,7 +581,7 @@ class CajaVentaInventarioFlowTest extends TestCase
         return [
             'id_cliente' => 1,
             'tipo_comprobante' => 'Boleta',
-            'numero_comprobante' => 'B001-TEST-001',
+            'numero_comprobante' => null,
             'metodo_pago' => 'Efectivo',
             'items' => [
                 ['id_producto' => 1, 'cantidad' => 2],

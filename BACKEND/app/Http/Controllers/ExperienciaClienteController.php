@@ -28,6 +28,9 @@ class ExperienciaClienteController extends Controller
     /** Solamente el historial del socio autenticado: las cuentas nuevas empiezan sin medidas. */
     public function mediciones(Request $request)
     {
+        if (!\Illuminate\Support\Facades\Schema::hasTable('mediciones_cliente')) {
+            return $this->medicionesAnterior($request);
+        }
         $cliente = $this->clienteDelUsuario($request);
         $medidas = MedicionCliente::where('id_cliente', $cliente->id_cliente)
             ->orderByDesc('fecha')->orderByDesc('id_medicion')->get()
@@ -44,6 +47,9 @@ class ExperienciaClienteController extends Controller
 
     public function registrarMedicion(Request $request)
     {
+        if (!\Illuminate\Support\Facades\Schema::hasTable('mediciones_cliente')) {
+            return $this->registrarMedicionAnterior($request);
+        }
         $cliente = $this->clienteDelUsuario($request);
         $datos = $request->validate([
             'fecha' => 'required|date|before_or_equal:today',
@@ -191,7 +197,7 @@ class ExperienciaClienteController extends Controller
      * Mediciones físicas del cliente autenticado. Nunca se acepta un id_cliente
      * del navegador: todas las consultas están limitadas a su propia cuenta.
      */
-    public function mediciones(Request $request)
+    private function medicionesAnterior(Request $request)
     {
         $cliente = $this->clienteDelUsuario($request);
         if (!$this->tablaMedicionesDisponible()) {
@@ -207,7 +213,7 @@ class ExperienciaClienteController extends Controller
         return response()->json(['medidas' => $medidas]);
     }
 
-    public function registrarMedicion(Request $request)
+    private function registrarMedicionAnterior(Request $request)
     {
         $cliente = $this->clienteDelUsuario($request);
         $datos = $request->validate([

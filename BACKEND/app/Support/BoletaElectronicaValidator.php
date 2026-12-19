@@ -6,9 +6,9 @@ use Carbon\Carbon;
 use Throwable;
 
 /**
- * Validación de coherencia de datos de BOLETA (03) con el QR tributario.
+ * Validación de coherencia de datos de boleta (03) o factura (01) con el QR tributario.
  * Un QR coherente NO acredita emisión SUNAT: requiere CPE emitido y consulta/acuse real.
- * Estructura SUNAT: RUC|03|SERIE|NUMERO|IGV|TOTAL|FECHA|TIPO_DOC|DOC|RESUMEN
+ * Estructura SUNAT: RUC|TIPO|SERIE|NUMERO|IGV|TOTAL|FECHA|TIPO_DOC|DOC|RESUMEN
  */
 final class BoletaElectronicaValidator
 {
@@ -29,8 +29,8 @@ final class BoletaElectronicaValidator
         // Una boleta emitida en el portal SUNAT SEE-SOL puede no tener CDR independiente.
         // Si el emisor es PSE/OSE/SEE del contribuyente, exigir acuse auténtico.
 
-        if ($tipo !== '03' || preg_match('/^\d{11}$/', $ruc) !== 1 ||
-            preg_match('/^B[A-Z0-9]{3}$/', $serie) !== 1 ||
+        if (!in_array($tipo, ['01', '03'], true) || preg_match('/^\d{11}$/', $ruc) !== 1 ||
+            preg_match($tipo === '01' ? '/^F[A-Z0-9]{3}$/' : '/^B[A-Z0-9]{3}$/', $serie) !== 1 ||
             !ctype_digit($correlativo) || (int) $correlativo < 1 ||
             !is_numeric($datos['total'] ?? null) ||
             !in_array($estado, ['ACEPTADA', 'INFORMADA'], true) ||
@@ -45,7 +45,7 @@ final class BoletaElectronicaValidator
             $qrFecha, $qrTipoCliente, $qrNumeroCliente, $qrResumen] = $campos;
 
         if (!ctype_digit($qrNumero) ||
-            $qrRuc !== $ruc || $qrTipo !== '03' || $qrSerie !== $serie ||
+            $qrRuc !== $ruc || $qrTipo !== $tipo || $qrSerie !== $serie ||
             (int) $qrNumero !== (int) $correlativo ||
             !is_numeric($qrIgv) || !is_numeric($qrTotal) ||
             abs((float) $qrTotal - (float) $datos['total']) > .009 ||
@@ -64,6 +64,9 @@ final class BoletaElectronicaValidator
         // Identidad del adquirente: si fue consignada en el comprobante, debe ser idéntica.
         $tipoAdquirente = trim((string) ($datos[$tipoCliente] ?? ''));
         $docAdquirente = trim((string) ($datos[$numeroCliente] ?? ''));
+        if ($tipo === '01' && ($tipoAdquirente !== '6' || !preg_match('/^\d{11}$/', $docAdquirente))) {
+            return false;
+        }
         if ($tipoAdquirente !== $qrTipoCliente || $docAdquirente !== $qrNumeroCliente) {
             return false;
         }

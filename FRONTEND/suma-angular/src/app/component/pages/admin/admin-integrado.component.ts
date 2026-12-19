@@ -1,3 +1,5 @@
+import { imprimirQrFiscal } from '../../../shared/boleta-qr';
+import { SunatEmisionComponent } from './sunat-emision.component';
 import { Component, HostListener, Input, OnDestroy, OnInit, Optional, ViewChild, ViewEncapsulation } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -15,7 +17,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
 @Component({
   selector: 'app-admin-integrado',
   standalone: true,
-  imports: [CommonModule, FormsModule, ProductosComponent, AdminComunicacionComponent, AdminClienteFichaComponent, AdminGymSuiteComponent, AdminApplicationsComponent, AdminDashboardToolsComponent],
+  imports: [CommonModule, FormsModule, SunatEmisionComponent, ProductosComponent, AdminComunicacionComponent, AdminClienteFichaComponent, AdminGymSuiteComponent, AdminApplicationsComponent, AdminDashboardToolsComponent],
   styleUrls: ['../mallqui-admin.css', '../ui-readable.css', './styles/admin-live.css', '../crossfit-final.css', './styles/admin-dashboard-polish.css', './styles/admin-dashboard-premium.css', './styles/admin-mantis-interactions.css', './styles/admin-dashboard-refined.css', './styles/admin-mantis-reference.css', './styles/admin-efsrt-validation.css', './styles/admin-mallqui-original-palette.css', './styles/admin-claridad.css', './styles/admin-efsrt-simplificado.css', './styles/admin-navegacion-clara.css', './styles/admin-usabilidad.css', './styles/admin-ux-claridad-final.css', './styles/admin-auditoria-practica.css', './styles/admin-pasos-faciles.css', './styles/admin-experiencia-amigable.css', './styles/admin-carbon-premium.css', './styles/admin-reservas-claras.css', './styles/admin-ui-product-finish.css', './styles/admin-mobile-topbar.css', './styles/admin-identidad-premium-real.css', './styles/admin-diseno-referencia-vigorlook.css', './styles/admin-vigorlook-sistema-unificado.css', './styles/admin-navegacion-interior-editorial.css', './styles/admin-menu-logout-premium-final.css', './styles/admin-notificaciones-vigorlook-premium.css', './styles/admin-cinco-modulos-refinados.css', './styles/admin-gymdash-figma-2026.css', './styles/admin-gymdash-layout-final.css', './styles/admin-gymdash-fidelidad-final.css', './styles/admin-gymdash-captura-exacta.css', './styles/admin-gymdash-usuarios-cards.css', './styles/admin-gymdash-menu-botones.css'],
   encapsulation: ViewEncapsulation.None,
   template: `
@@ -834,16 +836,16 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
               </label>
               <button type="button" class="admin-primary" [disabled]="!documentoPagoId" (click)="generarComprobanteMembresia()">Consultar comprobante</button>
               <div class="mg-receipt-preview" *ngIf="comprobanteDatos">
-                <strong>CONSTANCIA INTERNA — {{comprobanteDatos.numero_comprobante}}</strong>
+                <strong>{{comprobanteDatos.tipo_comprobante}} · {{comprobanteDatos.numero_comprobante}}</strong>
                 <p>Socio: {{comprobanteDatos.cliente}}</p>
-                <p>DNI: {{comprobanteDatos.dni}}</p>
+                <p>{{comprobanteDatos.tipo_documento==='01' ? 'RUC' : 'DNI'}}: {{comprobanteDatos.dni}}</p>
                 <p>Plan: {{comprobanteDatos.membresia}}</p>
                 <p>Fecha de pago: {{fecha(comprobanteDatos.fecha_pago)}}</p>
                 <p>Método: {{comprobanteDatos.metodo_pago}}</p>
                 <p>Estado: {{comprobanteDatos.estado_pago}}</p>
                 <p>Total: S/ {{comprobanteDatos.monto | number:'1.2-2'}}</p>
                 <p><small>{{comprobanteDatos.nota_tributaria}}</small></p>
-                <button type="button" class="admin-primary" (click)="imprimirComprobantePago()">Abrir / imprimir constancia</button>
+                <button type="button" class="admin-primary" (click)="imprimirComprobantePago()">Abrir / imprimir comprobante</button>
               </div>
             </article>
           </section>
@@ -1574,10 +1576,11 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
               <h2>Historial de pagos de membresías</h2>
               <p>Los pagos digitales se registran automáticamente. Los pagos en efectivo quedan pendientes hasta ser confirmados en recepción.</p>
             </div>
+            <button class="admin-secondary" type="button" (click)="cambiarSegcion('historial-ventas')">Comprobantes de ventas</button>
             <span class="big-number">{{pagos.length}}</span>
           </div>
           <div *ngIf="comprobanteDatos && seccion==='pagos'" class="mg-receipt-preview" aria-live="polite">
-            <strong>Constancia interna: {{comprobanteDatos.numero_comprobante}}</strong>
+            <strong>{{comprobanteDatos.tipo_comprobante}} · {{comprobanteDatos.numero_comprobante}}</strong>
             <p>{{comprobanteDatos.cliente}} · {{comprobanteDatos.membresia}} · S/ {{comprobanteDatos.monto | number:'1.2-2'}}</p>
             <p>{{comprobanteDatos.nota_tributaria}}</p>
             <button type="button" class="admin-primary" (click)="imprimirComprobantePago()">Abrir / imprimir</button>
@@ -1618,6 +1621,8 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
                 </ng-container>
                 <button *ngIf="p.estado_pago==='Completado'" type="button" class="table-action"
                   (click)="verComprobantePago(p)">Ver comprobante</button>
+                <app-sunat-emision *ngIf="p.estado_pago==='Completado'" origen="pago" [id]="p.id_pago"
+                  [total]="p.monto" [cliente]="clientePago(p)" [dni]="(p.cliente_membresia || p.clienteMembresia)?.cliente?.dni" (aceptado)="verComprobantePago(p)"></app-sunat-emision>
                 <small *ngIf="p.estado_pago!=='Pendiente' && p.estado_pago!=='Completado'">Sin constancia</small>
               </td>
             </tr>
@@ -2075,7 +2080,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
             </p>
             <div class="table-wrap">
             <table class="management-table">
-              <thead><tr><th>ID</th><th>Cliente</th><th>Registro de venta</th><th>Fecha</th><th>Método</th><th>Total</th><th>Estado</th><th>Boleta SUNAT</th></tr></thead>
+              <thead><tr><th>ID</th><th>Cliente</th><th>Registro de venta</th><th>Fecha</th><th>Método</th><th>Total</th><th>Estado</th><th>Comprobante SUNAT</th></tr></thead>
               <tbody>
                 <tr *ngFor="let v of ventasBuscadas">
                   <td>{{v.id_venta || v.id || '—'}}</td>
@@ -2085,7 +2090,10 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
                   <td>{{v.metodo_pago}}</td>
                   <td><b>S/ {{v.total | number:'1.2-2'}}</b></td>
                   <td>{{v.estado || 'Registrado'}}</td>
-                  <td><button class="admin-secondary" type="button" (click)="abrirRegistroBoletaVenta(v)">Vincular boleta emitida</button></td>
+                  <td>
+                    <app-sunat-emision *ngIf="v.estado==='Registrado' && v.id_venta" origen="venta" [id]="v.id_venta"
+                      [total]="v.total" [cliente]="nombreClienteVenta(v.cliente)" [dni]="v.cliente?.dni"></app-sunat-emision>
+                    <button class="admin-secondary" type="button" (click)="abrirRegistroBoletaVenta(v)">Vincular boleta emitida</button></td>
                 </tr>
                 <tr *ngIf="!ventas.length"><td colspan="8">Aún no hay ventas registradas.</td></tr>
               </tbody>
@@ -4067,6 +4075,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     {nombre:'Usuarios',destino:'clientes',ayuda:'Socios, ficha, filtros y registro',icono:'M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8a4 4 0 0 0 0 8M17 11a3 3 0 1 0 0-6M19 15a4 4 0 0 1 3 4v1'},
     {nombre:'Ejercicios',destino:'ejercicios-gymdash',ayuda:'Ejercicios registrados en las rutinas reales',icono:'M13 2 4 13h7l-1 9 10-12h-7z'},
     {nombre:'Rutinas',destino:'rutinas-gymdash',ayuda:'Rutinas publicadas y asignadas por entrenadores',icono:'M6.5 6.5 4 9l2.5 2.5m11-5L20 9l-2.5 2.5M4 9l6 6m4-6 6 6M9 18l9-9M6 15l3 3M15 6l3 3'},
+    {nombre:'Pagos y SUNAT',destino:'pagos',ayuda:'Membresías, ventas y emisión electrónica',icono:'M5 3h14v18l-3-2-4 2-4-2-3 2zM8 8h8M8 12h5'},
     {nombre:'Estadísticas',destino:'reportes-admin',ayuda:'Gráficos y reportes con cifras reales',icono:'M4 20V9m5 11V4m5 16v-8m5 8V7M2 21h20'},
     {nombre:'Notificaciones',destino:'comunicacion',ayuda:'Avisos y mensajes del gimnasio',icono:'M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4'},
     {nombre:'Configuración',destino:'configuracion',ayuda:'Ajustes del gimnasio y cuenta',icono:'M12 3v2M12 19v2M3 12h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0z'}
@@ -6290,7 +6299,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     }
     const html=[
       '<!doctype html><html lang="es"><head><meta charset="utf-8">',
-      '<title>Constancia '+escapar(pago.numero_comprobante)+'</title>',
+      '<title>'+escapar(pago.tipo_comprobante)+' '+escapar(pago.numero_comprobante)+'</title>',
       '<style>@page{size:A4;margin:15mm}body{font:14px Arial,sans-serif;max-width:680px;margin:24px auto;color:#1d2837}',
       'header{text-align:center;border-bottom:2px solid #1677ff;padding-bottom:18px}h1{font-size:20px}h2{font-size:16px}',
       'dl{display:grid;grid-template-columns:170px 1fr;gap:9px;border-bottom:1px solid #ccc;padding-bottom:20px}',
@@ -6298,17 +6307,18 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       '.nota{background:#f1f4f8;padding:12px;font-size:12px}button{padding:10px 18px;margin:20px 0;background:#1677ff;color:#fff;border:0;border-radius:5px}',
       '@media print{button{display:none}body{margin:0}}</style></head><body>',
       '<header><h1>'+escapar(empresa.nombre||'Mallqui Gym')+'</h1>',
-      '<p>CONSTANCIA INTERNA DE PAGO · '+escapar(pago.numero_comprobante)+'</p>',
+      '<p>'+escapar(pago.tipo_comprobante)+' · '+escapar(pago.numero_comprobante)+'</p>',
       '<p>'+escapar(empresa.direccion||'')+'</p></header>',
       '<h2>Datos registrados</h2><dl>',
       '<dt>Cliente</dt><dd>'+escapar(pago.cliente||'-')+'</dd>',
-      '<dt>DNI</dt><dd>'+escapar(pago.dni||'-')+'</dd>',
+      '<dt>'+(pago.tipo_documento==='01'?'RUC':'DNI')+'</dt><dd>'+escapar(pago.dni||'-')+'</dd>',
       '<dt>Plan</dt><dd>'+escapar(pago.membresia||'-')+'</dd>',
-      '<dt>Fecha</dt><dd>'+escapar(pago.fecha_pago||pago.fecha||'-')+'</dd>',
+      '<dt>Fecha</dt><dd>'+escapar(pago.fecha_emision||pago.fecha_pago||pago.fecha||'-')+'</dd>',
       '<dt>Método de pago</dt><dd>'+escapar(pago.metodo_pago||'-')+'</dd>',
       '<dt>Operación</dt><dd>'+escapar(pago.numero_operacion||'-')+'</dd>',
       '<dt>Estado</dt><dd>'+escapar(pago.estado_pago)+'</dd></dl>',
       '<p class="total">TOTAL: S/ '+(Number.isFinite(total)?total.toFixed(2):'0.00')+'</p>',
+      pago.comprobante_electronico ? '<p>RUC emisor '+escapar(empresa.ruc)+' · IGV S/ '+escapar(pago.igv)+'</p>'+imprimirQrFiscal(pago.qr_texto) : '',
       '<p class="nota">'+escapar(pago.nota_tributaria||'Documento interno, no equivale a un CPE SUNAT.')+'</p>',
       '<button type="button" onclick="window.print()">Imprimir o guardar como PDF</button>',
       '</body></html>'

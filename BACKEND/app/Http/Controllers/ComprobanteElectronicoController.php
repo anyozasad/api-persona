@@ -6,6 +6,7 @@ use App\Models\ConfiguracionSistema;
 use App\Models\PagoMembresia;
 use App\Services\ComprobanteMembresiaService;
 use App\Support\BoletaElectronicaValidator;
+use App\Services\Sunat\EmisionSunat;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
@@ -72,19 +73,7 @@ class ComprobanteElectronicoController extends Controller
                 'total' => ['El total de la boleta electrónica no coincide con el pago confirmado.'],
             ]);
         }
-        if (DB::table('comprobantes_electronicos')->where('id_pago', $pago->id_pago)->exists()) {
-            return response()->json(['mensaje' => 'Este pago ya tiene un CPE asociado. No se permite reemplazarlo desde este formulario.'], 409);
-        }
-
-        // El administrador aporta un CPE ya emitido externamente; el sistema
-        // registra la referencia y permite al socio verificarla en SUNAT.
-        // No se marca verificado_sunat_at sin una consulta SUNAT autenticada.
-        DB::table('comprobantes_electronicos')->insert(array_merge($datos, [
-            'id_pago' => $pago->id_pago,
-            'verificado_sunat_at' => null,
-            'created_at' => now(),
-            'updated_at' => now(),
-        ]));
+        EmisionSunat::vincular('pago', $pago->id_pago, $datos);
 
         return response()->json([
             'mensaje' => 'Datos del CPE registrado. Verifica la validez del documento en el portal SUNAT.',

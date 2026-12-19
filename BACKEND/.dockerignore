@@ -15,3 +15,6 @@ public/storage
 *.sql
 *.sqlite
 *.zip
+*.pem
+*.p12
+*.pfx
