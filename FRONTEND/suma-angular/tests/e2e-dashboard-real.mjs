@@ -1083,8 +1083,10 @@ try {
       botones.map(boton=>boton.getAttribute('aria-label'))),
       ['Abrir Socios para registrar y consultar','Abrir Membresías para consultar vigencia y pagos','Abrir Reservas para consultar clases y horarios'],
       'Los accesos de Inicio deben explicar su destino y la tarea disponible.');
-    assert.equal(await inicio.locator('button').count(),3,
-      'Los tres accesos rápidos son los únicos botones del resumen.');
+    assert.equal(await inicio.locator('.mg-home-shortcuts button').count(),3,
+      'El bloque de accesos rápidos debe conservar sus tres botones.');
+    assert.equal(await inicio.getByRole('button',{name:'Pagos y SUNAT',exact:true}).count(),1,
+      'La cabecera debe ofrecer un único acceso directo a los cobros.');
 
     // Comprobar hover en navegador: valores visibles y cifras recibidas
     // de Laravel; no hay series falsas ni dependencia de bibliotecas externas.
@@ -1121,6 +1123,14 @@ try {
     await herramientas.getByRole('button',{name:'Abrir detalle'}).click();
     assert.equal(await herramientas.locator('app-admin-dashboard-tools').count(),1,
       'Las funciones de análisis avanzado no se borran, se trasladan a Reportes.');
+  });
+
+  await paso('Pagos y SUNAT abre el historial de cobros y el de ventas', async()=>{
+    await page.goto(base+'/admin',{waitUntil:'domcontentloaded'});
+    await page.getByRole('button',{name:'Pagos y SUNAT',exact:true}).click();
+    await page.getByRole('heading',{name:'Historial de pagos de membresías',exact:true}).waitFor();
+    await page.getByRole('button',{name:'Comprobantes de ventas',exact:true}).click();
+    await page.locator('.admin-list-card h2').filter({hasText:'Historial de ventas'}).first().waitFor();
   });
 
   await paso('Formulario de socios en la página, sin oscurecer ni duplicar scroll',async()=>{
