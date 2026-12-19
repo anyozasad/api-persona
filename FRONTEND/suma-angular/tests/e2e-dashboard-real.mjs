@@ -240,9 +240,14 @@ try {
       'Nuevo socio y Ver pagos siguen accesibles después de las estadísticas.');
     assert.equal(await page.locator('.mg-first-steps-grid .mg-admin-step-photo').count(),3,
       'Socios, membresías y reservas deben mostrar sus fotos locales.');
+    // GymDash oculta estas fotos con CSS. Verificar los recursos también cuando
+    // el navegador aplaza la carga de imágenes lazy que están fuera de pantalla.
+    await page.locator('.mg-first-steps-grid .mg-admin-step-photo').evaluateAll(fotos=>{
+      for(const foto of fotos) foto.loading='eager';
+    });
     await page.waitForFunction(()=>{
-      const img=document.querySelector('.mg-first-steps-grid .mg-admin-step-photo');
-      return Boolean(img && img.complete && img.naturalWidth>0);
+      const fotos=Array.from(document.querySelectorAll('.mg-first-steps-grid .mg-admin-step-photo'));
+      return fotos.length===3 && fotos.every(img=>img.complete && img.naturalWidth>0);
     },null,{timeout:12000});
     await page.screenshot({
       path:'evidencias-dashboard/20_Panel_operativo_compacto.png',
@@ -1903,8 +1908,10 @@ try {
       JSON.stringify(respuestaVenta).slice(0,700));
     assert.equal(Number(respuestaVenta?.venta?.total),40,
       'El total guardado en MySQL no coincide con lo mostrado al cobrar.');
-    const numero=String(respuestaVenta?.numero_comprobante||'');
-    assert.match(numero,/^B001-\d{8}$/,'La boleta no se generó correctamente.');
+    const numero=String(respuestaVenta?.numero_venta||'');
+    assert.match(numero,/^VTA-\d{8}$/,'Falta la referencia interna del cobro.');
+    assert.equal(respuestaVenta.numero_comprobante,null,'El cobro aún no tiene serie fiscal.');
+    assert.equal(respuestaVenta.boleta_electronica_emitida,false);
     await page.screenshot({
       path:'evidencias-dashboard/40_Cobro_real_guardado_MySQL.png',
       fullPage:true,animations:'disabled'
@@ -1915,6 +1922,13 @@ try {
     const fila=page.locator('.management-table tbody tr').filter({hasText:numero}).first();
     await fila.waitFor({timeout:25000});
     assert.match(await fila.innerText(),/40[.,]00/,'El historial perdió el cobro de S/ 40.');
+
+    // El entorno aislado solo consulta el estado. Ninguna llamada externa a SUNAT.
+    await fila.locator('app-sunat-emision').getByRole('button',{name:/Comprobante SUNAT de venta/}).click();
+    const fiscal=page.getByRole('dialog',{name:'Emisión electrónica SUNAT'});
+    await fiscal.getByText(/La emisión está desactivada/).waitFor({timeout:12000});
+    assert.equal(await fiscal.locator('button[type=submit]').count(),0);
+    await fiscal.getByRole('button',{name:'Cerrar'}).click();
 
     await page.goto(base+'/productos',{waitUntil:'domcontentloaded'});
     const filaProducto=page.locator('app-productos .tabla-productos tr')
