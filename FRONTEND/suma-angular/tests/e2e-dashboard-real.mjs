@@ -100,13 +100,14 @@ try {
     await avisos.locator('.gd-notif-filters').waitFor();
     await avisos.locator('.gd-notif-filter-button').click();
     await page.screenshot({path:'evidencias-dashboard/02_notificaciones_recuperadas.png',animations:'disabled'});
-    const modal=avisos.locator('dialog.gd-notif-modal');
+    const modal=page.locator('app-admin-comunicacion dialog.gd-notif-modal');
     for (const width of [1440,390]){
       await page.setViewportSize({width,height:850});
       await avisos.locator('.gd-notif-new-button').click();
       await modal.waitFor({state:'visible'});
       await modal.locator('input[name=notif_titulo]').waitFor();
       assert.ok(await modal.evaluate(el=>el.getBoundingClientRect().width<=innerWidth+2));
+      if(width===390)await page.screenshot({path:'evidencias-dashboard/03_nueva_notificacion_movil.png',animations:'disabled'});
       await modal.getByRole('button',{name:'Cerrar ventana de notificación'}).click();
       await modal.waitFor({state:'hidden'});
     }
@@ -114,6 +115,7 @@ try {
     await config.getByRole('tab',{name:'General'}).waitFor();
     await config.getByRole('tab',{name:'Seguridad'}).click();
     await config.getByRole('heading',{name:'Configuración de Seguridad'}).waitFor();
+    await page.screenshot({path:'evidencias-dashboard/04_configuracion_movil.png',animations:'disabled'});
     await page.setViewportSize({width:1440,height:900});
     await page.goto(base+'/admin',{waitUntil:'domcontentloaded'});
   });

@@ -250,7 +250,7 @@ describe('Semana 05 EFSRT - fotografía del producto', () => {
       precio_compra: 10, precio_venta: 30, stock: 7,
       stock_minimo: 1, unidad_medida: 'Unidad', estado: 'Activo'
     };
-    component.editando = true;
+    component.editar(component.producto);
     productosApi.actualizar.and.callFake((_id: number, producto: Partial<Producto>) =>
       of({ ...component.producto, ...producto }));
 

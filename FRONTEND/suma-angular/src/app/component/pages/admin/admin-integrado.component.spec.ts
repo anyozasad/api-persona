@@ -17,7 +17,7 @@ describe('AdminIntegradoComponent - pruebas funcionales del dashboard', () => {
   beforeEach(() => {
     api = jasmine.createSpyObj('AdminApiService', [
       'estadoOperativo', 'dashboard', 'dashboardRapido', 'clientes', 'membresiasDisponibles',
-      'clienteMembresias', 'pagos', 'productos', 'reservas', 'rutinas',
+      'clienteMembresias', 'pagos', 'ventas', 'productos', 'reservas', 'rutinas',
       'asistencias', 'entrenadores', 'clases', 'cajaActual', 'historialCaja', 'movimientoCaja',
       'configuracion', 'guardarConfiguracion', 'estadoSistema', 'restaurarGym',
       'registrarAccesoCodigo', 'cambiarEstadoReserva', 'confirmarPagoPendiente',
@@ -50,7 +50,7 @@ describe('AdminIntegradoComponent - pruebas funcionales del dashboard', () => {
       alertas: { total: 0 }
     }));
     [
-      'clientes', 'membresiasDisponibles', 'clienteMembresias', 'pagos',
+      'clientes', 'membresiasDisponibles', 'clienteMembresias', 'pagos', 'ventas',
       'productos', 'reservas', 'rutinas', 'asistencias', 'entrenadores', 'clases'
     ].forEach(metodo => api[metodo].and.returnValue(of([])));
     api.estadoMembresiaCliente.and.returnValue(of({tiene_membresia_vigente:false,membresia_actual:null}));
@@ -1751,13 +1751,17 @@ describe('AdminIntegradoComponent - pruebas funcionales del dashboard', () => {
     expect(component.fuenteKpiDisponible('reservas')).toBeFalse();
   });
 
-  it('calcula alertas a partir del desglose cuando el total no esta disponible', () => {
+  it('cuenta las alertas visibles del panel y los pagos sin leer, sin duplicar tareas', () => {
     component.dashboard = {
       alertas: { total: null, rutinas_pendientes: 2, soporte_pendiente: 1 },
       membresias: { por_vencer_7_dias: 3, pagos_pendientes: 1 },
       inventario: { productos_stock_bajo: 2 }
     };
-    expect(component.totalAlertasDashboard()).toBe(9);
+    expect(component.totalAlertasDashboard()).toBe(6);
+    component.notificacionesPagosRealizados = [
+      {id:'pago-1', cliente:'Socio', concepto:'Plan', monto:70, fecha:'2026-11-02', destino:'pagos'}
+    ];
+    expect(component.totalAlertasDashboard()).toBe(7);
   });
 
   it('calcula el grafico financiero con cifras de la API sin puntos simulados', () => {

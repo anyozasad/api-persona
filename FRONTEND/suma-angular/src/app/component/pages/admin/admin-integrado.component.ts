@@ -7,6 +7,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { AdminApiService } from './admin-api.service';
 import { AuthService } from './auth.service';
 import { ProductosComponent } from './pages/productos/productos';
+import { AdminClienteFichaComponent } from './admin-cliente-ficha.component';
 import { AdminComunicacionComponent } from './admin-comunicacion.component';
 import { AdminGymSuiteComponent } from './admin-gym-suite.component';
 import { AdminApplicationsComponent } from './admin-applications.component';
@@ -17,7 +18,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
 @Component({
   selector: 'app-admin-integrado',
   standalone: true,
-  imports: [CommonModule, FormsModule, SunatEmisionComponent, ProductosComponent, AdminComunicacionComponent, AdminGymSuiteComponent, AdminApplicationsComponent, AdminDashboardToolsComponent, AdminEstadisticasFigmaComponent],
+  imports: [CommonModule, FormsModule, SunatEmisionComponent, ProductosComponent, AdminComunicacionComponent, AdminClienteFichaComponent, AdminGymSuiteComponent, AdminApplicationsComponent, AdminDashboardToolsComponent, AdminEstadisticasFigmaComponent],
   styleUrls: ['../mallqui-admin.css', '../ui-readable.css', './styles/admin-live.css', '../crossfit-final.css', './styles/admin-dashboard-polish.css', './styles/admin-dashboard-premium.css', './styles/admin-mantis-interactions.css', './styles/admin-dashboard-refined.css', './styles/admin-mantis-reference.css', './styles/admin-efsrt-validation.css', './styles/admin-mallqui-original-palette.css', './styles/admin-claridad.css', './styles/admin-efsrt-simplificado.css', './styles/admin-navegacion-clara.css', './styles/admin-usabilidad.css', './styles/admin-ux-claridad-final.css', './styles/admin-auditoria-practica.css', './styles/admin-pasos-faciles.css', './styles/admin-experiencia-amigable.css', './styles/admin-carbon-premium.css', './styles/admin-reservas-claras.css', './styles/admin-ui-product-finish.css', './styles/admin-mobile-topbar.css', './styles/admin-identidad-premium-real.css', './styles/admin-diseno-referencia-vigorlook.css', './styles/admin-vigorlook-sistema-unificado.css', './styles/admin-navegacion-interior-editorial.css', './styles/admin-menu-logout-premium-final.css', './styles/admin-notificaciones-vigorlook-premium.css', './styles/admin-cinco-modulos-refinados.css', './styles/admin-gymdash-figma-2026.css', './styles/admin-gymdash-layout-final.css', './styles/admin-gymdash-fidelidad-final.css', './styles/admin-gymdash-captura-exacta.css', './styles/admin-gymdash-usuarios-cards.css', './styles/admin-gymdash-menu-botones.css', './styles/admin-gymdash-config-fiel.css', './styles/admin-rutinas-figma-fiel.css', './styles/admin-usuarios-figma-fiel.css', './styles/admin-ejercicios-modal-figma.css', './styles/admin-gymdash-menu-colapsable.css', './styles/admin-gymdash-cuenta-final.css', './styles/admin-mobile-responsive-final-2026.css', './styles/admin-gymdash-productos-final.css', './styles/admin-mobile-cards-readable-2026.css', './styles/admin-entradas-suaves-2026.css', './styles/admin-ventas-productos-figma-final-2026.css'],
   encapsulation: ViewEncapsulation.None,
   template: `
@@ -251,7 +252,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
         </button>
       </div>
 
-      <section class="mg-focus-taskbar mg-compact-modules mg-role-nav" *ngIf="seccion!=='productos' && seccion!=='membresias' && areaActualAdmin as area" [attr.aria-label]="'Módulos de '+area.nombre">
+      <section class="mg-focus-taskbar mg-compact-modules mg-role-nav" *ngIf="!gdVistaFigmaPrincipal && seccion!=='productos' && seccion!=='membresias' && areaActualAdmin as area" [attr.aria-label]="'Módulos de '+area.nombre">
         <nav class="mg-focus-task-tabs" [attr.aria-label]="'Elegir tarea en '+area.nombre">
           <button type="button" *ngFor="let tarea of area.opciones"
             [class.active]="seccion===tarea.id"
@@ -2371,7 +2372,11 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
                 </thead>
                 <tbody>
                   <tr *ngFor="let p of stockProductosFiltrados">
-                    <td><b>{{p.nombre_producto}}</b></td>
+                    <td>
+                      <img *ngIf="fotoProductoDisponibleDashboard(p.foto)" [src]="p.foto" width="36" height="36"
+                        alt="" loading="lazy" style="object-fit:contain;vertical-align:middle;margin-right:8px">
+                      <b>{{p.nombre_producto}}</b>
+                    </td>
                     <td>{{p.codigo_producto || 'Sin código'}}</td>
                     <td><b>{{p.stock ?? 0}}</b> {{p.unidad_medida || 'unid.'}}</td>
                     <td>{{p.stock_minimo ?? 0}}</td>
@@ -3064,6 +3069,25 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
             </div>
           </article>
 
+          <section class="mg-advanced-tools-shell" *ngIf="gdConfigTab==='avanzado' && gdMostrarHerramientasAvanzadas">
+            <div class="mg-advanced-tools-head">
+              <div>
+                <small>DATOS OPERATIVOS</small>
+                <h3>Análisis avanzado</h3>
+                <p>Consulta y exporta datos cuando necesites un reporte más completo.</p>
+              </div>
+              <button type="button" class="admin-secondary"
+                [attr.aria-expanded]="herramientasAvanzadasAbiertas"
+                (click)="herramientasAvanzadasAbiertas=!herramientasAvanzadasAbiertas">
+                {{herramientasAvanzadasAbiertas ? 'Cerrar detalle' : 'Abrir detalle'}}
+              </button>
+            </div>
+            <app-admin-dashboard-tools
+              *ngIf="herramientasAvanzadasAbiertas"
+              [dashboard]="dashboard"
+              (irSeccion)="cambiarSeccion($event)">
+            </app-admin-dashboard-tools>
+          </section>
           <div class="config-save-bar" *ngIf="gdConfigTab==='avanzado' && gdMostrarHerramientasAvanzadas">
             <div><b>Configuración del negocio</b><small>Los cambios se guardan cuando confirmas.</small></div>
             <button type="button" (click)="guardarConfiguracion()" [disabled]="configGuardando || !configDisponible">{{configGuardando ? 'Guardando...' : 'Guardar configuración en MySQL'}}</button>
@@ -3074,9 +3098,296 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
           <div class="gd-config-bottom-scroll-space" aria-hidden="true"></div>
         </section>
       </ng-container>
-      <ng-container *ngIf="seccion==='comunicacion'">
+      <ng-container *ngIf="seccion==='renovaciones'">
+        <section class="mg-business-page">
+          <header class="mg-business-head">
+            <div><span>RENOVACIONES Y AVISOS</span><h2>Membresías próximas a vencer</h2><p>Controla renovaciones y comunica al socio antes de que pierda acceso al gimnasio.</p></div>
+            <div class="mg-business-actions">
+              <select [(ngModel)]="renovacionesDias" (ngModelChange)="cargarRenovaciones()"><option [ngValue]="7">7 días</option><option [ngValue]="15">15 días</option><option [ngValue]="30">30 días</option></select>
+              <button type="button" class="admin-primary"
+                [disabled]="renovacionesConWhatsapp===0 || enviandoAvisos"
+                [attr.title]="renovacionesConWhatsapp===0 ? 'No hay socios con teléfono y WhatsApp configurado' : 'Requiere Internet y enviará avisos a los socios preparados'"
+                (click)="enviarAvisosTodos()">
+                {{enviandoAvisos ? 'Enviando avisos...' : 'Enviar avisos ('+renovacionesConWhatsapp+')'}}
+              </button>
+            </div>
+          </header>
+
+          <section class="mg-renewal-summary">
+            <article><small>Por vencer</small><b>{{renovacionesLista.length}}</b><span>socios requieren seguimiento</span></article>
+            <article><small>Con teléfono</small><b>{{renovacionesConTelefono}}</b><span>contactos disponibles</span></article>
+            <article><small>Listos para aviso</small><b>{{renovacionesConWhatsapp}}</b><span>teléfono y WhatsApp configurados · requiere Internet</span></article>
+          </section>
+
+          <article class="mg-business-card">
+            <div class="table-wrap">
+              <table class="management-table">
+                <thead><tr><th>Socio</th><th>Plan</th><th>Vence</th><th>Teléfono</th><th>WhatsApp</th><th>Acciones</th></tr></thead>
+                <tbody>
+                  <tr *ngFor="let v of renovacionesLista">
+                    <td><b>{{v.nombre}}</b></td><td>{{v.nombre_plan}}</td><td>{{v.fecha_fin}}</td><td>{{v.telefono || 'Sin teléfono'}}</td>
+                    <td><span class="mg-follow-status" [class.warning]="!v.whatsapp_api_key">{{v.whatsapp_api_key ? 'Configurado' : 'Sin API Key'}}</span></td>
+                    <td>
+                      <div class="mg-renewal-row-actions">
+                        <button type="button" class="admin-primary" (click)="abrirRenovacionSocio(v)"
+                          [attr.aria-label]="'Renovar membresía de '+v.nombre">Renovar membresía</button>
+                        <button *ngIf="v.telefono && v.whatsapp_api_key" type="button" class="admin-secondary"
+                          (click)="enviarAvisoWhatsapp(v)" [attr.aria-label]="'Enviar aviso a '+v.nombre">Enviar aviso</button>
+                        <button *ngIf="!v.whatsapp_api_key && v.telefono" type="button" class="admin-secondary"
+                          (click)="configurarWhatsapp(v)" [attr.aria-label]="'Configurar WhatsApp de '+v.nombre">Configurar WhatsApp</button>
+                        <span *ngIf="!v.telefono" class="mg-renewal-contact-hint">Socio sin teléfono. Actualízalo en Socios.</span>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr *ngIf="!renovacionesLista.length"><td colspan="6">No hay membresías próximas a vencer en este rango.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+      </ng-container>
+
+      <ng-container *ngIf="seccion==='seguimiento'">
+        <section class="mg-follow-page">
+          <header class="mg-follow-head">
+            <div>
+              <span>SEGUIMIENTO DE SOCIOS</span>
+              <h2>Estado general de cada socio</h2>
+              <p>Consulta membresía, asistencias y rutinas usando los datos reales registrados en el sistema.</p>
+            </div>
+
+          </header>
+
+          <section class="mg-follow-kpis">
+            <article><i>♚</i><div><small>Socios activos</small><b>{{clientesActivos}}</b></div></article>
+            <article><i>✦</i><div><small>Membresías activas</small><b>{{dashboard?.membresias?.activas ?? 0}}</b></div></article>
+            <article class="warning"><i>!</i><div><small>Por vencer</small><b>{{totalMembresiasPorVencerDashboard}}</b></div></article>
+            <article><i>🏋</i><div><small>Rutinas activas</small><b>{{dashboard?.operacion?.rutinas_activas ?? rutinas.length}}</b></div></article>
+          </section>
+
+          <article class="mg-follow-table-card">
+            <div class="mg-follow-table-head">
+              <div><h3>Seguimiento individual</h3><p>{{clientes.length}} socios registrados</p></div>
+              <button type="button" (click)="abrirNuevoSocioDesdeDashboard()">＋ Matricular socio</button>
+            </div>
+            <div class="table-wrap">
+              <table class="management-table mg-follow-table">
+                <thead>
+                  <tr><th>Socio</th><th>Membresía</th><th>Vencimiento</th><th>Asistencias</th><th>Rutinas</th><th>Estado</th><th>Acción</th></tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let c of clientes">
+                    <td><b>{{nombreCliente(c)}}</b><small>{{c.dni || 'Sin DNI'}}</small></td>
+                    <td>{{membresiaSeguimiento(c)?.membresia?.nombre || 'Sin membresía'}}</td>
+                    <td>
+                      <span [class.mg-expiring]="esMembresiaPorVencer(c)">
+                        {{membresiaSeguimiento(c)?.fecha_fin || '-'}}
+                      </span>
+                    </td>
+                    <td><b>{{asistenciasClienteSeguimiento(c)}}</b></td>
+                    <td><b>{{rutinasClienteSeguimiento(c)}}</b></td>
+                    <td>
+                      <span class="mg-follow-status" [class.warning]="esMembresiaPorVencer(c)" [class.danger]="!membresiaSeguimiento(c)">
+                        {{estadoSeguimiento(c)}}
+                      </span>
+                    </td>
+                    <td>
+                      <button type="button" class="table-action" (click)="abrirFichaCliente(c.id_cliente)">Ver ficha</button>
+                      <button type="button" class="admin-secondary" (click)="renovarDesdeSeguimiento(c)">Renovar</button>
+                    </td>
+                  </tr>
+                  <tr *ngIf="!clientes.length"><td colspan="7">No hay socios registrados para seguimiento.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+      </ng-container>
+
+      <ng-container *ngIf="seccion==='usuarios'">
+        <section class="management-grid">
+          <article class="admin-form-card">
+            <div class="management-heading"><div><h2>{{usuarioEditandoId ? 'Editar usuario' : 'Nuevo usuario interno'}}</h2><p>{{usuarioEditandoId ? 'Modifica la cuenta y guarda los cambios.' : 'Crea cuentas para administración o entrenadores.'}}</p></div><span>♙</span></div>
+            <form (ngSubmit)="guardarUsuario()" autocomplete="off">
+              <div class="form-row"><label>Usuario<input [(ngModel)]="usuarioForm.nombre_usuario" name="usunombre" autocomplete="off" required></label><label>Rol<select [(ngModel)]="usuarioForm.rol" name="usurol"><option>Administrador</option><option>Entrenador</option><option>Cliente</option></select></label></div>
+              <div class="form-row"><label>Nombres<input [(ngModel)]="usuarioForm.nombres" name="usunombres" required></label><label>Apellidos<input [(ngModel)]="usuarioForm.apellidos" name="usuapellidos" required></label></div>
+              <div class="form-row"><label>DNI<input [(ngModel)]="usuarioForm.dni" name="usudni" required></label><label>Teléfono<input [(ngModel)]="usuarioForm.telefono" name="usutelefono"></label></div>
+              <label>Correo<input type="email" [(ngModel)]="usuarioForm.correo" name="usucorreo" required></label>
+              <label>{{usuarioEditandoId ? 'Nueva contraseña (opcional)' : 'Contraseña'}}<input type="password" minlength="8" [(ngModel)]="usuarioForm.contrasena" name="usuclave" autocomplete="new-password" [required]="!usuarioEditandoId"></label>
+              <label>Estado<select [(ngModel)]="usuarioForm.estado" name="usuestado"><option>Activo</option><option>Inactivo</option></select></label>
+              <div class="form-row">
+                <button class="admin-primary" type="submit">{{usuarioEditandoId ? 'Guardar cambios' : 'Crear usuario'}}</button>
+                <button *ngIf="usuarioEditandoId" class="admin-secondary" type="button" (click)="cancelarEdicionUsuario()">Cancelar</button>
+              </div>
+            </form>
+          </article>
+          <article class="admin-list-card wide-card">
+            <div class="management-heading"><div><h2>Usuarios</h2><p>{{usuarios.length}} cuentas registradas.</p></div></div>
+
+            <div class="mg-membership-search mg-context-search" role="search" aria-label="Buscar usuarios registrados">
+              <label class="mg-membership-search-input" for="mg-buscar-usuarios">
+                <span aria-hidden="true">⌕</span>
+                <input id="mg-buscar-usuarios" type="search" [(ngModel)]="busquedasTablas['usuarios']"
+                  placeholder="Usuario, nombre, correo, rol o estado" aria-label="Buscar usuarios: Usuario, nombre, correo, rol o estado"
+                  autocomplete="off" spellcheck="false">
+              </label>
+              <button type="button" *ngIf="busquedasTablas['usuarios']" class="mg-membership-search-clear"
+                (click)="busquedasTablas['usuarios']=''" aria-label="Limpiar búsqueda de usuarios">Limpiar</button>
+              <span class="mg-membership-search-count" role="status" aria-live="polite">
+                {{usuariosBuscados.length}} de {{usuarios.length}} usuarios
+              </span>
+            </div>
+            <p class="mg-context-empty" *ngIf="usuarios.length && !usuariosBuscados.length">
+              No se encontraron usuarios con ese criterio.
+              <button type="button" (click)="busquedasTablas['usuarios']=''">Ver todos</button>
+            </p>
+            <div class="table-wrap"><table class="management-table"><thead><tr><th>ID</th><th>Usuario</th><th>Nombre</th><th>Correo</th><th>Rol</th><th>Estado</th><th>Acción</th></tr></thead><tbody>
+              <tr *ngFor="let u of usuariosBuscados"><td>{{u.id_usuario}}</td><td>{{u.nombre_usuario}}</td><td>{{u.nombres}} {{u.apellidos}}</td><td>{{u.correo}}</td><td>{{u.rol}}</td><td>{{u.estado}}</td><td><button class="table-action" type="button" (click)="editarUsuario(u)">Editar</button> <button *ngIf="u.estado==='Activo'" class="table-danger" type="button" (click)="desactivarUsuario(u.id_usuario)">Desactivar</button></td></tr>
+              <tr *ngIf="!usuarios.length"><td colspan="7">No hay usuarios registrados.</td></tr>
+            </tbody></table></div>
+          </article>
+        </section>
+      </ng-container>
+
+      <ng-container *ngIf="seccion==='auditoria'">
+        <section class="audit-page">
+          <header class="audit-hero">
+            <div>
+              <span class="audit-eyebrow">HISTORIAL DEL GIMNASIO</span>
+              <h2>Historial de actividad</h2>
+              <p>Consulta quién utilizó el sistema, qué acción realizó y cuándo ocurrió. Este historial sirve para revisar actividades, no para cambiar registros.</p>
+            </div>
+            <div class="audit-hero-actions"><button type="button" class="audit-refresh" (click)="cargarAuditoria()" [disabled]="auditoriaCargando">{{auditoriaCargando ? 'Consultando…' : '↻ Actualizar registros'}}</button><button type="button" class="audit-export" (click)="exportarAuditoria()" [disabled]="!auditoriasFiltradas.length">⇩ Exportar historial</button></div>
+          </header>
+
+          <p class="audit-guide"><strong>¿Cómo usar esta pantalla?</strong> Busca una persona o acción, pulsa «Buscar» y después «Ver detalles». Si quieres ver solo modificaciones y fallos, selecciona «Mostrar cambios y errores».</p>
+          <div *ngIf="auditoriaError" role="alert" class="audit-fetch-error">{{auditoriaError}} <button type="button" (click)="cargarAuditoria()">Volver a intentar</button></div>
+          <p class="audit-data-source" role="status">Registros reales de la tabla <code>auditorias</code> · Se consultan hasta los 1000 más recientes del rango seleccionado · No se guardan aquí contraseñas ni valores anteriores.</p>
+          <section class="audit-kpis">
+            <article><span class="audit-kpi-icon blue">◎</span><div><small>EVENTOS HOY</small><b>{{auditoriaEventosHoy}}</b><p>acciones registradas</p></div></article>
+            <article><span class="audit-kpi-icon violet">♙</span><div><small>USUARIOS</small><b>{{auditoriaUsuariosUnicos}}</b><p>usuarios identificados</p></div></article>
+            <article><span class="audit-kpi-icon amber">!</span><div><small>CAMBIOS</small><b>{{auditoriaAccionesCriticas}}</b><p>POST, PUT, PATCH o DELETE</p></div></article>
+            <article><span class="audit-kpi-icon red">×</span><div><small>ERRORES</small><b>{{auditoriaErrores}}</b><p>respuestas HTTP 4xx/5xx</p></div></article>
+          </section>
+
+          <article class="audit-filter-card">
+            <div class="audit-filter-head">
+              <div><h3>Buscar en el historial</h3><p>Escribe un nombre o una acción. Los filtros técnicos son opcionales.</p></div>
+              <button type="button" class="audit-mode" [class.active]="auditoriaSoloImportantes" [attr.aria-pressed]="auditoriaSoloImportantes" (click)="auditoriaSoloImportantes=!auditoriaSoloImportantes;cargarAuditoria()">{{auditoriaSoloImportantes ? '✓ Cambios y errores' : 'Mostrar cambios y errores'}}</button>
+            </div>
+            <div class="audit-filters mg-historial-filtros-simples">
+              <label class="audit-search-field">
+                <span>BUSCAR PERSONA O ACCIÓN</span>
+                <input [(ngModel)]="auditoriaBusqueda" (ngModelChange)="auditoriaPagina=1"
+                  placeholder="Nombre, acción o resultado" aria-label="Buscar en el historial">
+              </label>
+              <label><span>RESULTADO</span>
+                <select [(ngModel)]="auditoriaEstado" (ngModelChange)="auditoriaPagina=1">
+                  <option value="">Todos</option>
+                  <option value="ok">Correctos</option>
+                  <option value="error">Con error</option>
+                </select>
+              </label>
+              <label><span>DESDE</span><input type="date" [(ngModel)]="auditoriaFiltros.desde"></label>
+              <label><span>HASTA</span><input type="date" [(ngModel)]="auditoriaFiltros.hasta"></label>
+              <div class="audit-filter-actions">
+                <button type="button" class="audit-clear" (click)="limpiarFiltrosAuditoria()">Quitar filtros</button>
+                <button type="button" class="audit-apply" (click)="aplicarFiltrosAuditoria()">Buscar</button>
+              </div>
+              <details class="mg-historial-filtros-avanzados">
+                <summary>Filtros avanzados (opcional)</summary>
+                <div class="mg-historial-filtros-avanzados-campos">
+                  <label><span>TIPO TÉCNICO DE OPERACIÓN</span>
+                    <select [(ngModel)]="auditoriaMetodo" (ngModelChange)="auditoriaPagina=1">
+                      <option value="">Todos</option>
+                      <option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option>
+                    </select>
+                  </label>
+                  <label><span>RUTA DE LA API</span>
+                    <input [(ngModel)]="auditoriaFiltros.ruta" placeholder="Ejemplo: /api/clientes">
+                  </label>
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <article class="audit-table-card">
+            <div class="audit-table-head">
+              <div><h3>¿Qué ocurrió en el sistema?</h3><p>{{auditoriaSoloImportantes ? 'Cambios solicitados y operaciones con error. Pulsa el filtro para mostrar también las consultas.' : 'Todas las operaciones HTTP guardadas por el sistema, incluidas las consultas.'}}</p></div>
+              <span class="audit-page-info">{{auditoriasFiltradas.length}} eventos · Página {{auditoriaPagina}} de {{auditoriaTotalPaginas}}</span>
+            </div>
+            <div class="table-wrap" *ngIf="auditoriasPaginadas.length; else auditEmpty">
+              <table class="audit-table">
+                <thead><tr><th>Cuándo</th><th>Quién</th><th>Qué hizo</th><th>Resultado</th><th>Revisar</th></tr></thead>
+                <tbody>
+                  <tr *ngFor="let a of auditoriasPaginadas">
+                    <td><div class="audit-date"><b>{{fechaCortaAuditoria(a.fecha)}}</b><small>{{horaAuditoria(a.fecha)}}</small></div></td>
+                    <td><div class="audit-user"><span>{{inicialAuditoria(a)}}</span><div><b>{{a.usuario || ('Usuario #'+(a.id_usuario||'-'))}}</b><small>{{a.rol || 'Sistema'}}</small></div></div></td>
+                    <td><div class="audit-event-context"><b>{{descripcionAuditoria(a)}}</b><small>{{areaAuditoria(a.ruta)}} · <code>{{a.metodo || '—'}}</code></small></div></td>
+                    <td><span class="audit-status" [class.error]="esErrorAuditoria(a.status)"><i></i>{{estadoAuditoria(a.status)}}</span></td>
+                    <td><button type="button" class="audit-detail-btn" (click)="auditoriaDetalle=a">Ver detalles</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <ng-template #auditEmpty>
+              <div class="audit-empty"><span>◎</span><b>{{auditoriaCargando ? 'Consultando actividad...' : (auditoriaError ? 'No se pudo consultar el historial' : 'No hay eventos con estos filtros')}}</b><p>{{auditoriaSoloImportantes ? 'Prueba «Mostrar todas las consultas» para ver también los registros GET.' : 'Cambia las fechas o limpia los filtros. No se crean datos de ejemplo.'}}</p><button type="button" *ngIf="!auditoriaCargando && !auditoriaError" (click)="auditoriaSoloImportantes=false;limpiarFiltrosAuditoria()">Ver todos los registros</button></div>
+            </ng-template>
+            <div class="audit-pagination" *ngIf="auditoriasFiltradas.length>auditoriaPorPagina">
+              <button type="button" [disabled]="auditoriaPagina<=1" (click)="auditoriaPaginaAnterior()">← Anterior</button>
+              <div><button type="button" *ngFor="let p of auditoriaPaginasVisibles" [class.active]="p===auditoriaPagina" (click)="auditoriaPagina=p">{{p}}</button></div>
+              <button type="button" [disabled]="auditoriaPagina>=auditoriaTotalPaginas" (click)="auditoriaPaginaSiguiente()">Siguiente →</button>
+            </div>
+          </article>
+
+        </section>
+      </ng-container>
+
+      <ng-container *ngIf="seccion==='opiniones'">
+        <section class="feedback-admin-shell">
+          <header class="feedback-admin-head">
+            <div>
+              <span>VOZ DEL CLIENTE</span>
+              <h2>Opiniones recibidas desde el portal</h2>
+              <p>Lo que el cliente envía desde “Tu opinión” aparece aquí. Al marcarlo como revisado, el cliente recibe un aviso.</p>
+            </div>
+
+          </header>
+
+          <section class="feedback-admin-kpis">
+            <article><small>TOTAL</small><b>{{opiniones.length}}</b><span>opiniones registradas</span></article>
+            <article><small>PENDIENTES</small><b>{{opinionesPendientesCount}}</b><span>por revisar</span></article>
+            <article><small>PROMEDIO</small><b>{{promedioOpiniones | number:'1.1-1'}} / 5</b><span>calificación general</span></article>
+          </section>
+
+          <section class="feedback-admin-list">
+            <article *ngFor="let o of opiniones" [class.reviewed]="o.estado==='Revisada'">
+              <div class="feedback-admin-rating">
+                <span>{{estrellasOpinion(o.calificacion)}}</span>
+                <small>{{o.calificacion}} / 5</small>
+              </div>
+              <div class="feedback-admin-copy">
+                <small>{{o.categoria}} · {{fecha(o.fecha)}}</small>
+                <h3>{{nombreCliente(o.cliente)}}</h3>
+                <p>{{o.comentario}}</p>
+              </div>
+              <div class="feedback-admin-actions">
+                <span [class.done]="o.estado==='Revisada'">{{o.estado}}</span>
+                <button *ngIf="o.estado!=='Revisada'" type="button" class="admin-primary" (click)="cambiarEstadoOpinion(o,'Revisada')">Marcar revisada</button>
+                <button *ngIf="o.estado==='Revisada'" type="button" class="admin-secondary" (click)="cambiarEstadoOpinion(o,'Enviada')">Volver a pendiente</button>
+              </div>
+            </article>
+
+            <div *ngIf="!opiniones.length" class="feedback-admin-empty">
+              <span>★</span><b>Aún no hay opiniones</b><p>Cuando un cliente califique el servicio desde su portal, aparecerá aquí.</p>
+            </div>
+          </section>
+        </section>
+      </ng-container>
+
+      <ng-container *ngIf="seccion==='comunicacion' || seccion==='soporte'">
         <app-admin-comunicacion
-          modo="comunicacion"
+          [modo]="seccion==='soporte' ? 'soporte' : 'comunicacion'"
           (atenderRutina)="atenderSolicitudRutina($event)"
           (atenderPedido)="atenderPedidoProducto($event)">
         </app-admin-comunicacion>
@@ -3147,6 +3458,11 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
         </section>
       </div>
 
+      <app-admin-cliente-ficha
+        *ngIf="clienteFichaId"
+        [clienteId]="clienteFichaId"
+        (cerrar)="clienteFichaId=0">
+      </app-admin-cliente-ficha>
   </div>
   `,
   styles: [`
@@ -3625,6 +3941,8 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   dashboardRapidoError = '';
   productosCargando = false;
   productosError = '';
+  clienteFichaId = 0;
+  abrirFichaCliente(id:number){this.clienteFichaId=id;}
   herramientasAvanzadasAbiertas = false;
   estadisticasDetalleAbierto = false;
   reporteIngresos: any = null;
@@ -4185,17 +4503,19 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     planes:['Planes y Precios','Precios, duración y beneficios de membresía'],
     gastos:['Gastos','Registro de egresos de la caja activa'],
     inventario:['Stock','Existencias disponibles, mínimos y ajustes registrados'],
-    'historial-ventas':['Historial de Ventas','Consulta de todas las ventas registradas'],
     kardex:['Movimientos de inventario','Entradas, salidas y ajustes realizados al stock'],
+    'historial-ventas':['Historial de Ventas','Consulta de todas las ventas registradas'],
     'reporte-asistencias':['Reporte de Asistencias','Resumen y detalle de asistencias registradas'],
     entrenador:['Entrenadores','Administración del entrenador principal'], clases:['Clases','Programación, horarios y cupos'],
-    asistencias:['Asistencias','Control de entradas y salidas'], rutinas:['Rutinas de Entrenamiento','Asignación, ejercicios y seguimiento de rutinas de los socios'], 'progreso-fisico':['Progreso Físico','Medidas y evolución del socio'], renovaciones:['Renovaciones y Avisos','Vencimientos y comunicación con socios'], 'documentos-socio':['Documentos del Socio','Carnet y comprobantes'], 'mantenimiento-sistema':['Mantenimiento del Sistema','Backups y tareas técnicas'],
+    asistencias:['Asistencias','Control de entradas y salidas'], rutinas:['Rutinas de Entrenamiento','Asignación, ejercicios y seguimiento de rutinas de los socios'], seguimiento:['Seguimiento de Socios','Membresía, asistencia y rutinas por socio'], 'progreso-fisico':['Progreso Físico','Medidas y evolución del socio'], renovaciones:['Renovaciones y Avisos','Vencimientos y comunicación con socios'], 'documentos-socio':['Documentos del Socio','Carnet y comprobantes'], 'mantenimiento-sistema':['Mantenimiento del Sistema','Backups y tareas técnicas'],
     reservas:['Reservas','Reservas creadas desde el portal y control de asistencia'], categorias:['Categorías','Clasificación de productos'],
     productos:['Productos','Catálogo: nombre, categoría, fotografía y precios'], proveedores:['Proveedores','Proveedores de productos'],
     compras:['Compras','Ingreso de productos e inventario'], ventas:['Ventas','Ventas de productos y stock'],
     caja:['Caja','Apertura, movimientos y cierre'],
     reportes:['Reportes','Indicadores de rendimiento del gimnasio'], 'reportes-admin':['Reportes Administrativos','Indicadores generales de operación, ventas, socios y asistencia'], usuarios:['Usuarios','Cuentas internas y permisos'],
     comunicacion:['Notificaciones','Avisos que reciben los clientes en su portal'], soporte:['Consultas','Mensajes y solicitudes de los socios'],
+    opiniones:['Comentarios','Opiniones y calificaciones de los socios'],
+    auditoria:['Historial de actividad','Consulta quién realizó cada operación y cuándo ocurrió'],
     configuracion:['Ajustes','Configuración y mantenimiento del gimnasio'],
     nutricion:['Nutrición','Planes de alimentación y seguimiento nutricional de los socios'],
     equipos:['Equipos','Máquinas, mantenimiento y estado operativo'],
@@ -4225,10 +4545,10 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   nutricionPreview: any[] = [];
   suiteModules = ['nutricion','equipos','eventos','galeria','noticias','salarios','ingresos','facturas'];
   modulosConVistaPropia = [
-    'dashboard','aplicaciones','calendario-admin','tareas-admin','tablas-admin','componentes-ui','clientes','membresias','entrenador','asistencias','progreso-fisico','documentos-socio','mantenimiento-sistema',
-    'rutinas','reservas','productos','kardex',
-    'categorias','reportes-admin','reporte-asistencias',
-    'configuracion','opiniones'
+    'dashboard','aplicaciones','calendario-admin','tareas-admin','tablas-admin','componentes-ui','clientes','membresias','pagos','entrenador','clases','asistencias','seguimiento','progreso-fisico','renovaciones','documentos-socio','mantenimiento-sistema',
+    'rutinas','reservas','caja','ventas','historial-ventas','gastos','inventario','productos','kardex',
+    'proveedores','compras','categorias','reportes-admin','reporte-asistencias','usuarios',
+    'auditoria','configuracion','opiniones'
   ];
   /** Seis operaciones cotidianas y dos herramientas de administración a la vista.
    * El resto permanece en un selector único, sin duplicar accesos. */
@@ -4236,6 +4556,8 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     {id:'clientes',nombre:'Socios',icono:'♙',ayuda:'Registrar y administrar socios'},
     {id:'reservas',nombre:'Reservas',icono:'◫',ayuda:'Programar y controlar sesiones'},
     {id:'productos',nombre:'Productos',icono:'▦',ayuda:'Fotos, precios y existencias'},
+    {id:'ventas',nombre:'Ventas',icono:'▤',ayuda:'Registrar ventas y descontar stock'},
+    {id:'pagos',nombre:'Pagos',icono:'S/',ayuda:'Membresías y cobros'}
   ];
   readonly accesosAdministracionAdmin: Array<{id:string;nombre:string;icono:string;ayuda:string}> = [
     {id:'reportes-admin',nombre:'Reportes',icono:'▥',ayuda:'Indicadores y análisis'},
@@ -4261,6 +4583,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     socios:'M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8a4 4 0 0 0 0 8M17 11a3 3 0 1 0 0-6M19 15a4 4 0 0 1 3 4v1',
     entrenamiento:'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4M8 15h3M14 15h3M8 18h3',
     inventario:'M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10',
+    ventas:'M3 5h2l2 11h12l2-8H6M9 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2M18 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2',
     atencion:'M3 5h18v14H3zM3 7l9 7 9-7',
     administracion:'M4 5h16v14H4zM4 10h16M8 15h8M8 18h5'
   };
@@ -4273,23 +4596,45 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       opciones:[
         {id:'clientes',nombre:'Socios'},
         {id:'membresias',nombre:'Membresías'},
+        {id:'pagos',nombre:'Pagos'},
+        {id:'renovaciones',nombre:'Por vencer'}
+      ]},
+    {id:'entrenamiento',nombre:'Clases y reservas',icono:'◫',principal:'reservas',
+      ayuda:'Organiza horarios y reservas. El entrenador dirige las rutinas y controla sus clases.',
+      opciones:[
+        {id:'reservas',nombre:'Reservas'},
+        {id:'clases',nombre:'Clases'},
       ]},
     {id:'inventario',nombre:'Productos',icono:'▦',principal:'productos',
-      ayuda:'Administra el catálogo, las fotografías y las existencias.',
+      ayuda:'Registra productos, consulta el stock y administra compras.',
       opciones:[
-        {id:'productos',nombre:'Productos'}
+        {id:'productos',nombre:'Productos'},
+        {id:'inventario',nombre:'Stock'},
+        {id:'compras',nombre:'Compras'},
+        {id:'proveedores',nombre:'Proveedores'}
       ]},
-    {id:'atencion',nombre:'Atención al socio',icono:'✉',principal:'comunicacion',
-      ayuda:'Consulta los avisos del gimnasio y vencimientos de membresía.',
+    {id:'ventas',nombre:'Ventas y caja',icono:'▤',principal:'ventas',
+      ayuda:'Registra ventas, consulta movimientos y controla la caja.',
       opciones:[
-        {id:'comunicacion',nombre:'Avisos'}
+        {id:'ventas',nombre:'Vender'},
+        {id:'historial-ventas',nombre:'Historial'},
+        {id:'caja',nombre:'Caja'},
+        {id:'gastos',nombre:'Gastos'}
+      ]},
+    {id:'atencion',nombre:'Atención al socio',icono:'✉',principal:'soporte',
+      ayuda:'Responde consultas, envía avisos y revisa opiniones.',
+      opciones:[
+        {id:'soporte',nombre:'Consultas'},
+        {id:'comunicacion',nombre:'Avisos'},
+        {id:'opiniones',nombre:'Comentarios'}
       ]},
     {id:'administracion',nombre:'Administración',icono:'⚙',principal:'reportes-admin',
       ayuda:'Consulta los reportes y gestiona usuarios y configuración.',
       opciones:[
         {id:'reportes-admin',nombre:'Reportes'},
-
-        {id:'configuracion',nombre:'Ajustes'}
+        {id:'usuarios',nombre:'Usuarios'},
+        {id:'configuracion',nombre:'Ajustes'},
+        {id:'auditoria',nombre:'Historial del sistema'}
       ]}
   ];
 
@@ -4308,12 +4653,19 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     clases:['Selecciona o crea la clase.','Define su entrenador, día, horario y cupos.','Guarda y verifica la disponibilidad.'],
     asistencias:['Busca el socio o su código.','Registra la entrada o salida correspondiente.','Comprueba el movimiento en el historial.'],
     rutinas:['Busca la rutina del socio que necesitas revisar.','Comprueba qué ejercicios están publicados.','El entrenador prepara y publica las rutinas desde su propia pantalla.'],
-    productos:['Busca el producto antes de registrar otro.','Completa nombre, categoría, fotografía y precio.','Guarda y consulta existencias desde esta pantalla.'],
+    productos:['Busca el producto antes de registrar otro.','Completa nombre, categoría, fotografía y precio.','Guarda y comprueba el catálogo; ajusta cantidades desde Stock.'],
+    inventario:['Busca el producto y comprueba su cantidad disponible.','Si ingresan artículos por compra, utiliza Compras.','Si hay una corrección, abre Registrar ajuste de stock e indica el motivo.'],
+    proveedores:['Busca al proveedor.','Registra o modifica sus datos de contacto.','Guarda y comprueba el resultado.'],
+    compras:['Selecciona proveedor y productos.','Agrega cada cantidad a la compra.','Revisa el total y registra la compra.'],
+    ventas:['Selecciona el socio y los productos.','Agrega los artículos al carrito y comprueba las cantidades.','Confirma la venta y revisa su registro.'],
+    caja:['Comprueba si la caja está abierta.','Registra los movimientos de tu turno.','Verifica los importes antes de cerrar Caja.'],
+    gastos:['Indica el motivo.','Escribe el monto y revisa los datos.','Registra el gasto y comprueba el movimiento.'],
     'reportes-admin':['Selecciona el reporte que necesitas.','Revisa el período y los resultados.','Exporta únicamente si necesitas el archivo.'],
     usuarios:['Busca el usuario existente.','Crea o edita su cuenta y rol.','Guarda y verifica los permisos.'],
     configuracion:['Encuentra el ajuste que vas a cambiar.','Modifica solo los campos necesarios.','Guarda y verifica que el cambio se mantenga.'],
     soporte:['Abre la consulta recibida.','Lee el mensaje del socio.','Responde o registra la atención según el módulo.'],
     comunicacion:['Selecciona destinatarios.','Revisa el mensaje antes de enviarlo.','Comprueba el resultado del envío.'],
+    'historial-ventas':['Busca la venta por fecha o cliente.','Revisa productos e importe.','Consulta el comprobante o los detalles.']
   };
 
   get pasosFacilesActuales(): string[] {
@@ -4382,7 +4734,14 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     clases: 'Programa las clases con sus horarios y entrenador; después estarán disponibles para las reservas.',
     asistencias: 'Consulta el registro de entrada y salida de los socios y revisa las asistencias del gimnasio.',
     rutinas: 'Revisa rutinas y asignaciones; el entrenador prepara los ejercicios y publica los cambios desde su propia pantalla.',
-    productos: 'Registra productos, categorías, precios y fotografías. Consulta existencias desde Productos.',
+    productos: 'Registra productos, categorías, precios y fotografías. Para existencias, entra a Stock.',
+    inventario: 'Consulta existencias. Compras agrega unidades; Movimientos registra ajustes justificados.',
+    compras: 'Registra compras a proveedores para llevar el control de las entradas de productos.',
+    proveedores: 'Registra y consulta los proveedores del gimnasio.',
+    ventas: 'Selecciona los productos y completa la venta; consulta las operaciones anteriores en Historial.',
+    'historial-ventas': 'Busca las ventas por cliente, fecha o comprobante sin alterar su registro.',
+    caja: 'Consulta el estado de caja y sus movimientos antes de iniciar o cerrar una jornada.',
+    gastos: 'Registra los gastos del gimnasio y revisa los movimientos asociados a caja.',
     soporte: 'Consulta las solicitudes enviadas por los socios y responde desde este módulo.',
     comunicacion: 'Redacta y consulta los avisos dirigidos a los socios.',
     opiniones: 'Revisa los comentarios y opiniones recibidos por el gimnasio.',
@@ -4397,6 +4756,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   readonly explicacionBotonesAdmin: Record<string, Array<{nombre:string;descripcion:string}>> = {
     clientes: [
       {nombre:'Agregar Socio', descripcion:'Abre el formulario para registrar a una persona.'},
+      {nombre:'Ver ficha', descripcion:'Abre la información y el historial del socio.'},
       {nombre:'Editar', descripcion:'Permite modificar los datos del socio seleccionado.'},
       {nombre:'Desactivar', descripcion:'Cambia el estado del socio. No es lo mismo que eliminar su historial.'}
     ],
@@ -4443,13 +4803,39 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     ],
     productos: [
       {nombre:'Agregar / Guardar producto', descripcion:'Registra datos y fotografía de un producto.'},
-      {nombre:'Editar producto', descripcion:'Actualiza nombre, categoría, precio o fotografía; consulta las existencias en Productos.'},
+      {nombre:'Editar producto', descripcion:'Actualiza nombre, categoría, precio o fotografía; las cantidades se gestionan en Stock.'},
       {nombre:'Buscar', descripcion:'Filtra los productos mostrados sin cambiar su información.'}
     ],
     inventario: [
       {nombre:'Actualizar existencias', descripcion:'Consulta las cantidades reales guardadas en MySQL, sin modificarlas.'},
       {nombre:'Registrar ajuste de stock', descripcion:'Abre Movimientos para registrar una entrada o salida con motivo. No edita el catálogo.'},
       {nombre:'Ver historial de movimientos', descripcion:'Permite revisar las entradas, salidas y ajustes registrados.'}
+    ],
+    compras: [
+      {nombre:'Agregar producto', descripcion:'Añade un artículo a la compra antes de registrarla.'},
+      {nombre:'Quitar', descripcion:'Retira un artículo de la compra en preparación, no del catálogo.'},
+      {nombre:'Registrar compra', descripcion:'Guarda la compra y sus productos en el sistema.'}
+    ],
+    proveedores: [
+      {nombre:'Guardar proveedor', descripcion:'Registra los datos del proveedor.'},
+      {nombre:'Editar / Guardar cambios', descripcion:'Actualiza la información del proveedor seleccionado.'},
+      {nombre:'Limpiar', descripcion:'Solo borra el texto usado para buscar proveedores.'}
+    ],
+    ventas: [
+      {nombre:'Agregar al carrito', descripcion:'Añade el producto y cantidad elegidos a la venta en preparación.'},
+      {nombre:'Quitar', descripcion:'Retira un producto del carrito; no lo elimina del inventario.'},
+      {nombre:'Cobrar / Registrar venta', descripcion:'Confirma la venta con la caja abierta y los datos requeridos.'}
+    ],
+    'historial-ventas': [
+      {nombre:'Limpiar / Ver todos', descripcion:'Quita filtros de la tabla de ventas; no borra operaciones.'}
+    ],
+    caja: [
+      {nombre:'Abrir caja', descripcion:'Inicia la jornada de caja con el monto que indiques.'},
+      {nombre:'Cerrar caja', descripcion:'Registra el cierre de la caja abierta.'}
+    ],
+    gastos: [
+      {nombre:'Registrar gasto', descripcion:'Guarda un gasto con descripción y monto.'},
+      {nombre:'Ver caja y movimientos', descripcion:'Abre la información de caja sin crear un gasto.'}
     ],
     categorias: [
       {nombre:'Guardar categoría', descripcion:'Crea una categoría para organizar los productos.'},
@@ -4501,7 +4887,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     const grupo=this.menuPrincipal.find(area=>area.items.some(item=>item.id===this.seccion))?.id;
     const equivalencias:Record<string,string>={
       members:'socios', training:'entrenamiento', operations:'inventario',
-      finance:'administracion', communication:'atencion', menu:'administracion', tools:'administracion'
+      finance:'ventas', communication:'atencion', menu:'administracion', tools:'administracion'
     };
     return this.areasPanelAdmin.find(area=>area.id===equivalencias[grupo||'']);
   }
@@ -4524,26 +4910,40 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     {id:'members',titulo:'Socios y membresías',icono:'♙',items:[
       {id:'clientes',nombre:'Socios'},
       {id:'membresias',nombre:'Membresías'},
+      {id:'pagos',nombre:'Pagos'},
+      {id:'renovaciones',nombre:'Por vencer'},
       {id:'documentos-socio',nombre:'Carnets y constancias'},
       {id:'progreso-fisico',nombre:'Progreso físico'}
     ]},
-    {id:'training',titulo:'Entrenamiento',icono:'✦',items:[
+    {id:'training',titulo:'Clases y entrenamiento',icono:'✦',items:[
+      {id:'reservas',nombre:'Reservas'},
+      {id:'clases',nombre:'Clases y horarios'},
+      {id:'seguimiento',nombre:'Seguimiento'},
       {id:'entrenador',nombre:'Entrenador'},
       {id:'nutricion',nombre:'Nutrición'}
     ]},
     {id:'operations',titulo:'Productos e inventario',icono:'▦',items:[
       {id:'productos',nombre:'Productos y fotos'},
       {id:'categorias',nombre:'Categorías'},
+      {id:'proveedores',nombre:'Proveedores'},
+      {id:'compras',nombre:'Compras'},
+      {id:'inventario',nombre:'Control de inventario'},
       {id:'kardex',nombre:'Movimientos de stock'},
       {id:'equipos',nombre:'Equipos'}
     ]},
-    {id:'finance',titulo:'Finanzas',icono:'S/',items:[
+    {id:'finance',titulo:'Ventas y caja',icono:'S/',items:[
+      {id:'ventas',nombre:'Registrar venta'},
+      {id:'historial-ventas',nombre:'Historial de ventas'},
+      {id:'caja',nombre:'Apertura y cierre de caja'},
+      {id:'gastos',nombre:'Gastos'},
       {id:'ingresos',nombre:'Otros ingresos'},
       {id:'facturas',nombre:'Comprobantes internos'},
       {id:'salarios',nombre:'Salarios'}
     ]},
     {id:'communication',titulo:'Atención al socio',icono:'✉',items:[
+      {id:'soporte',nombre:'Consultas y soporte'},
       {id:'comunicacion',nombre:'Notificaciones'},
+      {id:'opiniones',nombre:'Comentarios'},
       {id:'eventos',nombre:'Eventos'},
       {id:'galeria',nombre:'Galería'},
       {id:'noticias',nombre:'Novedades'}
@@ -4551,6 +4951,8 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     {id:'menu',titulo:'Administración',icono:'⚙',items:[
       {id:'reportes-admin',nombre:'Reportes generales'},
       {id:'reporte-asistencias',nombre:'Reporte de asistencia'},
+      {id:'usuarios',nombre:'Usuarios y permisos'},
+      {id:'auditoria',nombre:'Historial del sistema'},
       {id:'configuracion',nombre:'Ajustes'},
       {id:'mantenimiento-sistema',nombre:'Respaldo y mantenimiento'},
       {id:'verificacion-efsrt',nombre:'Verificación del sistema'}
@@ -4569,10 +4971,10 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   readonly opcionesFrecuentesMenu: Record<string,string[]> = {
     members:['membresias','renovaciones'],
     training:['clases','entrenador'],
-    operations:['productos'],
-    finance:['ingresos'],
-    communication:['comunicacion'],
-    menu:['configuracion'],
+    operations:['inventario','compras'],
+    finance:['caja','gastos'],
+    communication:['soporte','comunicacion'],
+    menu:['usuarios','auditoria'],
     tools:['calendario-admin','tareas-admin']
   };
   masOpcionesMenu: Record<string,boolean> = {
@@ -4662,7 +5064,14 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       clases:'Horarios, entrenadores y cupos',
       rutinas:'Asignar ejercicios y entrenamientos',
       productos:'Registrar productos y fotografías',
+      inventario:'Consultar existencias reales',
+      compras:'Ingresar compras y actualizar stock',
       kardex:'Revisar movimientos de almacén',
+      ventas:'Registrar venta y descontar stock',
+      'historial-ventas':'Consultar las ventas registradas',
+      caja:'Abrir, registrar y cerrar caja',
+      gastos:'Registrar egresos de caja',
+      soporte:'Responder consultas de socios',
       comunicacion:'Gestionar avisos y mensajes',
       opiniones:'Revisar comentarios de socios',
       'reportes-admin':'Consultar indicadores y reportes',
@@ -4861,13 +5270,6 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     // no volver al resumen por defecto.
     // Mantener la ubicación después de F5 sin usar rutas ocultas ni guardar datos privados.
     const moduloEnUrl=this.route?.snapshot?.queryParamMap?.get('modulo');
-    if (['auditoria','pagos-admin','pagos-legacy','renovaciones','usuarios','soporte','opiniones'].includes(String(moduloEnUrl || '')) && this.route?.snapshot?.routeConfig?.path === 'admin') {
-      void this.router.navigate([], {relativeTo:this.route, queryParams:{modulo:this.normalizarSegcion(String(moduloEnUrl))}, queryParamsHandling:'merge', replaceUrl:true});
-    }
-    if (moduloEnUrl === 'seguimiento' && this.route?.snapshot?.routeConfig?.path === 'admin') {
-      // Enlaces antiguos a Seguimiento redirigen a Socios sin borrar registros.
-      void this.router.navigate([], {relativeTo:this.route, queryParams:{modulo:'clientes'}, queryParamsHandling:'merge', replaceUrl:true});
-    }
     this.seccion = this.normalizarSegcion(this.route?.snapshot?.data?.['seccion'] || moduloEnUrl || this.seccionInicial || 'dashboard');
     // Las rutinas se gestionan desde el panel del entrenador.
     if (['rutinas','rutinas-admin','rutinas-legacy'].includes(String(moduloEnUrl || '')) && this.route?.snapshot?.routeConfig?.path === 'admin') {
@@ -4976,33 +5378,37 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     }
 
     const destinos:Array<{claves:string[],seccion:string}>=[
+      {claves:['historial venta','historial ventas'],seccion:'historial-ventas'},
       {claves:['reporte asistencia','reporte asistencias'],seccion:'reporte-asistencias'},
       {claves:['matricular','matricula','nuevo socio','registrar socio'],seccion:'clientes'},
-      {claves:['seguimiento','seguimiento socio','seguimiento socios'],seccion:'clientes'},
+      {claves:['seguimiento','seguimiento socio','seguimiento socios'],seccion:'seguimiento'},
       {claves:['socio','socios','cliente','clientes','miembro','miembros'],seccion:'clientes'},
       {claves:['membresia','membresias'],seccion:'membresias'},
       {claves:['pago','pagos','sunat','boleta'],seccion:'pagos'},
       {claves:['asistencia','asistencias','entrada','salida','control de acceso'],seccion:'reservas'},
       {claves:['tarifa','tarifas','plan','planes'],seccion:'membresias'},
-      {claves:['clase','clases'],seccion:'rutinas-gymdash'},
+      {claves:['clase','clases'],seccion:'clases'},
       {claves:['reserva','reservas','agenda'],seccion:'reservas'},
       {claves:['rutina','rutinas'],seccion:'rutinas'},
       {claves:['nutricion','alimentacion','alimentación'],seccion:'nutricion'},
       {claves:['entrenador','entrenadores'],seccion:'entrenador'},
       {claves:['trainer profile','perfil entrenador'],seccion:'entrenador'},
-      {claves:['sports components','componentes deportivos','fitness widgets'],seccion:'ejercicios-gymdash'},
-      {claves:['pedido','pedidos','compra de socio','compras de socios'],seccion:'comunicacion'},
+      {claves:['sports components','componentes deportivos','fitness widgets'],seccion:'seguimiento'},
+      {claves:['caja','apertura','cierre'],seccion:'caja'},
+      {claves:['venta','ventas','punto de venta'],seccion:'ventas'},
+      {claves:['gasto','gastos','egreso','egresos'],seccion:'gastos'},
+      {claves:['compra','compras'],seccion:'compras'},
+      {claves:['proveedor','proveedores'],seccion:'proveedores'},
       {claves:['kardex','movimiento inventario'],seccion:'kardex'},
       {claves:['categoria','categorias'],seccion:'categorias'},
-      {claves:['inventario','stock','existencias'],seccion:'productos'},
+      {claves:['inventario','stock','existencias'],seccion:'inventario'},
       {claves:['producto','productos','fotos de productos','foto de producto'],seccion:'productos'},
-      {claves:['soporte','consulta','consultas'],seccion:'comunicacion'},
-      {claves:['opinion','opiniones','comentario'],seccion:'comunicacion'},
+      {claves:['soporte','consulta','consultas'],seccion:'soporte'},
+      {claves:['opinion','opiniones','comentario'],seccion:'opiniones'},
       {claves:['notificacion','notificaciones','comunicacion','avisos'],seccion:'comunicacion'},
       {claves:['reporte','reportes','indicadores'],seccion:'reportes'},
-      {claves:['usuario','usuarios'],seccion:'clientes'},
-      {claves:['cuenta interna'],seccion:'configuracion'},
-      {claves:['auditoria','logs','registro actividad'],seccion:'configuracion'},
+      {claves:['usuario','usuarios','cuenta interna'],seccion:'usuarios'},
+      {claves:['auditoria','auditoria','logs','registro actividad'],seccion:'auditoria'},
       {claves:['nutricion','dieta','alimentacion','plan alimentacion'],seccion:'nutricion'},
       {claves:['equipo','equipos','maquina','maquinas','mantenimiento'],seccion:'equipos'},
       {claves:['evento','eventos','actividad'],seccion:'eventos'},
@@ -5038,16 +5444,16 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       {claves:['input mask','mascaras'],seccion:'configuracion'},
       {claves:['tags','etiquetas'],seccion:'configuracion'},
       {claves:['alerts','alertas'],seccion:'comunicacion'},
-      {claves:['avatars','avatares'],seccion:'clientes'},
-      {claves:['badges','insignias'],seccion:'clientes'},
+      {claves:['avatars','avatares'],seccion:'usuarios'},
+      {claves:['badges','insignias'],seccion:'usuarios'},
       {claves:['buttons','botones'],seccion:'configuracion'},
       {claves:['cards','tarjetas'],seccion:'dashboard'},
       {claves:['dropdown','desplegable'],seccion:'configuracion'},
-      {claves:['progress','progreso'],seccion:'progreso-fisico'},
+      {claves:['progress','progreso'],seccion:'seguimiento'},
       {claves:['icons','iconos'],seccion:'configuracion'},
       {claves:['account settings','cuenta'],seccion:'configuracion'},
       {claves:['my profile','perfil'],seccion:'configuracion'},
-      {claves:['contact','contacto'],seccion:'comunicacion'},
+      {claves:['contact','contacto'],seccion:'soporte'},
       {claves:['typography','tipografia'],seccion:'configuracion'},
       {claves:['login signup','autenticacion'],seccion:'configuracion'},
       {claves:['404','page not found'],seccion:'dashboard'},
@@ -5068,7 +5474,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       return;
     }
 
-    this.error='No encontré esa función. Prueba con socios, membresías, productos, notificaciones o configuración.';
+    this.error='No encontré esa función. Prueba con socios, reservas, caja, ventas, inventario, reportes o sistema.';
   }
 
   navegarMenu(item:{id:string;nombre:string;accion?:'nuevoSocio'}):void{
@@ -5133,9 +5539,11 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     const mapa:any={
       clientes:'GESTIÓN DE SOCIOS',membresias:'MEMBRESÍAS',renovaciones:'RENOVACIONES Y AVISOS',pagos:'PAGOS Y COBROS',
       asistencias:'CONTROL DE ASISTENCIA','reporte-asistencias':'REPORTE DE ASISTENCIA',
-      entrenador:'EQUIPO DE ENTRENADORES',clases:'CLASES DEL GIMNASIO',reservas:'RESERVAS',rutinas:'RUTINAS', 'progreso-fisico':'PROGRESO FÍSICO',nutricion:'NUTRICIÓN',
-      planes:'PLANES Y PRECIOS',productos:'PRODUCTOS',
-      kardex:'MOVIMIENTOS DE STOCK',categorias:'CATEGORÍAS',equipos:'EQUIPOS DEL GIMNASIO',eventos:'EVENTOS',galeria:'GALERÍA',
+      entrenador:'EQUIPO DE ENTRENADORES',clases:'CLASES DEL GIMNASIO',reservas:'RESERVAS',rutinas:'RUTINAS',seguimiento:'SEGUIMIENTO', 'progreso-fisico':'PROGRESO FÍSICO',nutricion:'NUTRICIÓN',
+      planes:'PLANES Y PRECIOS',ventas:'VENTAS', 'historial-ventas':'HISTORIAL DE VENTAS',
+      caja:'CONTROL DE CAJA',gastos:'GASTOS',inventario:'INVENTARIO',productos:'PRODUCTOS',
+      kardex:'MOVIMIENTOS DE STOCK',categorias:'CATEGORÍAS',proveedores:'PROVEEDORES',
+      compras:'COMPRAS',equipos:'EQUIPOS DEL GIMNASIO',eventos:'EVENTOS',galeria:'GALERÍA',
       noticias:'NOTICIAS',salarios:'SALARIOS',ingresos:'INGRESOS',facturas:'FACTURACIÓN',
       soporte:'ATENCIÓN AL CLIENTE',opiniones:'OPINIONES',comunicacion:'COMUNICACIÓN',
       usuarios:'USUARIOS',auditoria:'AUDITORÍA',configuracion:'CONFIGURACIÓN','documentos-socio':'DOCUMENTOS DEL SOCIO','mantenimiento-sistema':'MANTENIMIENTO DEL SISTEMA','reportes-admin':'REPORTES ADMINISTRATIVOS'
@@ -5154,12 +5562,13 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
         : 'Revisión pendiente';
     }
     if(this.seccion==='configuracion')return this.estadoConfiguracionTexto;
+    if(['caja','gastos'].includes(this.seccion))return this.cajaCargando?'Consultando caja':this.cajaError?'Caja sin verificar':this.caja?.caja_abierta?'Caja abierta':'Caja sin apertura activa';
     if(['inventario','productos','kardex'].includes(this.seccion)) {
       const cantidad=this.dashboard?.inventario?.productos_stock_bajo;
       return typeof cantidad==='number' ? cantidad+' alertas de stock' : 'Stock sin verificar';
     }
-    if(['pagos','ingresos','facturas','salarios'].includes(this.seccion)) return 'Control financiero';
-    if(['clientes','membresias','ejercicios-gymdash','asistencias','entrenador','clases','reservas','planes'].includes(this.seccion)) return 'Gestión activa';
+    if(['pagos','ventas','ingresos','facturas','salarios','gastos'].includes(this.seccion)) return 'Control financiero';
+    if(['clientes','membresias','asistencias','entrenador','clases','reservas','planes'].includes(this.seccion)) return 'Gestión activa';
     return this.estadoOperativoDashboard?.operativo===true?'Sistema verificado'
       :this.estadoOperativoDashboard?.database===true?'MySQL conectado · esquema pendiente':'Estado sin verificar';
   }
@@ -5184,15 +5593,14 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     return ['reservas','rutinas','clases'].includes(this.seccion);
   }
   get esSegcionAtencionSegundaria(): boolean {
-    return this.seccion==='comunicacion';
+    return ['soporte','opiniones','comunicacion'].includes(this.seccion);
   }
   get esSegcionGestionSegundaria(): boolean {
-    return ['entrenador','planes','reportes','reporte-asistencias','usuarios','auditoria','configuracion','kardex','categorias','productos','nutricion','equipos','eventos','galeria','noticias','salarios','ingresos','facturas'].includes(this.seccion);
+    return ['entrenador','planes','gastos','reportes','reporte-asistencias','usuarios','auditoria','configuracion','caja','ventas','historial-ventas','inventario','kardex','proveedores','compras','categorias','productos','nutricion','equipos','eventos','galeria','noticias','salarios','ingresos','facturas'].includes(this.seccion);
   }
 
   get puedeAutoActualizar(): boolean {
-    return this.seccion === 'dashboard' ||
-      (this.seccion === 'productos' && !this.panelProductos?.formularioVisible && !this.panelProductos?.galeriaProducto);
+    return this.seccion === 'dashboard';
   }
 
   get datosDesactualizados(): boolean {
@@ -5200,38 +5608,32 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   }
 
   private normalizarSegcion(id:string):string{
-    if(id==='expenses')return 'gastos';
-    if(id==='gestion')return 'comunicacion';
     if(id==='catalogo') return 'dashboard';
-    if(id==='auditoria') return 'configuracion';
-    if(id==='pagos-admin' || id==='pagos-legacy') return 'pagos';
-    if(id==='renovaciones') return 'comunicacion';
-    if(id==='usuarios') return 'clientes';
-    if(id==='soporte') return 'comunicacion';
-    if(id==='opiniones') return 'comunicacion';
     if(id==='reportes' || id==='reportes-legacy') return 'reportes-admin';
+    if(id==='pagos-admin' || id==='pagos-legacy') return 'pagos';
     if(id==='entrenador-admin' || id==='entrenador-legacy') return 'entrenador';
     if(id==='planes' || id==='planes-admin' || id==='planes-legacy') return 'membresias';
-    if(id==='rutinas' || id==='rutinas-admin' || id==='rutinas-legacy') return 'rutinas-gymdash';
-    if(id==='asistencias' || id==='attendance-tools' || id==='asistencias-legacy') return 'clientes';
+    if(id==='rutinas' || id==='rutinas-admin' || id==='rutinas-legacy') return 'reservas';
+    if(id==='asistencias' || id==='attendance-tools' || id==='asistencias-legacy') return 'reservas';
     if(id==='nutricion-legacy') return 'nutricion';
     if(['members-list','members-cards','add-member','edit-member','edit-member-details'].includes(id)) return 'clientes';
     if(id==='trainer-profile') return 'entrenador';
-    if(id==='seguimiento') return 'clientes';
-    if(id==='sports-components') return 'ejercicios-gymdash';
+    if(id==='sports-components') return 'seguimiento';
     if(['invoices-list','invoice-details','add-invoice','create-invoice','edit-invoice'].includes(id)) return 'facturas';
+    if(id==='expenses') return 'gastos';
     if(id==='payslip') return 'salarios';
     if(['account-settings','my-profile'].includes(id)) return 'configuracion';
     if(id==='socios-hub') return 'clientes';
-    if(id==='servicios') return 'rutinas-gymdash';
-    if(id==='atencion') return 'comunicacion';
+    if(id==='servicios') return 'clases';
+    if(id==='atencion') return 'soporte';
+    if(id==='gestion') return 'caja';
     const validas=[
-      'pagos','historial-ventas','ventas','caja','gastos','compras','proveedores','inventario','clases',
-      'dashboard','ejercicios-gymdash','biblioteca-ejercicios','rutinas-gymdash','aplicaciones','calendario-admin','tareas-admin','tablas-admin','componentes-ui','clientes','membresias','planes','documentos-socio',
-      'reservas','rutinas','progreso-fisico','nutricion','asistencias','reporte-asistencias','entrenador',
-      'productos','categorias','kardex','equipos',
-      'eventos','galeria','noticias','comunicacion',
-      'ingresos','facturas','salarios','reportes-admin','auditoria','configuracion','mantenimiento-sistema','verificacion-efsrt'
+      'dashboard','ejercicios-gymdash','biblioteca-ejercicios','rutinas-gymdash','aplicaciones','calendario-admin','tareas-admin','tablas-admin','componentes-ui','clientes','membresias','renovaciones','pagos','planes','documentos-socio',
+      'clases','reservas','rutinas','seguimiento','progreso-fisico','nutricion','asistencias','reporte-asistencias','entrenador',
+      'caja','ventas','historial-ventas','gastos','compras',
+      'inventario','productos','categorias','proveedores','kardex','equipos',
+      'eventos','galeria','noticias','soporte','opiniones','comunicacion',
+      'ingresos','facturas','salarios','reportes-admin','usuarios','auditoria','configuracion','mantenimiento-sistema','verificacion-efsrt'
     ];
     return validas.includes(id) ? id : 'dashboard';
   }
@@ -5241,11 +5643,12 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     if(s==='dashboard') return 'dashboard';
     if(['aplicaciones','calendario-admin','tareas-admin','tablas-admin','componentes-ui'].includes(s)) return 'aplicaciones';
     if(['clientes','membresias','pagos','planes','renovaciones','documentos-socio'].includes(s)) return 'socios';
-    if(['clases','reservas','rutinas','entrenador','progreso-fisico','nutricion','asistencias','reporte-asistencias'].includes(s)) return 'servicios';
+    if(['clases','reservas','rutinas','entrenador','seguimiento','progreso-fisico','nutricion','asistencias','reporte-asistencias'].includes(s)) return 'servicios';
+    if(['caja','ventas','historial-ventas','gastos','compras'].includes(s)) return 'operacion';
     if(['inventario','productos','kardex','proveedores','categorias','equipos'].includes(s)) return 'inventario';
     if(['eventos','galeria','noticias'].includes(s)) return 'contenido';
     if(['salarios','ingresos','facturas'].includes(s)) return 'finanzas';
-    if(s==='comunicacion') return 'atencion';
+    if(['soporte','opiniones','comunicacion'].includes(s)) return 'atencion';
     if(['reportes','reportes-admin'].includes(s)) return 'reportes';
     if(['usuarios','auditoria','configuracion','mantenimiento-sistema'].includes(s)) return 'sistema';
     return 'herramientas';
@@ -5257,6 +5660,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       aplicaciones:'Centro de aplicaciones',
       socios:'Socios y membresías',
       servicios:'Fitness y servicios',
+      operacion:'Operación',
       inventario:'Inventario y equipos',
       contenido:'Contenido',
       finanzas:'Finanzas',
@@ -5282,18 +5686,33 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
         return [
           {id:'clientes',nombre:'Socios'},
           {id:'membresias',nombre:'Membresías'},
+          {id:'renovaciones',nombre:'Renovaciones'},
+          {id:'pagos',nombre:'Pagos'},
             {id:'documentos-socio',nombre:'Documentos'}
         ];
       case 'servicios':
         return [
-              {id:'progreso-fisico',nombre:'Progreso'},
+          {id:'clases',nombre:'Clases'},
+          {id:'reservas',nombre:'Agenda'},
+          {id:'seguimiento',nombre:'Seguimiento'},
+          {id:'progreso-fisico',nombre:'Progreso'},
           {id:'nutricion',nombre:'Nutrición'},
           {id:'entrenador',nombre:'Entrenador'}
         ];
+      case 'operacion':
+        return [
+          {id:'caja',nombre:'Caja'},
+          {id:'ventas',nombre:'Ventas'},
+          {id:'historial-ventas',nombre:'Historial de ventas'},
+          {id:'gastos',nombre:'Gastos'},
+          {id:'compras',nombre:'Compras'}
+        ];
       case 'inventario':
         return [
+          {id:'inventario',nombre:'Inventario'},
           {id:'productos',nombre:'Productos'},
           {id:'categorias',nombre:'Categorías'},
+          {id:'proveedores',nombre:'Proveedores'},
           {id:'kardex',nombre:'Movimientos'},
           {id:'equipos',nombre:'Equipos'}
         ];
@@ -5311,6 +5730,8 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
         ];
       case 'atencion':
         return [
+          {id:'soporte',nombre:'Consultas'},
+          {id:'opiniones',nombre:'Comentarios'},
           {id:'comunicacion',nombre:'Notificaciones'}
         ];
       case 'reportes':
@@ -5320,7 +5741,8 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
         ];
       case 'sistema':
         return [
-
+          {id:'usuarios',nombre:'Usuarios'},
+          {id:'auditoria',nombre:'Historial del sistema'},
           {id:'configuracion',nombre:'Ajustes'},
           {id:'mantenimiento-sistema',nombre:'Mantenimiento'}
         ];
@@ -5335,11 +5757,11 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       socios:'clientes',
       servicios:'clases',
       fitness:'rutinas',
-      operacion:'comunicacion',
+      operacion:'caja',
       inventario:'inventario',
       contenido:'eventos',
       finanzas:'ingresos',
-      atencion:'comunicacion',
+      atencion:'soporte',
       reportes:'reportes-admin',
       sistema:'configuracion',
       herramientas:'tablas-admin'
@@ -5376,12 +5798,12 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
 
   abrirPrioridad(p:any):void{
     const tipo=String(p?.tipo||'').toLowerCase();
-    if(tipo==='rutinas'){ this.cambiarSegcion('comunicacion'); return; }
-    if(tipo==='soporte'){ this.cambiarSegcion('comunicacion'); return; }
-    if(tipo==='opiniones'){ this.cambiarSegcion('comunicacion'); return; }
+    if(tipo==='rutinas'){ this.cambiarSegcion('soporte'); return; }
+    if(tipo==='soporte'){ this.cambiarSegcion('soporte'); return; }
+    if(tipo==='opiniones'){ this.cambiarSegcion('opiniones'); return; }
     if(tipo==='inventario'){ this.cambiarSegcion('inventario'); return; }
     if(tipo==='membresias'){ this.cambiarSegcion('membresias'); return; }
-    if(tipo==='pagos'){ this.cambiarSegcion('membresias'); return; }
+    if(tipo==='pagos'){ this.cambiarSegcion('pagos'); return; }
     this.cambiarSegcion('dashboard');
   }
 
@@ -5506,8 +5928,9 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       asistencias:['asistencia','entrada','salida','control de acceso'],
       reservas:['reservar','agenda','sesion','sesiones'],
       pagos:['cobrar','cobro','mensualidad','pago'],
-      productos:['fotografia producto','foto producto','stock','existencias','almacen'],
-
+      productos:['fotografia producto','foto producto'],
+      inventario:['stock','existencias','almacen'],
+      ventas:['vender','venta','punto de venta'],
       'reportes-admin':['reporte','reportes','estadistica','graficos'],
       configuracion:['ajustes','sistema'],
       membresias:['membresia','membresias','planes contratados'],
@@ -5714,7 +6137,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     if(valor.includes('venta')||valor.includes('producto')) return 'ventas';
     if(valor.includes('rutina')) return 'rutinas';
     if(valor.includes('asistencia')) return 'asistencias';
-    if(valor.includes('soporte')||valor.includes('consulta')) return 'comunicacion';
+    if(valor.includes('soporte')||valor.includes('consulta')) return 'soporte';
     if(valor.includes('membresia')||valor.includes('membresía')) return 'membresias';
     return 'reportes-admin';
   }
@@ -6996,7 +7419,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
         this.cargarSegcion('clases');
         break;
       case 'atencion':
-        this.cargarSegcion('comunicacion');
+        this.cargarSegcion('soporte');
         break;
       case 'gestion':
         this.cargarSegcion('caja');
@@ -7020,6 +7443,10 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
         this.cargarUsuarios();
         this.cargarDashboard();
         break;
+      case 'clases':
+        this.cargarClases();
+        this.cargarEntrenadores();
+        break;
       case 'asistencias':
         this.cargarAsistencias();
         this.cargarClientes();
@@ -7040,6 +7467,9 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
         this.cargarRutinas();
         this.cargarClientes();
         this.cargarEntrenadores();
+        break;
+      case 'seguimiento':
+        this.cargarSeguimiento();
         break;
       case 'progreso-fisico':
         this.cargarClientes();
@@ -7111,10 +7541,17 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       case 'reportes-admin':
         this.cargarReportes();
         break;
+      case 'usuarios':
+        this.cargarUsuarios();
+        break;
+      case 'opiniones':
+        this.cargarOpiniones();
+        break;
       case 'auditoria':
         this.cargarAuditoria();
         break;
       case 'comunicacion':
+      case 'soporte':
         break;
       case 'configuracion':
         this.cargarConfiguracion();
@@ -7122,7 +7559,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     }
   }
 
-  /** Los productos del inicio provienen de /api/productos, no de tarjetas de muestra. */
+  /** El inventario solo muestra las imágenes locales del catálogo. */
   fotoProductoDisponibleDashboard(foto:any):boolean {
     const valor=String(foto||'').trim();
     return /^data:image\/(?:png|jpe?g|webp);base64,/i.test(valor) ||
@@ -7657,7 +8094,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
             void this.router.navigate(['/admin'],{
               queryParams:{modulo:'membresias'},
               state:{mallquiAltaSocio:{
-                idCliente:nuevoId,nombreUsuario:this.ultimoAccesoCliente,idMembresia:planElegido
+                idCliente:nuevoId,nombreUsuario:this.ultimoAccesoCliente,...(planElegido ? {idMembresia:planElegido} : {})
               }}
             });
             return;
@@ -8794,9 +9231,9 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   moduloParaAuditoria(ruta:any):string {
     const a=this.areaAuditoria(ruta);
     const destinos:Record<string,string>={
-      'Ajustes':'configuracion','Historial':'configuracion','Consultas':'comunicacion',
+      'Ajustes':'configuracion','Historial':'auditoria','Consultas':'soporte',
       'Rutinas':'rutinas','Socios':'clientes','Clases y reservas':'reservas',
-      'Productos':'productos','Movimientos':'kardex','Membresía y pagos':'membresias','Ventas y caja':'ventas'
+      'Productos':'productos','Movimientos':'kardex','Membresía y pagos':'pagos','Ventas y caja':'ventas'
     };
     return destinos[a]||'';
   }
@@ -9228,19 +9665,19 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   abrirActividadPortal(a:any):void{
     const t=String(a?.tipo||'').toLowerCase();
     if(t==='rutina'){ this.atenderSolicitudRutina(a); return; }
-    if(t==='soporte'){ this.cambiarSegcion('comunicacion'); return; }
+    if(t==='soporte'){ this.cambiarSegcion('soporte'); return; }
     if(t==='reserva'){ this.cambiarSegcion('reservas'); return; }
-    if(t==='pago'){ this.cambiarSegcion('membresias'); return; }
-    if(t==='opinion'){ this.cambiarSegcion('comunicacion'); return; }
+    if(t==='pago'){ this.cambiarSegcion('pagos'); return; }
+    if(t==='opinion'){ this.cambiarSegcion('opiniones'); return; }
   }
 
   irAlertasPendientes():void{
     if((this.dashboard?.alertas?.rutinas_pendientes ?? 0)>0 || (this.dashboard?.alertas?.soporte_pendiente ?? 0)>0){
-      this.cambiarSegcion('comunicacion');
+      this.cambiarSegcion('soporte');
       return;
     }
     if((this.dashboard?.alertas?.opiniones_pendientes ?? 0)>0){
-      this.cambiarSegcion('comunicacion');
+      this.cambiarSegcion('opiniones');
       return;
     }
     if((this.dashboard?.inventario?.productos_stock_bajo ?? 0)>0){
@@ -9257,13 +9694,18 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   atenderPedidoProducto(s:any):void{
     const idCliente=Number(s?.id_cliente ?? s?.cliente?.id_cliente ?? 0);
     const asunto=String(s?.asunto||'');
+    const mensaje=String(s?.mensaje||'');
     const idProducto=Number((asunto.match(/^Pedido de producto #(\d+)\s*-/i)||[])[1]||0);
-    if(!idCliente || !idProducto){
-      this.error='La solicitud no contiene datos suficientes del socio o producto.';
+    const cantidad=Math.max(1,Math.min(10,Number((mensaje.match(/Cantidad:\s*(\d+)/i)||[])[1]||1)));
+    if(!idCliente||!idProducto||!Number.isInteger(cantidad)){
+      this.error='El pedido no contiene datos suficientes para preparar una venta.';
       return;
     }
-    this.cambiarSegcion('comunicacion');
-    this.ok('Solicitud de producto recibida. Verifica el pago antes de entregarla al socio.');
+    if(this.ventaItems.length && !confirm('Hay productos pendientes en el carrito. ¿Reemplazarlos con el pedido del socio?'))return;
+    this.ventaItems=[];
+    this.ventaForm={...this.ventaForm,id_cliente:idCliente,id_producto:idProducto,cantidad};
+    this.cambiarSegcion('ventas');
+    this.ok('Pedido #'+Number(s.id_soporte||0)+' preparado. Revisa stock, agrega el producto al carrito y registra el cobro.');
   }
   atenderSolicitudRutina(s:any):void{
     const idCliente=Number(s?.id_cliente ?? s?.cliente?.id_cliente ?? 0);
