@@ -109,6 +109,8 @@ try {
         }else{
           await coach.locator('.trainer-mobile-menu-open').click();
           await coach.locator('.trainer-logout-nav').click();
+          await coach.locator('.trainer-sidebar').waitFor({state:'hidden'});
+          assert.equal(await coach.locator('.trainer-mobile-menu-open').getAttribute('aria-expanded'),'false');
         }
         await salida.locator('.mallqui-exit-door-svg').waitFor();
         assert.match(await salida.locator('h2').innerText(),/seguro de que quieres cerrar sesión/i);

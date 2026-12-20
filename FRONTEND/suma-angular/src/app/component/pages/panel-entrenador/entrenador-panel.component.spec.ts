@@ -323,7 +323,10 @@ describe('Portal Entrenador - funcionalidad real y acceso seguro', () => {
     component.cargar();
     component.abrirTrabajoDeRutinas();
     expect(component.seccion).toBe('rutinas');
-    expect(component.detalleForm.id_rutina).toBe(52);
+    expect(component.rutinaGestionAbiertaId).toBe(52);
+    expect(component.rutinasFiltradas.map(r=>r.id_rutina)).toEqual([52]);
+    expect(component.formularioEjercicioVisible).toBeFalse();
+    expect(api.crearDetalleRutina).not.toHaveBeenCalled();
   });
 
   it('el seguimiento permite continuar solo un borrador propio sin abrir la página pública', () => {
@@ -336,7 +339,10 @@ describe('Portal Entrenador - funcionalidad real y acceso seguro', () => {
     component.cargar();
     component.verRutinaDesdeInicio(rutina);
     expect(component.seccion).toBe('rutinas');
-    expect(component.detalleForm.id_rutina).toBe(35);
+    expect(component.rutinaGestionAbiertaId).toBe(35);
+    expect(component.rutinasFiltradas.map(r=>r.id_rutina)).toEqual([35]);
+    expect(component.formularioEjercicioVisible).toBeFalse();
+    expect(api.crearDetalleRutina).not.toHaveBeenCalled();
     expect(component.error).toBe('');
   });
 
@@ -434,21 +440,32 @@ describe('Portal Entrenador - funcionalidad real y acceso seguro', () => {
     expect(component.error).toContain('series');
   });
 
+  it('pide el día de entrenamiento antes de guardar un ejercicio', () => {
+    component.detalleForm = {
+      ...component.detalleForm, id_rutina: 21, ejercicio: 'Sentadilla',
+      series: 4, repeticiones: 10, peso_recomendado: 20, descanso_segundos: 60, dia_entrenamiento: ''
+    };
+    component.agregarEjercicio();
+    expect(api.crearDetalleRutina).not.toHaveBeenCalled();
+    expect(component.error).toContain('día de entrenamiento');
+  });
+
   it('registra correctamente el ejercicio una sola vez', () => {
     const pendiente = new Subject<any>();
     api.crearDetalleRutina.and.returnValue(pendiente.asObservable());
     component.detalleForm = {
       ...component.detalleForm, id_rutina: 21, ejercicio: 'Sentadilla',
-      series: 4, repeticiones: 10, peso_recomendado: 20, descanso_segundos: 60
+      series: 4, repeticiones: 10, peso_recomendado: 20, descanso_segundos: 60, dia_entrenamiento: 'Lunes'
     };
     component.agregarEjercicio();
     component.agregarEjercicio();
-    expect(api.crearDetalleRutina).toHaveBeenCalledTimes(1);
+    expect(api.crearDetalleRutina).toHaveBeenCalledOnceWith(jasmine.objectContaining({id_rutina:21,dia_entrenamiento:'Lunes'}));
     expect(api.crearDetalleRutina.calls.mostRecent().args[0].peso_recomendado).toBe(20);
     pendiente.next({ id_detalle_rutina: 81 });
     pendiente.complete();
     expect(component.guardandoEjercicio).toBeFalse();
-    expect(component.detalleForm.id_rutina).toBe(21);
+    expect(component.formularioEjercicioVisible).toBeFalse();
+    expect(component.detalleEditandoId).toBe(0);
   });
 
   it('al guardar ejercicio muestra inmediatamente los datos confirmados por MySQL', () => {
@@ -458,12 +475,12 @@ describe('Portal Entrenador - funcionalidad real y acceso seguro', () => {
     api.crearDetalleRutina.and.returnValue(pendiente.asObservable());
     component.detalleForm={
       ...component.detalleForm,id_rutina:21,ejercicio:'Prensa de piernas',
-      series:3,repeticiones:12,peso_recomendado:30,descanso_segundos:60
+      series:3,repeticiones:12,peso_recomendado:30,descanso_segundos:60,dia_entrenamiento:'Martes'
     };
     component.agregarEjercicio();
     expect(component.rutinas[0].detalles.length).toBe(0);
     const ejercicio={id_detalle_rutina:99,id_rutina:21,ejercicio:'Prensa de piernas',
-      series:3,repeticiones:12,peso_recomendado:30,descanso_segundos:60};
+      series:3,repeticiones:12,peso_recomendado:30,descanso_segundos:60,dia_entrenamiento:'Martes'};
     api.cargarPortalEntrenador.and.returnValue(of({
       ...respuesta(),rutinas:[{...borrador,detalles:[ejercicio]}]
     }));
@@ -473,7 +490,8 @@ describe('Portal Entrenador - funcionalidad real y acceso seguro', () => {
     expect(component.rutinas[0].detalles.length).toBe(1);
     expect(component.rutinas[0].detalles[0].ejercicio).toBe('Prensa de piernas');
     expect(component.rutinas[0].detalles[0].peso_recomendado).toBe(30);
-    expect(component.detalleForm.id_rutina).toBe(21);
+    expect(component.formularioEjercicioVisible).toBeFalse();
+    expect(component.detalleEditandoId).toBe(0);
   });
 
   it('no permite alterar una reserva que ya está finalizada', () => {

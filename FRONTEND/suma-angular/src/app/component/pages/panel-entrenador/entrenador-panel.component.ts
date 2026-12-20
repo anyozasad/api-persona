@@ -1642,6 +1642,8 @@ export class EntrenadorPanelComponent implements OnInit, OnDestroy {
   cerrarSesion(): void {
     if (this.cerrandoSesion || this.confirmacion || this.cargando || this.guardandoRutina
       || this.guardandoEjercicio || this.actualizandoReservaId) return;
+    if (this.vistaMovilEntrenador) this.menuContraido = true;
+    this.gdMenuCuentaAbierto = false;
     this.confirmacion = {
       tipo: 'salir', id: 0,
       titulo: 'Cerrar sesión',
