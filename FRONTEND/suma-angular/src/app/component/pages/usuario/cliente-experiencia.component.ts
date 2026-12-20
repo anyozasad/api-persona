@@ -59,6 +59,7 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
             </button>
           </div>
           <p class="mg-physical-privacy">Tus medidas son privadas: solo tú y el personal autorizado del gimnasio pueden consultarlas.</p>
+          <p class="mg-physical-reference-hint" *ngIf="!medicionesVisibles.length && !errorMediciones" role="status">Aún no tienes mediciones registradas. Tu historial comenzará cuando tú o el personal autorizado registren una medición real.</p>
           <p class="mg-physical-error" *ngIf="errorMediciones" role="alert">{{errorMediciones}}</p>
 
           <form class="mg-physical-card mg-physical-form" *ngIf="mostrarFormularioMedicion" (ngSubmit)="registrarMedicion()">
@@ -114,7 +115,7 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
 
             <article class="mg-physical-card">
               <div class="mg-physical-card-head">
-                <div><h3>Última medición</h3><small>{{ultimaMedicion ? formatearFechaMedicion(ultimaMedicion.fecha) : 'Aún sin mediciones'}}</small></div>
+                <div><h3>Última medición</h3><small>{{ultimaMedicion ? formatearFechaLargaMedicion(ultimaMedicion.fecha) : 'Aún sin mediciones'}}</small></div>
               </div>
               <div class="mg-physical-values" *ngIf="ultimaMedicion; else sinUltimaMedicion">
                 <div><strong>{{ultimaMedicion.peso != null ? (ultimaMedicion.peso | number:'1.1-1') : '—'}} <small>kg</small></strong><span>Peso</span></div>
@@ -132,16 +133,15 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
             <div class="mg-physical-card-head">
               <div><h3>Historial de mediciones</h3><small>Registros reales de tu cuenta, ordenados por fecha</small></div>
             </div>
-            <div class="mg-physical-table-wrap" *ngIf="mediciones.length; else sinHistorialMediciones">
+            <div class="mg-physical-table-wrap" *ngIf="medicionesVisibles.length; else sinHistorialMediciones">
               <table class="mg-physical-table">
-                <thead><tr><th>Fecha</th><th>Peso</th><th>Cintura</th><th>Grasa corporal</th><th>Brazo</th><th>Cambio de peso</th></tr></thead>
+                <thead><tr><th>Fecha</th><th>Peso</th><th>Cintura</th><th>Grasa corporal</th><th>Cambio</th></tr></thead>
                 <tbody>
-                  <tr *ngFor="let m of mediciones; let i=index">
+                  <tr *ngFor="let m of medicionesVisibles; let i=index">
                     <td>{{formatearFechaMedicion(m.fecha)}}</td>
                     <td>{{m.peso != null ? (m.peso | number:'1.1-1') : '—'}} {{m.peso != null ? 'kg' : ''}}</td>
                     <td>{{m.cintura != null ? (m.cintura | number:'1.0-1') : '—'}} {{m.cintura != null ? 'cm' : ''}}</td>
                     <td>{{m.grasa != null ? (m.grasa | number:'1.1-1') : '—'}} {{m.grasa != null ? '%' : ''}}</td>
-                    <td>{{m.brazo != null ? (m.brazo | number:'1.1-1') : '—'}} {{m.brazo != null ? 'cm' : ''}}</td>
                     <td>{{variacionFilaMedicion(i)}}</td>
                   </tr>
                 </tbody>
@@ -152,64 +152,6 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
             </ng-template>
           </article>
         </section>
-
-        <div class="progress-empty-guidance" *ngIf="!tieneActividadProgreso" role="status">
-           <strong>Tu progreso comienza con el primer entrenamiento.</strong>
-           Cuando completes una sesión o registres una asistencia, verás tus resultados aquí.
-           <div class="mg-progress-next-buttons">
-             <button type="button" class="mg-go-train" (click)="navegar.emit('casa')">Ir a Entrenar →</button>
-             <button type="button" class="mg-progress-alternative" (click)="navegar.emit('clases')">Ver clases</button>
-           </div>
-         </div>
-         <details class="mg-progress-goal-disclosure">
-           <summary class="mg-progress-goal-summary">
-             <span class="mg-progress-goal-icon" aria-hidden="true">◎</span>
-             <span class="mg-progress-goal-summary-text">
-               <small>TU META PERSONAL</small>
-               <strong>{{meta.sesiones_semanales || 3}} {{(meta.sesiones_semanales || 3)===1 ? 'entrenamiento' : 'entrenamientos'}} por semana</strong>
-               <em>Organiza tu objetivo incluso antes de la primera sesión</em>
-             </span>
-             <span class="mg-progress-goal-expand">Ajustar meta <b aria-hidden="true">⌄</b></span>
-           </summary>
-        <section class="client-goal-card">
-          <div class="client-goal-copy">
-            <span>META SEMANAL PERSONAL</span>
-            <h2>Elige una meta realista</h2>
-            <p>Elige entre 1 y 4 sesiones por semana. La meta sirve para organizar tu constancia, no para entrenar en exceso.</p>
-          </div>
-
-          <form class="client-goal-form" (ngSubmit)="guardarMeta()">
-            <div class="goal-session-control">
-              <span>SESIONES POR SEMANA</span>
-              <div class="goal-session-options" role="group" aria-label="Sesiones por semana">
-                <button type="button"
-                        *ngFor="let n of [1,2,3,4]"
-                        [class.active]="meta.sesiones_semanales===n"
-                        (click)="seleccionarMetaSesiones(n)">
-                  <b>{{n}}</b>
-                  <small>{{n===1 ? 'sesión' : 'sesiones'}}</small>
-                </button>
-              </div>
-            </div>
-
-            <div class="goal-form-actions">
-              <label class="client-reminder-toggle">
-                <input type="checkbox" [(ngModel)]="meta.recordatorios" name="meta_recordatorios">
-                <span class="reminder-switch" aria-hidden="true"><i></i></span>
-                <span class="reminder-copy">
-                  <b>Recordatorios</b>
-                  <small>{{meta.recordatorios ? 'Activados' : 'Desactivados'}}</small>
-                </span>
-              </label>
-
-              <button type="submit" class="goal-save-button" [disabled]="guardandoMeta">
-                <span>{{guardandoMeta ? 'Guardando...' : 'Guardar meta'}}</span>
-                <b *ngIf="!guardandoMeta">→</b>
-              </button>
-            </div>
-          </form>
-        </section>
-         </details>
 
          <ng-container *ngIf="tieneActividadProgreso">
          <section class="client-progress-kpis">
@@ -648,7 +590,7 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
                 {{marcandoAvisoId===n.id_notificacion ? 'Guardando…' : 'Marcar leída'}}
               </button>
               <button *ngIf="esAvisoClase(n) && (!n.id_notificacion || n.leida)"
-                type="button" (click)="navegar.emit('clases')">Ver clases →</button>
+                type="button" (click)="navegar.emit('rutinas')">Ver clases →</button>
               <em *ngIf="n.leida && !esAvisoClase(n)">Leída</em>
               <em *ngIf="!n.leida && !n.id_notificacion && !esAvisoClase(n)" class="mg-notice-reminder-label">Recordatorio</em>
             </article>
@@ -836,14 +778,8 @@ import { code128DataUri, code128Svg } from '../../../shared/code128';
               <button type="button" [class.selected]="categoriaSoporte==='Membresía'" [attr.aria-pressed]="categoriaSoporte==='Membresía'" (click)="prepararConsulta('membresia')">
                 <span>✦</span><div><b>Membresía</b><small>Vigencia, renovación o plan contratado</small></div><em>→</em>
               </button>
-              <button type="button" [class.selected]="categoriaSoporte==='Pago o boleta'" [attr.aria-pressed]="categoriaSoporte==='Pago o boleta'" (click)="prepararConsulta('pago')">
-                <span>▤</span><div><b>Pago o boleta</b><small>Operación, comprobante o pago registrado</small></div><em>→</em>
-              </button>
               <button type="button" [class.selected]="categoriaSoporte==='Clases y reservas'" [attr.aria-pressed]="categoriaSoporte==='Clases y reservas'" (click)="prepararConsulta('clase')">
                 <span>▣</span><div><b>Clases y reservas</b><small>Horarios, cupos o reserva de clase</small></div><em>→</em>
-              </button>
-              <button type="button" [class.selected]="categoriaSoporte==='Ingreso y asistencia'" [attr.aria-pressed]="categoriaSoporte==='Ingreso y asistencia'" (click)="prepararConsulta('asistencia')">
-                <span>✓</span><div><b>Ingreso y asistencia</b><small>Entrada, salida o credencial de acceso</small></div><em>→</em>
               </button>
               <button type="button" [class.selected]="categoriaSoporte==='Otra consulta'" [attr.aria-pressed]="categoriaSoporte==='Otra consulta'" (click)="prepararConsulta('otro')">
                 <span>?</span><div><b>Otra consulta</b><small>Escribe directamente al personal</small></div><em>→</em>
@@ -1374,6 +1310,8 @@ export class ClienteExperienciaComponent implements OnInit, OnChanges, OnDestroy
   }
   @Input() modulo = 'progreso';
   @Input() gymInfo: any = {};
+  /** Tema solicitado desde el botón Consultar membresía del Inicio. */
+  @Input() consultaInicial: 'membresia' | '' = '';
   @Output() notificacionesCambio = new EventEmitter<number>();
   @Output() navegar = new EventEmitter<string>();
 
@@ -1382,6 +1320,10 @@ export class ClienteExperienciaComponent implements OnInit, OnChanges, OnDestroy
   toast = '';
   progreso: any = null;
   mediciones: any[] = [];
+  // Mostrar únicamente mediciones reales de la cuenta autenticada.
+  get medicionesVisibles(): any[] {
+    return this.mediciones;
+  }
   errorMediciones = '';
   guardandoMedicion = false;
   mostrarFormularioMedicion = false;
@@ -1425,6 +1367,9 @@ export class ClienteExperienciaComponent implements OnInit, OnChanges, OnDestroy
   constructor(private api: GymApiService) {}
 
   ngOnInit(): void {
+    if(this.modulo==='soporte' && this.consultaInicial==='membresia'){
+      this.prepararConsulta('membresia');
+    }
     this.cargarModulo();
     this.iniciarActualizacionAutomatica();
   }
@@ -1438,6 +1383,11 @@ export class ClienteExperienciaComponent implements OnInit, OnChanges, OnDestroy
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['modulo'] && !changes['modulo'].firstChange) {
       this.cargarModulo();
+    }
+    if(this.modulo==='soporte' && this.consultaInicial==='membresia'
+      && ((changes['consultaInicial'] && !changes['consultaInicial'].firstChange)
+        || (changes['modulo'] && !changes['modulo'].firstChange))){
+      this.prepararConsulta('membresia');
     }
   }
 
@@ -1564,8 +1514,13 @@ export class ClienteExperienciaComponent implements OnInit, OnChanges, OnDestroy
         this.mediciones = Array.isArray(r?.medidas) ? r.medidas : [];
         this.errorMediciones = '';
       },
-      error: () => {
-        this.errorMediciones = 'No se pudieron consultar las mediciones. Puedes volver a intentarlo con «Actualizar datos».';
+      error: (err:any) => {
+        // El backend antiguo aún no publica la ruta: mostrar un historial vacío,
+        // nunca datos ficticios ni un error de la cuenta recién creada.
+        this.mediciones = [];
+        this.errorMediciones = Number(err?.status) === 404
+          ? ''
+          : 'No se pudieron consultar las mediciones. Puedes volver a intentarlo con «Actualizar datos».';
       }
     });
   }
@@ -1611,7 +1566,14 @@ export class ClienteExperienciaComponent implements OnInit, OnChanges, OnDestroy
   }
 
   get ultimaMedicion(): any | null {
-    return this.mediciones.length ? this.mediciones[0] : null;
+    return this.medicionesVisibles.length ? this.medicionesVisibles[0] : null;
+  }
+
+  formatearFechaLargaMedicion(fecha: string): string {
+    const partes = String(fecha || '').slice(0, 10).split('-').map(Number);
+    if (partes.length !== 3 || !partes.every(Number.isFinite)) return '—';
+    return new Date(partes[0], partes[1] - 1, partes[2])
+      .toLocaleDateString('es-PE', { day: 'numeric', month: 'long', year: 'numeric' });
   }
 
   formatearFechaMedicion(fecha: string): string {
@@ -1622,14 +1584,15 @@ export class ClienteExperienciaComponent implements OnInit, OnChanges, OnDestroy
   }
 
   variacionFilaMedicion(indice: number): string {
-    const actual = this.mediciones[indice];
-    const previo = this.mediciones[indice + 1];
+    const actual = this.medicionesVisibles[indice];
+    const previo = this.medicionesVisibles[indice + 1];
     if (actual?.peso == null || previo?.peso == null) return '—';
     const cambio = Number(actual.peso) - Number(previo.peso);
     return Number.isFinite(cambio) ? (cambio > 0 ? '+' : '') + cambio.toFixed(1) + ' kg' : '—';
   }
 
   get mesesPesoGrafico(): Array<{ etiqueta: string; peso: number | null; x: number; y: number | null }> {
+    // Nunca dibujar una curva ficticia para una cuenta sin mediciones.
     const fechaUltima = this.mediciones[0]?.fecha;
     const partes = fechaUltima ? String(fechaUltima).slice(0, 10).split('-').map(Number) : [];
     const referencia = partes.length === 3 && partes.every(Number.isFinite)
@@ -2143,8 +2106,20 @@ export class ClienteExperienciaComponent implements OnInit, OnChanges, OnDestroy
   cargarSoporte(): void {
     this.cargando = true;
     this.api.soporteCliente().subscribe({
-      next: r => { this.soporte = r || []; this.cargando = false; },
-      error: e => { this.error = this.mensajeError(e); this.cargando = false; }
+      next: r => {
+        this.soporte = r || [];
+        this.cargando = false;
+        // La consulta se monta después de cargar los datos: dirigir al
+        // formulario visible de la segunda captura, sin enviar nada solo.
+        if(this.modulo==='soporte' && this.consultaInicial==='membresia'){
+          setTimeout(()=>document.querySelector('.support-compose-card')
+            ?.scrollIntoView({behavior:'smooth',block:'start'}),70);
+        }
+      },
+      error: e => {
+        this.error = this.mensajeError(e);
+        this.cargando = false;
+      }
     });
   }
 

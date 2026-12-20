@@ -163,4 +163,25 @@ describe('Portal del usuario - operaciones complementarias', () => {
     expect(component.reservandoClaseRecomendada).toBe(0);
     expect(component.error).toContain('Sin cupos');
   });
+
+  it('no muestra mediciones ficticias al entrar a una cuenta recién creada', () => {
+    expect(component.mediciones).toEqual([]);
+    expect(component.medicionesVisibles).toEqual([]);
+    expect(component.ultimaMedicion).toBeNull();
+    expect(component.variacionPesoTotal).toBe('—');
+    expect(component.hayPesosGraficables).toBeFalse();
+    expect(component.lineaPesoGrafico).toBe('');
+  });
+
+  it('muestra únicamente las mediciones reales del socio cuando existen', () => {
+    component.mediciones=[{
+      id: 51, fecha: '2026-12-12', peso: 78.2, cintura: 83,
+      grasa: 24.1, brazo: 31
+    }];
+    expect(component.medicionesVisibles).toBe(component.mediciones);
+    expect(component.ultimaMedicion?.peso).toBe(78.2);
+    expect(component.variacionFilaMedicion(0)).toBe('—');
+    expect(component.mesesPesoGrafico.some(m=>m.etiqueta.toLowerCase()==='dic' && m.peso===78.2)).toBeTrue();
+  });
+
 });

@@ -1,4 +1,3 @@
-import { imprimirQrFiscal } from '../../../shared/boleta-qr';
 import { Component, OnInit, OnDestroy, ViewEncapsulation, ViewChild, ElementRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -6,9 +5,10 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription, finalize, timeout } from 'rxjs';
 import { AuthService } from '../../../auth.service';
 import { GymApiService } from '../../../core/services/gym-api.service';
+import { imprimirQrFiscal } from '../../../shared/boleta-qr';
 import { ClienteExperienciaComponent } from './cliente-experiencia.component';
-import { ClienteHerramientasComponent } from './cliente-herramientas.component';
 import { PedidosClienteComponent } from './pedidos-cliente.component';
+import { ClienteHerramientasComponent } from './cliente-herramientas.component';
 import { code128DataUri, code128Svg } from '../../../shared/code128';
 import {
   activeClasses, activeRoutine, attendanceOpen, attendanceThisMonth, daysUntil,
@@ -22,10 +22,10 @@ import {
   selector: 'app-usuario',
   standalone: true,
   imports: [CommonModule, FormsModule, ClienteExperienciaComponent, ClienteHerramientasComponent, PedidosClienteComponent],
-  styleUrls: ['../mallqui-member.css', '../ui-readable.css', './usuario-productos.css', './usuario-clases.css', './usuario-perfil.css', './usuario-ux-claro.css', './usuario-ux-final.css', './usuario-ux-compacto.css', './usuario-rojo-ux.css', './usuario-paleta-carbon.css', './usuario-entrenamiento-profesional.css', './usuario-experiencia-final.css', './usuario-rutinas-claro.css', './usuario-interiores-premium.css', './usuario-wix-refinado.css', './usuario-wix-flujos.css', './usuario-entrenar-rutinas-clases.css', './usuario-wix-cuenta-avisos.css', './usuario-wix-flujo-premium.css', './usuario-wix-bienestar-rediseno.css', './usuario-mobile-topbar.css', './usuario-identidad-vibrante.css', './usuario-direccion-arte-premium.css'],
+  styleUrls: ['../mallqui-member.css', '../ui-readable.css', './usuario-productos.css', './usuario-clases.css', './usuario-perfil.css', './usuario-ux-claro.css', './usuario-ux-final.css', './usuario-ux-compacto.css', './usuario-rojo-ux.css', './usuario-paleta-carbon.css', './usuario-entrenamiento-profesional.css', './usuario-experiencia-final.css', './usuario-rutinas-claro.css', './usuario-interiores-premium.css', './usuario-wix-refinado.css', './usuario-wix-flujos.css', './usuario-entrenar-rutinas-clases.css', './usuario-wix-cuenta-avisos.css', './usuario-wix-flujo-premium.css', './usuario-wix-bienestar-rediseno.css', './usuario-mobile-topbar.css', './usuario-identidad-vibrante.css', './usuario-direccion-arte-premium.css', './usuario-inicio-referencia-funcional.css', './usuario-rutina-referencia-final.css', './usuario-pagos-referencia.css', './usuario-productos-fotos-premium.css', './usuario-mobile-responsive-final-2026.css', './usuario-pedido-producto-profesional.css', './usuario-mobile-cards-readable-2026.css', './usuario-entradas-suaves-2026.css'],
   encapsulation: ViewEncapsulation.None,
   template: `
-    <div class="member-page" [class.wix-reference-interior]="['productos','pagos','soporte','calendario'].includes(moduloActivo)" [class.mg-six-help]="moduloActivo==='soporte'" [class.mg-six-notices]="moduloActivo==='avisos'" [class.mg-six-profile]="moduloActivo==='perfil'" [class.mg-black-interiors]="moduloActivo!=='inicio'" data-ui-version="plomo-mallqui-20261202-r2">
+    <div id="mallqui-mobile-member" class="member-page" [class.mg-overview-reference]="moduloActivo==='inicio'" [class.mg-routine-reference]="moduloActivo==='rutinas'" [class.wix-reference-interior]="['productos','pagos','soporte','calendario'].includes(moduloActivo)" [class.mg-six-help]="moduloActivo==='soporte'" [class.mg-six-notices]="moduloActivo==='avisos'" [class.mg-six-profile]="moduloActivo==='perfil'" [class.mg-black-interiors]="moduloActivo!=='inicio'" data-ui-version="plomo-mallqui-20261202-r2">
       <header class="member-topbar mallqui-apex-header member-enter-down">
         <div class="mallqui-apex-nav">
           <button type="button" class="mallqui-apex-brand" (click)="abrirModulo('inicio')" aria-label="Ir al inicio de Mallqui Gym">
@@ -33,12 +33,12 @@ import {
             <span><b>MALLQUI <strong>GYM</strong></b><small>PUCALLPA · PERÚ</small></span>
           </button>
 
-          <nav class="mallqui-apex-menu" aria-label="Navegación principal">
+          <nav class="mallqui-apex-menu mg-overview-nav" aria-label="Navegación principal">
             <button type="button" [class.active]="moduloActivo==='inicio'" (click)="abrirModulo('inicio')">Inicio</button>
-            <button type="button" [class.active]="moduloActivo==='rutinas'" (click)="abrirModulo('rutinas')" title="Consulta las indicaciones que te asigna el entrenador">Mis rutinas</button>
-            <button type="button" [class.active]="moduloActivo==='clases' || moduloActivo==='reservas' || moduloActivo==='calendario'" (click)="abrirModulo('clases')" title="Consulta horarios y reserva una clase">Clases</button>
-            <button type="button" [class.active]="moduloActivo==='pagos'" (click)="abrirModulo('pagos')" title="Revisa tu mensualidad y los pagos de tu cuenta">Membresía</button>
-            <button type="button" [class.active]="moduloActivo==='productos' || moduloActivo==='pedidos'" (click)="abrirModulo('productos')">Productos</button>
+            <button type="button" [class.active]="moduloActivo==='rutinas'" (click)="abrirModulo('rutinas')" title="Ver el plan indicado por tu entrenador">Mi rutina</button>
+            <button type="button" [class.active]="moduloActivo==='progreso'" (click)="abrirModulo('progreso')" title="Ver mis avances y asistencias">Mi progreso</button>
+            <button type="button" [class.active]="moduloActivo==='pagos'" (click)="abrirPagosDesdeInicio()" title="Ver mis pagos y comprobantes">Mis pagos</button>
+            <button type="button" [class.active]="moduloActivo==='productos'" (click)="abrirModulo('productos')">Productos</button>
             <button type="button" [class.active]="moduloActivo==='soporte'" (click)="abrirModulo('soporte')">Ayuda</button>
           </nav>
 
@@ -88,9 +88,7 @@ import {
           </div>
           <div class="member-mobile-menu-grid">
             <button type="button" [class.active]="moduloActivo==='pagos'" (click)="abrirModulo('pagos')"><i>▤</i><span>Mi membresía</span></button>
-            <button type="button" [class.active]="moduloActivo==='reservas'" (click)="abrirModulo('reservas')"><i>◷</i><span>Mis reservas</span></button>
             <button type="button" [class.active]="moduloActivo==='perfil'" (click)="abrirModulo('perfil')"><i>♙</i><span>Ajustes de la cuenta</span></button>
-            <button type="button" [class.active]="moduloActivo==='pedidos'" (click)="abrirModulo('pedidos')"><i>▧</i><span>Mis pedidos</span></button>
             <button type="button" [class.active]="moduloActivo==='productos'" [attr.aria-current]="moduloActivo==='productos' ? 'page' : null" (click)="abrirModulo('productos')"><i>▧</i><span>Productos</span></button>
             <button type="button" [class.active]="moduloActivo==='soporte'" [attr.aria-current]="moduloActivo==='soporte' ? 'page' : null" (click)="abrirModulo('soporte')"><i>?</i><span>Ayuda</span></button>
           </div>
@@ -115,7 +113,7 @@ import {
       </div>
 
       <main class="member-main">
-        <nav *ngIf="moduloActivo!=='inicio'" class="member-task-path" aria-label="Tu ubicación en Mi cuenta">
+        <nav *ngIf="moduloActivo!=='inicio' && moduloActivo!=='rutinas' && moduloActivo!=='pagos'" class="member-task-path" aria-label="Tu ubicación en Mi cuenta">
           <span class="member-task-breadcrumb">
             Inicio <i aria-hidden="true">›</i>
             <ng-container *ngIf="moduloActivo==='reservas' || moduloActivo==='calendario'">Clases <i aria-hidden="true">›</i></ng-container>
@@ -129,21 +127,21 @@ import {
         </nav>
         <!-- El menú sigue operativo mientras llega cada respuesta de Laravel.
              Nunca reemplazar una sección completa por una pantalla vacía. -->
-        <section *ngIf="!modulosConsultados.has(moduloActivo) && (cargando || actualizandoModulo) && !['inicio','pagos','bienestar','soporte','avisos','progreso','calendario'].includes(moduloActivo)"
+        <section *ngIf="!modulosConsultados.has(moduloActivo) && (cargando || actualizandoModulo) && !['inicio','pagos','bienestar','soporte','avisos','progreso','calendario','pedidos'].includes(moduloActivo)"
           class="member-module-card member-loading-inline" role="status" aria-live="polite">
           <span class="mg-home-loading-dot" aria-hidden="true"></span>
           <h2>Abriendo {{tituloModuloActual}}...</h2>
           <p>Estamos consultando esta sección. Puedes utilizar el menú mientras se actualiza.</p>
         </section>
-        <section *ngIf="!modulosConsultados.has(moduloActivo) && !cargando && !actualizandoModulo && !['inicio','pagos','bienestar','soporte','avisos','progreso','calendario'].includes(moduloActivo)"
+        <section *ngIf="!modulosConsultados.has(moduloActivo) && !cargando && !actualizandoModulo && !['inicio','pagos','bienestar','soporte','avisos','progreso','calendario','pedidos'].includes(moduloActivo)"
           class="member-module-card member-loading-inline" role="alert">
           <h2>No se pudo consultar esta sección</h2>
           <p>Tus datos siguen guardados. Intenta actualizar la información.</p>
           <button type="button" class="module-refresh-btn" (click)="sincronizarDatosCliente(false)">Volver a intentar</button>
         </section>
-        <section *ngIf="!cargando && ['rutinas','clases','pagos','productos'].includes(moduloActivo)" class="member-one-task-guide" aria-label="Qué puedes hacer aquí">
-          <b>{{moduloActivo==='rutinas' ? 'MIS RUTINAS' : moduloActivo==='clases' ? 'CLASES' : moduloActivo==='pagos' ? 'MEMBRESÍA' : 'PRODUCTOS'}}</b>
-          <span>{{moduloActivo==='rutinas' ? 'Tu entrenador decide los ejercicios. Aquí solo consultas lo asignado o solicitas una rutina.' : moduloActivo==='clases' ? 'Elige un horario y confirma una reserva; el entrenador dirige la clase.' : moduloActivo==='pagos' ? 'Consulta tu vigencia y pagos. El personal confirma las operaciones.' : 'Consulta artículos y solicita productos disponibles del gimnasio.'}}</span>
+        <section *ngIf="!cargando && moduloActivo==='productos'" class="member-one-task-guide" aria-label="Qué puedes hacer aquí">
+          <b>PRODUCTOS</b>
+          <span>Consulta artículos y solicita productos disponibles del gimnasio.</span>
         </section>
         <div *ngIf="sinConexion" class="mg-offline-notice" role="status"><strong>Información temporalmente no disponible</strong><span>Puedes consultar contenido previamente cargado. Los cambios de cuenta, pagos y reservas solo se confirmarán cuando el sistema responda.</span></div>
         <div *ngIf="error" class="member-toast member-toast-error" role="alert"><span aria-hidden="true">!</span><b>{{error}}</b></div>
@@ -359,15 +357,22 @@ import {
         <section *ngIf="pedidoProducto" class="mallqui-order-overlay" role="presentation" (keydown.escape)="!pedidoProcesando && cerrarPedidoProducto()">
                 <div class="mallqui-order-dialog" role="dialog" aria-modal="true" aria-labelledby="mallqui-order-heading" tabindex="-1">
                   <div class="mallqui-order-heading">
-                    <div><span>PEDIDO DEL SOCIO</span><h3 id="mallqui-order-heading">{{pedidoConfirmado ? 'Pedido enviado' : 'Confirmar producto'}}</h3></div>
+                    <div><span>COMPRA · MALLQUI GYM</span><h3 id="mallqui-order-heading">Detalles del producto</h3></div>
                     <button type="button" (click)="cerrarPedidoProducto()" [disabled]="pedidoProcesando" aria-label="Cerrar pedido">×</button>
                   </div>
                   <div *ngIf="!pedidoConfirmado; else pedidoEnviado" class="mallqui-order-details">
                     <div class="mallqui-order-product">
-                      <img *ngIf="pedidoProducto.foto" [src]="pedidoProducto.foto" [alt]="pedidoProducto.nombre_producto" (error)="imagenProductoError(pedidoProducto)">
-                       <img *ngIf="!pedidoProducto.foto" src="assets/mallqui/producto-sin-imagen.svg" [alt]="'Imagen no disponible para '+pedidoProducto.nombre_producto">
-                      <div><b>{{pedidoProducto.nombre_producto}}</b><small>Stock: {{pedidoProducto.stock}} unidades · Máximo por pedido: {{cantidadMaximaPedido}}</small><strong>S/ {{pedidoProducto.precio_venta | number:'1.2-2'}} por unidad</strong></div>
+                      <div class="mg-order-detail-image-wrap">
+                        <img class="mg-product-detail-photo" [src]="fotoCompletaProducto(pedidoProducto)" [alt]="pedidoProducto.nombre_producto" decoding="async" (error)="imagenProductoPresentacionError($event,pedidoProducto)">
+                      </div>
+                      <div class="mg-order-product-info">
+                        <b>{{pedidoProducto.nombre_producto}}</b>
+                        <small>Stock disponible: {{pedidoProducto.stock}} unidades</small>
+                        <small>Máximo por pedido: {{cantidadMaximaPedido}} unidades</small>
+                        <strong>S/ {{pedidoProducto.precio_venta | number:'1.2-2'}} por unidad</strong>
+                      </div>
                     </div>
+                    <section class="mg-product-purpose-detail" aria-label="Información de uso del producto"><h4>¿Para qué sirve este producto?</h4><p>{{paraQueSirveProducto(pedidoProducto)}}</p><small *ngIf="esSuplementoProducto(pedidoProducto)">Información general. Revisa los ingredientes, las precauciones y el modo de uso en el envase original.</small></section>
                     <label for="mallqui-product-quantity">¿Cuántas unidades necesitas?</label>
                     <div class="mallqui-order-quantity">
                       <button type="button" aria-label="Quitar una unidad" [disabled]="pedidoCantidad<=1" (click)="pedidoCantidad=pedidoCantidad-1">−</button>
@@ -375,11 +380,17 @@ import {
                       <button type="button" aria-label="Agregar una unidad" [disabled]="pedidoCantidad>=cantidadMaximaPedido" (click)="pedidoCantidad=pedidoCantidad+1">+</button>
                     </div>
                     <div class="mallqui-order-total" aria-live="polite"><span>Total estimado</span><strong>S/ {{pedidoProducto.precio_venta * pedidoCantidad | number:'1.2-2'}}</strong></div>
-                    <p class="mallqui-order-note">El pedido se envía a recepción. <b>No se cobra automáticamente</b> ni se descuenta el inventario hasta que el personal confirme la compra.</p>
+                    <p class="mallqui-order-note">Al continuar, se abrirá la página oficial de Mercado Pago para completar el cobro. La boleta estará disponible después de su emisión oficial.</p>
                     <p *ngIf="pedidoError" class="mallqui-order-error" role="alert">{{pedidoError}}</p>
+                    <div *ngIf="enlacePagoSeguroProducto && enlacePagoSeguroProductoId===NumberProductoId(pedidoProducto) && enlacePagoSeguroCantidad===pedidoCantidad"
+                         class="mg-product-checkout-recovery" role="status">
+                      <span>El pago seguro está preparado. Si no se abrió automáticamente:</span>
+                      <a [href]="enlacePagoSeguroProducto" target="_self" rel="noopener noreferrer">Continuar al pago oficial →</a>
+                      <small>La compra todavía no figura pagada.</small>
+                    </div>
                     <div class="mallqui-order-buttons">
                       <button type="button" class="mallqui-order-cancel" (click)="agregarAlCarrito()" [disabled]="pedidoProcesando">Añadir al carrito</button>
-                      <button type="button" class="mallqui-order-confirm" (click)="enviarPedidoProducto()" [disabled]="pedidoProcesando || pedidoCantidad<1 || pedidoCantidad>cantidadMaximaPedido || pedidoCantidad%1!==0">{{pedidoProcesando ? 'Enviando…' : 'Enviar pedido a recepción'}}</button>
+                      <button type="button" class="mallqui-order-confirm" (click)="avanzarPagoProducto()" [disabled]="pedidoProcesando || pedidoCantidad<1 || pedidoCantidad>cantidadMaximaPedido || pedidoCantidad%1!==0">{{pedidoProcesando ? 'Conectando...' : 'Pagar ahora'}}</button>
                     </div>
                   </div>
                   <ng-template #pedidoEnviado>
@@ -389,11 +400,13 @@ import {
                          <div><small>NÚMERO DE PEDIDO</small><b>#{{pedidoConfirmado?.id_pedido || 'Por asignar'}}</b></div>
                          <div><small>PRODUCTO</small><b>{{pedidoConfirmado?.producto?.nombre_producto || pedidoProducto.nombre_producto}}</b></div>
                          <div><small>CANTIDAD</small><b>{{pedidoConfirmado?.cantidad || pedidoCantidad}} unidad(es)</b></div>
+                         <div><small>FORMA DE PAGO</small><b>{{pedidoConfirmado?.metodo_pago || metodoPagoProducto}}</b></div>
+                         <div><small>ESTADO</small><b>Pendiente de confirmación</b></div>
                        </div>
-                      <p>Tu solicitud fue recibida. El pago y la entrega se coordinan en recepción. Guarda el número de pedido para cualquier consulta.</p>
+                      <p>Tu solicitud fue recibida. Recepción confirmará el cobro y la entrega. Cuando la venta esté registrada y se emita su boleta electrónica, podrás consultarla en Mis pagos.</p>
                       <div class="mallqui-order-buttons">
                         <button type="button" class="mallqui-order-cancel" (click)="cerrarPedidoProducto()">Cerrar</button>
-                        <button type="button" class="mallqui-order-confirm" (click)="cerrarPedidoProducto(); abrirModulo('pedidos')">Ver mis pedidos</button>
+                        <button type="button" class="mallqui-order-confirm" (click)="cerrarPedidoProducto(); abrirModulo('pagos')">Ver mis pagos</button>
                       </div>
                     </div>
                   </ng-template>
@@ -405,15 +418,15 @@ import {
           <div class="mallqui-order-dialog mg-cart-dialog" role="dialog" aria-modal="true"
             aria-labelledby="mg-cart-title" tabindex="-1">
             <header class="mallqui-order-heading">
-              <div><span>PRODUCTOS · MALLQUI GYM</span><h3 id="mg-cart-title">{{carritoConfirmado ? 'Solicitud registrada' : 'Mi carrito'}}</h3></div>
+              <div><span>PRODUCTOS · MALLQUI GYM</span><h3 id="mg-cart-title">{{carritoConfirmado ? 'Solicitud registrada' : (pasoCarritoProducto==='pago' ? 'Forma de pago del carrito' : 'Mi carrito')}}</h3></div>
               <button type="button" [disabled]="carritoProcesando" (click)="cerrarCarritoProductos()" aria-label="Cerrar carrito">×</button>
             </header>
             <ng-container *ngIf="!carritoConfirmado; else carritoEnviado">
-              <p class="mg-cart-description">Revisa las cantidades y el importe referencial. Los productos se pagan y retiran en recepción después de su confirmación.</p>
+              <p class="mg-cart-description">Revisa las cantidades y el importe antes de abrir directamente el pago oficial de Mercado Pago.</p>
               <div class="mg-cart-items" *ngIf="carritoProductos.length; else carritoVacio">
                 <article *ngFor="let item of carritoProductos">
                   <div class="mg-cart-item-image">
-                    <img [src]="item.foto || 'assets/mallqui/producto-sin-imagen.svg'" [alt]="item.nombre_producto" (error)="imagenProductoError(item)">
+                    <img class="mg-product-cart-photo" [src]="fotoCompletaProducto(item)" [alt]="item.nombre_producto" decoding="async" (error)="imagenProductoPresentacionError($event,item)">
                   </div>
                   <div class="mg-cart-item-info">
                     <b>{{item.nombre_producto}}</b>
@@ -440,14 +453,19 @@ import {
                 <span>{{carritoCantidadTotal}} {{carritoCantidadTotal===1 ? 'producto' : 'productos'}} · Total referencial</span>
                 <strong>S/ {{carritoTotalReferencial | number:'1.2-2'}}</strong>
               </div>
-              <p class="mg-cart-disclaimer">No se realizará ningún cobro desde esta pantalla. Recepción confirmará el stock, el pago y la entrega.</p>
+              <p class="mg-cart-disclaimer">El cobro se procesa exclusivamente en Mercado Pago. Tu compra aparecerá pagada cuando el proveedor confirme la transacción.</p>
               <p *ngIf="carritoError" class="mallqui-order-error" role="alert">{{carritoError}}</p>
+              <div *ngIf="enlacePagoSeguroCarrito" class="mg-product-checkout-recovery" role="status">
+                <span>Tu carrito está preparado para el pago. Si no se abrió automáticamente:</span>
+                <a [href]="enlacePagoSeguroCarrito" target="_self" rel="noopener noreferrer">Ir al pago oficial de Mercado Pago →</a>
+                <small>Solo Mercado Pago confirmará el cobro. No vuelvas a crear otro pedido para este carrito.</small>
+              </div>
               <div class="mallqui-order-buttons">
                 <button type="button" class="mallqui-order-cancel" [disabled]="carritoProcesando"
                   (click)="cerrarCarritoProductos()">Seguir viendo productos</button>
                 <button type="button" class="mallqui-order-confirm" [disabled]="carritoProcesando || !carritoProductos.length"
-                  (click)="enviarCarritoProductos()">
-                  {{carritoProcesando ? 'Registrando…' : 'Enviar carrito a recepción'}}
+                  (click)="avanzarPagoCarrito()">
+                  {{carritoProcesando ? 'Conectando al pago...' : 'Pagar ahora'}}
                 </button>
               </div>
             </ng-container>
@@ -459,19 +477,21 @@ import {
                   <div><small>N.º DE SOLICITUD</small><b>#{{carritoConfirmado?.id_pedido}}</b></div>
                   <div><small>ARTÍCULOS</small><b>{{carritoConfirmado?.cantidad}}</b></div>
                   <div><small>TOTAL REFERENCIAL</small><b>S/ {{carritoConfirmado?.total_referencial | number:'1.2-2'}}</b></div>
+                  <div><small>FORMA DE PAGO</small><b>{{carritoConfirmado?.metodo_pago || metodoPagoCarrito}}</b></div>
+                  <div><small>ESTADO</small><b>Pendiente de confirmación</b></div>
                 </div>
-                <p>Recepción revisará tu pedido. No se ha realizado un pago ni se ha descontado el stock todavía.</p>
+                <p>Recepción revisará tu pedido. Todavía no se ha cobrado ni descontado stock. La boleta electrónica del Perú estará disponible en Mis pagos después del cobro y su emisión tributaria.</p>
                 <div class="mallqui-order-buttons">
                   <button type="button" class="mallqui-order-cancel" (click)="cerrarCarritoProductos()">Cerrar</button>
                   <button type="button" class="mallqui-order-confirm"
-                    (click)="cerrarCarritoProductos();abrirModulo('pedidos')">Ver seguimiento de mi pedido</button>
+                    (click)="cerrarCarritoProductos();abrirModulo('pagos')">Ver mis pagos</button>
                 </div>
               </div>
             </ng-template>
           </div>
         </section>
 
-        <section *ngIf="!['inicio','casa','rutinas','clases','progreso','reservas','pagos','avisos','productos','pedidos','bienestar','perfil','asistencias'].includes(moduloActivo)" class="member-page-context" [class.mg-context-support]="moduloActivo==='soporte'">
+        <section *ngIf="!['inicio','casa','rutinas','clases','progreso','reservas','pagos','avisos','productos','bienestar','perfil','asistencias','pedidos'].includes(moduloActivo)" class="member-page-context" [class.mg-context-support]="moduloActivo==='soporte'">
           <div>
             <span>MI ESPACIO · MALLQUI GYM</span>
             <h2>{{tituloModuloActual}}</h2>
@@ -516,17 +536,17 @@ import {
               </div>
 
               <div class="mallqui-apex-actions" *ngIf="portalCargado">
-                <button type="button" class="apex-primary" (click)="irSiguientePaso()">
-                  <span>{{siguientePasoBoton}}</span><em>→</em>
+                <button type="button" class="apex-primary" (click)="irMasInformacionInicio()" title="Bajar a la información de mi entrenamiento">
+                  <span>Más información</span><em>↓</em>
                 </button>
-                <button type="button" class="apex-secondary" (click)="abrirModulo(tieneRutinaAsignadaGym ? 'rutinas' : 'clases')">
-                  <span>{{tieneRutinaAsignadaGym ? 'Mis ejercicios' : 'Ver clases'}}</span><em>↗</em>
+                <button type="button" class="apex-secondary" (click)="abrirModulo(tieneRutinaAsignadaGym ? 'rutinas' : 'progreso')">
+                  <span>{{tieneRutinaAsignadaGym ? 'Mis ejercicios' : 'Mi progreso'}}</span><em>↗</em>
                 </button>
               </div>
 
               <div class="mallqui-apex-proof">
                 <span><i>✓</i>Ejercicios indicados por tu entrenador</span>
-                <span><i>✓</i>Reservas desde tu cuenta</span>
+                <span><i>✓</i>Seguimiento de tus actividades</span>
                 <span><i>✓</i>Seguimiento personal</span>
               </div>
             </div>
@@ -577,95 +597,95 @@ import {
           <!-- La portada conserva el único botón del siguiente paso.
                El estado detallado se consulta en las tarjetas de Mi actividad. -->
 
-          <section class="mallqui-apex-dashboard" *ngIf="portalCargado">
-            <div class="mallqui-apex-section-title">
-              <div><span>MI CUENTA</span><h2>Mi actividad</h2></div>
-              <div class="member-home-identity">
-                <p>Clases, membresía y entrenamiento registrados en tu cuenta.</p>
-                <button type="button" (click)="abrirModulo('perfil')" [attr.aria-label]="'Abrir mi perfil, '+porcentajePerfil+' por ciento completo'">
-                  <span aria-hidden="true">◉</span> Mi perfil · {{porcentajePerfil}}% <span aria-hidden="true">→</span>
-                </button>
+          <!-- Resumen real del socio: referencias funcionales de GymFIT, identidad Mallqui.
+               El carrusel mallqui-apex-hero de arriba permanece intacto. -->
+          <section id="mg-informacion-inicio" class="mallqui-apex-dashboard mg-overview-home" *ngIf="portalCargado" aria-label="Resumen de mi entrenamiento" style="scroll-margin-top: 90px;">
+            <header class="mg-overview-heading">
+              <div class="mg-overview-heading-copy">
+                <span>MI ESPACIO · MALLQUI GYM</span>
+                <h2>Hola, {{nombreCorto}}</h2>
+                <p>Tu entrenamiento, membresía y actividad en un solo lugar.</p>
               </div>
-            </div>
+              <div class="mg-overview-last-visit">
+                <i aria-hidden="true"></i>
+                {{ultimaAsistencia ? 'Última visita: '+fechaCortaPortal(ultimaAsistencia.fecha_hora_entrada) : 'Aún sin visitas registradas'}}
+              </div>
+            </header>
 
-            <div class="mallqui-apex-grid">
-              <article class="apex-next-class">
-                <div class="apex-card-head">
-                  <span>PRÓXIMA CLASE</span>
-                  <button type="button" (click)="abrirModulo('reservas')">Ver reservas ↗</button>
+            <div class="mg-overview-grid">
+              <article class="mg-overview-routine" aria-label="Rutina activa">
+                <span class="mg-overview-routine-pill">
+                  <i aria-hidden="true"></i>
+                  {{tieneRutinaAsignadaGym ? 'Rutina activa' : (solicitudRutinaPendiente ? 'Rutina en preparación' : 'Sin rutina activa')}}
+                </span>
+                <h3>{{tieneRutinaAsignadaGym ? rutinaActual.nombre_rutina : (solicitudRutinaPendiente ? 'Tu entrenador está preparando tu plan' : 'Comienza con tu rutina')}}</h3>
+                <p>{{tieneRutinaAsignadaGym ? (rutinaActual.objetivo || 'Plan indicado por tu entrenador') : (solicitudRutinaPendiente ? 'Recibirás indicaciones cuando el entrenador publique tus ejercicios.' : 'Revisa tus rutinas o solicita un plan personalizado.')}}</p>
+                <div class="mg-overview-routine-spacer"></div>
+                <div class="mg-overview-progress-track" [attr.aria-label]="'Indicador mensual de actividad, '+showcaseProgreso+' por ciento'">
+                  <span [style.width.%]="showcaseProgreso"></span>
                 </div>
-                <div class="apex-next-body">
-                  <img src="assets/mallqui/mallqui-referencia-gym-equipos-4k.webp" alt="Próxima clase">
-                  <div>
-                    <h3>{{reservasActivas[0]?.clase?.nombre || 'Sin reserva próxima'}}</h3>
-                    <p>{{reservasActivas.length ? fechaCortaPortal(reservasActivas[0]?.fecha_clase) : 'Reserva una clase cuando estés listo.'}}</p>
-                    <small>{{reservasActivas[0]?.clase?.hora_inicio || 'Horario por confirmar'}} · {{reservasActivas[0]?.clase?.sala || 'Sala por confirmar'}}</small>
-                  </div>
+                <div class="mg-overview-routine-meta">
+                  <small>{{showcaseAsistencias}} {{showcaseAsistencias===1 ? 'asistencia' : 'asistencias'}} este mes</small>
+                  <strong>{{showcaseProgreso}}% de actividad</strong>
+                </div>
+                <button type="button" (click)="abrirModulo('rutinas')">
+                  {{tieneRutinaAsignadaGym ? 'Ver entrenamiento de hoy' : 'Ver mis rutinas'}} <span aria-hidden="true">→</span>
+                </button>
+              </article>
+
+              <article class="mg-overview-payment" aria-label="Próxima renovación de membresía">
+                <span class="mg-overview-card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <rect x="3" y="5" width="18" height="16" rx="1"/><path d="M7 3v4M17 3v4M3 10h18"/>
+                  </svg>
+                </span>
+                <small>Próxima renovación</small>
+                <h3>{{membresiaActual ? fechaCortaPortal(membresiaActual.fecha_fin) : 'Sin fecha programada'}}</h3>
+                <div class="mg-overview-payment-plan">
+                  <span>{{membresiaActual ? nombreMembresiaVisible(membresiaActual) : 'Sin membresía activa'}}</span>
+                  <strong *ngIf="precioMembresiaVigente !== null">S/ {{precioMembresiaVigente | number:'1.2-2'}}</strong>
+                </div>
+                <p class="mg-overview-payment-note">La fecha indica el fin de vigencia; cualquier renovación se confirma con recepción.</p>
+                <button type="button" (click)="abrirPagosDesdeInicio()">Ver pagos</button>
+              </article>
+
+              <article class="mg-overview-progress" aria-label="Mi progreso">
+                <div class="mg-overview-card-heading">
+                  <div><h3>Tu progreso</h3><small>Actividad registrada en Mallqui Gym</small></div>
+                  <button type="button" (click)="abrirModulo('progreso')">Ver detalle <span aria-hidden="true">→</span></button>
+                </div>
+                <div class="mg-overview-progress-value">
+                  <strong>{{showcaseProgreso}}<span>%</span></strong>
+                  <p>Indicador de actividad mensual</p>
+                </div>
+                <div class="mg-overview-progress-track">
+                  <span [style.width.%]="showcaseProgreso"></span>
+                </div>
+                <div class="mg-overview-progress-numbers">
+                  <div><b>{{showcaseAsistencias}}</b><small>Asistencias del mes</small></div>
+                  <div><b>{{showcaseRutinas}}</b><small>Rutinas registradas</small></div>
+                  <div><b>{{showcaseReservas}}</b><small>Reservas activas</small></div>
                 </div>
               </article>
 
-              <article class="apex-membership">
-                <span>MEMBRESÍA</span>
-                <div class="apex-membership-main">
-                  <div>
-                    <small>{{membresiaActual ? 'PLAN ACTIVO' : 'SIN PLAN ACTIVO'}}</small>
-                    <h3>{{membresiaActual ? nombreMembresiaVisible(membresiaActual) : 'Activa tu membresía'}}</h3>
-                    <p>{{membresiaActual ? ('Válida hasta ' + fechaCortaPortal(membresiaActual.fecha_fin)) : 'Consulta los planes disponibles.'}}</p>
-                  </div>
-                  <b [class.off]="!membresiaActual"><i></i>{{membresiaActual ? 'Activa' : 'Pendiente'}}</b>
-                </div>
-                <button type="button" (click)="abrirModulo('pagos')">Ver detalles <span>→</span></button>
-              </article>
-
-              <article class="apex-routine-summary">
-                <div class="apex-routine-head">
-                  <span>MI ENTRENAMIENTO</span>
-                  <span class="apex-routine-status" [class.ready]="tieneRutinaAsignadaGym">
-                    {{tieneRutinaAsignadaGym ? 'Listo para entrenar' : (solicitudRutinaPendiente ? 'En revisión' : 'Por preparar')}}
+              <article class="mg-overview-membership" aria-label="Estado de membresía">
+                <div class="mg-overview-card-heading">
+                  <div><h3>Estado de membresía</h3><small>{{membresiaActual ? nombreMembresiaVisible(membresiaActual) : 'Aún no tienes membresía activa'}}</small></div>
+                  <span class="mg-overview-membership-pill" [class.is-inactive]="!membresiaActual">
+                    <i aria-hidden="true"></i>{{membresiaActual ? 'Activa' : 'Pendiente'}}
                   </span>
                 </div>
-                <div class="apex-routine-content">
-                  <span class="apex-routine-icon" aria-hidden="true">▤</span>
-                  <div>
-                    <h3>{{tieneRutinaAsignadaGym ? rutinaActual?.nombre_rutina : (solicitudRutinaPendiente ? 'Tu entrenador está preparando tu plan' : 'Solicita un plan personalizado')}}</h3>
-                    <p>{{tieneRutinaAsignadaGym ? (rutinaActual?.objetivo || 'Rutina registrada en tu cuenta') : (solicitudRutinaPendiente ? 'Te avisaremos cuando esté disponible.' : 'Recibe ejercicios según tu objetivo.')}}</p>
-                  </div>
-                </div>
-                <div class="apex-routine-detail" *ngIf="tieneRutinaAsignadaGym">
-                  <span><b>{{rutinaActual?.detalles?.length || 0}}</b> ejercicios</span>
-                  <span>Entrenador: {{nombreEntrenador}}</span>
-                </div>
-                <button type="button" class="apex-routine-link"
-                  *ngIf="!(solicitudRutinaPendiente && siguientePasoModulo==='soporte')"
-                  (click)="abrirModulo(tieneRutinaAsignadaGym ? 'rutinas' : (solicitudRutinaPendiente ? 'soporte' : 'casa'))">
-                  {{tieneRutinaAsignadaGym ? 'Ver mi rutina' : (solicitudRutinaPendiente ? 'Revisar mi solicitud' : 'Solicitar rutina')}} <span aria-hidden="true">→</span>
-                </button>
+                <dl class="mg-overview-membership-list">
+                  <div><dt>Vigencia</dt><dd>{{membresiaActual ? (fechaCortaPortal(membresiaActual.fecha_inicio)+' – '+fechaCortaPortal(membresiaActual.fecha_fin)) : 'Sin vigencia'}}</dd></div>
+                  <div><dt>Días restantes</dt><dd>{{membresiaActual ? diasRestantesMembresia : 0}}</dd></div>
+                  <div><dt>Entrenamiento</dt><dd>{{tieneRutinaAsignadaGym ? 'Rutina asignada' : 'Por asignar'}}</dd></div>
+                </dl>
+                <button type="button" (click)="abrirConsultaMembresiaDesdeInicio()">Consultar membresía <span aria-hidden="true">→</span></button>
               </article>
             </div>
+
           </section>
 
-          <section class="mg-home-shortcuts" *ngIf="portalCargado" aria-label="Accesos rápidos de mi cuenta">
-            <div class="mg-home-shortcuts-title"><span>EXPLORA TU ESPACIO</span><h2>Todo tu entrenamiento, en un lugar.</h2><p>Cuatro accesos directos. Elige tu tarea y sabrás exactamente dónde estás.</p></div>
-            <div class="mg-home-shortcuts-grid mg-feature-collection">
-              <button type="button" class="mg-feature-tile mg-feature-routines" (click)="abrirModulo('rutinas')" aria-label="Abrir Mis rutinas: consultar tus ejercicios o solicitar una rutina al entrenador">
-                <img class="mg-feature-photo" src="assets/mallqui/mallqui-referencia-foto-personas-4k.webp" alt="" loading="lazy" decoding="async">
-                <span class="mg-feature-body"><span class="mg-feature-kicker">01 <span aria-hidden="true">/</span> TU ENTRENAMIENTO</span><strong>Mis rutinas</strong><small>Consulta tus ejercicios o solicita una rutina a tu entrenador.</small><span class="mg-feature-cta">Abrir rutinas <i aria-hidden="true">→</i></span></span>
-              </button>
-              <button type="button" class="mg-feature-tile mg-feature-classes" (click)="abrirModulo('clases')" aria-label="Ver Clases: consultar horarios y reservar">
-                <img class="mg-feature-photo" src="assets/mallqui/mallqui-foto-real-cardio-4k.webp" alt="" loading="lazy" decoding="async">
-                <span class="mg-feature-body"><span class="mg-feature-kicker">02 <span aria-hidden="true">/</span> TUS HORARIOS</span><strong>Clases</strong><small>Elige un horario, revisa cupos y reserva tu sesión.</small><span class="mg-feature-cta">Ver horarios <i aria-hidden="true">→</i></span></span>
-              </button>
-              <button type="button" class="mg-feature-tile mg-feature-membership" (click)="abrirModulo('pagos')" aria-label="Abrir Membresía: ver vigencia y pagos">
-                <img class="mg-feature-photo" src="assets/mallqui/mallqui-hero-interior-4k.webp" alt="" loading="lazy" decoding="async">
-                <span class="mg-feature-body"><span class="mg-feature-kicker">03 <span aria-hidden="true">/</span> TU CUENTA</span><strong>Membresía</strong><small>Consulta cuándo vence y revisa tus pagos registrados.</small><span class="mg-feature-cta">Ver membresía <i aria-hidden="true">→</i></span></span>
-              </button>
-              <button type="button" class="mg-feature-tile mg-feature-products" (click)="abrirModulo('productos')" aria-label="Abrir Productos: ver catálogo y realizar pedido">
-                <img class="mg-feature-photo" src="assets/mallqui/mallqui-referencia-gym-equipos-4k.webp" alt="" loading="lazy" decoding="async">
-                <span class="mg-feature-body"><span class="mg-feature-kicker">04 <span aria-hidden="true">/</span> COMPLEMENTOS</span><strong>Productos</strong><small>Explora el catálogo y solicita productos del gimnasio.</small><span class="mg-feature-cta">Ver productos <i aria-hidden="true">→</i></span></span>
-              </button>
-            </div>
-            <button type="button" class="mg-home-extra-link" (click)="abrirModulo('bienestar')">Ver consejos de bienestar <span aria-hidden="true">→</span></button>
-          </section>
         </section>
 
         <section *ngIf="moduloActivo==='productos' && modulosConsultados.has('productos')" class="member-shop-page member-enter-up" aria-label="Productos del gimnasio">
@@ -679,8 +699,8 @@ import {
               <button type="button" class="wix-products-cart" (click)="abrirCarritoProductos()">
                 <svg class="mg-header-action-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 2-1.58L22 7H5"/></svg> Mi carrito <b>{{carritoCantidadTotal}}</b>
               </button>
-              <button type="button" class="wix-products-orders" (click)="abrirModulo('pedidos')">
-                <svg class="mg-header-action-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="M3 8v9l9 5 9-5V8"/><path d="M12 13v9"/></svg> Mis pedidos <span aria-hidden="true">→</span>
+              <button type="button" class="wix-products-orders" (click)="abrirModulo('pagos')">
+                <svg class="mg-header-action-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg> Mis pagos <span aria-hidden="true">→</span>
               </button>
             </div>
           </header>
@@ -689,11 +709,7 @@ import {
                 <div>
                   <span>CATÁLOGO</span>
                    <h3>Elige tus productos</h3>
-                   <p>Productos reales del gimnasio. Puedes filtrar, añadir al carrito o hacer tu pedido en un solo paso.</p>
-                </div>
-                <div class="mallqui-products-home-meta">
-                  <b>{{productosDisponibles.length}}</b>
-                  <span>en catálogo</span>
+                   <p>Productos del gimnasio y artículos de marcas reales. Compra los disponibles; en los de referencia, consulta primero el precio y las existencias.</p>
                 </div>
               </header>
 
@@ -735,23 +751,40 @@ import {
               </div>
               <div class="mallqui-products-home-grid" *ngIf="productosDisponibles.length && productosInicioVisibles.length; else sinProductosInicio">
                 <article *ngFor="let p of productosInicioVisibles" class="mallqui-product-purchase-card">
-                  <div class="mallqui-product-home-media" [class.has-photo]="!!p.foto">
-                    <img *ngIf="p.foto" [src]="p.foto" [alt]="p.nombre_producto" loading="lazy" decoding="async" (error)="imagenProductoError(p)">
-                    <img *ngIf="!p.foto" class="mallqui-product-home-fallback" src="assets/mallqui/producto-sin-imagen.svg" [alt]="'Imagen no disponible para '+(p.nombre_producto || 'producto')">
+                  <div class="mallqui-product-home-media" [class.has-photo]="!!p.foto || !!imagenProductoIA(p)" [class.mg-ai-photo]="!!imagenProductoIA(p)" [class.mg-real-brand-photo]="!imagenProductoIA(p)">
+                    <img class="mallqui-product-photo-hero" [src]="fotoCompletaProducto(p)" [alt]="p.nombre_producto || 'Producto del gimnasio'" loading="lazy" decoding="async" (load)="prepararFondoFotoMarca($event,p)" (error)="imagenProductoPresentacionError($event,p)">
                   </div>
                   <div class="mallqui-product-home-copy">
                     <span>{{nombreCategoriaProductoInicio(p)}}</span>
                     <h4>{{p.nombre_producto}}</h4>
-                    <p>{{p.descripcion || 'Producto disponible en recepción de Mallqui Gym.'}}</p>
+                    <p class="mg-product-purpose"><strong>¿Para qué sirve?</strong> {{paraQueSirveProducto(p)}}</p>
                     <div>
-                      <b>S/ {{p.precio_venta | number:'1.2-2'}}</b>
-                      <small>{{p.stock>0 ? (p.stock+' '+(p.unidad_medida || 'unidad')+(p.stock===1 ? '' : 'es')+' disponibles') : 'Temporalmente agotado'}}</small>
+                      <b>{{p.precio_venta>0 ? ('S/ '+(p.precio_venta | number:'1.2-2')) : 'Precio por confirmar'}}</b>
                     </div>
                   </div>
-                  <span class="mallqui-product-home-status" [class.sin-stock]="p.stock<=0">{{p.stock>0 ? 'DISPONIBLE' : 'AGOTADO'}}</span>
-                   <button type="button" class="mallqui-product-order-button" [disabled]="p.stock<=0 || p.precio_venta<=0 || pedidoProcesando" (click)="abrirPedidoProducto(p)">
-                     {{p.stock>0 && p.precio_venta>0 ? 'Ver detalles y elegir cantidad' : 'Agotado'}} <span>→</span>
-                   </button>
+                  <span class="mallqui-product-home-status" [class.sin-stock]="p.stock<=0 || p.precio_venta<=0">
+                    {{esProductoPorConfirmar(p) ? 'POR CONFIRMAR' : (p.stock>0 && p.precio_venta>0 ? 'DISPONIBLE' : 'AGOTADO')}}
+                  </span>
+                  <button *ngIf="esProductoPorConfirmar(p)" type="button" class="mallqui-product-order-button mg-product-coming-soon"
+                    (click)="abrirModulo('soporte')" title="Consultar disponibilidad de este artículo al personal">
+                    Consultar disponibilidad <span>→</span>
+                  </button>
+                  <button *ngIf="!esProductoPorConfirmar(p)" type="button" class="mallqui-product-order-button"
+                    [disabled]="p.stock<=0 || p.precio_venta<=0 || compraDirectaProcesandoId>0"
+                    (click)="pagarProductoDirecto(p,1)">
+                    {{compraDirectaProcesandoId===p.id_producto ? 'Abriendo pago seguro...' : (p.stock>0 && p.precio_venta>0 ? 'Comprar ahora' : 'Agotado')}} <span>→</span>
+                  </button>
+                  <p *ngIf="errorPagoEnLinea && errorPagoProductoId===NumberProductoId(p)"
+                     class="mg-product-pay-error" role="alert">{{errorPagoEnLinea}}</p>
+                  <div *ngIf="enlacePagoSeguroProducto && enlacePagoSeguroProductoId===NumberProductoId(p) && enlacePagoSeguroCantidad===1"
+                       class="mg-product-checkout-recovery" role="status">
+                    <span>El pago seguro está preparado para este producto. Si no se abrió automáticamente:</span>
+                    <a [href]="enlacePagoSeguroProducto" target="_self" rel="noopener noreferrer">Ir al pago oficial de Mercado Pago →</a>
+                    <small>El pedido sigue pendiente. No se ha realizado ningún cobro todavía.</small>
+                  </div>
+                  <button *ngIf="!esProductoPorConfirmar(p) && p.stock>0 && p.precio_venta>0" type="button"
+                    class="mg-product-detail-secondary" [disabled]="compraDirectaProcesandoId>0"
+                    (click)="abrirPedidoProducto(p)">Ver detalles y elegir cantidad</button>
                 </article>
               </div>
 
@@ -764,7 +797,7 @@ import {
               </ng-template>
 
 
-              
+
 
             </section>
 
@@ -936,8 +969,8 @@ import {
 
         </section>
 
-        <details *ngIf="moduloActivo==='inicio' && portalCargado" class="mg-home-gym-details">
-          <summary><strong>Horario, ubicación y contacto del gimnasio</strong><span class="mg-home-info-closed">Ver información <span aria-hidden="true">→</span></span><span class="mg-home-info-open">Ocultar información <span aria-hidden="true">⌃</span></span></summary>
+        <section *ngIf="moduloActivo==='inicio' && portalCargado" class="mg-home-gym-details">
+          <header class="mg-home-info-heading"><strong>Horario, ubicación y contacto del gimnasio</strong></header>
         <section class="gym-real-info-panel member-enter-up">
           <div class="gym-real-info-head">
             <div>
@@ -984,7 +1017,7 @@ import {
             </div>
           </ng-template>
         </section>
-        </details>
+        </section>
 
         <section *ngIf="moduloActivo==='casa'" class="member-module home-training-module module-training-v34 member-enter-up">
 
@@ -1390,112 +1423,90 @@ import {
           </section>
         </section>
 
-        <section *ngIf="moduloActivo==='rutinas' && modulosConsultados.has('rutinas')" class="member-module module-routines-v34 mg-routines-page member-enter-up" aria-label="Mis rutinas de entrenamiento">
-          <header class="mg-focus-routine-hero">
-            <div class="mg-focus-routine-heading">
-              <span class="mg-focus-kicker">MIS RUTINAS · MALLQUI GYM</span>
-              <h1>Tu plan de entrenamiento</h1>
-              <p>Consulta lo que ha publicado tu entrenador y revisa tus planes anteriores.</p>
-              <div class="mg-focus-routine-inline" *ngIf="estadoPlanCliente!=='error'">
-                <span *ngIf="rutinasActivasCliente.length"><b>{{rutinasActivasCliente.length}}</b> {{rutinasActivasCliente.length===1 ? 'plan activo' : 'planes activos'}}</span>
-                <span *ngIf="rutinasFinalizadasCliente.length"><b>{{rutinasFinalizadasCliente.length}}</b> {{rutinasFinalizadasCliente.length===1 ? 'plan anterior' : 'planes anteriores'}}</span>
-                <span *ngIf="ejerciciosDisponiblesCliente"><b>{{ejerciciosDisponiblesCliente}}</b> ejercicios disponibles</span>
+        <section *ngIf="moduloActivo==='rutinas' && modulosConsultados.has('rutinas')" class="member-module module-routines-v34 mg-routines-page mg-routine-reference-page member-enter-up" aria-label="Mi rutina de entrenamiento">
+          <div class="mg-ref-routine-container">
+            <header class="mg-ref-routine-heading">
+              <div>
+                <span class="mg-ref-eyebrow">ENTRENAMIENTO DE HOY</span>
+                <h1>{{tieneRutinaAsignadaGym ? rutinaActual.nombre_rutina : 'Mi rutina'}}</h1>
               </div>
-            </div>
-            <div class="mg-focus-routine-status" [class.is-ready]="estadoPlanCliente==='listo'"
-              [class.is-warning]="estadoPlanCliente==='error'" role="status" aria-live="polite">
-              <span class="mg-focus-status-label">
-                {{estadoPlanCliente==='listo' ? 'PLAN DISPONIBLE' : (estadoPlanCliente==='pendiente' ? 'SOLICITUD EN REVISIÓN' : (estadoPlanCliente==='error' ? 'CONSULTA PENDIENTE' : (estadoPlanCliente==='historial' ? 'SIN PLAN ACTIVO' : (estadoPlanCliente==='publicado' ? 'FALTAN EJERCICIOS' : 'AÚN SIN PLAN'))))}}
-              </span>
-              <h2>{{tituloEstadoPlanCliente}}</h2>
-              <p>{{detalleEstadoPlanCliente}}</p>
-              <div class="mg-focus-routine-actions">
-                <button *ngIf="estadoPlanCliente==='listo'" type="button" class="mg-focus-primary" (click)="abrirModulo('clases')">Ver clases con mi entrenador <span aria-hidden="true">→</span></button>
-                <button *ngIf="estadoPlanCliente==='pendiente' || estadoPlanCliente==='publicado'" type="button" class="mg-focus-primary" (click)="abrirModulo('soporte')">Ver respuesta del gimnasio <span aria-hidden="true">→</span></button>
-                <button *ngIf="estadoPlanCliente==='nuevo' || estadoPlanCliente==='historial'" type="button"
-                  class="mg-focus-primary" [disabled]="procesandoSolicitudRutina" (click)="prepararNuevaRutinaCliente()">
-                  {{membresiaActual ? 'Solicitar nueva rutina' : 'Ver membresías'}} <span aria-hidden="true">→</span>
-                </button>
-                <button type="button" class="mg-focus-minor" (click)="actualizarSeccion('rutinas')"
-                  [disabled]="actualizandoModulo">
-                  {{actualizandoModulo ? 'Actualizando…' : (estadoPlanCliente==='error' ? 'Reintentar' : 'Actualizar')}} <span aria-hidden="true">↻</span>
-                </button>
-              </div>
-            </div>
-          </header>
+            </header>
 
-          <section class="mg-routine-area" *ngIf="estadoPlanCliente!=='error'">
-            <div *ngIf="rutinasActivasCliente.length" class="mg-routine-list-head">
-              <div><span>PLAN DE ENTRENAMIENTO</span><h2>Mi rutina actual</h2><p>Ejercicios publicados por tu entrenador para tu entrenamiento.</p></div>
-              <span class="mg-routine-count">{{rutinasActivasCliente.length}} {{rutinasActivasCliente.length===1?'plan activo':'planes activos'}}</span>
-            </div>
-            <div class="mg-routine-live-list" *ngIf="rutinasActivasCliente.length">
-              <article class="mg-routine-detail-card" *ngFor="let r of rutinasActivasCliente">
-                <div class="mg-routine-detail-header">
-                  <div><span>RUTINA PUBLICADA</span><h3>{{r.nombre_rutina}}</h3><p>{{r.objetivo || 'Objetivo por definir con el entrenador'}}</p></div>
-                  <span class="mg-routine-state-chip active">ACTIVA</span>
-                 </div>
-                 <div class="mg-routine-photo-preview" aria-hidden="true">
-                   <img src="assets/mallqui/mallqui-referencia-gym-equipos-4k.webp" alt="" loading="lazy">
-                   <span>PLAN ACTUAL · TUS EJERCICIOS</span>
-                 </div>
-                 <div class="mg-routine-facts">
-                  <span><b>{{r.detalles?.length || 0}}</b> ejercicios</span>
-                  <span>Inicio: {{r.fecha_inicio ? fechaCortaPortal(r.fecha_inicio) : 'No indicado'}}</span>
-                  <span>Fin: {{r.fecha_fin ? fechaCortaPortal(r.fecha_fin) : 'Sin fecha definida'}}</span>
-                </div>
-                <div class="mg-routine-exercises" *ngIf="r.detalles?.length">
-                  <div *ngFor="let e of r.detalles; let i=index">
-                    <span class="mg-routine-number">{{i+1}}</span>
-                    <div><strong>{{e.ejercicio}}</strong><p>{{e.series || 0}} series · {{e.repeticiones || 0}} repeticiones <span *ngIf="e.peso_recomendado">· {{e.peso_recomendado}} kg</span> · {{e.descanso_segundos || 0}} s de descanso</p></div>
-                  </div>
-                </div>
-                <p *ngIf="!r.detalles?.length" class="mg-routine-missing">Este plan todavía no tiene ejercicios. Consulta con el entrenador antes de iniciar.</p>
-                <p *ngIf="tieneRutinaAsignadaGym && r.id_rutina===rutinaActual?.id_rutina" class="mg-routine-missing">El entrenador te indicará cómo realizar este plan cuando asistas al gimnasio.</p>
+            <div class="mg-ref-routine-stats">
+              <article class="mg-ref-stat">
+                <span class="mg-ref-stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m5 5 14 14M7 3l2 2-4 4-2-2m14 8 2 2-4 4-2-2M18 3l3 3M3 18l3 3"/></svg></span>
+                <div><strong>{{tieneRutinaAsignadaGym ? diaEntrenamientoActual : 'Pendiente'}}</strong><small>Día de entrenamiento</small></div>
+              </article>
+              <article class="mg-ref-stat">
+                <span class="mg-ref-stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M7 3v4m10-4v4M3 10h18"/></svg></span>
+                <div><strong>{{tieneRutinaAsignadaGym ? (minutosEstimadosRutina+' min') : 'Por definir'}}</strong><small>Duración estimada</small></div>
+              </article>
+              <article class="mg-ref-stat">
+                <span class="mg-ref-stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 18V5m0 13h16M7 15l5-5 3 2 5-7"/></svg></span>
+                <div><strong>{{tieneRutinaAsignadaGym ? (nivelEntrenamiento || 'Por definir') : 'Por definir'}}</strong><small>Nivel de intensidad</small></div>
               </article>
             </div>
 
-            <details *ngIf="rutinasFinalizadasCliente.length" class="mg-routine-history">
-              <summary>
-                <span class="mg-routine-history-icon" aria-hidden="true">▦</span>
-                <span class="mg-routine-history-title"><small>PLANES ANTERIORES</small><strong>Historial de rutinas</strong><em>No disponibles para iniciar sesiones nuevas</em></span>
-                <span class="mg-routine-history-counter">{{rutinasFinalizadasCliente.length}} {{rutinasFinalizadasCliente.length===1?'finalizada':'finalizadas'}}</span>
-                <span class="mg-routine-history-chevron" aria-hidden="true">⌄</span>
-              </summary>
-              <div class="mg-routine-history-body">
-                <details class="mg-archive-item" *ngFor="let r of rutinasFinalizadasCliente">
-                  <summary class="mg-archive-row">
-                    <span class="mg-archive-icon" aria-hidden="true">✓</span>
-                    <span class="mg-archive-main">
-                      <small>RUTINA FINALIZADA · HISTORIAL</small>
-                      <strong>{{r.nombre_rutina}}</strong>
-                      <span>{{r.objetivo || 'Plan anterior'}} · {{r.detalles?.length || 0}} {{(r.detalles?.length || 0)===1?'ejercicio':'ejercicios'}}</span>
-                    </span>
-                    <span class="mg-archive-end-date">{{r.fecha_fin ? fechaCortaPortal(r.fecha_fin) : 'Sin fecha final'}}</span>
-                    <span class="mg-archive-expand">Ver ejercicios <b aria-hidden="true">⌄</b></span>
-                  </summary>
-                  <div class="mg-archive-details">
-                    <p class="mg-archive-hint">Este plan terminó y permanece guardado para consulta. No inicia sesiones nuevas.</p>
-                    <div class="mg-routine-exercises" *ngIf="r.detalles?.length">
-                      <div *ngFor="let e of r.detalles; let i=index">
-                        <span class="mg-routine-number">{{i+1}}</span>
-                        <div><strong>{{e.ejercicio}}</strong><p>{{e.series || 0}} series · {{e.repeticiones || 0}} repeticiones <span *ngIf="e.peso_recomendado">· {{e.peso_recomendado}} kg</span> · {{e.descanso_segundos || 0}} s de descanso</p></div>
-                      </div>
-                    </div>
-                    <p class="mg-archive-hint" *ngIf="!r.detalles?.length">Esta rutina no tiene ejercicios guardados.</p>
-                    <small class="mg-archive-range">Inicio: {{r.fecha_inicio ? fechaCortaPortal(r.fecha_inicio) : 'Sin fecha'}} · Fin: {{r.fecha_fin ? fechaCortaPortal(r.fecha_fin) : 'Sin fecha'}}</small>
-                  </div>
-                </details>
-              </div>
-            </details>
+            <section class="mg-ref-exercises" aria-label="Ejercicios de hoy">
+              <header class="mg-ref-exercises-heading">
+                <div>
+                  <h2>Ejercicios de hoy</h2>
+                  <p>{{ejerciciosCompletadosVista}} de {{ejerciciosDisponiblesCliente}} completados</p>
+                </div>
+                <strong class="mg-ref-exercise-percent">{{porcentajeCompletadoVista}}%</strong>
+              </header>
 
-            <div *ngIf="!rutinasVisiblesCliente.length && !solicitudRutinaPendiente" class="mg-routine-no-record">
-              <div class="mg-routine-no-record-icon" aria-hidden="true">✦</div>
-              <div><strong>{{solicitudRutinaPendiente ? 'Estamos preparando tu primer plan.' : 'El primer paso es solicitar tu rutina.'}}</strong>
-                <p>{{solicitudRutinaPendiente ? 'La solicitud está registrada. Revisa su estado desde el botón principal de arriba.' : 'Tu entrenador configurará las series, repeticiones y descansos. Se mostrarán cuando publique la rutina.'}}</p>
+              <div *ngIf="tieneRutinaAsignadaGym" class="mg-ref-exercise-progress" role="progressbar" [attr.aria-valuenow]="ejerciciosCompletadosVista" [attr.aria-valuemax]="ejerciciosDisponiblesCliente" aria-valuemin="0" aria-label="Ejercicios completados">
+                <span [style.width.%]="porcentajeCompletadoVista"></span>
               </div>
-            </div>
-          </section>
+
+              <div *ngIf="!tieneRutinaAsignadaGym" class="mg-ref-info" role="status">
+                Tu entrenador todavía no ha publicado ejercicios para tu rutina. Cuando los agregue, aparecerán aquí.
+              </div>
+
+              <div *ngIf="tieneRutinaAsignadaGym" class="mg-ref-exercise-list">
+                <div *ngFor="let e of (rutinaActual?.detalles || []); let i=index" class="mg-ref-exercise-row" [class.is-completed]="ejercicioCompletadoVista(e)">
+                  <button type="button" class="mg-ref-check" role="checkbox"
+                    [attr.aria-checked]="ejercicioCompletadoVista(e)"
+                    [attr.aria-label]="(ejercicioCompletadoVista(e) ? 'Desmarcar ' : 'Marcar como completado: ') + e.ejercicio"
+                    [disabled]="!membresiaActual || rutinaVistaGuardandoId>0 || rutinaVistaCerradaHoy || !!rutinaVistaCompletadosGuardados[e.id_detalle_rutina]"
+                    (click)="alternarEjercicioVista(e)">
+                    <span *ngIf="ejercicioCompletadoVista(e)" aria-hidden="true">✓</span>
+                  </button>
+                  <div class="mg-ref-exercise-info">
+                    <strong>{{e.ejercicio || ('Ejercicio '+(i+1))}}</strong>
+                    <span>{{e.series || 0}} series · {{e.repeticiones || 0}} repeticiones
+                      <ng-container *ngIf="e.descanso_segundos"> · {{e.descanso_segundos}} s de descanso</ng-container>
+                    </span>
+                    <small *ngIf="e.observaciones">{{e.observaciones}}</small>
+                  </div>
+                  <span class="mg-ref-exercise-weight" *ngIf="e.peso_recomendado && e.peso_recomendado>0">{{e.peso_recomendado}} kg</span>
+                  <span class="mg-ref-exercise-weight" *ngIf="!e.peso_recomendado || e.peso_recomendado<=0">Sin carga</span>
+                </div>
+              </div>
+
+              <div *ngIf="tieneRutinaAsignadaGym && !membresiaActual" class="mg-ref-info" role="status">
+                Necesitas una membresía vigente para registrar ejercicios completados. Puedes consultar la rutina mientras tanto.
+                <button type="button" (click)="abrirModulo('pagos')">Ver membresía</button>
+              </div>
+              <div *ngIf="rutinaVistaCerradaHoy && tieneRutinaAsignadaGym" class="mg-ref-info" role="status">
+                El entrenamiento de hoy ya quedó guardado en tu progreso. Puedes revisar tus resultados en Mi progreso.
+                <button type="button" (click)="abrirModulo('progreso')">Ver progreso</button>
+              </div>
+              <div *ngIf="tieneRutinaAsignadaGym && ejerciciosDisponiblesCliente>0 && ejerciciosCompletadosVista===ejerciciosDisponiblesCliente && !rutinaVistaSesionId && !rutinaVistaCerradaHoy" class="mg-ref-info" role="status">
+                Ya completaste los ejercicios asignados. Tus avances se conservan hasta que tu entrenador publique otros.
+              </div>
+              <p *ngIf="rutinaVistaError" class="mg-ref-error" role="alert">{{rutinaVistaError}}</p>
+              <footer class="mg-ref-exercises-footer" *ngIf="tieneRutinaAsignadaGym && !rutinaVistaCerradaHoy && (ejerciciosCompletadosVista<ejerciciosDisponiblesCliente || rutinaVistaSesionId>0)">
+                <span>{{ejerciciosCompletadosVista ? 'Los ejercicios marcados se guardan en tu sesión real.' : 'Marca los ejercicios cuando los termines. Se guardarán en tu cuenta.'}}</span>
+                <button type="button" [disabled]="!membresiaActual || rutinaVistaGuardandoId>0 || rutinaVistaFinalizando || !rutinaVistaSesionId || ejerciciosCompletadosVista===0"
+                  (click)="finalizarRutinaVista()">
+                  {{rutinaVistaFinalizando ? 'Guardando…' : 'Guardar entrenamiento'}}
+                </button>
+              </footer>
+            </section>
+
+          </div>
         </section>
 
         <section *ngIf="moduloActivo==='clases' && modulosConsultados.has('clases')" class="member-module classes-live-page member-enter-up">
@@ -1814,318 +1825,311 @@ import {
         </section>
 
         <section *ngIf="moduloActivo==='pagos'" class="member-module membership-real-module member-enter-up">
-          <nav class="wix-membership-tabs" role="tablist" aria-label="Mi membresía">
-            <button type="button" role="tab" [attr.aria-selected]="pestanaMembresia==='suscripciones'" [class.active]="pestanaMembresia==='suscripciones'"
-              (click)="pestanaMembresia='suscripciones'">Mis suscripciones</button>
-            <button type="button" role="tab" [attr.aria-selected]="pestanaMembresia==='planes'" [class.active]="pestanaMembresia==='planes'"
-              (click)="pestanaMembresia='planes'">Planes y precios</button>
-            <button type="button" role="tab" [attr.aria-selected]="pestanaMembresia==='pagos'" [class.active]="pestanaMembresia==='pagos'"
-              (click)="pestanaMembresia='pagos'">Mis pagos y comprobantes</button>
-          </nav>
-          <div class="member-module-hero hero-photo hero-photo-pagos">
-            <div>
-              <span>MEMBRESÍA</span>
-              <h1>{{pestanaMembresia==='suscripciones' ? 'Mis suscripciones' : (pestanaMembresia==='planes' ? 'Planes y precios' : 'Mis pagos y comprobantes')}}</h1>
-              <p>{{pestanaMembresia==='suscripciones' ? 'Consulta los detalles y la vigencia de tu membresía.' : (pestanaMembresia==='planes' ? 'Elige tu mensualidad. Revisa el precio y registra el pago para verificación.' : 'Revisa los movimientos guardados en tu cuenta y descarga tus comprobantes confirmados.')}}</p>
-            </div>
-            <button type="button" class="module-refresh-btn" (click)="sincronizarDatosCliente()" [disabled]="actualizandoModulo">
-              {{actualizandoModulo ? 'Actualizando...' : '↻ Actualizar'}}
-            </button>
-            <div class="module-hero-icon">▤</div>
-          </div>
-
-          <div *ngIf="cargando || (!modulosConsultados.has('pagos') && actualizandoModulo)" class="member-module-card" role="status" aria-live="polite"
-               style="margin:18px 0;padding:26px;background:#172126;border:1px solid #333f45;color:#f3f5f6;border-radius:0;">
-            <h2 style="font-size:20px;margin:0 0 8px;">Consultando tu membresía</h2>
-            <p style="margin:0;color:#bac6cb;">Estamos recuperando tu plan y los pagos registrados. Puedes cambiar de sección mientras termina la consulta.</p>
-          </div>
-          <div *ngIf="!cargando && !actualizandoModulo && !modulosConsultados.has('pagos')" class="member-module-card" role="alert"
-               style="margin:18px 0;padding:26px;background:#172126;border:1px solid #333f45;color:#f3f5f6;border-radius:0;">
-            <h2 style="font-size:20px;margin:0 0 8px;">No se pudo cargar tu membresía</h2>
-            <p style="margin:0 0 14px;color:#bac6cb;">La información todavía no está disponible. No significa que tu plan o tus pagos se hayan eliminado.</p>
-            <button type="button" class="module-refresh-btn" (click)="cargar()">Volver a consultar</button>
-          </div>
-          <ng-container *ngIf="!cargando && portalCargado && modulosConsultados.has('pagos')">
-          <section *ngIf="pestanaMembresia==='suscripciones'" class="membership-current-status" id="membresia-actual">
-            <article class="membership-current-card" [class.inactive]="!membresiaActual">
-              <div class="membership-current-icon">{{membresiaActual ? '✓' : '!'}}</div>
-              <div class="membership-current-copy">
-                <small>MEMBRESÍA ACTUAL</small>
-                <h2>{{nombreMembresiaVisible(membresiaActual)}}</h2>
-                <p *ngIf="membresiaActual">
-                  Vigente del {{fechaCortaPortal(membresiaActual.fecha_inicio)}} al {{fechaCortaPortal(membresiaActual.fecha_fin)}}
-                </p>
-                <p *ngIf="!membresiaActual">Selecciona una mensualidad o promoción para activar tu acceso.</p>
-              </div>
-              <div class="membership-current-state" aria-label="Estado y precio de membresía">
-                <span [class.active]="!!membresiaActual"><i></i>{{membresiaActual ? (membresiaActual.estado || 'Activo') : 'Sin membresía'}}</span>
-                <div class="mg-membership-price" *ngIf="membresiaActual?.membresia?.precio != null">
-                  <small>PRECIO DEL PLAN</small>
-                  <b>S/ {{membresiaActual.membresia.precio | number:'1.2-2'}}</b>
-                </div>
-              </div>
-            </article>
-
-            <article class="membership-current-card membership-next-card" *ngIf="membresiaProxima">
-              <div class="membership-current-icon">→</div>
-              <div class="membership-current-copy">
-                <small>PRÓXIMA MEMBRESÍA YA COMPRADA</small>
-                <h2>{{nombreMembresiaVisible(membresiaProxima)}}</h2>
-                <p>Programada del {{fechaCortaPortal(membresiaProxima.fecha_inicio)}} al {{fechaCortaPortal(membresiaProxima.fecha_fin)}}.</p>
-              </div>
-              <div class="membership-current-state" aria-label="Próxima membresía y precio">
-                <span class="active"><i></i>Programada</span>
-                <div class="mg-membership-price" *ngIf="membresiaProxima?.membresia?.precio != null">
-                  <small>PRECIO DEL PLAN</small>
-                  <b>S/ {{membresiaProxima.membresia.precio | number:'1.2-2'}}</b>
-                </div>
-              </div>
-            </article>
-          </section>
-
-          <section class="membership-subscription-history" *ngIf="pestanaMembresia==='suscripciones' && historialMembresiasAnteriores.length">
-            <details class="membership-subscription-disclosure">
-              <summary>
-                <span><small>HISTORIAL DE SUSCRIPCIONES</small><strong>Mis planes anteriores y solicitudes</strong></span>
-                <b>{{historialMembresiasAnteriores.length}} registro(s) <span aria-hidden="true">⌄</span></b>
-              </summary>
-              <div class="membership-subscription-list">
-                <article *ngFor="let suscripcion of historialMembresiasAnteriores">
-                  <div>
-                    <small>PLAN DEL SOCIO</small>
-                    <h3>{{nombreMembresiaVisible(suscripcion)}}</h3>
-                    <p>Del {{fechaCortaPortal(suscripcion.fecha_inicio)}} al {{fechaCortaPortal(suscripcion.fecha_fin)}}</p>
-                  </div>
-                  <span class="membership-subscription-state"
-                    [class.pending]="suscripcion.estado==='PendientePago'"
-                    [class.expired]="suscripcion.estado==='Vencido' || suscripcion.estado==='Cancelado'">
-                    {{suscripcion.estado==='PendientePago' ? 'Pendiente de verificación' : suscripcion.estado}}
-                  </span>
-                </article>
-              </div>
-            </details>
-          </section>
-
-          <section *ngIf="pestanaMembresia==='planes'" class="membership-plan-section" id="membresia-planes">
-            <div class="membership-section-head">
+          <!-- La vista principal respeta la referencia entregada por el usuario.
+               Los datos de la referencia son ejemplos, nunca se incorporan a pagos reales. -->
+          <section *ngIf="pestanaMembresia==='pagos' && !mostrarFormularioPago" class="mg-pay-reference" aria-label="Mis pagos">
+            <header class="mg-pay-reference-top">
               <div>
-                <span>MENSUALIDADES Y PROMOCIONES</span>
-                <h2>Paso 1 · Planes y precios</h2>
-                <p>Tarifas reales del gimnasio: 1 mes, 2 meses o 3 meses.</p>
+                <span>FACTURACIÓN</span>
+                <h2>Mis pagos</h2>
               </div>
-              <span class="membership-data-live"><i></i> Datos del sistema</span>
-            </div>
+              <div class="mg-pay-reference-top-actions">
 
-            <div class="membership-real-plans" *ngIf="planesRenovacion.length; else sinPlanesGym">
-              <button type="button"
-                      class="membership-real-plan"
-                      *ngFor="let m of planesRenovacion"
-                      [class.selected]="pagoForm.id_membresia===m.id_membresia"
-                      [class.featured]="m.duracion_meses==2"
-                      (click)="seleccionarPlanRenovacion(m)">
-                <span class="membership-plan-selected" *ngIf="pagoForm.id_membresia===m.id_membresia">✓ SELECCIONADO</span>
-                <span class="membership-plan-recommended" *ngIf="m.duracion_meses==2 && pagoForm.id_membresia!==m.id_membresia">PROMOCIÓN</span>
-
-                <div class="membership-plan-name">
-                  <small>{{subtituloPlanGym(m)}}</small>
-                  <h3>{{m.nombre}}</h3>
-                </div>
-
-                <div class="membership-plan-price">
-                  <small>S/</small>
-                  <strong>{{m.precio | number:'1.0-0'}}</strong>
-                  <span>/ {{m.duracion_meses || 1}} mes{{(m.duracion_meses || 1)>1 ? 'es' : ''}}</span>
-                </div>
-
-                <p class="membership-plan-description">{{m.descripcion || 'Membresía Mallqui Gym'}}</p>
-
-                <ul>
-                  <li *ngFor="let beneficio of beneficiosPlanGym(m)"><span>✓</span>{{beneficio}}</li>
-                </ul>
-
-                <div class="membership-plan-footer">
-                  <span>{{pagoForm.id_membresia===m.id_membresia ? 'Plan seleccionado' : 'Elegir y continuar'}}</span>
-                  <b>→</b>
-                </div>
-              </button>
-            </div>
-
-            <ng-template #sinPlanesGym>
-              <div class="member-empty-state">
-                <span>!</span>
-                <h3>{{modulosConError.includes('Planes') ? 'No se pudieron consultar las mensualidades' : 'Aún no hay mensualidades disponibles'}}</h3>
-                <p>{{modulosConError.includes('Planes') ? 'No se pudo confirmar la información del sistema. Vuelve a consultar.' : 'Consulta con Mallqui Gym para conocer cuándo estarán disponibles los planes.'}}</p>
+                <button type="button" class="mg-pay-reference-action" (click)="alternarPagoDirecto()">▤ Pagar membresía</button>
               </div>
-            </ng-template>
-          </section>
+            </header>
 
-          <section *ngIf="pestanaMembresia==='planes' && !!planPagoSeleccionado" class="membership-checkout-layout" id="paso-pago-membresia">
-            <article class="member-module-card membership-checkout-card">
-              <div class="card-title-block">
-                <span>COMPRA DE MEMBRESÍA</span>
-                <h2>Paso 2 · Personalización del plan y pago</h2>
-                <p>Ingresa la información de tu pago. Recepción verificará el abono antes de activar tu plan; el comprobante aparecerá una vez confirmado.</p>
-              </div>
+            <p class="mg-pay-reference-note" *ngIf="consultandoHistorialProductos && !pagos.length" role="status">Consultando historial de compras y pagos...</p>
+            <p class="mg-pay-reference-note" *ngIf="!consultandoHistorialProductos && !historialPagosCompleto.length" role="status">No hay pagos ni pedidos de productos registrados en tu cuenta.</p>
+            <p class="mg-pay-reference-note" *ngIf="errorHistorialProductos" role="alert">{{errorHistorialProductos}}</p>
 
-              <div class="membership-selected-summary" *ngIf="planPagoSeleccionado; else seleccionaPlanPago">
-                <div class="membership-selected-main">
-                  <span>{{iconoPlanGym(planPagoSeleccionado)}}</span>
-                  <div>
-                    <small>MENSUALIDAD SELECCIONADA</small>
-                    <h3>{{planPagoSeleccionado.nombre}}</h3>
-                    <p>{{planPagoSeleccionado.descripcion}}</p>
-                  </div>
+
+            <article class="mg-pay-reference-history" id="membresia-historial">
+              <header class="mg-pay-reference-history-header">
+                <div>
+                  <h3>Historial de pagos</h3>
+                  <p>Membresías, compras de productos y pedidos a recepción</p>
                 </div>
-
-                <div class="membership-selected-numbers">
-                  <article>
-                    <small>PRECIO</small>
-                    <b>S/ {{planPagoSeleccionado.precio | number:'1.2-2'}}</b>
-                  </article>
-                  <article>
-                    <small>DURACIÓN</small>
-                    <b>{{planPagoSeleccionado.duracion_meses || 1}} mes{{(planPagoSeleccionado.duracion_meses || 1)>1 ? 'es' : ''}}</b>
-                  </article>
-                  <article>
-                    <small>INICIO ESTIMADO</small>
-                    <b>{{fechaCortaPortal(fechaInicioRenovacion)}}</b>
-                  </article>
-                </div>
-              </div>
-
-              <ng-template #seleccionaPlanPago>
-                <div class="membership-select-first">
-                  <span>↑</span>
-                  <div><b>Primero elige una mensualidad</b><p>Selecciona 1 mes, 2 meses o 3 meses para continuar con el pago.</p></div>
-                </div>
-              </ng-template>
-
-              <form class="member-form membership-payment-form" (ngSubmit)="comprarMembresia()">
-                <label>Fecha solicitada de inicio
-                  <input type="date"
-                         [(ngModel)]="pagoForm.fecha_inicio"
-                         name="fechaPago"
-                         [min]="fechaMinimaPago">
-                  <small *ngIf="membresiaActual">Si tu membresía sigue vigente, Laravel programará la nueva desde el día siguiente a su vencimiento.</small>
-                </label>
-
-                <label>Método de pago
-                  <select [(ngModel)]="pagoForm.metodo_pago" name="metodoPago">
-                    <option>Yape</option>
-                    <option>Plin</option>
-                    <option>Transferencia</option>
-                    <option>Tarjeta</option>
-                    <option>Efectivo</option>
-                  </select>
-                </label>
-
-                <div class="membership-payment-instruction" *ngIf="planPagoSeleccionado">
-                  <span>▤</span>
-                  <div>
-                    <small>MONTO A REGISTRAR</small>
-                    <b>S/ {{planPagoSeleccionado.precio | number:'1.2-2'}}</b>
-                    <p>{{instruccionMetodoPago}}</p>
-                  </div>
-                </div>
-
-                <label>{{pagoForm.metodo_pago==='Efectivo' ? 'Pago en recepción' : 'N° de operación'}}
-                  <input [(ngModel)]="pagoForm.numero_operacion"
-                         name="operacionPago"
-                         [placeholder]="pagoForm.metodo_pago==='Efectivo' ? 'No requiere número de operación' : 'Ejemplo: 548721963'"
-                         [disabled]="pagoForm.metodo_pago==='Efectivo'"
-                         [required]="pagoForm.metodo_pago!=='Efectivo'">
-                  <small>{{pagoForm.metodo_pago==='Efectivo' ? 'La solicitud quedará pendiente hasta que recepción confirme el efectivo.' : 'Debe coincidir con la operación realizada por el monto de la mensualidad o promoción.'}}</small>
-                </label>
-
-                <div class="membership-payment-review" *ngIf="planPagoSeleccionado">
-                  <p><span>Membresía</span><b>{{planPagoSeleccionado.nombre}}</b></p>
-                  <p><span>Duración</span><b>{{planPagoSeleccionado.duracion_meses || 1}} mes{{(planPagoSeleccionado.duracion_meses || 1)>1 ? 'es' : ''}}</b></p>
-                  <p><span>Método</span><b>{{pagoForm.metodo_pago}}</b></p>
-                  <p class="total"><span>Total</span><b>S/ {{planPagoSeleccionado.precio | number:'1.2-2'}}</b></p>
-                </div>
-
-                <button class="member-form-submit"
-                        type="submit"
-                        [disabled]="procesandoCompra || !planPagoSeleccionado || (pagoForm.metodo_pago!=='Efectivo' && !pagoForm.numero_operacion.trim())">
-                  {{procesandoCompra ? 'Enviando solicitud...' : (pagoForm.metodo_pago==='Efectivo' ? 'Solicitar pago en recepción' : 'Enviar pago para verificación')}}
-                  <span>→</span>
+                <button type="button" (click)="descargarHistorialPagosReales()">
+                  Descargar
                 </button>
-
-                <div class="membership-validation-note">
-                  <span>✓</span>
-                  <div>
-                    <ng-container *ngIf="pagoForm.metodo_pago!=='Efectivo'; else pagoEfectivoInfo">
-                      El número de operación no confirma que se recibió el dinero.
-                      Recepción verificará el abono real y, si corresponde, activará o programará tu membresía.
-                      <strong>La factura o boleta electrónica aparecerá cuando el emisor la registre.</strong>
-                    </ng-container>
-                    <ng-template #pagoEfectivoInfo>
-                      El pago en <b>Efectivo</b> queda pendiente hasta que recepción confirme el dinero.
-                      Puedes cancelar la solicitud mientras siga pendiente.
-                    </ng-template>
-                  </div>
+              </header>
+              <div class="mg-pay-reference-table-scroll">
+                <table class="mg-pay-reference-table">
+                  <thead>
+                    <tr><th>Referencia</th><th>Fecha</th><th>Concepto</th><th>Total</th><th>Estado</th><th aria-label="Comprobante"></th></tr>
+                  </thead>
+                  <tbody *ngIf="!historialPagosCompleto.length">
+                    <tr><td colspan="6" class="mg-pay-reference-empty">{{consultandoHistorialProductos ? 'Consultando tus movimientos...' : 'Cuando registres un pedido o se confirme una compra de producto, aparecerá aquí junto a los pagos de tu membresía.'}}</td></tr>
+                  </tbody>
+                  <tbody *ngIf="historialPagosCompleto.length">
+                    <tr *ngFor="let movimiento of historialPagosCompleto">
+                      <td class="mg-pay-reference-id">#{{movimiento.referencia}}</td>
+                      <td>{{fechaCortaPortal(movimiento.fecha)}}</td>
+                      <td>{{movimiento.concepto}}</td>
+                      <td>{{movimiento.total===null ? 'Por confirmar' : ('S/ '+(movimiento.total | number:'1.2-2'))}}</td>
+                      <td>
+                        <span class="mg-pay-reference-status"
+                              [class.rejected]="movimiento.estado==='Rechazado' || movimiento.estado==='Cancelado' || movimiento.estado==='Anulado'"
+                              [class.pending]="movimiento.estado==='Pendiente' || movimiento.estado==='En revisión'">
+                          {{movimiento.estado}}
+                        </span>
+                      </td>
+                      <td>
+                        <button type="button" *ngIf="movimiento.tipo==='membresia' && movimiento.estado==='Aprobado'"
+                                class="mg-pay-reference-receipt" title="Consultar comprobante de membresía"
+                                aria-label="Consultar comprobante de membresía" (click)="abrirBoletaConfirmada(movimiento.registro)">▤</button>
+                        <button type="button" *ngIf="movimiento.tipo==='venta' && movimiento.estado==='Aprobado'"
+                                class="mg-pay-reference-receipt" title="Consultar boleta electrónica del producto"
+                                aria-label="Consultar boleta electrónica de la compra" (click)="abrirBoletaProductoDesdePagos(movimiento.registro)">▤</button>
+                        <button type="button" *ngIf="movimiento.tipo==='pedido'"
+                                class="mg-pay-reference-receipt" title="Consultar seguimiento del pedido"
+                                aria-label="Consultar seguimiento del pedido" (click)="consultarDetallePedidoEnPagos(movimiento.registro)">▤</button>
+                        <span *ngIf="(movimiento.tipo==='membresia' || movimiento.tipo==='venta') && movimiento.estado!=='Aprobado'"
+                              title="Comprobante no disponible todavía" aria-label="Comprobante pendiente">—</span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div *ngIf="consultandoBoletaProductoPagosId" class="mg-pay-detail-message" role="status">Consultando boleta electrónica...</div>
+              <div *ngIf="mensajeBoletaProductoPagos" class="mg-pay-detail-message" role="status">{{mensajeBoletaProductoPagos}}</div>
+              <section *ngIf="detallePedidoEnPagos as detalle" class="mg-pay-detail-message" aria-label="Seguimiento de compra">
+                <div class="mg-pay-detail-heading">
+                  <strong>Pedido #{{detalle.id_pedido}} · {{detalle.estado}}</strong>
+                  <button type="button" (click)="detallePedidoEnPagos=null" aria-label="Cerrar detalle">×</button>
                 </div>
-
-                <div class="membership-payment-review receipt-preview" *ngIf="ultimaBoleta">
-                  <p><span>{{ultimaBoleta.comprobante_electronico ? ultimaBoleta.tipo_comprobante : 'CONSTANCIA DE PAGO'}}</span><b>{{ultimaBoleta.numero_comprobante}}</b></p>
-                  <p><span>Membresía</span><b>{{ultimaBoleta.membresia}}</b></p>
-                  <p><span>Periodo</span><b>{{ultimaBoleta.periodo?.inicio || ultimaBoleta.periodo?.fecha_inicio}} - {{ultimaBoleta.periodo?.fin || ultimaBoleta.periodo?.fecha_fin}}</b></p>
-                  <p><span>Método</span><b>{{ultimaBoleta.metodo_pago}} · Op. {{ultimaBoleta.numero_operacion || '-'}}</b></p>
-                  <p class="total"><span>Total pagado</span><b>S/ {{ultimaBoleta.monto | number:'1.2-2'}}</b></p>
-                  <div class="receipt-barcode" *ngIf="ultimaBoletaBarcode">
-                    <img [src]="ultimaBoletaBarcode" alt="Código de barras de la boleta">
+                <p>{{conceptoPedidoProducto(detalle)}}</p>
+                <p>Importe referencial: {{detalle.total_referencial===null ? 'Por confirmar' : ('S/ '+(detalle.total_referencial | number:'1.2-2'))}}</p>
+                <p *ngIf="detalle.respuesta">Respuesta de recepción: {{detalle.respuesta}}</p>
+                <small>El pedido figura como pagado únicamente si el cobro fue confirmado por el proveedor o el negocio.</small>
+              </section>
+              <div *ngIf="boletaProductoPagos as boleta" class="mg-pay-cpe-overlay" role="presentation" (keydown.escape)="cerrarBoletaProductoPagos()">
+                <section class="mg-pay-cpe-dialog" role="dialog" aria-modal="true" tabindex="-1" aria-label="Boleta electrónica">
+                  <div class="mg-pay-cpe-toolbar"><strong>BOLETA DE TU COMPRA</strong>
+                    <button type="button" (click)="cerrarBoletaProductoPagos()" aria-label="Cerrar">×</button>
                   </div>
-                  <small class="receipt-tax-note">{{ultimaBoleta.nota_tributaria}}</small>
-                  <div class="receipt-actions">
-                    <button type="button" class="member-form-submit" (click)="imprimirBoleta(ultimaBoleta)">Imprimir / guardar PDF</button>
-                    <button type="button" class="member-form-submit receipt-access-button" (click)="abrirModulo('rutinas')">Ver indicaciones del entrenador</button>
+                  <article id="mg-boleta-producto-pagos" class="mg-pay-cpe-paper">
+                    <h2>{{boleta.razon_social}}</h2>
+                    <p *ngIf="boleta.direccion">{{boleta.direccion}}</p>
+                    <p>RUC: <b>{{boleta.ruc}}</b></p>
+                    <h3>{{boleta.tipo_comprobante || 'COMPROBANTE ELECTRÓNICO'}}</h3>
+                    <h2>{{boleta.numero}}</h2>
+                    <p>Fecha: {{boleta.fecha_emision | date:'dd/MM/yyyy HH:mm'}}</p>
+                    <p>Cliente: {{boleta.cliente || 'Consumidor final'}}</p>
+                    <p *ngIf="boleta.numero_documento_cliente">Documento: {{boleta.numero_documento_cliente}}</p>
+                    <p>Estado informado por el emisor: {{boleta.estado_emisor}}</p>
+                    <table>
+                      <thead><tr><th>Cantidad</th><th>Producto</th><th>Precio</th><th>Importe</th></tr></thead>
+                      <tbody><tr *ngFor="let item of boleta.items">
+                        <td>{{item.cantidad}}</td><td>{{item.nombre}}</td>
+                        <td>S/ {{item.precio_unitario | number:'1.2-2'}}</td>
+                        <td>S/ {{item.subtotal | number:'1.2-2'}}</td>
+                      </tr></tbody>
+                    </table>
+                    <div class="mg-pay-cpe-totals">
+                      <p>Operaciones gravadas: S/ {{boleta.subtotal | number:'1.2-2'}}</p>
+                      <p *ngIf="boleta.exoneradas">Exoneradas: S/ {{boleta.exoneradas | number:'1.2-2'}}</p>
+                      <p *ngIf="boleta.inafectas">Inafectas: S/ {{boleta.inafectas | number:'1.2-2'}}</p>
+                      <p>IGV: S/ {{boleta.igv | number:'1.2-2'}}</p>
+                      <h3>Total: S/ {{boleta.total | number:'1.2-2'}}</h3>
+                    </div>
+                    <img *ngIf="qrBoletaProductoPagos" [src]="qrBoletaProductoPagos" width="175" height="175" alt="QR fiscal suministrado por el emisor">
+                    <p *ngIf="boleta.valor_resumen">Resumen: {{boleta.valor_resumen}}</p>
+                    <small>{{boleta.nota}}</small>
+                    <p *ngIf="!boleta.verificado_directamente_sunat">Verifica la autenticidad en SUNAT. La plataforma todavía no la confirmó directamente.</p>
+                  </article>
+                  <div class="mg-pay-cpe-actions">
+                    <button type="button" (click)="imprimirBoletaProductoPagos()">Imprimir / guardar PDF</button>
+                    <a href="https://ww3.sunat.gob.pe/ol-ti-itconsvalicpe/ConsValiCpe.htm" target="_blank" rel="noopener noreferrer">Consulta SUNAT</a>
+                    <button type="button" (click)="cerrarBoletaProductoPagos()">Cerrar</button>
                   </div>
+                </section>
+              </div>
+              <div class="mg-pay-reference-extra-actions" *ngIf="pagosPendientesCliente.length">
+                <strong>Solicitudes pendientes</strong>
+                <div *ngFor="let p of pagosPendientesCliente">
+                  <span>#PG-{{p.id_pago}} · {{p.metodo_pago}}</span>
+                  <button type="button" *ngIf="p.metodo_pago==='Efectivo'" [disabled]="!!cancelandoSolicitudPagoId"
+                          (click)="cancelarSolicitudPago(p)">Cancelar solicitud</button>
+                  <button type="button" *ngIf="p.metodo_pago!=='Efectivo'"
+                          (click)="sincronizarDatosCliente(false)">Actualizar estado</button>
                 </div>
-              </form>
+              </div>
             </article>
+
+
           </section>
 
-          <article *ngIf="pestanaMembresia==='pagos'" class="member-module-card membership-payment-history-card" id="membresia-historial">
-              <div class="card-title-block">
-                <span>HISTORIAL REAL</span>
-                <h2>Comprobantes e historial de pagos</h2>
-                <p>Movimientos guardados en tu cuenta.</p>
-              </div>
+          <!-- Checkout de membresía. Ningún dato de tarjeta se recopila.
+               Los comprobantes solo provienen de /mi-cuenta/pagos/{id}/comprobante
+               después de que recepción confirma el pago real. -->
+          <section *ngIf="mostrarFormularioPago" class="mg-checkout-flow" id="paso-pago-membresia" aria-label="Completar pago de membresía">
+            <button type="button" class="mg-checkout-back" (click)="regresarHistorialPagos()">‹ Volver a pagos</button>
 
-              <div class="member-payment-list full-list">
-                <div *ngFor="let p of pagos" class="member-payment-item">
-                  <span class="payment-icon">▤</span>
-                  <p>
-                    <b>{{nombreMembresiaVisible(p.cliente_membresia)}}</b>
-                    <small>{{fecha(p.fecha_pago)}} · {{p.metodo_pago}}</small>
-                    <small *ngIf="p.numero_operacion">Op. {{p.numero_operacion}}</small>
+            <div class="mg-checkout-header">
+              <div>
+                <span>{{pasoCheckoutPago==='formulario' ? 'PAGO DE MEMBRESÍA' : 'ESTADO DE TU PAGO'}}</span>
+                <h2>{{pasoCheckoutPago==='formulario' ? 'Completa tu pago' : (pasoCheckoutPago==='pendiente' ? 'Solicitud recibida' : (pasoCheckoutPago==='aprobado' ? '¡Pago aprobado!' : 'Pago rechazado'))}}</h2>
+              </div>
+            </div>
+
+            <ng-container *ngIf="pasoCheckoutPago==='formulario'">
+              <div *ngIf="!portalCargado || !modulosConsultados.has('pagos')" class="mg-checkout-alert" role="status">
+                Consultando las membresías disponibles.
+                <button type="button" (click)="cargar()" [disabled]="cargando">Actualizar opciones</button>
+              </div>
+              <div *ngIf="portalCargado && modulosConsultados.has('pagos') && !planesRenovacion.length"
+                   class="mg-checkout-alert" role="status">No hay membresías disponibles para comprar. Consulta con recepción.</div>
+
+              <form *ngIf="portalCargado && modulosConsultados.has('pagos') && planesRenovacion.length"
+                    class="mg-checkout-grid" (ngSubmit)="comprarMembresia()" aria-label="Formulario de pago">
+                <article class="mg-checkout-panel">
+                  <h3>Pago seguro de membresía</h3>
+                  <p class="mg-checkout-muted">Paga tu plan en el sitio oficial de Mercado Pago, igual que los productos del gimnasio. Allí podrás elegir los medios de pago disponibles.</p>
+
+                  <label>Membresía
+                    <select name="id_membresia" [(ngModel)]="pagoForm.id_membresia" required>
+                      <option [ngValue]="0">Selecciona una membresía</option>
+                      <option *ngFor="let m of planesRenovacion" [ngValue]="m.id_membresia">
+                        {{m.nombre}} · S/ {{m.precio | number:'1.2-2'}}
+                      </option>
+                    </select>
+                  </label>
+                  <div class="mg-checkout-method-summary">
+                    <span aria-hidden="true">▤</span>
+                    <div><b>Mercado Pago · Checkout Pro</b>
+                      <small>Serás dirigido al pago oficial. No solicitamos datos de tarjeta en Mallqui Gym.</small>
+                    </div>
+                  </div>
+                  <label>Fecha solicitada de inicio
+                    <input type="date" name="fechaPago" [(ngModel)]="pagoForm.fecha_inicio" [min]="fechaMinimaPago">
+                  </label>
+                  <p *ngIf="error" class="mg-checkout-alert" role="alert">{{error}}</p>
+                </article>
+
+                <article class="mg-checkout-panel mg-checkout-summary">
+                  <h3>Resumen</h3>
+                  <div class="mg-checkout-divider"></div>
+                  <div class="mg-checkout-summary-line">
+                    <div><b>{{planPagoSeleccionado?.nombre || 'Elige una membresía'}}</b>
+                      <small>{{planPagoSeleccionado ? ((planPagoSeleccionado.duracion_meses || 1) + ' mes(es)') : 'Sin selección'}} · {{fechaCortaPortal(pagoForm.fecha_inicio)}}</small>
+                    </div>
+                    <b>{{planPagoSeleccionado ? 'S/ ' : ''}}{{planPagoSeleccionado?.precio != null ? (planPagoSeleccionado.precio | number:'1.2-2') : '—'}}</b>
+                  </div>
+                  <div class="mg-checkout-divider"></div>
+                  <div class="mg-checkout-summary-line">
+                    <span>Subtotal</span>
+                    <span>{{planPagoSeleccionado ? 'S/ ' : ''}}{{planPagoSeleccionado?.precio != null ? (planPagoSeleccionado.precio | number:'1.2-2') : '—'}}</span>
+                  </div>
+                  <div class="mg-checkout-summary-line mg-checkout-total">
+                    <strong>Total</strong>
+                    <strong>{{planPagoSeleccionado ? 'S/ ' : ''}}{{planPagoSeleccionado?.precio != null ? (planPagoSeleccionado.precio | number:'1.2-2') : '—'}}</strong>
+                  </div>
+                  <button type="submit" class="mg-checkout-submit"
+                          [disabled]="procesandoCompra || !planPagoSeleccionado">
+                    {{procesandoCompra ? 'Abriendo Mercado Pago...' : 'Pagar plan con Mercado Pago'}} 🔒
+                  </button>
+                  <p class="mg-checkout-muted mg-checkout-legal">El plan se activará cuando Mercado Pago confirme un cobro real. La boleta electrónica se emite por separado mediante SUNAT.</p>
+                </article>
+              </form>
+            </ng-container>
+
+            <article *ngIf="pasoCheckoutPago==='pendiente'" class="mg-checkout-result" role="status">
+              <span class="mg-checkout-status-icon pending" aria-hidden="true">◷</span>
+              <h3>Solicitud de pago registrada</h3>
+              <p>Recibimos tu solicitud. Recepción comprobará el pago; todavía no se ha aprobado ni activado tu membresía.</p>
+              <p class="mg-checkout-result-info">Referencia #PG-{{pagoEnSeguimientoId}} · Estado: <b>Pendiente de verificación</b></p>
+              <p *ngIf="mensajeResultadoCheckout" class="mg-checkout-muted">{{mensajeResultadoCheckout}}</p>
+              <div class="mg-checkout-result-actions">
+                <button type="button" class="mg-checkout-submit" [disabled]="consultandoEstadoCheckout" (click)="verificarEstadoPago()">
+                  {{consultandoEstadoCheckout ? 'Consultando...' : 'Consultar estado del pago'}}
+                </button>
+                <button type="button" class="mg-checkout-secondary" (click)="regresarHistorialPagos()">Volver a Mis pagos</button>
+              </div>
+              <small>La boleta estará disponible al confirmarse el pago.</small>
+            </article>
+
+            <article *ngIf="pasoCheckoutPago==='rechazado'" class="mg-checkout-result" role="alert">
+              <span class="mg-checkout-status-icon rejected" aria-hidden="true">×</span>
+              <h3>Pago rechazado</h3>
+              <p>La solicitud #PG-{{pagoEnSeguimientoId}} fue rechazada. No se emitió ninguna boleta ni se activó la membresía.</p>
+              <div class="mg-checkout-result-actions">
+                <button type="button" class="mg-checkout-submit" (click)="reiniciarCheckoutPago()">Registrar otro pago</button>
+                <button type="button" class="mg-checkout-secondary" (click)="regresarHistorialPagos()">Volver a Mis pagos</button>
+              </div>
+            </article>
+
+            <ng-container *ngIf="pasoCheckoutPago==='aprobado' && ultimaBoleta">
+              <article class="mg-checkout-result approved" role="status">
+                <span class="mg-checkout-status-icon approved" aria-hidden="true">✓</span>
+                <h3>¡Pago aprobado!</h3>
+                <p>Tu pago fue confirmado por el gimnasio. La membresía figura como activa o programada según el periodo indicado.</p>
+                <p class="mg-checkout-result-info">Pago #PG-{{ultimaBoleta.id_pago}} confirmado. {{ultimaBoleta.comprobante_electronico ? ultimaBoleta.tipo_comprobante : 'Referencia interna'}}: {{ultimaBoleta.numero_comprobante}}.</p>
+                <button type="button" class="mg-checkout-secondary" (click)="abrirModulo('inicio')">Ir al inicio</button>
+              </article>
+
+              <!-- La boleta existente se presenta como último paso y conserva el
+                   mismo método imprimirBoleta para imprimir o guardar en PDF. -->
+              <article class="mg-checkout-receipt mg-cpe-peru" aria-label="Comprobante del pago">
+                <header>
+                  <span>{{ultimaBoleta.comprobante_electronico ? 'COMPROBANTE ELECTRÓNICO PERÚ' : 'PAGO CONFIRMADO'}}</span>
+                  <h3>{{ultimaBoleta.comprobante_electronico ? ultimaBoleta.tipo_comprobante : 'Constancia de pago del gimnasio'}}</h3>
+                </header>
+                <div class="mg-checkout-receipt-paper mg-boleta-pe">
+                  <div class="mg-receipt-center mg-boleta-pe-heading">
+                    <strong>{{ultimaBoleta.empresa?.nombre || 'MALLQUI GYM'}}</strong>
+                    <small *ngIf="ultimaBoleta.empresa?.direccion">{{ultimaBoleta.empresa.direccion}}</small>
+                    <small *ngIf="ultimaBoleta.empresa?.ruc">RUC: {{ultimaBoleta.empresa.ruc}}</small>
+                    <b>{{ultimaBoleta.tipo_comprobante}}</b>
+                    <strong>{{ultimaBoleta.numero_comprobante}}</strong>
+                  </div>
+
+                  <p class="mg-boleta-pe-status" *ngIf="ultimaBoleta.comprobante_electronico">
+                    Documento electrónico registrado · Estado informado: {{ultimaBoleta.estado_sunat}}.
+                    Verifica los datos en SUNAT antes de utilizarlo para trámites.
                   </p>
-                  <strong>S/ {{p.monto | number:'1.2-2'}}</strong>
-                  <em [class.pending]="p.estado_pago==='Pendiente'">{{p.estado_pago}}</em>
-                  <button *ngIf="p.estado_pago==='Completado'" type="button" (click)="comprobante(p)">Ver comprobante</button>
-                  <button *ngIf="p.estado_pago==='Pendiente' && p.metodo_pago!=='Efectivo'"
-                          type="button"
-                          class="payment-cancel"
-                          (click)="sincronizarDatosCliente(false)">
-                    Actualizar estado
-                  </button>
-                  <button *ngIf="p.estado_pago==='Pendiente' && p.metodo_pago==='Efectivo'"
-                          type="button"
-                          class="payment-cancel"
-                          [disabled]="!!cancelandoSolicitudPagoId"
-                           (click)="cancelarSolicitudPago(p)">
-                    Cancelar solicitud
-                  </button>
+                  <div class="mg-receipt-row"><span>Fecha de {{ultimaBoleta.comprobante_electronico ? 'emisión' : 'pago'}}</span><b>{{fechaCortaPortal(ultimaBoleta.fecha_emision || ultimaBoleta.fecha_pago || ultimaBoleta.fecha)}}</b></div>
+                  <div class="mg-receipt-row"><span>Adquirente</span><b>{{ultimaBoleta.cliente || 'Sin nombre registrado'}}</b></div>
+                  <div class="mg-receipt-row" *ngIf="ultimaBoleta.dni"><span>Documento</span><b>{{ultimaBoleta.dni}}</b></div>
+                  <div class="mg-boleta-pe-items">
+                    <div class="mg-boleta-pe-items-head"><span>Cant.</span><span>Descripción</span><span>Importe</span></div>
+                    <div class="mg-boleta-pe-items-line">
+                      <span>1</span><span>{{ultimaBoleta.membresia || 'Membresía del gimnasio'}}</span>
+                      <b>S/ {{ultimaBoleta.monto | number:'1.2-2'}}</b>
+                    </div>
+                  </div>
+                  <div class="mg-receipt-row"><span>Periodo</span><b>{{ultimaBoleta.periodo?.inicio || ultimaBoleta.periodo?.fecha_inicio}} al {{ultimaBoleta.periodo?.fin || ultimaBoleta.periodo?.fecha_fin}}</b></div>
+                  <div class="mg-receipt-row"><span>Medio de pago</span><b>{{ultimaBoleta.metodo_pago}}</b></div>
+                  <div class="mg-receipt-row" *ngIf="ultimaBoleta.comprobante_electronico && ultimaBoleta.operaciones_gravadas !== null"><span>Operación gravada</span><b>S/ {{ultimaBoleta.operaciones_gravadas | number:'1.2-2'}}</b></div>
+                  <div class="mg-receipt-row" *ngIf="ultimaBoleta.operaciones_exoneradas"><span>Exoneradas</span><b>S/ {{ultimaBoleta.operaciones_exoneradas | number:'1.2-2'}}</b></div>
+                  <div class="mg-receipt-row" *ngIf="ultimaBoleta.operaciones_inafectas"><span>Inafectas</span><b>S/ {{ultimaBoleta.operaciones_inafectas | number:'1.2-2'}}</b></div>
+                  <div class="mg-receipt-row" *ngIf="ultimaBoleta.comprobante_electronico && ultimaBoleta.igv !== null"><span>IGV informado</span><b>S/ {{ultimaBoleta.igv | number:'1.2-2'}}</b></div>
+                  <div class="mg-receipt-row mg-receipt-total"><span>Total pagado</span><b>S/ {{ultimaBoleta.monto | number:'1.2-2'}}</b></div>
+                  <div class="mg-boleta-pe-qr" *ngIf="qrOriginalBoleta(ultimaBoleta) as qrEmitido">
+                    <img [src]="qrEmitido" alt="Código QR del comprobante de pago electrónico emitido" width="185" height="185">
+                    <small>QR proporcionado en los datos del comprobante electrónico</small>
+                  </div>
+                  <p class="mg-boleta-pe-qr-pendiente"
+                    *ngIf="ultimaBoleta.comprobante_electronico && !qrOriginalBoleta(ultimaBoleta)">
+                    El emisor electrónico no proporcionó un QR para esta boleta. Solicita el documento original en recepción.
+                  </p>
+                  <div class="mg-boleta-pe-verify" *ngIf="ultimaBoleta.comprobante_electronico">
+                    <small *ngIf="ultimaBoleta.valor_resumen">Valor resumen: {{ultimaBoleta.valor_resumen}}</small>
+                    <a href="https://ww3.sunat.gob.pe/ol-ti-itconsvalicpe/ConsValiCpe.htm" target="_blank" rel="noopener noreferrer">Consultar validez del CPE en SUNAT</a>
+                  </div>
+                  <small class="mg-checkout-muted mg-boleta-pe-footer">{{ultimaBoleta.nota_tributaria}}</small>
                 </div>
-
-                <div class="member-empty-state compact-empty" *ngIf="!pagos.length">
-                  <span>▤</span>
-                  <h3>Sin pagos registrados</h3>
-                  <p>Aquí encontrarás tus pagos y los comprobantes electrónicos disponibles.</p>
+                <div class="mg-checkout-result-actions">
+                  <button *ngIf="ultimaBoleta.comprobante_electronico" type="button" class="mg-checkout-submit" (click)="imprimirBoleta(ultimaBoleta)">
+                    Imprimir comprobante electrónico
+                  </button>
+                  <p *ngIf="!ultimaBoleta.comprobante_electronico">El comprobante electrónico aparecerá cuando el emisor lo registre.</p>
+                  <button type="button" class="mg-checkout-secondary" (click)="regresarHistorialPagos()">Volver a Mis pagos</button>
                 </div>
-              </div>
-          </article>
-          </ng-container>
+              </article>
+            </ng-container>
+          </section>
         </section>
 
         <section *ngIf="moduloActivo==='perfil' && modulosConsultados.has('perfil')" class="member-module member-enter-up">
@@ -2280,21 +2284,20 @@ import {
           *ngIf="moduloActivo==='progreso' || moduloActivo==='calendario' || moduloActivo==='avisos' || moduloActivo==='soporte'"
           [modulo]="moduloActivo"
           [gymInfo]="gymInfo"
+          [consultaInicial]="consultaInicialSocio"
           (notificacionesCambio)="avisosNoLeidos=$event"
           (navegar)="abrirModulo($event)">
         </app-cliente-experiencia>
 
-        <!-- Herramientas opcionales: se mantienen disponibles pero no saturan
-             el formulario principal ni la navegación del socio. -->
+        <!-- Herramientas del historial de asistencias; se omiten por completo en Mi perfil. -->
         <details class="member-tools-disclosure"
-          [class.mg-account-tools]="moduloActivo==='perfil'"
-          [class.mg-utility-tools]="moduloActivo==='reservas' || moduloActivo==='asistencias'"
-          *ngIf="moduloActivo==='reservas' || (moduloActivo==='asistencias' && asistencias.length>0) || moduloActivo==='perfil' || (moduloActivo==='pagos' && pestanaMembresia==='pagos')">
+          [class.mg-utility-tools]="true"
+          *ngIf="moduloActivo==='asistencias' && asistencias.length>0">
           <summary>
             <span class="member-tools-summary-icon" aria-hidden="true">+</span>
             <span>
-              <b>{{moduloActivo==='pagos' ? 'Filtros y exportación de pagos' : (moduloActivo==='perfil' ? 'Copiar o descargar mis datos' : (moduloActivo==='reservas' ? 'Buscar y exportar reservas' : 'Filtrar y exportar visitas'))}}</b>
-              <small>{{moduloActivo==='pagos' ? 'Consulta o descarga tus movimientos cuando lo necesites' : (moduloActivo==='perfil' ? 'Elige cómo compartir tu información personal' : (moduloActivo==='reservas' ? 'Solo si necesitas localizar una clase o descargar registros' : 'Consulta fechas y descarga tu historial registrado'))}}</small>
+              <b>Filtrar y exportar visitas</b>
+              <small>Consulta fechas y descarga tu historial registrado</small>
             </span>
             <span class="member-tools-summary-action">
               <span class="mg-tools-closed">Ver opciones</span>
@@ -2302,25 +2305,25 @@ import {
               <span class="mg-tools-chevron" aria-hidden="true">⌄</span>
             </span>
           </summary>
-        <app-cliente-herramientas
-          [modulo]="moduloActivo"
-          [clases]="clases"
-          [reservas]="reservas"
-          [asistencias]="asistencias"
-          [pagos]="pagos"
-          [perfil]="perfil"
-          [membresiaActual]="membresiaActual"
-          [enfoque]="enfoqueInicioSeleccionado">
-        </app-cliente-herramientas>
+          <app-cliente-herramientas
+            [modulo]="'asistencias'"
+            [clases]="clases"
+            [reservas]="reservas"
+            [asistencias]="asistencias"
+            [pagos]="pagos"
+            [perfil]="perfil"
+            [membresiaActual]="membresiaActual"
+            [enfoque]="enfoqueInicioSeleccionado">
+          </app-cliente-herramientas>
         </details>
       </main>
 
       <nav class="member-mobile-bottom-nav" aria-label="Navegación móvil">
         <button type="button" [class.active]="moduloActivo==='inicio'" (click)="abrirModulo('inicio')"><i>⌂</i><span>Inicio</span></button>
         <button type="button" [class.active]="moduloActivo==='rutinas'" (click)="abrirModulo('rutinas')"><i>⚡</i><span>Mi rutina</span></button>
-        <button type="button" [class.active]="moduloActivo==='clases' || moduloActivo==='reservas' || moduloActivo==='calendario'" (click)="abrirModulo('clases')"><i>▣</i><span>Clases</span></button>
-        <button type="button" [class.active]="moduloActivo==='pagos'" (click)="abrirModulo('pagos')"><i>▤</i><span>Membresía</span></button>
-        <button type="button" [class.active]="mobileMenuAbierto || ['perfil','progreso','avisos','soporte','pedidos','productos'].includes(moduloActivo)" [attr.aria-expanded]="mobileMenuAbierto" aria-label="Abrir opciones de mi cuenta" (click)="mobileMenuAbierto=!mobileMenuAbierto"><i>♙</i><span>Cuenta</span></button>
+        <button type="button" [class.active]="moduloActivo==='progreso'" (click)="abrirModulo('progreso')"><i>◎</i><span>Progreso</span></button>
+        <button type="button" [class.active]="moduloActivo==='pagos'" (click)="abrirPagosDesdeInicio()"><i>▤</i><span>Mis pagos</span></button>
+        <button type="button" [class.active]="mobileMenuAbierto || ['perfil','progreso','avisos','soporte','productos'].includes(moduloActivo)" [attr.aria-expanded]="mobileMenuAbierto" aria-label="Abrir opciones de mi cuenta" (click)="mobileMenuAbierto=!mobileMenuAbierto"><i>♙</i><span>Cuenta</span></button>
       </nav>
 
       <ng-template #cargandoTpl>
@@ -2646,6 +2649,31 @@ import {
     @media(max-width:700px){.member-page .mallqui-wellbeing-section{padding:36px 14px 42px}.member-page .mallqui-wellbeing-head{align-items:flex-start;flex-direction:column}.member-page .mallqui-wellbeing-head h2{font-size:31px}.member-page .mallqui-wellbeing-head>b{white-space:normal}.member-page .mallqui-wellbeing-grid{grid-template-columns:1fr}}
     @media(max-width:900px){.member-page .training-profile-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.member-page .training-profile-actions{grid-template-columns:1fr}}
     @media(max-width:620px){.member-page .training-profile-guide{margin:14px;padding:18px}.member-page .training-profile-guide-head{flex-direction:column}.member-page .training-profile-cards,.member-page .training-exercise-preview-list{grid-template-columns:1fr}.member-page .training-level-selector button{flex:1}.member-page .training-exercise-preview-list>div.training-reference-exercise{grid-template-columns:96px minmax(0,1fr)!important}.member-page .training-reference-photo{width:96px!important;height:72px!important}}
+    .mg-product-pay-error{padding:12px 14px;margin:9px 0 11px;border-left:3px solid #f36b87;background:#34242c;color:#fff;font-size:12px;line-height:1.55}
+    .mg-product-checkout-recovery{display:flex;flex-direction:column;gap:9px;margin:10px 0;padding:13px 14px;background:#19242a;border:1px solid #49515a;color:#f4f4f4;font-size:13px;line-height:1.5}
+    .mg-product-checkout-recovery a{display:block;padding:12px 13px;text-align:center;background:#fc6381;color:#161519!important;text-decoration:none;font-weight:800;border-radius:3px}
+    .mg-product-checkout-recovery a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+    .mg-product-checkout-recovery small{color:#d8dde3}
+    .mg-online-payment-error{margin:12px 0 18px;padding:13px 17px;border:1px solid #a84b64;background:#2b1d27;color:#fff}
+    .member-page .mg-product-detail-secondary{display:block;width:100%;margin-top:7px;padding:10px 12px;background:transparent;border:1px solid #50565f;color:#e5e5e5;font:inherit;font-size:12px;font-weight:700;cursor:pointer;border-radius:3px}
+    .member-page .mg-product-detail-secondary:hover{border-color:#fc6381;color:#fff;background:#292b33}
+    .member-page .mg-product-detail-secondary:disabled{opacity:.5;cursor:not-allowed}
+    .mg-pay-detail-message{padding:15px 18px;background:#1d252f;border-top:1px solid #39414b;color:#f5f5f5;font-size:13px}
+    .mg-pay-detail-message p{margin:7px 0}.mg-pay-detail-message small{color:#cbd0d4}
+    .mg-pay-detail-heading{display:flex;justify-content:space-between;align-items:center;gap:14px}
+    .mg-pay-detail-heading button{background:none;border:0;color:#fff;font-size:22px;cursor:pointer}
+    .mg-pay-cpe-overlay{position:fixed;inset:0;z-index:9999;background:#000b;display:flex;align-items:center;justify-content:center;padding:15px}
+    .mg-pay-cpe-dialog{background:#22262b;color:#fff;border:1px solid #424751;width:min(98vw,760px);max-height:95vh;overflow-y:auto;box-shadow:0 25px 75px #0009}
+    .mg-pay-cpe-toolbar,.mg-pay-cpe-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 20px}
+    .mg-pay-cpe-toolbar button{background:transparent;color:#fff;border:0;font-size:24px;cursor:pointer}
+    .mg-pay-cpe-paper{background:#fff;color:#171717;margin:0 20px;padding:25px;font-size:13px}
+    .mg-pay-cpe-paper h2,.mg-pay-cpe-paper h3{text-align:center;margin:9px 0}
+    .mg-pay-cpe-paper table{width:100%;border-collapse:collapse;margin:16px 0}
+    .mg-pay-cpe-paper th,.mg-pay-cpe-paper td{text-align:left;border-bottom:1px solid #ddd;padding:7px}
+    .mg-pay-cpe-totals{text-align:right}
+    .mg-pay-cpe-paper img{display:block;margin:12px auto;background:#fff;max-width:100%}
+    .mg-pay-cpe-actions button,.mg-pay-cpe-actions a{font-size:13px;text-decoration:none;background:#3b454f;color:#fff;border:0;padding:10px 14px;cursor:pointer}
+    @media(max-width:500px){.mg-pay-cpe-paper{margin:0 7px;padding:14px}.mg-pay-cpe-actions{padding:10px 7px}}
     @media(max-width:700px){.member-page .focus-selected-notice{align-items:flex-start;flex-direction:column}.member-page .focus-selected-notice button{width:100%}}
   `]
 })
@@ -2691,11 +2719,188 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   dbMotor='MySQL';
   resumen:any=null; perfil:any={}; membresiaActual:any=null; membresiaProxima:any=null; historialMembresias:any[]=[]; membresiasDisponibles:any[]=[]; gymInfo:any={};
   pagos:any[]=[]; rutinas:any[]=[]; asistencias:any[]=[]; reservas:any[]=[]; clases:any[]=[]; compras:any[]=[]; productosDisponibles:any[]=[];
+  solicitudesProductos:any[]=[];
+  consultandoHistorialProductos=false;
+  errorHistorialProductos='';
+  /** Historial único: cada movimiento conserva su origen (membresía, venta o pedido). */
+  get historialPagosCompleto():Array<{tipo:'membresia'|'venta'|'pedido';referencia:string;fecha:string;concepto:string;total:number|null;estado:string;registro:any}>{
+    const membresias=this.pagos.map((p:any)=>({
+      tipo:'membresia' as const,
+      referencia:'PG-'+p.id_pago,
+      fecha:String(p.fecha_pago||''),
+      concepto:this.nombreMembresiaVisible(p.cliente_membresia),
+      total:Number(p.monto||0),
+      estado:p.estado_pago==='Completado'?'Aprobado':String(p.estado_pago||'Pendiente'),
+      registro:p
+    }));
+    const ventas=this.compras
+      .filter((v:any)=>Number(v?.id_venta||v?.id)>0)
+      .map((v:any)=>{
+        const estadoOriginal=String(v?.estado||'Registrado').trim().toLowerCase();
+        const estado=['anulado','cancelado'].includes(estadoOriginal) ? 'Anulado'
+          : ['registrado','pagado','completado','confirmado'].includes(estadoOriginal) ? 'Aprobado'
+          : 'En revisión';
+        return {
+          tipo:'venta' as const,
+          referencia:'VTA-'+Number(v.id_venta||v.id),
+          fecha:String(v.fecha_venta||v.fecha||''),
+          concepto:this.conceptoCompraProducto(v),
+          total:Number(v.total||0),
+          estado,
+          registro:v
+        };
+      });
+    const pedidos=this.solicitudesProductos
+      .filter((s:any)=>Number(s?.id_pedido)>0)
+      .map((s:any)=>{
+        const estadoOriginal=String(s?.estado||'Pendiente').toLowerCase();
+        const estado=estadoOriginal==='pagado' ? 'Pago confirmado'
+          : estadoOriginal.includes('rechaz') || estadoOriginal.includes('cancel') ? 'Rechazado'
+          : estadoOriginal==='pendiente' || estadoOriginal==='nuevo' || estadoOriginal==='abierto' ? 'Pendiente'
+          : 'En revisión';
+        return {
+          tipo:'pedido' as const,
+          referencia:'PED-'+Number(s.id_pedido),
+          fecha:String(s.fecha||''),
+          concepto:this.conceptoPedidoProducto(s),
+          total:s.total_referencial==null ? null : Number(s.total_referencial),
+          estado,
+          registro:s
+        };
+      });
+    return [...membresias,...ventas,...pedidos].sort((a,b)=>
+      (Date.parse(b.fecha)||0)-(Date.parse(a.fecha)||0) || b.referencia.localeCompare(a.referencia)
+    );
+  }
+
+  conceptoCompraProducto(venta:any):string{
+    const items=Array.isArray(venta?.detalles) ? venta.detalles : [];
+    const nombres=items.map((item:any)=>{
+      const nombre=String(item?.producto?.nombre_producto||item?.producto?.nombre||item?.nombre_producto||item?.nombre||'').trim();
+      return nombre ? (Number(item?.cantidad)>1 ? Number(item.cantidad)+' × ' : '')+nombre : '';
+    }).filter(Boolean);
+    return nombres.length ? nombres.join(', ') : 'Compra de productos del gimnasio';
+  }
+
+  conceptoPedidoProducto(pedido:any):string{
+    const items=Array.isArray(pedido?.items) ? pedido.items : [];
+    const nombres=items.map((item:any)=>String(item?.nombre_producto||'').trim()).filter(Boolean);
+    if(nombres.length)return 'Pedido: '+nombres.join(', ');
+    const producto=String(pedido?.producto||'').trim();
+    return 'Pedido: '+(producto||'Producto del gimnasio');
+  }
+
+  cargarHistorialComprasYPedidos():void{
+    if(this.consultandoHistorialProductos)return;
+    this.consultandoHistorialProductos=true;
+    this.errorHistorialProductos='';
+    this.api.pedidosCliente().subscribe({
+      next:r=>{
+        this.consultandoHistorialProductos=false;
+        this.solicitudesProductos=Array.isArray(r?.solicitudes)?r.solicitudes:[];
+        this.compras=sortNewest(uniqueById(safeArray(r?.compras),['id_venta']),'fecha_venta');
+        this.errorHistorialProductos=String(r?.aviso_compras||'');
+      },
+      error:()=>{
+        this.consultandoHistorialProductos=false;
+        this.errorHistorialProductos='No pudimos actualizar las compras de productos. Vuelve a ingresar a Mis pagos.';
+      }
+    });
+  }
+
+  boletaProductoPagos:any=null;
+  qrBoletaProductoPagos:string|null=null;
+  consultandoBoletaProductoPagosId=0;
+  mensajeBoletaProductoPagos='';
+  detallePedidoEnPagos:any=null;
+
+  consultarDetallePedidoEnPagos(pedido:any):void{
+    this.detallePedidoEnPagos=pedido||null;
+  }
+
+  abrirBoletaProductoDesdePagos(venta:any):void{
+    const id=Number(venta?.id_venta||venta?.id||0);
+    if(!Number.isInteger(id)||id<=0||this.consultandoBoletaProductoPagosId)return;
+    this.consultandoBoletaProductoPagosId=id;
+    this.mensajeBoletaProductoPagos='';
+    this.boletaProductoPagos=null;
+    this.qrBoletaProductoPagos=null;
+    this.api.comprobanteCompraCliente(id).subscribe({
+      next:(res:any)=>{
+        this.consultandoBoletaProductoPagosId=0;
+        if(res?.disponible===true && res?.numero && Array.isArray(res?.items)){
+          this.boletaProductoPagos=res;
+          this.qrBoletaProductoPagos=this.imagenQrEmitido(res.qr_texto);
+        }else{
+          this.mensajeBoletaProductoPagos=String(res?.mensaje||'Aún no existe una boleta electrónica emitida para esta compra.');
+        }
+      },
+      error:(e:any)=>{
+        this.consultandoBoletaProductoPagosId=0;
+        this.mensajeBoletaProductoPagos=String(e?.error?.mensaje||'No se pudo consultar la boleta. Vuelve a intentar desde Mis pagos.');
+      }
+    });
+  }
+
+  cerrarBoletaProductoPagos():void{
+    this.boletaProductoPagos=null;
+    this.qrBoletaProductoPagos=null;
+  }
+
+  imprimirBoletaProductoPagos():void{
+    if(!this.boletaProductoPagos)return;
+    const recibo=document.getElementById('mg-boleta-producto-pagos');
+    if(!recibo)return;
+    const ventana=window.open('','_blank','width=750,height=850');
+    if(!ventana){this.mensajeBoletaProductoPagos='El navegador bloqueó la ventana de impresión.';return;}
+    ventana.opener=null;
+    ventana.document.write('<!doctype html><html lang="es"><head><meta charset="utf-8">'
+      +'<title>Boleta electrónica · Mallqui Gym</title>'
+      +'<style>body{background:#fff;color:#161616;font:13px Arial,sans-serif;margin:20px}'
+      +'.mg-pay-cpe-paper{max-width:700px;margin:auto;padding:20px;border:1px solid #d4d4d4}'
+      +'h2,h3{text-align:center}table{width:100%;border-collapse:collapse;margin:16px 0}'
+      +'th,td{text-align:left;padding:9px 5px;border-bottom:1px solid #ddd}p{line-height:1.5}'
+      +'.mg-pay-cpe-totals{text-align:right}img{display:block;margin:10px auto}</style></head><body>'
+      +recibo.outerHTML+'</body></html>');
+    ventana.document.close();
+    ventana.focus();
+    ventana.print();
+  }
+
   mostrarTodosProductosInicio=false;
   busquedaProducto='';
   categoriaProductoSeleccionada='Todas';
   ordenarProductosCliente: 'disponibilidad'|'precio-asc'|'precio-desc'|'nombre' = 'disponibilidad';
-  pestanaMembresia: 'suscripciones'|'planes'|'pagos' = 'suscripciones';
+  pestanaMembresia: 'suscripciones'|'planes'|'pagos' = 'pagos';
+  mostrarFormularioPago = false;
+  pasoCheckoutPago: 'formulario'|'pendiente'|'aprobado'|'rechazado' = 'formulario';
+  pagoEnSeguimientoId = 0;
+  consultandoEstadoCheckout = false;
+  mensajeResultadoCheckout = '';
+
+  /** El historial de pagos siempre muestra los registros reales del socio. */
+  mostrarPagosReales = true;
+  get pagosPendientesCliente():any[]{return this.pagos.filter(p=>p.estado_pago==='Pendiente');}
+  cerrarBoletaReferencia():void{}
+
+  /** Exporta pagos del socio; este CSV no sustituye a las boletas confirmadas. */
+  descargarHistorialPagosReales():void{
+    const filas=[
+      ['REFERENCIA','FECHA','CONCEPTO','TOTAL_S/','ESTADO'],
+      ...this.historialPagosCompleto.map(movimiento=>[
+        movimiento.referencia,
+        this.fechaCortaPortal(movimiento.fecha),
+        movimiento.concepto,
+        movimiento.total===null?'':movimiento.total.toFixed(2),
+        movimiento.estado
+      ])
+    ];
+    const csv='\uFEFF'+filas.map(f=>f.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n');
+    const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+    const a=document.createElement('a');a.href=url;a.download='mis_pagos_mallqui_gym.csv';a.click();
+    URL.revokeObjectURL(url);
+  }
+
   soloProductosConStock=false;
   busquedaClasesPortal='';
   soloClasesAfinObjetivo=false;
@@ -2718,6 +2923,19 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   carritoConfirmado:any=null;
   pedidoProducto:any=null;
   pedidoCantidad=1;
+  pasoCompraProducto:'detalle'|'pago'='detalle';
+  metodoPagoProducto:'Efectivo'|'Yape'|'Plin'|'Transferencia'|'MercadoPago'='Efectivo';
+  referenciaPagoProducto='';
+  pasoCarritoProducto:'resumen'|'pago'='resumen';
+  metodoPagoCarrito:'Efectivo'|'Yape'|'Plin'|'Transferencia'|'MercadoPago'='Efectivo';
+  referenciaPagoCarrito='';
+  readonly opcionesPagoCompra=[
+    {valor:'Efectivo',titulo:'Efectivo en recepción',detalle:'Paga al recoger tu compra.'},
+    {valor:'Yape',titulo:'Yape',detalle:'Recepción te indicará el QR o número oficial.'},
+    {valor:'Plin',titulo:'Plin',detalle:'Recepción te indicará los datos oficiales.'},
+    {valor:'Transferencia',titulo:'Transferencia bancaria',detalle:'Solicita la cuenta oficial a recepción.'},
+    {valor:'MercadoPago',titulo:'Pago en línea · Mercado Pago',detalle:'Paga en la página oficial. Se confirma cuando el proveedor valide el cobro.'}
+  ];
   pedidoProcesando=false;
   pedidoError='';
   pedidoConfirmado:any=null;
@@ -2734,6 +2952,17 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   procesandoCompra=false;
   procesandoSolicitudRutina=false;
   solicitudRutinaPendiente:any=null;
+  /** Progreso respaldado por una sesión registrada en MySQL, no datos de ejemplo. */
+  rutinaVistaCompletados:Record<number,boolean>={};
+  // Las sesiones ya finalizadas permanecen completadas al publicar más ejercicios.
+  rutinaVistaCompletadosGuardados:Record<number,boolean>={};
+  rutinaVistaSesionId=0;
+  rutinaVistaGuardandoId=0;
+  rutinaVistaFinalizando=false;
+  rutinaVistaCerradaHoy=false;
+  rutinaVistaInicioMs=0;
+  rutinaVistaError='';
+
   consultaSolicitudRutinaEnCurso=false;
   actualizandoModulo=false;
   seguridadForm:any={actual:'',nueva:'',confirmacion:''};
@@ -2780,8 +3009,9 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   private navegacionPortal?:Subscription;
   private portalCarga?:Subscription;
   private autoSyncPortal:any=null;
-  // Evita consultas largas de todo el portal cada 30 segundos mientras el socio navega.
-  private readonly autoSyncCadaMs=120000;
+  // Datos de Usuario, Dashboard y Entrenador provienen de Laravel/MySQL.
+  // No consultar si la pestaña está oculta o hay acciones en curso.
+  private readonly autoSyncCadaMs=60000;
   private consultaPortalEnCurso=false;
   private sincronizacionPendiente=false;
   private onWindowFocus=()=>this.sincronizarPortalAutomatico();
@@ -2812,9 +3042,14 @@ export class UsuarioComponent implements OnInit, OnDestroy {
         ? (['casa','club','asistencias'].includes(moduloRuta) ? 'rutinas' : safeModule(moduloRuta))
         : (this.planSolicitadoRuta ? 'pagos' : 'inicio');
     }catch{this.moduloActivo='inicio';}
+    // Un enlace directo a «Mis pagos» debe abrir el historial, no las suscripciones.
+    // Los enlaces con ?plan= conservan su flujo de selección y compra.
+    if(this.moduloActivo==='pagos')this.pestanaMembresia='pagos';
+    if(this.moduloActivo==='pagos' && this.planSolicitadoRuta)this.mostrarFormularioPago=true;
     // El diagnóstico integral comprueba caja/ventas y puede tardar decenas de
     // segundos; no bloquear ni competir con los datos del socio al iniciar.
     this.cargar();
+    if(this.moduloActivo==='pagos')this.cargarHistorialComprasYPedidos();
     // Solo consultar solicitudes si esta pantalla las usa.
     if (this.moduloActivo==='inicio' || this.moduloActivo==='rutinas') this.cargarSolicitudRutina();
 
@@ -2824,7 +3059,8 @@ export class UsuarioComponent implements OnInit, OnDestroy {
       const valor=parametros.get('modulo');
       if(valor===null && !this.moduloRutaObservado) return;
       this.moduloRutaObservado=true;
-      const destino=['casa','club','asistencias'].includes(String(valor||'')) ? 'rutinas' : safeModule(valor||'inicio');
+      const destino=['casa','club','asistencias'].includes(String(valor||'')) ? 'rutinas'
+        : safeModule(valor||'inicio');
       if(destino!==this.moduloActivo) this.abrirModulo(destino,true);
     });
 
@@ -2839,13 +3075,25 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     if(this.autoSyncPortal)clearInterval(this.autoSyncPortal);
     if(this.fotoPerfilObjectUrl)URL.revokeObjectURL(this.fotoPerfilObjectUrl);
     window.removeEventListener('focus',this.onWindowFocus);
+    window.removeEventListener('storage',this.alActualizarProductosDeOtraPestana);
     document.removeEventListener('visibilitychange',this.onVisibilityChange);
   }
+
+  /** Cuando otro administrador guarda un producto en otra pestaña del mismo
+   *  navegador, consultar los datos de la tienda de nuevo desde Laravel/MySQL.
+   *  No trasladar datos de catálogo mediante localStorage. */
+  private readonly alActualizarProductosDeOtraPestana = (evento:StorageEvent):void => {
+    if(evento.key!=='mallqui_gym_productos_version' || this.moduloActivo!=='productos')return;
+    if(this.cargando || this.actualizandoModulo || this.consultaPortalEnCurso ||
+       this.pedidoProcesando || this.carritoProcesando)return;
+    this.sincronizarDatosCliente(false);
+  };
 
   iniciarSincronizacionAutomatica():void{
     if(this.autoSyncPortal)clearInterval(this.autoSyncPortal);
     this.autoSyncPortal=setInterval(()=>this.sincronizarPortalAutomatico(),this.autoSyncCadaMs);
     window.addEventListener('focus',this.onWindowFocus);
+    window.addEventListener('storage',this.alActualizarProductosDeOtraPestana);
     document.addEventListener('visibilitychange',this.onVisibilityChange);
   }
 
@@ -2881,7 +3129,8 @@ export class UsuarioComponent implements OnInit, OnDestroy {
         if(disponible('Productos')) this.productosDisponibles=this.normalizarProductosPortal(r.productos);
         if(disponible('Planes') && disponible('Pagos')) this.preseleccionarPlanActual();
         this.cargarContadorAvisos();
-        if(this.moduloActivo==='casa' && !this.sesionCasaActiva && !this.sesionCasaTerminada){
+        if((this.moduloActivo==='rutinas' && !this.rutinaVistaGuardandoId && !this.rutinaVistaFinalizando) ||
+           (this.moduloActivo==='casa' && !this.sesionCasaActiva && !this.sesionCasaTerminada)){
           this.cargarEntrenamientoCasa();
         }
       },
@@ -2977,8 +3226,13 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     if(plan){
       this.pagoForm={...this.pagoForm,id_membresia:Number(plan.id_membresia)};
       this.moduloActivo='pagos';
+      this.pestanaMembresia='pagos';
+      this.mostrarFormularioPago=true;
       try{localStorage.setItem('mallqui_modulo_cliente','pagos');}catch{}
       this.planSolicitadoRuta='';
+      // El socio acaba de elegir este plan desde Inicio y de iniciar sesión:
+      // ir al mismo checkout oficial que se usa en compras de productos.
+      setTimeout(()=>this.comprarMembresia(),0);
     }
   }
 
@@ -3014,6 +3268,14 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     }
   }
 
+  /** Acceso directo desde Inicio: abre la consulta de membresía ya preparada. */
+  consultaInicialSocio: 'membresia' | '' = '';
+
+  abrirConsultaMembresiaDesdeInicio():void {
+    this.consultaInicialSocio='membresia';
+    this.abrirModulo('soporte');
+  }
+
   abrirModulo(m:string,desdeUrl=false){
     this.mobileMenuAbierto=false;
     m=['casa','club','asistencias'].includes(m) ? 'rutinas' : safeModule(m);
@@ -3022,12 +3284,13 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     if(m==='reservas' && this.moduloActivo!=='reservas'){
       this.filtroReservasPortal='proximas';
     }
-    // La búsqueda avanzada no debe ocultar el catálogo al regresar a Clases.
-    // Los filtros se conservan mientras el socio sigue en esta pantalla.
-    if(m==='clases' && this.moduloActivo!=='clases'){
-      this.limpiarFiltrosClasesPortal();
-    }
+    if(m==='clases' && this.moduloActivo!=='clases') this.limpiarFiltrosClasesPortal();
     this.moduloActivo=m;
+    if(m!=='soporte')this.consultaInicialSocio='';
+    if(m==='pagos'){
+      this.pestanaMembresia='pagos';
+      this.cargarHistorialComprasYPedidos();
+    }
     try{localStorage.setItem('mallqui_modulo_cliente',m);}catch{}
     if(!desdeUrl){
       // Guardar el módulo en la URL. F5, Atrás y Adelante abren la pantalla
@@ -3055,7 +3318,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     // solicitar la sección nueva. No esperar 30-45 segundos tras un clic.
     if (this.cargando && !this.portalCargado && this.portalCarga) {
       this.cargar();
-    } else if (['casa','rutinas','clases','reservas','asistencias','pagos','perfil','productos','pedidos','progreso','calendario'].includes(m)) {
+    } else if (['casa','rutinas','clases','reservas','asistencias','pagos','perfil','productos','progreso','calendario'].includes(m)) {
       this.sincronizarDatosCliente(false);
     }
 
@@ -3424,6 +3687,9 @@ export class UsuarioComponent implements OnInit, OnDestroy {
         if(disponible('Compras')) this.compras=sortNewest(uniqueById(safeArray(r.compras),['id_venta']),'fecha_venta');
         if(disponible('Productos')) this.productosDisponibles=this.normalizarProductosPortal(r.productos);
         this.preseleccionarPlanActual();
+        if(this.moduloActivo==='rutinas' && !this.rutinaVistaGuardandoId && !this.rutinaVistaFinalizando){
+          this.cargarEntrenamientoCasa();
+        }
         if(mostrarAviso && !this.modulosConError.length)this.ok('Información actualizada');
         else if(mostrarAviso)this.ok('Se actualizaron los módulos disponibles. Revisa los pendientes.');
         this.finalizarSincronizacionCliente();
@@ -3451,8 +3717,8 @@ export class UsuarioComponent implements OnInit, OnDestroy {
 
   actualizarSeccion(modulo:'rutinas'|'clases'):void{
     if(this.actualizandoModulo)return;
+    this.abrirModulo(modulo);
     this.sincronizarDatosCliente(true);
-    this.moduloActivo=modulo;
   }
 
   /* Mantiene el menú principal sincronizado con la acción que está viendo el usuario.
@@ -3461,7 +3727,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     const m=this.moduloActivo;
     if(m==='casa')return 'entrenar';
     if(m==='rutinas')return 'rutinas';
-    if(m==='clases' || m==='reservas' || m==='calendario')return 'clases';
+    if(m==='calendario')return 'calendario';
     if(m==='progreso' || m==='asistencias')return 'progreso';
     return 'inicio';
   }
@@ -3472,10 +3738,10 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   }
   get tituloModuloActual():string{
     const titulos:Record<string,string>={
-      casa:'Mis rutinas',rutinas:'Mis rutinas',clases:'Clases del gimnasio',productos:'Productos del gimnasio',bienestar:'Consejos para entrenar',
+      pedidos:'Mis pedidos',casa:'Mis rutinas',rutinas:'Mi rutina',clases:'Clases del gimnasio',productos:'Productos del gimnasio',bienestar:'Consejos para entrenar',
       reservas:'Mis reservas',asistencias:'Mis asistencias',progreso:'Mi progreso',
       calendario:'Mi calendario',club:'Acceso al gimnasio',avisos:'Avisos',pagos:'Membresía y pagos',
-      soporte:'Ayuda y soporte',perfil:'Mi perfil',pedidos:'Mis pedidos'
+      soporte:'Ayuda y soporte',perfil:'Mi perfil'
     };
     return titulos[this.moduloActivo] || 'Mi espacio';
   }
@@ -3490,10 +3756,9 @@ export class UsuarioComponent implements OnInit, OnDestroy {
       calendario:'Ten tus próximas actividades y fechas importantes en un solo lugar.',
       club:'Consulta las rutinas publicadas por tu entrenador.',
       avisos:'Mensajes importantes del gimnasio y recordatorios.',
-      pagos:'Revisa tu membresía, compras realizadas y comprobantes registrados.',
+      pagos:'Revisa tu membresía, compras realizadas y boletas generadas.',
       soporte:'Escríbenos cuando necesites ayuda y revisa nuestras respuestas.',
-      perfil:'Actualiza tus datos y protege tu cuenta.',
-      pedidos:'Consulta los pedidos enviados a recepción y las compras efectivamente registradas.'
+      perfil:'Actualiza tus datos y protege tu cuenta.'
     };
     return textos[this.moduloActivo] || '';
   }
@@ -3577,7 +3842,8 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     const id=Number(plan?.id_membresia||0);
     if(!id)return;
     this.pagoForm={...this.pagoForm,id_membresia:id};
-    this.pestanaMembresia='planes';
+    this.pestanaMembresia='pagos';
+    this.mostrarFormularioPago=true;
     this.error='';
     // Al elegir el plan, llevar al formulario REAL de pago para que el socio
     // no tenga que buscar el siguiente paso en una pantalla muy larga.
@@ -3630,7 +3896,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     if(!this.perfilCompleto)return 'perfil';
     if(!this.membresiaActual)return 'pagos';
     if(!this.tieneRutinaAsignadaGym)return this.solicitudRutinaPendiente ? 'soporte' : 'rutinas';
-    if(!this.reservasActivas.length)return 'clases';
+    if(!this.reservasActivas.length)return 'progreso';
     return 'progreso';
   }
   get siguientePasoTitulo():string{
@@ -3639,7 +3905,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     if(m==='pagos')return 'Activa tu mensualidad';
     if(m==='rutinas')return 'Solicita tu rutina al entrenador';
     if(m==='soporte')return 'Tu solicitud está en revisión';
-    if(m==='clases')return 'Reserva tu próxima clase';
+    if(m==='progreso')return 'Consulta tu progreso';
     return 'Revisa tu progreso';
   }
   get siguientePasoDescripcion():string{
@@ -3648,7 +3914,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     if(m==='pagos')return 'Elige una mensualidad o promoción y registra tu pago para comenzar a usar el gimnasio.';
     if(m==='rutinas')return 'En Mis rutinas solicita indicaciones; el entrenador preparará y publicará los ejercicios.';
     if(m==='soporte')return 'Ya enviaste tu solicitud. Revisa la respuesta del gimnasio en Ayuda y soporte.';
-    if(m==='clases')return 'Explora horarios disponibles y reserva una clase que te convenga.';
+    if(m==='progreso')return 'Revisa tus avances y actividad registrados.';
     return 'Mira tus sesiones, asistencias, calendario y actividad reciente.';
   }
   get siguientePasoBoton():string{
@@ -3657,7 +3923,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     if(m==='pagos')return 'Ver membresías';
     if(m==='rutinas')return 'Solicitar mi rutina';
     if(m==='soporte')return 'Revisar mi solicitud';
-    if(m==='clases')return 'Explorar clases';
+    if(m==='progreso')return 'Ver mi progreso';
     return 'Ver progreso';
   }
   get siguientePasoIcono():string{
@@ -3666,10 +3932,14 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     if(m==='pagos')return '✦';
     if(m==='rutinas')return '🏋';
     if(m==='soporte')return '✉';
-    if(m==='clases')return '▣';
+    if(m==='progreso')return '▣';
     return '◎';
   }
   irSiguientePaso(){this.abrirModulo(this.siguientePasoModulo);}
+
+  irMasInformacionInicio():void{
+    document.getElementById('mg-informacion-inicio')?.scrollIntoView({behavior:'smooth',block:'start'});
+  }
 
   /** El socio ve únicamente planes publicados o finalizados, nunca borradores internos. */
   get rutinasVisiblesCliente(): any[] {
@@ -3691,6 +3961,150 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     return this.rutinasFinalizadasCliente.reduce((total:number,r:any)=>
       total+(Array.isArray(r?.detalles)?r.detalles.length:0),0);
   }
+  get diaEntrenamientoActual():string{
+    return new Date().toLocaleDateString('es-PE',{weekday:'long'}).replace(/^./,c=>c.toUpperCase());
+  }
+  get minutosEstimadosRutina():number{
+    const detalles=Array.isArray(this.rutinaActual?.detalles) ? this.rutinaActual.detalles : [];
+    if(!detalles.length)return 0;
+    const total=detalles.reduce((n:number,e:any)=>{
+      const series=Math.min(30,Math.max(1,Number(e?.series||1)));
+      const reps=Math.min(500,Math.max(1,Number(e?.repeticiones||8)));
+      const descanso=Math.min(900,Math.max(0,Number(e?.descanso_segundos||0)));
+      return n+series*(reps*3+descanso);
+    },0);
+    return Math.max(5,Math.round(total/60));
+  }
+  ejercicioCompletadoVista(e:any):boolean{
+    return Boolean(this.rutinaVistaCompletados[Number(e?.id_detalle_rutina||0)]);
+  }
+  get ejerciciosCompletadosVista():number{
+    return (this.rutinaActual?.detalles||[]).filter((e:any)=>this.ejercicioCompletadoVista(e)).length;
+  }
+  get porcentajeCompletadoVista():number{
+    const total=this.ejerciciosDisponiblesCliente;
+    return total ? Math.round(100*this.ejerciciosCompletadosVista/total) : 0;
+  }
+  /** Respeta ejercicios terminados en MySQL y deja disponibles los agregados por el entrenador. */
+  sincronizarRutinaVistaConServidor(activa:any,historial:any[]):void{
+    const idRutina=Number(this.rutinaActual?.id_rutina||0);
+    const hoy=localDateIso();
+    const esDeRutina=(s:any)=>idRutina>0 && Number(s?.id_rutina||0)===idRutina;
+    const sesionActiva=activa && esDeRutina(activa) ? activa : null;
+    const finalizadas=(Array.isArray(historial)?historial:[]).filter((s:any)=>
+      esDeRutina(s) && ['Completada','Parcial'].includes(String(s?.estado||'')));
+    const terminadaHoy=!sesionActiva ? finalizadas.find((s:any)=>
+      String(s?.fecha||'').slice(0,10)===hoy) : null;
+    this.rutinaVistaSesionId=sesionActiva ? Number(sesionActiva.id_sesion_casa||0) : 0;
+    this.rutinaVistaCompletadosGuardados={};
+    for(const sesion of finalizadas){
+      for(const e of (sesion?.detalles||[])){
+        const id=Number(e?.id_detalle_rutina||0);
+        if(id>0 && e?.completado)this.rutinaVistaCompletadosGuardados[id]=true;
+      }
+    }
+    this.rutinaVistaCompletados={...this.rutinaVistaCompletadosGuardados};
+    for(const e of (sesionActiva?.detalles||[])){
+      const id=Number(e?.id_detalle_rutina||0);
+      if(id>0 && !this.rutinaVistaCompletadosGuardados[id]){
+        this.rutinaVistaCompletados[id]=Boolean(e?.completado);
+      }
+    }
+    const total=this.ejerciciosDisponiblesCliente;
+    this.rutinaVistaCerradaHoy=Boolean(terminadaHoy && total>0 && this.ejerciciosCompletadosVista===total);
+    this.rutinaVistaInicioMs=sesionActiva?.fecha ? (Date.parse(sesionActiva.fecha)||Date.now()):Date.now();
+    this.rutinaVistaError='';
+  }
+  actualizarRutinaVista():void{
+    this.sincronizarDatosCliente(false);
+    this.cargarEntrenamientoCasa();
+  }
+  alternarEjercicioVista(e:any):void{
+    const idEjercicio=Number(e?.id_detalle_rutina||0);
+    const idRutina=Number(this.rutinaActual?.id_rutina||0);
+    if(!idEjercicio||!idRutina||this.rutinaVistaCompletadosGuardados[idEjercicio]||this.rutinaVistaGuardandoId||this.rutinaVistaFinalizando||this.rutinaVistaCerradaHoy)return;
+    if(!this.membresiaActual){this.rutinaVistaError='Se requiere una membresía activa para registrar ejercicios.';return;}
+    const nuevoEstado=!this.ejercicioCompletadoVista(e);
+    this.rutinaVistaGuardandoId=idEjercicio;
+    this.rutinaVistaError='';
+    const guardar=(idSesion:number)=>{
+      this.api.actualizarSesionCasaCliente(idSesion,{
+        id_detalle_rutina:idEjercicio,
+        completado:nuevoEstado,
+        series_realizadas:nuevoEstado?Math.max(0,Number(e?.series||0)):0,
+        repeticiones_realizadas:nuevoEstado?Math.max(0,Number(e?.repeticiones||0)):0
+      }).subscribe({
+        next:r=>{
+          this.rutinaVistaSesionId=idSesion;
+          this.rutinaVistaCompletados={
+            ...this.rutinaVistaCompletados,
+            [idEjercicio]:nuevoEstado
+          };
+          this.rutinaVistaGuardandoId=0;
+          this.rutinaVistaError='';
+          if(r?.sesion?.fecha && !this.rutinaVistaInicioMs)this.rutinaVistaInicioMs=Date.parse(r.sesion.fecha)||Date.now();
+        },
+        error:err=>{
+          this.rutinaVistaGuardandoId=0;
+          this.rutinaVistaError='No se pudo guardar el ejercicio: '+this.errorApi(err);
+        }
+      });
+    };
+    if(this.rutinaVistaSesionId){guardar(this.rutinaVistaSesionId);return;}
+    this.api.iniciarSesionCasaCliente(idRutina).subscribe({
+      next:r=>{
+        const sesion=r?.sesion||null;
+        const id=Number(sesion?.id_sesion_casa||0);
+        if(!id){this.rutinaVistaGuardandoId=0;this.rutinaVistaError='El sistema no confirmó la sesión de entrenamiento.';return;}
+        this.rutinaVistaSesionId=id;
+        this.rutinaVistaInicioMs=sesion?.fecha?(Date.parse(sesion.fecha)||Date.now()):Date.now();
+        this.rutinaVistaCompletados={...this.rutinaVistaCompletadosGuardados};
+        for(const item of (sesion?.detalles||[])){
+          const itemId=Number(item?.id_detalle_rutina||0);
+          if(itemId>0 && !this.rutinaVistaCompletadosGuardados[itemId]){
+            this.rutinaVistaCompletados[itemId]=Boolean(item?.completado);
+          }
+        }
+        guardar(id);
+      },
+      error:err=>{this.rutinaVistaGuardandoId=0;this.rutinaVistaError='No se pudo iniciar el entrenamiento: '+this.errorApi(err);}
+    });
+  }
+  finalizarRutinaVista():void{
+    if(this.rutinaVistaFinalizando||this.rutinaVistaGuardandoId||!this.rutinaVistaSesionId||this.ejerciciosCompletadosVista===0)return;
+    const rutina=this.rutinaActual;
+    if(!rutina?.id_rutina)return;
+    const ejercicios=(rutina.detalles||[]).map((e:any)=>{
+      const hecho=this.ejercicioCompletadoVista(e);
+      return {
+        id_detalle_rutina:Number(e.id_detalle_rutina),
+        series_realizadas:hecho?Math.max(0,Number(e?.series||0)):0,
+        repeticiones_realizadas:hecho?Math.max(0,Number(e?.repeticiones||0)):0,
+        peso_utilizado:null,
+        completado:hecho
+      };
+    });
+    this.rutinaVistaFinalizando=true;this.rutinaVistaError='';
+    const segundos=Math.min(14400,Math.max(1,Math.floor((Date.now()-(this.rutinaVistaInicioMs||Date.now()))/1000)));
+    this.api.registrarSesionCasaCliente({
+      id_sesion_casa:this.rutinaVistaSesionId,
+      id_rutina:Number(rutina.id_rutina),
+      duracion_segundos:segundos,
+      ejercicios
+    }).subscribe({
+      next:r=>{
+        this.rutinaVistaFinalizando=false;
+        this.rutinaVistaSesionId=0;
+        this.rutinaVistaCerradaHoy=true;
+        if(this.sesionCasaActiva)this.limpiarSesionCasaLocal();
+        this.sesionCasaTerminada=true;
+        this.ok(r?.mensaje||'Entrenamiento guardado correctamente.');
+        this.cargarEntrenamientoCasa();
+      },
+      error:err=>{this.rutinaVistaFinalizando=false;this.rutinaVistaError='No se pudo finalizar el entrenamiento: '+this.errorApi(err);}
+    });
+  }
+
   get ejerciciosDisponiblesCliente():number{
     return Array.isArray(this.rutinaActual?.detalles)?this.rutinaActual.detalles.length:0;
   }
@@ -3835,7 +4249,8 @@ export class UsuarioComponent implements OnInit, OnDestroy {
       (!this.soloProductosConStock || (Number(p.stock)>0 && Number(p.precio_venta)>0)) &&
       (!q || this.normalizarTextoGym(p?.nombre_producto).includes(q) ||
       this.normalizarTextoGym(p?.descripcion).includes(q) ||
-      this.normalizarTextoGym(this.nombreCategoriaProductoInicio(p)).includes(q)))
+      this.normalizarTextoGym(this.nombreCategoriaProductoInicio(p)).includes(q) ||
+      this.normalizarTextoGym(this.paraQueSirveProducto(p)).includes(q)))
       .sort((a:any,b:any)=>{
         if(this.ordenarProductosCliente==='precio-asc')return Number(a.precio_venta)-Number(b.precio_venta);
         if(this.ordenarProductosCliente==='precio-desc')return Number(b.precio_venta)-Number(a.precio_venta);
@@ -3854,6 +4269,74 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   get cantidadMaximaPedido():number {
     return Math.max(0,Math.min(10,Math.floor(Number(this.pedidoProducto?.stock||0))));
   }
+  compraDirectaProcesandoId=0;
+  errorPagoEnLinea='';
+  errorPagoProductoId=0;
+  enlacePagoSeguroProducto='';
+  enlacePagoSeguroProductoId=0;
+  enlacePagoSeguroCantidad=0;
+  enlacePagoSeguroCarrito='';
+  cantidadCompraDirecta=1;
+
+  NumberProductoId(p:any):number { return Number(p?.id_producto||0); }
+
+  /** Un solo paso: comprobar disponibilidad y abrir el checkout oficial. */
+  pagarProductoDirecto(producto:any,cantidad:number=1):void{
+    const id=Number(producto?.id_producto||0);
+    const maximo=Math.min(10,Math.floor(Number(producto?.stock||0)));
+    if(this.compraDirectaProcesandoId || this.pedidoProcesando)return;
+    this.errorPagoProductoId=id;
+    if(!Number.isInteger(id)||id<=0||!Number.isInteger(cantidad)||cantidad<1||cantidad>maximo||
+       !Number.isFinite(Number(producto?.precio_venta))||Number(producto?.precio_venta)<=0){
+      this.errorPagoEnLinea='El producto o la cantidad seleccionada no está disponible.';
+      this.pedidoError=this.errorPagoEnLinea;
+      return;
+    }
+    // Reutilizar el checkout generado para el mismo producto/cantidad,
+    // evitando crear pedidos duplicados cuando el navegador no redirige.
+    if(this.enlacePagoSeguroProducto &&
+       this.enlacePagoSeguroProductoId===id &&
+       this.enlacePagoSeguroCantidad===cantidad){
+      try{window.location.assign(this.enlacePagoSeguroProducto);}catch{}
+      return;
+    }
+    this.enlacePagoSeguroProducto='';
+    this.enlacePagoSeguroProductoId=0;
+    this.enlacePagoSeguroCantidad=0;
+    this.errorPagoEnLinea='';
+    this.pedidoError='';
+    this.cantidadCompraDirecta=cantidad;
+    this.compraDirectaProcesandoId=id;
+    this.pedidoProcesando=true;
+    const falla=(mensaje:string)=>{
+      this.compraDirectaProcesandoId=0;
+      this.pedidoProcesando=false;
+      this.errorPagoEnLinea=mensaje;
+      this.pedidoError=mensaje;
+    };
+    // Evitar pedidos pendientes si todavía no existen credenciales reales.
+    this.api.disponibilidadPagoOnlineProducto().subscribe({
+      next:(estado)=>{
+        if(!estado?.habilitado){
+          falla('Pago en línea aún no disponible: falta completar la conexión de Mercado Pago del gimnasio. No se realizó ningún cobro.');
+          return;
+        }
+        this.api.solicitarProductoCliente(id,cantidad,'MercadoPago').subscribe({
+          next:(pedido:any)=>{
+            const idPedido=Number(pedido?.id_pedido||0);
+            if(!Number.isInteger(idPedido)||idPedido<=0){
+              falla('No se registró el pedido correctamente. No se realizó ningún cobro.');
+              return;
+            }
+            this.iniciarPagoOnlineProducto(idPedido,false);
+          },
+          error:(e:any)=>falla(this.errorApi(e))
+        });
+      },
+      error:()=>falla('No pudimos conectar con el pago seguro. Comprueba la conexión y vuelve a intentarlo; no se realizó ningún cobro.')
+    });
+  }
+
   abrirPedidoProducto(p:any):void {
     if(this.pedidoProcesando)return;
     if(!Number(p?.id_producto)||Number(p?.stock)<=0||Number(p?.precio_venta)<=0){
@@ -3861,6 +4344,9 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     }
     this.pedidoProducto={...p};
     this.pedidoCantidad=1;
+    this.pasoCompraProducto='detalle';
+    this.metodoPagoProducto='Efectivo';
+    this.referenciaPagoProducto='';
     this.pedidoConfirmado=null;
     this.pedidoError='';
   }
@@ -3870,6 +4356,9 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     this.pedidoConfirmado=null;
     this.pedidoError='';
     this.pedidoCantidad=1;
+    this.pasoCompraProducto='detalle';
+    this.metodoPagoProducto='Efectivo';
+    this.referenciaPagoProducto='';
   }
   get carritoCantidadTotal():number{
     return this.carritoProductos.reduce((sum,item)=>sum+item.cantidad,0);
@@ -3880,6 +4369,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   agregarAlCarrito():void{
     const p=this.pedidoProducto;
     if(!p || this.pedidoProcesando)return;
+    this.enlacePagoSeguroCarrito='';
     const cantidad=Number(this.pedidoCantidad);
     const id=Number(p.id_producto);
     if(!Number.isInteger(cantidad)||cantidad<1||cantidad>10||cantidad>Number(p.stock)){
@@ -3906,10 +4396,12 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   }
   quitarDelCarrito(id:number):void{
     if(this.carritoProcesando)return;
+    this.enlacePagoSeguroCarrito='';
     this.carritoProductos=this.carritoProductos.filter(x=>x.id_producto!==id);
   }
   ajustarCantidadCarrito(item:any,delta:number):void{
     if(this.carritoProcesando)return;
+    this.enlacePagoSeguroCarrito='';
     const nueva=Number(item?.cantidad)+delta;
     if(nueva>=1 && nueva<=10 && nueva<=Number(item?.stock))item.cantidad=nueva;
   }
@@ -3917,6 +4409,9 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     this.carritoAbierto=true;
     this.carritoError='';
     this.carritoConfirmado=null;
+    this.pasoCarritoProducto='resumen';
+    this.metodoPagoCarrito='Efectivo';
+    this.referenciaPagoCarrito='';
     setTimeout(()=>{
       if(this.carritoAbierto)document.querySelector<HTMLElement>('.mg-cart-dialog')?.focus();
     },0);
@@ -3926,18 +4421,123 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     this.carritoAbierto=false;
     this.carritoError='';
     this.carritoConfirmado=null;
+    this.pasoCarritoProducto='resumen';
+    this.metodoPagoCarrito='Efectivo';
+    this.referenciaPagoCarrito='';
   }
+  avanzarPagoProducto():void {
+    if(!this.pedidoProducto||this.pedidoProcesando)return;
+    this.pagarProductoDirecto(this.pedidoProducto,Number(this.pedidoCantidad));
+  }
+
+  volverDetalleProducto():void {
+    if(this.pedidoProcesando)return;
+    this.pedidoError='';
+    this.pasoCompraProducto='detalle';
+  }
+
+  avanzarPagoCarrito():void {
+    if(this.carritoProcesando || !this.carritoProductos.length)return;
+    if(this.enlacePagoSeguroCarrito){
+      try{window.location.assign(this.enlacePagoSeguroCarrito);}catch{}
+      return;
+    }
+    this.carritoError='';
+    this.carritoProcesando=true;
+    this.api.disponibilidadPagoOnlineProducto().subscribe({
+      next:(estado)=>{
+        this.carritoProcesando=false;
+        if(!estado?.habilitado){
+          this.carritoError=String(estado?.mensaje||'El pago en línea todavía no está disponible.');
+          return;
+        }
+        this.metodoPagoCarrito='MercadoPago';
+        this.enviarCarritoProductos();
+      },
+      error:(e:any)=>{
+        this.carritoProcesando=false;
+        this.carritoError=String(e?.error?.mensaje||
+          'No se pudo abrir el checkout seguro. No se realizó ningún cobro.');
+      }
+    });
+  }
+
+  volverResumenCarrito():void {
+    if(this.carritoProcesando)return;
+    this.carritoError='';
+    this.pasoCarritoProducto='resumen';
+  }
+
+  iniciarPagoOnlineProducto(idPedido:number,esCarrito:boolean):void{
+    this.api.iniciarCheckoutMercadoPagoProducto(idPedido).subscribe({
+      next:r=>{
+        const url=String(r?.url_pago||'');
+        let destino:URL|null=null;
+        try{destino=new URL(url);}catch{}
+        const host=destino?.hostname.toLowerCase()||'';
+        if(destino?.protocol==='https:' &&
+          (host==='mercadopago.com' || host==='mercadopago.com.pe' ||
+           host.endsWith('.mercadopago.com') || host.endsWith('.mercadopago.com.pe'))){
+          // La API ya entregó un checkout válido. No dejar el botón bloqueado:
+          // si el navegador no redirige, mantener un enlace HTML accesible.
+          this.compraDirectaProcesandoId=0;
+          this.pedidoProcesando=false;
+          this.carritoProcesando=false;
+          if(esCarrito){
+            this.enlacePagoSeguroCarrito=destino.href;
+          }else{
+            this.enlacePagoSeguroProducto=destino.href;
+            this.enlacePagoSeguroProductoId=this.errorPagoProductoId ||
+              Number(this.pedidoProducto?.id_producto||0);
+            this.enlacePagoSeguroCantidad=this.cantidadCompraDirecta;
+            this.errorPagoEnLinea='';
+            this.pedidoError='';
+          }
+          try{
+            window.location.assign(destino.href);
+          }catch{
+            // El enlace oficial queda visible junto al producto o carrito.
+          }
+          return;
+        }
+        this.falloPagoOnlineProducto(idPedido,esCarrito,'El proveedor no entregó un enlace seguro.');
+      },
+      error:e=>this.falloPagoOnlineProducto(idPedido,esCarrito,
+        String(e?.error?.mensaje||'El gimnasio aún no ha activado el pago en línea.'))
+    });
+  }
+
+  falloPagoOnlineProducto(idPedido:number,esCarrito:boolean,mensaje:string):void{
+    this.compraDirectaProcesandoId=0;
+    this.pedidoProcesando=false;
+    const aviso='No se abrió Mercado Pago. '+mensaje+' El pedido #'+idPedido+' queda pendiente y no se realizó ningún cobro.';
+    if(esCarrito){
+      this.carritoProcesando=false;
+      this.carritoError=aviso;
+    }else{
+      this.errorPagoEnLinea=aviso;
+      this.pedidoError=aviso;
+    }
+    // Conservar el producto y la posición de desplazamiento: la persona puede
+    // ver el fallo y reintentar sin perder lo que había seleccionado.
+  }
+
   enviarCarritoProductos():void{
     if(this.carritoProcesando || !this.carritoProductos.length)return;
     const items=this.carritoProductos.map(x=>({id_producto:x.id_producto,cantidad:x.cantidad}));
     this.carritoProcesando=true;
     this.carritoError='';
-    this.api.solicitarCarritoCliente(items).subscribe({
+    this.api.solicitarCarritoCliente(items,this.metodoPagoCarrito,this.referenciaPagoCarrito.trim() || undefined).subscribe({
       next:pedido=>{
+        const id=Number(pedido?.id_pedido||0);
+        if(this.metodoPagoCarrito==='MercadoPago' && id){
+          this.iniciarPagoOnlineProducto(id,true); return;
+        }
         this.carritoProcesando=false;
-        this.carritoConfirmado=pedido;
         this.carritoProductos=[];
-        this.sincronizarDatosCliente(false);
+        this.cerrarCarritoProductos();
+        this.abrirModulo('pagos');
+        this.ok('Pedido guardado en Mis pagos. Recepción confirmará el cobro y la entrega.');
       },
       error:e=>{
         this.carritoProcesando=false;
@@ -3947,24 +4547,40 @@ export class UsuarioComponent implements OnInit, OnDestroy {
   }
 
   enviarPedidoProducto():void {
-    if(this.pedidoProcesando||!this.pedidoProducto)return;
+    if(this.pedidoProcesando||!this.pedidoProducto||this.pasoCompraProducto!=='pago')return;
     const cantidad=Number(this.pedidoCantidad);
     if(!Number.isInteger(cantidad)||cantidad<1||cantidad>this.cantidadMaximaPedido){
       this.pedidoError='Elige entre 1 y '+this.cantidadMaximaPedido+' unidades disponibles.';return;
     }
     this.pedidoProcesando=true;
     this.pedidoError='';
-    this.api.solicitarProductoCliente(Number(this.pedidoProducto.id_producto),cantidad).subscribe({
+    this.api.solicitarProductoCliente(Number(this.pedidoProducto.id_producto),cantidad,this.metodoPagoProducto,this.referenciaPagoProducto.trim() || undefined).subscribe({
       next:(pedido:any)=>{
+        const id=Number(pedido?.id_pedido||0);
+        if(this.metodoPagoProducto==='MercadoPago' && id){
+          this.iniciarPagoOnlineProducto(id,false); return;
+        }
         this.pedidoProcesando=false;
-        this.pedidoConfirmado=pedido;
-        this.sincronizarDatosCliente(false);
+        this.cerrarPedidoProducto();
+        this.abrirModulo('pagos');
+        this.ok('Pedido guardado en Mis pagos. Recepción confirmará el cobro y la entrega.');
       },
       error:(e:any)=>{
         this.pedidoProcesando=false;
         this.pedidoError=this.errorApi(e);
       }
     });
+  }
+
+  // Las referencias añadidas son productos de marcas reales, pero no se
+  // consideran disponibles en Mallqui Gym hasta confirmar precio y stock.
+  esProductoReferenciaReal(p:any):boolean {
+    return /^MG-RV-[0-9]{2}$/.test(String(p?.codigo_producto || p?.codigo || '').trim());
+  }
+
+  esProductoPorConfirmar(p:any):boolean {
+    return this.esProductoReferenciaReal(p)
+      && !(Number(p?.precio_venta)>0 && Number(p?.stock)>0);
   }
 
   nombreCategoriaProductoInicio(p:any): string {
@@ -3979,6 +4595,9 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     return uniqueById(safeArray(items),['id_producto'])
       // Un producto agotado sigue mostrando su foto y ficha: solo se desactiva su disponibilidad.
       .filter((p:any)=>!p?.estado || String(p.estado).trim().toLowerCase()==='activo')
+      // Los registros de prueba no representan un artículo comercial identificado.
+      // No publicarlos con una foto o precio como si fueran productos reales.
+      .filter((p:any)=>!/^producto\s+prueba(?:\s+\d+)?$/i.test(String(p?.nombre_producto||p?.nombre||'').trim()))
       .map((p:any)=>({...p,foto:this.fotoProductoSegura(p?.foto)}));
   }
 
@@ -3991,6 +4610,401 @@ export class UsuarioComponent implements OnInit, OnDestroy {
       return '/'+src;
     if(/^https?:\/\//i.test(src) || src.startsWith('/'))return src;
     return null;
+  }
+
+  // Los diez productos identificados por sus fotos originales (34 fotografías en
+  // la galería original) tienen una imagen de estudio ilustrativa en el catálogo.
+  // Los otros productos conservan su foto real; jamás se modifican los datos MySQL.
+  indiceImagenProductoIA(p:any):number{
+    // Reconocer nombres de la galería original aunque la API use el esquema
+    // original (nombre/codigo), el moderno o varíen acentos y espacios.
+    const nombre=String(p?.nombre_producto || p?.nombre || '')
+      .normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+      .trim().toLocaleLowerCase('es').replace(/\s+/g,' ');
+    const indicePorNombre:Record<string,number>={
+      'level pro creatine monohydrate 250 g':0,
+      'shaker un 20 anos - blanco':1,
+      'universe nutrition bcaa 6000 - fruit punch':2,
+      'hd blueberry 135 ml - bebida energetica':3,
+      'universe nutrition bigm vainilla 2 kg':4,
+      'universe nutrition collagen pro - fruit punch':5,
+      'universe nutrition noxrage - fruit punch':6,
+      'an pro mass xl - sobre 60 g':7,
+      'correas para pesas an usa - azul':8,
+      'universe nutrition noxrage - citrus punch':9
+    };
+    if(Object.prototype.hasOwnProperty.call(indicePorNombre,nombre)){
+      return indicePorNombre[nombre];
+    }
+    if(nombre)return -1;
+    const codigo=String(p?.codigo_producto || p?.codigo || '')
+      .trim().toUpperCase();
+    const indicePorCodigo:Record<string,number>={
+      'PROD-001':0,'PROD-002':1,'PROD-003':2,'PROD-004':3,
+      'PROD-005':4,'PROD-006':5,'PROD-007':6,'PROD-008':7,
+      'PROD-009':8,'PROD-0010':9,'PROD-010':9
+    };
+    return indicePorCodigo[codigo]??-1;
+  }
+
+
+  // Presentación de las fotografías auténticas sobre un fondo de estudio.
+  // Se suprime únicamente el fondo de la foto. Nunca se genera ni reemplaza
+  // el envase original, y los blancos de sus etiquetas se mantienen intactos.
+  private readonly fotosMarcaSinFondo = new Map<string,string>();
+
+  prepararFondoFotoMarca(event:Event,p:any):void {
+    // Conservar las fotos de estudio existentes; aplicar el mismo acabado a
+    // todas las fotografías reales del catálogo y las nuevas del inventario.
+    if(this.imagenProductoIA(p))return;
+    const img=event.target as HTMLImageElement|null;
+    if(!img || !img.naturalWidth || !img.naturalHeight)return;
+    const origen=img.currentSrc || img.src;
+    if(origen.startsWith('data:image/'))return;
+    const guardada=this.fotosMarcaSinFondo.get(origen);
+    if(guardada){
+      img.dataset['mallquiEstudioListo']='1';
+      img.src=guardada;
+      return;
+    }
+    try{
+      const escala=Math.min(1,760/Math.max(img.naturalWidth,img.naturalHeight));
+      const ancho=Math.max(1,Math.round(img.naturalWidth*escala));
+      const alto=Math.max(1,Math.round(img.naturalHeight*escala));
+      if(ancho<50 || alto<50)return;
+      const canvas=document.createElement('canvas');
+      canvas.width=ancho;canvas.height=alto;
+      const ctx=canvas.getContext('2d',{willReadFrequently:true});
+      if(!ctx)return;
+      ctx.drawImage(img,0,0,ancho,alto);
+      const pixeles=ctx.getImageData(0,0,ancho,alto);
+      const d=pixeles.data,total=ancho*alto;
+      const esquina=(x:number,y:number):boolean=>{
+        const i=(y*ancho+x)*4;
+        return d[i+3]===255 && Math.min(d[i],d[i+1],d[i+2])>212;
+      };
+      const margenX=Math.max(2,Math.round(ancho*.025));
+      const margenY=Math.max(2,Math.round(alto*.025));
+      const esquinas=[
+        esquina(margenX,margenY),esquina(ancho-margenX-1,margenY),
+        esquina(margenX,alto-margenY-1),esquina(ancho-margenX-1,alto-margenY-1)
+      ].filter(Boolean).length;
+      // No intervenir las fotografías que ya tienen estudio oscuro/transparencia.
+      if(esquinas<3)return;
+
+      // Fondo claro conectado con los bordes: se excluyen las letras y las
+      // zonas blancas interiores de los envases, que no forman parte del fondo.
+      const visitado=new Uint8Array(total);
+      const cola=new Int32Array(total);
+      let ini=0,fin=0;
+      const fondo=(i:number):boolean=>{
+        const k=i*4,r=d[k],g=d[k+1],b=d[k+2];
+        return d[k+3]>0 && Math.min(r,g,b)>211
+          && Math.max(r,g,b)-Math.min(r,g,b)<47 && r+g+b>653;
+      };
+      const encolar=(i:number):void=>{
+        if(!visitado[i] && fondo(i)){
+          visitado[i]=1;
+          cola[fin++]=i;
+        }
+      };
+      for(let x=0;x<ancho;x++){encolar(x);encolar(total-ancho+x);}
+      for(let y=0;y<alto;y++){encolar(y*ancho);encolar(y*ancho+ancho-1);}
+      while(ini<fin){
+        const i=cola[ini++],x=i%ancho;
+        if(x>0)encolar(i-1);
+        if(x<ancho-1)encolar(i+1);
+        if(i>=ancho)encolar(i-ancho);
+        if(i<total-ancho)encolar(i+ancho);
+      }
+      if(fin<total*.025)return;
+
+      // Algunas bolsas blancas no tienen contorno oscuro cerrado. En esos
+      // casos conservamos el interior completo de su silueta, sin agujeros.
+      const izquierda=new Int32Array(alto),derecha=new Int32Array(alto);
+      izquierda.fill(-1);derecha.fill(-1);
+      const xi=Math.floor(ancho*.08),xf=Math.ceil(ancho*.92);
+      for(let y=0;y<alto;y++){
+        let rr=0,gg=0,bb=0,cuenta=0;
+        const bandas=[
+          [Math.floor(ancho*.025),Math.floor(ancho*.09)],
+          [Math.floor(ancho*.91),Math.floor(ancho*.975)]
+        ];
+        for(const [a,b] of bandas){
+          for(let x=a;x<b;x++){
+            const k=(y*ancho+x)*4;
+            rr+=d[k];gg+=d[k+1];bb+=d[k+2];cuenta++;
+          }
+        }
+        if(!cuenta)continue;
+        const r=rr/cuenta,g=gg/cuenta,b=bb/cuenta;
+        let puntos=0,l=ancho,rgt=-1;
+        for(let x=xi;x<xf;x++){
+          const k=(y*ancho+x)*4;
+          const dif=Math.max(
+            Math.abs(d[k]-r),Math.abs(d[k+1]-g),Math.abs(d[k+2]-b)
+          );
+          if(dif>14){
+            puntos++;
+            if(x<l)l=x;
+            if(x>rgt)rgt=x;
+          }
+        }
+        if(puntos>Math.max(7,ancho*.045) && rgt-l>ancho*.075){
+          izquierda[y]=l;derecha[y]=rgt;
+        }
+      }
+      let interiorQuitado=0,interiorTotal=0,filasValidas=0;
+      for(let y=Math.floor(alto*.2);y<Math.ceil(alto*.8);y++){
+        if(izquierda[y]<0)continue;
+        filasValidas++;
+        const l=izquierda[y],r=derecha[y];
+        for(let x=l;x<=r;x++){
+          interiorTotal++;
+          if(visitado[y*ancho+x])interiorQuitado++;
+        }
+      }
+      const nombreParaRecorte=String(p?.nombre_producto||'').toLowerCase();
+      // Solo las bolsas claras necesitan conservar el blanco del envase.
+      // En guantes y correas el espacio entre piezas debe ser transparente.
+      const esAccesorioAbierto=/guantes|gloves|correas|straps|wristwrap|lifting straps|grips|cinturon|cinturón/i.test(nombreParaRecorte);
+      const protegerEnvaseBlanco=!esAccesorioAbierto
+        && filasValidas>alto*.25
+        && interiorTotal>0 && interiorQuitado/interiorTotal>.17;
+
+      if(protegerEnvaseBlanco){
+        const lOriginal=izquierda.slice(),rOriginal=derecha.slice();
+        for(let y=0;y<alto;y++){
+          const li:number[]=[],rd:number[]=[];
+          for(let j=Math.max(0,y-4);j<=Math.min(alto-1,y+4);j++){
+            if(lOriginal[j]<0)continue;
+            li.push(lOriginal[j]);rd.push(rOriginal[j]);
+          }
+          if(li.length<3){izquierda[y]=-1;derecha[y]=-1;continue;}
+          li.sort((a,b)=>a-b);rd.sort((a,b)=>a-b);
+          izquierda[y]=li[Math.floor(li.length/2)];
+          derecha[y]=rd[Math.floor(rd.length/2)];
+        }
+        const suavidad=Math.max(2,Math.round(ancho*.006));
+        for(let y=0;y<alto;y++){
+          for(let x=0;x<ancho;x++){
+            const k=(y*ancho+x)*4;
+            if(izquierda[y]<0){d[k+3]=0;continue;}
+            const distancia=Math.min(x-izquierda[y],derecha[y]-x);
+            d[k+3]=distancia<=-1 ? 0
+              : distancia<suavidad
+                ? Math.round(255*Math.max(0,(distancia+1)/(suavidad+1)))
+                : 255;
+          }
+        }
+      }else{
+        // Jarras, botes y botellas de borde definido: conservamos su
+        // silueta exacta, sin rellenar los espacios entre objetos.
+        for(let i=0;i<total;i++){
+          if(visitado[i])d[i*4+3]=0;
+        }
+      }
+      // Los espacios grandes blancos de guantes, agarres y correas
+      // deben mostrar el fondo, sin borrar logos blancos pequeños.
+      if(/guantes|gloves|correas|straps|wristwrap/i.test(nombreParaRecorte)){
+        const revisado=new Uint8Array(total);
+        const colaHuecos=new Int32Array(total);
+        for(let i=0;i<total;i++){
+          const k=i*4;
+          if(revisado[i] || d[k+3]<10 || d[k]<226 || d[k+1]<226 || d[k+2]<226)continue;
+          let inicio=0,finHueco=0;
+          revisado[i]=1;colaHuecos[finHueco++]=i;
+          let tocaBorde=false;
+          while(inicio<finHueco){
+            const pos=colaHuecos[inicio++],x=pos%ancho,y=Math.floor(pos/ancho);
+            if(x===0 || x===ancho-1 || y===0 || y===alto-1)tocaBorde=true;
+            const vecinos=[x>0?pos-1:-1,x<ancho-1?pos+1:-1,y>0?pos-ancho:-1,y<alto-1?pos+ancho:-1];
+            for(const v of vecinos){
+              if(v<0 || revisado[v])continue;
+              const kk=v*4;
+              if(d[kk+3]>10 && Math.min(d[kk],d[kk+1],d[kk+2])>225){
+                revisado[v]=1;colaHuecos[finHueco++]=v;
+              }
+            }
+          }
+          if(!tocaBorde && finHueco>total*.009){
+            for(let j=0;j<finHueco;j++)d[colaHuecos[j]*4+3]=0;
+          }
+        }
+      }
+      ctx.putImageData(pixeles,0,0);
+
+      // El mismo fondo de estudio se aplica desde CSS a TODAS las
+      // tarjetas mediante estudio-productos-unificado.svg. Aquí solo se
+      // presenta la fotografía original recortada y su reflejo, sin pintar
+      // otro fondo dentro de la imagen que rompa la uniformidad.
+      let xMin=ancho,yMin=alto,xMax=-1,yMax=-1;
+      for(let y=0;y<alto;y++){
+        for(let x=0;x<ancho;x++){
+          if(d[(y*ancho+x)*4+3]>52){
+            xMin=Math.min(xMin,x);xMax=Math.max(xMax,x);
+            yMin=Math.min(yMin,y);yMax=Math.max(yMax,y);
+          }
+        }
+      }
+      if(xMax<=xMin || yMax<=yMin)return;
+      const fotoW=xMax-xMin+1,fotoH=yMax-yMin+1;
+      const escenario=document.createElement('canvas');
+      escenario.width=560;
+      escenario.height=740;
+      const ec=escenario.getContext('2d');
+      if(!ec)return;
+      const escalaProducto=Math.min(390/fotoW,445/fotoH);
+      const anchoFoto=Math.max(1,Math.round(fotoW*escalaProducto));
+      const altoFoto=Math.max(1,Math.round(fotoH*escalaProducto));
+      const fotoX=Math.round((560-anchoFoto)/2);
+      const fotoY=576-altoFoto;
+      // Sombra neutra y reflejo del producto, sobre fondo transparente.
+      ec.save();
+      ec.translate(280,578);
+      ec.scale(1,.13);
+      const r=Math.max(125,anchoFoto*.52);
+      const sombra=ec.createRadialGradient(0,0,5,0,0,r);
+      sombra.addColorStop(0,'rgba(0,0,0,.57)');
+      sombra.addColorStop(1,'rgba(0,0,0,0)');
+      ec.fillStyle=sombra;
+      ec.beginPath();ec.arc(0,0,r,0,Math.PI*2);ec.fill();
+      ec.restore();
+      ec.save();
+      ec.translate(0,1152);
+      ec.scale(1,-1);
+      ec.globalAlpha=.18;
+      ec.filter='blur(3px)';
+      ec.drawImage(canvas,xMin,yMin,fotoW,fotoH,fotoX,fotoY,anchoFoto,altoFoto);
+      ec.restore();
+      // Desvanecer el reflejo en el suelo sin tocar el envase principal.
+      ec.save();
+      ec.globalCompositeOperation='destination-out';
+      const difuminar=ec.createLinearGradient(0,579,0,740);
+      difuminar.addColorStop(0,'rgba(0,0,0,0)');
+      difuminar.addColorStop(.52,'rgba(0,0,0,.70)');
+      difuminar.addColorStop(1,'rgba(0,0,0,1)');
+      ec.fillStyle=difuminar;
+      ec.fillRect(0,579,560,161);
+      ec.restore();
+      ec.save();
+      ec.shadowColor='rgba(220,225,235,.10)';
+      ec.shadowBlur=8;
+      ec.drawImage(canvas,xMin,yMin,fotoW,fotoH,fotoX,fotoY,anchoFoto,altoFoto);
+      ec.restore();
+      const resultado=escenario.toDataURL('image/webp',.94);
+      this.fotosMarcaSinFondo.set(origen,resultado);
+      img.dataset['mallquiEstudioListo']='1';
+      img.src=resultado;
+    }catch{
+      // Si una foto no permite edición local se mantiene el original, sin
+      // filtros que la oscurezcan ni borren sus etiquetas.
+    }
+  }
+
+  // Vista profesional: fotos originales de marca empaquetadas en la propia web.
+  // Si un archivo local no carga, conservamos la URL auténtica de Wix como respaldo.
+  fotoCompletaProducto(p:any):string{
+    if(this.esProductoReferenciaReal(p)){
+      const codigo=String(p?.codigo_producto || p?.codigo || '').trim();
+      const numero=Number(codigo.slice(-2));
+      const extensiones=['jpg','png','jpg','jpeg','jpg','jpg','jpg','jpg','jpg','jpg',
+        'jpg','jpg','jpg','jpg','jpg','png','jpg','jpg','jpg','jpg','jpg','png',
+        'jpg','jpg','jpg','jpg','png','png','png','jpg'];
+      const extension=extensiones[numero-1];
+      if(extension)return '/assets/mallqui/marcas-reales/'+codigo.toLowerCase()+'.'+extension;
+    }
+    return this.imagenProductoIA(p) || p?.foto || '/assets/mallqui/producto-sin-imagen.svg';
+  }
+
+  private nombreInformativoProducto(p:any):string{
+    return String(p?.nombre_producto || p?.nombre || '')
+      .normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+      .toLocaleLowerCase('es').replace(/\s+/g,' ').trim();
+  }
+
+  esSuplementoProducto(p:any):boolean{
+    const n=this.nombreInformativoProducto(p);
+    return /creatine|bcaa|bigm|collagen|noxrage|pro mass/.test(n);
+  }
+
+  paraQueSirveProducto(p:any):string{
+    const n=this.nombreInformativoProducto(p);
+    const explicaciones:Record<string,string>={
+      'level pro creatine monohydrate 250 g':
+        'Creatina monohidrato: se utiliza para complementar la dieta y apoyar el rendimiento en ejercicios breves e intensos.',
+      'shaker un 20 anos - blanco':
+        'Vaso mezclador reutilizable para preparar y transportar batidos de proteína, creatina u otras bebidas.',
+      'universe nutrition bcaa 6000 - fruit punch':
+        'Suplemento de aminoácidos de cadena ramificada (BCAA) para complementar el aporte de aminoácidos de la alimentación.',
+      'hd blueberry 135 ml - bebida energetica':
+        'Bebida energética sabor arándano. Revisa en su etiqueta la cafeína, los azúcares y las advertencias antes de consumirla.',
+      'universe nutrition bigm vainilla 2 kg':
+        'Ganador de masa con proteínas y carbohidratos, pensado para complementar la ingesta diaria de calorías.',
+      'universe nutrition collagen pro - fruit punch':
+        'Complemento alimenticio que aporta colágeno; consulta la etiqueta para conocer sus ingredientes y porciones.',
+      'universe nutrition noxrage - fruit punch':
+        'Preentreno para usar antes de la actividad física. Revisa sus ingredientes, estimulantes y dosis indicadas.',
+      'an pro mass xl - sobre 60 g':
+        'Suplemento en sobre para preparar una bebida nutricional y complementar la alimentación, según su etiquetado.',
+      'correas para pesas an usa - azul':
+        'Correas de agarre para mejorar la sujeción de barras o mancuernas al realizar ejercicios de fuerza.',
+      'universe nutrition noxrage - citrus punch':
+        'Preentreno sabor cítrico para antes de entrenar; verifica la composición y las precauciones del fabricante.'
+    };
+    if(explicaciones[n])return explicaciones[n];
+    const descr=String(p?.descripcion||'').trim();
+    if(descr && !/^producto disponible en recepci[oó]n/i.test(descr))return descr;
+    return 'Consulta en recepción las características y el uso indicado de este producto.';
+  }
+
+  // Fotos de estudio anteriores, creadas a partir de los productos reales originales.
+  imagenProductoIA(p:any):string|null{
+    const indice=this.indiceImagenProductoIA(p);
+    if(indice<0)return null;
+    const archivos=[
+      'level-pro-creatine','shaker-un-blanco','un-bcaa-6000',
+      'hd-blueberry-135','un-bigm-vainilla','un-collagen-pro',
+      'un-noxrage-fruit-punch','an-pro-mass-xl','an-usa-correas-azul',
+      'un-noxrage-citrus-punch'
+    ];
+    return '/assets/mallqui/productos-ia/'+archivos[indice]+'-studio-v2.png';
+  }
+
+  private imagenProductoOriginal(p:any):string|null {
+    const indice=this.indiceImagenProductoIA(p);
+    if(indice<0)return null;
+    const fotos=['foto-12.jpg','foto-13.jpg','foto-16.jpg','foto-14.jpg',
+      'foto-15.jpg','foto-17.jpg','foto-09.jpg','foto-33.jpg',
+      'foto-11.jpg','foto-29.jpg'];
+    return '/assets/mallqui/fotos-reales/'+fotos[indice];
+  }
+
+  // Una foto de estudio fiel al artículo; si falla, volver a la fotografía
+  // original de MySQL y después a la fotografía real del ZIP.
+  imagenProductoPresentacionError(event:Event,p:any):void{
+    const img=event.target as HTMLImageElement|null;
+    if(!img)return;
+    const paso=img.dataset['mallquiFotoRespaldo']||'0';
+    const original=String(p?.foto||'').trim();
+    const fotoOriginal=String(p?.foto||'').trim();
+    const fotoRealIdentificada=this.imagenProductoOriginal(p);
+    if(paso==='0' && fotoOriginal){
+      img.dataset['mallquiFotoRespaldo']='1';
+      img.src=fotoOriginal;
+      return;
+    }
+    if(paso==='1' && fotoRealIdentificada && fotoRealIdentificada !== fotoOriginal){
+      img.dataset['mallquiFotoRespaldo']='2';
+      img.src=fotoRealIdentificada;
+      return;
+    }
+    if(paso!=='3'){
+      img.dataset['mallquiFotoRespaldo']='3';
+      img.src='/assets/mallqui/producto-sin-imagen.svg';
+      return;
+    }
+    img.onerror=null;
   }
 
   imagenProductoError(p:any):void{if(p)p.foto=null;}
@@ -4121,6 +5135,116 @@ export class UsuarioComponent implements OnInit, OnDestroy {
     if(meses===1)return 'Mensualidad vigente · 1 mes';
     if(meses>1)return `Membresía vigente · ${meses} meses`;
     return nombre || 'Membresía vigente';
+  }
+
+  /** Ver los pagos reales, no el catálogo de planes. */
+  abrirPagosDesdeInicio():void{
+    this.cerrarBoletaReferencia();
+    this.pestanaMembresia='pagos';
+    this.mostrarFormularioPago=false;
+    this.abrirModulo('pagos');
+  }
+
+  alternarPagoDirecto():void{
+    this.cerrarBoletaReferencia();
+    this.mostrarFormularioPago=true;
+    this.pestanaMembresia='pagos';
+    this.pasoCheckoutPago='formulario';
+    this.pagoEnSeguimientoId=0;
+    this.mensajeResultadoCheckout='';
+    this.ultimaBoleta=null;
+    setTimeout(()=>document.getElementById('paso-pago-membresia')?.scrollIntoView({behavior:'smooth',block:'start'}),0);
+  }
+
+  regresarHistorialPagos():void{
+    this.mostrarFormularioPago=false;
+    this.pestanaMembresia='pagos';
+    this.mensajeResultadoCheckout='';
+    this.mostrarPagosReales=this.pagos.length>0;
+  }
+
+  reiniciarCheckoutPago():void{
+    this.pasoCheckoutPago='formulario';
+    this.pagoEnSeguimientoId=0;
+    this.ultimaBoleta=null;
+    this.mensajeResultadoCheckout='';
+    this.pagoForm={...this.pagoForm,numero_operacion:''};
+  }
+
+  /** Verifica primero en Laravel; jamás convierte una solicitud pendiente en pago aprobado. */
+  verificarEstadoPago():void{
+    if(!this.pagoEnSeguimientoId||this.consultandoEstadoCheckout)return;
+    this.consultandoEstadoCheckout=true;
+    this.mensajeResultadoCheckout='';
+    const idConsultado=this.pagoEnSeguimientoId;
+    this.api.pagosCliente().subscribe({
+      next:datos=>{
+        this.pagos=sortNewest(uniqueById(safeArray(datos),['id_pago']),'fecha_pago');
+        const pago=this.pagos.find((p:any)=>Number(p.id_pago)===idConsultado);
+        if(!pago){
+          this.consultandoEstadoCheckout=false;
+          this.mensajeResultadoCheckout='No se encontró el registro de este pago. Actualiza el historial.';
+          return;
+        }
+        if(pago.estado_pago==='Rechazado'||pago.estado_pago==='Cancelado'){
+          this.consultandoEstadoCheckout=false;
+          this.pasoCheckoutPago='rechazado';
+          return;
+        }
+        if(pago.estado_pago!=='Completado'){
+          this.consultandoEstadoCheckout=false;
+          this.pasoCheckoutPago='pendiente';
+          this.mensajeResultadoCheckout='Recepción todavía no confirma este pago.';
+          return;
+        }
+        this.api.comprobantePagoCliente(idConsultado).subscribe({
+          next:res=>{
+            this.consultandoEstadoCheckout=false;
+            const boleta=res?.comprobante;
+            if(!boleta||boleta.estado_pago!=='Completado'||Number(boleta.id_pago)!==idConsultado){
+              this.mensajeResultadoCheckout='El comprobante todavía no está disponible.';
+              this.pasoCheckoutPago='pendiente';
+              return;
+            }
+            this.ultimaBoleta=boleta;
+            this.pasoCheckoutPago='aprobado';
+            this.mostrarPagosReales=true;
+          },
+          error:e=>{
+            this.consultandoEstadoCheckout=false;
+            this.pasoCheckoutPago='pendiente';
+            this.mensajeResultadoCheckout=this.errorApi(e);
+          }
+        });
+      },
+      error:e=>{
+        this.consultandoEstadoCheckout=false;
+        this.mensajeResultadoCheckout=this.errorApi(e);
+      }
+    });
+  }
+
+  /** Muestra la misma boleta interna usada por el sistema, consultada del servidor. */
+  abrirBoletaConfirmada(p:any):void{
+    if(!p||p.estado_pago!=='Completado')return;
+    const id=Number(p.id_pago||0);
+    if(!id)return;
+    this.pagoEnSeguimientoId=id;
+    this.mostrarFormularioPago=true;
+    this.pasoCheckoutPago='pendiente';
+    this.ultimaBoleta=null;
+    this.mensajeResultadoCheckout='Consultando el comprobante confirmado...';
+    this.verificarEstadoPago();
+    setTimeout(()=>document.getElementById('paso-pago-membresia')?.scrollIntoView({behavior:'smooth',block:'start'}),0);
+  }
+
+  /** Precio informativo del plan actual; no inventa un próximo cobro. */
+  get precioMembresiaVigente():number|null{
+    const plan=this.membresiaActual?.membresia;
+    const raw=plan?.precio ?? plan?.precio_mensual ?? null;
+    if(raw===null || raw===undefined || raw==='')return null;
+    const importe=Number(raw);
+    return Number.isFinite(importe) && importe>=0 ? importe : null;
   }
 
   get ultimoPagoCompletado():any{return latestCompletedPayment(this.pagos);}
@@ -4271,6 +5395,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
         };
         this.reconstruirCatalogoCasa();
         this.historialCasa=r?.historial||[];
+        this.sincronizarRutinaVistaConServidor(r?.sesion_activa,this.historialCasa);
         if(r?.sesion_activa && !this.sesionCasaActiva){
           this.restaurarSesionCasa(r.sesion_activa);
         }
@@ -5498,28 +6623,30 @@ export class UsuarioComponent implements OnInit, OnDestroy {
 
   comprarMembresia(){
     if(this.procesandoCompra)return;
-    if(!this.planPagoSeleccionado){
-      this.error='Selecciona una mensualidad o promoción disponible.';
+    const plan=this.planPagoSeleccionado;
+    if(!plan){
+      this.error='Selecciona una membresía disponible.';
       return;
     }
-    this.pagoForm.numero_operacion=this.pagoForm.metodo_pago==='Efectivo'
-      ? ''
-      : normalizeOperationNumber(this.pagoForm.numero_operacion);
-    if(this.pagoForm.metodo_pago!=='Efectivo' && !String(this.pagoForm.numero_operacion||'').trim()){
-      this.error='Ingresa el número de operación del pago.';
-      return;
-    }
-
     this.procesandoCompra=true;
     this.error='';
-    this.api.comprarMembresiaCliente({...this.pagoForm}).subscribe({
+    this.api.checkoutMembresiaMercadoPago({
+      id_membresia:Number(plan.id_membresia),
+      fecha_inicio:String(this.pagoForm.fecha_inicio||this.fechaMinimaPago)
+    }).subscribe({
       next:r=>{
+        const url=String(r?.url_pago||'');
+        let destino:URL|null=null;
+        try{destino=new URL(url);}catch{}
+        const host=destino?.hostname.toLowerCase()||'';
+        if(destino?.protocol==='https:' &&
+            (host==='mercadopago.com' || host==='mercadopago.com.pe' ||
+              host.endsWith('.mercadopago.com') || host.endsWith('.mercadopago.com.pe'))){
+          window.location.assign(destino.href);
+          return;
+        }
         this.procesandoCompra=false;
-        this.ultimaBoleta=r?.comprobante||null;
-        this.ok(r.mensaje||'Operación registrada');
-        this.pagoForm.numero_operacion='';
-        // Sincronizar todos los módulos desde Laravel sin peticiones sueltas que fallen en silencio.
-        this.sincronizarDatosCliente(false);
+        this.error='No se recibió el enlace oficial de Mercado Pago. No se realizó ningún cobro.';
       },
       error:e=>{
         this.procesandoCompra=false;
@@ -5568,6 +6695,22 @@ export class UsuarioComponent implements OnInit, OnDestroy {
       error:e=>{this.cancelandoSolicitudPagoId=0;this.error=this.errorApi(e);}
     });
   }
+  qrOriginalBoleta(c:any): string|null {
+    // Mostrar exclusivamente el texto QR recibido del emisor electrónico.
+    if(!c?.comprobante_electronico || !c?.qr_texto) return null;
+    return this.imagenQrEmitido(c.qr_texto);
+  }
+  private ultimoQr: { texto:string; imagen:string|null } | null = null;
+  private imagenQrEmitido(texto:string):string|null {
+    if (!texto) return null;
+    if (this.ultimoQr?.texto === texto) return this.ultimoQr.imagen;
+    const svg = imprimirQrFiscal(texto);
+    const imagen = svg ? 'data:image/svg+xml;charset=utf-8,' +
+      encodeURIComponent(svg.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ')) : null;
+    this.ultimoQr = {texto, imagen};
+    return imagen;
+  }
+
   imprimirBoleta(c:any){
     if(!c)return;
 

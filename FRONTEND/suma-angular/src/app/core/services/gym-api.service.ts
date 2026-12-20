@@ -42,11 +42,18 @@ export class GymApiService {
     return this.http.get<{ solicitudes: any[]; compras: any[]; aviso_compras?:string|null }>('/api/mi-cuenta/pedidos');
   }
   productosCliente(): Observable<any[]> { return this.http.get<any[]>('/api/mi-cuenta/productos'); }
-  solicitarProductoCliente(id_producto:number,cantidad:number):Observable<any> {
-    return this.http.post('/api/mi-cuenta/productos/solicitar',{id_producto,cantidad});
+  solicitarProductoCliente(id_producto:number,cantidad:number,metodo_pago?:string,numero_operacion?:string):Observable<any> {
+    return this.http.post('/api/mi-cuenta/productos/solicitar',{id_producto,cantidad,metodo_pago,numero_operacion}).pipe(timeout(20000));
   }
-  solicitarCarritoCliente(items: Array<{id_producto:number;cantidad:number}>): Observable<any> {
-    return this.http.post('/api/mi-cuenta/productos/solicitar-carrito',{items});
+  solicitarCarritoCliente(items: Array<{id_producto:number;cantidad:number}>,metodo_pago?:string,numero_operacion?:string): Observable<any> {
+    return this.http.post('/api/mi-cuenta/productos/solicitar-carrito',{items,metodo_pago,numero_operacion}).pipe(timeout(20000));
+  }
+  disponibilidadPagoOnlineProducto():Observable<{habilitado:boolean;mensaje:string}> {
+    return this.http.get<{habilitado:boolean;mensaje:string}>('/api/mi-cuenta/productos/pago-online/disponibilidad').pipe(timeout(12000));
+  }
+
+  iniciarCheckoutMercadoPagoProducto(idPedido:number):Observable<{url_pago:string;id_pedido:number}> {
+    return this.http.post<{url_pago:string;id_pedido:number}>('/api/mi-cuenta/productos/pedidos/'+idPedido+'/checkout-mercadopago',{}).pipe(timeout(25000));
   }
   reservasCliente(): Observable<any[]> { return this.http.get<any[]>('/api/mi-cuenta/reservas'); }
 
@@ -118,6 +125,10 @@ export class GymApiService {
 
   cancelarReserva(id_reserva: number): Observable<any> {
     return this.http.post(`/api/mi-cuenta/reservas/${id_reserva}/cancelar`, {});
+  }
+
+  checkoutMembresiaMercadoPago(datos:{id_membresia:number;fecha_inicio?:string}):Observable<{url_pago:string;id_pago:number}> {
+    return this.http.post<{url_pago:string;id_pago:number}>('/api/mi-cuenta/membresias/checkout-mercadopago',datos).pipe(timeout(30000));
   }
 
   comprarMembresiaCliente(datos: {

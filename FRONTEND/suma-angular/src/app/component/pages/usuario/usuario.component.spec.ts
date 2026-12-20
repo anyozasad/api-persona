@@ -6,9 +6,11 @@ describe('Portal del cliente - sincronización real con MySQL', () => {
   let api: jasmine.SpyObj<any>;
 
   beforeEach(() => {
-    api = jasmine.createSpyObj('GymApiService', ['actualizarPerfilCliente', 'cargarPortalCliente', 'cancelarReserva', 'comprarMembresiaCliente', 'cancelarSolicitudPago', 'iniciarSesionCasaCliente', 'soporteCliente', 'crearSoporteCliente', 'solicitarProductoCliente', 'solicitarCarritoCliente', 'reprogramarReserva', 'reservarClase', 'disponibilidadClase']);
+    api = jasmine.createSpyObj('GymApiService', ['actualizarPerfilCliente', 'cargarPortalCliente', 'cancelarReserva', 'comprarMembresiaCliente', 'cancelarSolicitudPago', 'iniciarSesionCasaCliente', 'soporteCliente', 'crearSoporteCliente', 'solicitarProductoCliente', 'solicitarCarritoCliente', 'reprogramarReserva', 'reservarClase', 'disponibilidadClase', 'checkoutMembresiaMercadoPago', 'pedidosCliente', 'entrenamientoCasaCliente', 'pagosCliente', 'comprobantePagoCliente', 'comprobanteCompraCliente']);
     component = new UsuarioComponent(api, {} as any, {} as any, {} as any);
     api.soporteCliente.and.returnValue(of([]));
+    api.pedidosCliente.and.returnValue(of({compras:[],solicitudes:[]}));
+    api.entrenamientoCasaCliente.and.returnValue(of({rutina:null,membresia:null}));
     component.perfil = {
       nombres: 'Socio',
       enfoque_entrenamiento: 'Cardiovascular',
@@ -145,6 +147,7 @@ describe('Portal del cliente - sincronización real con MySQL', () => {
 
   it('valida stock y guarda un pedido de producto real sin cobrarlo automáticamente', () => {
     component.pedidoProducto={id_producto:8,nombre_producto:'Botella de agua',stock:3,precio_venta:4};
+    component.pasoCompraProducto='pago';
     component.pedidoCantidad=4;
     component.enviarPedidoProducto();
     expect(api.solicitarProductoCliente).not.toHaveBeenCalled();
@@ -156,8 +159,9 @@ describe('Portal del cliente - sincronización real con MySQL', () => {
     spyOn(component,'sincronizarDatosCliente').and.stub();
     component.pedidoCantidad=2;
     component.enviarPedidoProducto();
-    expect(api.solicitarProductoCliente).toHaveBeenCalledOnceWith(8,2);
-    expect(component.pedidoConfirmado.id_pedido).toBe(87);
+    expect(api.solicitarProductoCliente).toHaveBeenCalledOnceWith(8,2,'Efectivo',undefined);
+    expect(component.moduloActivo).toBe('pagos');
+    expect(api.pedidosCliente).toHaveBeenCalledTimes(1);
     expect(component.pedidoProcesando).toBeFalse();
     expect(component.pedidoError).toBe('');
     expect(component.sincronizarDatosCliente).toHaveBeenCalledWith(false);
@@ -594,20 +598,41 @@ describe('Portal del cliente - sincronización real con MySQL', () => {
     expect(component.perfil.nombres).toBe('Registro anterior');
   });
 
-  it('recarga en una sola sincronización al guardar la compra de una membresía', () => {
+  it('envía solo el plan elegido y no confirma cobros con una URL de pago inválida', () => {
     component.membresiasDisponibles=[
       {id_membresia:2,nombre:'Mensualidad',precio:80,duracion_meses:1,estado:'Activo'}
     ];
-    component.pagoForm={id_membresia:2,fecha_inicio:'2026-12-01',metodo_pago:'Yape',numero_operacion:'OP-889'};
-    api.comprarMembresiaCliente.and.returnValue(of({mensaje:'Pago registrado',comprobante:{id_pago:8}}));
-    spyOn(component,'sincronizarDatosCliente').and.stub();
-    spyOn(component,'ok').and.stub();
-
+    component.pagoForm={id_membresia:2,fecha_inicio:'2026-12-01'};
+    api.checkoutMembresiaMercadoPago.and.returnValue(of({url_pago:'https://example.test/checkout'}));
     component.comprarMembresia();
-    expect(api.comprarMembresiaCliente).toHaveBeenCalledTimes(1);
-    expect(component.ultimaBoleta.id_pago).toBe(8);
-    expect(component.sincronizarDatosCliente).toHaveBeenCalledOnceWith(false);
+    expect(api.checkoutMembresiaMercadoPago).toHaveBeenCalledOnceWith({
+      id_membresia:2,fecha_inicio:'2026-12-01'
+    });
+    expect(component.ultimaBoleta).toBeNull();
+    expect(component.error).toContain('No se realizó ningún cobro');
     expect(component.procesandoCompra).toBeFalse();
+  });
+
+  it('abre el comprobante solo al confirmar la misma membresía en el servidor', () => {
+    const pago={id_pago:8,estado_pago:'Completado',monto:80};
+    api.pagosCliente.and.returnValue(of([pago]));
+    api.comprobantePagoCliente.and.returnValue(of({comprobante:pago}));
+    component.abrirBoletaConfirmada(pago);
+    expect(api.comprobantePagoCliente).toHaveBeenCalledOnceWith(8);
+    expect(component.ultimaBoleta).toBe(pago);
+    expect(component.qrOriginalBoleta(pago)).toBeNull();
+    expect(component.pasoCheckoutPago).toBe('aprobado');
+  });
+
+  it('Mis pagos distingue una boleta de compra de un pedido pendiente', () => {
+    component.abrirBoletaProductoDesdePagos({id_pedido:1});
+    expect(api.comprobanteCompraCliente).not.toHaveBeenCalled();
+    api.comprobanteCompraCliente.and.returnValue(of({disponible:false,mensaje:'Sin emitir'}));
+    component.abrirBoletaProductoDesdePagos({id_venta:42});
+    expect(api.comprobanteCompraCliente).toHaveBeenCalledOnceWith(42);
+    expect(component.boletaProductoPagos).toBeNull();
+    expect(component.mensajeBoletaProductoPagos).toBe('Sin emitir');
+    expect(component.qrBoletaProductoPagos).toBeNull();
   });
 
   it('no duplica la cancelación de pago pendiente y recarga el estado confirmado', () => {
@@ -930,8 +955,9 @@ describe('Portal del cliente - sincronización real con MySQL', () => {
     component.enviarCarritoProductos();
     expect(api.solicitarCarritoCliente).toHaveBeenCalledOnceWith([
       {id_producto:10,cantidad:2},{id_producto:11,cantidad:1}
-    ]);
-    expect(component.carritoConfirmado?.id_pedido).toBe(102);
+    ],'Efectivo',undefined);
+    expect(component.moduloActivo).toBe('pagos');
+    expect(api.pedidosCliente).toHaveBeenCalledTimes(1);
     expect(component.carritoProductos).toHaveSize(0);
   });
 
