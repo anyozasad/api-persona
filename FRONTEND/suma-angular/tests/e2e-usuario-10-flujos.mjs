@@ -36,6 +36,36 @@ const capturar=(page)=>{
   page.on('pageerror',e=>fallos.push(e.message));
 };
 try{
+  // La portada pública se sirve antes del inicio de sesión del socio.
+  for(const width of [1366,390]){
+    const portada=await browser.newPage({viewport:{width,height:width===390?844:634},locale:'es-PE'});
+    capturar(portada);
+    try{
+      await portada.goto(base+(width===390?'/':'/#victorias'),{waitUntil:'domcontentloaded'});
+      if(width===390){
+        await portada.locator('.mq-mobile-toggle').click();
+        await portada.locator('.mq-menu a[href="#victorias"]').click();
+      }
+      const victorias=portada.locator('#victorias');
+      await victorias.getByRole('heading',{name:/Nuestras\s+victorias/i}).waitFor({timeout:15000});
+      await portada.waitForFunction(()=>{
+        const rect=document.querySelector('#victorias').getBoundingClientRect();
+        return Math.abs(rect.top-document.querySelector('.mq-topbar').offsetHeight)<4;
+      },null,{timeout:10000});
+      assert.equal(await portada.locator('.mq-menu a[href="#victorias"]').getAttribute('aria-current'),'location');
+      assert.equal(await victorias.locator('.mq-gallery,.mq-gallery-cta').count(),0);
+      const ancho=await victorias.locator('.mq-victorias-wix-backdrop').evaluate(async el=>{
+        const imagen=new Image();
+        imagen.src=getComputedStyle(el).backgroundImage.match(/url\("([^"]+)"\)/)[1];
+        await imagen.decode();
+        return imagen.naturalWidth;
+      });
+      assert.ok(ancho>=1200,'El fondo de Victorias debe cargar en alta resolución');
+      await portada.screenshot({path:evidence+'/victorias-'+width+'.png',animations:'disabled'});
+      console.log('OK: Nuestras victorias a '+width+'px, fondo de '+ancho+'px');
+    }finally{await portada.close();}
+  }
+
   const context=await browser.newContext({viewport:{width:390,height:844},locale:'es-PE'});
   const page=await context.newPage();
   capturar(page);
