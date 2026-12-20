@@ -240,32 +240,6 @@ import { GymApiService } from '../../../core/services/gym-api.service';
         </section>
       </main>
 
-      <div
-        class="mq-lightbox"
-        *ngIf="galeriaActiva !== null"
-        (click)="cerrarGaleria()"
-        role="dialog"
-        aria-modal="true"
-        aria-label="Galería Mallqui Gym">
-        <div class="mq-lightbox-inner" (click)="$event.stopPropagation()">
-          <button type="button" class="mq-lightbox-close" aria-label="Cerrar" (click)="cerrarGaleria()">×</button>
-
-          <button type="button" class="mq-lightbox-arrow prev" aria-label="Imagen anterior" (click)="galeriaAnterior()">‹</button>
-
-          <div class="mq-lightbox-photo">
-            <img [src]="fotosGaleria[galeriaActiva].img" [alt]="fotosGaleria[galeriaActiva].alt" (error)="imagenAlternativa($event)">
-          </div>
-
-          <div class="mq-lightbox-copy">
-            <h3>{{fotosGaleria[galeriaActiva].texto}}</h3>
-            <p>{{fotosGaleria[galeriaActiva].descripcion}}</p>
-            <a routerLink="/clases-gym" (click)="cerrarGaleria()">Reservar sesión</a>
-          </div>
-
-          <button type="button" class="mq-lightbox-arrow next" aria-label="Imagen siguiente" (click)="galeriaSiguiente()">›</button>
-        </div>
-      </div>
-
       <section class="mq-chat-panel" *ngIf="chatAbierto" aria-label="Chat Mallqui Gym">
         <header class="mq-chat-header">
           <div>
@@ -323,7 +297,6 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
   gymInfo: any = {};
   toast = '';
   heroIndex = 0;
-  galeriaActiva: number | null = null;
   chatAbierto = false;
   mensajeChat = '';
   mensajesChat: Array<{tipo:'usuario'|'gym'; texto:string}> = [];
@@ -356,56 +329,6 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
     '/assets/mallqui/mallqui-referencia-gym-equipos-4k.webp',
     '/assets/mallqui/mallqui-hero-interior-4k.webp'
   ];
-
-  // Cuatro tarjetas sin mosaicos: cada tarjeta muestra UNA foto original del ZIP.
-  galeria = [
-    {
-      img: 'assets/mallqui/fotos-reales/foto-32.jpg',
-      indiceFoto: 31,
-      alt: 'Equipos y máquinas reales del gimnasio Mallqui',
-      texto: 'EQUIPOS Y MÁQUINAS',
-      descripcion: 'Máquinas de entrenamiento y vista interior real de Mallqui Gym.'
-    },
-    {
-      img: 'assets/mallqui/fotos-reales/foto-12.jpg',
-      indiceFoto: 11,
-      alt: 'Suplementos disponibles en el local',
-      texto: 'PRODUCTOS Y LOCAL',
-      descripcion: 'Productos y suplementos fotografiados en Mallqui Gym.'
-    },
-    {
-      img: 'assets/mallqui/fotos-reales/foto-23.jpg',
-      indiceFoto: 22,
-      alt: 'Entrenador real de Mallqui Gym',
-      texto: 'LOCAL Y ENTRENADOR',
-      descripcion: 'El entrenador y las instalaciones reales del gimnasio.'
-    },
-    {
-      img: 'assets/mallqui/fotos-reales/foto-05.jpg',
-      indiceFoto: 4,
-      alt: 'Personas entrenando dentro de Mallqui Gym',
-      texto: 'MÁS DE MALLQUI GYM',
-      descripcion: 'Ambiente, socios y equipos del gimnasio en fotografías reales.'
-    }
-  ];
-
-  // Los 34 archivos originales del ZIP pueden verse completos en el visor.
-  fotosGaleria = Array.from({ length: 34 }, (_, indice) => {
-    const numero = indice + 1;
-    const productos = (numero >= 9 && numero <= 17) || (numero >= 29 && numero <= 31) || numero >= 33;
-    const entrenador = numero >= 23 && numero <= 28;
-    const titulo = productos
-      ? 'PRODUCTOS DE MALLQUI GYM'
-      : entrenador
-        ? 'ENTRENADOR DE MALLQUI GYM'
-        : 'INSTALACIONES DE MALLQUI GYM';
-    return {
-      img: `assets/mallqui/fotos-reales/foto-${String(numero).padStart(2, '0')}.jpg`,
-      alt: `Fotografía real ${numero} de Mallqui Gym`,
-      texto: titulo,
-      descripcion: `Foto ${numero} de 34 · Imagen original del gimnasio, sin mosaicos.`
-    };
-  });
 
   clases = [
     {
@@ -594,26 +517,6 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
     }
     imagen.dataset['imagenAlternativaAplicada']='si';
     imagen.src=alternativa;
-  }
-
-  abrirGaleria(index: number): void {
-    this.galeriaActiva = this.galeria[index]?.indiceFoto ?? 0;
-    document.body.style.overflow = 'hidden';
-  }
-
-  cerrarGaleria(): void {
-    this.galeriaActiva = null;
-    document.body.style.overflow = '';
-  }
-
-  galeriaAnterior(): void {
-    if (this.galeriaActiva === null) return;
-    this.galeriaActiva = (this.galeriaActiva - 1 + this.fotosGaleria.length) % this.fotosGaleria.length;
-  }
-
-  galeriaSiguiente(): void {
-    if (this.galeriaActiva === null) return;
-    this.galeriaActiva = (this.galeriaActiva + 1) % this.fotosGaleria.length;
   }
 
   enviarChat(event: Event): void {

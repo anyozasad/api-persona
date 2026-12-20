@@ -211,7 +211,15 @@ export class ClasesPublicComponent implements OnInit {
             cupo_maximo:Number(c.cupo_maximo||0),
             horario:[String(c.hora_inicio||'').slice(0,5),String(c.hora_fin||'').slice(0,5)].filter(Boolean).join(' – '),
             img:fotos[index%fotos.length]
-          }));
+          }))
+          // Esta sesión del lunes por la tarde está duplicada en la página pública.
+          // Ocultarla aquí no borra la clase ni sus reservas de la base de datos;
+          // mantener la asignación original de fotos del resto de tarjetas.
+          .filter((c:any)=>!(
+            String(c.nombre).trim().toLocaleLowerCase('es')==='entrenamiento inicial' &&
+            String(c.dia_semana).trim().toLocaleLowerCase('es')==='lunes' &&
+            String(c.horario).startsWith('18:00')
+          ));
         this.cargando=false;
       },
       error:()=>{
