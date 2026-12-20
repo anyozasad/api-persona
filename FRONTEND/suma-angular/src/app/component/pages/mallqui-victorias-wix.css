@@ -1,0 +1,138 @@
+/* Mallqui Gym · VICTORIAS · mismo lenguaje visual que la referencia Wix.
+   Afiche antiguo retirado: imagen de atletas sobre fondo de cemento oscuro, sin textos incrustados, logos ni cintas.
+   Sección accesible con título y texto reales; fotografía local, sin conexión externa. */
+.mq-public-home .mq-menu a.mq-menu-victorias{
+  position:relative;transition:color .2s ease;
+}
+.mq-public-home .mq-menu a.mq-menu-victorias:is(:hover,.mq-menu-victorias-active){
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+.mq-public-home .mq-menu a.mq-menu-victorias::after{
+  content:'';position:absolute;left:50%;bottom:-10px;width:0;height:2px;
+  transform:translateX(-50%);background:#e2534a;transition:width .2s ease;
+}
+.mq-public-home .mq-menu a.mq-menu-victorias:is(:hover,.mq-menu-victorias-active)::after{width:100%}
+
+.mq-public-home #victorias.mq-victories-mallqui-2023{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  display:flex!important;align-items:flex-start!important;justify-content:center!important;
+  box-sizing:border-box!important;
+  width:100%!important;max-width:none!important;min-height:600px!important;
+  margin:0!important;padding:0!important;border:0!important;
+  color:#fff!important;
+  background:#303034!important;
+  scroll-margin-top:82px;
+}
+/* Fondo de atletas IA: mantiene el efecto gris oscuro de Wix sin copiar la imagen de sus guantes. */
+.mq-public-home #victorias .mq-victorias-wix-backdrop{
+  position:absolute!important;inset:0!important;z-index:-1!important;
+  display:block!important;width:100%!important;height:100%!important;
+  background-image:
+    linear-gradient(90deg,rgba(10,10,12,.03) 0%,rgba(12,12,14,.12) 38%,rgba(10,10,12,.51) 72%,rgba(8,8,9,.66) 100%),
+    url('/assets/mallqui/victorias-fondo-atletas-hd-1672.avif')!important;
+  background-position:center center!important;
+  background-size:cover!important;background-repeat:no-repeat!important;
+  filter:none!important;
+}
+.mq-public-home #victorias .mq-victorias-wix-inner{
+  position:relative;z-index:1;
+  display:flex;flex-direction:column;align-items:center;
+  width:min(625px,49%);margin:0 3% 0 auto;
+  padding:85px 20px 90px;
+  text-align:center;
+  box-sizing:border-box!important;
+}
+.mq-public-home #victorias .mq-victorias-wix-title{
+  display:block!important;width:100%!important;
+  margin:0!important;padding:0!important;
+  font-family:"Arial Narrow","Roboto Condensed","Helvetica Neue",Arial,sans-serif!important;
+  font-stretch:condensed;
+  font-size:clamp(37px,4.1vw,62px)!important;
+  font-weight:500!important;line-height:1.23!important;
+  letter-spacing:.13em!important;color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  text-shadow:0 3px 16px rgba(0,0,0,.33)!important;
+}
+.mq-public-home #victorias .mq-victorias-wix-title span{display:block;white-space:nowrap}
+.mq-public-home #victorias .mq-victorias-wix-message{
+  width:min(520px,100%)!important;
+  margin:31px 0 0!important;padding:0!important;
+  color:#eee!important;-webkit-text-fill-color:#eee!important;
+  font-family:"Arial Narrow","Roboto Condensed","Segoe UI",Arial,sans-serif!important;
+  font-size:clamp(15px,1.65vw,21px)!important;
+  font-weight:400!important;line-height:1.6!important;
+  text-shadow:0 2px 8px rgba(0,0,0,.36);
+}
+.mq-public-home #victorias .mq-victorias-wix-place{
+  margin:55px 0 0!important;color:#fff!important;
+  font-family:"Arial Narrow","Roboto Condensed",Arial,sans-serif!important;
+  font-size:clamp(17px,2vw,26px)!important;font-weight:600!important;
+  letter-spacing:.26em!important;
+  text-shadow:0 2px 12px rgba(0,0,0,.35);
+}
+@media(max-width:800px){
+  .mq-public-home #victorias.mq-victories-mallqui-2023{
+    min-height:565px!important;
+  }
+  .mq-public-home #victorias .mq-victorias-wix-inner{
+    width:57%;margin:0 2% 0 auto;padding:74px 12px 76px;
+  }
+  .mq-public-home #victorias .mq-victorias-wix-title{
+    font-size:clamp(31px,6vw,48px)!important;letter-spacing:.11em!important;
+  }
+}
+@media(max-width:540px){
+  .mq-public-home #victorias.mq-victories-mallqui-2023{
+    min-height:510px!important;scroll-margin-top:68px;
+  }
+  .mq-public-home #victorias .mq-victorias-wix-backdrop{
+    background-position:28% center!important;
+  }
+  .mq-public-home #victorias .mq-victorias-wix-inner{
+    width:100%;margin:0!important;
+    padding:55px 17px 70px;
+    background:linear-gradient(180deg,rgba(12,12,12,.36),rgba(12,12,12,.62));
+  }
+  .mq-public-home #victorias .mq-victorias-wix-title{
+    font-size:clamp(30px,7.1vw,43px)!important;letter-spacing:.08em!important;
+  }
+  .mq-public-home #victorias .mq-victorias-wix-message{
+    margin-top:25px!important;font-size:15px!important;
+  }
+  .mq-public-home #victorias .mq-victorias-wix-place{
+    margin-top:42px!important;font-size:15px!important;
+  }
+  .mq-public-home .mq-menu a.mq-menu-victorias::after{bottom:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .mq-public-home .mq-menu a.mq-menu-victorias::after{transition:none}
+}
+/* Entrada escalonada de letras al pulsar VICTORIAS.
+   Se reutiliza mq-section-enter: la navegación del proyecto reinicia
+   esa clase al pulsar de nuevo, sin mover el fondo ni cambiar el diseño. */
+@keyframes mqVictoriasEntradaTexto{
+  0%{opacity:0;transform:translate3d(0,28px,0)}
+  100%{opacity:1;transform:translate3d(0,0,0)}
+}
+@keyframes mqVictoriasEntradaTitulo{
+  0%{opacity:0;transform:translate3d(0,34px,0)}
+  100%{opacity:1;transform:translate3d(0,0,0)}
+}
+.mq-public-home #victorias.mq-section-enter .mq-victorias-wix-title{
+  animation:mqVictoriasEntradaTitulo .82s .08s cubic-bezier(.2,.75,.25,1) both;
+}
+.mq-public-home #victorias.mq-section-enter .mq-victorias-wix-message{
+  animation:mqVictoriasEntradaTexto .72s .40s cubic-bezier(.22,.8,.24,1) both;
+}
+.mq-public-home #victorias.mq-section-enter .mq-victorias-wix-place{
+  animation:mqVictoriasEntradaTexto .72s .66s cubic-bezier(.22,.8,.24,1) both;
+}
+@media(prefers-reduced-motion:reduce){
+  .mq-public-home #victorias.mq-section-enter :is(
+    .mq-victorias-wix-title,.mq-victorias-wix-message,.mq-victorias-wix-place
+  ){
+    animation:none!important;
+    opacity:1!important;
+    transform:none!important;
+  }
+}
