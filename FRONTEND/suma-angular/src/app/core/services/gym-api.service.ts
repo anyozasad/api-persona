@@ -277,7 +277,17 @@ export class GymApiService {
   resumenEntrenador(): Observable<any> { return this.http.get('/api/mi-entrenador/resumen'); }
   clientesEntrenador(): Observable<any[]> { return this.http.get<any[]>('/api/mi-entrenador/clientes'); }
   rutinasEntrenador(): Observable<any[]> { return this.http.get<any[]>('/api/mi-entrenador/rutinas'); }
+  confirmarCumplimientoEntrenador(idRutina:number,idDetalle:number): Observable<{
+    mensaje:string; id_rutina:number; ejercicios_completados_ids:number[]; ejercicios_completados:number;
+  }> {
+    return this.http.patch<{
+      mensaje:string; id_rutina:number; ejercicios_completados_ids:number[]; ejercicios_completados:number;
+    }>(`/api/mi-entrenador/rutinas/${idRutina}/ejercicios/${idDetalle}/cumplimiento`, {completado:true});
+  }
   clasesEntrenador(): Observable<any[]> { return this.http.get<any[]>('/api/mi-entrenador/clases'); }
+  crearHorarioEntrenador(datos: {nombre:string;descripcion:string;dia_semana:string;hora_inicio:string;hora_fin:string;cupo_maximo:number}): Observable<any> {
+    return this.http.post('/api/mi-entrenador/clases', datos);
+  }
   reservasEntrenador(): Observable<any[]> { return this.http.get<any[]>('/api/mi-entrenador/reservas'); }
 
   cargarPortalEntrenador(): Observable<any> {

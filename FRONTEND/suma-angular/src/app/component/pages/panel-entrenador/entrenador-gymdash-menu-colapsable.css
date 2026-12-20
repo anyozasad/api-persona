@@ -1,0 +1,68 @@
+/* Mallqui Gym · Rail del Entrenador: X contrae, ☰ expande.
+   El menú móvil horizontal mantiene la navegación habitual. */
+#mallqui-gymdash-coach#mallqui-gymdash-coach .trainer-sidebar .trainer-sidebar-head{
+  box-sizing:border-box!important;display:flex!important;align-items:center!important;
+  justify-content:space-between!important;height:74px!important;min-height:74px!important;
+  width:100%!important;border-bottom:1px solid #303948!important;background:#111827!important;
+}
+#mallqui-gymdash-coach#mallqui-gymdash-coach .trainer-sidebar .trainer-sidebar-head .brand{
+  box-sizing:border-box!important;flex:1 1 auto!important;width:auto!important;min-width:0!important;
+  padding:0 0 0 17px!important;margin:0!important;height:73px!important;min-height:73px!important;
+  border:0!important;border-radius:0!important;
+}
+#mallqui-gymdash-coach#mallqui-gymdash-coach .trainer-sidebar .trainer-sidebar-head .trainer-menu-toggle{
+  appearance:none!important;display:grid!important;place-items:center!important;
+  box-sizing:border-box!important;flex:0 0 39px!important;
+  width:39px!important;height:39px!important;margin:0 17px 0 0!important;
+  padding:0!important;background:#354358!important;color:#e7edf7!important;
+  border:0!important;border-radius:7px!important;font:500 24px/1 Inter,"Segoe UI",sans-serif!important;
+  cursor:pointer!important;box-shadow:none!important;
+}
+#mallqui-gymdash-coach#mallqui-gymdash-coach .trainer-sidebar .trainer-sidebar-head .trainer-menu-toggle:hover{background:#485a72!important;}
+@media(min-width:981px){
+ #mallqui-gymdash-coach#mallqui-gymdash-coach.menu-contraido{
+   grid-template-columns:68px minmax(0,1fr)!important;
+   transition:grid-template-columns .26s ease!important;
+ }
+ #mallqui-gymdash-coach#mallqui-gymdash-coach.menu-contraido .trainer-sidebar{
+   width:68px!important;min-width:68px!important;max-width:68px!important;
+   padding:0!important;overflow-x:hidden!important;transform:none!important;
+   transition:width .26s ease!important;
+ }
+ #mallqui-gymdash-coach#mallqui-gymdash-coach.menu-contraido .trainer-sidebar .trainer-sidebar-head{
+   justify-content:center!important;
+ }
+ #mallqui-gymdash-coach#mallqui-gymdash-coach.menu-contraido .trainer-sidebar .trainer-sidebar-head .brand{display:none!important;}
+ #mallqui-gymdash-coach#mallqui-gymdash-coach.menu-contraido .trainer-sidebar .trainer-sidebar-head .trainer-menu-toggle{
+   width:68px!important;height:73px!important;flex:0 0 68px!important;
+   margin:0!important;background:transparent!important;border-radius:0!important;
+ }
+ #mallqui-gymdash-coach#mallqui-gymdash-coach.menu-contraido .trainer-sidebar .trainer-sidebar-head .trainer-menu-toggle:hover{background:#273243!important;}
+ #mallqui-gymdash-coach#mallqui-gymdash-coach.menu-contraido .trainer-sidebar nav.trainer-menu{
+   box-sizing:border-box!important;display:flex!important;flex-direction:column!important;
+   width:68px!important;max-width:68px!important;margin:0!important;
+   padding:17px 13px!important;gap:8px!important;overflow-x:hidden!important;
+ }
+ #mallqui-gymdash-coach#mallqui-gymdash-coach.menu-contraido .trainer-sidebar nav.trainer-menu>button{
+   box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;
+   flex:0 0 42px!important;width:42px!important;min-width:42px!important;max-width:42px!important;
+   height:42px!important;min-height:42px!important;max-height:42px!important;
+   margin:0!important;padding:0!important;gap:0!important;
+ }
+ #mallqui-gymdash-coach#mallqui-gymdash-coach.menu-contraido .trainer-sidebar nav.trainer-menu>button .trainer-menu-text,
+ #mallqui-gymdash-coach#mallqui-gymdash-coach.menu-contraido .trainer-sidebar nav.trainer-menu>button .trainer-nav-count{display:none!important;}
+ #mallqui-gymdash-coach#mallqui-gymdash-coach.menu-contraido .trainer-sidebar nav.trainer-menu>button svg{
+   flex:0 0 19px!important;width:19px!important;height:19px!important;min-width:19px!important;
+ }
+ #mallqui-gymdash-coach#mallqui-gymdash-coach.menu-contraido .trainer-sidebar .trainer-sidebar-bottom{display:none!important;}
+ #mallqui-gymdash-coach#mallqui-gymdash-coach.menu-contraido .trainer-content{
+   grid-column:2!important;min-width:0!important;width:100%!important;max-width:none!important;
+ }
+}
+@media(max-width:980px){
+ #mallqui-gymdash-coach#mallqui-gymdash-coach .trainer-sidebar .trainer-sidebar-head .trainer-menu-toggle{display:none!important;}
+}
+@media(prefers-reduced-motion:reduce){
+ #mallqui-gymdash-coach#mallqui-gymdash-coach.menu-contraido,
+ #mallqui-gymdash-coach#mallqui-gymdash-coach.menu-contraido .trainer-sidebar{transition:none!important;}
+}

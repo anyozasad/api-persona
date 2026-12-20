@@ -70,6 +70,70 @@ try {
     await pagina.locator('.mq-login-submit').click();
   }
 
+  await paso('Entrenador conserva el menú de Mallqui Gym, Rutinas y la ventana de salida en PC y móvil',async()=>{
+    const sesion=await browser.newContext({viewport:{width:1366,height:700},locale:'es-PE'});
+    try{
+      const coach=await sesion.newPage();
+      const fallos=[];
+      coach.on('pageerror',e=>fallos.push(e.message));
+      await ingresar(coach,'entrenador_pruebas_e2e',clave);
+      await coach.waitForURL('**/entrenador',{timeout:25000});
+      await coach.locator('.trainer-overview').waitFor();
+      const menu=coach.locator('.gd-trainer-figma-nav');
+      const enlaces=[
+        ['Resumen','.trainer-overview'],
+        ['Mis estudiantes','.gd-students-screen'],
+        ['Horarios y cupos','.mg-coach-schedule'],
+        ['Rutinas','#trainer-routines-list']
+      ];
+      assert.deepEqual((await menu.locator('button').allTextContents()).map(s=>s.trim()),
+        ['Resumen','Mis estudiantes','Rutinas','Horarios y cupos']);
+      assert.equal((await coach.locator('.trainer-sidebar .brand b').textContent()).trim(),'Mallqui Gym');
+      const salida=coach.locator('.trainer-confirm-dialog-logout');
+      for(const [width,height] of [[1366,700],[390,844]]){
+        await coach.setViewportSize({width,height});
+        for(const [etiqueta,vista] of enlaces){
+          if(width===390)await coach.locator('.trainer-mobile-menu-open').click();
+          const boton=menu.getByRole('button',{name:etiqueta,exact:true});
+          await boton.click();
+          await coach.locator(vista).waitFor({state:'visible'});
+          assert.equal(await boton.getAttribute('aria-current'),'page');
+        }
+        assert.ok(!/Rutinas de mis socios|Prepara la rutina|Mis rutinas registradas/.test(await coach.locator('body').innerText()));
+        const captura=nombre=>coach.screenshot({path:'evidencias-dashboard/coach_'+nombre+'_'+width+'.png',animations:'disabled'});
+        await captura('rutinas');
+        assert.ok(await coach.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3),'Rutinas debe caber en la pantalla');
+        if(width===1366){
+          await coach.locator('.trainer-gd-account').click();
+          await coach.locator('.gd-coach-account-menu').getByRole('button',{name:'Cerrar sesión'}).click();
+        }else{
+          await coach.locator('.trainer-mobile-menu-open').click();
+          await coach.locator('.trainer-logout-nav').click();
+          await coach.locator('.trainer-sidebar').waitFor({state:'hidden'});
+          assert.equal(await coach.locator('.trainer-mobile-menu-open').getAttribute('aria-expanded'),'false');
+        }
+        await salida.locator('.mallqui-exit-door-svg').waitFor();
+        assert.match(await salida.locator('h2').innerText(),/seguro de que quieres cerrar sesión/i);
+        await captura('salir');
+        assert.ok(await salida.evaluate(el=>{
+          const caja=el.getBoundingClientRect(),ico=el.querySelector('.mallqui-exit-door-svg').getBoundingClientRect();
+          return caja.left>=0 && caja.right<=innerWidth+1 && Math.abs(ico.x+ico.width/2-caja.x-caja.width/2)<5;
+        }));
+        if(width===1366){
+          await salida.locator('.trainer-confirm-cancel').click();
+          await salida.waitFor({state:'hidden'});
+          await coach.locator('#trainer-routines-list').waitFor();
+        }else{
+          await salida.locator('.trainer-confirm-submit').click();
+          await coach.waitForURL(/\/login(?:[?#].*)?$/,{timeout:20000});
+        }
+      }
+      assert.deepEqual(fallos,[]);
+    }finally{
+      await sesion.close();
+    }
+  });
+
   await paso('Angular abre login',async()=>{
     await ingresar(page,usuario,clave);
     await page.waitForURL('**/admin',{timeout:30000});

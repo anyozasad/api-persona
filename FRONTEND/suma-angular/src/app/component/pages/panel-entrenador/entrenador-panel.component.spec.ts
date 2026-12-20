@@ -22,16 +22,82 @@ describe('Portal Entrenador - funcionalidad real y acceso seguro', () => {
 
   beforeEach(() => {
     api = jasmine.createSpyObj('GymApiService', [
-      'cargarPortalEntrenador','crearRutina','actualizarRutina',
-      'crearDetalleRutina','actualizarDetalleRutina','eliminarDetalleRutina','cambiarEstadoReserva'
+      'cargarPortalEntrenador','rutinasEntrenador','crearRutina','actualizarRutina',
+      'crearDetalleRutina','actualizarDetalleRutina','eliminarDetalleRutina','cambiarEstadoReserva',
+      'confirmarCumplimientoEntrenador'
     ]);
     api.cargarPortalEntrenador.and.returnValue(of(respuesta()));
+    api.rutinasEntrenador.and.returnValue(of(respuesta().rutinas));
     const auth = { logout: jasmine.createSpy('logout'), limpiarSesion: jasmine.createSpy('limpiarSesion') } as any;
     const router = { navigate: jasmine.createSpy('navigate') } as any;
     component = new EntrenadorPanelComponent(api as any, auth, router);
     component.cargar();
   });
 
+
+  it('actualiza el panel con los registros de Laravel al volver sin formularios abiertos', () => {
+    const cargar=spyOn(component, 'cargar');
+    component.actualizarDesdeServidor();
+    expect(cargar).toHaveBeenCalledTimes(1);
+  });
+
+  it('no interrumpe una rutina en edición al sincronizar', () => {
+    const cargar=spyOn(component, 'cargar');
+    component.creandoNuevaRutina=true;
+    component.actualizarDesdeServidor();
+    expect(cargar).not.toHaveBeenCalled();
+    component.creandoNuevaRutina=false;
+    component.rutinaEditandoId=21;
+    component.actualizarDesdeServidor();
+    expect(cargar).not.toHaveBeenCalled();
+    component.rutinaEditandoId=0;
+    component.actualizarDesdeServidor();
+    expect(cargar).toHaveBeenCalledTimes(1);
+  });
+
+  it('refleja una rutina y sus ejercicios asignados desde Dashboard sin mezclar entrenadores', () => {
+    const asignadas=[
+      {id_rutina:41,id_cliente:11,id_entrenador:7,nombre_rutina:'Piernas',
+       estado:'Inactivo',detalles:[{id_detalle_rutina:72,ejercicio:'Sentadilla',series:4,repeticiones:12}]},
+      {id_rutina:42,id_cliente:25,id_entrenador:99,nombre_rutina:'No asignada',
+       estado:'Inactivo',detalles:[]}
+    ];
+    api.rutinasEntrenador.and.returnValue(of(asignadas));
+    component.sincronizarRutinasAsignadas();
+    expect(api.rutinasEntrenador).toHaveBeenCalled();
+    expect(component.rutinas.map(r=>r.id_rutina)).toEqual([41]);
+    expect(component.rutinas[0].detalles[0].ejercicio).toBe('Sentadilla');
+    expect(component.rutinasFiltradas.map(r=>r.nombre_rutina)).toEqual(['Piernas']);
+  });
+
+  it('actualiza ejercicios asignados aun mientras se redacta una rutina sin borrar el formulario', () => {
+    component.creandoNuevaRutina=true;
+    component.rutinaForm.nombre_rutina='Sin guardar aún';
+    const nueva={...respuesta().rutinas[0],detalles:[
+      {id_detalle_rutina:81,ejercicio:'Plancha',series:3,repeticiones:30}
+    ]};
+    api.rutinasEntrenador.and.returnValue(of([nueva]));
+    component.actualizarDesdeServidor();
+    expect(component.rutinaForm.nombre_rutina).toBe('Sin guardar aún');
+    expect(component.rutinas[0].detalles[0].ejercicio).toBe('Plancha');
+    expect(component.creandoNuevaRutina).toBeTrue();
+  });
+
+  it('abre una rutina exacta, sin mezclar otras con el mismo nombre', () => {
+    component.rutinas.push({...component.rutinas[0],id_rutina:22});
+    component.verRutinaDesdeInicio(component.rutinas[0]);
+    expect(component.seccion).toBe('rutinas');
+    expect(component.rutinasFiltradas.map((r:any)=>r.id_rutina)).toEqual([21]);
+    component.gdAbrirSeccionMenu('rutinas');
+    expect(component.rutinasFiltradas.length).toBe(2);
+  });
+
+  it('no abre una rutina ajena al entrenador', () => {
+    component.rutinas.push({...component.rutinas[0],id_rutina:90,id_entrenador:999});
+    component.verRutinaDesdeInicio(component.rutinas[1]);
+    expect(component.seccion).toBe('resumen');
+    expect(component.error).toContain('No encontramos esa rutina');
+  });
 
   it('edita desde la biblioteca el ejercicio guardado, no solo abre su rutina', () => {
     const ejercicio = { id_detalle_rutina: 77, id_rutina: 21,
@@ -257,7 +323,10 @@ describe('Portal Entrenador - funcionalidad real y acceso seguro', () => {
     component.cargar();
     component.abrirTrabajoDeRutinas();
     expect(component.seccion).toBe('rutinas');
-    expect(component.detalleForm.id_rutina).toBe(52);
+    expect(component.rutinaGestionAbiertaId).toBe(52);
+    expect(component.rutinasFiltradas.map(r=>r.id_rutina)).toEqual([52]);
+    expect(component.formularioEjercicioVisible).toBeFalse();
+    expect(api.crearDetalleRutina).not.toHaveBeenCalled();
   });
 
   it('el seguimiento permite continuar solo un borrador propio sin abrir la página pública', () => {
@@ -270,7 +339,10 @@ describe('Portal Entrenador - funcionalidad real y acceso seguro', () => {
     component.cargar();
     component.verRutinaDesdeInicio(rutina);
     expect(component.seccion).toBe('rutinas');
-    expect(component.detalleForm.id_rutina).toBe(35);
+    expect(component.rutinaGestionAbiertaId).toBe(35);
+    expect(component.rutinasFiltradas.map(r=>r.id_rutina)).toEqual([35]);
+    expect(component.formularioEjercicioVisible).toBeFalse();
+    expect(api.crearDetalleRutina).not.toHaveBeenCalled();
     expect(component.error).toBe('');
   });
 
@@ -368,21 +440,32 @@ describe('Portal Entrenador - funcionalidad real y acceso seguro', () => {
     expect(component.error).toContain('series');
   });
 
+  it('pide el día de entrenamiento antes de guardar un ejercicio', () => {
+    component.detalleForm = {
+      ...component.detalleForm, id_rutina: 21, ejercicio: 'Sentadilla',
+      series: 4, repeticiones: 10, peso_recomendado: 20, descanso_segundos: 60, dia_entrenamiento: ''
+    };
+    component.agregarEjercicio();
+    expect(api.crearDetalleRutina).not.toHaveBeenCalled();
+    expect(component.error).toContain('día de entrenamiento');
+  });
+
   it('registra correctamente el ejercicio una sola vez', () => {
     const pendiente = new Subject<any>();
     api.crearDetalleRutina.and.returnValue(pendiente.asObservable());
     component.detalleForm = {
       ...component.detalleForm, id_rutina: 21, ejercicio: 'Sentadilla',
-      series: 4, repeticiones: 10, peso_recomendado: 20, descanso_segundos: 60
+      series: 4, repeticiones: 10, peso_recomendado: 20, descanso_segundos: 60, dia_entrenamiento: 'Lunes'
     };
     component.agregarEjercicio();
     component.agregarEjercicio();
-    expect(api.crearDetalleRutina).toHaveBeenCalledTimes(1);
+    expect(api.crearDetalleRutina).toHaveBeenCalledOnceWith(jasmine.objectContaining({id_rutina:21,dia_entrenamiento:'Lunes'}));
     expect(api.crearDetalleRutina.calls.mostRecent().args[0].peso_recomendado).toBe(20);
     pendiente.next({ id_detalle_rutina: 81 });
     pendiente.complete();
     expect(component.guardandoEjercicio).toBeFalse();
-    expect(component.detalleForm.id_rutina).toBe(21);
+    expect(component.formularioEjercicioVisible).toBeFalse();
+    expect(component.detalleEditandoId).toBe(0);
   });
 
   it('al guardar ejercicio muestra inmediatamente los datos confirmados por MySQL', () => {
@@ -392,12 +475,12 @@ describe('Portal Entrenador - funcionalidad real y acceso seguro', () => {
     api.crearDetalleRutina.and.returnValue(pendiente.asObservable());
     component.detalleForm={
       ...component.detalleForm,id_rutina:21,ejercicio:'Prensa de piernas',
-      series:3,repeticiones:12,peso_recomendado:30,descanso_segundos:60
+      series:3,repeticiones:12,peso_recomendado:30,descanso_segundos:60,dia_entrenamiento:'Martes'
     };
     component.agregarEjercicio();
     expect(component.rutinas[0].detalles.length).toBe(0);
     const ejercicio={id_detalle_rutina:99,id_rutina:21,ejercicio:'Prensa de piernas',
-      series:3,repeticiones:12,peso_recomendado:30,descanso_segundos:60};
+      series:3,repeticiones:12,peso_recomendado:30,descanso_segundos:60,dia_entrenamiento:'Martes'};
     api.cargarPortalEntrenador.and.returnValue(of({
       ...respuesta(),rutinas:[{...borrador,detalles:[ejercicio]}]
     }));
@@ -407,7 +490,8 @@ describe('Portal Entrenador - funcionalidad real y acceso seguro', () => {
     expect(component.rutinas[0].detalles.length).toBe(1);
     expect(component.rutinas[0].detalles[0].ejercicio).toBe('Prensa de piernas');
     expect(component.rutinas[0].detalles[0].peso_recomendado).toBe(30);
-    expect(component.detalleForm.id_rutina).toBe(21);
+    expect(component.formularioEjercicioVisible).toBeFalse();
+    expect(component.detalleEditandoId).toBe(0);
   });
 
   it('no permite alterar una reserva que ya está finalizada', () => {
@@ -941,6 +1025,88 @@ describe('Portal Entrenador - funcionalidad real y acceso seguro', () => {
     pendiente.complete();
     expect(component.rutinas[0].detalles.map((d:any)=>d.id_detalle_rutina)).toEqual([16]);
     expect(component.toast).toContain('actualizada');
+  });
+
+  it('la ventana Registrar ejercicio muestra BRAzo de Antonela con sus datos reales', () => {
+    const peso={id_detalle_rutina:51,id_rutina:21,ejercicio:'PESO',series:4,repeticiones:12,descanso_segundos:60};
+    const brazo={id_detalle_rutina:52,id_rutina:21,ejercicio:'BRAzo',series:3,repeticiones:13,descanso_segundos:64,observaciones:'ya hizo'};
+    const rutina={...component.rutinas[0],id_cliente:11,nombre_rutina:'Brazo',estado:'Activo',
+      cliente:{id_cliente:11,nombres:'Antonela',apellidos:'Ramírez'},
+      detalles:[peso,brazo],ejercicios_completados_ids:[]};
+    component.rutinas=[rutina];
+    component.abrirVerificacionRutina(rutina);
+    expect(component.verificacionRutinaId).toBe(21);
+    expect(component.ejercicioVerificacionActual?.ejercicio).toBe('BRAzo');
+    expect(component.ejercicioVerificacionActual?.series).toBe(3);
+    expect(component.ejercicioVerificacionActual?.repeticiones).toBe(13);
+    expect(component.ejercicioVerificacionActual?.descanso_segundos).toBe(64);
+    expect(component.ejercicioVerificacionActual?.observaciones).toBe('ya hizo');
+    component.seleccionarEjercicioVerificacion(51);
+    expect(component.ejercicioVerificacionActual?.ejercicio).toBe('PESO');
+    expect(component.detalleEditandoId).toBe(0);
+    expect(api.crearDetalleRutina).not.toHaveBeenCalled();
+    component.cerrarVerificacionEjercicio();
+    expect(component.ejercicioVerificacionActual).toBeNull();
+  });
+
+  it('no abre la ventana con ejercicios de otra rutina o de otro entrenador', () => {
+    const rutina={...component.rutinas[0],detalles:[
+      {id_detalle_rutina:52,id_rutina:21,ejercicio:'BRAzo'}
+    ]};
+    component.rutinas=[rutina];
+    component.abrirVerificacionEjercicio(rutina,{id_detalle_rutina:99,ejercicio:'Ajeno'});
+    expect(component.verificacionEjercicioId).toBe(0);
+    expect(component.error).toContain('no pertenece');
+  });
+
+  it('si Dashboard aún no asigna ejercicios, no inventa datos en el formulario', () => {
+    const rutina={...component.rutinas[0],nombre_rutina:'BRAZO',detalles:[]};
+    component.rutinas=[rutina];
+    component.abrirVerificacionRutina(rutina);
+    expect(component.verificacionEjercicioId).toBe(0);
+    expect(component.rutinaGestionAbiertaId).toBe(21);
+    expect(component.errorCumplimiento).toContain('todavía no ha asignado');
+  });
+
+  it('nunca marca completado un borrador ni un ejercicio de otro entrenador', () => {
+    const d={id_detalle_rutina:14,ejercicio:'Sentadilla',series:3,repeticiones:12};
+    const propio={...component.rutinas[0],estado:'Inactivo',detalles:[d]};
+    component.rutinas=[propio];
+    component.marcarEjercicioCompletado(propio,d);
+    expect(api.confirmarCumplimientoEntrenador).not.toHaveBeenCalled();
+    expect(component.errorCumplimiento).toContain('publicada');
+    component.errorCumplimiento='';
+    const otro={...propio,id_entrenador:88,estado:'Activo'};
+    component.marcarEjercicioCompletado(otro,d);
+    expect(api.confirmarCumplimientoEntrenador).not.toHaveBeenCalled();
+  });
+
+  it('solo muestra Completado cuando el servidor confirma que se guardó', () => {
+    const d={id_detalle_rutina:14,ejercicio:'Sentadilla',series:3,repeticiones:12};
+    const r={...component.rutinas[0],estado:'Activo',detalles:[d],ejercicios_completados_ids:[]};
+    component.rutinas=[r];
+    api.rutinasEntrenador.and.returnValue(of([{...r,ejercicios_completados_ids:[14],ejercicios_completados:1}]));
+    const pendiente=new Subject<any>();
+    api.confirmarCumplimientoEntrenador.and.returnValue(pendiente.asObservable());
+    expect(component.ejercicioCumplido(r,d)).toBeFalse();
+    component.marcarEjercicioCompletado(r,d);
+    expect(api.confirmarCumplimientoEntrenador).toHaveBeenCalledOnceWith(21,14);
+    expect(component.totalEjerciciosCompletados(component.rutinas[0])).toBe(0);
+    expect(component.verificandoEjercicioId).toBe(14);
+    pendiente.next({ejercicios_completados_ids:[14],ejercicios_completados:1});
+    pendiente.complete();
+    expect(component.ejercicioCumplido(component.rutinas[0],d)).toBeTrue();
+    expect(component.verificandoEjercicioId).toBe(0);
+  });
+
+  it('si falla el guardado, mantiene Pendiente sin inventar progreso', () => {
+    const d={id_detalle_rutina:14,ejercicio:'Sentadilla',series:3,repeticiones:12};
+    const r={...component.rutinas[0],estado:'Activo',detalles:[d],ejercicios_completados_ids:[]};
+    component.rutinas=[r];
+    api.confirmarCumplimientoEntrenador.and.returnValue(throwError(()=>({status:404})));
+    component.marcarEjercicioCompletado(r,d);
+    expect(component.ejercicioCumplido(component.rutinas[0],d)).toBeFalse();
+    expect(component.errorCumplimiento).toContain('todavía no');
   });
 
   it('Cerrar sesión muestra confirmación del portal y permite cancelar sin salir', () => {
