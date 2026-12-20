@@ -58,17 +58,20 @@ try {
     });
   }
 
-  await paso('Angular abre login',async()=>{
-    await page.goto(base+'/login',{waitUntil:'domcontentloaded'});
-    // El login habilita cada campo al recibir foco para evitar autocompletado visual.
-    // Reproducir primero el clic del usuario: Playwright no puede rellenar un campo readonly.
-    const campoUsuario=page.locator('input[name="identificadorAcceso"]');
-    const campoClave=page.locator('input[name="claveAcceso"]');
+  async function ingresar(pagina,cuenta,contrasena){
+    await pagina.goto(base+'/login',{waitUntil:'domcontentloaded'});
+    // Ambos campos se habilitan al recibir el foco.
+    const campoUsuario=pagina.locator('input[name="identificadorAcceso"]');
+    const campoClave=pagina.locator('input[name="claveAcceso"]');
     await campoUsuario.click();
-    await campoUsuario.fill(usuario);
+    await campoUsuario.fill(cuenta);
     await campoClave.click();
-    await campoClave.fill(clave);
-    await page.locator('.mq-login-submit').click();
+    await campoClave.fill(contrasena);
+    await pagina.locator('.mq-login-submit').click();
+  }
+
+  await paso('Angular abre login',async()=>{
+    await ingresar(page,usuario,clave);
     await page.waitForURL('**/admin',{timeout:30000});
     await page.locator('.mg-current-topbar h1').waitFor({timeout:30000});
     await page.screenshot({path:'evidencias-dashboard/Inicio_Dashboard.png',fullPage:true});
@@ -1262,10 +1265,7 @@ try {
     const contextoCliente=await browser.newContext({viewport:{width:1280,height:800},locale:'es-PE'});
     try{
       const clientePage=await contextoCliente.newPage();
-      await clientePage.goto(base+'/login',{waitUntil:'domcontentloaded'});
-      await clientePage.locator('input[name=email]').fill(username);
-      await clientePage.locator('input[name=password]').fill(password);
-      await clientePage.locator('.mq-login-submit').click();
+      await ingresar(clientePage,username,password);
       await clientePage.waitForURL('**/usuario',{timeout:25000});
       const autenticado=await clientePage.evaluate(async()=>{
         const token=localStorage.getItem('mallqui_token')||sessionStorage.getItem('mallqui_token');
@@ -1461,10 +1461,7 @@ try {
     try{
       const coach=await contextoCoach.newPage();
       coach.on('dialog',dialog=>dialog.accept());
-      await coach.goto(base+'/login',{waitUntil:'domcontentloaded'});
-      await coach.locator('input[name=email]').fill('entrenador_pruebas_e2e');
-      await coach.locator('input[name=password]').fill(clave);
-      await coach.locator('.mq-login-submit').click();
+      await ingresar(coach,'entrenador_pruebas_e2e',clave);
       await coach.waitForURL('**/entrenador',{timeout:25000});
       await coach.locator('.trainer-overview').waitFor({timeout:25000});
       // Requisito no funcional: entrenador en un teléfono de 390 px.
@@ -1620,10 +1617,7 @@ try {
         locale:'es-PE',timezoneId:'America/Lima'});
       try{
         const socio=await contextoSocio.newPage();
-        await socio.goto(base+'/login',{waitUntil:'domcontentloaded'});
-        await socio.locator('input[name=email]').fill('portal-cliente-e2e');
-        await socio.locator('input[name=password]').fill('AccesoPortalTemporal2026!');
-        await socio.locator('.mq-login-submit').click();
+        await ingresar(socio,'portal-cliente-e2e','AccesoPortalTemporal2026!');
         await socio.waitForURL('**/usuario',{timeout:25000});
         await socio.locator('.member-mobile-bottom-nav').getByRole('button',{name:/Entrenar/}).click();
         await socio.locator('.member-main').waitFor({timeout:15000});
@@ -2060,10 +2054,7 @@ try {
     const socio=await browser.newContext({viewport:{width:1280,height:800},locale:'es-PE'});
     try{
       const cliente=await socio.newPage();
-      await cliente.goto(base+'/login',{waitUntil:'domcontentloaded'});
-      await cliente.locator('input[name=email]').fill('portal-cliente-e2e');
-      await cliente.locator('input[name=password]').fill('AccesoPortalTemporal2026!');
-      await cliente.locator('.mq-login-submit').click();
+      await ingresar(cliente,'portal-cliente-e2e','AccesoPortalTemporal2026!');
       await cliente.waitForURL('**/usuario',{timeout:25000});
       await cliente.locator('.mallqui-apex-menu').getByRole('button',{name:'Productos',exact:true}).click();
       await cliente.waitForFunction(()=>
