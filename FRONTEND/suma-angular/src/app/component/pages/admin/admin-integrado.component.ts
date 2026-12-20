@@ -1574,7 +1574,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
           <div class="management-heading">
             <div>
               <h2>Historial de pagos de membresías</h2>
-              <p>Los pagos digitales se registran automáticamente. Los pagos en efectivo quedan pendientes hasta ser confirmados en recepción.</p>
+              <p>En un pago completado, pulsa SUNAT para revisar la boleta o factura. Confirma primero los pagos en efectivo en recepción.</p>
             </div>
             <button class="admin-secondary" type="button" (click)="cambiarSegcion('historial-ventas')">Comprobantes de ventas</button>
             <span class="big-number">{{pagos.length}}</span>
@@ -1621,7 +1621,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
                 </ng-container>
                 <button *ngIf="p.estado_pago==='Completado'" type="button" class="table-action"
                   (click)="verComprobantePago(p)">Ver comprobante</button>
-                <app-sunat-emision *ngIf="p.estado_pago==='Completado'" origen="pago" [id]="p.id_pago"
+                <app-sunat-emision *ngIf="p.estado_pago==='Completado'" origen="pago" [id]="p.id_pago" [concepto]="planPago(p)==='-' ? 'Membresía' : planPago(p)"
                   [total]="p.monto" [cliente]="clientePago(p)" [dni]="(p.cliente_membresia || p.clienteMembresia)?.cliente?.dni" (aceptado)="verComprobantePago(p)"></app-sunat-emision>
                 <small *ngIf="p.estado_pago!=='Pendiente' && p.estado_pago!=='Completado'">Sin constancia</small>
               </td>
@@ -2091,7 +2091,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
                   <td><b>S/ {{v.total | number:'1.2-2'}}</b></td>
                   <td>{{v.estado || 'Registrado'}}</td>
                   <td>
-                    <app-sunat-emision *ngIf="v.estado==='Registrado' && v.id_venta" origen="venta" [id]="v.id_venta"
+                    <app-sunat-emision *ngIf="v.estado==='Registrado' && v.id_venta" origen="venta" [id]="v.id_venta" concepto="Venta de productos"
                       [total]="v.total" [cliente]="nombreClienteVenta(v.cliente)" [dni]="v.cliente?.dni"></app-sunat-emision>
                     <button class="admin-secondary" type="button" (click)="abrirRegistroBoletaVenta(v)">Vincular boleta emitida</button></td>
                 </tr>

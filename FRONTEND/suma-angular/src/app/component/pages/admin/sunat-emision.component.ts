@@ -30,13 +30,24 @@ interface EstadoSunat {
           <h2>{{origen==='pago' ? 'Membresía' : 'Venta'}} #{{id}}</h2>
           <button type="button" class="admin-secondary" [disabled]="ocupado" (click)="panel.close()">Cerrar</button>
         </header>
-        <strong>{{cliente}} · S/ {{total | number:'1.2-2'}}</strong>
+        <section class="resumen" *ngIf="!datos?.numero && datos?.estado!=='VINCULADA'; else identificado"
+                 aria-label="Vista previa del cobro">
+          <strong>{{tipo==='01' ? 'Factura' : 'Boleta'}} · Vista previa</strong>
+          <small>Sin valor tributario</small>
+          <dl>
+            <dt>Empresa</dt><dd>Mallqui Gym</dd>
+            <dt>Cliente</dt><dd>{{cliente || 'Sin identificar'}}</dd>
+            <dt>Concepto</dt><dd>{{concepto}}</dd>
+            <dt>Total</dt><dd>S/ {{total | number:'1.2-2'}}</dd>
+          </dl>
+        </section>
+        <ng-template #identificado><strong>{{cliente}} · S/ {{total | number:'1.2-2'}}</strong></ng-template>
         <p *ngIf="ocupado" role="status">Procesando la solicitud…</p>
         <p *ngIf="error" role="alert">{{error}}</p>
         <ng-container *ngIf="datos as d">
           <p *ngIf="d.modo==='beta'" class="aviso">PRUEBA SUNAT · Sin valor tributario. Se usan datos ficticios del cliente.</p>
           <p *ngIf="d.modo==='produccion' && d.estado==='DISPONIBLE'" class="aviso">Emisión real a SUNAT. Revisa el importe y el destinatario.</p>
-          <p *ngIf="d.estado==='DESACTIVADA'">La emisión está desactivada. Configura SUNAT en el servidor del gimnasio.</p>
+          <p *ngIf="d.estado==='DESACTIVADA'">La emisión está desactivada. Falta configurar SUNAT en el servidor de Mallqui Gym.</p>
           <p *ngIf="d.estado==='VINCULADA'">El cobro ya tiene un comprobante vinculado.</p>
           <form *ngIf="d.estado==='DISPONIBLE'" #form="ngForm" (ngSubmit)="emitir(d)">
             <label>Tipo de comprobante
@@ -91,6 +102,12 @@ interface EstadoSunat {
     dialog { margin:auto; padding:0; width:min(440px,94vw); max-height:90dvh; color:#f4f4f5; background:#202124; border:1px solid #51545a; }
     dialog::backdrop { background:rgba(0,0,0,.66); }
     .fiscal { font-family:system-ui,sans-serif; padding:22px; white-space:normal; text-align:left; font-size:14px; line-height:1.5; }
+    .resumen { color:#202124; background:#fafafa; padding:18px; gap:4px; }
+    .resumen strong { font-size:17px; }
+    .resumen small { color:#874400; font-size:13px; font-weight:700; }
+    dl { display:grid; grid-template-columns:auto minmax(0,1fr); gap:10px 16px; margin:10px 0 0; }
+    dd { margin:0; text-align:right; overflow-wrap:anywhere; }
+    dl :nth-last-child(-n+2) { border-top:1px solid #d2d4d8; padding-top:10px; font-weight:700; }
     .fiscal, form, section, label { display:grid; gap:14px; }
     header,.acciones,.confirmar { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
     .confirmar { flex-wrap:nowrap; }
@@ -107,6 +124,7 @@ export class SunatEmisionComponent {
   @Input({required: true}) id!: number;
   @Input({required: true}) total!: number;
   @Input({required: true}) cliente!: string;
+  @Input({required: true}) concepto!: string;
   @Input() dni?: string;
   @Output() aceptado = new EventEmitter<void>();
   datos?: EstadoSunat;
@@ -123,6 +141,7 @@ export class SunatEmisionComponent {
 
   abrir(panel: HTMLDialogElement): void {
     this.datos = undefined;
+    this.tipo = '';
     this.confirmado = false;
     this.ruc = this.razon = '';
     panel.showModal();
@@ -154,7 +173,9 @@ export class SunatEmisionComponent {
       error: (e: HttpErrorResponse) => {
         this.confirmado = false;
         if (!e.status || e.status >= 500 && e.status !== 503) this.datos = undefined;
-        this.error = e.error?.message || e.error?.mensaje || 'No se pudo confirmar el estado. Vuelve a abrir SUNAT para consultarlo.';
+        this.error = e.status === 404 && !this.datos
+          ? 'El servidor todavía no permite consultar la emisión de este cobro. Puedes revisar los datos en la vista previa.'
+          : e.error?.message || e.error?.mensaje || 'No se pudo confirmar el estado. Vuelve a abrir SUNAT para consultarlo.';
       }
     });
   }

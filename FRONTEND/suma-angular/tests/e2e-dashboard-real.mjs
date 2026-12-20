@@ -1937,6 +1937,10 @@ try {
     await fila.locator('app-sunat-emision').getByRole('button',{name:/Comprobante SUNAT de venta/}).click();
     const fiscal=page.getByRole('dialog',{name:'Emisión electrónica SUNAT'});
     await fiscal.getByText(/La emisión está desactivada/).waitFor({timeout:12000});
+    const resumen=await fiscal.getByRole('region',{name:'Vista previa del cobro'}).innerText();
+    assert.match(resumen,/Sin valor tributario/);
+    assert.match(resumen,/Venta de productos/);
+    assert.match(resumen,/S\/ 40[.,]00/);
     assert.equal(await fiscal.locator('button[type=submit]').count(),0);
     await fiscal.getByRole('button',{name:'Cerrar'}).click();
 
