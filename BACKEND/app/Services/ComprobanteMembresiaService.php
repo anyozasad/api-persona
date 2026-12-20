@@ -50,7 +50,7 @@ class ComprobanteMembresiaService
         $cdrCodigo = trim((string) ($cpe?->cdr_codigo ?? ''));
         $tipoCpe = (string) ($cpe?->tipo_documento ?? '');
         $esComprobanteElectronico = $cpe !== null
-            && $tipoCpe === '03'
+            && in_array($tipoCpe, ['01', '03'], true)
             && BoletaElectronicaValidator::esCoherente(
                 (array) $cpe, 'documento_adquirente_tipo', 'documento_adquirente_numero'
             )
@@ -64,7 +64,7 @@ class ComprobanteMembresiaService
             'id_pago' => $pago->id_pago,
             'comprobante_electronico' => $esComprobanteElectronico,
             'tipo_comprobante' => $esComprobanteElectronico
-                ? 'BOLETA DE VENTA ELECTRÓNICA'
+                ? ($tipoCpe === '01' ? 'FACTURA ELECTRÓNICA' : 'BOLETA DE VENTA ELECTRÓNICA')
                 : 'CONSTANCIA INTERNA DE PAGO',
             'tipo_documento' => $esComprobanteElectronico ? $tipoCpe : null,
             'serie' => $esComprobanteElectronico ? $serie : null,
@@ -118,7 +118,7 @@ class ComprobanteMembresiaService
             // Un código de barras interno no es el QR fiscal de SUNAT.
             'codigo_barras' => null,
             'nota_tributaria' => $esComprobanteElectronico
-                ? 'Boleta electrónica vinculada a su emisor. Verifica su validez en SUNAT mediante RUC, serie, número, fecha e importe.'
+                ? 'Comprobante electrónico vinculado a su emisor. Verifica su validez en SUNAT mediante RUC, serie, número, fecha e importe.'
                 : 'Constancia de pago del gimnasio. No constituye una boleta de venta electrónica. La emisión tributaria requiere RUC habilitado, un emisor autorizado y el registro del CPE ante SUNAT.',
         ];
     }

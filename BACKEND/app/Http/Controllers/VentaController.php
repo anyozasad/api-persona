@@ -243,6 +243,12 @@ class VentaController extends Controller
         $venta = DB::transaction(function () use ($request, $id, $datos, $inventario, $cajaService) {
             $venta = Venta::with('detalles')->lockForUpdate()->findOrFail($id);
 
+            if (Schema::hasTable('sunat_emisiones') && DB::table('sunat_emisiones')->where([
+                'modo' => 'produccion', 'origen' => 'venta', 'origen_id' => $venta->id_venta,
+            ])->where('estado', '!=', 'RECHAZADA')->exists()) {
+                throw ValidationException::withMessages(['venta' => ['Primero revisa el comprobante y tramita la corrección fiscal correspondiente.']]);
+            }
+
             if (($venta->estado ?? 'Registrado') === 'Anulado') {
                 throw ValidationException::withMessages(['venta' => ['La venta ya se encuentra anulada.']]);
             }

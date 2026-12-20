@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\DB;
 
 use App\Http\Controllers\Api\PersonaController;
 use App\Http\Controllers\CursoController;
+use App\Http\Controllers\SunatController;
 use App\Http\Controllers\MembresiaController;
 use App\Http\Controllers\ClaseController;
 use App\Http\Controllers\AuthController;
@@ -228,8 +229,6 @@ Route::middleware(['auth:sanctum', 'rol:Cliente', 'auditoria'])->prefix('mi-cuen
     Route::get('/progreso', [ExperienciaClienteController::class, 'progreso']);
     Route::get('/mediciones', [ExperienciaClienteController::class, 'mediciones']);
     Route::post('/mediciones', [ExperienciaClienteController::class, 'registrarMedicion']);
-    Route::get('/mediciones', [ExperienciaClienteController::class, 'mediciones']);
-    Route::post('/mediciones', [ExperienciaClienteController::class, 'registrarMedicion']);
     Route::get('/meta', [ExperienciaClienteController::class, 'meta']);
     Route::put('/meta', [ExperienciaClienteController::class, 'guardarMeta']);
     Route::get('/calendario', [ExperienciaClienteController::class, 'calendario']);
@@ -298,6 +297,13 @@ Route::middleware(['auth:sanctum', 'rol:Administrador', 'auditoria'])->group(fun
     Route::apiResource('/pagos-membresia', PagoMembresiaController::class)->only(['index', 'show']);
     Route::post('/pagos-membresia/{idPago}/confirmar', [SolicitudPagoMembresiaController::class, 'confirmar']);
     Route::post('/pagos-membresia/{idPago}/rechazar', [SolicitudPagoMembresiaController::class, 'rechazar']);
+    Route::prefix('sunat/{origen}/{id}')->where(['origen' => 'pago|venta', 'id' => '[1-9][0-9]*'])
+        ->middleware('throttle:30,1')->group(function () {
+            Route::get('/', [SunatController::class, 'estado']);
+            Route::post('/', [SunatController::class, 'emitir']);
+            Route::post('/consulta', [SunatController::class, 'consulta']);
+            Route::get('/{archivo}', [SunatController::class, 'descargar'])->whereIn('archivo', ['xml', 'cdr']);
+        });
     // Registro de un CPE ya emitido por SUNAT/PSE; no genera boletas ficticias.
     Route::post('/pagos-membresia/{idPago}/boleta-electronica', [ComprobanteElectronicoController::class, 'registrar']);
     Route::post('/membresias/contratar', [MembresiaProcesoController::class, 'contratar']);

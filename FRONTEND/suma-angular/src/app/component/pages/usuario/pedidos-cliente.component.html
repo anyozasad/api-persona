@@ -134,6 +134,8 @@
         </table>
         <div class="mg-orders-cpe-total">
           <p>Gravadas: S/ {{c.subtotal || 0 | number:'1.2-2'}}</p>
+          <p *ngIf="c.exoneradas">Exoneradas: S/ {{c.exoneradas | number:'1.2-2'}}</p>
+          <p *ngIf="c.inafectas">Inafectas: S/ {{c.inafectas | number:'1.2-2'}}</p>
           <p>IGV: S/ {{c.igv || 0 | number:'1.2-2'}}</p>
           <strong>TOTAL: S/ {{c.total | number:'1.2-2'}}</strong>
         </div>
@@ -141,7 +143,7 @@
           <small>CDR informado por el emisor: {{c.cdr_codigo}} · Resumen: {{c.valor_resumen}}</small>
           <div class="mg-orders-cpe-qr" *ngIf="qrFiscal as qr">
             <svg class="mg-orders-cpe-qr-svg" [attr.viewBox]="'0 0 '+qr.size+' '+qr.size"
-                 role="img" aria-label="Código QR fiscal de la boleta electrónica">
+                 role="img" aria-label="Código QR fiscal del comprobante">
               <rect x="0" y="0" [attr.width]="qr.size" [attr.height]="qr.size" fill="#fff"></rect>
               <path [attr.d]="qr.path" fill="#000"></path>
             </svg>

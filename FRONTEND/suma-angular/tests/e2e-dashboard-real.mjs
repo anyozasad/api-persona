@@ -58,17 +58,20 @@ try {
     });
   }
 
-  await paso('Angular abre login',async()=>{
-    await page.goto(base+'/login',{waitUntil:'domcontentloaded'});
-    // El login habilita cada campo al recibir foco para evitar autocompletado visual.
-    // Reproducir primero el clic del usuario: Playwright no puede rellenar un campo readonly.
-    const campoUsuario=page.locator('input[name="identificadorAcceso"]');
-    const campoClave=page.locator('input[name="claveAcceso"]');
+  async function ingresar(pagina,cuenta,contrasena){
+    await pagina.goto(base+'/login',{waitUntil:'domcontentloaded'});
+    // Ambos campos se habilitan al recibir el foco.
+    const campoUsuario=pagina.locator('input[name="identificadorAcceso"]');
+    const campoClave=pagina.locator('input[name="claveAcceso"]');
     await campoUsuario.click();
-    await campoUsuario.fill(usuario);
+    await campoUsuario.fill(cuenta);
     await campoClave.click();
-    await campoClave.fill(clave);
-    await page.locator('.mq-login-submit').click();
+    await campoClave.fill(contrasena);
+    await pagina.locator('.mq-login-submit').click();
+  }
+
+  await paso('Angular abre login',async()=>{
+    await ingresar(page,usuario,clave);
     await page.waitForURL('**/admin',{timeout:30000});
     await page.locator('.mg-current-topbar h1').waitFor({timeout:30000});
     await page.screenshot({path:'evidencias-dashboard/Inicio_Dashboard.png',fullPage:true});
@@ -240,9 +243,14 @@ try {
       'Nuevo socio y Ver pagos siguen accesibles después de las estadísticas.');
     assert.equal(await page.locator('.mg-first-steps-grid .mg-admin-step-photo').count(),3,
       'Socios, membresías y reservas deben mostrar sus fotos locales.');
+    // GymDash oculta estas fotos con CSS. Verificar los recursos también cuando
+    // el navegador aplaza la carga de imágenes lazy que están fuera de pantalla.
+    await page.locator('.mg-first-steps-grid .mg-admin-step-photo').evaluateAll(fotos=>{
+      for(const foto of fotos) foto.loading='eager';
+    });
     await page.waitForFunction(()=>{
-      const img=document.querySelector('.mg-first-steps-grid .mg-admin-step-photo');
-      return Boolean(img && img.complete && img.naturalWidth>0);
+      const fotos=Array.from(document.querySelectorAll('.mg-first-steps-grid .mg-admin-step-photo'));
+      return fotos.length===3 && fotos.every(img=>img.complete && img.naturalWidth>0);
     },null,{timeout:12000});
     await page.screenshot({
       path:'evidencias-dashboard/20_Panel_operativo_compacto.png',
@@ -1078,8 +1086,10 @@ try {
       botones.map(boton=>boton.getAttribute('aria-label'))),
       ['Abrir Socios para registrar y consultar','Abrir Membresías para consultar vigencia y pagos','Abrir Reservas para consultar clases y horarios'],
       'Los accesos de Inicio deben explicar su destino y la tarea disponible.');
-    assert.equal(await inicio.locator('button').count(),3,
-      'Los tres accesos rápidos son los únicos botones del resumen.');
+    assert.equal(await inicio.locator('.mg-home-shortcuts button').count(),3,
+      'El bloque de accesos rápidos debe conservar sus tres botones.');
+    assert.equal(await inicio.getByRole('button',{name:'Pagos y SUNAT',exact:true}).count(),1,
+      'La cabecera debe ofrecer un único acceso directo a los cobros.');
 
     // Comprobar hover en navegador: valores visibles y cifras recibidas
     // de Laravel; no hay series falsas ni dependencia de bibliotecas externas.
@@ -1116,6 +1126,14 @@ try {
     await herramientas.getByRole('button',{name:'Abrir detalle'}).click();
     assert.equal(await herramientas.locator('app-admin-dashboard-tools').count(),1,
       'Las funciones de análisis avanzado no se borran, se trasladan a Reportes.');
+  });
+
+  await paso('Pagos y SUNAT abre el historial de cobros y el de ventas', async()=>{
+    await page.goto(base+'/admin',{waitUntil:'domcontentloaded'});
+    await page.getByRole('button',{name:'Pagos y SUNAT',exact:true}).click();
+    await page.getByRole('heading',{name:'Historial de pagos de membresías',exact:true}).waitFor();
+    await page.getByRole('button',{name:'Comprobantes de ventas',exact:true}).click();
+    await page.locator('.admin-list-card h2').filter({hasText:'Historial de ventas'}).first().waitFor();
   });
 
   await paso('Formulario de socios en la página, sin oscurecer ni duplicar scroll',async()=>{
@@ -1247,10 +1265,7 @@ try {
     const contextoCliente=await browser.newContext({viewport:{width:1280,height:800},locale:'es-PE'});
     try{
       const clientePage=await contextoCliente.newPage();
-      await clientePage.goto(base+'/login',{waitUntil:'domcontentloaded'});
-      await clientePage.locator('input[name=email]').fill(username);
-      await clientePage.locator('input[name=password]').fill(password);
-      await clientePage.locator('.mq-login-submit').click();
+      await ingresar(clientePage,username,password);
       await clientePage.waitForURL('**/usuario',{timeout:25000});
       const autenticado=await clientePage.evaluate(async()=>{
         const token=localStorage.getItem('mallqui_token')||sessionStorage.getItem('mallqui_token');
@@ -1446,10 +1461,7 @@ try {
     try{
       const coach=await contextoCoach.newPage();
       coach.on('dialog',dialog=>dialog.accept());
-      await coach.goto(base+'/login',{waitUntil:'domcontentloaded'});
-      await coach.locator('input[name=email]').fill('entrenador_pruebas_e2e');
-      await coach.locator('input[name=password]').fill(clave);
-      await coach.locator('.mq-login-submit').click();
+      await ingresar(coach,'entrenador_pruebas_e2e',clave);
       await coach.waitForURL('**/entrenador',{timeout:25000});
       await coach.locator('.trainer-overview').waitFor({timeout:25000});
       // Requisito no funcional: entrenador en un teléfono de 390 px.
@@ -1605,10 +1617,7 @@ try {
         locale:'es-PE',timezoneId:'America/Lima'});
       try{
         const socio=await contextoSocio.newPage();
-        await socio.goto(base+'/login',{waitUntil:'domcontentloaded'});
-        await socio.locator('input[name=email]').fill('portal-cliente-e2e');
-        await socio.locator('input[name=password]').fill('AccesoPortalTemporal2026!');
-        await socio.locator('.mq-login-submit').click();
+        await ingresar(socio,'portal-cliente-e2e','AccesoPortalTemporal2026!');
         await socio.waitForURL('**/usuario',{timeout:25000});
         await socio.locator('.member-mobile-bottom-nav').getByRole('button',{name:/Entrenar/}).click();
         await socio.locator('.member-main').waitFor({timeout:15000});
@@ -1903,8 +1912,10 @@ try {
       JSON.stringify(respuestaVenta).slice(0,700));
     assert.equal(Number(respuestaVenta?.venta?.total),40,
       'El total guardado en MySQL no coincide con lo mostrado al cobrar.');
-    const numero=String(respuestaVenta?.numero_comprobante||'');
-    assert.match(numero,/^B001-\d{8}$/,'La boleta no se generó correctamente.');
+    const numero=String(respuestaVenta?.numero_venta||'');
+    assert.match(numero,/^VTA-\d{8}$/,'Falta la referencia interna del cobro.');
+    assert.equal(respuestaVenta.numero_comprobante,null,'El cobro aún no tiene serie fiscal.');
+    assert.equal(respuestaVenta.boleta_electronica_emitida,false);
     await page.screenshot({
       path:'evidencias-dashboard/40_Cobro_real_guardado_MySQL.png',
       fullPage:true,animations:'disabled'
@@ -1915,6 +1926,17 @@ try {
     const fila=page.locator('.management-table tbody tr').filter({hasText:numero}).first();
     await fila.waitFor({timeout:25000});
     assert.match(await fila.innerText(),/40[.,]00/,'El historial perdió el cobro de S/ 40.');
+
+    // El entorno aislado solo consulta el estado. Ninguna llamada externa a SUNAT.
+    await fila.locator('app-sunat-emision').getByRole('button',{name:/Comprobante SUNAT de venta/}).click();
+    const fiscal=page.getByRole('dialog',{name:'Emisión electrónica SUNAT'});
+    await fiscal.getByText(/La emisión está desactivada/).waitFor({timeout:12000});
+    const resumen=await fiscal.getByRole('region',{name:'Vista previa del cobro'}).innerText();
+    assert.match(resumen,/Sin valor tributario/);
+    assert.match(resumen,/Venta de productos/);
+    assert.match(resumen,/S\/ 40[.,]00/);
+    assert.equal(await fiscal.locator('button[type=submit]').count(),0);
+    await fiscal.getByRole('button',{name:'Cerrar'}).click();
 
     await page.goto(base+'/productos',{waitUntil:'domcontentloaded'});
     const filaProducto=page.locator('app-productos .tabla-productos tr')
@@ -2032,10 +2054,7 @@ try {
     const socio=await browser.newContext({viewport:{width:1280,height:800},locale:'es-PE'});
     try{
       const cliente=await socio.newPage();
-      await cliente.goto(base+'/login',{waitUntil:'domcontentloaded'});
-      await cliente.locator('input[name=email]').fill('portal-cliente-e2e');
-      await cliente.locator('input[name=password]').fill('AccesoPortalTemporal2026!');
-      await cliente.locator('.mq-login-submit').click();
+      await ingresar(cliente,'portal-cliente-e2e','AccesoPortalTemporal2026!');
       await cliente.waitForURL('**/usuario',{timeout:25000});
       await cliente.locator('.mallqui-apex-menu').getByRole('button',{name:'Productos',exact:true}).click();
       await cliente.waitForFunction(()=>

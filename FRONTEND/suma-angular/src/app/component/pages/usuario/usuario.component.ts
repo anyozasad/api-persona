@@ -1,3 +1,4 @@
+import { imprimirQrFiscal } from '../../../shared/boleta-qr';
 import { Component, OnInit, OnDestroy, ViewEncapsulation, ViewChild, ElementRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -5900,7 +5901,7 @@ export class UsuarioComponent implements OnInit, OnDestroy {
       ? '<div class="nota-legal">CPE vinculado al emisor: '+safe(c?.estado_sunat||'')+
         ' · CDR: '+safe(c?.cdr_codigo||'-')+
         '. Consulta su validez en el portal SUNAT con RUC, serie, número, fecha e importe.</div>'+
-        '<div class="qr-fallback">Datos del QR fiscal proporcionados por el emisor: '+safe(c?.qr_texto||'-')+'</div>'+
+        imprimirQrFiscal(c?.qr_texto)+
         '<div class="nota-legal"><a href="https://ww3.sunat.gob.pe/ol-ti-itconsvalicpe/ConsValiCpe.htm">Consultar validez en SUNAT</a></div>'
       : '<div class="qr"><img src="'+safe(codigoLocal)+'" alt="Identificador interno del pago">'+
         '<div class="qr-fallback">Referencia interna: '+safe(numero)+'</div></div>'+
