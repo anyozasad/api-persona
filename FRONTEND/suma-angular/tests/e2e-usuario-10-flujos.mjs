@@ -50,11 +50,35 @@ try{
   await page.locator('.member-page').waitFor({timeout:20000});
   console.log('OK: login de socio en interfaz real y rol Cliente');
 
+  // Comprobar la portada de socios en el mismo tamaño que el navegador de escritorio.
+  await page.setViewportSize({width:1366,height:636});
+  await page.goto(base+'/usuario?modulo=inicio',{waitUntil:'domcontentloaded'});
+  const resumen=page.locator('#mg-informacion-inicio');
+  await resumen.waitFor({state:'visible',timeout:30000});
+  assert.equal(await page.locator('.mg-home-shortcuts-title').count(),0);
+  assert.ok(!(await page.locator('body').innerText()).includes('EXPLORA TU ESPACIO'));
+  const nav=page.locator('.mallqui-apex-menu.mg-overview-nav');
+  assert.deepEqual((await nav.locator('button').allTextContents()).map(t=>t.trim()),
+    ['Inicio','Mi rutina','Mi progreso','Mis pagos','Productos','Ayuda']);
+  await page.screenshot({path:evidence+'/escritorio-inicio.png',animations:'disabled'});
+  await page.locator('.mallqui-apex-copy .apex-primary').click();
+  await page.waitForFunction(()=>document.querySelector('#mg-informacion-inicio').getBoundingClientRect().top<innerHeight/2);
+  for (const bloque of ['routine','payment','progress','membership']) {
+    await resumen.locator('.mg-overview-'+bloque).waitFor({state:'visible'});
+  }
+  await resumen.screenshot({path:evidence+'/escritorio-resumen.png',animations:'disabled'});
+  await resumen.getByRole('button',{name:'Ver pagos',exact:true}).click();
+  await page.locator('.mg-pay-reference-history').waitFor({state:'visible'});
+  await page.screenshot({path:evidence+'/escritorio-pagos.png',animations:'disabled'});
+  console.log('OK: Inicio, Más información y Ver pagos del portal recuperado');
+  await page.setViewportSize({width:390,height:844});
+
   const modulos=[
     {id:'inicio',selector:'.member-dashboard',nombre:'Inicio'},
     {id:'rutinas',selector:'.mg-routines-page h1',nombre:'Mis rutinas'},
+    {id:'progreso',selector:'app-cliente-experiencia',nombre:'Mi progreso'},
     {id:'clases',selector:'.classes-live-page h1',nombre:'Clases'},
-    {id:'pagos',selector:'.membership-real-module h1',nombre:'Membresía'},
+    {id:'pagos',selector:'.mg-pay-reference-top h2',nombre:'Mis pagos'},
     {id:'productos',selector:'.member-shop-page h1',nombre:'Productos'},
     {id:'soporte',selector:'app-cliente-experiencia',nombre:'Ayuda'},
     {id:'perfil',selector:'.hero-photo-perfil h1',nombre:'Perfil'}
@@ -74,7 +98,10 @@ try{
       'Desbordamiento horizontal en '+modulo.nombre+': '+JSON.stringify(dimensiones));
     assert.ok(!(await page.locator('.member-loading-card').count()),
       'El portal volvió a bloquearse con pantalla de carga completa: '+modulo.nombre);
-    if(modulo.id!=='inicio'){
+    if(['rutinas','pagos'].includes(modulo.id)){
+      const volver=page.locator('.member-mobile-bottom-nav button').filter({hasText:'Inicio'});
+      assert.ok(await volver.isVisible(),'Inicio debe quedar disponible desde '+modulo.nombre);
+    }else if(modulo.id!=='inicio'){
       const ubicacion=page.locator('.member-task-breadcrumb');
       assert.ok(await ubicacion.isVisible(),'Falta ubicación en '+modulo.nombre);
       assert.match(await ubicacion.innerText(),/Inicio/);

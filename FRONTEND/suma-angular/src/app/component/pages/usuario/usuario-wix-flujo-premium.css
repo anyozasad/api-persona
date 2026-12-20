@@ -731,7 +731,7 @@
   color:#b9cbd0!important;
 }
 .member-page.mg-black-interiors.mg-six-help app-cliente-experiencia .support-quick-grid{
-  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
   gap:11px!important;margin-top:20px!important;border:0!important;
 }
 .member-page.mg-black-interiors.mg-six-help app-cliente-experiencia .support-quick-grid>button{
@@ -2218,7 +2218,7 @@ app-usuario>.member-page{
 .member-page.wix-reference-interior.mg-black-interiors.mg-six-help
 .member-main > app-cliente-experiencia .support-quick-grid{
   display:grid!important;
-  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
   gap:12px!important;
 }
 .member-page.wix-reference-interior.mg-black-interiors.mg-six-help

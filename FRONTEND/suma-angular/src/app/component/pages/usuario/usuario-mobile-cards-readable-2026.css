@@ -1,0 +1,96 @@
+/* Mallqui Gym - SOCIOS / USUARIO.
+   Ancho legible en el celular, sin modificar la interfaz Wix de escritorio. */
+@media(max-width:900px) {
+  #mallqui-mobile-member#mallqui-mobile-member {
+    display:block!important;position:relative!important;
+    width:100%!important;min-width:0!important;max-width:100%!important;
+    margin:0!important;overflow-x:clip!important;box-sizing:border-box!important;
+  }
+  #mallqui-mobile-member#mallqui-mobile-member .member-main {
+    display:block!important;width:100%!important;
+    min-width:0!important;max-width:100%!important;
+    margin:0!important;box-sizing:border-box!important;
+  }
+  #mallqui-mobile-member#mallqui-mobile-member :is(
+    .member-dashboard,.mallqui-apex-home,.mallqui-apex-dashboard,
+    .mg-overview-home,.member-workspace,.mallqui-apex-section,
+    .member-products-section,.member-shop-page,.member-routines-page,
+    .member-profile-content,.member-account-content) {
+    min-width:0!important;max-width:100%!important;
+    box-sizing:border-box!important;
+  }
+  #mallqui-mobile-member#mallqui-mobile-member :is(
+    .mg-overview-grid,.mallqui-apex-grid,.mallqui-products-home-grid,
+    .mg-overview-progress-numbers) {
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    min-width:0!important;max-width:100%!important;gap:12px!important;
+  }
+  #mallqui-mobile-member#mallqui-mobile-member :is(
+    .mg-overview-grid,.mallqui-apex-grid,.mallqui-products-home-grid
+  )>article {
+    min-width:0!important;max-width:100%!important;box-sizing:border-box!important;
+  }
+  #mallqui-mobile-member#mallqui-mobile-member .mallqui-apex-bottom {
+    max-width:100%!important;min-width:0!important;
+  }
+  #mallqui-mobile-member#mallqui-mobile-member .mallqui-apex-copy {
+    min-width:0!important;max-width:100%!important;box-sizing:border-box!important;
+  }
+  #mallqui-mobile-member#mallqui-mobile-member :is(
+    .member-table-wrap,.member-table-scroll,.member-payments-table,
+    .member-history-wrap,.mg-table-responsive,.member-responsive-table
+  ){
+    max-width:100%!important;min-width:0!important;
+    overflow-x:auto!important;-webkit-overflow-scrolling:touch!important;
+  }
+  #mallqui-mobile-member#mallqui-mobile-member :is(
+    .mg-overview-grid,.mallqui-apex-grid,.member-routine-cards,
+    .member-profile-summary,.member-workspace) :is(
+    h2,h3,p,span,strong,small
+  ){
+    max-width:100%!important;min-width:0!important;
+    overflow-wrap:break-word!important;word-break:normal!important;hyphens:none!important;
+  }
+}
+@media(max-width:620px) {
+  #mallqui-mobile-member#mallqui-mobile-member :is(
+    .mg-overview-grid,.mallqui-apex-grid,.mallqui-products-home-grid,
+    .mg-overview-progress-numbers
+  ){
+    grid-template-columns:minmax(0,1fr)!important;gap:13px!important;
+  }
+  #mallqui-mobile-member#mallqui-mobile-member :is(
+    .mg-overview-grid,.mallqui-apex-grid,.mallqui-products-home-grid
+  )>article {
+    width:100%!important;min-width:0!important;max-width:100%!important;
+    height:auto!important;box-sizing:border-box!important;
+  }
+  #mallqui-mobile-member#mallqui-mobile-member .mg-overview-home {
+    padding-left:14px!important;padding-right:14px!important;
+  }
+  #mallqui-mobile-member#mallqui-mobile-member .mallqui-apex-actions {
+    display:flex!important;flex-direction:column!important;align-items:stretch!important;
+    width:100%!important;max-width:100%!important;gap:10px!important;
+  }
+  #mallqui-mobile-member#mallqui-mobile-member .mallqui-apex-actions button {
+    width:100%!important;max-width:100%!important;
+    min-height:44px!important;box-sizing:border-box!important;
+  }
+  #mallqui-mobile-member#mallqui-mobile-member .mallqui-apex-bottom {
+    width:100%!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+  #mallqui-mobile-member#mallqui-mobile-member :is(
+    .mg-overview-home,.mg-overview-grid,.mallqui-apex-grid,.mallqui-products-home-grid
+  ) :is(h2,h3,p,strong,span,small) {
+    white-space:normal!important;word-break:normal!important;
+    overflow-wrap:break-word!important;hyphens:none!important;
+  }
+  #mallqui-mobile-member#mallqui-mobile-member :is(
+    .mallqui-apex-dashboard,.member-shop-page,.member-products-section
+  ){
+    padding-left:12px!important;padding-right:12px!important;
+    box-sizing:border-box!important;
+  }
+}
