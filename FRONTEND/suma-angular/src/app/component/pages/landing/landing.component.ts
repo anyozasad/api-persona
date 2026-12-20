@@ -8,7 +8,7 @@ import { GymApiService } from '../../../core/services/gym-api.service';
   selector: 'app-landing',
   standalone: true,
   imports: [CommonModule, RouterLink, FormsModule],
-  styleUrls: ['../mallqui-landing.css', '../mallqui-landing-mobile.css'],
+  styleUrls: ['../mallqui-landing.css', '../mallqui-landing-mobile.css', '../mallqui-victorias-wix.css'],
   template: `
     <div class="mq-public-home">
       <svg class="mq-photo-filters" aria-hidden="true" focusable="false">
@@ -41,7 +41,7 @@ import { GymApiService } from '../../../core/services/gym-api.service';
             <a href="#inicio" (click)="irA('inicio', $event)">INICIO</a>
             <a href="#entrenamiento" (click)="irA('entrenamiento', $event)">ENTRENAMIENTO</a>
             <a href="#entrenador" (click)="irA('entrenador', $event)">SOBRE MÍ</a>
-            <a href="#victorias" (click)="irA('victorias', $event)">VICTORIAS</a>
+            <a href="#victorias" class="mq-menu-victorias" [class.mq-menu-victorias-active]="seccionActiva==='victorias'" [attr.aria-current]="seccionActiva==='victorias' ? 'location' : null" (click)="irA('victorias', $event)">VICTORIAS</a>
             <a href="#gimnasio" (click)="irA('gimnasio', $event)">GIMNASIO</a>
             <a routerLink="/clases-gym">RESERVAR SESIÓN</a>
             <a routerLink="/planes">PLANES Y PRECIOS</a>
@@ -137,23 +137,19 @@ import { GymApiService } from '../../../core/services/gym-api.service';
           </div>
         </section>
 
-        <section id="victorias" class="mq-victories">
-          <div class="mq-gallery-cta">
-            <p>COMIENZA HOY A ENTRENAR</p>
-            <a routerLink="/clases-gym">Reservar sesión</a>
-          </div>
-
-          <div class="mq-gallery">
-            <button
-              type="button"
-              class="mq-gallery-item"
-              *ngFor="let foto of galeria; let i = index"
-              [class.mq-gallery-wide]="i === 1 || i === 4"
-              (click)="abrirGaleria(i)"
-              [attr.aria-label]="'Abrir ' + foto.texto">
-              <img [src]="foto.img" [alt]="foto.alt" loading="lazy" decoding="async" (error)="imagenAlternativa($event)">
-              <span>{{foto.texto}}</span>
-            </button>
+        <!-- Victorias: fondo local de boxeo inspirado en la referencia Wix,
+             contenido HTML accesible en lugar de afiche, sin logo ni cintas naranjas. -->
+        <section id="victorias" class="mq-victories mq-victories-mallqui-2023"
+                 aria-labelledby="mq-victorias-title">
+          <div class="mq-victorias-wix-backdrop" aria-hidden="true"></div>
+          <div class="mq-victorias-wix-inner">
+            <h2 id="mq-victorias-title" class="mq-victorias-wix-title">
+              NUESTRAS <span>VICTORIAS</span>
+            </h2>
+            <p class="mq-victorias-wix-message">
+              Gracias a nuestros atletas por representarnos en este torneo local.
+            </p>
+            <p class="mq-victorias-wix-place">PUCALLPA · PERÚ</p>
           </div>
         </section>
 
@@ -323,6 +319,7 @@ import { GymApiService } from '../../../core/services/gym-api.service';
 })
 export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
   menuMovilAbierto = false;
+  seccionActiva = 'inicio';
   gymInfo: any = {};
   toast = '';
   heroIndex = 0;
@@ -334,6 +331,7 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
   private toastTimer?: ReturnType<typeof setTimeout>;
   private readonly hashChangeHandler = (): void => {
     const id = window.location.hash.replace('#', '').trim();
+    this.seccionActiva = id || 'inicio';
     if (id) {
       this.scrollToSection(id, 'smooth');
     }
@@ -503,6 +501,7 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
     this.parallaxHandler();
 
     const id = window.location.hash.replace('#', '').trim();
+    this.seccionActiva = id || 'inicio';
     if (id) {
       setTimeout(() => this.scrollToSection(id, 'auto', true), 60);
     } else {
@@ -545,6 +544,7 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
 
   irA(id: string, event?: Event): void {
     event?.preventDefault();
+    this.seccionActiva = id;
 
     if (window.location.hash !== '#' + id) {
       window.history.pushState(null, '', '#' + id);
