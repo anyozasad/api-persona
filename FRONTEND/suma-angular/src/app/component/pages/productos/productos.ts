@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -16,16 +16,24 @@ import { AuthService } from '../../../auth.service';
   styleUrl: './productos.css'
 })
 export class ProductosComponent implements OnInit {
+  @Output() productosActualizados = new EventEmitter<void>();
   productos: Producto[] = [];
   diagnosticoFotos: DiagnosticoFotosProducto | null = null;
   errorDiagnostico = '';
   categorias: Categoria[] = [];
   editando = false;
   formularioVisible = false;
+  stockEditable: number | null = null;
+  private stockAlAbrirFormulario = 0;
+  fotoNuevaFormulario = false;
+  fotoFormularioQuitada = false;
   cargando = false;
+  sincronizando = false;
   mensaje = '';
   error = '';
   busqueda = '';
+  categoriaGaleria = 'Todas';
+  ordenGaleria: 'disponibilidad'|'precio-asc'|'precio-desc'|'nombre' = 'disponibilidad';
   procesandoImagen = false;
   guardando = false;
   fotoCargandoId: number | null = null;
@@ -61,13 +69,20 @@ export class ProductosComponent implements OnInit {
     this.listar();
   }
 
-  listar(limpiarError = true): void {
-    this.cargando = true;
+  listar(limpiarError = true, silencioso = false): void {
+    if (this.sincronizando) return;
+    this.sincronizando = true;
+    if (!silencioso) this.cargando = true;
     if (limpiarError) this.error = '';
     this.productoService.listar().subscribe({
       next: d => {
-        this.productos = Array.isArray(d) ? d : [];
+        this.sincronizando = false;
         this.cargando = false;
+        if (!Array.isArray(d)) {
+          this.error = 'El servidor devolvió un catálogo inválido. Se conservan los datos de la consulta anterior.';
+          return;
+        }
+        this.productos = d;
         this.cargarDiagnosticoFotos();
 
         // Consultar inventario y fotos debe ser de solo lectura.
@@ -75,6 +90,7 @@ export class ProductosComponent implements OnInit {
         // categorías ni imágenes sin una acción explícita del administrador.
       },
       error: e => {
+        this.sincronizando = false;
         this.cargando = false;
         this.diagnosticoFotos = null;
         this.error = this.mensajeError(e, 'No se pudieron obtener los productos. Comprueba la conexión con Laravel y la base MySQL.');
@@ -125,6 +141,7 @@ export class ProductosComponent implements OnInit {
     this.error = '';
     this.guardando = true;
     const fotoEsperada = this.producto.foto;
+    // Conservar el valor requerido por MySQL sin mostrar una casilla duplicada.
     this.productoService.guardar(this.producto).subscribe({
       next: registrado => {
         this.guardando = false;
@@ -135,6 +152,7 @@ export class ProductosComponent implements OnInit {
             ? 'Producto y fotografía guardados correctamente en MySQL.'
             : 'Producto registrado correctamente.';
         }
+        this.productosActualizados.emit();
         this.limpiarFormulario();
         // No borrar la advertencia si el backend no confirmó la fotografía.
         this.listar(false);
@@ -157,21 +175,28 @@ export class ProductosComponent implements OnInit {
     this.imagenSolicitud++;
     this.procesandoImagen = false;
     this.producto = { ...p };
+    this.stockAlAbrirFormulario = Number(p.stock || 0);
+    this.stockEditable = this.stockAlAbrirFormulario;
+    this.fotoNuevaFormulario = false;
+    this.fotoFormularioQuitada = false;
     this.editando = true;
     this.formularioVisible = true;
     this.llevarAlFormulario();
   }
 
-  /** El usuario debe llegar al formulario, no volver al inicio del panel. */
+  /** El modal se abre centrado sin desplazar ni ocultar el catálogo de Productos. */
   private llevarAlFormulario(): void {
     if (typeof document === 'undefined') return;
     setTimeout(() => {
-      const formulario = document.getElementById('mallqui-formulario-producto');
-      if (!formulario) return;
-      formulario.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      formulario.querySelector<HTMLSelectElement>('select[name="id_categoria"]')
+      document.getElementById('mallqui-formulario-producto')
+        ?.querySelector<HTMLInputElement | HTMLSelectElement>(this.editando ? 'input[name="codigo_producto"]' : 'select[name="id_categoria"]')
         ?.focus({ preventScroll: true });
     }, 0);
+  }
+
+  cerrarFormulario(): void {
+    if (this.guardando || this.procesandoImagen) return;
+    this.limpiarFormulario();
   }
 
   actualizar(): void {
@@ -180,8 +205,18 @@ export class ProductosComponent implements OnInit {
       this.error = 'La fotografía todavía se está preparando. Guarda los cambios cuando termine.';
       return;
     }
+    // La cifra visible corresponde al inventario real, no al mínimo de alerta.
+    const stockDeseado = this.stockEditable;
+    if (stockDeseado === null || !Number.isSafeInteger(stockDeseado) || stockDeseado < 0) {
+      this.error = 'Escribe una cantidad válida de unidades (0 o un número entero positivo).';
+      return;
+    }
+
     const id = this.producto.id_producto;
+    const cambioDeExistencias = stockDeseado !== this.stockAlAbrirFormulario;
     this.guardando = true;
+    this.mensaje = '';
+    this.error = '';
     const datos: Partial<Producto> = {
       id_categoria: this.producto.id_categoria,
       codigo_producto: this.producto.codigo_producto,
@@ -190,23 +225,65 @@ export class ProductosComponent implements OnInit {
       foto: this.producto.foto ?? null,
       precio_compra: this.producto.precio_compra,
       precio_venta: this.producto.precio_venta,
+      // Preservar el umbral de alerta: no confundirlo con el stock del catálogo.
       stock_minimo: this.producto.stock_minimo,
       unidad_medida: this.producto.unidad_medida,
       estado: this.producto.estado
     };
+
+    const finalizar = (actualizado: Producto): void => {
+      this.guardando = false;
+      if (datos.foto && actualizado.foto !== datos.foto) {
+        this.error = 'Se guardaron los datos, pero el servidor no confirmó la fotografía. Verifica el registro.';
+      } else {
+        this.mensaje = cambioDeExistencias
+          ? 'Producto y cantidad del catálogo actualizados correctamente.'
+          : (datos.foto ? 'Producto y fotografía actualizados correctamente en MySQL.' : 'Producto actualizado correctamente.');
+      }
+      this.productosActualizados.emit();
+      this.limpiarFormulario();
+      this.listar(false);
+    };
+
+    const mostrarFalloStock = (e: any): void => {
+      this.guardando = false;
+      this.error = 'Los datos del producto se actualizaron, pero NO se pudo cambiar el stock. ' +
+        this.mensajeError(e, 'Revisa la cantidad y vuelve a intentarlo.');
+      this.productosActualizados.emit();
+      this.listar(false);
+    };
+
     this.productoService.actualizar(id, datos).subscribe({
       next: actualizado => {
-        this.guardando = false;
-        if (datos.foto && actualizado.foto !== datos.foto) {
-          this.error = 'Se guardaron los datos, pero el servidor no confirmó la fotografía. Verifica el registro.';
-        } else {
-          this.mensaje = datos.foto
-            ? 'Producto y fotografía actualizados correctamente en MySQL.'
-            : 'Producto actualizado correctamente.';
+        if (!cambioDeExistencias) {
+          finalizar(actualizado);
+          return;
         }
-        this.limpiarFormulario();
-        // No borrar la advertencia si el backend no confirmó la fotografía.
-        this.listar(false);
+        // Leer el inventario real otra vez antes de calcular un ajuste.
+        this.productoService.buscar(id).subscribe({
+          next: actual => {
+            const stockActual = Number(actual.stock);
+            if (!Number.isSafeInteger(stockActual) || stockActual < 0) {
+              mostrarFalloStock({error:{message:'El servidor devolvió una cantidad no válida.'}});
+              return;
+            }
+            const diferencia = stockDeseado - stockActual;
+            if (diferencia === 0) {
+              finalizar(actualizado);
+              return;
+            }
+            this.productoService.ajustarStock({
+              id_producto: id,
+              tipo: diferencia > 0 ? 'Entrada' : 'Salida',
+              cantidad: Math.abs(diferencia),
+              motivo: 'Corrección manual de existencias desde Editar producto'
+            }).subscribe({
+              next: () => finalizar(actualizado),
+              error: mostrarFalloStock
+            });
+          },
+          error: mostrarFalloStock
+        });
       },
       error: e => {
         this.guardando = false;
@@ -218,7 +295,7 @@ export class ProductosComponent implements OnInit {
   eliminar(id: number): void {
     if (!confirm('¿Deseas desactivar este producto?')) return;
     this.productoService.eliminar(id).subscribe({
-      next: r => { this.mensaje = r.mensaje; this.listar(); },
+      next: r => { this.mensaje = r.mensaje; this.productosActualizados.emit(); this.listar(false); },
       error: e => this.error = this.mensajeError(e, 'No se pudo desactivar el producto.')
     });
   }
@@ -239,18 +316,109 @@ export class ProductosComponent implements OnInit {
     return this.productos.reduce((total, p) => total + (Number(p.stock || 0) * Number(p.precio_compra || 0)), 0);
   }
 
+  /** Los filtros de Administración equivalen a los que usa Usuario.
+   * El inventario conserva todos los registros reales de MySQL. */
+  private textoFiltroCatalogo(valor:any):string {
+    return String(valor??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+      .toLocaleLowerCase('es').trim();
+  }
+
+  categoriaVisibleCatalogo(p:Producto):string {
+    const relacion=String(p.categoria?.nombre_categoria||'').trim();
+    if(relacion)return relacion;
+    return this.categorias.find(c=>Number(c.id_categoria)===Number(p.id_categoria))?.nombre_categoria || 'Sin categoría';
+  }
+
+  get categoriasGaleria():string[] {
+    return [...new Set(this.productos
+      .filter(p=>!/^producto\s+prueba(?:\s+\d+)?$/i.test(String(p.nombre_producto||'').trim()))
+      .map(p=>this.categoriaVisibleCatalogo(p)))]
+      .sort((x,y)=>x.localeCompare(y,'es'));
+  }
+
   get productosFiltrados(): Producto[] {
-    const termino = this.busqueda.trim().toLowerCase();
-    if (!termino) return this.productos;
-    return this.productos.filter(p => {
-      const categoria = String(p.categoria?.nombre_categoria ?? p.id_categoria ?? '').toLowerCase();
-      return [
-        p.nombre_producto,
-        p.codigo_producto,
-        p.descripcion,
-        categoria
-      ].some(valor => String(valor ?? '').toLowerCase().includes(termino));
+    const q=this.textoFiltroCatalogo(this.busqueda);
+    const filtrados=this.productos.filter(p=>{
+      const categoria=this.categoriaVisibleCatalogo(p);
+      const validoBusqueda=!q || [p.nombre_producto,p.codigo_producto,p.descripcion,categoria]
+        .some(s=>this.textoFiltroCatalogo(s).includes(q));
+      return validoBusqueda &&
+        (this.categoriaGaleria==='Todas' || categoria===this.categoriaGaleria);
     });
+    return filtrados.sort((a,b)=>{
+      if(this.ordenGaleria==='precio-asc')return Number(a.precio_venta)-Number(b.precio_venta);
+      if(this.ordenGaleria==='precio-desc')return Number(b.precio_venta)-Number(a.precio_venta);
+      if(this.ordenGaleria==='nombre')return String(a.nombre_producto||'').localeCompare(String(b.nombre_producto||''),'es');
+      return Number(Number(b.stock)>0 && Number(b.precio_venta)>0) -
+             Number(Number(a.stock)>0 && Number(a.precio_venta)>0);
+    });
+  }
+
+  get productosGaleria():Producto[] {
+    return this.productosFiltrados.filter(p=>
+      !p.estado || String(p.estado).toLowerCase()==='activo')
+      .filter(p=>!/^producto\s+prueba(?:\s+\d+)?$/i.test(String(p.nombre_producto||'').trim()));
+  }
+
+  trackProductoGaleria(_index:number,p:Producto):number { return Number(p.id_producto||0); }
+
+  /** Reutilizar los mismos archivos fotográficos que muestra el portal Usuario,
+   * sin asignar imágenes ficticias ni modificar imágenes almacenadas en MySQL. */
+  fotoGaleriaUsuario(p:Producto):string {
+    const codigo=String(p.codigo_producto||'').trim().toUpperCase();
+    if(/^MG-RV-\d{2}$/.test(codigo)){
+      const numero=Number(codigo.slice(-2));
+      const extensiones=['jpg','png','jpg','jpeg','jpg','jpg','jpg','jpg','jpg','jpg',
+        'jpg','jpg','jpg','jpg','jpg','png','jpg','jpg','jpg','jpg','jpg','png',
+        'jpg','jpg','jpg','jpg','png','png','png','jpg'];
+      if(numero>=1&&numero<=extensiones.length)
+        return '/assets/mallqui/marcas-reales/'+codigo.toLowerCase()+'.'+extensiones[numero-1];
+    }
+    const nombre=this.textoFiltroCatalogo(p.nombre_producto).replace(/\s+/g,' ');
+    const conocidos:Record<string,string>={
+      'level pro creatine monohydrate 250 g':'level-pro-creatine',
+      'shaker un 20 anos - blanco':'shaker-un-blanco',
+      'universe nutrition bcaa 6000 - fruit punch':'un-bcaa-6000',
+      'hd blueberry 135 ml - bebida energetica':'hd-blueberry-135',
+      'universe nutrition bigm vainilla 2 kg':'un-bigm-vainilla',
+      'universe nutrition collagen pro - fruit punch':'un-collagen-pro',
+      'universe nutrition noxrage - fruit punch':'un-noxrage-fruit-punch',
+      'an pro mass xl - sobre 60 g':'an-pro-mass-xl',
+      'correas para pesas an usa - azul':'an-usa-correas-azul',
+      'universe nutrition noxrage - citrus punch':'un-noxrage-citrus-punch'
+    };
+    const estudio=conocidos[nombre];
+    if(estudio)return '/assets/mallqui/productos-ia/'+estudio+'-studio-v2.png';
+    return this.fotoVisible(p.foto) ? String(p.foto) : '/assets/mallqui/producto-sin-imagen.svg';
+  }
+
+  /** Muestra en Editar la fotografía real que YA aparece en el catálogo.
+   * No cambia el campo foto de MySQL salvo que el administrador suba otra imagen. */
+  get fotoFormularioVista():string {
+    if(this.fotoFormularioQuitada)return '';
+    if(this.fotoNuevaFormulario && this.fotoVisible(this.producto.foto))
+      return String(this.producto.foto);
+    if(this.editando){
+      const imagenCatalogo=this.fotoGaleriaUsuario(this.producto);
+      if(imagenCatalogo!=='/assets/mallqui/producto-sin-imagen.svg')
+        return imagenCatalogo;
+    }
+    return this.fotoVisible(this.producto.foto) ? String(this.producto.foto) : '';
+  }
+
+  fotoFormularioError(e:Event):void {
+    this.fotoGaleriaError(e,this.producto);
+  }
+
+  fotoGaleriaError(e:Event,p:Producto):void{
+    const img=e.target as HTMLImageElement|null;
+    if(!img)return;
+    const fotoReal=this.fotoVisible(p.foto) ? String(p.foto) : '';
+    if(img.dataset['respaldo']!=='1' && fotoReal && img.src!==fotoReal){
+      img.dataset['respaldo']='1';img.src=fotoReal;return;
+    }
+    img.onerror=null;
+    img.src='/assets/mallqui/producto-sin-imagen.svg';
   }
 
   esStockBajo(p: Producto): boolean {
@@ -342,6 +510,7 @@ export class ProductosComponent implements OnInit {
             return;
           }
           this.productos = this.productos.map(p => p.id_producto === id ? guardado : p);
+          this.productosActualizados.emit();
           this.galeriaProducto = null;
           this.mensaje = 'Fotografía guardada en MySQL para ' + item.nombre_producto + '.';
           this.cargarDiagnosticoFotos();
@@ -472,6 +641,8 @@ export class ProductosComponent implements OnInit {
             this.producto.foto = null;
           } else {
             this.producto.foto = fotoValida;
+            this.fotoNuevaFormulario = true;
+            this.fotoFormularioQuitada = false;
           }
         } catch {
           this.error = 'No se pudo procesar la imagen seleccionada.';
@@ -505,6 +676,8 @@ export class ProductosComponent implements OnInit {
     this.imagenSolicitud++;
     this.procesandoImagen = false;
     this.producto.foto = null;
+    this.fotoNuevaFormulario = false;
+    this.fotoFormularioQuitada = true;
   }
 
   cerrarSesion(): void {
@@ -517,8 +690,12 @@ export class ProductosComponent implements OnInit {
   limpiarFormulario(): void {
     this.imagenSolicitud++;
     this.procesandoImagen = false;
+    this.fotoNuevaFormulario = false;
+    this.fotoFormularioQuitada = false;
     const cat = this.categorias[0]?.id_categoria ?? 0;
     this.producto = this.productoVacio();
+    this.stockEditable = null;
+    this.stockAlAbrirFormulario = 0;
     this.producto.id_categoria = cat;
     this.editando = false;
     this.formularioVisible = false;

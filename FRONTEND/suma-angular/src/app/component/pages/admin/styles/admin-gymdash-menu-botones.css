@@ -256,10 +256,6 @@
  display:none!important;
 }
 
-#mallqui-gymdash-reference .client-editor-form :is(input,select,textarea){
- font-size:16px!important;
-}
-
 #mallqui-gymdash-reference#mallqui-gymdash-reference
  .mg-mantis-profile-dropdown .gd-other-areas .gd-other-area-group{
  display:flex!important;flex-direction:column!important;gap:2px!important;

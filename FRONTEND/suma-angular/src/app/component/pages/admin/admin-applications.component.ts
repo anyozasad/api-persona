@@ -246,15 +246,9 @@ export class AdminApplicationsComponent implements OnInit, OnChanges {
     {id:'seguimiento',nombre:'Seguimiento',icono:'⌁',descripcion:'Controlar actividad y progreso de socios',grupo:'Socios'},
     {id:'progreso-fisico',nombre:'Progreso físico',icono:'▤',descripcion:'Medidas y evolución individual',grupo:'Socios'},
     {id:'nutricion',nombre:'Nutrición',icono:'◇',descripcion:'Gestionar fichas y planes nutricionales',grupo:'Socios'},
-    {id:'ventas',nombre:'Comercio electrónico / ventas',icono:'◈',descripcion:'Productos, pedidos y registros de venta',grupo:'Comercio'},
     {id:'productos',nombre:'Catálogo de productos',icono:'▣',descripcion:'CRUD de productos e imágenes locales',grupo:'Comercio'},
-    {id:'inventario',nombre:'Inventario',icono:'▦',descripcion:'Productos, movimientos y existencias',grupo:'Comercio'},
     {id:'kardex',nombre:'Kardex y stock',icono:'▤',descripcion:'Historial de entradas, salidas y ajustes',grupo:'Comercio'},
     {id:'categorias',nombre:'Categorías',icono:'⊞',descripcion:'Clasificar productos',grupo:'Comercio'},
-    {id:'proveedores',nombre:'Proveedores',icono:'♧',descripcion:'Contactos y compras a proveedores',grupo:'Comercio'},
-    {id:'compras',nombre:'Compras',icono:'▣',descripcion:'Entradas de productos y documentos',grupo:'Comercio'},
-    {id:'caja',nombre:'Caja',icono:'S/',descripcion:'Apertura, movimientos y cierre',grupo:'Comercio'},
-    {id:'gastos',nombre:'Gastos',icono:'↘',descripcion:'Controlar egresos del gimnasio',grupo:'Comercio'},
     {id:'facturas',nombre:'Facturación',icono:'▤',descripcion:'Administrar documentos y facturas internas',grupo:'Comercio'},
     {id:'documentos-socio',nombre:'Documentos de socios',icono:'▤',descripcion:'Consultar constancias de pago confirmadas',grupo:'Comercio'},
     {id:'tablas-admin',nombre:'Tablas avanzadas',icono:'▤',descripcion:'Filtros, ordenamiento, paginación y CSV',grupo:'Sistema'},
@@ -272,7 +266,7 @@ export class AdminApplicationsComponent implements OnInit, OnChanges {
   busquedaApp = '';
   mostrarTodasAplicaciones = false;
   /** Opciones distintas de los cinco accesos habituales del menú lateral. */
-  readonly aplicacionesSugeridas=['renovaciones','compras','ventas','inventario','soporte','calendario-admin'];
+  readonly aplicacionesSugeridas=['renovaciones','productos','comunicacion','soporte','calendario-admin'];
 
   hoyISO = this.formatearFecha(new Date());
   fechaSeleccionada = this.hoyISO;

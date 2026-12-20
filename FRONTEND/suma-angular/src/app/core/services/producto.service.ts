@@ -61,6 +61,16 @@ export class ProductoService {
     return this.http.put<Producto>(`${this.apiUrl}/${id}`, producto);
   }
 
+  ajustarStock(datos: {
+    id_producto: number;
+    tipo: 'Entrada' | 'Salida';
+    cantidad: number;
+    motivo: string;
+  }): Observable<{ mensaje: string; stock?: number }> {
+    // Ruta existente de Administración: funciona con esquema moderno y legacy.
+    return this.http.post<{ mensaje: string; stock?: number }>('/api/gym-admin/productos/ajustar-stock', datos);
+  }
+
   actualizarFoto(id: number, foto: string): Observable<Producto> {
     return this.http.patch<Producto>(`${this.apiUrl}/${id}/foto`, { foto });
   }
