@@ -7,27 +7,28 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { AdminApiService } from './admin-api.service';
 import { AuthService } from './auth.service';
 import { ProductosComponent } from './pages/productos/productos';
-import { AdminComunicacionComponent } from './admin-comunicacion.component';
 import { AdminClienteFichaComponent } from './admin-cliente-ficha.component';
+import { AdminComunicacionComponent } from './admin-comunicacion.component';
 import { AdminGymSuiteComponent } from './admin-gym-suite.component';
 import { AdminApplicationsComponent } from './admin-applications.component';
 import { AdminDashboardToolsComponent } from './admin-dashboard-tools.component';
+import { AdminEstadisticasFigmaComponent } from './admin-estadisticas-figma.component';
 import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 'rxjs';
 
 @Component({
   selector: 'app-admin-integrado',
   standalone: true,
-  imports: [CommonModule, FormsModule, SunatEmisionComponent, ProductosComponent, AdminComunicacionComponent, AdminClienteFichaComponent, AdminGymSuiteComponent, AdminApplicationsComponent, AdminDashboardToolsComponent],
-  styleUrls: ['../mallqui-admin.css', '../ui-readable.css', './styles/admin-live.css', '../crossfit-final.css', './styles/admin-dashboard-polish.css', './styles/admin-dashboard-premium.css', './styles/admin-mantis-interactions.css', './styles/admin-dashboard-refined.css', './styles/admin-mantis-reference.css', './styles/admin-efsrt-validation.css', './styles/admin-mallqui-original-palette.css', './styles/admin-claridad.css', './styles/admin-efsrt-simplificado.css', './styles/admin-navegacion-clara.css', './styles/admin-usabilidad.css', './styles/admin-ux-claridad-final.css', './styles/admin-auditoria-practica.css', './styles/admin-pasos-faciles.css', './styles/admin-experiencia-amigable.css', './styles/admin-carbon-premium.css', './styles/admin-reservas-claras.css', './styles/admin-ui-product-finish.css', './styles/admin-mobile-topbar.css', './styles/admin-identidad-premium-real.css', './styles/admin-diseno-referencia-vigorlook.css', './styles/admin-vigorlook-sistema-unificado.css', './styles/admin-navegacion-interior-editorial.css', './styles/admin-menu-logout-premium-final.css', './styles/admin-notificaciones-vigorlook-premium.css', './styles/admin-cinco-modulos-refinados.css', './styles/admin-gymdash-figma-2026.css', './styles/admin-gymdash-layout-final.css', './styles/admin-gymdash-fidelidad-final.css', './styles/admin-gymdash-captura-exacta.css', './styles/admin-gymdash-usuarios-cards.css', './styles/admin-gymdash-menu-botones.css'],
+  imports: [CommonModule, FormsModule, SunatEmisionComponent, ProductosComponent, AdminComunicacionComponent, AdminClienteFichaComponent, AdminGymSuiteComponent, AdminApplicationsComponent, AdminDashboardToolsComponent, AdminEstadisticasFigmaComponent],
+  styleUrls: ['../mallqui-admin.css', '../ui-readable.css', './styles/admin-live.css', '../crossfit-final.css', './styles/admin-dashboard-polish.css', './styles/admin-dashboard-premium.css', './styles/admin-mantis-interactions.css', './styles/admin-dashboard-refined.css', './styles/admin-mantis-reference.css', './styles/admin-efsrt-validation.css', './styles/admin-mallqui-original-palette.css', './styles/admin-claridad.css', './styles/admin-efsrt-simplificado.css', './styles/admin-navegacion-clara.css', './styles/admin-usabilidad.css', './styles/admin-ux-claridad-final.css', './styles/admin-auditoria-practica.css', './styles/admin-pasos-faciles.css', './styles/admin-experiencia-amigable.css', './styles/admin-carbon-premium.css', './styles/admin-reservas-claras.css', './styles/admin-ui-product-finish.css', './styles/admin-mobile-topbar.css', './styles/admin-identidad-premium-real.css', './styles/admin-diseno-referencia-vigorlook.css', './styles/admin-vigorlook-sistema-unificado.css', './styles/admin-navegacion-interior-editorial.css', './styles/admin-menu-logout-premium-final.css', './styles/admin-notificaciones-vigorlook-premium.css', './styles/admin-cinco-modulos-refinados.css', './styles/admin-gymdash-figma-2026.css', './styles/admin-gymdash-layout-final.css', './styles/admin-gymdash-fidelidad-final.css', './styles/admin-gymdash-captura-exacta.css', './styles/admin-gymdash-usuarios-cards.css', './styles/admin-gymdash-menu-botones.css', './styles/admin-gymdash-config-fiel.css', './styles/admin-rutinas-figma-fiel.css', './styles/admin-usuarios-figma-fiel.css', './styles/admin-ejercicios-modal-figma.css', './styles/admin-gymdash-menu-colapsable.css', './styles/admin-gymdash-cuenta-final.css', './styles/admin-mobile-responsive-final-2026.css', './styles/admin-gymdash-productos-final.css', './styles/admin-mobile-cards-readable-2026.css', './styles/admin-entradas-suaves-2026.css', './styles/admin-ventas-productos-figma-final-2026.css'],
   encapsulation: ViewEncapsulation.None,
   template: `
-  <div id="mallqui-gymdash-reference" class="admin-shell admin-home-redesign mg-admin-studio mg-admin-vigorlook" [class.admin-sidebar-collapsed]="sidebarCerrado" [class.mg-mantis-collapsed]="sidebarCerrado" [class.mg-mantis-dark]="modoDashboard==='oscuro'" [class.mg-mantis-compact]="densidadDashboard==='compacta'" [class.mg-gymdash-home]="seccion==='dashboard'" [class.gd-members-screen]="seccion==='clientes'" [class.gd-figma-primary]="gdVistaFigmaPrincipal">
+  <div id="mallqui-gymdash-reference" class="admin-shell admin-home-redesign mg-admin-studio mg-admin-vigorlook" [class.admin-sidebar-collapsed]="sidebarCerrado" [class.mg-mantis-collapsed]="sidebarCerrado" [class.mg-mantis-dark]="modoDashboard==='oscuro'" [class.mg-mantis-compact]="densidadDashboard==='compacta'" [class.mg-gymdash-home]="seccion==='dashboard'" [class.gd-members-screen]="seccion==='clientes'" [class.gd-figma-primary]="gdVistaFigmaPrincipal" [class.gd-products-screen]="seccion==='productos'">
     <header class="mg-current-topbar">
       <div class="mg-mantis-identity">
         <button type="button" class="mg-mantis-icon-button mg-mantis-nav-toggle" (click)="toggleSidebar()"
           [attr.aria-label]="sidebarCerrado ? 'Expandir menú' : 'Contraer menú'" [attr.title]="sidebarCerrado ? 'Expandir menú' : 'Contraer menú'">☰</button>
         <div class="mg-top-greeting">
-          <h1>{{seccion==='dashboard' ? 'Dashboard' : tituloActual}}</h1>
+          <h1>{{seccion==='dashboard' ? 'Panel de Control' : tituloActual}}</h1>
           <span>{{fechaDashboard}}</span>
         </div>
       </div>
@@ -67,11 +68,11 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
         <button type="button" class="mg-mantis-profile-button"
           (click)="alternarPerfilMantis()" [attr.aria-expanded]="perfilAbiertoMantis"
           aria-label="Opciones de mi cuenta" title="Opciones de mi cuenta">
-          <span class="gd-user-avatar" aria-hidden="true">{{(auth.usuario?.nombre_usuario || 'MG').slice(0,2).toUpperCase()}}</span>
+          <span class="gd-user-avatar" aria-hidden="true">{{gdInicialesCuenta}}</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
             <circle cx="12" cy="8" r="3.3"/><path d="M5 20v-1.5a7 7 0 0 1 14 0V20"/>
           </svg>
-          <span class="gd-account-label">{{auth.usuario?.nombre_usuario || 'Administrador'}}</span>
+          <span class="gd-profile-fullname">{{gdNombreCuenta}}</span>
           <span class="gd-account-chevron" aria-hidden="true">⌄</span>
         </button>
         <button type="button" class="mg-mantis-icon-button mg-mantis-exit-button"
@@ -95,7 +96,19 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
             <button type="button" class="mg-vigor-alert-close" (click)="cerrarMenusMantis()" aria-label="Cerrar notificaciones">×</button>
           </div>
         </div>
-        <p class="mg-mantis-dropdown-subtitle" *ngIf="alertasRapidasDashboard.length">Revisa tus tareas pendientes del gimnasio.</p>
+        <div class="mg-admin-payment-alerts" *ngIf="notificacionesPagosRealizados.length" aria-label="Pagos confirmados de clientes">
+          <strong class="mg-admin-payment-alerts-title">PAGOS RECIBIDOS</strong>
+          <button type="button" class="mg-admin-payment-alert" *ngFor="let aviso of notificacionesPagosRealizados.slice(0,8)"
+                  (click)="irAAccesoRapido(aviso.destino)">
+            <span class="mg-admin-payment-alert-icon" aria-hidden="true">S/</span>
+            <span class="mg-admin-payment-alert-content">
+              <strong>{{aviso.cliente}} realizó un pago</strong>
+              <small>{{aviso.concepto}} · S/ {{aviso.monto | number:'1.2-2'}}</small>
+              <small>{{aviso.fecha | date:'dd/MM/yyyy HH:mm'}}</small>
+            </span>
+            <span class="mg-admin-payment-alert-unread" *ngIf="!pagosNotificadosVistos.has(aviso.id)" aria-label="Nuevo"></span>
+          </button>
+        </div>
         <div *ngIf="alertasRapidasDashboard.length" class="mg-vigor-alert-list">
           <button type="button" class="mg-vigor-alert-item" *ngFor="let aviso of alertasRapidasDashboard" (click)="irAAccesoRapido(aviso.id)">
             <span class="mg-mantis-alert-icon" aria-hidden="true">{{aviso.icono}}</span>
@@ -106,28 +119,20 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
             <span class="mg-vigor-alert-arrow" aria-hidden="true">›</span>
           </button>
         </div>
-        <p *ngIf="!alertasRapidasDashboard.length" class="mg-mantis-no-alerts">No tienes pendientes registrados.</p>
+        <p *ngIf="!alertasRapidasDashboard.length && !notificacionesPagosRealizados.length" class="mg-mantis-no-alerts">No tienes avisos registrados.</p>
       </div>
 
-      <div *ngIf="perfilAbiertoMantis" class="mg-mantis-dropdown mg-mantis-profile-dropdown" role="region" aria-label="Perfil del administrador">
+      <div *ngIf="perfilAbiertoMantis" class="mg-mantis-dropdown mg-mantis-profile-dropdown gd-account-final" role="region" aria-label="Opciones de mi cuenta">
         <div class="mg-mantis-dropdown-heading">
           <strong>Mi cuenta</strong>
           <button type="button" (click)="cerrarMenusMantis()" aria-label="Cerrar perfil">×</button>
         </div>
-        <p class="mg-mantis-dropdown-subtitle">{{auth.usuario?.nombre_usuario || 'Administrador'}} · Administrador</p>
-        <button type="button" (click)="irAAccesoRapido('configuracion')">⚙ Ajustes del gimnasio</button>
-        <button type="button" (click)="irAAccesoRapido('auditoria')">▤ Historial de actividad</button>
-        <button type="button" (click)="actualizarSegcionActual(); cerrarMenusMantis()">↻ Actualizar pantalla</button>
-        <button type="button" [attr.aria-expanded]="gdOtrasAreasAbiertas"
-          (click)="gdOtrasAreasAbiertas=!gdOtrasAreasAbiertas">☷ Otras funciones del gimnasio</button>
-        <div *ngIf="gdOtrasAreasAbiertas" class="gd-other-areas" role="group" aria-label="Módulos anteriores de Mallqui Gym">
-          <div class="gd-other-area-group" *ngFor="let area of areasPanelAdmin">
-            <strong>{{area.nombre}}</strong>
-            <button type="button" *ngFor="let tarea of area.opciones"
-              (click)="gdOtrasAreasAbiertas=false;cambiarSegcion(tarea.id)">{{tarea.nombre}}</button>
-          </div>
-        </div>
-        <button type="button" (click)="cerrarMenusMantis(); cerrarSesion()">↪ Cerrar sesión</button>
+        <p class="mg-mantis-dropdown-subtitle">{{gdNombreCuenta}} · Administrador</p>
+        <button type="button" class="gd-account-action" (click)="irAAccesoRapido('configuracion')"><span class="gd-account-menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2m4 0h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></span><span>Ajustes del gimnasio</span></button>
+        <button type="button" class="gd-account-action" (click)="gdAbrirSeguridadCuenta()"><span class="gd-account-menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></span><span>Cambiar contraseña y permisos</span></button>
+        <button type="button" class="gd-account-action" (click)="gdAbrirHerramientasAvanzadas()"><span class="gd-account-menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4 7h7M17 7h3M4 17h3M13 17h7"/><circle cx="14" cy="7" r="3"/><circle cx="10" cy="17" r="3"/></svg></span><span>Herramientas y diagnóstico avanzados</span></button>
+        <button type="button" class="gd-account-action" (click)="actualizarSegcionActual(); cerrarMenusMantis()"><span class="gd-account-menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-4"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0 0 14.9 4"/><path d="M20 20v-5h-5"/></svg></span><span>Actualizar pantalla</span></button>
+        <button type="button" class="gd-account-action gd-account-logout" (click)="cerrarMenusMantis(); cerrarSesion()"><span class="gd-account-menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg></span><span>Cerrar sesión</span></button>
       </div>
     </header>
 
@@ -135,13 +140,12 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
       <section class="mallqui-logout-dialog" role="dialog" aria-modal="true"
                aria-labelledby="mallqui-logout-titulo" aria-describedby="mallqui-logout-descripcion"
                tabindex="-1" (keydown.escape)="!saliendo && (confirmandoSalida=false)">
-        <div class="mallqui-logout-icon" aria-hidden="true">↪</div>
-        <span class="mallqui-logout-eyebrow">CUENTA Y SEGURIDAD</span>
-        <h2 id="mallqui-logout-titulo">¿Deseas cerrar sesión?</h2>
-        <p id="mallqui-logout-descripcion">¿Estás seguro de que deseas salir de tu cuenta?</p>
+        <div class="mallqui-logout-icon" aria-hidden="true"><svg class="mallqui-exit-door-svg" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12.5 3.5H19a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1h-6.5"/><path d="M3.5 12h12"/><path d="m10.5 7 5 5-5 5"/></svg></div>
+        <h2 id="mallqui-logout-titulo">¿Estás seguro de que quieres cerrar sesión?</h2>
+        <p id="mallqui-logout-descripcion">Tendrás que iniciar sesión nuevamente para continuar.</p>
         <div class="mallqui-logout-buttons">
-          <button type="button" class="mallqui-logout-cancel" [disabled]="saliendo" (click)="confirmandoSalida=false">No, cancelar</button>
-          <button type="button" class="mallqui-logout-accept" [disabled]="saliendo" (click)="confirmarCierreSesion()">{{saliendo ? 'Cerrando sesión...' : 'Sí, cerrar sesión'}}</button>
+          <button type="button" class="mallqui-logout-cancel" [disabled]="saliendo" (click)="confirmandoSalida=false">Cancelar</button>
+          <button type="button" class="mallqui-logout-accept" [disabled]="saliendo" (click)="confirmarCierreSesion()"><svg class="mallqui-logout-button-door" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 3.5H19a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1h-6.5"/><path d="M3.5 12h12"/><path d="m10.5 7 5 5-5 5"/></svg>{{saliendo ? 'Cerrando sesión...' : 'Sí, cerrar sesión'}}</button>
         </div>
       </section>
     </div>
@@ -180,14 +184,17 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
         <footer><button type="button" (click)="restablecerAparienciaMantis()">Restablecer apariencia</button></footer>
       </aside>
     </div>
-    <aside class="mg-current-sidebar">
-      <div class="mg-brand" aria-label="GymDash, panel de administración de Mallqui Gym">
+    <button type="button" class="mg-mobile-navigation-backdrop"
+      *ngIf="!sidebarCerrado" (click)="toggleSidebar()"
+      aria-label="Cerrar menú de navegación y volver al contenido"></button>
+    <aside class="mg-current-sidebar" id="mallqui-admin-menu">
+      <div class="mg-brand" aria-label="Mallqui Gym, panel de administración">
         <img class="mg-brand-logo" src="/assets/mallqui-logo.svg" alt="" width="44" height="44">
-        <span class="gd-plain-brand">GymDash</span>
-        <button type="button" class="gd-sidebar-close" [attr.aria-label]="sidebarCerrado ? 'Mostrar navegación' : 'Contraer navegación'" title="Contraer menú" (click)="toggleSidebar()">×</button>
+        <span class="gd-plain-brand">Mallqui Gym</span>
+        <button type="button" class="gd-sidebar-close" [attr.aria-expanded]="!sidebarCerrado" [attr.aria-label]="sidebarCerrado ? 'Expandir menú' : 'Contraer menú'" [attr.title]="sidebarCerrado ? 'Expandir menú' : 'Contraer menú'" (click)="toggleSidebar()">{{sidebarCerrado ? '☰' : '×'}}</button>
       </div>
 
-      <nav class="admin-main-nav mg-clear-navigation mg-focus-sidebar gd-figma-nav" aria-label="Menú principal GymDash">
+      <nav class="admin-main-nav mg-clear-navigation mg-focus-sidebar gd-figma-nav" aria-label="Menú principal de Mallqui Gym">
         <button type="button" *ngFor="let item of gdMenuPrincipal" class="mg-focus-nav-button"
           [class.active]="seccion===item.destino" [attr.aria-current]="seccion===item.destino?'page':null"
           [attr.title]="item.ayuda" (click)="cambiarSegcion(item.destino)">
@@ -215,13 +222,26 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
       <nav class="admin-mobile-modules mg-efsrt-mobile-menu" aria-label="Acceso rápido en móvil">
         <button type="button" [class.active]="seccion==='dashboard'" (click)="cambiarSegcion('dashboard')"><span>⌂</span><b>Inicio</b></button>
         <button type="button" [class.active]="seccion==='clientes'" (click)="cambiarSegcion('clientes')"><span>♙</span><b>Socios</b></button>
-        <button type="button" [class.active]="seccion==='reservas'" (click)="cambiarSegcion('reservas')"><span>◫</span><b>Reservas</b></button>
         <button type="button" [class.active]="seccion==='productos'" (click)="cambiarSegcion('productos')"><span>▦</span><b>Productos</b></button>
         <button type="button" (click)="toggleSidebar()" [attr.aria-expanded]="!sidebarCerrado"><span>☰</span><b>Menú</b></button>
       </nav>
 
       <div class="mg-current-workspace">
       <div *ngIf="toast" class="mg-action-feedback success" role="status" aria-live="polite">{{toast}}</div>
+      <div *ngIf="clienteDesactivarId !== null" class="gu-modal-overlay" (keydown.escape)="cerrarConfirmacionDesactivarCliente()">
+        <section class="gu-modal" role="alertdialog" aria-modal="true" aria-labelledby="gu-desactivar-titulo" aria-describedby="gu-desactivar-mensaje">
+          <header class="gu-modal-heading">
+            <div><h2 id="gu-desactivar-titulo">Desactivar usuario</h2><p id="gu-desactivar-mensaje">¿Deseas desactivar este usuario? Podrás cambiar su estado después desde Editar usuario.</p></div>
+            <button class="gu-close" type="button" (click)="cerrarConfirmacionDesactivarCliente()" [disabled]="clienteDesactivando" aria-label="Cerrar">×</button>
+          </header>
+          <footer class="gu-modal-footer">
+            <button class="gu-create" type="button" (click)="confirmarDesactivarCliente()" [disabled]="clienteDesactivando">
+              {{clienteDesactivando ? 'Desactivando...' : 'Desactivar usuario'}}
+            </button>
+            <button class="gu-cancel" type="button" (click)="cerrarConfirmacionDesactivarCliente()" [disabled]="clienteDesactivando">Cancelar</button>
+          </footer>
+        </section>
+      </div>
       <div *ngIf="error && !clienteFormularioAbierto && !(seccion==='reservas' && reservaError) && !(seccion==='planes' && planError) && !(seccion==='dashboard' && estadoOperativoDashboard?.operativo===false && error.startsWith('No se pudieron sincronizar:'))"
            class="mg-action-feedback error" role="alert">
         <span>{{error}}</span>
@@ -231,16 +251,23 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
           {{reparandoMysql ? 'Respaldando y reparando...' : 'Respaldar y reparar base de datos'}}
         </button>
       </div>
-      <section class="mg-focus-taskbar mg-compact-modules mg-role-nav" *ngIf="areaActualAdmin as area" [attr.aria-label]="'Módulos de '+area.nombre">
+
+      <section class="mg-focus-taskbar mg-compact-modules mg-role-nav" *ngIf="!gdVistaFigmaPrincipal && seccion!=='productos' && seccion!=='membresias' && areaActualAdmin as area" [attr.aria-label]="'Módulos de '+area.nombre">
         <nav class="mg-focus-task-tabs" [attr.aria-label]="'Elegir tarea en '+area.nombre">
           <button type="button" *ngFor="let tarea of area.opciones"
             [class.active]="seccion===tarea.id"
             [attr.aria-current]="seccion===tarea.id ? 'page' : null"
             [attr.title]="tarea.nombre + ': ' + (guiasTareasAdmin[tarea.id] || area.ayuda)"
-            (click)="cambiarSegcion(tarea.id)">{{tarea.nombre}}</button>
+            (click)="cambiarSegcion(tarea.id)">
+              <span *ngIf="area.id==='ventas' || area.id==='inventario'" class="gd-task-icon" aria-hidden="true">{{
+                tarea.id==='ventas' ? '▤' : tarea.id==='historial-ventas' ? '▥' : tarea.id==='caja' ? '▣' : tarea.id==='gastos' ? '◷' :
+                tarea.id==='productos' ? '▦' : tarea.id==='inventario' ? '◫' : tarea.id==='compras' ? '▧' : '♙'
+              }}</span>
+              <span class="gd-task-label">{{tarea.nombre}}</span>
+            </button>
         </nav>
       </section>
-      <section class="mg-role-task-guide" *ngIf="seccion!=='dashboard'" aria-label="Para qué sirve esta pantalla">
+      <section class="mg-role-task-guide" *ngIf="seccion!=='dashboard' && seccion!=='membresias'" aria-label="Para qué sirve esta pantalla">
         <div>
           <small class="mg-task-location">Inicio › {{areaActualAdmin?.nombre || 'Más herramientas'}} › {{tituloActual}}</small>
           <b>ESTÁS EN: {{tituloActual}}</b><p>{{guiaTareaAdmin}}</p>
@@ -254,12 +281,12 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
           <ol><li *ngFor="let paso of pasosAdminFaciles[seccion]">{{paso}}</li></ol>
         </details>
       </section>
-      <section class="mg-module-shell-head" *ngIf="seccion!=='dashboard' && !areaActualAdmin && !['aplicaciones','calendario-admin','tareas-admin','tablas-admin','componentes-ui'].includes(seccion)">
+      <section class="mg-module-shell-head" *ngIf="seccion!=='dashboard' && !areaActualAdmin && !['aplicaciones','calendario-admin','tareas-admin','tablas-admin','componentes-ui','membresias'].includes(seccion)">
         <div class="mg-module-shell-copy">
           <p>{{subtituloActual}}</p>
         </div>
         <div class="mg-module-shell-actions">
-          <span class="mg-module-state" *ngIf="['configuracion','caja','gastos','verificacion-efsrt','inventario','productos','kardex'].includes(seccion)">{{estadoModuloActual}}</span>
+          <span class="mg-module-state" *ngIf="['configuracion','verificacion-efsrt','productos','kardex'].includes(seccion)">{{estadoModuloActual}}</span>
           <button type="button" class="mg-back-home"
             (click)="cambiarSegcion(['usuarios','auditoria','mantenimiento-sistema','verificacion-efsrt'].includes(seccion) ? 'configuracion' : 'dashboard')"
             [attr.aria-label]="['usuarios','auditoria','mantenimiento-sistema','verificacion-efsrt'].includes(seccion) ? 'Volver a configuración' : 'Volver al panel principal'">
@@ -272,18 +299,6 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
 
       <ng-container *ngIf="seccion==='dashboard'">
         <section class="mg-dashboard mg-efsrt-dashboard" aria-label="Panel de control de Mallqui Gym">
-
-          <header class="gd-live-heading" aria-label="Resumen de administración">
-            <div class="gd-live-intro">
-              <span class="gd-section-kicker">MALLQUI GYM / ADMINISTRACIÓN</span>
-              <h2>Acciones del gimnasio</h2>
-              <p>Socios, reservas y movimientos reales del gimnasio · {{fechaDashboard}}</p>
-            </div>
-            <div class="gd-live-hero-actions">
-              <button type="button" class="gd-button-primary" (click)="abrirNuevoSocioDesdeDashboard()">＋ Nuevo socio</button>
-              <button type="button" class="gd-button-outline" (click)="cambiarSegcion('pagos')">Pagos y SUNAT</button>
-            </div>
-          </header>
 
           <!-- Un solo aviso discreto: no repetir el mismo diagnóstico en
                una etiqueta grande y otra tarjeta amarilla. La advertencia
@@ -385,14 +400,12 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
               </ng-template>
               <div class="gd-feed-footer">
                 <span class="gd-data-dot"></span> Información del sistema
-                <button type="button" (click)="cambiarSegcion('pagos')">Consultar pagos →</button>
               </div>
             </article>
 
             <article class="gd-feed-card gd-upcoming-card">
               <header>
                 <div><h3>Próximos Eventos</h3><p>Clases y reservas programadas.</p></div>
-                <button type="button" (click)="cambiarSegcion('clases')" aria-label="Ver todas las clases">Ver clases →</button>
               </header>
               <div class="gd-upcoming-list" *ngIf="eventosProximosGymDash().length; else gdSinEventos">
                 <button type="button" class="gd-upcoming-item"
@@ -423,193 +436,6 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
             </article>
           </section>
 
-          <section class="mg-first-steps mg-home-shortcuts" aria-label="Accesos rápidos">
-            <div class="mg-first-steps-heading">
-              <h3>Accesos rápidos</h3>
-              <span class="mg-home-shortcuts-kicker">ELIGE TU SIGUIENTE TAREA</span>
-            </div>
-            <div class="mg-first-steps-grid">
-              <button type="button" class="mg-first-step" (click)="cambiarSegcion('clientes')" aria-label="Abrir Socios para registrar y consultar">
-                <img class="mg-admin-step-photo" src="/assets/mallqui/mallqui-referencia-foto-personas-4k.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
-                <span class="mg-admin-step-no" aria-hidden="true">01 / SOCIOS</span>
-                <span class="mg-first-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-1.5A6.5 6.5 0 0 1 9 12a6.5 6.5 0 0 1 6.5 6.5V20M18 9a3 3 0 0 1 0 6M18 15.5a4 4 0 0 1 3.5 4V20"/></svg></span><span class="mg-first-step-info"><strong>Socios</strong><small>Buscar, registrar y consultar</small></span>
-                <span class="mg-first-step-go" aria-hidden="true">→</span>
-              </button>
-              <button type="button" class="mg-first-step" (click)="cambiarSegcion('membresias')" aria-label="Abrir Membresías para consultar vigencia y pagos">
-                <img class="mg-admin-step-photo" src="/assets/mallqui/mallqui-hero-interior-4k.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
-                <span class="mg-admin-step-no" aria-hidden="true">02 / MEMBRESÍAS</span>
-                <span class="mg-first-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M7 15h4M15 15h2"/></svg></span><span class="mg-first-step-info"><strong>Membresías</strong><small>Vigencia, renovaciones y pagos</small></span>
-                <span class="mg-first-step-go" aria-hidden="true">→</span>
-              </button>
-              <button type="button" class="mg-first-step" (click)="cambiarSegcion('reservas')" aria-label="Abrir Reservas para consultar clases y horarios">
-                <img class="mg-admin-step-photo" src="/assets/mallqui/mallqui-foto-real-cardio-4k.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
-                <span class="mg-admin-step-no" aria-hidden="true">03 / RESERVAS</span>
-                <span class="mg-first-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 15l2.5 2.5L16 12"/></svg></span><span class="mg-first-step-info"><strong>Reservas</strong><small>Horarios, cupos y reservas</small></span>
-                <span class="mg-first-step-go" aria-hidden="true">→</span>
-              </button>
-            </div>
-          </section>
-
-
-          <section class="mg-efsrt-optional mg-efsrt-charts-first">
-            <section class="mg-premium-analytics" aria-label="Gráficos de actividad e ingresos">
-              <div class="mg-premium-analytics-head">
-                <div><span>ANALÍTICA REAL</span><h2>Tendencias del gimnasio</h2><p>Consulta la evolución de ingresos, asistencias y actividad del gimnasio.</p></div>
-              </div>
-              <div class="mg-premium-analytics-grid">
-                <article class="mg-premium-card mg-revenue-card">
-                  <header><div><span>RENDIMIENTO FINANCIERO</span><h3>Ingresos de los últimos 6 meses</h3></div><i>S/</i></header>
-                  <div class="mg-revenue-overview">
-                    <strong *ngIf="!dashboardCargando">S/ {{totalIngresoMesSeleccionado() | number:'1.2-2'}}</strong>
-                    <strong *ngIf="dashboardCargando">—</strong>
-                    <span>{{nombreIngresoSeleccionado}} · Mes actual</span>
-                  </div>
-                  <div class="mg-revenue-chart" *ngIf="fuenteKpiDisponible('ingresos') && ingresosMensualesDashboard().length; else sinDatosIngresos">
-                    <div class="mg-revenue-canvas">
-                    <svg viewBox="0 0 720 245" preserveAspectRatio="none" role="group"
-                      aria-label="Ingresos mensuales en soles. Pasa el mouse sobre la curva o selecciona un punto con Tab."
-                      (mousemove)="resaltarIngresoConMouse($event)" (mouseleave)="ingresoEnfocado=null">
-                      <defs>
-                        <linearGradient id="mgRealRevenueFill" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="0" stop-color="#a1cf55" stop-opacity=".24"/>
-                          <stop offset="1" stop-color="#a1cf55" stop-opacity=".02"/>
-                        </linearGradient>
-                      </defs>
-                      <path d="M50 57H687 M50 107H687 M50 157H687 M50 207H687" class="mg-revenue-grid"/>
-                      <text x="4" y="62">{{maxIngresoGrafico() | number:'1.0-0'}}</text>
-                      <text x="4" y="211">0</text>
-                      <path [attr.d]="areaIngresosDashboard()" fill="url(#mgRealRevenueFill)" class="mg-revenue-area"/>
-                      <polyline [attr.points]="lineaIngresosDashboard()" class="mg-revenue-line"/>
-                      <line *ngIf="puntoIngresoHover as punto"
-                        [attr.x1]="punto.x" [attr.x2]="punto.x"
-                        [attr.y1]="punto.y"
-                        y2="207" class="mg-revenue-crosshair"/>
-                      <circle *ngFor="let punto of puntosIngresosDashboard(); let i=index"
-                        [attr.cx]="punto.x" [attr.cy]="punto.y"
-                        [attr.r]="ingresoEnfocado===i ? 10 : 7"
-                        class="mg-revenue-dot" [class.mg-chart-dot-selected]="ingresoEnfocado===i"
-                        tabindex="0" role="img"
-                        [attr.aria-label]="ingresosMensualesDashboard()[i].mes + ': S/ ' + ingresosMensualesDashboard()[i].total.toFixed(2)"
-                        (mouseenter)="ingresoEnfocado=i" (focus)="ingresoEnfocado=i"
-                        (blur)="ingresoEnfocado=null" (click)="ingresoEnfocado=i"/>
-                    </svg>
-                    <div class="mg-chart-hover mg-revenue-tooltip" role="status"
-                      *ngIf="ingresoHoverDato as dato"
-                      [style.left.%]="posicionTooltipIngresoX()"
-                      [style.top.%]="posicionTooltipIngresoY()">
-                      <span>{{dato.mes}}</span>
-                      <strong>S/ {{dato.total | number:'1.2-2'}}</strong>
-                      <small>Ingresos registrados</small>
-                    </div>
-                    </div>
-                    <div class="mg-revenue-labels"><span *ngFor="let mes of ingresosMensualesDashboard()">{{mes.mes}}</span></div>
-                  </div>
-                  <ng-template #sinDatosIngresos><div class="mg-no-chart-data" role="status">{{dashboardCargando ? 'Cargando ingresos del mes...' : (dashboardError || (fuenteKpiDisponible('ingresos') ? 'Aún no hay ingresos mensuales para graficar.' : 'Los ingresos no están disponibles. Revisa la conexión y las tablas de MySQL.'))}}</div></ng-template>
-                  <footer><span><i></i>Ingresos calculados por el sistema</span><b>{{dashboard?.periodo?.mes || 'Mes actual'}}</b></footer>
-                </article>
-
-                <article class="mg-premium-card mg-attendance-card">
-                  <header><div><span>ASISTENCIA</span><h3>Últimos 7 días</h3></div><i>↗</i></header>
-                  <div class="mg-attendance-total"><strong>{{fuenteKpiDisponible('asistencias') && dashboard?.tendencias?.asistencias_7_dias?.length ? totalActividadSemanal() : '—'}}</strong><span>asistencias registradas</span></div>
-                  <div class="mg-real-bars" *ngIf="fuenteKpiDisponible('asistencias') && dashboard?.tendencias?.asistencias_7_dias?.length; else faltanAsistenciasGrafica"
-                    role="group" aria-label="Asistencias reales de los últimos siete días. Pasa el mouse sobre una barra o usa Tab.">
-                    <div class="mg-real-day" *ngFor="let d of diasActividadDashboard(); let i=index"
-                      [class.mg-chart-bar-selected]="asistenciaEnfocada===i"
-                      tabindex="0" role="img"
-                      [attr.aria-label]="d.dia + ': ' + (d.total ?? 0) + ' asistencias'"
-                      (mouseenter)="asistenciaEnfocada=i" (mouseleave)="asistenciaEnfocada=null"
-                      (focus)="asistenciaEnfocada=i" (blur)="asistenciaEnfocada=null">
-                      <div *ngIf="asistenciaEnfocada===i" class="mg-chart-hover mg-bar-tooltip" role="status">
-                        <span>{{d.dia}}{{d.fecha ? ' · ' + d.fecha : ''}}</span>
-                        <strong>{{d.total ?? 0}} {{(d.total ?? 0)===1 ? 'asistencia' : 'asistencias'}}</strong>
-                      </div>
-                      <b>{{d.total ?? 0}}</b>
-                      <div class="mg-real-track"><i [style.height.%]="alturaAsistenciaSemana(d.total)"></i></div>
-                      <span>{{d.dia}}</span>
-                    </div>
-                  </div>
-                  <div class="mg-chart-no-activity" *ngIf="fuenteKpiDisponible('asistencias') && dashboard?.tendencias?.asistencias_7_dias?.length && totalActividadSemanal()===0">Sin asistencias registradas en los últimos 7 días.</div>
-                  <ng-template #faltanAsistenciasGrafica><div class="mg-no-chart-data" role="status">{{dashboardCargando ? 'Consultando asistencias de los últimos siete días...' : (dashboardError || (fuenteKpiDisponible('asistencias') ? 'Todavía no hay asistencias de esta semana para graficar.' : 'Las asistencias no están disponibles en MySQL.'))}}</div></ng-template>
-                  <footer>Registros de asistencia recuperados del servidor.</footer>
-                </article>
-
-                <article class="mg-premium-card mg-operations-card">
-                  <header><div><span>MOVIMIENTO DE HOY</span><h3>Actividad operativa</h3></div><i>◉</i></header>
-                  <div class="mg-operations-visual" *ngIf="fuenteKpiDisponible('asistencias') || fuenteKpiDisponible('reservas') || fuenteKpiDisponible('ingresos'); else faltaOperacionGrafica">
-                    <div class="mg-operations-ring">
-                      <svg viewBox="0 0 180 180" role="img" aria-label="Distribución entre asistencias, reservas y ventas de hoy">
-                        <circle cx="90" cy="90" r="62" pathLength="100" class="mg-operations-track"/>
-                        <circle cx="90" cy="90" r="62" pathLength="100" class="mg-operations-att mg-operations-segment"
-                          tabindex="0" role="img" [attr.aria-label]="'Asistencias: '+cantidadActividadOperativa('asistencias')"
-                          (mouseenter)="operacionEnfocada='asistencias'" (mouseleave)="operacionEnfocada=null"
-                          (focus)="operacionEnfocada='asistencias'" (blur)="operacionEnfocada=null"
-                          [attr.stroke-dasharray]="porcentajeActividadOperativa('asistencias') + ' ' + (100-porcentajeActividadOperativa('asistencias'))"/>
-                        <circle cx="90" cy="90" r="62" pathLength="100" class="mg-operations-res mg-operations-segment"
-                          tabindex="0" role="img" [attr.aria-label]="'Reservas: '+cantidadActividadOperativa('reservas')"
-                          (mouseenter)="operacionEnfocada='reservas'" (mouseleave)="operacionEnfocada=null"
-                          (focus)="operacionEnfocada='reservas'" (blur)="operacionEnfocada=null"
-                          [attr.stroke-dasharray]="porcentajeActividadOperativa('reservas') + ' ' + (100-porcentajeActividadOperativa('reservas'))"
-                          [attr.stroke-dashoffset]="-porcentajeActividadOperativa('asistencias')"/>
-                        <circle cx="90" cy="90" r="62" pathLength="100" class="mg-operations-ven mg-operations-segment"
-                          tabindex="0" role="img" [attr.aria-label]="'Ventas: '+cantidadActividadOperativa('ventas')"
-                          (mouseenter)="operacionEnfocada='ventas'" (mouseleave)="operacionEnfocada=null"
-                          (focus)="operacionEnfocada='ventas'" (blur)="operacionEnfocada=null"
-                          [attr.stroke-dasharray]="porcentajeActividadOperativa('ventas') + ' ' + (100-porcentajeActividadOperativa('ventas'))"
-                          [attr.stroke-dashoffset]="-(porcentajeActividadOperativa('asistencias')+porcentajeActividadOperativa('reservas'))"/>
-                      </svg>
-                      <div class="mg-operations-center" aria-live="polite">
-                        <strong>{{operacionEnfocada ? cantidadActividadOperativa(operacionEnfocada) : totalActividadOperativa()}}</strong>
-                        <span>{{operacionEnfocada ? etiquetaActividadOperativa(operacionEnfocada) : (totalActividadOperativa()===1 ? 'movimiento hoy' : 'movimientos hoy')}}</span>
-                      </div>
-                    </div>
-                    <div class="mg-operations-breakdown">
-                      <div class="mg-operation-legend-row" tabindex="0" [class.mg-operation-selected]="operacionEnfocada==='asistencias'"
-                        (mouseenter)="operacionEnfocada='asistencias'" (mouseleave)="operacionEnfocada=null"
-                        (focus)="operacionEnfocada='asistencias'" (blur)="operacionEnfocada=null">
-                        <span><i class="a"></i>Asistencias</span><b>{{fuenteKpiDisponible('asistencias') ? (dashboard?.asistencias?.hoy ?? 0) : '—'}}</b>
-                      </div>
-                      <div class="mg-operation-legend-row" tabindex="0" [class.mg-operation-selected]="operacionEnfocada==='reservas'"
-                        (mouseenter)="operacionEnfocada='reservas'" (mouseleave)="operacionEnfocada=null"
-                        (focus)="operacionEnfocada='reservas'" (blur)="operacionEnfocada=null">
-                        <span><i class="r"></i>Reservas</span><b>{{fuenteKpiDisponible('reservas') ? (dashboard?.reservas?.hoy ?? 0) : '—'}}</b>
-                      </div>
-                      <div class="mg-operation-legend-row" tabindex="0" [class.mg-operation-selected]="operacionEnfocada==='ventas'"
-                        (mouseenter)="operacionEnfocada='ventas'" (mouseleave)="operacionEnfocada=null"
-                        (focus)="operacionEnfocada='ventas'" (blur)="operacionEnfocada=null">
-                        <span><i class="v"></i>Ventas</span><b>{{fuenteKpiDisponible('ingresos') ? (dashboard?.ventas?.hoy_cantidad ?? 0) : '—'}}</b>
-                      </div>
-                    </div>
-                  </div>
-                  <ng-template #faltaOperacionGrafica><div class="mg-no-chart-data" role="status">{{dashboardCargando ? 'Consultando la operación diaria...' : (dashboardError || 'No hay actividad operativa disponible por ahora.')}}</div></ng-template>
-                  <footer *ngIf="dashboard && totalActividadOperativa() === 0">Todavía no hay movimientos registrados hoy.</footer>
-                  <footer *ngIf="totalActividadOperativa() > 0">Distribución calculada a partir de registros reales.</footer>
-                </article>
-              </div>
-            </section>
-
-          </section>
-
-          <section class="mg-efsrt-pulse" *ngIf="(dashboard?.membresias?.por_vencer_7_dias ?? 0)>0 || (dashboard?.inventario?.productos_stock_bajo ?? 0)>0 || (dashboard?.membresias?.pagos_pendientes ?? 0)>0" aria-label="Pendientes de la operación del gimnasio">
-            <div class="mg-efsrt-pulse-intro">
-              <strong>Estado de la operación</strong>
-              <small>{{sistemaSincronizado ? 'Pendientes actualizados' : 'Datos parciales: verifica la conexión y las tablas pendientes'}}</small>
-            </div>
-            <div class="mg-efsrt-pulse-items" aria-label="Alertas calculadas por MySQL">
-              <div class="mg-pulse-item" *ngIf="(dashboard?.membresias?.por_vencer_7_dias ?? 0)>0">
-                <strong>{{dashboard?.membresias?.por_vencer_7_dias}}</strong>
-                <span>Membresías por vencer<small>Busca «Vencimientos» para gestionarlas.</small></span>
-              </div>
-              <div class="mg-pulse-item" *ngIf="(dashboard?.inventario?.productos_stock_bajo ?? 0)>0">
-                <strong>{{dashboard?.inventario?.productos_stock_bajo}}</strong>
-                <span>Productos con stock bajo<small>Abre Productos e inventario para revisarlos.</small></span>
-              </div>
-              <div class="mg-pulse-item" *ngIf="(dashboard?.membresias?.pagos_pendientes ?? 0)>0">
-                <strong>{{dashboard?.membresias?.pagos_pendientes}}</strong>
-                <span>Pagos pendientes<small>Revisar en Pagos</small></span>
-              </div>
-            </div>
-          </section>
-
           <div class="mg-efsrt-grid" *ngIf="totalMembresiasPorVencerDashboard > 0 || reservasHoyDashboard().length > 0">
             <section class="mg-efsrt-panel mg-efsrt-renewals" *ngIf="totalMembresiasPorVencerDashboard > 0" [class.warning]="totalMembresiasPorVencerDashboard > 0">
               <div class="mg-efsrt-heading"><h3>Vencimientos de membresías</h3><p>Alertas para el administrador.</p></div>
@@ -637,39 +463,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
             </section>
           </div>
 
-          <section class="mg-catalog-preview mg-efsrt-product-preview" aria-label="Productos y fotografías reales de MySQL">
-            <header>
-              <div>
-                <span>INVENTARIO</span>
-                <h2>Productos del gimnasio</h2>
-                <p>Productos con fotografías, precios y existencias actualizadas.</p>
-              </div>
-            </header>
-            <div class="mg-catalog-summary" *ngIf="productos.length">
-              <span><strong>{{productos.length}}</strong> productos</span>
-              <span><strong>{{productosConImagenDashboard}}</strong> con foto</span>
-              <span *ngIf="productosConImagenDashboard < productos.length" class="mg-catalog-missing">
-                <strong>{{productos.length - productosConImagenDashboard}}</strong> sin fotografía
-              </span>
-            </div>
-            <div class="mg-catalog-cards" *ngIf="productos.length; else sinProductosEfsrt">
-              <article *ngFor="let p of productosDestacadosDashboard" class="mg-catalog-product">
-                <div class="mg-catalog-product-photo">
-                  <img *ngIf="fotoProductoDisponibleDashboard(p.foto)" [src]="p.foto"
-                    [alt]="'Foto de ' + p.nombre_producto" (error)="p.foto=null">
-                  <span *ngIf="!fotoProductoDisponibleDashboard(p.foto)" class="mg-catalog-no-photo">
-                    <i>▧</i><small>Foto pendiente</small>
-                  </span>
-                </div>
-                <strong>{{p.nombre_producto}}</strong>
-                <small>{{p.codigo_producto || 'Sin código'}} · Stock {{p.stock ?? 0}}</small>
-                <b>S/ {{p.precio_venta ?? 0 | number:'1.2-2'}}</b>
-              </article>
-            </div>
-            <ng-template #sinProductosEfsrt>
-              <p class="mg-efsrt-empty" role="status">{{productosCargando ? 'Cargando productos...' : (productosError || 'Todavía no hay productos registrados. Puedes agregarlos desde Productos.')}}</p>
-            </ng-template>
-          </section>
+
 
         </section>
       </ng-container>
@@ -741,55 +535,6 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
               </div>
             </article>
           </ng-container>
-        </section>
-      </ng-container>
-
-      <ng-container *ngIf="seccion==='renovaciones'">
-        <section class="mg-business-page">
-          <header class="mg-business-head">
-            <div><span>RENOVACIONES Y AVISOS</span><h2>Membresías próximas a vencer</h2><p>Controla renovaciones y comunica al socio antes de que pierda acceso al gimnasio.</p></div>
-            <div class="mg-business-actions">
-              <select [(ngModel)]="renovacionesDias" (ngModelChange)="cargarRenovaciones()"><option [ngValue]="7">7 días</option><option [ngValue]="15">15 días</option><option [ngValue]="30">30 días</option></select>
-              <button type="button" class="admin-primary"
-                [disabled]="renovacionesConWhatsapp===0 || enviandoAvisos"
-                [attr.title]="renovacionesConWhatsapp===0 ? 'No hay socios con teléfono y WhatsApp configurado' : 'Requiere Internet y enviará avisos a los socios preparados'"
-                (click)="enviarAvisosTodos()">
-                {{enviandoAvisos ? 'Enviando avisos...' : 'Enviar avisos ('+renovacionesConWhatsapp+')'}}
-              </button>
-            </div>
-          </header>
-
-          <section class="mg-renewal-summary">
-            <article><small>Por vencer</small><b>{{renovacionesLista.length}}</b><span>socios requieren seguimiento</span></article>
-            <article><small>Con teléfono</small><b>{{renovacionesConTelefono}}</b><span>contactos disponibles</span></article>
-            <article><small>Listos para aviso</small><b>{{renovacionesConWhatsapp}}</b><span>teléfono y WhatsApp configurados · requiere Internet</span></article>
-          </section>
-
-          <article class="mg-business-card">
-            <div class="table-wrap">
-              <table class="management-table">
-                <thead><tr><th>Socio</th><th>Plan</th><th>Vence</th><th>Teléfono</th><th>WhatsApp</th><th>Acciones</th></tr></thead>
-                <tbody>
-                  <tr *ngFor="let v of renovacionesLista">
-                    <td><b>{{v.nombre}}</b></td><td>{{v.nombre_plan}}</td><td>{{v.fecha_fin}}</td><td>{{v.telefono || 'Sin teléfono'}}</td>
-                    <td><span class="mg-follow-status" [class.warning]="!v.whatsapp_api_key">{{v.whatsapp_api_key ? 'Configurado' : 'Sin API Key'}}</span></td>
-                    <td>
-                      <div class="mg-renewal-row-actions">
-                        <button type="button" class="admin-primary" (click)="abrirRenovacionSocio(v)"
-                          [attr.aria-label]="'Renovar membresía de '+v.nombre">Renovar membresía</button>
-                        <button *ngIf="v.telefono && v.whatsapp_api_key" type="button" class="admin-secondary"
-                          (click)="enviarAvisoWhatsapp(v)" [attr.aria-label]="'Enviar aviso a '+v.nombre">Enviar aviso</button>
-                        <button *ngIf="!v.whatsapp_api_key && v.telefono" type="button" class="admin-secondary"
-                          (click)="configurarWhatsapp(v)" [attr.aria-label]="'Configurar WhatsApp de '+v.nombre">Configurar WhatsApp</button>
-                        <span *ngIf="!v.telefono" class="mg-renewal-contact-hint">Socio sin teléfono. Actualízalo en Socios.</span>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr *ngIf="!renovacionesLista.length"><td colspan="6">No hay membresías próximas a vencer en este rango.</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </article>
         </section>
       </ng-container>
 
@@ -977,63 +722,6 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
         </section>
       </ng-container>
 
-      <ng-container *ngIf="seccion==='seguimiento'">
-        <section class="mg-follow-page">
-          <header class="mg-follow-head">
-            <div>
-              <span>SEGUIMIENTO DE SOCIOS</span>
-              <h2>Estado general de cada socio</h2>
-              <p>Consulta membresía, asistencias y rutinas usando los datos reales registrados en el sistema.</p>
-            </div>
-
-          </header>
-
-          <section class="mg-follow-kpis">
-            <article><i>♚</i><div><small>Socios activos</small><b>{{clientesActivos}}</b></div></article>
-            <article><i>✦</i><div><small>Membresías activas</small><b>{{dashboard?.membresias?.activas ?? 0}}</b></div></article>
-            <article class="warning"><i>!</i><div><small>Por vencer</small><b>{{totalMembresiasPorVencerDashboard}}</b></div></article>
-            <article><i>🏋</i><div><small>Rutinas activas</small><b>{{dashboard?.operacion?.rutinas_activas ?? rutinas.length}}</b></div></article>
-          </section>
-
-          <article class="mg-follow-table-card">
-            <div class="mg-follow-table-head">
-              <div><h3>Seguimiento individual</h3><p>{{clientes.length}} socios registrados</p></div>
-              <button type="button" (click)="abrirNuevoSocioDesdeDashboard()">＋ Matricular socio</button>
-            </div>
-            <div class="table-wrap">
-              <table class="management-table mg-follow-table">
-                <thead>
-                  <tr><th>Socio</th><th>Membresía</th><th>Vencimiento</th><th>Asistencias</th><th>Rutinas</th><th>Estado</th><th>Acción</th></tr>
-                </thead>
-                <tbody>
-                  <tr *ngFor="let c of clientes">
-                    <td><b>{{nombreCliente(c)}}</b><small>{{c.dni || 'Sin DNI'}}</small></td>
-                    <td>{{membresiaSeguimiento(c)?.membresia?.nombre || 'Sin membresía'}}</td>
-                    <td>
-                      <span [class.mg-expiring]="esMembresiaPorVencer(c)">
-                        {{membresiaSeguimiento(c)?.fecha_fin || '-'}}
-                      </span>
-                    </td>
-                    <td><b>{{asistenciasClienteSeguimiento(c)}}</b></td>
-                    <td><b>{{rutinasClienteSeguimiento(c)}}</b></td>
-                    <td>
-                      <span class="mg-follow-status" [class.warning]="esMembresiaPorVencer(c)" [class.danger]="!membresiaSeguimiento(c)">
-                        {{estadoSeguimiento(c)}}
-                      </span>
-                    </td>
-                    <td>
-                      <button type="button" class="table-action" (click)="abrirFichaCliente(c.id_cliente)">Ver ficha</button>
-                      <button type="button" class="admin-secondary" (click)="renovarDesdeSeguimiento(c)">Renovar</button>
-                    </td>
-                  </tr>
-                  <tr *ngIf="!clientes.length"><td colspan="7">No hay socios registrados para seguimiento.</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </article>
-        </section>
-      </ng-container>
-
       <app-admin-applications
         *ngIf="['aplicaciones','calendario-admin','tareas-admin','tablas-admin','componentes-ui'].includes(seccion)"
         [modulo]="seccion"
@@ -1050,7 +738,307 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
       </app-admin-gym-suite>
 
 
-      <section *ngIf="seccion==='ejercicios-gymdash'" class="gd-fitness-screen gd-exercises-page"
+      <!-- La opción que antes era «Ejercicios» muestra ahora Membresías,
+           conservando el diseño del dashboard y usando solo socios reales. -->
+      <section *ngIf="seccion==='membresias' || seccion==='ejercicios-gymdash'" class="gd-fitness-screen gd-memberships-page" aria-label="Control de membresías">
+        <div class="gd-fitness-heading gd-membership-heading">
+          <div>
+            <span class="gd-membership-eyebrow">CONTROL DE ACCESO</span>
+            <h2>Membresías</h2>
+            <p>Consulta las membresías, su vigencia y el acceso de los socios de Mallqui Gym.</p>
+          </div>
+          <button type="button" class="gd-fitness-new" (click)="gdAbrirRegistrarMembresia()">＋ Registrar membresía</button>
+        </div>
+
+        <div class="gd-fitness-kpis gd-membership-kpis">
+          <article><small>Activas</small><strong>{{membresiasCargando ? '—' : gdMembresiasActivas}}</strong></article>
+          <article><small>Vencidas</small><strong>{{membresiasCargando ? '—' : gdMembresiasVencidas}}</strong></article>
+          <article><small>Suspendidas</small><strong>{{membresiasCargando ? '—' : gdMembresiasSuspendidas}}</strong></article>
+        </div>
+
+        <div class="gd-fitness-actions gd-membership-toolbar">
+          <label class="gd-fitness-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg>
+            <input type="search" [(ngModel)]="gdMembresiasBusqueda"
+                   placeholder="Buscar socio, correo o membresía..." aria-label="Buscar membresías">
+          </label>
+          <button type="button" class="gd-membership-refresh" [disabled]="membresiasCargando"
+                  (click)="cargarClientes();cargarMembresias()">↻ Actualizar</button>
+        </div>
+
+        <p *ngIf="membresiasCargando" class="gd-membership-info" role="status">Consultando membresías de MySQL...</p>
+        <p *ngIf="!membresiasCargando && membresiasError" class="gd-membership-info" role="alert">
+          {{membresiasError}} <button type="button" (click)="cargarMembresias()">Reintentar</button>
+        </p>
+        <article class="gd-membership-table-card" *ngIf="!membresiasCargando && !membresiasError">
+          <div class="gd-membership-table-scroll">
+            <table class="gd-membership-table">
+              <thead>
+                <tr><th>Usuario</th><th>Perfil</th><th>Validación</th><th>Membresía</th><th>Acciones</th></tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let r of gdMembresiasFiltradas">
+                  <td>
+                    <div class="gd-membership-person">
+                      <span class="gd-membership-avatar" aria-hidden="true">{{inicialesCliente(r.cliente)}}</span>
+                      <div><strong>{{nombreCliente(r.cliente)}}</strong><small>{{r.cliente.correo || 'Correo no registrado'}}</small></div>
+                    </div>
+                  </td>
+                  <td>{{r.cliente.rol || r.cliente.usuario?.rol || 'Socio'}}</td>
+                  <td><span class="gd-membership-badge"
+                            [class.disabled]="r.cliente.estado==='Inactivo'">
+                            {{r.cliente.estado==='Activo' ? 'Habilitada' : (r.cliente.estado==='Inactivo' ? 'Inactiva' : (r.cliente.estado || 'Sin validar'))}}
+                      </span></td>
+                  <td><span class="gd-membership-badge"
+                            [class.expired]="r.estado==='Vencida'"
+                            [class.disabled]="r.estado==='Suspendida' || r.estado==='Cancelada'"
+                            [class.neutral]="r.estado==='Sin membresía' || r.estado==='Pendiente'">
+                            {{r.estado}}
+                      </span><small *ngIf="r.membresia">{{r.membresia.membresia?.nombre || ''}}</small></td>
+                  <td class="gd-membership-actions-cell">
+                    <div class="gd-membership-actions">
+                      <button type="button" class="gd-membership-icon-action" title="Editar membresía"
+                              [disabled]="!r.membresia || r.estado==='Cancelada'"
+                              [attr.aria-label]="'Editar membresía de '+nombreCliente(r.cliente)"
+                              (click)="gdAbrirEdicionMembresia(r)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="m16 5 3 3M4 20l4.5-1 11-11a2.1 2.1 0 0 0-3-3l-11 11L4 20Z"/>
+                        </svg>
+                      </button>
+                      <button type="button" class="gd-membership-icon-action gd-membership-remove-action"
+                              title="Cancelar membresía" [disabled]="!r.membresia || r.estado==='Cancelada'"
+                              [attr.aria-label]="'Cancelar membresía de '+nombreCliente(r.cliente)"
+                              (click)="gdAbrirCancelacionMembresia(r)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m5 4v6m4-6v6"/>
+                        </svg>
+                      </button>
+                      <button type="button" class="gd-membership-detail"
+                              (click)="gdVerDetalleMembresia(r)"
+                              [attr.aria-label]="'Ver detalles de '+nombreCliente(r.cliente)">Ver detalles</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr *ngIf="!gdMembresiasFiltradas.length">
+                  <td colspan="5" class="gd-membership-empty">
+                    {{gdMembresiasBusqueda ? 'No se encontraron socios con ese criterio.' : 'No hay socios registrados para mostrar.'}}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+        <!-- Detalle de socio sin abandonar la nueva pantalla de Membresías. -->
+        <div *ngIf="gdDetalleMembresia" class="gd-membership-modal-backdrop"
+             (keydown.escape)="gdDetalleMembresia=null">
+          <section class="gd-membership-modal gd-membership-detail-modal" role="dialog" aria-modal="true"
+                   aria-label="Detalles de la membresía">
+            <header class="gd-membership-modal-head">
+              <div><span>CONTROL DE MEMBRESÍAS</span><h2>{{nombreCliente(gdDetalleMembresia.cliente)}}</h2></div>
+              <button type="button" aria-label="Cerrar detalle" (click)="gdDetalleMembresia=null">×</button>
+            </header>
+            <div class="gd-membership-modal-body">
+              <dl class="gd-membership-detail-list">
+                <div><dt>Socio</dt><dd>{{nombreCliente(gdDetalleMembresia.cliente)}}</dd></div>
+                <div><dt>Correo</dt><dd>{{gdDetalleMembresia.cliente.correo || 'No registrado'}}</dd></div>
+                <div><dt>Membresía</dt><dd>{{gdDetalleMembresia.membresia?.membresia?.nombre || 'Sin membresía'}}</dd></div>
+                <div><dt>Estado</dt><dd>{{gdDetalleMembresia.estado}}</dd></div>
+                <div><dt>Inicio</dt><dd>{{gdDetalleMembresia.membresia?.fecha_inicio ? fechaCortaLegible(gdDetalleMembresia.membresia.fecha_inicio) : '—'}}</dd></div>
+                <div><dt>Vencimiento</dt><dd>{{gdDetalleMembresia.membresia?.fecha_fin ? fechaCortaLegible(gdDetalleMembresia.membresia.fecha_fin) : '—'}}</dd></div>
+              </dl>
+              <div class="gd-membership-modal-actions">
+                <button type="button" (click)="gdDetalleMembresia=null">Cerrar</button>
+                <button type="button" class="gd-membership-modal-primary"
+                        (click)="abrirMembresiaDeSocio(gdDetalleMembresia.cliente)">Asignar o renovar</button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div *ngIf="gdEdicionMembresia" class="gd-membership-modal-backdrop" (keydown.escape)="gdCerrarAccionesMembresia()">
+          <section class="gd-membership-modal gd-membership-edit-modal" role="dialog" aria-modal="true"
+                   aria-labelledby="gd-membership-edit-title">
+            <header class="gd-membership-modal-head">
+              <div><span>CONTROL DE MEMBRESÍAS</span>
+                <h2 id="gd-membership-edit-title">Editar membresía</h2>
+                <p>{{nombreCliente(gdEdicionMembresia.cliente)}} · {{gdEdicionMembresia.membresia?.membresia?.nombre || 'Membresía'}}</p>
+              </div>
+              <button type="button" aria-label="Cerrar edición" [disabled]="gdAccionMembresiaGuardando" (click)="gdCerrarAccionesMembresia()">×</button>
+            </header>
+            <form class="gd-membership-modal-body gd-membership-edit-form" (ngSubmit)="gdGuardarEdicionMembresia()" novalidate>
+              <p class="gd-membership-edit-hint">Corrige las fechas y el estado. Los pagos y comprobantes originales se conservarán.</p>
+              <div class="gd-member-quick-dates">
+                <label class="gd-member-quick-field">Fecha de inicio
+                  <input type="date" name="gdEditInicio" [(ngModel)]="gdEditarContratoForm.fecha_inicio" required>
+                </label>
+                <label class="gd-member-quick-field">Fecha de vencimiento
+                  <input type="date" name="gdEditFin" [(ngModel)]="gdEditarContratoForm.fecha_fin"
+                         [min]="gdEditarContratoForm.fecha_inicio" required>
+                </label>
+              </div>
+              <label class="gd-member-quick-field">Estado
+                <select name="gdEditEstado" [(ngModel)]="gdEditarContratoForm.estado" required>
+                  <option value="Activo">Activa</option><option value="Suspendido">Suspendida</option>
+                  <option value="Vencido">Vencida</option>
+                </select>
+              </label>
+              <p *ngIf="gdMembresiaAccionError" class="gd-member-quick-alert" role="alert">{{gdMembresiaAccionError}}</p>
+              <footer class="gd-member-quick-actions">
+                <button type="button" class="gd-member-quick-cancel" [disabled]="gdAccionMembresiaGuardando"
+                        (click)="gdCerrarAccionesMembresia()">Cancelar</button>
+                <button type="submit" class="gd-member-quick-submit"
+                        [disabled]="gdAccionMembresiaGuardando || !gdEditarContratoForm.fecha_inicio ||
+                        !gdEditarContratoForm.fecha_fin || gdEditarContratoForm.fecha_fin < gdEditarContratoForm.fecha_inicio">
+                  {{gdAccionMembresiaGuardando ? 'Guardando…' : 'Guardar cambios'}}
+                </button>
+              </footer>
+            </form>
+          </section>
+        </div>
+
+        <div *ngIf="gdCancelacionMembresia" class="gd-membership-modal-backdrop" (keydown.escape)="gdCerrarAccionesMembresia()">
+          <section class="gd-membership-modal gd-membership-cancel-modal" role="alertdialog" aria-modal="true"
+                   aria-labelledby="gd-membership-cancel-title">
+            <header class="gd-membership-modal-head">
+              <div><span>CONFIRMAR ACCIÓN</span><h2 id="gd-membership-cancel-title">¿Cancelar esta membresía?</h2></div>
+              <button type="button" aria-label="Cerrar confirmación" [disabled]="gdAccionMembresiaGuardando"
+                      (click)="gdCerrarAccionesMembresia()">×</button>
+            </header>
+            <div class="gd-membership-modal-body">
+              <p><strong>{{nombreCliente(gdCancelacionMembresia.cliente)}}</strong></p>
+              <p>{{gdCancelacionMembresia.membresia?.membresia?.nombre || 'Membresía'}} · {{gdCancelacionMembresia.estado}}</p>
+              <p class="gd-membership-cancel-warning">Se cancelará el acceso. Los pagos, boletas e historial no se borrarán. Tampoco se realizará un reembolso automático.</p>
+              <p *ngIf="gdMembresiaAccionError" class="gd-member-quick-alert" role="alert">{{gdMembresiaAccionError}}</p>
+              <div class="gd-member-quick-actions">
+                <button type="button" class="gd-member-quick-cancel" [disabled]="gdAccionMembresiaGuardando"
+                        (click)="gdCerrarAccionesMembresia()">Volver</button>
+                <button type="button" class="gd-membership-confirm-cancel"
+                        [disabled]="gdAccionMembresiaGuardando" (click)="gdConfirmarCancelacionMembresia()">
+                  {{gdAccionMembresiaGuardando ? 'Cancelando…' : 'Sí, cancelar membresía'}}
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- El formulario real solo se abre al pulsar «Registrar membresía»;
+             no vuelve a mostrarse el antiguo módulo con pestañas y columnas. -->
+        <div *ngIf="gdMembresiaFormularioAbierto" class="gd-membership-modal-backdrop"
+             (keydown.escape)="gdCerrarRegistrarMembresia()">
+          <section class="gd-membership-modal gd-membership-register-modal" role="dialog" aria-modal="true"
+                   aria-labelledby="gd-member-register-title">
+            <header class="gd-membership-modal-head gd-member-quick-header">
+              <div class="gd-member-quick-intro">
+                <h2 id="gd-member-register-title">Registrar membresía</h2>
+              </div>
+              <button type="button" aria-label="Cerrar formulario" (click)="gdCerrarRegistrarMembresia()"
+                      [disabled]="membresiaGuardando">×</button>
+            </header>
+            <div class="gd-membership-modal-body">
+              <p *ngIf="ultimoAccesoCliente" class="gd-membership-modal-info" role="status">
+                Cuenta del socio creada: {{ultimoAccesoCliente}}.
+              </p>
+              <form class="gd-member-quick-form" (ngSubmit)="contratarMembresia()" novalidate>
+                <label class="gd-member-quick-field" for="gd-socio-membresia-buscar">Buscar socio
+                  <input id="gd-socio-membresia-buscar" name="gdBuscarSocio" type="search"
+                         autocomplete="off"
+                         [ngModel]="gdBuscarSocioMembresia || (membresiaForm.id_cliente && nombreSocioEnMembresia!=='Sin socio seleccionado' ? nombreSocioEnMembresia : '')"
+                         (ngModelChange)="gdActualizarBusquedaSocioMembresia($event)"
+                         placeholder="Nombre o DNI">
+                </label>
+                <div *ngIf="gdBuscarSocioMembresia.trim() && !membresiaForm.id_cliente"
+                     class="gd-member-quick-options" role="group" aria-label="Resultados de búsqueda de socios">
+                  <button *ngFor="let c of gdSociosEncontradosMembresia" type="button"
+                          (click)="gdSeleccionarSocioMembresia(c)">
+                    <strong>{{nombreCliente(c)}}</strong><small>DNI: {{c.dni || 'No registrado'}}</small>
+                  </button>
+                  <p *ngIf="!gdSociosEncontradosMembresia.length" role="status">
+                    No se encontró el socio. Comprueba su nombre o DNI.
+                  </p>
+                </div>
+                <p *ngIf="membresiaForm.id_cliente" class="gd-member-quick-selected" role="status">
+                  ✓ Socio seleccionado: <b>{{nombreSocioEnMembresia}}</b>
+                  <button type="button" (click)="gdCambiarSocioMembresia()">Cambiar</button>
+                </p>
+                <p *ngIf="membresiaEstadoCargando" class="gd-member-quick-status" role="status">
+                  Consultando la membresía de este socio…
+                </p>
+                <p *ngIf="membresiaEstadoError" class="gd-member-quick-alert" role="alert">
+                  {{membresiaEstadoError}}
+                  <button type="button" (click)="consultarEstadoMembresiaSocio()">Reintentar</button>
+                </p>
+                <p *ngIf="membresiaVigente" class="gd-member-quick-selected">
+                  Este socio ya tiene una membresía vigente. Se renovará el mismo plan:
+                  <b>{{membresiaVigente.membresia?.nombre}}</b>.
+                </p>
+                <label class="gd-member-quick-field" for="gd-membresia-tarifa">Tipo de membresía
+                  <select id="gd-membresia-tarifa" name="mplan"
+                          [(ngModel)]="membresiaForm.id_membresia" required
+                          [disabled]="!membresiaForm.id_cliente || membresiaEstadoCargando || !!membresiaEstadoError || !!membresiaVigente">
+                    <option [ngValue]="0">Selecciona una membresía</option>
+                    <option *ngFor="let m of planesOfertaPrincipal" [ngValue]="m.id_membresia">
+                      {{m.nombre}} · {{m.duracion_meses}} mes(es) · S/ {{m.precio | number:'1.2-2'}}
+                    </option>
+                    <option *ngIf="membresiaVigente" [ngValue]="membresiaForm.id_membresia">
+                      {{membresiaVigente.membresia?.nombre}} (plan vigente)
+                    </option>
+                  </select>
+                </label>
+                <p *ngIf="planesCargando && !membresiaVigente" class="gd-member-quick-status">Consultando tarifas…</p>
+                <p *ngIf="planesError && !membresiaVigente" class="gd-member-quick-alert" role="alert">{{planesError}}</p>
+                <div class="gd-member-quick-dates">
+                  <label class="gd-member-quick-field">Fecha de inicio
+                    <input type="date" [value]="gdFechaInicioMembresiaVista" readonly
+                           aria-label="Fecha de inicio estimada">
+                  </label>
+                  <label class="gd-member-quick-field">Fecha de fin
+                    <input type="date" [value]="gdFechaFinMembresiaVista" readonly
+                           aria-label="Fecha de fin estimada según membresía">
+                  </label>
+                </div>
+                <small class="gd-member-quick-hint">Fechas orientativas. El sistema confirma el periodo al guardar.</small>
+                <div class="gd-member-quick-payment">
+                  <label class="gd-member-quick-field">Método de pago
+                    <select [(ngModel)]="membresiaForm.metodo_pago" name="mmetodo">
+                      <option>Efectivo</option><option>Yape</option><option>Plin</option>
+                      <option>Transferencia</option><option>Tarjeta</option>
+                    </select>
+                  </label>
+                  <label *ngIf="membresiaForm.metodo_pago!=='Efectivo'" class="gd-member-quick-field">N.º de operación
+                    <input [(ngModel)]="membresiaForm.numero_operacion" name="moperacion"
+                           maxlength="100" autocomplete="off" placeholder="Referencia del pago" required>
+                  </label>
+                </div>
+                <p *ngIf="membresiaForm.metodo_pago==='Efectivo' && !caja?.caja_abierta"
+                   class="gd-member-quick-alert" role="status">
+                  Para continuar con el cobro desde esta pantalla, selecciona Yape, Plin, Transferencia o Tarjeta.
+                </p>
+                <p *ngIf="planEnMembresia" class="gd-member-quick-total">
+                  <span>Total a registrar</span>
+                  <strong>S/ {{planEnMembresia.precio | number:'1.2-2'}}</strong>
+                </p>
+                <p *ngIf="error" class="gd-member-quick-alert" role="alert">{{error}}</p>
+                <footer class="gd-member-quick-actions">
+                  <button type="button" class="gd-member-quick-cancel"
+                          [disabled]="membresiaGuardando" (click)="gdCerrarRegistrarMembresia()">Cancelar</button>
+                  <button type="submit" class="gd-member-quick-submit"
+                          [disabled]="membresiaGuardando || !membresiaForm.id_cliente || membresiaEstadoCargando ||
+                                      !!membresiaEstadoError || !planEnMembresia ||
+                                      (membresiaForm.metodo_pago!=='Efectivo' && !membresiaForm.numero_operacion?.trim()) ||
+                                      (membresiaForm.metodo_pago==='Efectivo' && !caja?.caja_abierta)">
+                    {{membresiaGuardando ? 'Guardando…' : (membresiaVigente ? 'Renovar membresía' : 'Crear membresía')}}
+                  </button>
+                </footer>
+              </form>
+              <p *ngIf="error" class="gd-membership-modal-error" role="alert">{{error}}</p>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section *ngIf="seccion==='biblioteca-ejercicios'" class="gd-fitness-screen gd-exercises-page"
                aria-label="Biblioteca de ejercicios reales">
         <div class="gd-fitness-heading">
           <div><h2>Biblioteca de Ejercicios</h2>
@@ -1071,31 +1059,137 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
           <button type="button" class="gd-fitness-new" (click)="gdNuevoEjercicio()">＋ Nuevo Ejercicio</button>
           <button type="button" *ngIf="gdEjerciciosRutinaSeleccionadaId"
             (click)="gdEjerciciosRutinaSeleccionadaId=0;gdEjerciciosBusqueda=''"
-            aria-label="Mostrar ejercicios de todas las rutinas">Ver todas las rutinas</button>
+            aria-label="Mostrar todos los ejercicios registrados">Ver todos los ejercicios</button>
+          <button type="button" (click)="gdVolverARutinas()"
+            aria-label="Volver a las rutinas registradas">← Volver a Rutinas</button>
         </div>
-        <form class="gd-fitness-form" *ngIf="gdEjercicioFormularioAbierto" (ngSubmit)="gdGuardarEjercicio()"
-              aria-label="Formulario del ejercicio">
-          <header><h3>{{gdEjercicioEditandoId?'Editar ejercicio':'Nuevo Ejercicio'}}</h3>
-            <button type="button" (click)="gdEjercicioFormularioAbierto=false">× Cerrar</button>
-          </header>
-          <div class="gd-fitness-fields">
-            <label>Rutina a la que pertenece
-              <select name="gdexrutina" required [(ngModel)]="gdEjercicioForm.id_rutina">
-                <option [ngValue]="0">Seleccionar rutina</option>
-                <option *ngFor="let r of rutinas" [ngValue]="r.id_rutina" [disabled]="r.estado==='Finalizado'">{{r.nombre_rutina}} · {{nombreCliente(r.cliente)}}{{r.estado==='Finalizado'?' (finalizada)':''}}</option>
-              </select>
-            </label>
-            <label>Nombre del ejercicio<input name="gdexnombre" required maxlength="150" [(ngModel)]="gdEjercicioForm.ejercicio"></label>
-            <label>Series<input type="number" min="1" max="20" name="gdexseries" required [(ngModel)]="gdEjercicioForm.series"></label>
-            <label>Repeticiones<input type="number" min="1" max="200" name="gdexreps" required [(ngModel)]="gdEjercicioForm.repeticiones"></label>
-            <label>Descanso (segundos)<input type="number" min="0" max="3600" name="gdexdescanso" [(ngModel)]="gdEjercicioForm.descanso_segundos"></label>
-            <label>Equipo (opcional)<input name="gdexequipo" maxlength="120" [(ngModel)]="gdEjercicioForm.equipo"></label>
-            <label>Zona corporal (opcional)<input name="gdexzona" maxlength="30" [(ngModel)]="gdEjercicioForm.zona"></label>
-            <label>Observaciones<input name="gdexobs" maxlength="500" [(ngModel)]="gdEjercicioForm.observaciones"></label>
-          </div>
-          <footer><button type="button" (click)="gdEjercicioFormularioAbierto=false">Cancelar</button>
-            <button type="submit" class="gd-fitness-new" [disabled]="gdEjercicioGuardando">{{gdEjercicioGuardando?'Guardando…':'Guardar Ejercicio'}}</button></footer>
-        </form>
+        <div *ngIf="gdEjercicioFormularioAbierto" class="gex-modal-overlay"
+             (keydown.escape)="gdCerrarEjercicio()">
+          <form class="gex-modal" role="dialog" aria-modal="true" aria-labelledby="gex-modal-title"
+                autocomplete="off" #gexForm="ngForm" (ngSubmit)="gdGuardarEjercicio()">
+            <header class="gex-modal-header">
+              <div>
+                <h2 id="gex-modal-title">{{gdEjercicioEditandoId ? 'Editar Ejercicio' : 'Crear Nuevo Ejercicio'}}</h2>
+                <p>{{gdEjercicioEditandoId ? 'Actualiza los datos de tu biblioteca' : 'Agrega un nuevo ejercicio a la biblioteca'}}</p>
+              </div>
+              <button type="button" class="gex-modal-close" (click)="gdCerrarEjercicio()"
+                      [disabled]="gdEjercicioGuardando" aria-label="Cerrar ventana">×</button>
+            </header>
+
+            <div class="gex-modal-scroll">
+              <label class="gex-field">
+                <span>Nombre del Ejercicio *</span>
+                <input name="gexnombre" [(ngModel)]="gdEjercicioForm.ejercicio"
+                       required maxlength="150" placeholder="Ej: Flexiones de pecho" autofocus>
+              </label>
+
+              <label class="gex-field">
+                <span>Descripción *</span>
+                <textarea name="gexdescripcion" rows="3" [(ngModel)]="gdEjercicioForm.descripcion"
+                          required maxlength="1000"
+                          placeholder="Describe la técnica y objetivos del ejercicio"></textarea>
+              </label>
+
+              <div class="gex-fields-two">
+                <label class="gex-field">
+                  <span>Categoría *</span>
+                  <select name="gexcategoria" required [(ngModel)]="gdEjercicioForm.categoria">
+                    <option>Cardio</option><option>Fuerza</option>
+                    <option>Flexibilidad</option><option>Funcional</option><option>Mixto</option>
+                  </select>
+                </label>
+                <label class="gex-field">
+                  <span>Dificultad *</span>
+                  <select name="gexdificultad" required [(ngModel)]="gdEjercicioForm.dificultad">
+                    <option>Principiante</option><option>Intermedio</option><option>Avanzado</option>
+                  </select>
+                </label>
+              </div>
+
+              <label class="gex-field">
+                <span>Grupos Musculares</span>
+                <input name="gexmusculos" [(ngModel)]="gdEjercicioForm.grupos_musculares"
+                       maxlength="200" placeholder="Ej: Pecho, Tríceps, Hombros (separados por comas)">
+              </label>
+
+              <label class="gex-field">
+                <span>Equipamiento *</span>
+                <input name="gexequipo" [(ngModel)]="gdEjercicioForm.equipo" required
+                       maxlength="120" placeholder="Ej: Mancuernas, Sin equipo, Barra">
+              </label>
+
+              <div class="gex-fields-three">
+                <label class="gex-field">
+                  <span>Duración (min) *</span>
+                  <input name="gexduracion" type="number" [(ngModel)]="gdEjercicioForm.duracion_min"
+                         required min="1" max="240" placeholder="3">
+                </label>
+                <label class="gex-field">
+                  <span>Series</span>
+                  <input name="gexseries" type="number" [(ngModel)]="gdEjercicioForm.series"
+                         required min="1" max="20" placeholder="3">
+                </label>
+                <label class="gex-field">
+                  <span>Repeticiones</span>
+                  <input name="gexrepeticiones" type="number" [(ngModel)]="gdEjercicioForm.repeticiones"
+                         required min="1" max="200" placeholder="12">
+                </label>
+              </div>
+
+              <label class="gex-field gex-upload-field">
+                <span>Video Demostrativo (Opcional)</span>
+                <input #gexVideoFile hidden type="file" accept="video/mp4,video/quicktime,video/x-msvideo,video/webm,.mp4,.mov,.avi,.webm"
+                       (change)="gdSeleccionarArchivoEjercicio($event,'video')">
+                <button type="button" class="gex-upload-button" (click)="gexVideoFile.click()">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.7">
+                    <rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3z"/>
+                  </svg>
+                  {{gdEjercicioArchivoVideo?.name || (gdEjercicioForm.video_url ? 'Cambiar Video' : 'Seleccionar Video')}}
+                </button>
+                <small>Formatos MP4, MOV, AVI o WEBM. Máximo 50 MB.</small>
+              </label>
+
+              <label class="gex-field gex-upload-field">
+                <span>Imagen de Referencia (Opcional)</span>
+                <input #gexImageFile hidden type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
+                       (change)="gdSeleccionarArchivoEjercicio($event,'imagen')">
+                <button type="button" class="gex-upload-button" (click)="gexImageFile.click()">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.7">
+                    <rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/>
+                    <path d="m4 17 5-5 4 3 3-4 4 6"/>
+                  </svg>
+                  {{gdEjercicioArchivoImagen?.name || (gdEjercicioForm.imagen_url ? 'Cambiar Imagen' : 'Seleccionar Imagen')}}
+                </button>
+                <small>JPG, PNG o WEBP. Máximo 5 MB.</small>
+              </label>
+
+              <div class="gex-routine-section">
+                <label class="gex-field">
+                  <span>Rutina donde se guardará *</span>
+                  <select name="gexrutina" required [(ngModel)]="gdEjercicioForm.id_rutina"
+                          [disabled]="!!gdEjercicioEditandoId">
+                    <option [ngValue]="0">Seleccionar rutina</option>
+                    <option *ngFor="let r of rutinas" [ngValue]="r.id_rutina" [disabled]="r.estado==='Finalizado'">
+                      {{r.nombre_rutina}} · {{nombreCliente(r.cliente)}}{{r.estado==='Finalizado'?' (finalizada)':''}}
+                    </option>
+                  </select>
+                </label>
+                <small>Los ejercicios se guardan en la rutina seleccionada para que el entrenador pueda utilizarlos.</small>
+              </div>
+
+              <div *ngIf="gdEjercicioError" class="gex-form-error" role="alert">{{gdEjercicioError}}</div>
+            </div>
+
+            <footer class="gex-modal-footer">
+              <button type="submit" class="gex-create"
+                      [disabled]="gexForm.invalid || gdEjercicioGuardando || !gdEjercicioForm.id_rutina">
+                {{gdEjercicioGuardando ? 'Guardando...' : (gdEjercicioEditandoId ? 'Guardar Cambios' : 'Crear Ejercicio')}}
+              </button>
+              <button type="button" class="gex-cancel" [disabled]="gdEjercicioGuardando"
+                      (click)="gdCerrarEjercicio()">Cancelar</button>
+            </footer>
+          </form>
+        </div>
         <div class="gd-fitness-grid">
           <article class="gd-fitness-card" *ngFor="let e of gdEjerciciosVisibles">
             <header>
@@ -1104,9 +1198,23 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
                 [attr.aria-expanded]="gdEjercicioMenuId===e.id_detalle_rutina"
                 (click)="gdEjercicioMenuId=gdEjercicioMenuId===e.id_detalle_rutina?null:e.id_detalle_rutina">⋯</button>
             </header>
-            <div class="gd-fitness-tags"><span>{{e.zona || 'Entrenamiento'}}</span><span>{{e.estado_rutina || 'Rutina'}}</span></div>
-            <p>{{e.observaciones || 'Ejercicio de '+e.nombre_socio}}</p>
-            <div class="gd-fitness-meta"><span>{{e.series}} series × {{e.repeticiones}} rep.</span><span>{{e.descanso_segundos??0}} s descanso</span></div>
+            <p class="gex-card-description">{{e.descripcion || e.observaciones || 'Ejercicio de '+e.nombre_socio}}</p>
+            <div class="gex-card-media" *ngIf="e.video_url || e.imagen_url">
+              <video *ngIf="e.video_url" [src]="e.video_url" controls playsinline preload="metadata"
+                     [attr.aria-label]="'Video de '+e.ejercicio"></video>
+              <img *ngIf="!e.video_url && e.imagen_url" [src]="e.imagen_url"
+                   [alt]="'Imagen de referencia de '+e.ejercicio" loading="lazy">
+            </div>
+            <div class="gd-fitness-tags">
+              <span>{{e.categoria || e.zona || 'Entrenamiento'}}</span>
+              <span>{{e.dificultad || e.estado_rutina || 'Rutina'}}</span>
+              <span>{{e.completado ? '✓ Completado' : 'Pendiente'}}</span>
+            </div>
+            <div class="gd-fitness-meta">
+              <span *ngIf="e.duracion_min">{{e.duracion_min}} min</span>
+              <span>{{e.series}} series × {{e.repeticiones}} rep.</span>
+              <span>{{e.descanso_segundos??0}} s descanso</span>
+            </div>
             <footer><span>{{e.equipo || 'Sin equipo registrado'}}</span>
               <button type="button" (click)="gdEditarEjercicio(e)" [disabled]="e.estado_rutina==='Finalizado'" [title]="e.estado_rutina==='Finalizado'?'Ejercicio de una rutina finalizada':'Editar ejercicio'">Editar</button>
             </footer>
@@ -1123,450 +1231,388 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
         </div>
       </section>
 
-      <section *ngIf="seccion==='rutinas-gymdash'" class="gd-fitness-screen gd-routines-page"
-               aria-label="Rutinas reales del gimnasio">
-        <div class="gd-fitness-actions">
-          <label class="gd-fitness-search">
-            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg>
-            <input type="search" [(ngModel)]="gdRutinasBusqueda"
-               placeholder="Buscar rutinas..." aria-label="Buscar rutinas">
+      <section *ngIf="seccion==='rutinas-gymdash'" class="gf-routines" aria-label="Rutinas del gimnasio">
+        <div class="gf-actions">
+          <label class="gf-search" aria-label="Buscar rutinas">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5.5 5.5"/>
+            </svg>
+            <input type="search" [(ngModel)]="gdRutinasBusqueda" placeholder="Buscar rutinas..."
+                   aria-label="Buscar rutinas por nombre, categoría o entrenador">
           </label>
-          <button type="button" class="gd-fitness-new" (click)="gdNuevaRutina()">＋ Nueva Rutina</button>
+          <button type="button" class="gf-new" (click)="gdNuevaRutina()">
+            <span aria-hidden="true">＋</span> Nueva Rutina
+          </button>
         </div>
-        <form *ngIf="gdRutinaFormularioAbierto" class="gd-fitness-form" (ngSubmit)="gdGuardarRutina()"
-              aria-label="Asignar borrador de rutina">
-          <header><h3>Nueva Rutina</h3><button type="button" (click)="gdRutinaFormularioAbierto=false">× Cerrar</button></header>
-          <p>El administrador registra el borrador y lo asigna; el entrenador agrega ejercicios y publica la rutina.</p>
-          <div class="gd-fitness-fields">
-            <label>Socio
-              <select name="gdrsocio" required [(ngModel)]="gdRutinaForm.id_cliente">
-                <option [ngValue]="0">Seleccionar socio</option>
-                <option *ngFor="let c of clientes" [ngValue]="c.id_cliente">{{nombreCliente(c)}}</option>
-              </select>
-            </label>
-            <label>Entrenador
-              <select name="gdrentrenador" required [(ngModel)]="gdRutinaForm.id_entrenador">
-                <option [ngValue]="0">Seleccionar entrenador</option>
-                <option *ngFor="let e of entrenadores" [ngValue]="e.id_entrenador">{{nombreEntrenador(e)}}</option>
-              </select>
-            </label>
-            <label>Nombre de rutina<input name="gdrnombre" required maxlength="150" [(ngModel)]="gdRutinaForm.nombre_rutina"></label>
-            <label>Objetivo<input name="gdrobjetivo" maxlength="150" [(ngModel)]="gdRutinaForm.objetivo"></label>
-            <label>Fecha de inicio<input type="date" name="gdrfecha" required [(ngModel)]="gdRutinaForm.fecha_inicio"></label>
-          </div>
-          <footer><button type="button" (click)="gdRutinaFormularioAbierto=false">Cancelar</button>
-            <button type="submit" class="gd-fitness-new" [disabled]="gdRutinaGuardando">{{gdRutinaGuardando?'Guardando…':'Guardar borrador'}}</button></footer>
-        </form>
-        <div class="gd-fitness-grid">
-          <article class="gd-fitness-card" *ngFor="let r of gdRutinasVisibles">
-            <header><div><h3>{{r.nombre_rutina}}</h3><small>{{nombreCliente(r.cliente)}} · {{r.entrenador?.nombres || 'Entrenador asignado'}}</small></div>
-              <button type="button" class="gd-fitness-more" [attr.aria-label]="'Opciones de rutina '+r.nombre_rutina"
-                [attr.aria-expanded]="gdRutinaMenuId===r.id_rutina"
-                (click)="gdRutinaMenuId=gdRutinaMenuId===r.id_rutina?null:r.id_rutina">⋯</button></header>
-            <div class="gd-fitness-tags"><span>{{r.estado || 'Borrador'}}</span><span>{{r.objetivo || 'Entrenamiento'}}</span></div>
-            <p>{{r.descripcion || 'Rutina asignada al socio para seguimiento del entrenador.'}}</p>
-            <div class="gd-fitness-meta"><span>{{r.detalles?.length || 0}} ejercicios</span><span>{{fechaCortaLegible(r.fecha_inicio)}}</span></div>
-            <footer><span>{{r.estado==='Activo'?'Visible para el socio':'Pendiente de activación'}}</span>
-              <button type="button" (click)="gdAbrirEjerciciosRutina(r)">Ver ejercicios</button></footer>
-            <div class="gd-fitness-menu" *ngIf="gdRutinaMenuId===r.id_rutina">
-              <button type="button" (click)="gdAbrirEjerciciosRutina(r)">Ver ejercicios de esta rutina</button>
-              <button type="button" (click)="gdRutinaMenuId=null;cambiarSegcion('seguimiento')">Seguimiento del socio</button>
+        <div class="gf-grid">
+          <article class="gf-card" *ngFor="let r of gdRutinasVisibles"
+                   [class.gf-card-with-video]="gdRutinaVideoDirecto(r)"
+                   [attr.aria-label]="'Rutina ' + r.nombre_rutina">
+            <div class="gf-card-head">
+              <h3>{{r.nombre_rutina}}</h3>
+              <button type="button" class="gf-more"
+                      [attr.aria-label]="'Opciones de la rutina '+r.nombre_rutina"
+                      [attr.aria-expanded]="gdRutinaMenuId===r.id_rutina"
+                      (click)="gdRutinaMenuId=gdRutinaMenuId===r.id_rutina?null:r.id_rutina">⋯</button>
+              <div class="gf-card-menu" *ngIf="gdRutinaMenuId===r.id_rutina">
+                <button type="button" (click)="gdRutinaMenuId=null;gdEjerciciosRutinaSeleccionadaId=0;gdEjerciciosBusqueda='';cambiarSegcion('biblioteca-ejercicios')">Ir a Biblioteca de ejercicios</button>
+              </div>
             </div>
+            <p class="gf-description">{{r.descripcion || r.objetivo || 'Rutina registrada para entrenamiento personalizado.'}}</p>
+
+            <div class="gf-video" *ngIf="gdRutinaVideoDirecto(r)">
+              <video [src]="r.video_url" controls playsinline preload="metadata"
+                     [attr.aria-label]="'Video tutorial de '+r.nombre_rutina"></video>
+              <span class="gf-video-label">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="m15 10 6-3v10l-6-3z"/></svg>
+                Tutorial
+              </span>
+            </div>
+
+            <div class="gf-tags" [class.gf-tags-no-video]="!gdRutinaVideoDirecto(r)">
+              <span [class]="gdColorCategoria(r)">{{gdRutinaCategoria(r)}}</span>
+              <span [class]="gdColorDificultad(r)">{{r.dificultad || 'Nivel por definir'}}</span>
+              <span class="gf-tag-video" *ngIf="gdRutinaVideoDirecto(r)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="15" height="14" rx="2"/><path d="m18 9 4-3v12l-4-3z"/></svg> Con video
+              </span>
+              <a *ngIf="r.video_url && !gdRutinaVideoDirecto(r)" class="gf-video-link"
+                 [href]="r.video_url" target="_blank" rel="noopener noreferrer">Ver video enlazado</a>
+            </div>
+
+            <div class="gf-stats">
+              <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="8.3"/><path d="M12 7v5l3.3 2"/></svg>
+                <strong>{{r.duracion_min ? r.duracion_min+'min' : '—'}}</strong><small>Duración</small>
+              </div>
+              <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m7 4 3 3-3 3-3-3zm10 10 3 3-3 3-3-3zM9 15l6-6M12 19l7-7M5 12l7-7"/></svg>
+                <strong>{{r.detalles?.length || 0}}</strong><small>Ejercicios</small>
+              </div>
+              <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="9" cy="7" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m2-13a3 3 0 0 1 0 6m1 2a5 5 0 0 1 3 5v2"/></svg>
+                <strong>{{r.id_cliente ? 1 : 0}}</strong><small>Asignados</small>
+              </div>
+            </div>
+            <footer class="gf-card-footer">
+              <span>Por {{nombreEntrenador(r.entrenador)}}</span>
+              <time>{{fechaCortaLegible(r.fecha_inicio)}}</time>
+            </footer>
+            <p class="gf-routine-completion-line">
+              {{r.ejercicios_completados || 0}} de {{r.detalles?.length || 0}} ejercicios completados por el socio
+            </p>
+            <button type="button" class="gf-view-exercises" (click)="gdAbrirEjerciciosRutina(r)">
+              Ver ejercicios <span aria-hidden="true">›</span>
+            </button>
           </article>
-          <div *ngIf="!gdRutinasVisibles.length" class="gd-fitness-empty">
-            <h3>No encontramos rutinas</h3><p>Prueba otro nombre o registra un borrador.</p>
-            <button type="button" (click)="gdRutinasBusqueda=''">Ver todas</button>
+
+          <div class="gf-empty" *ngIf="!gdRutinasVisibles.length">
+            <strong>No se encontraron rutinas</strong>
+            <p>{{gdRutinasBusqueda ? 'Prueba con otro nombre o entrenador.' : 'Registra una nueva rutina para comenzar.'}}</p>
+            <button *ngIf="gdRutinasBusqueda" type="button" (click)="gdRutinasBusqueda=''">Mostrar todas las rutinas</button>
+            <button *ngIf="!gdRutinasBusqueda" type="button" (click)="gdNuevaRutina()">Nueva Rutina</button>
           </div>
         </div>
-        <div class="gd-fitness-kpis">
-          <article><small>Activas</small><strong>{{gdRutinasActivas}}</strong></article>
-          <article><small>Borradores</small><strong>{{gdRutinasBorradores}}</strong></article>
-          <article><small>Finalizadas</small><strong>{{gdRutinasFinalizadas}}</strong></article>
-          <article><small>Total de rutinas</small><strong>{{rutinas.length}}</strong></article>
+
+        <div class="gf-summary" aria-label="Rutinas reales por categoría">
+          <article *ngFor="let c of gdResumenRutinasPorCategoria" [class]="'gf-summary-'+c.clase">
+            <strong>{{c.total}}</strong><span>{{c.nombre}}</span>
+          </article>
+        </div>
+
+        <div class="gf-modal-overlay" *ngIf="gdRutinaFormularioAbierto"
+             (keydown.escape)="gdRutinaFormularioAbierto=false">
+          <form class="gf-modal" (ngSubmit)="gdGuardarRutina()" #formRutina="ngForm"
+                role="dialog" aria-modal="true" aria-labelledby="gf-modal-title">
+            <header class="gf-modal-header">
+              <div><h2 id="gf-modal-title">Crear Nueva Rutina</h2><p>Diseña una rutina y asígnala a un socio</p></div>
+              <button type="button" class="gf-close" (click)="gdRutinaFormularioAbierto=false" aria-label="Cerrar">×</button>
+            </header>
+
+            <div class="gf-modal-body">
+              <label>Nombre de la Rutina
+                <input name="gfNombre" [(ngModel)]="gdRutinaForm.nombre_rutina"
+                       required maxlength="150" placeholder="Ej: Cardio Intenso"
+                       autocomplete="off">
+              </label>
+              <label>Descripción
+                <textarea name="gfDescripcion" [(ngModel)]="gdRutinaForm.descripcion"
+                          rows="2" maxlength="1000"
+                          placeholder="Describe el objetivo y características de la rutina"></textarea>
+              </label>
+              <div class="gf-form-two">
+                <label>Duración (min)
+                  <input type="number" name="gfDuracion" min="1" max="600"
+                         [(ngModel)]="gdRutinaForm.duracion_min" required>
+                </label>
+                <label>Nº Ejercicios previstos
+                  <input type="number" name="gfEjercicios" min="1" max="30"
+                         [(ngModel)]="gdRutinaForm.ejercicios_previstos" required>
+                </label>
+              </div>
+              <div class="gf-form-two">
+                <label>Categoría
+                  <select name="gfCategoria" [(ngModel)]="gdRutinaForm.categoria" required>
+                    <option value="" disabled>Seleccionar categoría</option>
+                    <option>Cardio</option><option>Fuerza</option><option>Flexibilidad</option>
+                    <option>Funcional</option><option>Mixto</option>
+                  </select>
+                </label>
+                <label>Dificultad
+                  <select name="gfDificultad" [(ngModel)]="gdRutinaForm.dificultad" required>
+                    <option value="" disabled>Seleccionar dificultad</option>
+                    <option>Principiante</option><option>Intermedio</option><option>Avanzado</option>
+                  </select>
+                </label>
+              </div>
+              <label>Video Tutorial (opcional)
+                <input type="url" name="gfVideo" [(ngModel)]="gdRutinaForm.video_url"
+                       maxlength="2048" placeholder="Enlace HTTPS del video (MP4 o WebM)">
+              </label>
+              <small class="gf-field-help">Puedes usar un enlace de video alojado en un servicio externo. El video no se guarda como archivo en el servidor.</small>
+              <div class="gf-form-divider"></div>
+              <p class="gf-assignment-title">Asignación real del entrenamiento</p>
+              <div class="gf-form-two">
+                <label>Socio
+                  <select name="gfSocio" [(ngModel)]="gdRutinaForm.id_cliente" required>
+                    <option [ngValue]="0">Seleccionar socio</option>
+                    <option *ngFor="let c of clientes" [ngValue]="c.id_cliente">{{nombreCliente(c)}}</option>
+                  </select>
+                </label>
+                <label>Entrenador
+                  <select name="gfEntrenador" [(ngModel)]="gdRutinaForm.id_entrenador" required>
+                    <option [ngValue]="0">Seleccionar entrenador</option>
+                    <option *ngFor="let e of entrenadores" [ngValue]="e.id_entrenador">{{nombreEntrenador(e)}}</option>
+                  </select>
+                </label>
+              </div>
+              <label>Fecha de inicio
+                <input type="date" name="gfInicio" [(ngModel)]="gdRutinaForm.fecha_inicio" required>
+              </label>
+              <p class="gf-field-help">La rutina se guardará como borrador. El entrenador añadirá los ejercicios reales antes de activarla.</p>
+              <div *ngIf="error" class="gf-modal-error" role="alert">{{error}}</div>
+            </div>
+
+            <footer class="gf-modal-footer">
+              <button type="submit" class="gf-submit" [disabled]="gdRutinaGuardando || !formRutina.valid || !gdRutinaForm.id_cliente || !gdRutinaForm.id_entrenador">
+                {{gdRutinaGuardando ? 'Guardando...' : 'Crear Rutina'}}
+              </button>
+              <button type="button" class="gf-cancel" (click)="gdRutinaFormularioAbierto=false">Cancelar</button>
+            </footer>
+          </form>
         </div>
       </section>
 
       <ng-container *ngIf="seccion==='clientes'">
-        <section class="clients-v3-shell" *ngIf="!clienteFormularioAbierto">
-          <article class="clients-v3-card gd-members-directory">
-          <div class="gd-members-toolbar" role="search" aria-label="Buscar y filtrar socios">
-            <label class="gd-members-search">
-              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
-              <input type="search" [(ngModel)]="clientesBusqueda"
-                     (ngModelChange)="clientesPagina=1"
-                     placeholder="Buscar usuarios..." aria-label="Buscar socios por nombre, DNI, correo o teléfono">
+        <section class="gu-users" *ngIf="!clienteFormularioAbierto" aria-label="Usuarios de Mallqui Gym">
+          <div class="gu-toolbar" role="search" aria-label="Buscar usuarios">
+            <label class="gu-search">
+              <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true">
+                <circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>
+              </svg>
+              <input type="search" [(ngModel)]="clientesBusqueda" (ngModelChange)="clientesPagina=1"
+                     placeholder="Buscar usuarios..." aria-label="Buscar por nombre, DNI, correo o teléfono">
             </label>
-            <button type="button" class="gd-members-filter-btn"
-                    [attr.aria-expanded]="clientesFiltrosAbiertos"
-                    aria-controls="gd-members-filters"
-                    (click)="clientesFiltrosAbiertos=!clientesFiltrosAbiertos">
-              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16l-6.5 7v6l-3 2v-8L4 5Z"/></svg>
-              Filtros <span *ngIf="clientesEstadoFiltro" class="gd-filter-count">1</span>
-            </button>
-            <button type="button" class="gd-members-new" aria-label="Agregar Socio" title="Registrar un nuevo socio" (click)="nuevoCliente()">
+            <button type="button" class="gu-new" (click)="nuevoCliente()">
               <span aria-hidden="true">＋</span> Nuevo Usuario
             </button>
           </div>
-          <div id="gd-members-filters" class="gd-members-filter-panel" *ngIf="clientesFiltrosAbiertos">
-            <label>Estado del socio
-              <select [(ngModel)]="clientesEstadoFiltro" (ngModelChange)="clientesPagina=1"
-                      aria-label="Filtrar socios por estado">
-                <option value="">Todos los estados</option>
-                <option value="Activo">Activos</option>
-                <option value="Inactivo">Inactivos</option>
-              </select>
-            </label>
-            <button type="button" (click)="clientesEstadoFiltro='';clientesBusqueda='';clientesPagina=1">Limpiar filtros</button>
-            <span>{{clientesFiltrados.length}} socios encontrados</span>
-          </div>
-          <div class="gd-members-grid" aria-label="Tarjetas de socios registrados">
-            <article class="gd-member-card" *ngFor="let c of clientesPaginados">
-              <header class="gd-member-card-head">
-                <span class="gd-member-avatar" aria-hidden="true">{{inicialesCliente(c)}}</span>
-                <div class="gd-member-identity">
-                  <h2>{{nombreCliente(c)}}</h2>
-                  <small>Socio #{{c.id_cliente}}</small>
+
+          <div class="gu-cards">
+            <article class="gu-card" *ngFor="let c of clientesPaginados"
+                     [attr.aria-label]="'Usuario '+nombreCliente(c)">
+              <div class="gu-card-top">
+                <span class="gu-avatar" aria-hidden="true">{{inicialesCliente(c)}}</span>
+                <div class="gu-card-heading">
+                  <h3>{{nombreCliente(c)}}</h3>
+                  <p>Miembro desde {{guFechaMiembro(c)}}</p>
                 </div>
-                <button type="button" class="gd-member-menu-button"
-                        [attr.aria-label]="'Opciones de '+nombreCliente(c)"
-                        [attr.aria-expanded]="clienteMenuAbiertoId===c.id_cliente"
-                        (click)="clienteMenuAbiertoId=clienteMenuAbiertoId===c.id_cliente?null:c.id_cliente">⋯</button>
-              </header>
-              <div class="gd-member-details">
+                <button type="button" class="gu-menu-trigger"
+                  [attr.aria-label]="'Opciones de '+nombreCliente(c)"
+                  [attr.aria-expanded]="clienteMenuAbiertoId===c.id_cliente"
+                  (click)="clienteMenuAbiertoId=clienteMenuAbiertoId===c.id_cliente?null:c.id_cliente">⋯</button>
+                <div class="gu-popover" *ngIf="clienteMenuAbiertoId===c.id_cliente"
+                     (keydown.escape)="clienteMenuAbiertoId=null">
+                  <button type="button" (click)="clienteMenuAbiertoId=null;editarCliente(c)">Editar usuario</button>
+                  <button type="button" (click)="clienteMenuAbiertoId=null;abrirMembresiaDeSocio(c)">Gestionar membresía</button>
+                  <button type="button" *ngIf="c.estado==='Activo'"
+                    (click)="clienteMenuAbiertoId=null;desactivarCliente(c.id_cliente)">Desactivar usuario</button>
+                  <button type="button" *ngIf="c.estado!=='Activo'"
+                    (click)="clienteMenuAbiertoId=null;editarCliente(c)">Cambiar estado</button>
+                </div>
+              </div>
+              <div class="gu-contact">
                 <p>
-                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/></svg>
+                  <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/>
+                  </svg>
                   <span>{{c.correo || 'Correo no registrado'}}</span>
                 </p>
                 <p>
-                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8.2 3.5h2l1.2 4-2.1 1.6a15 15 0 0 0 5.4 5.4l1.6-2.1 4 1.2v2a3.3 3.3 0 0 1-3.6 3.3A17 17 0 0 1 5 6.8 3.3 3.3 0 0 1 8.2 3.5Z"/></svg>
+                  <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true">
+                    <path d="M8 4 5.5 4.7c-1 .3-1.8 1.4-1.5 2.5a17 17 0 0 0 12.8 12.8c1.1.3 2.2-.5 2.5-1.5L20 16l-4.5-2-2.3 2a13 13 0 0 1-5.1-5.1l2-2.3L8 4Z"/>
+                  </svg>
                   <span>{{c.telefono || 'Teléfono no registrado'}}</span>
                 </p>
               </div>
-              <div class="gd-member-card-bottom">
-                <div class="gd-member-tags">
-                  <span class="gd-member-status" [class.is-inactive]="c.estado!=='Activo'">{{c.estado || 'Sin estado'}}</span>
-                  <span class="gd-member-id">DNI: {{c.dni || 'Sin registrar'}}</span>
-                </div>
-                <button type="button" class="gd-member-view" (click)="clienteMenuAbiertoId=null;abrirFichaCliente(c.id_cliente)">Ver ficha</button>
+              <div class="gu-tags">
+                <span class="gu-status"
+                      [class.gu-active]="c.estado==='Activo'"
+                      [class.gu-inactive]="c.estado==='Inactivo'"
+                      [class.gu-suspended]="guUsuarioSuspendido(c)">
+                  {{c.estado || 'Sin estado'}}
+                </span>
+                <span class="gu-membership" *ngIf="guMembresiaSocio(c) as plan"
+                      [class.gu-premium]="guTipoMembresia(plan)==='premium'"
+                      [class.gu-vip]="guTipoMembresia(plan)==='vip'">
+                  {{plan}}
+                </span>
+                <span class="gu-membership" *ngIf="!guMembresiaSocio(c)">Sin membresía</span>
               </div>
-              <div class="gd-member-actions-menu" *ngIf="clienteMenuAbiertoId===c.id_cliente"
-                   (keydown.escape)="clienteMenuAbiertoId=null"
-                   [attr.aria-label]="'Acciones disponibles para '+nombreCliente(c)">
-                <button type="button" (click)="clienteMenuAbiertoId=null;abrirFichaCliente(c.id_cliente)">Ver ficha del socio</button>
-                <button type="button" (click)="clienteMenuAbiertoId=null;editarCliente(c)">Editar información</button>
-                <button type="button" (click)="clienteMenuAbiertoId=null;abrirMembresiaDeSocio(c)">
-                  {{c.estado==='Activo' ? 'Consultar o renovar membresía' : 'Consultar membresías'}}
-                </button>
-                <button type="button" (click)="clienteMenuAbiertoId=null;abrirReservasDeSocio(c)">Ver reservas del socio</button>
-                <button type="button" *ngIf="c.estado==='Activo'"
-                        (click)="clienteMenuAbiertoId=null;desactivarCliente(c.id_cliente)">Desactivar socio</button>
-                <button type="button" *ngIf="c.estado!=='Activo'"
-                        (click)="clienteMenuAbiertoId=null;editarCliente(c)">Modificar estado</button>
-              </div>
+              <p class="gu-last-activity">{{guUltimaActividad(c)}}</p>
             </article>
-            <div class="gd-members-empty" *ngIf="!clientesPaginados.length">
-              <strong>No encontramos socios</strong>
-              <p>Cambia la búsqueda o el filtro, o registra un socio nuevo.</p>
-              <button type="button" (click)="clientesBusqueda='';clientesEstadoFiltro='';clientesPagina=1">Restablecer búsqueda</button>
+            <div class="gu-empty" *ngIf="!clientesPaginados.length">
+              <strong>No se encontraron usuarios</strong>
+              <p>{{clientesBusqueda ? 'Prueba otro nombre, correo o DNI.' : 'Registra tu primer usuario para empezar.'}}</p>
+              <button type="button" (click)="clientesBusqueda='';clientesPagina=1">Mostrar todos</button>
             </div>
           </div>
 
-          <footer class="clients-v3-footer">
-              <span>Mostrando {{clientesPaginados.length}} de {{clientesFiltrados.length}} socios</span>
-              <div *ngIf="clientesPaginasTotal>1">
-                <button type="button" [disabled]="clientesPagina<=1" (click)="clientesPagina=clientesPagina-1">←</button>
-                <b>{{clientesPagina}} / {{clientesPaginasTotal}}</b>
-                <button type="button" [disabled]="clientesPagina>=clientesPaginasTotal" (click)="clientesPagina=clientesPagina+1">→</button>
-              </div>
-            </footer>
-          </article>
+          <div class="gu-summary" aria-label="Resumen de usuarios registrados">
+            <div class="gu-summary-card gu-summary-total"><strong>{{clientes.length}}</strong><span>Total Usuarios</span></div>
+            <div class="gu-summary-card gu-summary-active"><strong>{{clientesActivos}}</strong><span>Activos</span></div>
+            <div class="gu-summary-card gu-summary-inactive"><strong>{{guUsuariosInactivos}}</strong><span>Inactivos</span></div>
+            <div class="gu-summary-card gu-summary-suspended"><strong>{{guUsuariosSuspendidos}}</strong><span>Suspendidos</span></div>
+          </div>
+          <nav class="gu-pagination" aria-label="Navegar entre usuarios" *ngIf="clientesPaginasTotal>1">
+            <span>Mostrando {{clientesPaginados.length}} de {{clientesFiltrados.length}} usuarios</span>
+            <div>
+              <button type="button" [disabled]="clientesPagina<=1" (click)="clientesPagina=clientesPagina-1">Anterior</button>
+              <span>Página {{clientesPagina}} de {{clientesPaginasTotal}}</span>
+              <button type="button" [disabled]="clientesPagina>=clientesPaginasTotal" (click)="clientesPagina=clientesPagina+1">Siguiente</button>
+            </div>
+          </nav>
         </section>
 
-        <section *ngIf="clienteFormularioAbierto" class="client-editor-workspace" aria-label="Formulario de registro de socio">
-          <div class="client-editor-panel">
-            <header class="client-editor-head">
-              <div>
-                <span>{{clienteEditandoId ? 'EDITAR MIEMBRO' : 'NUEVO MIEMBRO'}}</span>
-                <h2>{{clienteEditandoId ? 'Editar datos del socio' : 'Registrar socio'}}</h2>
-                <p>{{clienteEditandoId ? 'Modifica la información y guarda los cambios.' : 'Completa los datos principales del nuevo miembro.'}}</p>
-              </div>
-              <button type="button" class="mg-back-to-members" (click)="cerrarFormularioCliente()" aria-label="Volver a la lista de socios">← Volver a socios</button>
+        <div *ngIf="clienteFormularioAbierto && !!clienteEditandoId" class="gu-modal-overlay"
+             (keydown.escape)="cerrarFormularioCliente()">
+          <form class="gu-modal" role="dialog" aria-modal="true" aria-labelledby="gu-edit-title"
+                autocomplete="off" (ngSubmit)="guardarCliente()" #clienteNgForm="ngForm">
+            <header class="gu-modal-heading">
+              <div><h2 id="gu-edit-title">Editar Usuario</h2><p>Modifica los datos del socio y guarda los cambios</p></div>
+              <button type="button" class="gu-close" (click)="cerrarFormularioCliente()" aria-label="Cerrar">×</button>
             </header>
-
-            <form #clienteNgForm="ngForm" class="client-editor-form" autocomplete="off" (ngSubmit)="guardarCliente()">
-              <p class="client-editor-help">Los campos obligatorios deben estar completos. El DNI debe tener 8 números y el correo debe ser válido.</p>
-              <section class="client-editor-section">
-                <div class="client-editor-section-title">
-                  <span>1</span>
-                  <div><b>Datos personales</b><small>Información principal del miembro</small></div>
-                </div>
-
-                <div class="client-editor-grid two">
-                  <label>DNI
-                    <input [(ngModel)]="clienteForm.dni" name="dni" required minlength="8" maxlength="8" inputmode="numeric" pattern="[0-9]{8}" autocomplete="off" placeholder="8 dígitos">
-                  </label>
-                  <label>Estado
-                    <select [(ngModel)]="clienteForm.estado" name="clienteEstado">
-                      <option>Activo</option>
-                      <option>Inactivo</option>
-                    </select>
-                  </label>
-                </div>
-
-                <div class="client-editor-grid two">
-                  <label>Nombres
-                    <input [(ngModel)]="clienteForm.nombres" name="nombres" required placeholder="Nombres">
-                  </label>
-                  <label>Apellidos
-                    <input [(ngModel)]="clienteForm.apellidos" name="apellidos" required placeholder="Apellidos">
-                  </label>
-                </div>
-              </section>
-
-              <section class="client-editor-section">
-                <div class="client-editor-section-title">
-                  <span>2</span>
-                  <div><b>Contacto</b><small>Datos para comunicación con el cliente</small></div>
-                </div>
-
-                <div class="client-editor-grid two">
-                  <label>Teléfono
-                    <input [(ngModel)]="clienteForm.telefono" name="telefono" placeholder="Ej. 999 999 999">
-                  </label>
-                  <label>Correo
-                    <input type="email" [(ngModel)]="clienteForm.correo" name="correo"
-                      [required]="!clienteEditandoId && clienteForm.crear_acceso"
-                      placeholder="Ingresa el correo" autocomplete="off">
-                  </label>
-                </div>
-
-                <label>Dirección
-                  <input [(ngModel)]="clienteForm.direccion" name="direccion" placeholder="Dirección del cliente">
-                </label>
-              </section>
-
-              <section *ngIf="!clienteEditandoId" class="client-editor-section access-section">
-                <div class="client-editor-section-title">
-                  <span>3</span>
-                  <div><b>Acceso al portal</b><small>Opcional: crea su cuenta de cliente ahora</small></div>
-                </div>
-
-                <label class="client-editor-switch">
-                  <input type="checkbox" [(ngModel)]="clienteForm.crear_acceso" name="crear_acceso">
-                  <span class="switch-ui"><i></i></span>
-                  <div>
-                    <b>Crear cuenta de acceso</b>
-                    <small>El cliente podrá iniciar sesión en su portal personal.</small>
-                  </div>
-                </label>
-                <p class="client-editor-help" *ngIf="clienteForm.crear_acceso">
-                  Usa un usuario y correo que no pertenezcan a otra cuenta. La contraseña temporal debe tener al menos 8 caracteres.
-                </p>
-
-                <div *ngIf="clienteForm.crear_acceso" class="client-editor-access-fields">
-                  <label>Usuario
-                    <input [(ngModel)]="clienteForm.nombre_usuario" name="cliente_usuario" required placeholder="Crear nombre de usuario" autocomplete="off">
-                  </label>
-                  <label>Contraseña temporal
-                    <input type="password" minlength="8" [(ngModel)]="clienteForm.contrasena" name="cliente_clave" autocomplete="new-password" required placeholder="Mínimo 8 caracteres">
-                  </label>
-                </div>
-              </section>
-
-              <div class="client-editor-error" *ngIf="clienteRegistroError" role="alert" aria-live="assertive">
-                <strong>No se pudo guardar el socio</strong>
-                <p>{{clienteRegistroError}}</p>
-                <small *ngIf="clienteRegistroFalloServidor">El error viene del servidor, no de los datos escritos. No vuelvas a enviar el formulario hasta revisar el diagnóstico de Laravel.</small>
-                <small *ngIf="!clienteRegistroFalloServidor">Corrige el dato indicado y vuelve a registrar. El formulario mantiene la información escrita.</small>
-              </div>
-              <div class="client-editor-validation-note" *ngIf="clienteNgForm.invalid && validacionesPendientesCliente.length" role="status" aria-live="polite">
-                <strong>Para habilitar «{{clienteEditandoId ? 'Guardar cambios' : 'Registrar socio'}}», revisa:</strong>
-                <ul><li *ngFor="let pendiente of validacionesPendientesCliente">{{pendiente}}</li></ul>
-              </div>
-              <footer class="client-editor-footer">
-                <button type="button" class="cancel" (click)="cerrarFormularioCliente()">Cancelar</button>
-                <button type="submit" class="save" [disabled]="clienteNgForm.invalid || guardandoCliente">
-                  <span>{{guardandoCliente ? 'Guardando...' : (clienteEditandoId ? 'Guardar cambios' : 'Registrar socio')}}</span>
-                  <b>{{guardandoCliente ? '•••' : '→'}}</b>
-                </button>
-              </footer>
-            </form>
-          </div>
-        </section>
-      </ng-container>
-
-      <ng-container *ngIf="seccion==='membresias'">
-        <section class="mg-new-client-access" *ngIf="ultimoAccesoCliente" role="status">
-          <strong>Socio registrado y cuenta de cliente creada correctamente</strong>
-          <p>Usuario del cliente: <b>{{ultimoAccesoCliente}}</b></p>
-          <p>Para comprobar su portal sin cerrar la sesión de administrador, abre una ventana privada (Ctrl + Mayús + N),
-             entra en <b>http://localhost:4200/login</b> e inicia sesión con ese usuario y la contraseña temporal creada.
-             Su panel se abrirá en <b>/usuario</b>.</p>
-          <button type="button" (click)="ultimoAccesoCliente=''">Entendido</button>
-        </section>
-        <section class="management-grid mg-membership-page mg-ux-section">
-          <article class="admin-form-card">
-            <div class="management-heading">
-              <div>
-                <h2>Asignar o renovar membresía</h2>
-                <p>Selecciona un socio y una tarifa activa. Este flujo registra la membresía y su pago.</p>
-              </div>
-            </div>
-            <form (ngSubmit)="contratarMembresia()" novalidate>
-              <nav class="mg-simple-wizard" aria-label="Pasos para registrar una membresía">
-                <button type="button" [class.active]="pasoMembresia===1" [class.done]="pasoMembresia>1"
-                  (click)="pasoMembresia=1"><span>1</span> Buscar socio</button>
-                <button type="button" [class.active]="pasoMembresia===2" [class.done]="pasoMembresia>2"
-                  [disabled]="!membresiaForm.id_cliente || membresiaEstadoCargando || !!membresiaEstadoError" (click)="pasoMembresia=2"><span>2</span> Elegir membresía</button>
-                <button type="button" [class.active]="pasoMembresia===3"
-                  [disabled]="!membresiaForm.id_cliente || !planEnMembresia || membresiaEstadoCargando || !!membresiaEstadoError"
-                  (click)="pasoMembresia=3"><span>3</span> Confirmar y guardar</button>
-              </nav>
-              <section class="mg-wizard-screen" *ngIf="pasoMembresia===1">
-                <h3>Paso 1. Selecciona un socio</h3>
-                <p class="mg-wizard-tip">Si no aparece en la lista, regístralo primero.</p>
-                <label>Socio
-                  <select [(ngModel)]="membresiaForm.id_cliente" (ngModelChange)="consultarEstadoMembresiaSocio()" name="mcliente" required>
-                    <option [ngValue]="0">Selecciona un socio</option>
-                    <option *ngFor="let c of clientes" [ngValue]="c.id_cliente">{{nombreCliente(c)}}</option>
-                  </select>
-                </label>
-                <p *ngIf="!membresiaForm.id_cliente" class="mg-boton-bloqueado-explicacion" role="status">
-                  Selecciona un socio para activar «Siguiente».
-                </p>
-                <p *ngIf="membresiaEstadoCargando" role="status" class="mg-wizard-tip">Comprobando membresía vigente...</p>
-                <div class="mg-wizard-attention" *ngIf="membresiaVigente" role="status">
-                  <strong>Este socio ya tiene una membresía vigente.</strong>
-                  <p>Plan: {{membresiaVigente.membresia?.nombre}}. Vence: {{membresiaVigente.fecha_fin | date:'dd/MM/yyyy':'UTC'}}.</p>
-                  <p>Al continuar renovarás su plan actual, sin crear otra membresía.</p>
-                </div>
-                <div class="mg-wizard-attention" *ngIf="membresiaEstadoError" role="alert">
-                  <strong>{{membresiaEstadoError}}</strong>
-                  <button type="button" class="admin-secondary" (click)="consultarEstadoMembresiaSocio()">Reintentar consulta</button>
-                </div>
-                <div class="mg-wizard-actions">
-                  <button type="button" class="admin-primary" [disabled]="!membresiaForm.id_cliente || membresiaEstadoCargando || !!membresiaEstadoError"
-                    (click)="pasoMembresia=2">Siguiente: elegir plan →</button>
-                  <button type="button" class="admin-secondary" (click)="abrirNuevoSocioDesdeDashboard()">+ Registrar socio nuevo</button>
-                </div>
-              </section>
-              <section class="mg-wizard-screen" *ngIf="pasoMembresia===2">
-                <h3>{{membresiaVigente ? 'Paso 2. Revisa el plan vigente' : 'Paso 2. Elige el plan'}}</h3>
-                <p class="mg-wizard-tip">{{membresiaVigente ? 'La renovación extiende la vigencia del plan actual. No se cobra nada hasta confirmar.' : 'Selecciona la tarifa publicada. Aún no se registrará ningún pago.'}}</p>
-                <div class="mg-wizard-summary" *ngIf="membresiaVigente" role="status">
-                  <p><b>Plan a renovar:</b> {{membresiaVigente.membresia?.nombre}}</p>
-                  <p><b>Fecha de vencimiento actual:</b> {{membresiaVigente.fecha_fin | date:'dd/MM/yyyy':'UTC'}}</p>
-                </div>
-                <label *ngIf="!membresiaVigente">Tipo de membresía
-                  <select [(ngModel)]="membresiaForm.id_membresia" name="mplan" required>
-                    <option [ngValue]="0">Seleccionar membresía</option>
-                    <option *ngFor="let m of planesOfertaPrincipal" [ngValue]="m.id_membresia">
-                      {{m.nombre}} · {{m.duracion_meses}} mes(es) · S/ {{m.precio}}
-                    </option>
-                  </select>
-                </label>
-                <p *ngIf="planesCargando && !membresiaVigente" role="status">Consultando membresías del gimnasio...</p>
-                <p *ngIf="!planesCargando && planesError && !membresiaVigente" role="alert">{{planesError}}</p>
-                <p *ngIf="!planesCargando && !planesError && !planesOfertaPrincipal.length && !membresiaVigente" role="status">No se pudieron encontrar membresías para asignar. Revisa los registros existentes.</p>
-                <p *ngIf="!planesCargando && !planesError && !membresiaVigente && !membresiaForm.id_membresia && planesOfertaPrincipal.length"
-                  class="mg-boton-bloqueado-explicacion" role="status">
-                  Elige una membresía para activar «Siguiente: confirmar».
-                </p>
-                <div class="mg-wizard-actions">
-                  <button type="button" class="admin-secondary" (click)="pasoMembresia=1">← Anterior</button>
-                  <button type="button" class="admin-primary"
-                    [disabled]="membresiaEstadoCargando || !!membresiaEstadoError || !planEnMembresia || (!membresiaVigente && (planesCargando || !!planesError || !planesOfertaPrincipal.length))"
-                    (click)="pasoMembresia=3">Siguiente: confirmar →</button>
-                  <button *ngIf="!membresiaVigente && (!planesOfertaPrincipal.length || !!planesError)" type="button" class="admin-secondary"
-                    (click)="cargarMembresias(false)">Consultar membresías disponibles</button>
-                </div>
-              </section>
-              <section class="mg-wizard-screen" *ngIf="pasoMembresia===3">
-                <h3>Paso 3. Revisa y confirma</h3>
-                <p class="mg-wizard-tip">Comprueba el socio y el importe antes de realizar el cobro.</p>
-                <div class="mg-wizard-summary" aria-live="polite">
-                  <p><b>Socio:</b> {{nombreSocioEnMembresia}}</p>
-                  <p><b>Operación:</b> {{membresiaVigente ? "Renovación" : "Membresía nueva"}}</p>
-                  <p *ngIf="membresiaVigente"><b>Vigente hasta:</b> {{membresiaVigente.fecha_fin | date:"dd/MM/yyyy":"UTC"}}</p>
-                  <p><b>Membresía:</b> {{planEnMembresia?.nombre || 'Sin membresía seleccionada'}}</p>
-                  <p><b>Total a registrar:</b> S/ {{(planEnMembresia?.precio || 0) | number:'1.2-2'}}</p>
-                </div>
-                <div class="form-row">
-                  <label>Método de pago
-                    <select [(ngModel)]="membresiaForm.metodo_pago" name="mmetodo">
-                      <option>Efectivo</option><option>Yape</option><option>Plin</option><option>Transferencia</option><option>Tarjeta</option>
-                    </select>
-                  </label>
-                  <label>Número de operación
-                    <input [(ngModel)]="membresiaForm.numero_operacion" name="moperacion"
-                      [required]="membresiaForm.metodo_pago!=='Efectivo'"
-                      [placeholder]="membresiaForm.metodo_pago==='Efectivo' ? 'No es necesario' : 'Número del comprobante'">
-                  </label>
-                </div>
-                <div class="mg-wizard-attention" *ngIf="membresiaForm.metodo_pago==='Efectivo' && !caja?.caja_abierta">
-                  <strong>Para activar «Confirmar membresía y pago» primero abre Caja.</strong>
-                  <p>No se realizará ningún cobro hasta que pulses el botón de confirmación.</p>
-                  <button type="button" class="admin-secondary" (click)="irACajaParaContinuar('membresias')">Ir a Caja →</button>
-                </div>
-                <p *ngIf="membresiaForm.metodo_pago!=='Efectivo' && !membresiaForm.numero_operacion?.trim()"
-                  class="mg-boton-bloqueado-explicacion" role="status">
-                  Escribe el número de operación de {{membresiaForm.metodo_pago}} para activar la confirmación.
-                </p>
-                <div class="mg-wizard-actions">
-                  <button type="button" class="admin-secondary" [disabled]="membresiaGuardando" (click)="pasoMembresia=2">← Anterior</button>
-                  <button type="submit" class="admin-primary"
-                    [disabled]="membresiaGuardando || membresiaEstadoCargando || !!membresiaEstadoError || (!membresiaVigente && (planesCargando || !!planesError)) || !membresiaForm.id_cliente || !planEnMembresia || (membresiaForm.metodo_pago!=='Efectivo' && !membresiaForm.numero_operacion?.trim()) || (membresiaForm.metodo_pago==='Efectivo' && !caja?.caja_abierta)">
-                    {{membresiaGuardando ? 'Guardando...' : (membresiaVigente ? 'Confirmar renovación y pago' : 'Confirmar membresía y pago')}}
-                  </button>
-                </div>
-              </section>
-            </form>
-          </article>
-
-          <article class="admin-list-card wide-card">
-            <div class="management-heading">
-              <div><h2>Membresías de socios</h2><p *ngIf="membresiasCargando">Cargando membresías...</p><p *ngIf="!membresiasCargando && !membresiasError">Planes y fechas registradas de cada socio.</p></div>
-              <span class="big-number" *ngIf="!membresiasCargando && !membresiasError">{{membresiasCliente.length}}</span>
-            </div>
-            <p *ngIf="!membresiasCargando && membresiasError" role="alert">{{membresiasError}} <button type="button" class="admin-secondary" (click)="cargarMembresias()">Volver a consultar</button></p>
-            <div *ngIf="!membresiasCargando && !membresiasError" class="mg-membership-search" role="search" aria-label="Buscar membresías de socios">
-              <label for="mg-buscar-membresias" class="mg-membership-search-input">
-                <span aria-hidden="true">⌕</span>
-                <input id="mg-buscar-membresias" type="search" [(ngModel)]="membresiasBusqueda"
-                  placeholder="Buscar socio, DNI, plan o estado..."
-                  aria-label="Buscar una membresía por socio, DNI, plan o estado"
-                  autocomplete="off" spellcheck="false">
+            <div class="gu-modal-content">
+              <label class="gu-field">Nombres
+                <input name="editNombres" [(ngModel)]="clienteForm.nombres" required maxlength="100"
+                       placeholder="Nombres del socio">
               </label>
-              <button type="button" *ngIf="membresiasBusqueda" class="mg-membership-search-clear"
-                (click)="membresiasBusqueda=''" aria-label="Limpiar búsqueda de membresías">Limpiar</button>
-              <span class="mg-membership-search-count" role="status" aria-live="polite">
-                {{membresiasFiltradas.length}} de {{membresiasCliente.length}} membresías
-              </span>
+              <label class="gu-field">Apellidos
+                <input name="editApellidos" [(ngModel)]="clienteForm.apellidos" required maxlength="100"
+                       placeholder="Apellidos del socio">
+              </label>
+              <label class="gu-field">DNI
+                <input name="editDni" [(ngModel)]="clienteForm.dni" required minlength="8" maxlength="8"
+                       inputmode="numeric" pattern="[0-9]{8}" placeholder="8 dígitos">
+              </label>
+              <label class="gu-field">Email
+                <input name="editCorreo" type="email" [(ngModel)]="clienteForm.correo" maxlength="150"
+                       placeholder="correo@ejemplo.com">
+              </label>
+              <label class="gu-field">Teléfono
+                <input name="editTelefono" [(ngModel)]="clienteForm.telefono" maxlength="25"
+                       inputmode="tel" placeholder="Ej: 999 123 456">
+              </label>
+              <label class="gu-field">Dirección
+                <input name="editDireccion" [(ngModel)]="clienteForm.direccion"
+                       placeholder="Dirección del socio">
+              </label>
+              <label class="gu-field">Estado
+                <select name="editEstado" [(ngModel)]="clienteForm.estado">
+                  <option>Activo</option>
+                  <option>Inactivo</option>
+                </select>
+              </label>
+              <div *ngIf="clienteRegistroError" class="gu-error" role="alert">{{clienteRegistroError}}</div>
+              <p class="gu-help" *ngIf="clienteNgForm.invalid">
+                Completa los campos obligatorios. El DNI debe tener 8 números y el correo debe ser válido.
+              </p>
             </div>
-            <div class="table-wrap" *ngIf="!membresiasCargando && !membresiasError">
-              <table class="management-table">
-                <thead><tr><th>ID</th><th>Cliente</th><th>Membresía</th><th>Inicio</th><th>Fin</th><th>Estado</th></tr></thead>
-                <tbody>
-                  <tr *ngFor="let m of membresiasFiltradas">
-                    <td>{{m.id_cliente_membresia}}</td>
-                    <td><b>{{nombreCliente(m.cliente)}}</b></td>
-                    <td>{{m.membresia?.nombre}}</td>
-                    <td>{{fechaCortaLegible(m.fecha_inicio)}}</td>
-                    <td>{{fechaCortaLegible(m.fecha_fin)}}</td>
-                    <td>{{m.estado}}</td>
-                  </tr>
-                  <tr *ngIf="!membresiasCliente.length"><td colspan="6">No hay membresías asignadas todavía.</td></tr>
-                  <tr *ngIf="membresiasCliente.length && !membresiasFiltradas.length">
-                    <td colspan="6" class="mg-membership-search-empty">
-                      No se encontró ninguna membresía. Prueba con otro nombre, DNI o plan.
-                      <button type="button" (click)="membresiasBusqueda=''">Ver todas</button>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
+            <footer class="gu-modal-footer">
+              <button type="submit" class="gu-create" [disabled]="clienteNgForm.invalid || guardandoCliente">
+                {{guardandoCliente ? 'Guardando...' : 'Guardar cambios'}}
+              </button>
+              <button type="button" class="gu-cancel" (click)="cerrarFormularioCliente()">Cancelar</button>
+            </footer>
+          </form>
+        </div>
+
+        <div *ngIf="clienteFormularioAbierto && !clienteEditandoId" class="gu-modal-overlay"
+             (keydown.escape)="cerrarFormularioCliente()">
+          <form class="gu-modal" role="dialog" aria-modal="true" aria-labelledby="gu-title"
+                autocomplete="off" (ngSubmit)="guardarCliente()" #guNewForm="ngForm">
+            <header class="gu-modal-heading">
+              <div><h2 id="gu-title">Crear Nuevo Usuario</h2><p>Agrega un nuevo miembro al gimnasio</p></div>
+              <button type="button" class="gu-close" (click)="cerrarFormularioCliente()" aria-label="Cerrar">×</button>
+            </header>
+            <div class="gu-modal-content">
+              <label class="gu-field">Nombre Completo
+                <input name="guNombreCompleto" [(ngModel)]="guNombreCompleto"
+                       (ngModelChange)="guActualizarNombreCompleto()" required
+                       placeholder="Ej: Juan Pérez" maxlength="200" autofocus>
+              </label>
+              <label class="gu-field">Email
+                <input name="guCorreo" type="email" [(ngModel)]="clienteForm.correo"
+                       [required]="clienteForm.crear_acceso" maxlength="150"
+                       placeholder="juan.perez@email.com" autocomplete="off">
+              </label>
+              <label class="gu-field">Teléfono
+                <input name="guTelefono" [(ngModel)]="clienteForm.telefono"
+                       maxlength="25" inputmode="tel" placeholder="Ej: 999 123 456">
+              </label>
+              <label class="gu-field">Tipo de Membresía
+                <select name="guMembresia" [(ngModel)]="guPlanElegidoId">
+                  <option [ngValue]="0">Seleccionar al terminar el registro</option>
+                  <option *ngFor="let p of planesOfertaPrincipal" [ngValue]="p.id_membresia">
+                    {{p.nombre}}
+                  </option>
+                </select>
+              </label>
+              <small class="gu-help">La membresía elegida se confirmará y pagará en el siguiente paso. No se realiza un cobro aquí.</small>
+              <div class="gu-required">
+                <label class="gu-field">DNI <span class="gu-required-star">*</span>
+                  <input name="guDni" [(ngModel)]="clienteForm.dni" (ngModelChange)="clienteForm.dni=limpiarDniSocio($event)" required minlength="8"
+                         maxlength="8" inputmode="numeric" pattern="[0-9]{8}"
+                         placeholder="8 dígitos" autocomplete="off">
+                </label>
+              </div>
+              <label class="gu-access-toggle">
+                <input type="checkbox" name="guCrearAcceso" [(ngModel)]="clienteForm.crear_acceso">
+                <span>Crear acceso para ingresar al sistema</span>
+              </label>
+              <div class="gu-name-parts" *ngIf="clienteForm.crear_acceso">
+                <label class="gu-field">Usuario de acceso
+                  <input name="guUsuario" [(ngModel)]="clienteForm.nombre_usuario"
+                         required maxlength="80" autocomplete="off" placeholder="Nombre de usuario">
+                </label>
+                <label class="gu-field">Contraseña temporal
+                  <input name="guClave" type="password" [(ngModel)]="clienteForm.contrasena"
+                         required minlength="8" maxlength="100" autocomplete="new-password"
+                         placeholder="Mínimo 8 caracteres">
+                </label>
+              </div>
+              <div *ngIf="clienteRegistroError" class="gu-error" role="alert">
+                {{clienteRegistroError}}
+              </div>
+              <p class="gu-help" *ngIf="guNewForm.invalid || !clienteForm.nombres.trim() || !clienteForm.apellidos.trim()">
+                Completa los campos obligatorios y escribe nombre y apellido en «Nombre Completo».
+              </p>
             </div>
-          </article>
-        </section>
+            <footer class="gu-modal-footer">
+              <button type="submit" class="gu-create"
+                      [disabled]="guNewForm.invalid || guardandoCliente || !clienteForm.nombres.trim() || !clienteForm.apellidos.trim()">
+                {{guardandoCliente ? 'Guardando...' : 'Crear Usuario'}}
+              </button>
+              <button type="button" class="gu-cancel" (click)="cerrarFormularioCliente()">Cancelar</button>
+            </footer>
+          </form>
+        </div>
       </ng-container>
 
       <ng-container *ngIf="seccion==='pagos'">
@@ -1720,6 +1766,10 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
         </section>
       </ng-container>
 
+      <ng-container *ngIf="seccion==='productos'">
+        <div class="embedded-productos"><app-productos (productosActualizados)="sincronizarCatalogoProductos()"></app-productos></div>
+      </ng-container>
+
       <ng-container *ngIf="seccion==='clases'">
         <section class="management-grid mg-class-page" aria-label="Gestión de clases">
           <p class="mg-clarity-intro"><strong>Clases y horarios.</strong> Completa el formulario y consulta las clases guardadas debajo. Cada acción está junto a su clase.</p>
@@ -1775,10 +1825,6 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
               </table></div>
           </article>
         </section>
-      </ng-container>
-
-      <ng-container *ngIf="seccion==='productos'">
-        <div class="embedded-productos"><app-productos></app-productos></div>
       </ng-container>
 
       <ng-container *ngIf="seccion==='proveedores'">
@@ -2052,8 +2098,6 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
         </section>
       </ng-container>
 
-
-
       <ng-container *ngIf="seccion==='historial-ventas'">
         <section class="admin-list-card">
           <div class="management-heading">
@@ -2272,6 +2316,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
           </ng-template>
         </ng-container>
       </ng-container>
+
       <ng-container *ngIf="seccion==='inventario'">
         <section class="admin-list-card" aria-label="Control de existencias de productos">
           <div class="management-heading">
@@ -2327,7 +2372,11 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
                 </thead>
                 <tbody>
                   <tr *ngFor="let p of stockProductosFiltrados">
-                    <td><b>{{p.nombre_producto}}</b></td>
+                    <td>
+                      <img *ngIf="fotoProductoDisponibleDashboard(p.foto)" [src]="p.foto" width="36" height="36"
+                        alt="" loading="lazy" style="object-fit:contain;vertical-align:middle;margin-right:8px">
+                      <b>{{p.nombre_producto}}</b>
+                    </td>
                     <td>{{p.codigo_producto || 'Sin código'}}</td>
                     <td><b>{{p.stock ?? 0}}</b> {{p.unidad_medida || 'unid.'}}</td>
                     <td>{{p.stock_minimo ?? 0}}</td>
@@ -2619,6 +2668,542 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
         </section>
       </ng-container>
 
+      <ng-container *ngIf="seccion==='reportes-admin'">
+        <!-- Vista de Estadísticas como Figma: solamente los indicadores y gráficos. -->
+        <app-admin-estadisticas-figma
+          [dashboard]="dashboard"
+          [reporteIngresos]="reporteIngresos">
+        </app-admin-estadisticas-figma>
+      </ng-container>
+      <ng-container *ngIf="seccion==='configuracion'">
+        <section class="config-page gd-figma-config">
+          <nav class="gd-config-tabs" role="tablist" aria-label="Configuración del gimnasio">
+            <button type="button" role="tab" *ngFor="let tab of gdConfigTabs"
+              [class.active]="gdConfigTab===tab.id" [attr.aria-selected]="gdConfigTab===tab.id"
+              (click)="gdSeleccionarConfigTab(tab.id)">{{tab.nombre}}</button>
+          </nav>
+          <div class="config-hero">
+            <div>
+              <span class="config-eyebrow">CONFIGURACIÓN GENERAL</span>
+              <h2>Administra Mallqui Gym desde un solo lugar</h2>
+              <p>Datos reales del gimnasio, mensualidades, horarios, contacto, reglas operativas y estado del sistema.</p>
+            </div>
+
+          </div>
+
+          <!-- Mantenimiento no ocupa una tarjeta enorme al abrir Configuración.
+               El estado queda visible sin duplicados. Abrir para revisar o reparar.
+               Solo se declara completo cuando Laravel verifica la base REAL. -->
+          <article *ngIf="gdConfigTab==='avanzado'" class="config-card gd-advanced-figma">
+            <div class="gd-settings-heading">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>
+              <h3>Configuración Avanzada</h3>
+              <button type="button" class="gd-advanced-expand gd-advanced-heading-more"
+                [attr.aria-expanded]="gdMostrarHerramientasAvanzadas"
+                [attr.aria-label]="gdMostrarHerramientasAvanzadas ? 'Ocultar herramientas adicionales' : 'Mostrar herramientas adicionales'"
+                [title]="gdMostrarHerramientasAvanzadas ? 'Ocultar herramientas adicionales' : 'Mostrar herramientas adicionales'"
+                (click)="gdMostrarHerramientasAvanzadas=!gdMostrarHerramientasAvanzadas">
+                <span aria-hidden="true">•••</span>
+              </button>
+            </div>
+            <div class="gd-advanced-group">
+              <h4>Base de Datos</h4>
+              <button type="button" [disabled]="gdExportandoUsuarios" (click)="gdExportarUsuariosCsv()">
+                {{gdExportandoUsuarios?'Exportando...':'Exportar Datos de Usuarios'}}
+              </button>
+              <button type="button" [disabled]="configAccion==='respaldo'" (click)="crearRespaldoConfiguracion()">
+                {{configAccion==='respaldo'?'Creando respaldo...':'Respaldar Base de Datos'}}
+              </button>
+              <button type="button" disabled title="La eliminación de registros antiguos requiere una política de retención, una copia de seguridad y confirmación del administrador.">
+                Limpiar Datos Antiguos
+              </button>
+            </div>
+            <div class="gd-advanced-group gd-advanced-system">
+              <h4>Sistema</h4>
+              <div><span>Versión del Sistema</span><strong class="gd-system-version">v1.0.0</strong></div>
+              <div><span>Último Backup</span><strong>{{ultimoRespaldo?.fecha?fecha(ultimoRespaldo.fecha):'No se ha registrado'}}</strong></div>
+              <div><span>Estado del Sistema</span><strong class="gd-system-state" [class.gd-system-good]="configEstado?.operativo===true">{{configEstado?.operativo===true ? 'Operativo' : 'Por verificar'}}</strong></div>
+            </div>
+            <div class="gd-danger-zone" role="group" aria-label="Zona de peligro: acciones de alto riesgo">
+              <div class="gd-danger-title">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 2 21h20z"/><path d="M12 9v5m0 3v.01"/></svg>
+                <strong>Zona de Peligro</strong>
+              </div>
+              <p>Estas acciones son irreversibles y pueden afectar el funcionamiento del sistema.</p>
+              <div class="gd-danger-actions">
+                <button type="button" disabled title="Restablecer los ajustes requiere confirmación, control de permisos y respaldo previo.">Resetear Configuración</button>
+                <button type="button" disabled title="No se permite borrar todos los datos del gimnasio desde esta pantalla.">Eliminar Todos los Datos</button>
+              </div>
+            </div>
+          </article>
+          <details *ngIf="gdConfigTab==='avanzado' && gdMostrarHerramientasAvanzadas" class="config-maintenance" aria-label="Mantenimiento de la base de datos">
+            <summary class="config-maintenance-summary">
+              <span class="config-maintenance-icon" aria-hidden="true">BD</span>
+              <span class="config-maintenance-title">
+                <strong>Estado de la base de datos</strong>
+                <small>Revisa las tablas y realiza mantenimiento cuando sea necesario.</small>
+              </span>
+              <span class="config-maintenance-state"
+                    [class.is-ok]="configDisponible && configEstado?.operativo===true"
+                    [class.is-warning]="configDisponible && configEstado?.operativo===false"
+                    [class.is-error]="!configDisponible && !configCargando">
+                {{estadoConfiguracionTexto}}
+              </span>
+              <span class="config-maintenance-toggle" aria-hidden="true">Ver revisión</span>
+            </summary>
+            <div class="config-maintenance-body">
+              <p class="config-maintenance-explainer" *ngIf="soloDatosLegacyConfiguracion">
+                MySQL está conectado. Hay datos históricos de caja o ventas por sincronizar.
+                La configuración del gimnasio sigue disponible; esta corrección requiere un respaldo SQL.
+              </p>
+              <p class="config-maintenance-explainer" *ngIf="!soloDatosLegacyConfiguracion">
+                Comprueba que las tablas, columnas y vistas de administrador y socios estén completas.
+                La reparación solo puede ejecutarse tras confirmar un respaldo de la base.
+              </p>
+              <div class="config-maintenance-report" *ngIf="diagnosticoMysql" role="status">
+                <span>Base: <strong>{{diagnosticoMysql.base_datos}}</strong></span>
+                <span>Tablas revisadas: <strong>{{diagnosticoMysql.total_tablas}}</strong></span>
+                <span>{{diagnosticoMysql.operativo ? 'Estructura verificada' : 'Pendientes: '+(diagnosticoMysql.faltantes?.length || 0)}}</span>
+              </div>
+              <div class="config-maintenance-items" *ngIf="diagnosticoMysql && !diagnosticoMysql.operativo && diagnosticoMysql.faltantes?.length">
+                <strong>Elementos pendientes:</strong>
+                <span>{{diagnosticoMysql.faltantes.join(', ')}}</span>
+              </div>
+              <div class="config-recovery-actions">
+                <button type="button" class="admin-secondary" [disabled]="reparandoMysql" (click)="consultarEsquemaMysql()">
+                  Comprobar tablas
+                </button>
+                <button type="button" class="admin-primary"
+                        [disabled]="reparandoMysql || diagnosticoMysql?.operativo===true"
+                        (click)="repararEsquemaMysql()">
+                  {{reparandoMysql ? 'Respaldando y verificando...' : 'Respaldar y reparar'}}
+                </button>
+              </div>
+            </div>
+          </details>
+          <p class="config-maintenance-result" *ngIf="reparacionMysqlMensaje" role="status">{{reparacionMysqlMensaje}}</p>
+          <p class="config-maintenance-error" *ngIf="reparacionMysqlError" role="alert">{{reparacionMysqlError}}</p>
+
+          <section *ngIf="configCargando" class="gd-config-loading" role="status"
+                   aria-live="polite" aria-label="Cargando datos de configuración">
+            <div class="gd-config-loading-card" aria-hidden="true">
+              <span class="gd-config-loading-title"></span>
+              <div class="gd-config-loading-grid">
+                <span></span><span></span><span class="gd-config-loading-wide"></span>
+                <span></span><span></span><span class="gd-config-loading-wide"></span>
+              </div>
+            </div>
+            <div class="gd-config-loading-card" aria-hidden="true">
+              <span class="gd-config-loading-title"></span>
+              <div class="gd-config-loading-grid">
+                <span></span><span></span><span class="gd-config-loading-wide"></span>
+              </div>
+            </div>
+            <p class="gd-config-loading-label">Cargando la configuración del gimnasio…</p>
+          </section>
+          <div class="config-fetch-status warning" *ngIf="!configCargando && !configDisponible" role="alert">
+            <strong>No se pudo conectar con la configuración de MySQL</strong>
+            <span>{{configError || 'El servidor todavía no entregó datos confirmados.'}}</span>
+            <span>Las opciones siguen visibles para revisión, pero no se guardarán cambios hasta recuperar el servidor y su tabla de configuración.</span>
+            <div class="config-recovery-actions">
+              <button type="button" class="admin-secondary" (click)="cargarConfiguracion()">Reintentar conexión</button>
+              <button type="button" class="admin-secondary" (click)="cambiarSegcion('verificacion-efsrt')">Revisar tablas del sistema</button>
+            </div>
+          </div>
+          <ng-container *ngIf="!configCargando">
+            <p class="config-source-info" *ngIf="configDisponible">
+              Datos consultados desde MySQL. Comprueba que el contacto, los horarios y las tarifas correspondan al gimnasio.
+              <span *ngIf="configUltimoGuardado">Última modificación: {{fecha(configUltimoGuardado)}}</span>
+            </p>
+            <p class="config-source-info warning" *ngIf="!configDisponible">
+              Los campos están disponibles para inspección. No se presenta ninguna información como guardada ni se permiten cambios hasta recuperar MySQL.
+            </p>
+          <div class="config-main-grid" *ngIf="gdConfigTab==='general'">
+            <article class="config-card config-business">
+              <div class="config-card-head gd-config-main-heading">
+                <svg class="gd-config-heading-symbol gd-config-building" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="1"/><path d="M9 6h2M15 6h.1M9 10h2M15 10h.1M9 14h2M15 14h.1M10 22v-4h4v4"/></svg>
+                <h3>Información del Gimnasio</h3>
+              </div>
+
+              <div class="config-form-grid gd-config-fields">
+                <label>Nombre del Gimnasio
+                  <input [(ngModel)]="configuracionForm.nombre_gimnasio" name="cfg_nombre" maxlength="120" [disabled]="!configDisponible">
+                </label>
+                <label>Teléfono
+                  <input [(ngModel)]="configuracionForm.telefono" name="cfg_telefono" maxlength="30" inputmode="tel" [disabled]="!configDisponible">
+                </label>
+                <label class="span-2">Dirección
+                  <input [(ngModel)]="configuracionForm.direccion" name="cfg_direccion" maxlength="255" [disabled]="!configDisponible">
+                </label>
+                <label>Email
+                  <input type="email" [(ngModel)]="configuracionForm.correo" name="cfg_correo" maxlength="150" placeholder="Correo del gimnasio" [disabled]="!configDisponible">
+                </label>
+                <label>Sitio Web
+                  <input readonly [value]="sitioDelGimnasio" aria-label="Sitio web del sistema, solo lectura" title="El dominio se configura en Render, no en MySQL">
+                </label>
+                <label class="span-2">Descripción
+                  <textarea [(ngModel)]="configuracionForm.frase_publicitaria" name="cfg_frase" rows="3" maxlength="255" [disabled]="!configDisponible"></textarea>
+                </label>
+              </div>
+              <button type="button" class="gd-config-save-button" (click)="guardarConfiguracion()" [disabled]="configGuardando || !configDisponible"><svg class="gd-save-disk" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h13l4 4v14H3V3h1z"/><path d="M7 3v6h9V3M7 21v-9h10v9M10 15h4"/></svg><span>{{configGuardando ? 'Guardando...' : 'Guardar Cambios'}}</span></button>
+            </article>
+
+            <article class="config-card gd-hours-card">
+              <div class="gd-settings-heading">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>
+                <h3>Horarios de Funcionamiento</h3>
+              </div>
+              <div class="gd-hours-grid">
+                <fieldset class="gd-hours-period">
+                  <legend>Lunes a Viernes</legend>
+                  <div class="gd-hours-fields">
+                    <label><span>Desde</span><input type="time" [(ngModel)]="configuracionForm.hora_apertura" name="cfg_apertura" [disabled]="!configDisponible" required></label>
+                    <span aria-hidden="true">–</span>
+                    <label><span>Hasta</span><input type="time" [(ngModel)]="configuracionForm.hora_cierre" name="cfg_cierre" [disabled]="!configDisponible" required></label>
+                  </div>
+                </fieldset>
+                <fieldset class="gd-hours-period">
+                  <legend>Sábados y Domingos</legend>
+                  <div class="gd-hours-fields">
+                    <label><span>Desde</span><input type="text" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="08:00" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" [(ngModel)]="gdFinSemanaInicio" name="cfg_finde_inicio" [disabled]="!configDisponible" aria-label="Hora de apertura el fin de semana; 08:00 solo es un ejemplo" title="Si está vacío, 08:00 es ejemplo y no horario guardado"></label>
+                    <span aria-hidden="true">–</span>
+                    <label><span>Hasta</span><input type="text" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="20:00" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" [(ngModel)]="gdFinSemanaCierre" name="cfg_finde_cierre" [disabled]="!configDisponible" aria-label="Hora de cierre el fin de semana; 20:00 solo es un ejemplo" title="Si está vacío, 20:00 es ejemplo y no horario guardado"></label>
+                  </div>
+                </fieldset>
+              </div>
+            </article>
+          </div>
+
+          <article *ngIf="gdConfigTab==='avanzado' && gdMostrarHerramientasAvanzadas"
+                   class="config-card gd-config-additional" aria-label="Opciones adicionales del gimnasio">
+            <div class="gd-settings-heading">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="2" fill="white"/><circle cx="16" cy="12" r="2" fill="white"/></svg>
+              <h3>Datos y horarios adicionales</h3>
+            </div>
+            <p class="gd-config-additional-note">Estos ajustes conservan sus valores de Mallqui Gym. La pestaña General muestra solo los campos de la referencia.</p>
+              <details class="gd-config-extra" open>
+                <summary>Otros datos del gimnasio</summary>
+                <div class="config-form-grid gd-config-fields">
+                  <label>RUC (opcional)<input [(ngModel)]="configuracionForm.ruc" name="cfg_ruc" maxlength="11" inputmode="numeric" placeholder="11 dígitos" [disabled]="!configDisponible"></label>
+                  <label>Referencia del local<input [(ngModel)]="configuracionForm.referencia" name="cfg_referencia" maxlength="255" [disabled]="!configDisponible"></label>
+                  <label>Tarifa diaria (S/)<input type="number" min="0" step="0.50" [(ngModel)]="configuracionForm.tarifa_diaria" name="cfg_tarifa_diaria" [disabled]="!configDisponible"></label>
+                  <label class="span-2">Información de productos<textarea [(ngModel)]="configuracionForm.mensaje_productos" name="cfg_productos" rows="3" [disabled]="!configDisponible"></textarea></label>
+                </div>
+              </details>
+
+              <details class="gd-hours-extras" open>
+                <summary>Horario por día, descansos y excepciones</summary>
+                <p>Si sábado y domingo tienen horarios diferentes, consérvalos aquí. El horario común de fin de semana es opcional.</p>
+                <div class="config-days">
+                  <button type="button" *ngFor="let dia of diasSemana"
+                    [class.active]="configuracionForm.dias_atencion?.includes(dia)"
+                    (click)="toggleDiaConfiguracion(dia)" [attr.aria-pressed]="configuracionForm.dias_atencion?.includes(dia)">
+                    {{dia.substring(0,3)}}
+                  </button>
+                </div>
+                <label class="config-schedule-detail">Horario detallado y descansos
+                  <textarea [(ngModel)]="configuracionForm.horario_detalle" name="cfg_horario_detalle" rows="5" [disabled]="!configDisponible"></textarea>
+                </label>
+              </details>
+
+            <button type="button" class="gd-config-save-button" (click)="guardarConfiguracion()"
+              [disabled]="configGuardando || !configDisponible">{{configGuardando ? 'Guardando...' : 'Guardar datos adicionales'}}</button>
+          </article>
+          <div class="config-secondary-grid" *ngIf="(gdConfigTab==='avanzado' && gdMostrarHerramientasAvanzadas) || gdConfigTab==='notificaciones'">
+            <article class="config-card" *ngIf="gdConfigTab==='avanzado'">
+              <div class="config-card-head simple">
+                <div><span>03</span><div><h3>Reglas operativas</h3><p>Automatiza controles que el personal usa todos los días.</p></div></div>
+              </div>
+              <div class="config-rules">
+                <label><div><b>Aviso de vencimiento</b><small>Días antes de vencer una membresía</small></div><input type="number" min="1" max="60" [(ngModel)]="configuracionForm.dias_aviso_vencimiento" name="cfg_aviso"></label>
+                <label><div><b>Cancelación de reserva</b><small>Minutos mínimos de anticipación</small></div><input type="number" min="0" max="1440" [(ngModel)]="configuracionForm.minutos_cancelacion_reserva" name="cfg_cancelacion"></label>
+                <label><div><b>Reserva anticipada</b><small>Días máximos para reservar una clase</small></div><input type="number" min="0" max="60" [(ngModel)]="configuracionForm.dias_anticipacion_reserva" name="cfg_anticipacion"></label>
+                <label><div><b>Alerta de inventario</b><small>Stock mínimo por defecto</small></div><input type="number" min="0" max="9999" [(ngModel)]="configuracionForm.stock_minimo_default" name="cfg_stock"></label>
+              </div>
+            </article>
+
+            <article class="config-card gd-settings-card" *ngIf="gdConfigTab==='notificaciones'">
+              <div class="gd-settings-heading">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+                <h3>Preferencias de Notificaciones</h3>
+              </div>
+              <div class="gd-settings-group">
+                <h4>Canales de Notificación</h4>
+                <label class="gd-settings-row gd-settings-unavailable">
+                  <span><b>Notificaciones por Email</b><small>Recibir notificaciones importantes por correo</small></span>
+                  <input type="checkbox" disabled aria-label="Correo externo no configurado"><i></i>
+                </label>
+                <label class="gd-settings-row gd-settings-unavailable">
+                  <span><b>Notificaciones SMS</b><small>Recibir alertas críticas por mensaje de texto</small></span>
+                  <input type="checkbox" disabled aria-label="SMS no configurado"><i></i>
+                </label>
+                <label class="gd-settings-row gd-settings-unavailable">
+                  <span><b>Notificaciones Push</b><small>Alertas en tiempo real desde la aplicación</small></span>
+                  <input type="checkbox" disabled aria-label="Push externo no configurado"><i></i>
+                </label>
+                <p class="gd-settings-footnote">Los canales externos no están configurados; activarlos aquí no enviaría mensajes. Los avisos internos sí se guardan en MySQL.</p>
+              </div>
+              <div class="gd-settings-group gd-settings-group-bordered">
+                <h4>Tipos de Notificación</h4>
+                <label class="gd-settings-row">
+                  <span><b>Recordatorios de Membresía</b><small>Avisos de vencimiento y renovación</small></span>
+                  <input type="checkbox" [(ngModel)]="configuracionForm.notificar_vencimientos" name="cfg_not_venc" [disabled]="!configDisponible"><i></i>
+                </label>
+                <label class="gd-settings-row gd-settings-unavailable">
+                  <span><b>Recordatorios de Clases</b><small>Requiere configurar el envío automático de clases</small></span>
+                  <input type="checkbox" disabled aria-label="Avisos automáticos de clases no configurados"><i></i>
+                </label>
+                <label class="gd-settings-row">
+                  <span><b>Alertas de Pago</b><small>Avisos internos sobre compras de membresía</small></span>
+                  <input type="checkbox" [(ngModel)]="configuracionForm.notificar_pagos_pendientes" name="cfg_not_pagos" [disabled]="!configDisponible"><i></i>
+                </label>
+                <label class="gd-settings-row">
+                  <span><b>Stock bajo</b><small>Alertar al personal cuando falten productos</small></span>
+                  <input type="checkbox" [(ngModel)]="configuracionForm.notificar_stock_bajo" name="cfg_not_stock" [disabled]="!configDisponible"><i></i>
+                </label>
+              </div>
+              <button class="gd-config-save-button" type="button" [disabled]="!configDisponible || configGuardando" (click)="guardarConfiguracion()">
+                {{configGuardando?'Guardando...':'Guardar Cambios'}}
+              </button>
+            </article>
+          </div>
+
+          <div class="config-secondary-grid" *ngIf="gdConfigTab==='seguridad' || (gdConfigTab==='avanzado' && gdMostrarHerramientasAvanzadas)">
+            <article class="config-card gd-settings-card" *ngIf="gdConfigTab==='seguridad'">
+              <div class="gd-settings-heading">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2 4 5v6c0 5.1 3.1 8.6 8 11 4.9-2.4 8-5.9 8-11V5z"/></svg>
+                <h3>Configuración de Seguridad</h3>
+              </div>
+              <div class="gd-settings-group">
+                <label class="gd-settings-row gd-settings-unavailable">
+                  <span><b>Autenticación de Dos Factores</b><small>Añade una capa extra de seguridad a tu cuenta (aún no configurada)</small></span>
+                  <input type="checkbox" disabled aria-label="Doble factor no implementado"><i></i>
+                </label>
+                <label class="gd-settings-select">Tiempo de Sesión (minutos)
+                  <select disabled aria-label="Tiempo de sesión determinado por la configuración del servidor">
+                    <option>Configurado por el servidor</option>
+                  </select>
+                </label>
+                <label class="gd-settings-select">Política de Contraseñas
+                  <select disabled aria-label="Política mínima actualmente verificada">
+                    <option>Mínimo 8 caracteres</option>
+                  </select>
+                </label>
+                <label class="gd-settings-row gd-settings-unavailable">
+                  <span><b>Acceso API</b><small>Permitir acceso a través de API externa (no habilitado)</small></span>
+                  <input type="checkbox" disabled aria-label="Acceso público mediante API no habilitado"><i></i>
+                </label>
+              </div>
+              <details *ngIf="gdSeguridadCuentaAbierta" class="gd-security-password" open>
+                <summary>Cambiar mi contraseña</summary>
+                <div class="config-password">
+                  <label>Contraseña actual<input type="password" [(ngModel)]="configPassword.actual" name="cfg_pass_actual" autocomplete="current-password"></label>
+                  <label>Nueva contraseña<input type="password" [(ngModel)]="configPassword.nueva" name="cfg_pass_nueva" autocomplete="new-password"></label>
+                  <label>Confirmar nueva<input type="password" [(ngModel)]="configPassword.confirmacion" name="cfg_pass_confirmar" autocomplete="new-password"></label>
+                  <button type="button" class="config-secondary-button" (click)="cambiarContrasenaConfiguracion()">Actualizar contraseña</button>
+                </div>
+              </details>
+            </article>
+
+            <article class="config-card" *ngIf="gdConfigTab==='avanzado'">
+              <div class="config-card-head simple">
+                <div><span>06</span><div><h3>Respaldo y mantenimiento</h3><p>Herramientas para cuidar la información del sistema.</p></div></div>
+              </div>
+              <div class="config-backup-status">
+                <span>▣</span>
+                <div>
+                  <b>{{ultimoRespaldo ? 'Último respaldo' : 'Sin respaldos registrados'}}</b>
+                  <small *ngIf="ultimoRespaldo">{{fecha(ultimoRespaldo.fecha)}} · {{ultimoRespaldo.tamano_kb}} KB</small>
+                  <small *ngIf="!ultimoRespaldo">Crea la primera copia de seguridad de MySQL.</small>
+                </div>
+              </div>
+              <div class="config-action-grid">
+                <button type="button" (click)="crearRespaldoConfiguracion()" [disabled]="configAccion==='respaldo'">▣ {{configAccion==='respaldo' ? 'Generando...' : 'Crear respaldo'}}</button>
+                <button type="button" (click)="verificarSistemaConfiguracion()" [disabled]="configAccion==='estado'">✓ Verificar sistema</button>
+                <button type="button" (click)="limpiarCacheConfiguracion()" [disabled]="configAccion==='cache'">↻ Limpiar caché</button>
+                <button type="button" (click)="cambiarSegcion('mantenimiento-sistema')">Gestionar respaldos</button>
+              </div>
+            </article>
+          </div>
+
+          <article class="config-card gd-billing-figma" *ngIf="gdConfigTab==='facturacion'">
+            <div class="gd-settings-heading">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>
+              <h3>Información de Facturación</h3>
+            </div>
+            <div class="gd-billing-summary">
+              <div><b>Cobros de Mallqui Gym</b><small>{{pagosCargando?'Consultando pagos reales...':pagosError||'Pagos registrados en el sistema'}}</small></div>
+              <strong *ngIf="!pagosCargando && !pagosError">{{pagos.length}} registrados</strong>
+            </div>
+            <div class="gd-billing-details">
+              <div><h4>Método de Pago</h4>
+                <div class="gd-billing-value">{{gdMetodoPagoReciente}}</div>
+              </div>
+              <div><h4>Facturación</h4><p>Administración de mensualidades y comprobantes del gimnasio.</p></div>
+            </div>
+            <div class="gd-config-invoice-links gd-billing-actions">
+              <button type="button" (click)="cambiarSegcion('membresias')">Membresías</button>
+              <button type="button" (click)="cambiarSegcion('pagos')">Pagos y SUNAT</button>
+              <button type="button" (click)="cambiarSegcion('facturas')">Ver Historial</button>
+            </div>
+            <details class="gd-config-extra">
+              <summary>Editar tarifa diaria del gimnasio</summary>
+              <label class="gd-billing-price">Tarifa diaria (S/)
+                <input type="number" min="0" step="0.50" [(ngModel)]="configuracionForm.tarifa_diaria" name="cfg_tarifa_facturacion" [disabled]="!configDisponible">
+              </label>
+            </details>
+          </article>
+          <article class="config-card config-system-info" *ngIf="gdConfigTab==='avanzado' && gdMostrarHerramientasAvanzadas">
+            <div class="config-card-head simple">
+              <div><span>07</span><div><h3>Información del sistema</h3><p>Datos técnicos para soporte y diagnóstico.</p></div></div>
+              <small *ngIf="configEstado?.fecha_revision">Revisado: {{fecha(configEstado.fecha_revision)}}</small>
+            </div>
+            <div class="config-tech-grid">
+              <div><span class="tech-dot ok"></span><p><b>Frontend</b><small>Angular</small></p><em>ACTIVO</em></div>
+              <div><span class="tech-dot" [class.ok]="configEstado?.api"></span><p><b>API</b><small>Laravel {{configEstado?.laravel || ''}}</small></p><em>{{configEstado?.api ? 'CONECTADA' : 'ERROR'}}</em></div>
+              <div><span class="tech-dot" [class.ok]="configEstado?.mysql"></span><p><b>Base de datos</b><small>MySQL</small></p><em>{{configEstado?.mysql ? 'CONECTADA' : 'ERROR'}}</em></div>
+              <div><span class="tech-dot" [class.ok]="configEstado?.sanctum"></span><p><b>Seguridad</b><small>Laravel Sanctum</small></p><em>{{configEstado?.sanctum ? 'ACTIVA' : 'REVISAR'}}</em></div>
+            </div>
+            <div class="config-action-grid" aria-label="Diagnóstico técnico">
+              <button type="button" (click)="cambiarSegcion('verificacion-efsrt')">Diagnóstico avanzado</button>
+            </div>
+          </article>
+
+          <section class="mg-advanced-tools-shell" *ngIf="gdConfigTab==='avanzado' && gdMostrarHerramientasAvanzadas">
+            <div class="mg-advanced-tools-head">
+              <div>
+                <small>DATOS OPERATIVOS</small>
+                <h3>Análisis avanzado</h3>
+                <p>Consulta y exporta datos cuando necesites un reporte más completo.</p>
+              </div>
+              <button type="button" class="admin-secondary"
+                [attr.aria-expanded]="herramientasAvanzadasAbiertas"
+                (click)="herramientasAvanzadasAbiertas=!herramientasAvanzadasAbiertas">
+                {{herramientasAvanzadasAbiertas ? 'Cerrar detalle' : 'Abrir detalle'}}
+              </button>
+            </div>
+            <app-admin-dashboard-tools
+              *ngIf="herramientasAvanzadasAbiertas"
+              [dashboard]="dashboard"
+              (irSeccion)="cambiarSeccion($event)">
+            </app-admin-dashboard-tools>
+          </section>
+          <div class="config-save-bar" *ngIf="gdConfigTab==='avanzado' && gdMostrarHerramientasAvanzadas">
+            <div><b>Configuración del negocio</b><small>Los cambios se guardan cuando confirmas.</small></div>
+            <button type="button" (click)="guardarConfiguracion()" [disabled]="configGuardando || !configDisponible">{{configGuardando ? 'Guardando...' : 'Guardar configuración en MySQL'}}</button>
+          </div>
+          </ng-container>
+          <!-- Parte real del contenido desplazable: evita que el borde inferior
+               de Horarios y Zona de Peligro quede detrás del límite visible. -->
+          <div class="gd-config-bottom-scroll-space" aria-hidden="true"></div>
+        </section>
+      </ng-container>
+      <ng-container *ngIf="seccion==='renovaciones'">
+        <section class="mg-business-page">
+          <header class="mg-business-head">
+            <div><span>RENOVACIONES Y AVISOS</span><h2>Membresías próximas a vencer</h2><p>Controla renovaciones y comunica al socio antes de que pierda acceso al gimnasio.</p></div>
+            <div class="mg-business-actions">
+              <select [(ngModel)]="renovacionesDias" (ngModelChange)="cargarRenovaciones()"><option [ngValue]="7">7 días</option><option [ngValue]="15">15 días</option><option [ngValue]="30">30 días</option></select>
+              <button type="button" class="admin-primary"
+                [disabled]="renovacionesConWhatsapp===0 || enviandoAvisos"
+                [attr.title]="renovacionesConWhatsapp===0 ? 'No hay socios con teléfono y WhatsApp configurado' : 'Requiere Internet y enviará avisos a los socios preparados'"
+                (click)="enviarAvisosTodos()">
+                {{enviandoAvisos ? 'Enviando avisos...' : 'Enviar avisos ('+renovacionesConWhatsapp+')'}}
+              </button>
+            </div>
+          </header>
+
+          <section class="mg-renewal-summary">
+            <article><small>Por vencer</small><b>{{renovacionesLista.length}}</b><span>socios requieren seguimiento</span></article>
+            <article><small>Con teléfono</small><b>{{renovacionesConTelefono}}</b><span>contactos disponibles</span></article>
+            <article><small>Listos para aviso</small><b>{{renovacionesConWhatsapp}}</b><span>teléfono y WhatsApp configurados · requiere Internet</span></article>
+          </section>
+
+          <article class="mg-business-card">
+            <div class="table-wrap">
+              <table class="management-table">
+                <thead><tr><th>Socio</th><th>Plan</th><th>Vence</th><th>Teléfono</th><th>WhatsApp</th><th>Acciones</th></tr></thead>
+                <tbody>
+                  <tr *ngFor="let v of renovacionesLista">
+                    <td><b>{{v.nombre}}</b></td><td>{{v.nombre_plan}}</td><td>{{v.fecha_fin}}</td><td>{{v.telefono || 'Sin teléfono'}}</td>
+                    <td><span class="mg-follow-status" [class.warning]="!v.whatsapp_api_key">{{v.whatsapp_api_key ? 'Configurado' : 'Sin API Key'}}</span></td>
+                    <td>
+                      <div class="mg-renewal-row-actions">
+                        <button type="button" class="admin-primary" (click)="abrirRenovacionSocio(v)"
+                          [attr.aria-label]="'Renovar membresía de '+v.nombre">Renovar membresía</button>
+                        <button *ngIf="v.telefono && v.whatsapp_api_key" type="button" class="admin-secondary"
+                          (click)="enviarAvisoWhatsapp(v)" [attr.aria-label]="'Enviar aviso a '+v.nombre">Enviar aviso</button>
+                        <button *ngIf="!v.whatsapp_api_key && v.telefono" type="button" class="admin-secondary"
+                          (click)="configurarWhatsapp(v)" [attr.aria-label]="'Configurar WhatsApp de '+v.nombre">Configurar WhatsApp</button>
+                        <span *ngIf="!v.telefono" class="mg-renewal-contact-hint">Socio sin teléfono. Actualízalo en Socios.</span>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr *ngIf="!renovacionesLista.length"><td colspan="6">No hay membresías próximas a vencer en este rango.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+      </ng-container>
+
+      <ng-container *ngIf="seccion==='seguimiento'">
+        <section class="mg-follow-page">
+          <header class="mg-follow-head">
+            <div>
+              <span>SEGUIMIENTO DE SOCIOS</span>
+              <h2>Estado general de cada socio</h2>
+              <p>Consulta membresía, asistencias y rutinas usando los datos reales registrados en el sistema.</p>
+            </div>
+
+          </header>
+
+          <section class="mg-follow-kpis">
+            <article><i>♚</i><div><small>Socios activos</small><b>{{clientesActivos}}</b></div></article>
+            <article><i>✦</i><div><small>Membresías activas</small><b>{{dashboard?.membresias?.activas ?? 0}}</b></div></article>
+            <article class="warning"><i>!</i><div><small>Por vencer</small><b>{{totalMembresiasPorVencerDashboard}}</b></div></article>
+            <article><i>🏋</i><div><small>Rutinas activas</small><b>{{dashboard?.operacion?.rutinas_activas ?? rutinas.length}}</b></div></article>
+          </section>
+
+          <article class="mg-follow-table-card">
+            <div class="mg-follow-table-head">
+              <div><h3>Seguimiento individual</h3><p>{{clientes.length}} socios registrados</p></div>
+              <button type="button" (click)="abrirNuevoSocioDesdeDashboard()">＋ Matricular socio</button>
+            </div>
+            <div class="table-wrap">
+              <table class="management-table mg-follow-table">
+                <thead>
+                  <tr><th>Socio</th><th>Membresía</th><th>Vencimiento</th><th>Asistencias</th><th>Rutinas</th><th>Estado</th><th>Acción</th></tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let c of clientes">
+                    <td><b>{{nombreCliente(c)}}</b><small>{{c.dni || 'Sin DNI'}}</small></td>
+                    <td>{{membresiaSeguimiento(c)?.membresia?.nombre || 'Sin membresía'}}</td>
+                    <td>
+                      <span [class.mg-expiring]="esMembresiaPorVencer(c)">
+                        {{membresiaSeguimiento(c)?.fecha_fin || '-'}}
+                      </span>
+                    </td>
+                    <td><b>{{asistenciasClienteSeguimiento(c)}}</b></td>
+                    <td><b>{{rutinasClienteSeguimiento(c)}}</b></td>
+                    <td>
+                      <span class="mg-follow-status" [class.warning]="esMembresiaPorVencer(c)" [class.danger]="!membresiaSeguimiento(c)">
+                        {{estadoSeguimiento(c)}}
+                      </span>
+                    </td>
+                    <td>
+                      <button type="button" class="table-action" (click)="abrirFichaCliente(c.id_cliente)">Ver ficha</button>
+                      <button type="button" class="admin-secondary" (click)="renovarDesdeSeguimiento(c)">Renovar</button>
+                    </td>
+                  </tr>
+                  <tr *ngIf="!clientes.length"><td colspan="7">No hay socios registrados para seguimiento.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+      </ng-container>
+
       <ng-container *ngIf="seccion==='usuarios'">
         <section class="management-grid">
           <article class="admin-form-card">
@@ -2638,7 +3223,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
           </article>
           <article class="admin-list-card wide-card">
             <div class="management-heading"><div><h2>Usuarios</h2><p>{{usuarios.length}} cuentas registradas.</p></div></div>
-            
+
             <div class="mg-membership-search mg-context-search" role="search" aria-label="Buscar usuarios registrados">
               <label class="mg-membership-search-input" for="mg-buscar-usuarios">
                 <span aria-hidden="true">⌕</span>
@@ -2664,70 +3249,6 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
         </section>
       </ng-container>
 
-      <ng-container *ngIf="seccion==='reportes-admin'">
-        <section class="report-grid">
-          <article><span>👥</span><p>Clientes registrados</p><h2>{{dashboard?.clientes?.total ?? clientes.length}}</h2></article>
-          <article><span>✦</span><p>Membresías activas</p><h2>{{dashboard?.membresias?.activas ?? 0}}</h2></article>
-          <article><span>💵</span><p>Ingresos del mes</p><h2>S/ {{reporteIngresos?.total_ingresos ?? dashboard?.ingresos?.total_mes ?? 0 | number:'1.2-2'}}</h2></article>
-          <article><span>▣</span><p>Asistencias del periodo</p><h2>{{reporteAsistencias?.total ?? 0}}</h2></article>
-          <article><span>!</span><p>Membresías por vencer</p><h2>{{reporteVencimientos.length || dashboard?.membresias?.por_vencer_7_dias || 0}}</h2></article>
-        </section>
-        <article class="report-panel">
-          <div class="management-heading">
-            <div><h2>Datos reales para reportes</h2><p>Resumen de ingresos y actividades del gimnasio.</p></div>
-            <div class="report-actions">
-              <button class="admin-primary" type="button" (click)="exportarReporteCsv()">Exportar CSV</button>
-            </div>
-          </div>
-          <div class="table-wrap">
-            <table class="management-table">
-              <tbody>
-                <tr><th>Membresías</th><td>S/ {{reporteIngresos?.membresias ?? 0 | number:'1.2-2'}}</td></tr>
-                <tr><th>Ventas productos</th><td>S/ {{reporteIngresos?.ventas_productos ?? 0 | number:'1.2-2'}}</td></tr>
-                <tr><th>Total ingresos</th><td>S/ {{reporteIngresos?.total_ingresos ?? 0 | number:'1.2-2'}}</td></tr>
-                <tr><th>Asistencias</th><td>{{reporteAsistencias?.total ?? 0}}</td></tr>
-                <tr><th>Vencimientos próximos</th><td>{{reporteVencimientos.length || dashboard?.membresias?.por_vencer_7_dias || 0}}</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </article>
-              <section class="mg-advanced-tools-shell">
-                <div class="mg-advanced-tools-head">
-                  <div>
-                    <small>DATOS OPERATIVOS</small>
-                    <h3>Análisis avanzado</h3>
-                    <p>Consulta y exporta datos cuando necesites un reporte más completo.</p>
-                  </div>
-                  <button type="button" class="admin-secondary"
-                    [attr.aria-expanded]="herramientasAvanzadasAbiertas"
-                    (click)="herramientasAvanzadasAbiertas=!herramientasAvanzadasAbiertas">
-                    {{herramientasAvanzadasAbiertas ? 'Cerrar detalle' : 'Abrir detalle'}}
-                  </button>
-                </div>
-                <app-admin-dashboard-tools
-                  *ngIf="herramientasAvanzadasAbiertas"
-                  [dashboard]="dashboard"
-                  (irSeccion)="cambiarSeccion($event)">
-                </app-admin-dashboard-tools>
-              </section>
-        <article class="report-panel">
-          <div class="management-heading"><div><h2>Próximos vencimientos</h2><p>Socios que requieren seguimiento para renovar su membresía.</p></div><button type="button" class="admin-secondary" (click)="cambiarSegcion('membresias')">Ver membresías</button></div>
-          <div class="table-wrap">
-            <table class="management-table">
-              <thead><tr><th>Socio</th><th>Plan</th><th>Fecha fin</th><th>Días restantes</th></tr></thead>
-              <tbody>
-                <tr *ngFor="let v of (reporteVencimientos.length ? reporteVencimientos : (dashboard?.membresias?.detalle_por_vencer || [])).slice(0,20)">
-                  <td><b>{{nombreCliente(v.cliente)}}</b></td>
-                  <td>{{v.membresia?.nombre || v.plan || v.nombre_membresia || '-'}}</td>
-                  <td>{{v.fecha_fin || '-'}}</td>
-                  <td>{{v.dias_restantes ?? '-'}}</td>
-                </tr>
-                <tr *ngIf="!(reporteVencimientos.length ? reporteVencimientos : (dashboard?.membresias?.detalle_por_vencer || [])).length"><td colspan="4">No hay membresías próximas a vencer.</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </article>
-      </ng-container>
       <ng-container *ngIf="seccion==='auditoria'">
         <section class="audit-page">
           <header class="audit-hero">
@@ -2822,234 +3343,6 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
         </section>
       </ng-container>
 
-      <ng-container *ngIf="seccion==='configuracion'">
-        <section class="config-page">
-          <div class="config-hero">
-            <div>
-              <span class="config-eyebrow">CONFIGURACIÓN GENERAL</span>
-              <h2>Administra Mallqui Gym desde un solo lugar</h2>
-              <p>Datos reales del gimnasio, mensualidades, horarios, contacto, reglas operativas y estado del sistema.</p>
-            </div>
-
-          </div>
-
-          <!-- Mantenimiento no ocupa una tarjeta enorme al abrir Configuración.
-               El estado queda visible sin duplicados. Abrir para revisar o reparar.
-               Solo se declara completo cuando Laravel verifica la base REAL. -->
-          <details class="config-maintenance" aria-label="Mantenimiento de la base de datos">
-            <summary class="config-maintenance-summary">
-              <span class="config-maintenance-icon" aria-hidden="true">BD</span>
-              <span class="config-maintenance-title">
-                <strong>Estado de la base de datos</strong>
-                <small>Revisa las tablas y realiza mantenimiento cuando sea necesario.</small>
-              </span>
-              <span class="config-maintenance-state"
-                    [class.is-ok]="configDisponible && configEstado?.operativo===true"
-                    [class.is-warning]="configDisponible && configEstado?.operativo===false"
-                    [class.is-error]="!configDisponible && !configCargando">
-                {{estadoConfiguracionTexto}}
-              </span>
-              <span class="config-maintenance-toggle" aria-hidden="true">Ver revisión</span>
-            </summary>
-            <div class="config-maintenance-body">
-              <p class="config-maintenance-explainer" *ngIf="soloDatosLegacyConfiguracion">
-                MySQL está conectado. Hay datos históricos de caja o ventas por sincronizar.
-                La configuración del gimnasio sigue disponible; esta corrección requiere un respaldo SQL.
-              </p>
-              <p class="config-maintenance-explainer" *ngIf="!soloDatosLegacyConfiguracion">
-                Comprueba que las tablas, columnas y vistas de administrador y socios estén completas.
-                La reparación solo puede ejecutarse tras confirmar un respaldo de la base.
-              </p>
-              <div class="config-maintenance-report" *ngIf="diagnosticoMysql" role="status">
-                <span>Base: <strong>{{diagnosticoMysql.base_datos}}</strong></span>
-                <span>Tablas revisadas: <strong>{{diagnosticoMysql.total_tablas}}</strong></span>
-                <span>{{diagnosticoMysql.operativo ? 'Estructura verificada' : 'Pendientes: '+(diagnosticoMysql.faltantes?.length || 0)}}</span>
-              </div>
-              <div class="config-maintenance-items" *ngIf="diagnosticoMysql && !diagnosticoMysql.operativo && diagnosticoMysql.faltantes?.length">
-                <strong>Elementos pendientes:</strong>
-                <span>{{diagnosticoMysql.faltantes.join(', ')}}</span>
-              </div>
-              <div class="config-recovery-actions">
-                <button type="button" class="admin-secondary" [disabled]="reparandoMysql" (click)="consultarEsquemaMysql()">
-                  Comprobar tablas
-                </button>
-                <button type="button" class="admin-primary"
-                        [disabled]="reparandoMysql || diagnosticoMysql?.operativo===true"
-                        (click)="repararEsquemaMysql()">
-                  {{reparandoMysql ? 'Respaldando y verificando...' : 'Respaldar y reparar'}}
-                </button>
-              </div>
-            </div>
-          </details>
-          <p class="config-maintenance-result" *ngIf="reparacionMysqlMensaje" role="status">{{reparacionMysqlMensaje}}</p>
-          <p class="config-maintenance-error" *ngIf="reparacionMysqlError" role="alert">{{reparacionMysqlError}}</p>
-
-          <div class="config-fetch-status" *ngIf="configCargando">
-            Consultando la configuración del gimnasio desde MySQL...
-          </div>
-          <div class="config-fetch-status warning" *ngIf="!configCargando && !configDisponible" role="alert">
-            <strong>No se pudo conectar con la configuración de MySQL</strong>
-            <span>{{configError || 'El servidor todavía no entregó datos confirmados.'}}</span>
-            <span>Las opciones siguen visibles para revisión, pero no se guardarán cambios hasta recuperar el servidor y su tabla de configuración.</span>
-            <div class="config-recovery-actions">
-              <button type="button" class="admin-secondary" (click)="cargarConfiguracion()">Reintentar conexión</button>
-              <button type="button" class="admin-secondary" (click)="cambiarSegcion('verificacion-efsrt')">Revisar tablas del sistema</button>
-            </div>
-          </div>
-          <ng-container *ngIf="!configCargando">
-            <p class="config-source-info" *ngIf="configDisponible">
-              Datos consultados desde MySQL. Comprueba que el contacto, los horarios y las tarifas correspondan al gimnasio.
-              <span *ngIf="configUltimoGuardado">Última modificación: {{fecha(configUltimoGuardado)}}</span>
-            </p>
-            <p class="config-source-info warning" *ngIf="!configDisponible">
-              Los campos están disponibles para inspección. No se presenta ninguna información como guardada ni se permiten cambios hasta recuperar MySQL.
-            </p>
-          <div class="config-main-grid">
-            <article class="config-card config-business">
-              <div class="config-card-head">
-                <div><span>01</span><div><h3>Datos del gimnasio</h3><p>Información principal que identifica al negocio.</p></div></div>
-                <img src="assets/mallqui-logo.svg" alt="Mallqui Gym">
-              </div>
-
-              <div class="config-form-grid">
-                <label class="span-2">Nombre del gimnasio
-                  <input [(ngModel)]="configuracionForm.nombre_gimnasio" name="cfg_nombre" placeholder="Mallqui Gym">
-                </label>
-                <label>RUC del gimnasio (si está registrado)
-                  <input [(ngModel)]="configuracionForm.ruc" name="cfg_ruc" inputmode="numeric" maxlength="11" pattern="[0-9]{11}" placeholder="11 dígitos">
-                </label>
-                <label>Teléfono
-                  <input [(ngModel)]="configuracionForm.telefono" name="cfg_telefono" inputmode="tel" placeholder="Teléfono de contacto">
-                </label>
-                <label>Correo de contacto
-                  <input type="email" [(ngModel)]="configuracionForm.correo" name="cfg_correo" placeholder="contacto@...">
-                </label>
-                <label>Dirección
-                  <input [(ngModel)]="configuracionForm.direccion" name="cfg_direccion" placeholder="Dirección del gimnasio">
-                </label>
-                <label>Referencia
-                  <input [(ngModel)]="configuracionForm.referencia" name="cfg_referencia" placeholder="Referencia del local">
-                </label>
-                <label>Tarifa diaria (S/)
-                  <input type="number" min="0" step="0.50" [(ngModel)]="configuracionForm.tarifa_diaria" name="cfg_tarifa_diaria">
-                </label>
-                <label class="span-2">Frase del gimnasio
-                  <input [(ngModel)]="configuracionForm.frase_publicitaria" name="cfg_frase" placeholder="Frase que verá el cliente">
-                </label>
-                <label class="span-2">Información de productos
-                  <textarea [(ngModel)]="configuracionForm.mensaje_productos" name="cfg_productos" rows="3"></textarea>
-                </label>
-              </div>
-            </article>
-
-            <article class="config-card">
-              <div class="config-card-head simple">
-                <div><span>02</span><div><h3>Horario de atención</h3><p>Horario general y excepciones de cada día, guardados en MySQL.</p></div></div>
-              </div>
-              <div class="config-time-grid">
-                <label>Primera apertura habitual<input type="time" [(ngModel)]="configuracionForm.hora_apertura" name="cfg_apertura" required></label>
-                <label>Último cierre habitual<input type="time" [(ngModel)]="configuracionForm.hora_cierre" name="cfg_cierre" required></label>
-              </div>
-              <div class="config-days">
-                <button type="button" *ngFor="let dia of diasSemana"
-                  [class.active]="configuracionForm.dias_atencion?.includes(dia)"
-                  (click)="toggleDiaConfiguracion(dia)" [attr.aria-pressed]="configuracionForm.dias_atencion?.includes(dia)">
-                  {{dia.substring(0,3)}}
-                </button>
-              </div>
-              <p class="config-schedule-help">Selecciona los días de atención. Indica abajo descansos, horario del sábado y domingo u otros cambios: este detalle se muestra en el portal del cliente.</p>
-              <label class="config-schedule-detail">Horario detallado por día y descansos
-                <textarea [(ngModel)]="configuracionForm.horario_detalle" name="cfg_horario_detalle" rows="5" placeholder="Ej. Lunes a viernes 6:00-12:00 y 14:00-21:30; sábado 6:00-12:00..."></textarea>
-              </label>
-            </article>
-          </div>
-
-          <div class="config-secondary-grid">
-            <article class="config-card">
-              <div class="config-card-head simple">
-                <div><span>03</span><div><h3>Reglas operativas</h3><p>Automatiza controles que el personal usa todos los días.</p></div></div>
-              </div>
-              <div class="config-rules">
-                <label><div><b>Aviso de vencimiento</b><small>Días antes de vencer una membresía</small></div><input type="number" min="1" max="60" [(ngModel)]="configuracionForm.dias_aviso_vencimiento" name="cfg_aviso"></label>
-                <label><div><b>Cancelación de reserva</b><small>Minutos mínimos de anticipación</small></div><input type="number" min="0" max="1440" [(ngModel)]="configuracionForm.minutos_cancelacion_reserva" name="cfg_cancelacion"></label>
-                <label><div><b>Reserva anticipada</b><small>Días máximos para reservar una clase</small></div><input type="number" min="0" max="60" [(ngModel)]="configuracionForm.dias_anticipacion_reserva" name="cfg_anticipacion"></label>
-                <label><div><b>Alerta de inventario</b><small>Stock mínimo por defecto</small></div><input type="number" min="0" max="9999" [(ngModel)]="configuracionForm.stock_minimo_default" name="cfg_stock"></label>
-              </div>
-            </article>
-
-            <article class="config-card">
-              <div class="config-card-head simple">
-                <div><span>04</span><div><h3>Notificaciones internas</h3><p>Preferencias guardadas para los módulos de avisos del gimnasio.</p></div></div>
-              </div>
-              <div class="config-switches">
-                <label><div><b>Membresías por vencer</b><small>Mostrar alertas antes del vencimiento.</small></div><input type="checkbox" [(ngModel)]="configuracionForm.notificar_vencimientos" name="cfg_not_venc"><i></i></label>
-                <label><div><b>Stock bajo</b><small>Avisar cuando un producto llegue al mínimo.</small></div><input type="checkbox" [(ngModel)]="configuracionForm.notificar_stock_bajo" name="cfg_not_stock"><i></i></label>
-                <label><div><b>Compras de membresía</b><small>Las compras del portal se registran automáticamente y quedan en el historial.</small></div><input type="checkbox" [(ngModel)]="configuracionForm.notificar_pagos_pendientes" name="cfg_not_pagos"><i></i></label>
-              </div>
-            </article>
-          </div>
-
-          <div class="config-secondary-grid">
-            <article class="config-card">
-              <div class="config-card-head simple">
-                <div><span>05</span><div><h3>Seguridad del administrador</h3><p>Cambia tu contraseña sin salir del panel.</p></div></div>
-              </div>
-              <div class="config-password">
-                <label>Contraseña actual<input type="password" [(ngModel)]="configPassword.actual" name="cfg_pass_actual" autocomplete="current-password"></label>
-                <label>Nueva contraseña<input type="password" [(ngModel)]="configPassword.nueva" name="cfg_pass_nueva" autocomplete="new-password"></label>
-                <label>Confirmar nueva<input type="password" [(ngModel)]="configPassword.confirmacion" name="cfg_pass_confirmar" autocomplete="new-password"></label>
-                <button type="button" class="config-secondary-button" (click)="cambiarContrasenaConfiguracion()">Actualizar contraseña</button>
-              </div>
-              <div class="config-action-grid" aria-label="Accesos de seguridad administrativa">
-                <button type="button" (click)="cambiarSegcion('usuarios')">Usuarios y permisos</button>
-                <button type="button" (click)="cambiarSegcion('auditoria')">Historial de actividad</button>
-              </div>
-            </article>
-
-            <article class="config-card">
-              <div class="config-card-head simple">
-                <div><span>06</span><div><h3>Respaldo y mantenimiento</h3><p>Herramientas para cuidar la información del sistema.</p></div></div>
-              </div>
-              <div class="config-backup-status">
-                <span>▣</span>
-                <div>
-                  <b>{{ultimoRespaldo ? 'Último respaldo' : 'Sin respaldos registrados'}}</b>
-                  <small *ngIf="ultimoRespaldo">{{fecha(ultimoRespaldo.fecha)}} · {{ultimoRespaldo.tamano_kb}} KB</small>
-                  <small *ngIf="!ultimoRespaldo">Crea la primera copia de seguridad de MySQL.</small>
-                </div>
-              </div>
-              <div class="config-action-grid">
-                <button type="button" (click)="crearRespaldoConfiguracion()" [disabled]="configAccion==='respaldo'">▣ {{configAccion==='respaldo' ? 'Generando...' : 'Crear respaldo'}}</button>
-                <button type="button" (click)="verificarSistemaConfiguracion()" [disabled]="configAccion==='estado'">✓ Verificar sistema</button>
-                <button type="button" (click)="limpiarCacheConfiguracion()" [disabled]="configAccion==='cache'">↻ Limpiar caché</button>
-                <button type="button" (click)="cambiarSegcion('mantenimiento-sistema')">Gestionar respaldos</button>
-              </div>
-            </article>
-          </div>
-
-          <article class="config-card config-system-info">
-            <div class="config-card-head simple">
-              <div><span>07</span><div><h3>Información del sistema</h3><p>Datos técnicos para soporte y diagnóstico.</p></div></div>
-              <small *ngIf="configEstado?.fecha_revision">Revisado: {{fecha(configEstado.fecha_revision)}}</small>
-            </div>
-            <div class="config-tech-grid">
-              <div><span class="tech-dot ok"></span><p><b>Frontend</b><small>Angular</small></p><em>ACTIVO</em></div>
-              <div><span class="tech-dot" [class.ok]="configEstado?.api"></span><p><b>API</b><small>Laravel {{configEstado?.laravel || ''}}</small></p><em>{{configEstado?.api ? 'CONECTADA' : 'ERROR'}}</em></div>
-              <div><span class="tech-dot" [class.ok]="configEstado?.mysql"></span><p><b>Base de datos</b><small>MySQL</small></p><em>{{configEstado?.mysql ? 'CONECTADA' : 'ERROR'}}</em></div>
-              <div><span class="tech-dot" [class.ok]="configEstado?.sanctum"></span><p><b>Seguridad</b><small>Laravel Sanctum</small></p><em>{{configEstado?.sanctum ? 'ACTIVA' : 'REVISAR'}}</em></div>
-            </div>
-            <div class="config-action-grid" aria-label="Diagnóstico técnico">
-              <button type="button" (click)="cambiarSegcion('verificacion-efsrt')">Diagnóstico avanzado</button>
-            </div>
-          </article>
-
-          <div class="config-save-bar">
-            <div><b>Configuración del negocio</b><small>Los cambios se guardan cuando confirmas.</small></div>
-            <button type="button" (click)="guardarConfiguracion()" [disabled]="configGuardando || !configDisponible">{{configGuardando ? 'Guardando...' : 'Guardar configuración en MySQL'}}</button>
-          </div>
-          </ng-container>
-        </section>
-      </ng-container>
       <ng-container *ngIf="seccion==='opiniones'">
         <section class="feedback-admin-shell">
           <header class="feedback-admin-head">
@@ -3107,33 +3400,6 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
     </main>
 
     <!-- Ventanas globales fuera de la zona con desplazamiento del dashboard. -->
-          <div class="audit-detail-overlay" *ngIf="auditoriaDetalle as a" (click)="auditoriaDetalle=null">
-            <aside class="audit-detail-panel" role="dialog" aria-modal="true" aria-labelledby="audit-detail-title" tabindex="-1" (keydown.escape)="auditoriaDetalle=null" (click)="$event.stopPropagation()">
-              <div class="audit-detail-head">
-                <div><span>REGISTRO REAL #{{a.id_auditoria || '—'}}</span><h3 id="audit-detail-title">{{descripcionAuditoria(a)}}</h3></div>
-                <button type="button" (click)="auditoriaDetalle=null" aria-label="Cerrar detalle">×</button>
-              </div>
-              <div class="audit-detail-grid">
-                <div><small>Fecha</small><b>{{fecha(a.fecha)}}</b></div>
-                <div><small>Respuesta de la API</small><b>{{estadoAuditoria(a.status)}} (HTTP {{a.status || 'sin código'}})</b></div>
-                <div><small>Usuario</small><b>{{a.usuario || a.id_usuario || 'Sistema'}}</b></div>
-                <div><small>Rol</small><b>{{a.rol || '-'}}</b></div>
-                <div><small>IP</small><code>{{a.ip || '-'}}</code></div>
-                <div><small>Operación</small><b>{{accionAuditoria(a.metodo)}}</b></div>
-                <div class="span-2"><small>Módulo relacionado</small><b>{{areaAuditoria(a.ruta)}}</b><code>{{a.ruta || '-'}}</code></div>
-              </div>
-              <div class="audit-detail-note" role="status">
-                <b>{{esErrorAuditoria(a.status) ? 'Esta solicitud reportó un error' : (a.metodo==='GET' ? 'Fue una consulta, no una modificación' : 'Laravel procesó la solicitud')}}</b>
-                <p>{{explicacionAuditoria(a)}}</p>
-              </div>
-              <div class="audit-detail-next">
-                <button type="button" (click)="investigarAuditoria(a)">Ver actividad relacionada en MySQL</button>
-                <button *ngIf="moduloParaAuditoria(a.ruta)" type="button" (click)="irAModuloDesdeAuditoria(a.ruta)">Abrir {{areaAuditoria(a.ruta)}}</button>
-                <button type="button" class="audit-close-detail" (click)="auditoriaDetalle=null">Cerrar</button>
-              </div>
-            </aside>
-          </div>
-
       <!-- Las acciones se eligen en un diálogo propio: nunca se superponen a las filas de reservas. -->
       <div *ngIf="menuReservaActual as reservaMenu" class="mg-reserva-action-overlay"
         (click)="cerrarMenuReserva()">
@@ -3658,6 +3924,7 @@ import { catchError, forkJoin, of, Subscription, switchMap, tap, timeout } from 
 })
 export class AdminIntegradoComponent implements OnInit, OnDestroy {
   @ViewChild(AdminApplicationsComponent) panelAplicaciones?: AdminApplicationsComponent;
+  @ViewChild(ProductosComponent) panelProductos?: ProductosComponent;
   @Input() seccionInicial = 'dashboard';
   private navegacionRuta?: Subscription;
   seccion = 'dashboard';
@@ -3674,7 +3941,10 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   dashboardRapidoError = '';
   productosCargando = false;
   productosError = '';
+  clienteFichaId = 0;
+  abrirFichaCliente(id:number){this.clienteFichaId=id;}
   herramientasAvanzadasAbiertas = false;
+  estadisticasDetalleAbierto = false;
   reporteIngresos: any = null;
   reporteAsistencias: any = null;
   reporteVencimientos: any[] = [];
@@ -3715,6 +3985,229 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   guardandoPlan = false;
   membresiasCliente: any[] = [];
   membresiasBusqueda = '';
+  gdMembresiasBusqueda = '';
+
+  gdMembresiaFormularioAbierto=false;
+  gdBuscarSocioMembresia='';
+
+  get gdSociosEncontradosMembresia():any[]{
+    const q=this.gdBuscarSocioMembresia.trim().toLocaleLowerCase('es');
+    if(!q)return [];
+    return this.clientes.filter((c:any)=>
+      [this.nombreCliente(c),c?.dni,c?.correo]
+        .some(v=>String(v||'').toLocaleLowerCase('es').includes(q))
+    ).slice(0,6);
+  }
+  gdActualizarBusquedaSocioMembresia(valor:string):void{
+    const texto=String(valor||'');
+    this.gdBuscarSocioMembresia=texto;
+    if(this.membresiaForm.id_cliente){
+      const seleccionado=this.clientes.find((c:any)=>Number(c.id_cliente)===Number(this.membresiaForm.id_cliente));
+      if(!seleccionado || texto!==this.nombreCliente(seleccionado)){
+        this.membresiaForm.id_cliente=0;
+        this.membresiaForm.id_membresia=0;
+        this.membresiaVigente=null;
+        this.membresiaEstadoError='';
+        this.membresiaEstadoCargando=false;
+      }
+    }
+  }
+  gdSeleccionarSocioMembresia(c:any):void{
+    const id=Number(c?.id_cliente||0);
+    if(!id)return;
+    this.gdBuscarSocioMembresia=this.nombreCliente(c);
+    this.membresiaForm.id_cliente=id;
+    this.consultarEstadoMembresiaSocio();
+  }
+  gdCambiarSocioMembresia():void{
+    this.gdBuscarSocioMembresia='';
+    this.membresiaForm.id_cliente=0;
+    this.membresiaForm.id_membresia=0;
+    this.membresiaVigente=null;
+    this.membresiaEstadoError='';
+    this.membresiaEstadoCargando=false;
+  }
+  get gdFechaInicioMembresiaVista():string{
+    const hoy=this.fechaLocalHoy();
+    const actual=String(this.membresiaVigente?.fecha_fin||'').slice(0,10);
+    return this.membresiaVigente && /^\d{4}-\d{2}-\d{2}$/.test(actual) && actual>hoy ? actual : hoy;
+  }
+  get gdFechaFinMembresiaVista():string{
+    const duracion=Math.max(0,Number(this.planEnMembresia?.duracion_meses||0));
+    if(!duracion)return '';
+    const inicio=this.gdFechaInicioMembresiaVista;
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(inicio))return '';
+    const [year,month,day]=inicio.split('-').map(Number);
+    const primerDia=new Date(Date.UTC(year,month-1+duracion,1));
+    const ultimoDia=new Date(Date.UTC(primerDia.getUTCFullYear(),primerDia.getUTCMonth()+1,0)).getUTCDate();
+    primerDia.setUTCDate(Math.min(day,ultimoDia));
+    return primerDia.toISOString().slice(0,10);
+  }
+
+  gdEdicionMembresia:{cliente:any;membresia:any|null;estado:string}|null=null;
+  gdCancelacionMembresia:{cliente:any;membresia:any|null;estado:string}|null=null;
+  gdEditarContratoForm:{fecha_inicio:string;fecha_fin:string;estado:'Activo'|'Suspendido'|'Vencido'}={
+    fecha_inicio:'',fecha_fin:'',estado:'Activo'
+  };
+  gdAccionMembresiaGuardando=false;
+  gdMembresiaAccionError='';
+
+  gdAbrirEdicionMembresia(r:{cliente:any;membresia:any|null;estado:string}):void{
+    if(!Number(r.membresia?.id_cliente_membresia||0)||r.estado==='Cancelada')return;
+    this.gdEdicionMembresia=r;
+    this.gdCancelacionMembresia=null;
+    this.gdDetalleMembresia=null;
+    this.gdMembresiaAccionError='';
+    const estado=String(r.membresia?.estado||'');
+    this.gdEditarContratoForm={
+      fecha_inicio:String(r.membresia?.fecha_inicio||'').slice(0,10),
+      fecha_fin:String(r.membresia?.fecha_fin||'').slice(0,10),
+      estado:estado==='Suspendido'?'Suspendido':estado==='Vencido'?'Vencido':'Activo'
+    };
+  }
+
+  gdAbrirCancelacionMembresia(r:{cliente:any;membresia:any|null;estado:string}):void{
+    if(!Number(r.membresia?.id_cliente_membresia||0)||r.estado==='Cancelada')return;
+    this.gdCancelacionMembresia=r;
+    this.gdEdicionMembresia=null;
+    this.gdDetalleMembresia=null;
+    this.gdMembresiaAccionError='';
+  }
+
+  gdCerrarAccionesMembresia():void{
+    if(this.gdAccionMembresiaGuardando)return;
+    this.gdEdicionMembresia=null;
+    this.gdCancelacionMembresia=null;
+    this.gdMembresiaAccionError='';
+  }
+
+  gdGuardarEdicionMembresia():void{
+    if(this.gdAccionMembresiaGuardando||!this.gdEdicionMembresia)return;
+    const id=Number(this.gdEdicionMembresia.membresia?.id_cliente_membresia||0);
+    const datos={...this.gdEditarContratoForm};
+    if(!id||!datos.fecha_inicio||!datos.fecha_fin||datos.fecha_fin<datos.fecha_inicio){
+      this.gdMembresiaAccionError='El vencimiento no puede ser anterior al inicio.';
+      return;
+    }
+    this.gdAccionMembresiaGuardando=true;
+    this.gdMembresiaAccionError='';
+    this.api.actualizarContratoClienteAdmin(id,datos).pipe(timeout(12000)).subscribe({
+      next:(resp:any)=>{
+        this.gdAccionMembresiaGuardando=false;
+        if(Number(resp?.membresia_cliente?.id_cliente_membresia||0)!==id){
+          this.gdMembresiaAccionError='No se confirmó el cambio en MySQL. Consulta el estado antes de repetir.';
+          return;
+        }
+        this.gdCerrarAccionesMembresia();
+        this.ok('Membresía actualizada y guardada en MySQL.');
+        this.cargarMembresias();
+        this.cargarDashboard();
+      },
+      error:(e:any)=>{
+        this.gdAccionMembresiaGuardando=false;
+        const res=e?.error;
+        this.gdMembresiaAccionError=String(res?.message||res?.mensaje||Object.values(res?.errors||{}).flat().join(' ')||'No se pudo guardar. Comprueba la conexión y vuelve a intentarlo.');
+      }
+    });
+  }
+
+  gdConfirmarCancelacionMembresia():void{
+    if(this.gdAccionMembresiaGuardando||!this.gdCancelacionMembresia)return;
+    const id=Number(this.gdCancelacionMembresia.membresia?.id_cliente_membresia||0);
+    if(!id)return;
+    this.gdAccionMembresiaGuardando=true;
+    this.gdMembresiaAccionError='';
+    this.api.cancelarContratoClienteAdmin(id).pipe(timeout(12000)).subscribe({
+      next:(resp:any)=>{
+        this.gdAccionMembresiaGuardando=false;
+        if(String(resp?.membresia_cliente?.estado||'')!=='Cancelado'){
+          this.gdMembresiaAccionError='No se pudo verificar la cancelación. Actualiza la lista antes de repetir.';
+          return;
+        }
+        this.gdCerrarAccionesMembresia();
+        this.ok('Membresía cancelada. Se conservaron pagos y boletas.');
+        this.cargarMembresias();
+        this.cargarDashboard();
+      },
+      error:(e:any)=>{
+        this.gdAccionMembresiaGuardando=false;
+        const res=e?.error;
+        this.gdMembresiaAccionError=String(res?.message||res?.mensaje||Object.values(res?.errors||{}).flat().join(' ')||'No se pudo cancelar la membresía.');
+      }
+    });
+  }
+
+  gdDetalleMembresia:{cliente:any;membresia:any|null;estado:string}|null=null;
+  gdVerDetalleMembresia(registro:{cliente:any;membresia:any|null;estado:string}):void{
+    this.gdDetalleMembresia=registro;
+    this.gdMembresiaFormularioAbierto=false;
+  }
+  gdAbrirRegistrarMembresia():void{
+    this.gdDetalleMembresia=null;
+    this.error='';
+    this.pasoMembresia=1;
+    this.gdBuscarSocioMembresia='';
+    this.membresiaForm={id_cliente:0,id_membresia:0,metodo_pago:'Efectivo',numero_operacion:''};
+    this.membresiaVigente=null;
+    this.membresiaEstadoError='';
+    this.gdMembresiaFormularioAbierto=true;
+    this.cargarClientes();
+    this.cargarMembresias();
+    this.cargarCaja();
+  }
+  gdCerrarRegistrarMembresia():void{
+    if(this.membresiaGuardando)return;
+    this.gdMembresiaFormularioAbierto=false;
+    this.membresiaEstadoError='';
+    this.error='';
+  }
+
+
+  /** Una fila por socio. Los contratos se consultan de la API existente de MySQL. */
+  get gdFilasMembresia(): Array<{cliente:any; membresia:any|null; estado:string}> {
+    const socios=new Map<number,any>();
+    for (const c of this.clientes) {
+      if(Number(c?.id_cliente)>0)socios.set(Number(c.id_cliente),c);
+    }
+    for (const m of this.membresiasCliente) {
+      const id=Number(m?.id_cliente||m?.cliente?.id_cliente);
+      if(id>0 && !socios.has(id) && m.cliente)socios.set(id,m.cliente);
+    }
+    return Array.from(socios.values()).map(cliente=>{
+      const contratos=this.membresiasCliente
+        .filter(m=>Number(m?.id_cliente||m?.cliente?.id_cliente)===Number(cliente.id_cliente))
+        .sort((a,b)=>String(b.fecha_fin||b.fecha_inicio||'').localeCompare(String(a.fecha_fin||a.fecha_inicio||'')));
+      const membresia=contratos.find(m=>this.gdEstadoContrato(m)==='Activa')||contratos[0]||null;
+      return {cliente,membresia,estado:this.gdEstadoContrato(membresia)};
+    });
+  }
+
+  gdEstadoContrato(m:any):string{
+    if(!m)return 'Sin membresía';
+    const estado=String(m.estado||'').trim().toLocaleLowerCase('es');
+    if(['suspendida','suspendido','pausada','pausado'].includes(estado))return 'Suspendida';
+    if(['cancelada','cancelado','rechazada','rechazado'].includes(estado))return 'Cancelada';
+    if(['vencida','vencido','expirada','expirado'].includes(estado))return 'Vencida';
+    const fin=String(m.fecha_fin||'').slice(0,10);
+    const hoy=new Date();
+    const local=[hoy.getFullYear(),String(hoy.getMonth()+1).padStart(2,'0'),String(hoy.getDate()).padStart(2,'0')].join('-');
+    if(fin && /^\d{4}-\d{2}-\d{2}$/.test(fin) && fin<local)return 'Vencida';
+    if(['activo','activa','vigente'].includes(estado))return 'Activa';
+    if(['pendiente','por validar'].includes(estado))return 'Pendiente';
+    return m.estado||'Sin estado';
+  }
+
+  get gdMembresiasActivas():number{return this.gdFilasMembresia.filter(r=>r.estado==='Activa').length;}
+  get gdMembresiasVencidas():number{return this.gdFilasMembresia.filter(r=>r.estado==='Vencida').length;}
+  get gdMembresiasSuspendidas():number{return this.gdFilasMembresia.filter(r=>r.estado==='Suspendida').length;}
+  get gdMembresiasFiltradas():Array<{cliente:any;membresia:any|null;estado:string}>{
+    const q=this.gdMembresiasBusqueda.trim().toLocaleLowerCase('es');
+    if(!q)return this.gdFilasMembresia;
+    return this.gdFilasMembresia.filter(r=>[
+      this.nombreCliente(r.cliente),r.cliente?.correo,r.cliente?.dni,r.membresia?.membresia?.nombre,r.estado
+    ].some(v=>String(v||'').toLocaleLowerCase('es').includes(q)));
+  }
+
   busquedasTablas: Record<string, string> = {};
 
   /** Búsqueda local sobre los registros reales ya cargados: no modifica contratos ni pagos. */
@@ -4035,6 +4528,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   };
 
   sidebarCerrado = false;
+  private vistaMovilAdmin = false;
   actualizandoDatos = false;
   ultimaActualizacion = '';
   ultimaActualizacionTs = 0;
@@ -4043,6 +4537,10 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   estadoOperativoDashboard: any = null;
   erroresSincronizacion: string[] = [];
   autoRefreshActivo = true;
+  notificacionesPagosRealizados:Array<{id:string;cliente:string;concepto:string;monto:number;fecha:string;destino:string}>=[];
+  pagosNotificadosVistos=new Set<string>();
+  private pagosAvisosCargando=false;
+  private readonly pagosAvisosClave='mallqui_admin_pagos_confirmados_v1';
   busquedaAdmin = '';
   nutricionPreview: any[] = [];
   suiteModules = ['nutricion','equipos','eventos','galeria','noticias','salarios','ingresos','facturas'];
@@ -4073,11 +4571,12 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   readonly gdMenuPrincipal = [
     {nombre:'Dashboard',destino:'dashboard',ayuda:'Resumen y actividad real',icono:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'},
     {nombre:'Usuarios',destino:'clientes',ayuda:'Socios, ficha, filtros y registro',icono:'M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8a4 4 0 0 0 0 8M17 11a3 3 0 1 0 0-6M19 15a4 4 0 0 1 3 4v1'},
-    {nombre:'Ejercicios',destino:'ejercicios-gymdash',ayuda:'Ejercicios registrados en las rutinas reales',icono:'M13 2 4 13h7l-1 9 10-12h-7z'},
+    {nombre:'Productos',destino:'productos',ayuda:'Catálogo, fotografías, precios y stock',icono:'M3 5h18v14H3zM3 10h18M9 10v9M14 10v9'},
+    {nombre:'Membresías',destino:'membresias',ayuda:'Estado de membresías de los socios',icono:'M3 7h18v13H3zM3 10h18M7 15h4'},
     {nombre:'Rutinas',destino:'rutinas-gymdash',ayuda:'Rutinas publicadas y asignadas por entrenadores',icono:'M6.5 6.5 4 9l2.5 2.5m11-5L20 9l-2.5 2.5M4 9l6 6m4-6 6 6M9 18l9-9M6 15l3 3M15 6l3 3'},
     {nombre:'Estadísticas',destino:'reportes-admin',ayuda:'Gráficos y reportes con cifras reales',icono:'M4 20V9m5 11V4m5 16v-8m5 8V7M2 21h20'},
     {nombre:'Notificaciones',destino:'comunicacion',ayuda:'Avisos y mensajes del gimnasio',icono:'M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4'},
-    {nombre:'Configuración',destino:'configuracion',ayuda:'Ajustes del gimnasio y cuenta',icono:'M12 3v2M12 19v2M3 12h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0z'}
+    {nombre:'Configuración',destino:'configuracion',ayuda:'Ajustes del gimnasio y cuenta',icono:'M10 2h4l.6 2.3 1.9.8 2.1-1.2 2.8 2.8-1.2 2.1.8 1.9L22 10v4l-2.3.6-.8 1.9 1.2 2.1-2.8 2.8-2.1-1.2-1.9.8L14 22h-4l-.6-2.3-1.9-.8-2.1 1.2-2.8-2.8 1.2-2.1-.8-1.9L2 14v-4l2.3-.6.8-1.9-1.2-2.1 2.8-2.8 2.1 1.2 1.9-.8z M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6'}
   ];
 
   readonly iconoSeccionAdmin: Record<string,string> = {
@@ -4399,6 +4898,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     this.cambiarSegcion(area.principal);
   }
 
+  gestionProveedoresComprasVisible = false;
   mostrarGestionAvanzada = false;
   grupoComplementarioSeleccionado = '';
 
@@ -4590,6 +5090,93 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   private autoRefreshId: any = null;
 
   diasSemana = ['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
+  gdConfigTab: 'general' | 'notificaciones' | 'seguridad' | 'facturacion' | 'avanzado' = 'general';
+  readonly sitioDelGimnasio = typeof location === 'undefined' ? '' : location.host;
+  readonly gdConfigTabs = [
+    {id:'general',nombre:'General'},{id:'notificaciones',nombre:'Notificaciones'},
+    {id:'seguridad',nombre:'Seguridad'},{id:'facturacion',nombre:'Facturación'},
+    {id:'avanzado',nombre:'Avanzado'}
+  ] as const;
+  get gdNombreCuenta():string{
+    const u:any=this.auth.usuario;
+    const nombre=[u?.nombres,u?.apellidos].map(v=>String(v||'').trim()).filter(Boolean).join(' ');
+    return nombre || String(u?.nombre_usuario||'Administrador');
+  }
+  get gdInicialesCuenta():string{
+    const nombre=this.gdNombreCuenta,partes=nombre.trim().split(/\s+/).filter(Boolean);
+    return (partes.length>1 ? partes.slice(0,2).map(p=>p.charAt(0)).join('') : nombre.slice(0,2)).toUpperCase();
+  }
+  gdFinSemanaInicio='';
+  gdFinSemanaCierre='';
+  gdMostrarHerramientasAvanzadas=false;
+  gdSeguridadCuentaAbierta=false;
+  gdExportandoUsuarios=false;
+  gdAbrirSeguridadCuenta():void {
+    this.cerrarMenusMantis();
+    this.cambiarSegcion('configuracion');
+    this.gdConfigTab='seguridad';
+    this.gdSeguridadCuentaAbierta=true;
+  }
+  gdAbrirHerramientasAvanzadas():void {
+    this.cerrarMenusMantis();
+    this.cambiarSegcion('configuracion');
+    this.gdConfigTab='avanzado';
+    this.gdMostrarHerramientasAvanzadas=true;
+    this.verificarSistemaConfiguracion();
+  }
+  gdSeleccionarConfigTab(tab:'general'|'notificaciones'|'seguridad'|'facturacion'|'avanzado'):void {
+    this.gdConfigTab=tab;
+    this.gdSeguridadCuentaAbierta=false;
+    if(tab==='facturacion')this.cargarPagos();
+    if(tab==='avanzado')this.verificarSistemaConfiguracion();
+  }
+  get gdMetodoPagoReciente():string {
+    if(this.pagosCargando)return 'Consultando...';
+    if(this.pagosError)return 'Sin información verificada';
+    const ultimo=[...this.pagos].sort((a,b)=>String(b?.fecha_pago||b?.created_at||'').localeCompare(String(a?.fecha_pago||a?.created_at||'')))[0];
+    return ultimo?.metodo_pago?String(ultimo.metodo_pago):'Sin pagos registrados';
+  }
+  private gdLeerHorarioFinSemana(detalle:string):void {
+    const m=String(detalle||'').match(/(?:^|\s*\|\s*)Sábados y domingos: (\d{2}:\d{2})-(\d{2}:\d{2})(?=\s*\||$)/);
+    this.gdFinSemanaInicio=m?.[1]||'';
+    this.gdFinSemanaCierre=m?.[2]||'';
+  }
+  private gdDetalleConFinSemana():string|null {
+    const actual=String(this.configuracionForm.horario_detalle||'')
+      .replace(/(?:^|\s*\|\s*)Sábados y domingos: \d{2}:\d{2}-\d{2}:\d{2}(?=\s*\||$)/g,'')
+      .replace(/\s*\|\s*\|/g,' | ').replace(/^\s*\|\s*|\s*\|\s*$/g,'').trim();
+    const inicio=String(this.gdFinSemanaInicio||'').trim();
+    const final=String(this.gdFinSemanaCierre||'').trim();
+    const horaValida=(v:string):boolean=>/^([01][0-9]|2[0-3]):[0-5][0-9]$/.test(v);
+    if(Boolean(inicio)!==Boolean(final)
+      ||Boolean(inicio && final && (!horaValida(inicio)||!horaValida(final)||final<=inicio))){
+      this.error='El horario de fin de semana debe tener dos horas válidas (HH:mm) y el cierre posterior a la apertura.';
+      return null;
+    }
+    return inicio&&final?[actual,'Sábados y domingos: '+inicio+'-'+final].filter(Boolean).join(' | '):actual;
+  }
+  gdExportarUsuariosCsv():void {
+    if(this.gdExportandoUsuarios)return;
+    this.gdExportandoUsuarios=true;
+    this.api.usuarios().subscribe({
+      next:(respuesta:any)=>{
+        this.gdExportandoUsuarios=false;
+        const usuarios=Array.isArray(respuesta)?respuesta:(Array.isArray(respuesta?.usuarios)?respuesta.usuarios:[]);
+        const csvCell=(valor:any)=>{
+          let v=String(valor??'').replace(/\r?\n/g,' ').trim();
+          if(/^[=+@\-\t]/.test(v))v="'"+v;
+          return '"'+v.replace(/"/g,'""')+'"';
+        };
+        const filas=[['ID','Usuario','Nombres','Apellidos','Correo','Rol','Estado'],
+          ...usuarios.map((u:any)=>[u.id_usuario,u.nombre_usuario,u.nombres,u.apellidos,u.correo,u.rol,u.estado])];
+        const csv='\ufeff'+filas.map(row=>row.map(csvCell).join(';')).join('\r\n');
+        const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+        const a=document.createElement('a');a.href=url;a.download='mallqui-gym-usuarios.csv';a.click();
+        URL.revokeObjectURL(url);this.ok('Usuarios exportados desde el servidor.');
+      },
+      error:(e:any)=>{this.gdExportandoUsuarios=false;this.mostrarError(e);}
+    });
+  }
   configuracionForm: any = {
     nombre_gimnasio:'Mallqui Gym', ruc:'', telefono:'939398148', correo:'',
     direccion:'Jr. Los Laureles Mz 17 Lt 18', referencia:'Referencia: Plaza de Laura Bosso',
@@ -4613,13 +5200,14 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   configAccion = '';
 
   clienteEditandoId = 0;
-  clienteFichaId = 0;
   clienteFormularioAbierto = false;
   guardandoCliente = false;
   clientesBusqueda = '';
   clientesEstadoFiltro = '';
   clientesPagina = 1;
-  clientesPorPagina = 8;
+  clientesPorPagina = 6;
+  guNombreCompleto = '';
+  guPlanElegidoId = 0;
   clienteForm: any = {dni:'',nombres:'',apellidos:'',telefono:'',correo:'',direccion:'',estado:'Activo',crear_acceso:true,nombre_usuario:'',contrasena:''};
   membresiaForm: any = {id_cliente:0,id_membresia:0,metodo_pago:'Efectivo',numero_operacion:''};
   entrenadorEditandoId = 0;
@@ -4644,11 +5232,11 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   proveedorForm: any = {ruc:'',razon_social:'',contacto:'',telefono:'',correo:'',direccion:'',estado:'Activo'};
   compraForm: any = {id_proveedor:0,id_producto:0,cantidad:1,precio_compra:0,tipo_comprobante:'Factura',numero_comprobante:''};
   compraItems: any[] = [];
-  ventaForm: any = {id_cliente:0,id_producto:0,cantidad:1,tipo_comprobante:'Boleta',numero_comprobante:'',metodo_pago:'Efectivo',numero_operacion:'',igv_porcentaje:18};
-  ventaItems: any[] = [];
   ventaBoletaSeleccionada:any = null;
   guardandoBoletaSunat=false;
   boletaSunatForm:any={};
+  ventaForm: any = {id_cliente:0,id_producto:0,cantidad:1,tipo_comprobante:'Boleta',numero_comprobante:'',metodo_pago:'Efectivo',numero_operacion:'',igv_porcentaje:18};
+  ventaItems: any[] = [];
   confirmandoSalida=false;
   saliendo=false;
   planEditandoId = 0;
@@ -4676,6 +5264,8 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   constructor(public auth: AuthService, private api: AdminApiService, private router: Router, @Optional() private route?: ActivatedRoute) {}
 
   ngOnInit(): void {
+    this.vistaMovilAdmin = typeof window !== 'undefined' && window.innerWidth <= 900;
+    this.sidebarCerrado = this.vistaMovilAdmin;
     // Las rutas directas /productos, /pagos, /reservas, etc. deben abrir su módulo,
     // no volver al resumen por defecto.
     // Mantener la ubicación después de F5 sin usar rutas ocultas ni guardar datos privados.
@@ -4698,18 +5288,19 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     // getCurrentNavigation() puede ser null en ngOnInit cuando Angular ya
     // completó el cambio de ruta. history.state conserva los datos del traslado.
     const traslado = (this.router.getCurrentNavigation?.()?.extras.state || history.state) as
-      {mallquiAltaSocio?:{idCliente:number;nombreUsuario:string};mallquiAbrirNuevoSocio?:boolean}|undefined;
+      {mallquiAltaSocio?:{idCliente:number;nombreUsuario:string;idMembresia?:number};mallquiAbrirNuevoSocio?:boolean}|undefined;
     if (this.seccion === 'membresias' && Number(traslado?.mallquiAltaSocio?.idCliente)>0) {
-      this.membresiaForm={...this.membresiaForm,id_cliente:Number(traslado?.mallquiAltaSocio?.idCliente)};
+      this.gdMembresiaFormularioAbierto=true;
+      this.membresiaForm={...this.membresiaForm,id_cliente:Number(traslado?.mallquiAltaSocio?.idCliente),id_membresia:Number(traslado?.mallquiAltaSocio?.idMembresia||0)};
       this.consultarEstadoMembresiaSocio();
       this.ultimoAccesoCliente=String(traslado?.mallquiAltaSocio?.nombreUsuario||'');
     }
     if (this.seccion === 'clientes' && traslado?.mallquiAbrirNuevoSocio) this.nuevoCliente();
     this.activarGrupoDeSeccion(this.seccion);
     try{
-      // Mostrar siempre nombres y módulos al entrar: el menú colapsado confundía al usuario.
-      this.sidebarCerrado = false;
-      localStorage.setItem('mallqui_admin_sidebar_closed','0');
+      // En escritorio se muestra la barra; en celular debe comenzar CERRADA.
+      this.sidebarCerrado = this.vistaMovilAdmin;
+      localStorage.setItem('mallqui_admin_sidebar_closed',this.sidebarCerrado ? '1' : '0');
       this.autoRefreshActivo = localStorage.getItem('mallqui_admin_auto_refresh') !== '0';
       const tema=localStorage.getItem('mallqui_mantis_tema');
       const color=localStorage.getItem('mallqui_mantis_color');
@@ -4720,7 +5311,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       if(color!=='plomo')localStorage.setItem('mallqui_mantis_color','plomo');
       if(densidad==='normal'||densidad==='compacta') this.densidadDashboard=densidad;
     }catch{
-      this.sidebarCerrado = false;
+      this.sidebarCerrado = this.vistaMovilAdmin;
       this.autoRefreshActivo = true;
     }
     // Cada pantalla carga solo sus datos. No consultar todos los módulos
@@ -4728,6 +5319,13 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     // el funcionamiento de la pantalla actual.
     if (this.seccion === 'dashboard') this.actualizarDashboardCompleto();
     else this.cargarSegcion(this.seccion);
+
+    try {
+      const guardados=JSON.parse(localStorage.getItem(this.pagosAvisosClave)||'[]');
+      if(Array.isArray(guardados))this.pagosNotificadosVistos=new Set(
+        guardados.filter((x:any)=>typeof x==='string').slice(-150));
+    }catch{this.pagosNotificadosVistos=new Set<string>();}
+    this.cargarNotificacionesPagosConfirmados();
 
     // Atrás/Adelante vuelve al módulo seleccionado, sin perder la URL.
     // La suscripción no repite consultas después de un clic normal.
@@ -4746,8 +5344,9 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
 
     // Refresco inteligente: no interrumpe formularios ni trabaja cuando la pestaña está oculta.
     this.autoRefreshId = setInterval(() => {
-      if (this.autoRefreshActivo && !document.hidden && !this.actualizandoDatos && this.puedeAutoActualizar) {
-        this.actualizarSegcionActual(true);
+      if(this.autoRefreshActivo && !document.hidden){
+        this.cargarNotificacionesPagosConfirmados();
+        if(!this.actualizandoDatos && this.puedeAutoActualizar)this.actualizarSegcionActual(true);
       }
     }, 15000);
   }
@@ -4785,7 +5384,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       {claves:['seguimiento','seguimiento socio','seguimiento socios'],seccion:'seguimiento'},
       {claves:['socio','socios','cliente','clientes','miembro','miembros'],seccion:'clientes'},
       {claves:['membresia','membresias'],seccion:'membresias'},
-      {claves:['pago','pagos'],seccion:'pagos'},
+      {claves:['pago','pagos','sunat','boleta'],seccion:'pagos'},
       {claves:['asistencia','asistencias','entrada','salida','control de acceso'],seccion:'reservas'},
       {claves:['tarifa','tarifas','plan','planes'],seccion:'membresias'},
       {claves:['clase','clases'],seccion:'clases'},
@@ -4922,7 +5521,18 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
 
   toggleSidebar(): void {
     this.sidebarCerrado = !this.sidebarCerrado;
-    try{localStorage.setItem('mallqui_admin_sidebar_closed', this.sidebarCerrado ? '1' : '0');}catch{}
+    if(!this.vistaMovilAdmin) {
+      try{localStorage.setItem('mallqui_admin_sidebar_closed', this.sidebarCerrado ? '1' : '0');}catch{}
+    }
+    if(this.vistaMovilAdmin && typeof window !== 'undefined') window.scrollTo(0, window.scrollY);
+  }
+
+  @HostListener('window:resize')
+  ajustarVistaAdminCelular():void {
+    const ahoraMovil = typeof window !== 'undefined' && window.innerWidth <= 900;
+    if(ahoraMovil === this.vistaMovilAdmin) return;
+    this.vistaMovilAdmin = ahoraMovil;
+    this.sidebarCerrado = ahoraMovil;
   }
 
   get etiquetaModuloActual():string{
@@ -4965,14 +5575,14 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
 
   get tituloActual(): string {
     const nombres:Record<string,string>={
-      clientes:'Usuarios','ejercicios-gymdash':'Biblioteca de Ejercicios',
+      clientes:'Usuarios','ejercicios-gymdash':'Membresías','biblioteca-ejercicios':'Biblioteca de Ejercicios',
       'rutinas-gymdash':'Rutinas','reportes-admin':'Estadísticas',
       comunicacion:'Notificaciones',configuracion:'Configuración'
     };
     return nombres[this.seccion] || this.titulos[this.seccion]?.[0] || 'Administrador';
   }
   get gdVistaFigmaPrincipal():boolean{
-    return ['dashboard','clientes','ejercicios-gymdash','rutinas-gymdash','reportes-admin','comunicacion','configuracion'].includes(this.seccion);
+    return ['dashboard','clientes','membresias','ejercicios-gymdash','biblioteca-ejercicios','rutinas-gymdash','reportes-admin','comunicacion','configuracion'].includes(this.seccion);
   }
   gdOtrasAreasAbiertas=false;
   get subtituloActual(): string { return this.titulos[this.seccion]?.[1] ?? ''; }
@@ -5018,7 +5628,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     if(id==='atencion') return 'soporte';
     if(id==='gestion') return 'caja';
     const validas=[
-      'dashboard','ejercicios-gymdash','rutinas-gymdash','aplicaciones','calendario-admin','tareas-admin','tablas-admin','componentes-ui','clientes','membresias','renovaciones','pagos','planes','documentos-socio',
+      'dashboard','ejercicios-gymdash','biblioteca-ejercicios','rutinas-gymdash','aplicaciones','calendario-admin','tareas-admin','tablas-admin','componentes-ui','clientes','membresias','renovaciones','pagos','planes','documentos-socio',
       'clases','reservas','rutinas','seguimiento','progreso-fisico','nutricion','asistencias','reporte-asistencias','entrenador',
       'caja','ventas','historial-ventas','gastos','compras',
       'inventario','productos','categorias','proveedores','kardex','equipos',
@@ -5357,9 +5967,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       {id:'renovaciones',nombre:'Membresías por vencer',cantidad:Number(d?.membresias?.por_vencer_7_dias||0),icono:'◷'},
       {id:'pagos',nombre:'Pagos pendientes',cantidad:Number(d?.membresias?.pagos_pendientes||0),icono:'S/'},
       {id:'inventario',nombre:'Stock bajo',cantidad:Number(d?.inventario?.productos_stock_bajo||0),icono:'▣'},
-      {id:'rutinas',nombre:'Rutinas pendientes',cantidad:Number(d?.alertas?.rutinas_pendientes||0),icono:'🏋'},
-      {id:'soporte',nombre:'Solicitudes de soporte',cantidad:Number(d?.alertas?.soporte_pendiente||0),icono:'✉'},
-      {id:'opiniones',nombre:'Opiniones pendientes',cantidad:Number(d?.alertas?.opiniones_pendientes||0),icono:'★'}
+      {id:'comunicacion',nombre:'Comentarios pendientes',cantidad:Number(d?.alertas?.opiniones_pendientes||0),icono:'★'}
     ].filter(aviso=>aviso.cantidad>0);
   }
 
@@ -5374,10 +5982,63 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     this.busquedaAbierta=true;
   }
 
+  /** Consulta confirmaciones reales de MySQL, no solicitudes ni checkouts iniciados. */
+  cargarNotificacionesPagosConfirmados():void {
+    if(this.pagosAvisosCargando)return;
+    this.pagosAvisosCargando=true;
+    forkJoin({
+      membresias:this.api.pagos().pipe(timeout(20000),catchError(()=>of(null))),
+      ventas:this.api.ventas().pipe(timeout(20000),catchError(()=>of(null)))
+    }).subscribe({
+      next:({membresias,ventas}:any)=>{
+        this.pagosAvisosCargando=false;
+        const anteriores=this.notificacionesPagosRealizados;
+        const membresiasPagadas=Array.isArray(membresias)
+          ? membresias.filter((p:any)=>p?.estado_pago==='Completado' && Number(p?.id_pago)>0)
+            .map((p:any)=>({
+              id:'m-'+p.id_pago,
+              cliente:this.clientePago(p)==='-' ? 'Cliente' : this.clientePago(p),
+              concepto:'Membresía · '+this.planPago(p),
+              monto:Number(p.monto)||0,
+              fecha:String(p.fecha_pago||''),
+              destino:'pagos'
+            }))
+          : anteriores.filter(x=>x.id.startsWith('m-'));
+        const ventasRegistradas=Array.isArray(ventas)
+          ? ventas.filter((v:any)=>v?.estado==='Registrado' && Number(v?.id_venta)>0)
+            .map((v:any)=>({
+              id:'v-'+v.id_venta,
+              cliente:this.nombreCliente(v.cliente)==='-' ? 'Cliente' : this.nombreCliente(v.cliente),
+              concepto:'Compra de productos',
+              monto:Number(v.total)||0,
+              fecha:String(v.fecha_venta||''),
+              destino:'comunicacion'
+            }))
+          : anteriores.filter(x=>x.id.startsWith('v-'));
+        this.notificacionesPagosRealizados=[...membresiasPagadas,...ventasRegistradas]
+          .filter(x=>x.monto>0 && x.fecha)
+          .sort((a,b)=>new Date(b.fecha).getTime()-new Date(a.fecha).getTime())
+          .slice(0,12);
+      },
+      error:()=>{this.pagosAvisosCargando=false;}
+    });
+  }
+
+  get pagosConfirmadosSinLeer():number {
+    return this.notificacionesPagosRealizados.filter(x=>!this.pagosNotificadosVistos.has(x.id)).length;
+  }
+
+  marcarPagosConfirmadosVistos():void {
+    this.notificacionesPagosRealizados.forEach(x=>this.pagosNotificadosVistos.add(x.id));
+    try{localStorage.setItem(this.pagosAvisosClave,JSON.stringify([...this.pagosNotificadosVistos].slice(-150)));}
+    catch{/* La lista de avisos sigue visible en esta sesión. */}
+  }
+
   alternarAlertasMantis():void{
     const abierto=!this.avisosAbiertos;
     this.cerrarMenusMantis();
     this.avisosAbiertos=abierto;
+    if(abierto)this.marcarPagosConfirmadosVistos();
   }
 
   alternarPerfilMantis():void{
@@ -5410,6 +6071,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
 
   @HostListener('document:keydown.escape')
   cerrarControlesConEscape():void{
+    if(this.vistaMovilAdmin) this.sidebarCerrado = true;
     this.cerrarMenuReserva();
     this.cerrarMenusMantis();
     this.personalizadorAbierto=false;
@@ -5420,8 +6082,8 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     this.guardarAparienciaMantis('tema','claro');
     this.guardarAparienciaMantis('color','plomo');
     this.guardarAparienciaMantis('densidad','normal');
-    this.sidebarCerrado=false;
-    try{localStorage.setItem('mallqui_admin_sidebar_closed','0');}catch{}
+    this.sidebarCerrado=this.vistaMovilAdmin;
+    try{localStorage.setItem('mallqui_admin_sidebar_closed',this.sidebarCerrado?'1':'0');}catch{}
   }
 
   maxIngresoGrafico():number{
@@ -5576,6 +6238,51 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     return this.clientes.filter((c:any)=>c.estado!=='Activo').length;
   }
 
+  /** Tarjetas de Usuarios: todos los campos se calculan a partir de datos reales. */
+  get guUsuariosInactivos():number {
+    return this.clientes.filter((c:any)=>String(c?.estado||'').toLowerCase()==='inactivo').length;
+  }
+  get guUsuariosSuspendidos():number {
+    return this.clientes.filter((c:any)=>this.guUsuarioSuspendido(c)).length;
+  }
+  guUsuarioSuspendido(c:any):boolean {
+    return String(c?.estado||'').toLowerCase()==='suspendido';
+  }
+  guFechaMiembro(c:any):string {
+    const d=String(c?.fecha_registro||'').slice(0,10);
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return 'fecha no registrada';
+    const [year,month,day]=d.split('-').map(Number);
+    const result=new Date(year,month-1,day);
+    return Number.isNaN(result.getTime())?'fecha no registrada':
+      new Intl.DateTimeFormat('es-PE',{day:'2-digit',month:'short',year:'numeric'}).format(result);
+  }
+  guUltimaActividad(c:any):string {
+    const value=String(c?.ultima_actividad||c?.ultimo_acceso||'').trim();
+    if(!value)return 'Última actividad: No registrada';
+    return 'Última actividad: '+this.fechaCortaLegible(value);
+  }
+  guMembresiaSocio(c:any):string {
+    const id=Number(c?.id_cliente||0);
+    const rows=this.membresiasCliente.filter((m:any)=>Number(m?.id_cliente)===id);
+    if(!rows.length)return '';
+    const activo=(m:any)=>['activo','activa','vigente'].includes(String(m?.estado||'').toLowerCase());
+    const ordenadas=[...rows].sort((a:any,b:any)=>String(b?.fecha_fin||b?.fecha_inicio||'').localeCompare(String(a?.fecha_fin||a?.fecha_inicio||'')));
+    const m=ordenadas.find(activo)||ordenadas[0];
+    const plan=m?.membresia?.nombre||this.membresiasDisponibles.find((p:any)=>Number(p?.id_membresia)===Number(m?.id_membresia))?.nombre;
+    return plan ? String(plan) : '';
+  }
+  guTipoMembresia(nombre:string):'premium'|'vip'|'normal' {
+    const value=nombre.toLowerCase();
+    return value.includes('vip') ? 'vip' : value.includes('premium')?'premium':'normal';
+  }
+  guActualizarNombreCompleto():void {
+    const partes=this.guNombreCompleto.trim().split(/\s+/).filter(Boolean);
+    const apellidos=partes.length>=4?2:partes.length>=2?1:0;
+    const corte=Math.max(1,partes.length-apellidos);
+    this.clienteForm.nombres=partes.slice(0,corte).join(' ');
+    this.clienteForm.apellidos=partes.slice(corte).join(' ');
+  }
+
   inicialesCliente(c:any): string {
     const nombres=String(c?.nombres||'').trim();
     const apellidos=String(c?.apellidos||'').trim();
@@ -5584,35 +6291,46 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
 
   clientesFiltrosAbiertos = false;
   clienteMenuAbiertoId: number | null = null;
+  clienteDesactivarId: number | null = null;
+  clienteDesactivando = false;
 
 
   /** Catálogo GymDash derivado exclusivamente de los ejercicios guardados en MySQL. */
   gdEjerciciosBusqueda='';
   gdEjerciciosRutinaSeleccionadaId=0;
   gdRutinasBusqueda='';
+
   gdEjercicioMenuId:number|null=null;
   gdRutinaMenuId:number|null=null;
   gdEjercicioFormularioAbierto=false;
   gdEjercicioEditandoId=0;
   gdEjercicioGuardando=false;
+  gdEjercicioError='';
+  gdEjercicioArchivoVideo:File|null=null;
+  gdEjercicioArchivoImagen:File|null=null;
   gdEjercicioForm:any=this.gdEjercicioVacio();
   gdRutinaFormularioAbierto=false;
   gdRutinaGuardando=false;
   gdRutinaForm:any=this.gdRutinaVacia();
 
   private gdEjercicioVacio():any {
-    return {id_rutina:0,ejercicio:'',series:3,repeticiones:12,
+    return {id_rutina:0,ejercicio:'',descripcion:'',categoria:'Cardio',dificultad:'Principiante',
+      grupos_musculares:'',duracion_min:3,series:3,repeticiones:12,video_url:'',imagen_url:'',
       descanso_segundos:60,peso_recomendado:null,observaciones:'',zona:'',equipo:''};
   }
   private gdRutinaVacia():any {
     return {id_cliente:0,id_entrenador:0,nombre_rutina:'',objetivo:'',
-      descripcion:'',fecha_inicio:this.fechaLocalHoy(),estado:'Inactivo'};
+      descripcion:'',fecha_inicio:'',estado:'Inactivo',
+      duracion_min:null,ejercicios_previstos:null,categoria:'',
+      dificultad:'',video_url:''};
   }
   get gdEjercicios():any[] {
     return (this.rutinas||[]).flatMap((r:any)=>
       (Array.isArray(r?.detalles)?r.detalles:[]).map((d:any)=>({
         ...d, id_rutina:Number(r.id_rutina),nombre_rutina:String(r.nombre_rutina||''),
-        nombre_socio:this.nombreCliente(r.cliente),estado_rutina:String(r.estado||'')
+        nombre_socio:this.nombreCliente(r.cliente),estado_rutina:String(r.estado||''),
+        completado:Array.isArray(r.ejercicios_completados_ids) &&
+          r.ejercicios_completados_ids.some((id:any)=>Number(id)===Number(d.id_detalle_rutina))
       })));
   }
   get gdEjerciciosConEquipo():number {
@@ -5646,9 +6364,46 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
         r.entrenador?.nombres,r.entrenador?.apellidos].map(v=>String(v||''))
        .join(' ').toLocaleLowerCase('es').includes(q));
   }
+  /** Diseño GymDash: clasificación sólo a partir de datos que constan en una rutina. */
+  gdRutinaCategoria(r:any):string {
+    const base=String(r?.categoria||'').trim();
+    if(['Cardio','Fuerza','Flexibilidad','Funcional','Mixto'].includes(base))return base;
+    const t=[r?.objetivo,r?.nombre_rutina,r?.descripcion].map(x=>String(x||'').toLowerCase()).join(' ');
+    if(/cardio|aer[oó]bico|p[eé]rdida de peso|hiit|correr/.test(t))return 'Cardio';
+    if(/fuerza|muscula|pesas|hipertrofia|masa muscular/.test(t))return 'Fuerza';
+    if(/flexib|yoga|estiramiento|movilidad/.test(t))return 'Flexibilidad';
+    if(/funcional|circuito/.test(t))return 'Funcional';
+    return 'General';
+  }
+  gdColorCategoria(r:any):string {
+    const c=this.gdRutinaCategoria(r);
+    return 'gf-tag gf-category-'+(c==='Cardio'?'cardio':c==='Fuerza'?'fuerza':c==='Flexibilidad'?'flexibilidad':c==='Funcional'?'funcional':'general');
+  }
+  gdColorDificultad(r:any):string {
+    const c=String(r?.dificultad||'');
+    return 'gf-tag gf-level-'+(c==='Principiante'?'beginner':c==='Intermedio'?'intermediate':c==='Avanzado'?'advanced':'unknown');
+  }
+  gdRutinaVideoDirecto(r:any):boolean {
+    const u=String(r?.video_url||'').trim().toLowerCase();
+    const esHttp=u.startsWith('https://')||u.startsWith('http://');
+    const ruta=u.split(/[?#]/)[0];
+    return esHttp && ['.mp4','.webm','.ogg'].some(ext=>ruta.endsWith(ext));
+  }
+  get gdResumenRutinasPorCategoria():{nombre:string;clase:string;total:number}[] {
+    return [
+      {nombre:'Cardio',clase:'cardio',total:this.rutinas.filter((r:any)=>this.gdRutinaCategoria(r)==='Cardio').length},
+      {nombre:'Fuerza',clase:'fuerza',total:this.rutinas.filter((r:any)=>this.gdRutinaCategoria(r)==='Fuerza').length},
+      {nombre:'Flexibilidad',clase:'flexibilidad',total:this.rutinas.filter((r:any)=>this.gdRutinaCategoria(r)==='Flexibilidad').length},
+      {nombre:'Funcional',clase:'funcional',total:this.rutinas.filter((r:any)=>this.gdRutinaCategoria(r)==='Funcional').length}
+    ];
+  }
+
   gdNuevoEjercicio():void {
     this.gdEjercicioEditandoId=0;
     this.gdEjercicioForm=this.gdEjercicioVacio();
+    this.gdEjercicioError='';
+    this.gdEjercicioArchivoVideo=null;
+    this.gdEjercicioArchivoImagen=null;
     const seleccionada=this.rutinas.find((r:any)=>
       Number(r.id_rutina)===this.gdEjerciciosRutinaSeleccionadaId &&
       r.estado!=='Finalizado');
@@ -5666,44 +6421,110 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       ejercicio:String(e.ejercicio||''),series:Number(e.series||3),
       repeticiones:Number(e.repeticiones||12),
       descanso_segundos:e.descanso_segundos??60,peso_recomendado:e.peso_recomendado,
-      observaciones:e.observaciones||'',zona:e.zona||'',equipo:e.equipo||''};
+      observaciones:e.observaciones||'',zona:e.zona||'',equipo:e.equipo||'',
+      descripcion:e.descripcion||e.observaciones||'',categoria:e.categoria||'Cardio',
+      dificultad:e.dificultad||'Principiante',grupos_musculares:e.grupos_musculares||e.zona||'',
+      duracion_min:Number(e.duracion_min||3),video_url:e.video_url||'',imagen_url:e.imagen_url||''};
+    this.gdEjercicioError='';
+    this.gdEjercicioArchivoVideo=null;
+    this.gdEjercicioArchivoImagen=null;
     this.gdEjercicioFormularioAbierto=true;
     this.gdEjercicioMenuId=null;
   }
+  gdCerrarEjercicio():void {
+    if(this.gdEjercicioGuardando)return;
+    this.gdEjercicioFormularioAbierto=false;
+    this.gdEjercicioError='';
+    this.gdEjercicioArchivoVideo=null;
+    this.gdEjercicioArchivoImagen=null;
+  }
+  gdSeleccionarArchivoEjercicio(event:Event,tipo:'video'|'imagen'):void {
+    const input=event.target as HTMLInputElement;
+    const archivo=input.files?.[0]||null;
+    if(!archivo)return;
+    const esVideo=tipo==='video';
+    const extension=(archivo.name.split('.').pop()||'').toLowerCase();
+    const permitidas=esVideo?['mp4','mov','avi','webm']:['jpg','jpeg','png','webp'];
+    const max=esVideo?50*1024*1024:5*1024*1024;
+    if(!permitidas.includes(extension)||archivo.size>max||archivo.size===0){
+      this.gdEjercicioError=esVideo
+        ? 'El video debe ser MP4, MOV, AVI o WEBM y no superar 50 MB.'
+        : 'La imagen debe ser JPG, PNG o WEBP y no superar 5 MB.';
+      input.value='';
+      return;
+    }
+    this.gdEjercicioError='';
+    if(esVideo)this.gdEjercicioArchivoVideo=archivo;
+    else this.gdEjercicioArchivoImagen=archivo;
+  }
+  /** Notificar a las pestañas Entrenador que hay datos nuevos en MySQL. */
+  private gdNotificarRutinasActualizadas():void {
+    if(typeof window==='undefined')return;
+    try { window.localStorage.setItem('mallqui-gym-rutinas-sync',String(Date.now())); }
+    catch { /* La actualización por consulta periódica sigue disponible. */ }
+  }
   gdGuardarEjercicio():void {
     if(this.gdEjercicioGuardando)return;
-    const d={...this.gdEjercicioForm,id_rutina:Number(this.gdEjercicioForm.id_rutina),
+    this.gdEjercicioError='';
+    const d={...this.gdEjercicioForm,
+      id_rutina:Number(this.gdEjercicioForm.id_rutina),
       ejercicio:String(this.gdEjercicioForm.ejercicio||'').trim(),
+      descripcion:String(this.gdEjercicioForm.descripcion||'').trim(),
+      categoria:String(this.gdEjercicioForm.categoria||'').trim(),
+      dificultad:String(this.gdEjercicioForm.dificultad||'').trim(),
+      grupos_musculares:String(this.gdEjercicioForm.grupos_musculares||'').trim(),
+      equipo:String(this.gdEjercicioForm.equipo||'').trim(),
+      duracion_min:Number(this.gdEjercicioForm.duracion_min),
       series:Number(this.gdEjercicioForm.series),
       repeticiones:Number(this.gdEjercicioForm.repeticiones)};
+    d.zona=d.grupos_musculares.split(',')[0].trim().slice(0,30)||d.categoria;
     const rutina=this.rutinas.find((r:any)=>Number(r.id_rutina)===d.id_rutina);
     const ejercicioOriginal=this.gdEjercicioEditandoId
       ?this.gdEjercicios.find((e:any)=>Number(e.id_detalle_rutina)===this.gdEjercicioEditandoId)
       :null;
-    if(!rutina || rutina.estado==='Finalizado'
-       ||(this.gdEjercicioEditandoId && (!ejercicioOriginal ||
+    if(!rutina||rutina.estado==='Finalizado'
+       ||(this.gdEjercicioEditandoId&&(!ejercicioOriginal||
            Number(ejercicioOriginal.id_rutina)!==d.id_rutina))
-       ||!d.ejercicio||!(d.series>=1&&d.series<=20)
-       ||!(d.repeticiones>=1&&d.repeticiones<=200)
-       ||!Number.isInteger(d.series)||!Number.isInteger(d.repeticiones)
-       ||!Number.isFinite(Number(d.descanso_segundos??0))
-       ||Number(d.descanso_segundos??0)<0||Number(d.descanso_segundos??0)>3600){
-      this.error='Elige una rutina editable y completa ejercicio, series, repeticiones y descanso válidos. No se pueden modificar rutinas finalizadas.';
+       ||!d.ejercicio||!d.descripcion||!d.equipo
+       ||!['Cardio','Fuerza','Flexibilidad','Funcional','Mixto'].includes(d.categoria)
+       ||!['Principiante','Intermedio','Avanzado'].includes(d.dificultad)
+       ||d.ejercicio.length>150||d.descripcion.length>1000||d.equipo.length>120
+       ||d.grupos_musculares.length>200||!Number.isInteger(d.duracion_min)
+       ||d.duracion_min<1||d.duracion_min>240
+       ||!Number.isInteger(d.series)||d.series<1||d.series>20
+       ||!Number.isInteger(d.repeticiones)||d.repeticiones<1||d.repeticiones>200){
+      this.gdEjercicioError='Completa los campos obligatorios y selecciona una rutina editable. Revisa duración, series y repeticiones.';
       return;
     }
     this.gdEjercicioGuardando=true;
-    const req=this.gdEjercicioEditandoId
-      ?this.api.actualizarDetalleRutina(this.gdEjercicioEditandoId,d)
-      :this.api.crearDetalleRutina(d);
-    req.subscribe({next:()=>{
-      this.gdEjercicioGuardando=false;
-      this.gdEjercicioFormularioAbierto=false;
-      this.gdEjercicioEditandoId=0;
-      this.cargarRutinas();
-      this.ok('Ejercicio guardado correctamente.');
-    },error:(e:any)=>{
-      this.gdEjercicioGuardando=false;this.mostrarError(e);
-    }});
+    const video$=this.gdEjercicioArchivoVideo
+      ?this.api.subirMediaEjercicio('video',this.gdEjercicioArchivoVideo)
+      :of(null);
+    const imagen$=this.gdEjercicioArchivoImagen
+      ?this.api.subirMediaEjercicio('imagen',this.gdEjercicioArchivoImagen)
+      :of(null);
+    forkJoin({video:video$,imagen:imagen$}).pipe(switchMap((medios:any)=>{
+      d.video_url=String(medios.video?.url||d.video_url||'');
+      d.imagen_url=String(medios.imagen?.url||d.imagen_url||'');
+      return this.gdEjercicioEditandoId
+        ?this.api.actualizarDetalleRutina(this.gdEjercicioEditandoId,d)
+        :this.api.crearDetalleRutina(d);
+    })).subscribe({
+      next:()=>{
+        this.gdEjercicioGuardando=false;
+        this.gdCerrarEjercicio();
+        this.gdEjercicioEditandoId=0;
+        this.cargarRutinas();
+        this.gdNotificarRutinasActualizadas();
+        this.ok('Ejercicio guardado correctamente.');
+      },
+      error:(err:any)=>{
+        this.gdEjercicioGuardando=false;
+        this.mostrarError(err);
+        this.gdEjercicioError=this.error||'No se pudo guardar el ejercicio. Verifica la API.';
+        this.error='';
+      }
+    });
   }
   gdEliminarEjercicio(e:any):void {
     const id=Number(e.id_detalle_rutina||0);
@@ -5718,9 +6539,17 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     }
     if(!confirm('¿Eliminar este ejercicio de la rutina?'))return;
     this.api.eliminarDetalleRutina(id).subscribe({
-      next:()=>{this.gdEjercicioMenuId=null;this.cargarRutinas();this.ok('Ejercicio eliminado.');},
+      next:()=>{this.gdEjercicioMenuId=null;this.cargarRutinas();this.gdNotificarRutinasActualizadas();this.ok('Ejercicio eliminado.');},
       error:(err:any)=>this.mostrarError(err)
     });
+  }
+  gdVolverARutinas():void {
+    if(this.gdEjercicioGuardando)return;
+    this.gdEjerciciosRutinaSeleccionadaId=0;
+    this.gdEjerciciosBusqueda='';
+    this.gdEjercicioMenuId=null;
+    this.gdRutinasBusqueda='';
+    this.cambiarSegcion('rutinas-gymdash');
   }
   gdAbrirEjerciciosRutina(r:any):void {
     const id=Number(r?.id_rutina||0);
@@ -5731,9 +6560,10 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     this.gdEjerciciosBusqueda='';
     this.gdEjerciciosRutinaSeleccionadaId=id;
     this.gdRutinaMenuId=null;
-    this.cambiarSegcion('ejercicios-gymdash');
+    this.cambiarSegcion('biblioteca-ejercicios');
   }
   gdNuevaRutina():void {
+    this.error='';
     this.gdRutinaForm=this.gdRutinaVacia();
     this.gdRutinaFormularioAbierto=true;this.gdRutinaMenuId=null;
     this.cargarClientes();this.cargarEntrenadores();
@@ -5744,17 +6574,27 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       id_cliente:Number(this.gdRutinaForm.id_cliente),
       id_entrenador:Number(this.gdRutinaForm.id_entrenador),
       nombre_rutina:String(this.gdRutinaForm.nombre_rutina||'').trim(),
+      descripcion:String(this.gdRutinaForm.descripcion||'').trim(),
+      duracion_min:Number(this.gdRutinaForm.duracion_min),
+      ejercicios_previstos:Number(this.gdRutinaForm.ejercicios_previstos),
+      categoria:String(this.gdRutinaForm.categoria||'').trim(),
+      dificultad:String(this.gdRutinaForm.dificultad||'').trim(),
+      video_url:String(this.gdRutinaForm.video_url||'').trim() || null,
+      objetivo:String(this.gdRutinaForm.categoria||'')+' · '+String(this.gdRutinaForm.dificultad||''),
       estado:'Inactivo'};
     if(!this.clientes.some((c:any)=>Number(c.id_cliente)===d.id_cliente)||
        !this.entrenadores.some((e:any)=>Number(e.id_entrenador)===d.id_entrenador)||
-       !d.nombre_rutina||!/^\d{4}-\d{2}-\d{2}$/.test(String(d.fecha_inicio||''))){
-      this.error='Selecciona un socio, un entrenador y un nombre de rutina.';
+       !d.nombre_rutina||!d.categoria||!d.dificultad||!/^\d{4}-\d{2}-\d{2}$/.test(String(d.fecha_inicio||'')) ||
+       !Number.isInteger(d.duracion_min)||d.duracion_min<1||d.duracion_min>600||
+       !Number.isInteger(d.ejercicios_previstos)||d.ejercicios_previstos<1||d.ejercicios_previstos>30){
+      this.error='Completa todos los campos requeridos de la rutina antes de guardarla.';
       return;
     }
     this.gdRutinaGuardando=true;
     this.api.crearRutina(d).subscribe({next:()=>{
       this.gdRutinaGuardando=false;this.gdRutinaFormularioAbierto=false;
-      this.cargarRutinas();this.ok('Borrador asignado. El entrenador añadirá los ejercicios y lo activará.');
+      this.cargarRutinas();this.gdNotificarRutinasActualizadas();
+      this.ok('Borrador asignado al entrenador. Aparecerá en su pantalla de Rutinas para añadir ejercicios y publicarla.');
     },error:(err:any)=>{this.gdRutinaGuardando=false;this.mostrarError(err);}});
   }
 
@@ -5788,20 +6628,9 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   }
 
   totalAlertasDashboard(): number {
-    const totalOriginal=this.dashboard?.alertas?.total;
-    const totalBackend=Number(totalOriginal);
-    if(totalOriginal!==null && totalOriginal!==undefined &&
-       totalOriginal!=='' && Number.isFinite(totalBackend)) {
-      return Math.max(0,totalBackend);
-    }
-
-    const a=this.dashboard?.alertas || {};
-    return Number(a.rutinas_pendientes||0)
-      + Number(a.soporte_pendiente||0)
-      + Number(a.opiniones_pendientes||0)
-      + Number(this.dashboard?.inventario?.productos_stock_bajo||0)
-      + Number(this.dashboard?.membresias?.por_vencer_7_dias||0)
-      + Number(this.dashboard?.membresias?.pagos_pendientes||0);
+    return this.alertasRapidasDashboard.reduce(
+      (total, aviso) => total + aviso.cantidad, 0
+    ) + this.pagosConfirmadosSinLeer;
   }
 
   get sistemaSincronizado(): boolean {
@@ -5870,7 +6699,6 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
 
   actualizarDashboardCompleto(): void {
     if(this.actualizandoDatos) return;
-
     this.actualizandoDatos=true;
     this.dashboardCargando=!this.dashboard;
     this.dashboardRapidoCargando=!this.dashboard;
@@ -6032,11 +6860,11 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
 
   abrirAlertasDashboard(): void {
     if(this.membresiasPorVencerDashboard.length || Number(this.dashboard?.membresias?.por_vencer_7_dias||0)>0){
-      this.cambiarSegcion('renovaciones');
+      this.cambiarSegcion('comunicacion');
       return;
     }
     if(Number(this.dashboard?.alertas?.rutinas_pendientes||0)>0){
-      this.cambiarSegcion('soporte');
+      this.cambiarSegcion('comunicacion');
       return;
     }
     if(Number(this.dashboard?.inventario?.productos_stock_bajo||0)>0){
@@ -6044,15 +6872,15 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       return;
     }
     if(Number(this.dashboard?.alertas?.soporte_pendiente||0)>0){
-      this.cambiarSegcion('soporte');
+      this.cambiarSegcion('comunicacion');
       return;
     }
     if(Number(this.dashboard?.alertas?.opiniones_pendientes||0)>0){
-      this.cambiarSegcion('opiniones');
+      this.cambiarSegcion('comunicacion');
       return;
     }
     if(Number(this.dashboard?.membresias?.pagos_pendientes||0)>0){
-      this.cambiarSegcion('pagos');
+      this.cambiarSegcion('membresias');
       return;
     }
     this.cambiarSegcion('comunicacion');
@@ -6471,6 +7299,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   }
 
   cambiarSegcion(id: string): void {
+    if(this.vistaMovilAdmin) this.sidebarCerrado = true;
     this.cerrarMenuReserva();
     const destino=this.normalizarSegcion(id);
     if(destino!=='reservas')this.reservaError='';
@@ -6538,6 +7367,14 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       this.error = '';
     }
     this.cargarSegcion(this.seccion);
+    // El panel hijo también debe recibir las actualizaciones de MySQL.
+    // No interrumpir ediciones ni reemplazar formularios sin guardar.
+    if (this.seccion === 'productos' && this.panelProductos &&
+        !this.panelProductos.sincronizando && !this.panelProductos.guardando &&
+        !this.panelProductos.procesandoImagen && this.panelProductos.fotoCargandoId === null &&
+        !this.panelProductos.formularioVisible && !this.panelProductos.galeriaProducto) {
+      this.panelProductos.listar(false, true);
+    }
     if (this.seccion !== 'dashboard') {
       this.actualizandoDatos = false;
       return;
@@ -6589,6 +7426,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
         break;
       case 'clientes':
         this.cargarClientes();
+        this.cargarMembresias();
         break;
       case 'membresias':
         this.cargarClientes();
@@ -6614,6 +7452,10 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
         this.cargarClientes();
         break;
       case 'ejercicios-gymdash':
+        this.cargarClientes();
+        this.cargarMembresias();
+        break;
+      case 'biblioteca-ejercicios':
         this.cargarRutinas();
         break;
       case 'rutinas-gymdash':
@@ -6717,21 +7559,25 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     }
   }
 
-  /** Los productos del inicio provienen de /api/productos, no de tarjetas de muestra. */
+  /** El inventario solo muestra las imágenes locales del catálogo. */
   fotoProductoDisponibleDashboard(foto:any):boolean {
     const valor=String(foto||'').trim();
     return /^data:image\/(?:png|jpe?g|webp);base64,/i.test(valor) ||
-      /^\/?assets\/mallqui\/[a-zA-Z0-9_./-]+\.(?:png|jpe?g|webp)$/i.test(valor);
+      /^\/?assets\/mallqui\/[a-zA-Z0-9_./-]+\.(?:png|jpe?g|webp|svg)$/i.test(valor);
   }
 
   get productosConImagenDashboard():number {
     return this.productos.filter(p=>this.fotoProductoDisponibleDashboard(p?.foto)).length;
   }
 
+  /** El dashboard muestra los últimos productos publicados en MySQL.
+   *  La misma regla de activos se usa en la tienda del socio. */
   get productosDestacadosDashboard():any[] {
-    return [...this.productos]
-      .sort((a,b)=>Number(this.fotoProductoDisponibleDashboard(b?.foto))-Number(this.fotoProductoDisponibleDashboard(a?.foto)))
-      .slice(0,4);
+    return this.productos
+      .filter((p:any)=>!p?.estado || String(p.estado).trim().toLowerCase()==='activo')
+      .filter((p:any)=>!/^producto\s+prueba(?:\s+\d+)?$/i.test(String(p?.nombre_producto||'').trim()))
+      .sort((a:any,b:any)=>Number(b?.id_producto||0)-Number(a?.id_producto||0))
+      .slice(0,6);
   }
 
   get cajaInconsistente():boolean {
@@ -7063,6 +7909,15 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       error:()=>{this.auditoriaCargando=false;this.auditoriaError='No se pudo recuperar el historial de Laravel/MySQL. Se conservan los registros de la última consulta correcta.';}
     });
   }
+  sincronizarCatalogoProductos():void {
+    // Al confirmar MySQL, actualizar el catálogo del dashboard y sus indicadores.
+    // El evento de almacenamiento avisa a otras pestañas del mismo sitio para
+    // que el portal del socio consulte su propio catálogo publicado desde la API.
+    this.cargarProductos();
+    this.cargarCategorias();
+    this.cargarDashboard();
+    try{localStorage.setItem('mallqui_gym_productos_version',String(Date.now()));}catch{}
+  }
   cargarProductos(){ this.api.productos().subscribe({next:r=>this.productos=Array.isArray(r)?r:[],error:e=>this.mostrarError(e)}); }
   cargarStockPanel():void {
     if(this.stockConsultando)return;
@@ -7172,7 +8027,13 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     return pendientes;
   }
 
+  limpiarDniSocio(valor:any):string{
+    return String(valor||'').replace(/[^0-9]/g,'').slice(0,8);
+  }
+
   nuevoCliente(){
+    this.guNombreCompleto='';
+    this.guPlanElegidoId=0;
     this.clienteEditandoId=0;
     // Al registrar un socio nuevo se ofrece su acceso al portal desde el inicio.
     // El administrador puede desmarcarlo cuando solo requiere la ficha del socio.
@@ -7211,6 +8072,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     this.error='';
 
     const eraEdicion=Boolean(this.clienteEditandoId);
+    const planElegido=Number(this.guPlanElegidoId||0);
     const req=eraEdicion
       ? this.api.actualizarCliente(this.clienteEditandoId,datos)
       : this.api.crearCliente(datos);
@@ -7232,14 +8094,15 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
             void this.router.navigate(['/admin'],{
               queryParams:{modulo:'membresias'},
               state:{mallquiAltaSocio:{
-                idCliente:nuevoId,nombreUsuario:this.ultimoAccesoCliente
+                idCliente:nuevoId,nombreUsuario:this.ultimoAccesoCliente,...(planElegido ? {idMembresia:planElegido} : {})
               }}
             });
             return;
           }
           this.cambiarSegcion('membresias');
+          this.gdMembresiaFormularioAbierto=true;
           setTimeout(()=>{
-            this.membresiaForm={...this.membresiaForm,id_cliente:nuevoId};
+            this.membresiaForm={...this.membresiaForm,id_cliente:nuevoId,id_membresia:planElegido};
              this.consultarEstadoMembresiaSocio();
             this.ok(crearAccesoSolicitado
               ? 'Socio y cuenta de acceso guardados. Puedes probar el portal desde una ventana privada.'
@@ -7259,8 +8122,6 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     });
   }
 
-  abrirFichaCliente(id:number){this.clienteFichaId=id;}
-
   /**
    * Enlaza cada tarjeta GymDash con los módulos existentes; no inventa
    * otra ficha, pago o membresía. El paso de comprobación consulta MySQL.
@@ -7270,7 +8131,12 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     if(!id) { this.error='No se pudo identificar al socio seleccionado.'; return; }
     this.clienteMenuAbiertoId=null;
     this.cambiarSegcion('membresias');
+    this.gdDetalleMembresia=null;
+    this.gdMembresiaFormularioAbierto=true;
+    this.pasoMembresia=1;
     this.membresiaForm={...this.membresiaForm,id_cliente:id,id_membresia:0};
+    this.gdBuscarSocioMembresia=this.nombreCliente(c);
+    this.cargarCaja();
     this.consultarEstadoMembresiaSocio();
   }
 
@@ -7308,7 +8174,33 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     this.guardandoCliente=false;
     this.clienteForm={dni:'',nombres:'',apellidos:'',telefono:'',correo:'',direccion:'',estado:'Activo',crear_acceso:false,nombre_usuario:'',contrasena:''};
   }
-  desactivarCliente(id:number){ if(!confirm('¿Desactivar este cliente?')) return; this.api.desactivarCliente(id).subscribe({next:()=>{this.ok('Cliente desactivado');this.cancelarEdicionCliente();this.cargarClientes();this.cargarDashboard();},error:e=>this.mostrarError(e)}); }
+  desactivarCliente(id:number): void {
+    this.clienteDesactivarId=id;
+  }
+  cerrarConfirmacionDesactivarCliente(): void {
+    if(this.clienteDesactivando) return;
+    this.clienteDesactivarId=null;
+  }
+  confirmarDesactivarCliente(): void {
+    const id=this.clienteDesactivarId;
+    if(id===null || this.clienteDesactivando) return;
+    this.clienteDesactivando=true;
+    this.api.desactivarCliente(id).subscribe({
+      next:()=>{
+        this.clienteDesactivando=false;
+        this.clienteDesactivarId=null;
+        this.ok('Usuario desactivado');
+        this.cancelarEdicionCliente();
+        this.cargarClientes();
+        this.cargarDashboard();
+      },
+      error:e=>{
+        this.clienteDesactivando=false;
+        this.clienteDesactivarId=null;
+        this.mostrarError(e);
+      }
+    });
+  }
 
   contratarMembresia(){
     if(this.membresiaGuardando)return;
@@ -7353,9 +8245,11 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
         const fin=String(respuesta?.membresia_cliente?.fecha_fin||'').slice(0,10);
         this.ok(renovando ? ('Renovación y pago guardados. '+(fin ? 'Nueva fecha de vencimiento: '+fin : 'Revisa la nueva fecha en la lista.')) : 'Membresía y pago registrados correctamente. Ya puedes revisar la lista.');
         this.membresiaForm={id_cliente:0,id_membresia:0,metodo_pago:'Efectivo',numero_operacion:''};
+        this.gdBuscarSocioMembresia='';
         this.membresiaVigente=null;
         this.membresiaEstadoError='';
         this.pasoMembresia=1;
+        this.gdMembresiaFormularioAbierto=false;
         this.cargarMembresias();
         this.cargarPagos();
         this.cargarDashboard();
@@ -7715,6 +8609,15 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
   ventaGuardando = false;
   compraGuardando = false;
   asistenciaGuardando = false;
+  revisarMembresiaDesdeReserva():void {
+    const socio=Number(this.reservaForm?.id_cliente||0);
+    this.cambiarSegcion('membresias');
+    if(!socio)return;
+    setTimeout(()=>{
+      this.membresiaForm.id_cliente=socio;
+      this.consultarEstadoMembresiaSocio();
+    },0);
+  }
   moduloPendienteTrasCaja: 'membresias' | 'ventas' | null = null;
   irACajaParaContinuar(modulo: 'membresias' | 'ventas'):void {
     this.moduloPendienteTrasCaja=modulo;
@@ -7725,15 +8628,6 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     if(!pendiente)return;
     this.moduloPendienteTrasCaja=null;
     this.cambiarSegcion(pendiente);
-  }
-  revisarMembresiaDesdeReserva():void {
-    const socio=Number(this.reservaForm?.id_cliente||0);
-    this.cambiarSegcion('membresias');
-    if(!socio)return;
-    setTimeout(()=>{
-      this.membresiaForm.id_cliente=socio;
-      this.consultarEstadoMembresiaSocio();
-    },0);
   }
   agregarItemVenta(){ if(!this.ventaForm.id_producto || Number(this.ventaForm.cantidad)<1){this.error='Selecciona producto y cantidad.';return;} const p=this.productos.find(x=>x.id_producto===this.ventaForm.id_producto); if(!p || Number(p.stock)<Number(this.ventaForm.cantidad)){this.error='Stock insuficiente para agregar ese producto.';return;} if(this.ventaItems.some(i=>i.id_producto===this.ventaForm.id_producto)){this.error='Ese producto ya está en el carrito.';return;} this.error='';this.ventaItems.push({id_producto:this.ventaForm.id_producto,cantidad:Number(this.ventaForm.cantidad)});this.ventaForm.id_producto=0;this.ventaForm.cantidad=1; }
   quitarItemVenta(i:number){this.ventaItems.splice(i,1);}
@@ -8492,6 +9386,7 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
           hora_cierre:String(cfg.hora_cierre||'').slice(0,5),
           dias_atencion:Array.isArray(cfg.dias_atencion)?cfg.dias_atencion:[]
         };
+        this.gdLeerHorarioFinSemana(String(cfg.horario_detalle||''));
         this.configUltimoGuardado=String(cfg.updated_at||'');
         this.configEstado=r?.estado||null;
         this.ultimoRespaldo=r?.ultimo_respaldo||null;
@@ -8566,10 +9461,13 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
       this.error='Ingresa un correo de contacto válido o deja el campo vacío.';
       return;
     }
+    const horarioFinSemana=this.gdDetalleConFinSemana();
+    if(horarioFinSemana===null)return;
     this.error='';
     this.configGuardando=true;
     const datos={
       ...this.configuracionForm,
+      horario_detalle:horarioFinSemana,
       ruc:ruc||null,
       hora_apertura:inicio,
       hora_cierre:fin
@@ -8809,7 +9707,6 @@ export class AdminIntegradoComponent implements OnInit, OnDestroy {
     this.cambiarSegcion('ventas');
     this.ok('Pedido #'+Number(s.id_soporte||0)+' preparado. Revisa stock, agrega el producto al carrito y registra el cobro.');
   }
-
   atenderSolicitudRutina(s:any):void{
     const idCliente=Number(s?.id_cliente ?? s?.cliente?.id_cliente ?? 0);
     if(!idCliente){

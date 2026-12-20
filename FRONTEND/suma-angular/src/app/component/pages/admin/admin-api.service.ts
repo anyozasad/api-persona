@@ -35,6 +35,12 @@ export class AdminApiService {
 
   clienteMembresias(): Observable<any[]> { return this.http.get<any[]>('/api/cliente-membresias'); }
   clienteMembresia(id: number): Observable<any> { return this.http.get(`/api/cliente-membresias/${id}`); }
+  actualizarContratoClienteAdmin(id: number, datos: {fecha_inicio:string;fecha_fin:string;estado:'Activo'|'Suspendido'|'Vencido'}): Observable<any> {
+    return this.http.put(`/api/cliente-membresias/${id}`, datos);
+  }
+  cancelarContratoClienteAdmin(id: number): Observable<any> {
+    return this.http.delete(`/api/cliente-membresias/${id}`);
+  }
   contratarMembresia(datos: any): Observable<any> { return this.http.post('/api/membresias/contratar', datos); }
   renovarMembresia(datos: any): Observable<any> { return this.http.post('/api/membresias/renovar', datos); }
   estadoMembresiaCliente(idCliente: number): Observable<any> {
@@ -90,6 +96,12 @@ export class AdminApiService {
     return this.http.put(`/api/detalle-rutinas/${id}`, datos);
   }
   eliminarDetalleRutina(id: number): Observable<any> { return this.http.delete(`/api/detalle-rutinas/${id}`); }
+  subirMediaEjercicio(tipo: 'video'|'imagen', archivo: File): Observable<{tipo:string;url:string;mensaje:string}> {
+    const form = new FormData();
+    form.append('tipo', tipo);
+    form.append('archivo', archivo);
+    return this.http.post<{tipo:string;url:string;mensaje:string}>('/api/detalle-rutinas/media', form);
+  }
 
   // =========================================================
   // ASISTENCIAS
@@ -262,6 +274,20 @@ export class AdminApiService {
 
   eliminarNotificacionCliente(id: number): Observable<any> {
     return this.http.delete(`/api/notificaciones-clientes/${id}`);
+  }
+
+  notificacionesProgramadas(): Observable<any[]> {
+    return this.http.get<any[]>('/api/notificaciones-programadas');
+  }
+
+  crearNotificacionProgramada(datos: {
+    id_cliente: number | null; titulo: string; mensaje: string; tipo: string; fecha_programada: string;
+  }): Observable<any> {
+    return this.http.post('/api/notificaciones-programadas', datos);
+  }
+
+  cancelarNotificacionProgramada(id: number): Observable<any> {
+    return this.http.delete(`/api/notificaciones-programadas/${id}`);
   }
 
   solicitudesSoporte(): Observable<any[]> {

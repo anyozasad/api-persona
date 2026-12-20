@@ -77,6 +77,49 @@ try {
     await page.screenshot({path:'evidencias-dashboard/Inicio_Dashboard.png',fullPage:true});
   });
 
+  await paso('Configuración, Notificaciones y Facturación conservan el panel de Mallqui Gym',async()=>{
+    const menu=page.locator('.gd-figma-nav');
+    await menu.getByRole('button',{name:'Configuración',exact:true}).click();
+    const config=page.locator('.gd-figma-config');
+    await config.getByRole('heading',{name:'Información del Gimnasio'}).waitFor();
+    assert.deepEqual(await config.getByRole('tab').allTextContents(),
+      ['General','Notificaciones','Seguridad','Facturación','Avanzado']);
+    assert.equal(await config.locator('.config-maintenance').count(),0);
+    await page.screenshot({path:'evidencias-dashboard/01_configuracion_recuperada.png',animations:'disabled'});
+    await config.getByRole('tab',{name:'Avanzado'}).click();
+    await config.getByRole('heading',{name:'Configuración Avanzada'}).waitFor();
+    await config.getByRole('tab',{name:'Facturación'}).click();
+    await config.getByRole('button',{name:'Pagos y SUNAT'}).click();
+    await page.getByRole('heading',{name:'Historial de pagos de membresías'}).waitFor();
+    await page.getByRole('button',{name:'Comprobantes de ventas'}).click();
+    await page.getByRole('heading',{name:/Historial de ventas/i}).first().waitFor();
+    await menu.getByRole('button',{name:'Notificaciones',exact:true}).click();
+    const avisos=page.locator('#gymdash-notificaciones-figma');
+    await avisos.locator('.mg-expiry-notices').waitFor();
+    await avisos.locator('.gd-notif-filter-button').click();
+    await avisos.locator('.gd-notif-filters').waitFor();
+    await avisos.locator('.gd-notif-filter-button').click();
+    await page.screenshot({path:'evidencias-dashboard/02_notificaciones_recuperadas.png',animations:'disabled'});
+    const modal=page.locator('app-admin-comunicacion dialog.gd-notif-modal');
+    for (const width of [1440,390]){
+      await page.setViewportSize({width,height:850});
+      await avisos.locator('.gd-notif-new-button').click();
+      await modal.waitFor({state:'visible'});
+      await modal.locator('input[name=notif_titulo]').waitFor();
+      assert.ok(await modal.evaluate(el=>el.getBoundingClientRect().width<=innerWidth+2));
+      if(width===390)await page.screenshot({path:'evidencias-dashboard/03_nueva_notificacion_movil.png',animations:'disabled'});
+      await modal.getByRole('button',{name:'Cerrar ventana de notificación'}).click();
+      await modal.waitFor({state:'hidden'});
+    }
+    await page.goto(base+'/admin?modulo=configuracion',{waitUntil:'domcontentloaded'});
+    await config.getByRole('tab',{name:'General'}).waitFor();
+    await config.getByRole('tab',{name:'Seguridad'}).click();
+    await config.getByRole('heading',{name:'Configuración de Seguridad'}).waitFor();
+    await page.screenshot({path:'evidencias-dashboard/04_configuracion_movil.png',animations:'disabled'});
+    await page.setViewportSize({width:1440,height:900});
+    await page.goto(base+'/admin',{waitUntil:'domcontentloaded'});
+  });
+
   await paso('Inspeccionar F12: consola, Red/Network y recursos de módulos principales',async()=>{
     // La prueba del resto del recorrido simula algunos errores deliberadamente.
     // Esta página independiente revisa solo llamadas REALES y no debe ocultar
@@ -152,7 +195,7 @@ try {
     await page.goto(base+'/admin',{waitUntil:'domcontentloaded'});
     const titulo=page.locator('.mg-current-sidebar .gd-plain-brand');
     await titulo.waitFor({timeout:15000});
-    assert.equal((await titulo.innerText()).trim(),'GymDash',
+    assert.equal((await titulo.innerText()).trim(),'Mallqui Gym',
       'La portada debe mostrar la marca textual sencilla de la referencia.');
     const logo=page.locator('.mg-current-sidebar .mg-brand-logo');
     await logo.waitFor({state:'attached',timeout:15000});
@@ -162,13 +205,6 @@ try {
     assert.match((await asset.text()).slice(0,180),/<svg /);
     assert.equal(await logo.isVisible(),false,
       'La referencia de Figma utiliza wordmark, no un icono grande en su menú.');
-    // En las siete pantallas Figma sólo aparecen título y perfil.
-    // La campana sigue disponible en los otros módulos sin perderse.
-    await page.getByRole('button',{name:'Opciones de mi cuenta'}).click();
-    const perfil=page.getByRole('region',{name:'Perfil del administrador'});
-    await perfil.getByRole('button',{name:/Otras funciones del gimnasio/}).click();
-    await perfil.getByRole('group',{name:'Módulos anteriores de Mallqui Gym'})
-      .getByRole('button',{name:'Productos',exact:true}).first().click();
     const campana=page.getByRole('button',{name:'Notificaciones y pendientes'});
     await campana.waitFor({state:'visible',timeout:8000});
     assert.equal(await campana.locator('svg.mg-notification-icon').count(),1);
@@ -459,29 +495,26 @@ try {
     }
   });
 
-  // Los siete botones principales son los del Figma. El resto conserva una ruta
-  // accesible por Perfil > Otras funciones del gimnasio.
   const abrirModuloMallqui=async(nombre)=>{
-    await page.getByRole('button',{name:'Opciones de mi cuenta'}).click();
-    const perfil=page.getByRole('region',{name:'Perfil del administrador'});
-    await perfil.getByRole('button',{name:/Otras funciones del gimnasio/}).click();
-    await perfil.getByRole('group',{name:'Módulos anteriores de Mallqui Gym'})
-      .getByRole('button',{name:nombre,exact:true}).first().click();
+    const destinos={'Pagos':'pagos','Por vencer':'comunicacion','Vender':'ventas','Historial':'historial-ventas',
+      'Caja':'caja','Gastos':'gastos','Stock':'inventario','Compras':'compras','Proveedores':'proveedores'};
+    if(destinos[nombre])return elegirModulo(null,destinos[nombre]);
+    await page.locator('.gd-figma-nav').getByRole('button',{name:nombre,exact:true}).click();
   };
 
-  await paso('Los siete botones GymDash abren funciones reales sin perder Productos',async()=>{
+  await paso('Los ocho botones del panel abren funciones reales sin perder Productos',async()=>{
     await page.goto(base+'/admin',{waitUntil:'domcontentloaded'});
     const menu=page.locator('.mg-focus-sidebar');
     await menu.waitFor({timeout:20000});
-    assert.equal(await menu.locator('.mg-focus-nav-button').count(),7);
+    assert.equal(await menu.locator('.mg-focus-nav-button').count(),8);
     const nombres=(await menu.locator('.mg-focus-nav-button > span:last-child').allTextContents()).map(x=>x.trim());
-    assert.deepEqual(nombres,['Dashboard','Usuarios','Ejercicios','Rutinas',
+    assert.deepEqual(nombres,['Dashboard','Usuarios','Productos','Membresías','Rutinas',
       'Estadísticas','Notificaciones','Configuración']);
-    await menu.getByRole('button',{name:'Ejercicios',exact:true}).click();
-    await page.locator('.gd-exercises-page').waitFor({timeout:15000});
-    await page.waitForURL(url=>url.searchParams.get('modulo')==='ejercicios-gymdash',{timeout:12000});
+    await menu.getByRole('button',{name:'Membresías',exact:true}).click();
+    await page.locator('.gd-memberships-page').waitFor({timeout:15000});
+    await page.waitForURL(url=>url.searchParams.get('modulo')==='membresias',{timeout:12000});
     await menu.getByRole('button',{name:'Rutinas',exact:true}).click();
-    await page.locator('.gd-routines-page').waitFor({timeout:15000});
+    await page.locator('.gf-routines').waitFor({timeout:15000});
     await menu.getByRole('button',{name:'Estadísticas',exact:true}).click();
     await page.waitForURL(url=>url.searchParams.get('modulo')==='reportes-admin',{timeout:15000});
     await abrirModuloMallqui('Productos');
@@ -699,8 +732,9 @@ try {
     await menu.getByRole('button',{name:'Configuración',exact:true}).click();
     const configuracion=page.locator('.config-page');
     await configuracion.waitFor({timeout:15000});
-    for(const herramienta of ['Usuarios y permisos','Historial de actividad',
-      'Gestionar respaldos','Diagnóstico avanzado']){
+    await configuracion.getByRole('tab',{name:'Avanzado'}).click();
+    await configuracion.getByRole('button',{name:'Mostrar herramientas adicionales'}).click();
+    for(const herramienta of ['Gestionar respaldos','Diagnóstico avanzado']){
       await configuracion.getByRole('button',{name:herramienta}).waitFor({timeout:20000});
     }
     await configuracion.getByRole('button',{name:'Gestionar respaldos'}).click();
@@ -775,17 +809,17 @@ try {
   await paso('Configuración guarda en MySQL y sincroniza el portal real',async()=>{
     await page.goto(base+'/configuracion',{waitUntil:'domcontentloaded'});
     const config=page.locator('.config-page');
-    await config.locator('input[name=cfg_frase]').waitFor({timeout:25000});
+    await config.locator('textarea[name=cfg_frase]').waitFor({timeout:25000});
     const mensaje='Mallqui Gym - información verificada en la prueba de integración';
-    await config.locator('input[name=cfg_frase]').fill(mensaje);
+    await config.locator('textarea[name=cfg_frase]').fill(mensaje);
     const [guardado]=await Promise.all([
       page.waitForResponse(r=>r.url().includes('/api/configuracion') && r.request().method()==='PUT',{timeout:25000}),
-      config.getByRole('button',{name:'Guardar configuración en MySQL'}).click()
+      config.locator('.config-business .gd-config-save-button').click()
     ]);
     assert.equal(guardado.status(),200,'Laravel debe confirmar que la configuración fue guardada.');
     await page.reload({waitUntil:'domcontentloaded'});
-    await config.locator('input[name=cfg_frase]').waitFor({timeout:25000});
-    assert.equal(await config.locator('input[name=cfg_frase]').inputValue(),mensaje,
+    await config.locator('textarea[name=cfg_frase]').waitFor({timeout:25000});
+    assert.equal(await config.locator('textarea[name=cfg_frase]').inputValue(),mensaje,
       'La configuración debe conservarse después de actualizar el navegador.');
     const respuesta=await context.request.get(base+'/api/informacion-gym');
     assert.equal(respuesta.status(),200);
@@ -799,7 +833,7 @@ try {
     });
   });
 
-  await paso('Configuración conserva siete secciones sin API y no guarda datos ficticios',async()=>{
+  await paso('Configuración conserva cinco pestañas sin API y no guarda datos ficticios',async()=>{
     let intercepciones=0;
     await page.route('**/api/configuracion**',async route=>{
       if(route.request().method()==='GET'){
@@ -813,14 +847,13 @@ try {
     const config=page.locator('.config-page');
     await config.locator('.config-fetch-status.warning').waitFor({timeout:25000});
     assert.ok(intercepciones>0,'Debe interceptarse la consulta real de configuración.');
-    await config.getByText('Datos del gimnasio',{exact:true}).waitFor({timeout:15000});
-    for(const nombre of [
-      'Datos del gimnasio','Horario de atención','Reglas operativas',
-      'Notificaciones internas','Seguridad del administrador',
-      'Respaldo y mantenimiento','Información del sistema'
-    ])assert.equal(await config.getByRole('heading',{name:nombre,exact:true}).count(),1,
-      'Falta sección de Configuración cuando MySQL no está disponible: '+nombre);
-    assert.equal(await config.getByRole('button',{name:'Guardar configuración en MySQL'}).isDisabled(),true);
+    await config.getByText('Información del Gimnasio',{exact:true}).waitFor({timeout:15000});
+    assert.equal(await config.locator('.config-business .gd-config-save-button').isDisabled(),true);
+    for(const nombre of ['General','Notificaciones','Seguridad','Facturación','Avanzado']){
+      const tab=config.getByRole('tab',{name:nombre,exact:true});
+      await tab.click();
+      assert.equal(await tab.getAttribute('aria-selected'),'true');
+    }
     assert.match(await config.locator('.config-fetch-status.warning').innerText(),/Falta la tabla/);
     await page.screenshot({path:'evidencias-dashboard/34_Configuracion_opciones_sin_conexion.png',
       fullPage:true,animations:'disabled'});
@@ -1088,8 +1121,8 @@ try {
       'Los accesos de Inicio deben explicar su destino y la tarea disponible.');
     assert.equal(await inicio.locator('.mg-home-shortcuts button').count(),3,
       'El bloque de accesos rápidos debe conservar sus tres botones.');
-    assert.equal(await inicio.getByRole('button',{name:'Pagos y SUNAT',exact:true}).count(),1,
-      'La cabecera debe ofrecer un único acceso directo a los cobros.');
+    assert.equal(await inicio.getByRole('button',{name:'Pagos y SUNAT',exact:true}).count(),0,
+      'El acceso de Facturación no debe duplicarse en la cabecera.');
 
     // Comprobar hover en navegador: valores visibles y cifras recibidas
     // de Laravel; no hay series falsas ni dependencia de bibliotecas externas.
@@ -1130,6 +1163,8 @@ try {
 
   await paso('Pagos y SUNAT abre el historial de cobros y el de ventas', async()=>{
     await page.goto(base+'/admin',{waitUntil:'domcontentloaded'});
+    await page.locator('.gd-figma-nav').getByRole('button',{name:'Configuración'}).click();
+    await page.getByRole('tab',{name:'Facturación'}).click();
     await page.getByRole('button',{name:'Pagos y SUNAT',exact:true}).click();
     await page.getByRole('heading',{name:'Historial de pagos de membresías',exact:true}).waitFor();
     await page.getByRole('button',{name:'Comprobantes de ventas',exact:true}).click();
@@ -1266,7 +1301,7 @@ try {
     try{
       const clientePage=await contextoCliente.newPage();
       await ingresar(clientePage,username,password);
-      await clientePage.waitForURL('**/usuario',{timeout:25000});
+      await clientePage.waitForURL(url=>url.pathname==='/usuario',{timeout:25000});
       const autenticado=await clientePage.evaluate(async()=>{
         const token=localStorage.getItem('mallqui_token')||sessionStorage.getItem('mallqui_token');
         if(!token)return null;
@@ -1618,7 +1653,7 @@ try {
       try{
         const socio=await contextoSocio.newPage();
         await ingresar(socio,'portal-cliente-e2e','AccesoPortalTemporal2026!');
-        await socio.waitForURL('**/usuario',{timeout:25000});
+        await socio.waitForURL(url=>url.pathname==='/usuario',{timeout:25000});
         await socio.locator('.member-mobile-bottom-nav').getByRole('button',{name:/Entrenar/}).click();
         await socio.locator('.member-main').waitFor({timeout:15000});
         await socio.goto(base+'/usuario?modulo=rutinas',{waitUntil:'domcontentloaded'});
@@ -1666,11 +1701,12 @@ try {
 
   await paso('Notificaciones, eventos y noticias persisten sin pantalla duplicada de planes',async()=>{
     await page.goto(base+'/admin?modulo=comunicacion',{waitUntil:'domcontentloaded'});
+    await page.locator('.gd-notif-new-button').click();
     await page.locator('input[name="notif_titulo"]').fill('Aviso funcional de prueba');
     await page.locator('textarea[name="notif_mensaje"]').fill('Horario de prueba exclusivo del entorno CI.');
     const respuestaAviso=page.waitForResponse(respuesta=>respuesta.url().includes('/api/notificaciones-clientes')
       && respuesta.request().method()==='POST',{timeout:25000});
-    await page.getByRole('button',{name:'Enviar notificación'}).click();
+    await page.locator('dialog.gd-notif-modal .gd-notif-send').click();
     assert.equal((await respuestaAviso).status(),201,'El botón Enviar notificación debe guardar avisos.');
     await page.getByText('Aviso funcional de prueba',{exact:true}).first().waitFor({timeout:15000});
     await page.reload({waitUntil:'domcontentloaded'});
@@ -2055,7 +2091,7 @@ try {
     try{
       const cliente=await socio.newPage();
       await ingresar(cliente,'portal-cliente-e2e','AccesoPortalTemporal2026!');
-      await cliente.waitForURL('**/usuario',{timeout:25000});
+      await cliente.waitForURL(url=>url.pathname==='/usuario',{timeout:25000});
       await cliente.locator('.mallqui-apex-menu').getByRole('button',{name:'Productos',exact:true}).click();
       await cliente.waitForFunction(()=>
         new URLSearchParams(location.search).get('modulo')==='productos',null,{timeout:15000});

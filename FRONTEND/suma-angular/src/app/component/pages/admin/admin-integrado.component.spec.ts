@@ -17,7 +17,7 @@ describe('AdminIntegradoComponent - pruebas funcionales del dashboard', () => {
   beforeEach(() => {
     api = jasmine.createSpyObj('AdminApiService', [
       'estadoOperativo', 'dashboard', 'dashboardRapido', 'clientes', 'membresiasDisponibles',
-      'clienteMembresias', 'pagos', 'productos', 'reservas', 'rutinas',
+      'clienteMembresias', 'pagos', 'ventas', 'productos', 'reservas', 'rutinas',
       'asistencias', 'entrenadores', 'clases', 'cajaActual', 'historialCaja', 'movimientoCaja',
       'configuracion', 'guardarConfiguracion', 'estadoSistema', 'restaurarGym',
       'registrarAccesoCodigo', 'cambiarEstadoReserva', 'confirmarPagoPendiente',
@@ -25,6 +25,7 @@ describe('AdminIntegradoComponent - pruebas funcionales del dashboard', () => {
       'crearMembresia', 'actualizarMembresia', 'eliminarMembresia',
       'crearCliente', 'actualizarCliente', 'enviarWhatsappGym', 'enviarWhatsappTodosGym', 'guardarWhatsappKeyGym',
       'estadoMembresiaCliente', 'contratarMembresia', 'renovarMembresia',
+      'actualizarContratoClienteAdmin', 'cancelarContratoClienteAdmin',
       'registrarEntrada', 'registrarSalida', 'registrarCompra'
     ]);
 
@@ -49,7 +50,7 @@ describe('AdminIntegradoComponent - pruebas funcionales del dashboard', () => {
       alertas: { total: 0 }
     }));
     [
-      'clientes', 'membresiasDisponibles', 'clienteMembresias', 'pagos',
+      'clientes', 'membresiasDisponibles', 'clienteMembresias', 'pagos', 'ventas',
       'productos', 'reservas', 'rutinas', 'asistencias', 'entrenadores', 'clases'
     ].forEach(metodo => api[metodo].and.returnValue(of([])));
     api.estadoMembresiaCliente.and.returnValue(of({tiene_membresia_vigente:false,membresia_actual:null}));
@@ -814,6 +815,25 @@ describe('AdminIntegradoComponent - pruebas funcionales del dashboard', () => {
     expect(component.error).toContain('Laravel devolvió un error 503');
   });
 
+  it('al navegar General y Avanzado conserva horarios reales y no habilita datos demo', () => {
+    component.configDisponible=true;
+    component.configuracionForm={
+      ...component.configuracionForm,nombre_gimnasio:'Mallqui Gym',
+      hora_apertura:'06:00',hora_cierre:'21:30',
+      frase_publicitaria:'Descripción del gimnasio desde MySQL',
+      horario_detalle:'Horario personalizado'
+    };
+    component.gdSeleccionarConfigTab('avanzado');
+    expect(component.configuracionForm.hora_cierre).toBe('21:30');
+    expect(component.gdConfigTab).toBe('avanzado');
+    component.gdMostrarHerramientasAvanzadas=true;
+    component.gdSeleccionarConfigTab('general');
+    expect(component.configuracionForm.frase_publicitaria).toContain('MySQL');
+    expect(component.configuracionForm.horario_detalle).toBe('Horario personalizado');
+    expect(component.gdConfigTab).toBe('general');
+    expect(api.guardarConfiguracion).not.toHaveBeenCalled();
+  });
+
   it('Configuración carga datos de MySQL y diferencia conexión de esquema', () => {
     api.estadoOperativo.and.returnValue(of({
       api:true,database:true,operativo:false,faltantes:['reservas','clases']
@@ -826,6 +846,19 @@ describe('AdminIntegradoComponent - pruebas funcionales del dashboard', () => {
     expect(component.configuracionForm.hora_apertura).toBe('06:00');
     expect(component.estadoConfiguracionTexto).toContain('esquema pendiente');
     expect(component.configEstado.faltantes.length).toBe(2);
+  });
+
+  it('Configuración nunca guarda los ejemplos de horas si el fin de semana está vacío', () => {
+    component.configuracionForm.horario_detalle='Horario personalizado';
+    component.gdFinSemanaInicio='';
+    component.gdFinSemanaCierre='';
+    expect((component as any).gdDetalleConFinSemana()).toBe('Horario personalizado');
+    component.gdFinSemanaInicio='08:00';
+    component.gdFinSemanaCierre='20:00';
+    expect((component as any).gdDetalleConFinSemana()).toContain('Sábados y domingos: 08:00-20:00');
+    component.gdFinSemanaInicio='28:00';
+    expect((component as any).gdDetalleConFinSemana()).toBeNull();
+    expect(component.error).toContain('válidas');
   });
 
   it('Configuración rechaza horarios falsos y RUC inválido antes de guardar', () => {
@@ -1718,13 +1751,17 @@ describe('AdminIntegradoComponent - pruebas funcionales del dashboard', () => {
     expect(component.fuenteKpiDisponible('reservas')).toBeFalse();
   });
 
-  it('calcula alertas a partir del desglose cuando el total no esta disponible', () => {
+  it('cuenta las alertas visibles del panel y los pagos sin leer, sin duplicar tareas', () => {
     component.dashboard = {
       alertas: { total: null, rutinas_pendientes: 2, soporte_pendiente: 1 },
       membresias: { por_vencer_7_dias: 3, pagos_pendientes: 1 },
       inventario: { productos_stock_bajo: 2 }
     };
-    expect(component.totalAlertasDashboard()).toBe(9);
+    expect(component.totalAlertasDashboard()).toBe(6);
+    component.notificacionesPagosRealizados = [
+      {id:'pago-1', cliente:'Socio', concepto:'Plan', monto:70, fecha:'2026-11-02', destino:'pagos'}
+    ];
+    expect(component.totalAlertasDashboard()).toBe(7);
   });
 
   it('calcula el grafico financiero con cifras de la API sin puntos simulados', () => {
@@ -2265,5 +2302,147 @@ describe('AdminIntegradoComponent - pruebas funcionales del dashboard', () => {
     expect(component.clienteMenuAbiertoId).toBeNull();
   });
 
+
+  it('muestra Membresías en el menú anterior de Ejercicios sin cambiar rutas de las rutinas', () => {
+    const item=component.gdMenuPrincipal.find(x=>x.destino==='membresias');
+    expect(item?.nombre).toBe('Membresías');
+    component.seccion='membresias';
+    expect(component.tituloActual).toBe('Membresías');
+    const rutina={id_rutina:12,nombre_rutina:'Fuerza',estado:'Activo',detalles:[]};
+    component.rutinas=[rutina];
+    const navegar=spyOn(component,'cambiarSegcion').and.stub();
+    component.gdAbrirEjerciciosRutina(rutina);
+    expect(navegar).toHaveBeenCalledWith('biblioteca-ejercicios');
+  });
+
+  it('calcula miembros activos, vencidos y suspendidos exclusivamente con contratos reales', () => {
+    component.clientes=[
+      {id_cliente:11,nombres:'Ana',apellidos:'Pérez',estado:'Activo',correo:'ana@example.com'},
+      {id_cliente:12,nombres:'Luis',apellidos:'Quispe',estado:'Activo',correo:'luis@example.com'},
+      {id_cliente:13,nombres:'Eva',apellidos:'Díaz',estado:'Inactivo'},
+      {id_cliente:14,nombres:'Mario',apellidos:'Flores',estado:'Activo'}
+    ];
+    component.membresiasCliente=[
+      {id_cliente:11,estado:'Activa',fecha_inicio:'2099-01-01',fecha_fin:'2099-01-31',membresia:{nombre:'Mensualidad'}},
+      {id_cliente:12,estado:'Activa',fecha_inicio:'2000-01-01',fecha_fin:'2000-02-01',membresia:{nombre:'Mensualidad'}},
+      {id_cliente:13,estado:'Suspendida',fecha_inicio:'2099-01-01',fecha_fin:'2099-01-31'},
+    ];
+    expect(component.gdMembresiasActivas).toBe(1);
+    expect(component.gdMembresiasVencidas).toBe(1);
+    expect(component.gdMembresiasSuspendidas).toBe(1);
+    expect(component.gdFilasMembresia.find(r=>r.cliente.id_cliente===14)?.estado).toBe('Sin membresía');
+    component.gdMembresiasBusqueda='ana@example.com';
+    expect(component.gdMembresiasFiltradas.length).toBe(1);
+    expect(component.gdMembresiasFiltradas[0].cliente.id_cliente).toBe(11);
+  });
+
+
+  it('abre el registro de membresía solo desde el botón, sin restaurar la pantalla anterior', () => {
+    component.gdMembresiaFormularioAbierto=false;
+    component.gdAbrirRegistrarMembresia();
+    expect(component.gdMembresiaFormularioAbierto).toBeTrue();
+    expect(component.pasoMembresia).toBe(1);
+    component.gdCerrarRegistrarMembresia();
+    expect(component.gdMembresiaFormularioAbierto).toBeFalse();
+  });
+
+  it('consulta el detalle del socio en una ventana sin hacer cobros', () => {
+    const registro={cliente:{id_cliente:45,nombres:'Ana',apellidos:'Díaz'},
+      membresia:{fecha_inicio:'2026-11-01',fecha_fin:'2026-12-01'},
+      estado:'Vencida'};
+    component.gdVerDetalleMembresia(registro);
+    expect(component.gdDetalleMembresia?.cliente.id_cliente).toBe(45);
+    expect(component.gdMembresiaFormularioAbierto).toBeFalse();
+    expect(api.contratarMembresia).not.toHaveBeenCalled();
+  });
+
+
+  it('permite buscar y elegir un socio por nombre o DNI antes de registrar membresía', () => {
+    component.clientes=[
+      {id_cliente:10,nombres:'Ana',apellidos:'Pérez',dni:'12345678'},
+      {id_cliente:22,nombres:'Juan',apellidos:'Lopez',dni:'87654321'}
+    ];
+    component.gdActualizarBusquedaSocioMembresia('12345678');
+    expect(component.gdSociosEncontradosMembresia.length).toBe(1);
+    expect(component.gdSociosEncontradosMembresia[0].id_cliente).toBe(10);
+    const consultar=spyOn(component,'consultarEstadoMembresiaSocio').and.stub();
+    component.gdSeleccionarSocioMembresia(component.clientes[0]);
+    expect(component.membresiaForm.id_cliente).toBe(10);
+    expect(component.gdBuscarSocioMembresia).toBe(component.nombreCliente(component.clientes[0]));
+    expect(consultar).toHaveBeenCalledTimes(1);
+    component.gdActualizarBusquedaSocioMembresia('otro socio');
+    expect(component.membresiaForm.id_cliente).toBe(0);
+    expect(component.membresiaForm.id_membresia).toBe(0);
+  });
+
+  it('muestra el periodo estimado por el plan sin alterar datos reales de MySQL', () => {
+    component.membresiasDisponibles=[{
+      id_membresia:11,nombre:'Mensualidad 1 mes',duracion_meses:1,precio:45,estado:'Activo'
+    }];
+    component.membresiaForm={id_cliente:10,id_membresia:11,metodo_pago:'Efectivo',numero_operacion:''};
+    component.membresiaVigente=null;
+    expect(component.planEnMembresia?.id_membresia).toBe(11);
+    expect(component.gdFechaInicioMembresiaVista).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(component.gdFechaFinMembresiaVista).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(api.contratarMembresia).not.toHaveBeenCalled();
+  });
+
+
+  it('abre el lápiz sobre el contrato correcto y guarda sin cambiar pagos ni tarifas', () => {
+    const registro={
+      cliente:{id_cliente:51,nombres:'María',apellidos:'Lopez'},
+      membresia:{id_cliente_membresia:300,id_cliente:51,fecha_inicio:'2026-12-01',fecha_fin:'2026-12-31',
+        estado:'Activo',membresia:{nombre:'Mensualidad 1 mes'}},
+      estado:'Activa'
+    };
+    api.actualizarContratoClienteAdmin.and.returnValue(of({
+      membresia_cliente:{...registro.membresia,fecha_fin:'2027-01-15'}
+    }));
+    component.gdAbrirEdicionMembresia(registro);
+    expect(component.gdEdicionMembresia?.cliente.id_cliente).toBe(51);
+    expect(component.gdEditarContratoForm.fecha_inicio).toBe('2026-12-01');
+    expect(component.gdEditarContratoForm.fecha_fin).toBe('2026-12-31');
+    component.gdEditarContratoForm.fecha_fin='2027-01-15';
+    component.gdGuardarEdicionMembresia();
+    expect(api.actualizarContratoClienteAdmin).toHaveBeenCalledOnceWith(300,{
+      fecha_inicio:'2026-12-01',fecha_fin:'2027-01-15',estado:'Activo'
+    });
+    expect(component.gdEdicionMembresia).toBeNull();
+    expect(api.cancelarContratoClienteAdmin).not.toHaveBeenCalled();
+  });
+
+  it('no cancela la membresía con el primer clic de papelera; requiere confirmación', () => {
+    const registro={
+      cliente:{id_cliente:55,nombres:'José',apellidos:'Ramos'},
+      membresia:{id_cliente_membresia:301,id_cliente:55,estado:'Activo'},
+      estado:'Activa'
+    };
+    api.cancelarContratoClienteAdmin.and.returnValue(of({
+      membresia_cliente:{...registro.membresia,estado:'Cancelado'}
+    }));
+    component.gdAbrirCancelacionMembresia(registro);
+    expect(component.gdCancelacionMembresia?.cliente.id_cliente).toBe(55);
+    expect(api.cancelarContratoClienteAdmin).not.toHaveBeenCalled();
+    component.gdCerrarAccionesMembresia();
+    expect(api.cancelarContratoClienteAdmin).not.toHaveBeenCalled();
+    component.gdAbrirCancelacionMembresia(registro);
+    component.gdConfirmarCancelacionMembresia();
+    expect(api.cancelarContratoClienteAdmin).toHaveBeenCalledOnceWith(301);
+    expect(component.gdCancelacionMembresia).toBeNull();
+  });
+
+  it('protege contratos inexistentes o ya cancelados contra los iconos de acciones', () => {
+    const registro={cliente:{id_cliente:22},membresia:null,estado:'Sin membresía'};
+    component.gdAbrirEdicionMembresia(registro);
+    component.gdAbrirCancelacionMembresia(registro);
+    expect(component.gdEdicionMembresia).toBeNull();
+    expect(component.gdCancelacionMembresia).toBeNull();
+    const cancelado={...registro,estado:'Cancelada',membresia:{id_cliente_membresia:5}};
+    component.gdAbrirEdicionMembresia(cancelado);
+    component.gdAbrirCancelacionMembresia(cancelado);
+    expect(component.gdEdicionMembresia).toBeNull();
+    expect(component.gdCancelacionMembresia).toBeNull();
+    expect(api.cancelarContratoClienteAdmin).not.toHaveBeenCalled();
+  });
 
 });

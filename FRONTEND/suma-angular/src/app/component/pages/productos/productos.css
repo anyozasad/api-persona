@@ -1955,3 +1955,574 @@ tbody tr.stock-row-alert{background:#fffdf6!important}
 .productos-page .inventario-verificacion-contadores .con-foto{
   border:1px solid #d3dce6!important;
 }
+
+/* Presentación fotográfica compartida con Usuario, dentro de Administración.
+   La galería usa los mismos archivos reales/de estudio; los precios y el stock
+   corresponden siempre a los registros cargados desde la API de MySQL. */
+.productos-page .gd-admin-shop{
+  width:100%;min-width:0;box-sizing:border-box;
+  padding:23px;margin:0 0 17px;
+  color:#eff2f6;background:#20252e;border:0;border-radius:3px;
+  font-family:Inter,'Segoe UI',Arial,sans-serif;
+}
+.productos-page .gd-admin-shop-head{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:14px;flex-wrap:wrap;margin:0 0 19px;
+}
+.productos-page .gd-admin-shop-head>div{flex:1;min-width:250px}
+.productos-page .gd-admin-shop-head span:first-child{
+  display:block;color:#a9b4c3;letter-spacing:.12em;font-size:10px;
+  font-weight:650;margin:0 0 8px;
+}
+.productos-page .gd-admin-shop-head h3{
+  margin:0;color:#fff;font-size:clamp(19px,2.1vw,26px);
+  line-height:1.2;font-weight:650;
+}
+.productos-page .gd-admin-shop-head p{
+  margin:8px 0 0;color:#a7b0bd;font:400 12px/1.5 Inter,Arial,sans-serif;
+}
+.productos-page .gd-admin-shop-count{
+  flex:0 0 auto;color:#d1d8e0!important;font:600 12px/1.3 Inter,Arial,sans-serif!important;
+  letter-spacing:normal!important;background:#323c49;padding:10px 12px;border-radius:2px;
+}
+.productos-page .gd-admin-shop-controls{
+  display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:0 0 14px;
+}
+.productos-page .gd-admin-shop-controls>label{
+  display:flex;flex-direction:column;gap:6px;color:#cbd2dc;
+  font-size:11px;font-weight:600;
+}
+.productos-page .gd-shop-search{flex:2 1 240px}
+.productos-page .gd-shop-order{flex:1 1 160px}
+.productos-page .gd-admin-shop-controls input[type='search'],
+.productos-page .gd-admin-shop-controls select{
+  width:100%;height:43px;box-sizing:border-box;
+  background:#303742!important;color:#fff!important;border:1px solid #414b58!important;
+  border-radius:2px!important;padding:0 13px;font:500 13px/1.4 Inter,Arial,sans-serif;
+  box-shadow:none!important;outline-offset:2px;
+}
+.productos-page .gd-shop-only-stock{
+  flex-direction:row!important;align-items:center!important;gap:8px!important;
+  min-height:43px;white-space:nowrap;
+}
+.productos-page .gd-shop-only-stock input{width:16px;height:16px;accent-color:#c4ccd6}
+.productos-page .gd-shop-clean{
+  height:43px;padding:0 13px;color:#fff;background:#3a4656;
+  border:0;border-radius:2px;cursor:pointer;
+}
+.productos-page .gd-shop-categories{
+  display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 20px;
+}
+.productos-page .gd-shop-categories button{
+  min-height:34px;padding:7px 13px;border:0;border-radius:2px;
+  color:#c3cbd5;background:#303a46;
+  font:550 11px/1.3 Inter,Arial,sans-serif;cursor:pointer;
+}
+.productos-page .gd-shop-categories button.active{
+  color:#17202a;background:#d6dde7;font-weight:700;
+}
+.productos-page .gd-admin-shop-grid{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:13px;min-width:0;
+}
+.productos-page .gd-admin-shop-product{
+  min-width:0;overflow:hidden;display:flex;flex-direction:column;
+  color:#f6f8fa;background:#2b323d;border:0;border-radius:2px;
+  box-sizing:border-box;
+}
+.productos-page .gd-shop-media{
+  width:100%;height:230px;min-width:0;display:flex;align-items:center;
+  justify-content:center;overflow:hidden;box-sizing:border-box;
+  padding:13px;
+  background:#22282e url('/assets/mallqui/estudio-productos-unificado.svg') center / 100% 100% no-repeat;
+}
+.productos-page .gd-shop-media img{
+  display:block;max-width:100%;max-height:100%;width:100%;height:100%;
+  object-fit:contain;object-position:center;background:transparent;
+  filter:none;transition:scale .23s ease;
+}
+.productos-page .gd-admin-shop-product:hover .gd-shop-media img{scale:1.035}
+.productos-page .gd-shop-card-info{
+  flex:1;display:flex;flex-direction:column;align-items:stretch;min-width:0;
+  padding:14px;
+}
+.productos-page .gd-shop-card-info>small{
+  color:#aebccc;font-size:10px;text-transform:uppercase;letter-spacing:.08em;
+}
+.productos-page .gd-shop-card-info h4{
+  color:#fff;margin:8px 0;min-height:39px;line-height:1.3;
+  font-size:13px;font-weight:600;overflow-wrap:break-word;
+}
+.productos-page .gd-shop-code{font-size:10px;color:#96a4b6;margin:0 0 12px}
+.productos-page .gd-shop-bottom{
+  display:flex;align-items:flex-start;justify-content:space-between;
+  gap:9px;margin-top:auto;
+}
+.productos-page .gd-shop-bottom strong{
+  color:#fff;font-weight:700;font-size:16px;white-space:nowrap;
+}
+.productos-page .gd-shop-bottom span{
+  color:#c2d0dc;font-size:10px;line-height:1.3;text-align:right;
+}
+.productos-page .gd-shop-bottom span.gd-shop-out{color:#d6babc}
+.productos-page .gd-shop-card-info button{
+  width:100%;margin:13px 0 0;padding:10px;min-height:40px;
+  color:#1c2835;background:#dce3ee;border:0;border-radius:2px;cursor:pointer;
+  font-size:12px;font-weight:650;
+}
+.productos-page .gd-shop-card-info button:hover{background:#fff}
+.productos-page .gd-admin-shop-empty{
+  color:#c1cad4;font-size:13px;padding:18px 0;
+}
+@media(max-width:1150px){
+  .productos-page .gd-admin-shop-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:860px){
+  .productos-page .gd-admin-shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .productos-page .gd-shop-media{height:210px}
+}
+@media(max-width:490px){
+  .productos-page .gd-admin-shop{padding:14px}
+  .productos-page .gd-admin-shop-grid{grid-template-columns:minmax(0,1fr);gap:11px}
+  .productos-page .gd-shop-media{height:270px}
+  .productos-page .gd-admin-shop-head>div{min-width:0}
+  .productos-page .gd-shop-card-info h4{min-height:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .productos-page .gd-shop-media img{transition:none;scale:1!important}
+}
+
+
+/* MALLQUI GYM · 2026-12-15 · MODAL DE PRODUCTOS COMO FIGMA NOTIFICACIONES
+   Solo cambia la presentación del formulario, sin tocar la base de datos ni el catálogo. */
+:host .productos-page .producto-form-overlay{
+  position:fixed!important;
+  inset:0!important;
+  z-index:999999!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  box-sizing:border-box!important;
+  padding:24px!important;
+  overflow:hidden!important;
+  background:rgba(13,18,27,.57)!important;
+  -webkit-backdrop-filter:blur(2px);
+  backdrop-filter:blur(2px);
+}
+:host .productos-page .producto-form-overlay .producto-form-dialog{
+  position:relative!important;
+  display:flex!important;
+  flex-direction:column!important;
+  width:min(600px,100%)!important;
+  max-width:600px!important;
+  max-height:calc(100vh - 48px)!important;
+  max-height:calc(100dvh - 48px)!important;
+  min-width:0!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:hidden!important;
+  box-sizing:border-box!important;
+  border:1px solid #e5e7eb!important;
+  border-radius:10px!important;
+  background:#fff!important;
+  color:#20242b!important;
+  box-shadow:0 24px 80px rgba(7,13,23,.26)!important;
+  animation:mgProductoModalEntrada .18s ease-out both;
+}
+@keyframes mgProductoModalEntrada{
+  from{opacity:0;transform:translateY(10px) scale(.988)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+:host .productos-page .producto-form-dialog .producto-modal-heading{
+  flex:0 0 auto!important;
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:flex-start!important;
+  justify-content:space-between!important;
+  gap:15px!important;
+  padding:23px 24px 17px!important;
+  margin:0!important;
+  border:0!important;
+  border-bottom:1px solid #eef0f3!important;
+  background:#fff!important;
+}
+:host .productos-page .producto-form-dialog .producto-modal-heading>div{
+  min-width:0!important;
+  flex:1 1 auto!important;
+}
+:host .productos-page .producto-form-dialog .producto-modal-heading h3{
+  margin:0!important;
+  color:#20232a!important;
+  font:700 20px/1.3 Inter,'Segoe UI',Arial,sans-serif!important;
+  letter-spacing:-.35px!important;
+}
+:host .productos-page .producto-form-dialog .producto-modal-heading p{
+  margin:7px 0 0!important;
+  color:#7a818c!important;
+  font:400 12px/1.5 Inter,'Segoe UI',Arial,sans-serif!important;
+}
+:host .productos-page .producto-form-dialog .producto-form-cerrar{
+  flex:0 0 32px!important;
+  width:32px!important;
+  height:32px!important;
+  min-height:32px!important;
+  margin:-5px -7px 0 0!important;
+  padding:0!important;
+  display:grid!important;
+  place-items:center!important;
+  border:0!important;
+  border-radius:6px!important;
+  background:transparent!important;
+  color:#555b66!important;
+  box-shadow:none!important;
+  font:400 24px/1 Inter,'Segoe UI',Arial,sans-serif!important;
+  cursor:pointer!important;
+}
+:host .productos-page .producto-form-dialog .producto-form-cerrar:hover{
+  background:#f1f2f4!important;
+  color:#111827!important;
+}
+:host .productos-page .producto-form-dialog .producto-form{
+  display:flex!important;
+  flex:1 1 auto!important;
+  flex-direction:column!important;
+  min-height:0!important;
+  padding:0!important;
+  gap:0!important;
+  background:#fff!important;
+  overflow:hidden!important;
+}
+:host .productos-page .producto-form-dialog .producto-modal-fields{
+  display:grid!important;
+  flex:1 1 auto!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  align-content:start!important;
+  gap:12px 15px!important;
+  min-height:0!important;
+  box-sizing:border-box!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  padding:17px 24px 16px!important;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  scrollbar-color:#cad0d8 transparent;
+}
+:host .productos-page .producto-form-dialog .producto-modal-fields .span-2{
+  grid-column:1/-1!important;
+}
+:host .productos-page .producto-form-dialog .producto-modal-fields .form-section-title{
+  gap:9px!important;
+  margin:7px 0 1px!important;
+  padding:0 0 9px!important;
+  border-bottom:1px solid #ebedf1!important;
+  background:#fff!important;
+}
+:host .productos-page .producto-form-dialog .form-section-title>span{
+  width:24px!important;
+  height:24px!important;
+  flex:0 0 24px!important;
+  border-radius:5px!important;
+  color:#fff!important;
+  background:#303948!important;
+  font-size:11px!important;
+}
+:host .productos-page .producto-form-dialog .form-section-title b{
+  font-size:13px!important;
+  font-weight:700!important;
+  color:#202630!important;
+}
+:host .productos-page .producto-form-dialog .form-section-title small{
+  margin-top:1px!important;
+  font-size:11px!important;
+  color:#848b97!important;
+}
+:host .productos-page .producto-form-dialog .field-label{
+  color:#252a33!important;
+  font-size:12px!important;
+  line-height:1.35!important;
+  font-weight:700!important;
+}
+:host .productos-page .producto-form-dialog .producto-form label{
+  gap:6px!important;
+}
+:host .productos-page .producto-form-dialog .producto-form input:not([type="file"]),
+:host .productos-page .producto-form-dialog .producto-form select{
+  min-height:40px!important;
+  height:42px!important;
+  padding:0 12px!important;
+  border:1px solid #dedfe4!important;
+  border-radius:7px!important;
+  background:#f6f6f8!important;
+  color:#262932!important;
+  box-shadow:none!important;
+  font:500 13px/1.4 Inter,'Segoe UI',Arial,sans-serif!important;
+}
+:host .productos-page .producto-form-dialog .producto-form input:focus,
+:host .productos-page .producto-form-dialog .producto-form select:focus{
+  border-color:#8992a1!important;
+  outline:2px solid #a9afba!important;
+  outline-offset:1px!important;
+  background:#fff!important;
+}
+:host .productos-page .producto-form-dialog .producto-form input:disabled{
+  opacity:1!important;
+  background:#eceef1!important;
+  color:#6f7785!important;
+}
+:host .productos-page .producto-form-dialog .money-field input{
+  padding-left:39px!important;
+}
+:host .productos-page .producto-form-dialog .money-field>span{
+  color:#687180!important;
+  font-size:12px!important;
+}
+:host .productos-page .producto-form-dialog .field-help{
+  color:#7b8491!important;
+  font-size:10px!important;
+  line-height:1.45!important;
+}
+:host .productos-page .producto-form-dialog .image-uploader{
+  display:grid!important;
+  grid-template-columns:116px minmax(0,1fr)!important;
+  min-height:112px!important;
+  gap:13px!important;
+  padding:10px!important;
+  background:#f8f9fa!important;
+  border:1px dashed #d9dde3!important;
+  border-radius:7px!important;
+}
+:host .productos-page .producto-form-dialog .image-preview{
+  width:116px!important;
+  height:104px!important;
+  border:1px solid #e3e6eb!important;
+  border-radius:6px!important;
+  background:#fff!important;
+}
+:host .productos-page .producto-form-dialog .image-actions>small{
+  color:#79828f!important;
+  font-size:10px!important;
+  line-height:1.4!important;
+}
+:host .productos-page .producto-form-dialog .image-upload-button,
+:host .productos-page .producto-form-dialog .image-remove-button{
+  min-height:34px!important;
+  padding:0 12px!important;
+  border-radius:6px!important;
+  font-size:11px!important;
+}
+:host .productos-page .producto-form-dialog .acciones-form{
+  position:relative!important;
+  display:grid!important;
+  grid-template-columns:1fr 1fr!important;
+  align-items:center!important;
+  gap:12px!important;
+  flex:0 0 auto!important;
+  margin:0!important;
+  padding:15px 24px 19px!important;
+  border-top:1px solid #eef0f3!important;
+  background:#fff!important;
+}
+:host .productos-page .producto-form-dialog .acciones-form button{
+  width:100%!important;
+  min-width:0!important;
+  min-height:42px!important;
+  padding:0 12px!important;
+  border-radius:7px!important;
+  font:700 12px/1.3 Inter,'Segoe UI',Arial,sans-serif!important;
+  box-shadow:none!important;
+  transform:none!important;
+}
+:host .productos-page .producto-form-dialog .acciones-form .boton-principal{
+  border:1px solid #141a25!important;
+  background:#141a25!important;
+  background-image:none!important;
+  color:#fff!important;
+}
+:host .productos-page .producto-form-dialog .acciones-form .boton-principal:hover{
+  background:#2c3544!important;
+}
+:host .productos-page .producto-form-dialog .acciones-form .boton-secundario{
+  border:1px solid #d8dbe1!important;
+  background:#fff!important;
+  color:#242933!important;
+}
+:host .productos-page .producto-form-dialog .acciones-form .boton-secundario:hover{
+  background:#f4f5f7!important;
+}
+:host .productos-page .producto-form-dialog button:disabled{
+  cursor:not-allowed!important;
+  opacity:.58!important;
+}
+@media(max-width:640px){
+  :host .productos-page .producto-form-overlay{
+    padding:12px!important;
+    align-items:center!important;
+  }
+  :host .productos-page .producto-form-overlay .producto-form-dialog{
+    width:100%!important;
+    max-width:none!important;
+    max-height:calc(100vh - 24px)!important;
+    max-height:calc(100dvh - 24px)!important;
+    border-radius:9px!important;
+  }
+  :host .productos-page .producto-form-dialog .producto-modal-heading{
+    padding:18px 17px 14px!important;
+    flex-direction:row!important;
+    align-items:flex-start!important;
+  }
+  :host .productos-page .producto-form-dialog .producto-modal-heading h3{
+    font-size:18px!important;
+  }
+  :host .productos-page .producto-form-dialog .producto-modal-fields{
+    grid-template-columns:1fr!important;
+    gap:11px!important;
+    padding:15px 17px!important;
+  }
+  :host .productos-page .producto-form-dialog .image-uploader{
+    grid-template-columns:100px minmax(0,1fr)!important;
+    gap:10px!important;
+  }
+  :host .productos-page .producto-form-dialog .image-preview{
+    width:100px!important;
+    height:100px!important;
+  }
+  :host .productos-page .producto-form-dialog .acciones-form{
+    display:grid!important;
+    grid-template-columns:1fr 1fr!important;
+    gap:9px!important;
+    padding:13px 17px 16px!important;
+  }
+}
+@media(max-width:365px){
+  :host .productos-page .producto-form-dialog .acciones-form{
+    grid-template-columns:1fr!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  :host .productos-page .producto-form-overlay .producto-form-dialog{
+    animation:none!important;
+  }
+}
+
+
+/* MALLQUI GYM · PRECIO COMPRA/VENTA SIN SUPERPOSICIÓN · 2026-12-15 */
+/* Prefijo S/ dentro del campo, separado físicamente del importe:
+   no hay elementos absolutos que puedan tapar los números. */
+:host .productos-page .producto-form-dialog .producto-modal-fields .money-field{
+  position:relative!important;
+  display:flex!important;
+  align-items:stretch!important;
+  width:100%!important;
+  height:42px!important;
+  min-height:42px!important;
+  padding:0!important;
+  margin:0!important;
+  overflow:hidden!important;
+  box-sizing:border-box!important;
+  border:1px solid #dedfe4!important;
+  border-radius:7px!important;
+  background:#f6f6f8!important;
+  box-shadow:none!important;
+}
+:host .productos-page .producto-form-dialog .producto-modal-fields .money-field>span{
+  position:static!important;
+  top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;
+  z-index:auto!important;
+  display:flex!important;
+  flex:0 0 43px!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-width:43px!important;
+  height:auto!important;
+  margin:0!important;
+  padding:0!important;
+  box-sizing:border-box!important;
+  border:0!important;
+  border-right:1px solid #dfe3e8!important;
+  color:#5b6370!important;
+  background:#eef0f3!important;
+  font:700 12px/1 Inter,'Segoe UI',Arial,sans-serif!important;
+  white-space:nowrap!important;
+  pointer-events:none!important;
+}
+:host .productos-page .producto-form-dialog .producto-form .producto-modal-fields .money-field input[type="number"]{
+  display:block!important;
+  position:static!important;
+  flex:1 1 auto!important;
+  min-width:0!important;
+  width:100%!important;
+  max-width:100%!important;
+  height:40px!important;
+  min-height:40px!important;
+  margin:0!important;
+  padding:0 12px!important;
+  box-sizing:border-box!important;
+  border:0!important;
+  border-radius:0!important;
+  outline:0!important;
+  background:transparent!important;
+  color:#20252e!important;
+  box-shadow:none!important;
+  text-align:left!important;
+  font:600 13px/40px Inter,'Segoe UI',Arial,sans-serif!important;
+  letter-spacing:normal!important;
+}
+:host .productos-page .producto-form-dialog .producto-modal-fields .money-field:focus-within{
+  border-color:#8390a1!important;
+  outline:2px solid #b1b8c3!important;
+  outline-offset:1px!important;
+  background:#fff!important;
+}
+:host .productos-page .producto-form-dialog .producto-form .producto-modal-fields .money-field input[type="number"]:focus{
+  outline:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+}
+
+
+/* Vista previa del producto usando la fotografía original del catálogo · 2026-12-15 */
+:host .productos-page .producto-form-dialog .image-uploader{
+  grid-template-columns:155px minmax(0,1fr)!important;
+  min-height:144px!important;
+  align-items:center!important;
+}
+:host .productos-page .producto-form-dialog .image-preview{
+  width:155px!important;
+  height:136px!important;
+  min-height:136px!important;
+  overflow:hidden!important;
+  background:#f8f9fb!important;
+  border:1px solid #dbe1e8!important;
+}
+:host .productos-page .producto-form-dialog .image-preview img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-height:none!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  background:transparent!important;
+  filter:none!important;
+}
+@media(max-width:640px){
+  :host .productos-page .producto-form-dialog .image-uploader{
+    grid-template-columns:116px minmax(0,1fr)!important;
+    gap:10px!important;
+  }
+  :host .productos-page .producto-form-dialog .image-preview{
+    width:116px!important;
+    height:124px!important;
+    min-height:124px!important;
+  }
+}
+@media(max-width:380px){
+  :host .productos-page .producto-form-dialog .image-uploader{
+    grid-template-columns:1fr!important;
+  }
+  :host .productos-page .producto-form-dialog .image-preview{
+    width:100%!important;
+    height:158px!important;
+    min-height:158px!important;
+  }
+}

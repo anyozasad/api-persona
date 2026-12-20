@@ -1,0 +1,221 @@
+/* Mallqui Gym · entrada progresiva del panel Administrador.
+   Solo presentación: no altera menús, tablas, gráficos interactivos ni guardados. */
+@keyframes mgAdminEntrada {
+  from { opacity:0; translate:0 16px; }
+  to   { opacity:1; translate:0 0; }
+}
+@keyframes mgAdminCabecera {
+  from { opacity:0; translate:0 -10px; }
+  to   { opacity:1; translate:0 0; }
+}
+#mallqui-gymdash-reference .mg-current-topbar .mg-top-greeting {
+  animation:mgAdminCabecera .46s cubic-bezier(.2,.7,.25,1) both;
+}
+/* Las vistas con *ngIf se vuelven a crear al entrar en cada módulo. */
+#mallqui-gymdash-reference .mg-current-workspace > section:not(
+  .gu-modal,.gd-membership-modal,.gd-config-loading,[role="dialog"],[role="alertdialog"]
+),
+#mallqui-gymdash-reference .mg-current-workspace > ng-container > section {
+  animation:mgAdminEntrada .42s cubic-bezier(.2,.7,.2,1) both;
+}
+#mallqui-gymdash-reference .mg-dashboard.mg-efsrt-dashboard {
+  animation:mgAdminEntrada .45s cubic-bezier(.2,.7,.25,1) both;
+}
+#mallqui-gymdash-reference .mg-dashboard .mg-efsrt-kpis > article {
+  animation:mgAdminEntrada .48s cubic-bezier(.2,.75,.25,1) both;
+}
+#mallqui-gymdash-reference .mg-dashboard .mg-efsrt-kpis > article:nth-child(1) { animation-delay:.06s; }
+#mallqui-gymdash-reference .mg-dashboard .mg-efsrt-kpis > article:nth-child(2) { animation-delay:.13s; }
+#mallqui-gymdash-reference .mg-dashboard .mg-efsrt-kpis > article:nth-child(3) { animation-delay:.20s; }
+#mallqui-gymdash-reference .mg-dashboard .mg-efsrt-kpis > article:nth-child(4) { animation-delay:.27s; }
+#mallqui-gymdash-reference .mg-dashboard .gd-live-feed > article {
+  animation:mgAdminEntrada .48s cubic-bezier(.2,.75,.25,1) both;
+  animation-delay:.25s;
+}
+#mallqui-gymdash-reference .mg-dashboard .gd-live-feed > article:nth-child(2) { animation-delay:.36s; }
+/* Las tablas y sus filas NO se desplazan ni parpadean al refrescar los datos. */
+@media (prefers-reduced-motion:reduce) {
+  #mallqui-gymdash-reference .mg-current-topbar .mg-top-greeting,
+  #mallqui-gymdash-reference .mg-current-workspace > section,
+  #mallqui-gymdash-reference .mg-dashboard.mg-efsrt-dashboard,
+  #mallqui-gymdash-reference .mg-dashboard .mg-efsrt-kpis > article,
+  #mallqui-gymdash-reference .mg-dashboard .gd-live-feed > article {
+    animation:none!important;opacity:1!important;translate:none!important;
+  }
+}
+/* Entrada al Dashboard: panel y barra aparecen suaves y sin alterar medidas. */
+@keyframes mgAdminVistaInicio2026 {
+  from { opacity:0; }
+  to   { opacity:1; }
+}
+@keyframes mgAdminMenuInicio2026 {
+  from { opacity:0; translate:-12px 0; }
+  to   { opacity:1; translate:0 0; }
+}
+#mallqui-gymdash-reference.admin-shell {
+  animation:mgAdminVistaInicio2026 .42s ease-out both;
+}
+#mallqui-gymdash-reference > .mg-current-sidebar {
+  animation:mgAdminMenuInicio2026 .52s cubic-bezier(.2,.75,.25,1) both;
+}
+#mallqui-gymdash-reference > .mg-current-topbar {
+  animation:mgAdminCabecera .48s .04s cubic-bezier(.2,.75,.25,1) both;
+}
+/* Productos mantiene la entrada suave, pero sin translate/transform:
+   las transformaciones en un ancestro cambian el bloque de posicionamiento
+   de un dialogo position:fixed y provocan un modal cortado dentro del catalogo. */
+@keyframes mgAdminProductosOpacidad2026 {
+  from { opacity:0; }
+  to   { opacity:1; }
+}
+#mallqui-gymdash-reference .mg-current-workspace > .embedded-productos {
+  animation:mgAdminProductosOpacidad2026 .42s ease-out both;
+  translate:none!important;
+  transform:none!important;
+}
+#mallqui-gymdash-reference .mg-current-workspace > .embedded-productos:has(.producto-form-overlay) {
+  animation:none!important;
+  opacity:1!important;
+}
+@media (prefers-reduced-motion:reduce) {
+  #mallqui-gymdash-reference.admin-shell,
+  #mallqui-gymdash-reference > .mg-current-sidebar,
+  #mallqui-gymdash-reference > .mg-current-topbar,
+  #mallqui-gymdash-reference .mg-current-workspace > .embedded-productos {
+    animation:none!important;
+    opacity:1!important;
+    translate:none!important;
+  }
+}
+
+/* Membresías: los modales tienen position:fixed y deben usar la ventana real.
+   La animación con translate en la sección creaba un bloque contenedor,
+   cortando el encabezado de Registrar membresía y limitando su scroll. */
+#mallqui-gymdash-reference .mg-current-workspace > section.gd-memberships-page {
+  animation:mgAdminProductosOpacidad2026 .42s ease-out both!important;
+  translate:none!important;
+  transform:none!important;
+}
+#mallqui-gymdash-reference .mg-current-workspace > section.gd-memberships-page:has(.gd-membership-modal-backdrop) {
+  animation:none!important;
+  opacity:1!important;
+  translate:none!important;
+  transform:none!important;
+}
+
+/* Modales de rutinas y ejercicios: escapar del bloque de posicionamiento animado.
+   El translate del contenedor atrapaba position:fixed y dejaba el formulario
+   de Rutinas demasiado abajo y el de Ejercicios dentro de la tabla. */
+#mallqui-gymdash-reference .mg-current-workspace > section.gf-routines:has(.gf-modal-overlay),
+#mallqui-gymdash-reference .mg-current-workspace > section.gd-exercises-page:has(.gex-modal-overlay) {
+  animation:none!important;
+  opacity:1!important;
+  translate:none!important;
+  transform:none!important;
+  filter:none!important;
+}
+
+
+/* ANIMACION_CONFIRMACION_CERRAR_SESION_TRES_PANELES_20261215 */
+@keyframes mgCerrarSesionBackdrop2026 {
+  from { opacity:0; }
+  to { opacity:1; }
+}
+@keyframes mgCerrarSesionVentana2026 {
+  from { opacity:0; transform:translate3d(0,16px,0) scale(.967); }
+  to { opacity:1; transform:translate3d(0,0,0) scale(1); }
+}
+@keyframes mgCerrarSesionPuerta2026 {
+  from { opacity:0; transform:translate3d(0,9px,0) scale(.81); }
+  72% { opacity:1; transform:translate3d(0,-2px,0) scale(1.025); }
+  to { opacity:1; transform:translate3d(0,0,0) scale(1); }
+}
+@keyframes mgCerrarSesionTexto2026 {
+  from { opacity:0; transform:translate3d(0,8px,0); }
+  to { opacity:1; transform:translate3d(0,0,0); }
+}
+
+/* Solo la confirmación de cierre de sesión del Dashboard. */
+#mallqui-gymdash-reference#mallqui-gymdash-reference#mallqui-gymdash-reference
+ .mallqui-logout-overlay {
+  animation:mgCerrarSesionBackdrop2026 .25s ease-out both!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference#mallqui-gymdash-reference
+ .mallqui-logout-dialog {
+  animation:mgCerrarSesionVentana2026 .38s cubic-bezier(.2,.76,.24,1) both!important;
+  transform-origin:50% 52%!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference#mallqui-gymdash-reference
+ .mallqui-logout-dialog .mallqui-logout-icon {
+  animation:mgCerrarSesionPuerta2026 .48s .08s cubic-bezier(.2,.76,.24,1) both!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference#mallqui-gymdash-reference
+ .mallqui-logout-dialog :is(h2#mallqui-logout-titulo,p#mallqui-logout-descripcion) {
+  animation:mgCerrarSesionTexto2026 .35s .10s ease-out both!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference#mallqui-gymdash-reference
+ .mallqui-logout-dialog .mallqui-logout-buttons {
+  animation:mgCerrarSesionTexto2026 .35s .16s ease-out both!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference#mallqui-gymdash-reference
+ .mallqui-logout-dialog .mallqui-logout-buttons button:not(:disabled) {
+  transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease!important;
+}
+@media(prefers-reduced-motion:reduce) {
+  #mallqui-gymdash-reference#mallqui-gymdash-reference#mallqui-gymdash-reference
+  :is(.mallqui-logout-overlay,.mallqui-logout-dialog),
+  #mallqui-gymdash-reference#mallqui-gymdash-reference#mallqui-gymdash-reference
+  .mallqui-logout-dialog :is(.mallqui-logout-icon,h2#mallqui-logout-titulo,p#mallqui-logout-descripcion,.mallqui-logout-buttons) {
+    animation:none!important;opacity:1!important;transform:none!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference#mallqui-gymdash-reference
+  .mallqui-logout-dialog .mallqui-logout-buttons button {
+    transition:none!important;
+  }
+}
+
+/* ANIMACIONES_BOTONES_ACCION_TRES_PANTALLAS_20261215 */
+@keyframes mgBotonAccionAparece2026{
+  from{opacity:.6;transform:translate3d(0,9px,0)}
+  to{opacity:1;transform:translate3d(0,0,0)}
+}
+
+/* Dashboard: botones de acciones dentro de los módulos; no menú lateral. */
+#mallqui-gymdash-reference#mallqui-gymdash-reference
+ .mg-current-workspace button:not(:disabled):not(.mg-feedback-close){
+  transition:translate .23s cubic-bezier(.2,.75,.28,1),scale .16s ease,
+    box-shadow .23s ease,background-color .2s ease,border-color .2s ease,
+    color .2s ease!important;
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference
+ .mg-current-workspace
+ :is(.admin-primary,.gd-fitness-new,.gu-create,.gd-users-new,
+     .gd-products-new,.gd-create-product,.gd-new-routine,.gd-primary-btn,
+     .gd-action-primary,.mg-action-primary,.mg-task-return) {
+  animation:mgBotonAccionAparece2026 .4s cubic-bezier(.2,.75,.28,1) both!important;
+}
+@media(hover:hover) and (pointer:fine){
+  #mallqui-gymdash-reference#mallqui-gymdash-reference
+  .mg-current-workspace button:not(:disabled):not(.mg-feedback-close):not(.gd-activity-line):not(.gd-upcoming-item):hover{
+    translate:0 -2px!important;
+  }
+  #mallqui-gymdash-reference#mallqui-gymdash-reference
+  .mg-current-workspace :is(.admin-primary,.gd-fitness-new,.gu-create,
+    .gd-users-new,.gd-products-new,.gd-create-product,.gd-new-routine,
+    .gd-primary-btn,.gd-action-primary,.mg-action-primary):not(:disabled):hover{
+    box-shadow:0 9px 20px rgba(17,27,43,.16)!important;
+    filter:brightness(1.05)!important;
+  }
+}
+#mallqui-gymdash-reference#mallqui-gymdash-reference
+ .mg-current-workspace button:not(:disabled):not(.mg-feedback-close):active{
+  translate:0 0!important;scale:.977!important;filter:brightness(.97)!important;
+  transition-duration:.095s!important;
+}
+@media(prefers-reduced-motion:reduce){
+  #mallqui-gymdash-reference#mallqui-gymdash-reference
+  .mg-current-workspace button {
+    animation:none!important;transition:none!important;
+    translate:none!important;scale:none!important;filter:none!important;
+  }
+}
