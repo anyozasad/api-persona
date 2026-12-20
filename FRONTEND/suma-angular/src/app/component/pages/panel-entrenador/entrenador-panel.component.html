@@ -1,27 +1,48 @@
 <div id="mallqui-gymdash-coach" class="trainer-page"
+  [class.menu-contraido]="menuContraido"
+  [class.gd-trainer-routine-mode]="seccion==='rutinas'"
+  [class.gd-trainer-students-view]="seccion==='clientes'"
+  [class.gd-coach-schedule-mode]="seccion==='clases'"
   [class.gd-trainer-primary]="['resumen','clientes','ejercicios','rutinas','estadisticas','notificaciones','configuracion'].includes(seccion)">
-  <aside class="trainer-sidebar" aria-label="Navegación del entrenador">
+  <button *ngIf="!menuContraido" type="button" class="trainer-mobile-backdrop"
+    aria-label="Cerrar menú y volver al contenido" (click)="alternarMenu()"></button>
+  <aside class="trainer-sidebar" id="mallqui-entrenador-menu" aria-label="Navegación del entrenador">
+    <div class="trainer-sidebar-head">
     <button type="button" class="brand" aria-label="Ir al inicio de mi panel de entrenador" title="Inicio del entrenador" (click)="cambiar('resumen')">
       <img src="assets/mallqui-logo.svg" alt="Mallqui Gym">
-      <span><b>GymDash</b><small>Mallqui Gym · Entrenador</small></span>
+      <span><b>Mallqui Gym</b><small>Mallqui Gym · Entrenador</small></span>
     </button>
+    <button type="button" class="trainer-menu-toggle" (click)="alternarMenu()"
+      [attr.aria-expanded]="!menuContraido"
+      [attr.aria-label]="menuContraido ? 'Expandir menú' : 'Contraer menú'"
+      [attr.title]="menuContraido ? 'Expandir menú' : 'Contraer menú'">{{menuContraido ? '☰' : '×'}}</button>
+    </div>
 
-    <span class="trainer-nav-label">NAVEGACIÓN PRINCIPAL</span>
-    <nav class="trainer-menu gd-trainer-figma-nav" aria-label="Menú principal GymDash del entrenador">
+    <span class="trainer-nav-label">PANEL ENTRENADOR</span>
+    <nav class="trainer-menu gd-trainer-figma-nav" aria-label="Menú principal de Mallqui Gym para el entrenador">
       <button type="button" *ngFor="let item of gdMenuEntrenador"
               [class.active]="seccion===item.destino" [attr.aria-current]="seccion===item.destino?'page':null"
-              [attr.title]="item.ayuda" (click)="cambiar(item.destino)">
+              [attr.title]="item.ayuda" (click)="gdAbrirSeccionMenu(item.destino)">
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
           stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <path [attr.d]="item.icono"/>
         </svg>
-        {{item.nombre}}
-        <span *ngIf="item.destino==='notificaciones' && solicitudesRutinaPendientes" class="trainer-nav-count">{{solicitudesRutinaPendientes}}</span>
+        <span class="trainer-menu-text">{{item.nombre}}</span>
       </button>
     </nav>
 
-    <div class="trainer-sidebar-bottom">
-      <div class="trainer-sidebar-identity"><span class="trainer-identity-avatar" aria-hidden="true">MG</span><span><b>{{nombreEntrenador}}</b><small>Cuenta de entrenador</small></span></div>
+    <div class="trainer-sidebar-bottom trainer-ordered-logout">
+      <button type="button" class="trainer-logout-nav"
+        (click)="cerrarSesion()"
+        [disabled]="cerrandoSesion || cargando || guardandoRutina || guardandoEjercicio || !!actualizandoReservaId"
+        aria-label="Cerrar sesión" title="Cerrar sesión">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
+          stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"/>
+          <path d="m14 16 4-4-4-4M8 12h10"/>
+        </svg>
+        <span>Cerrar sesión</span>
+      </button>
     </div>
   </aside>
 
@@ -29,39 +50,37 @@
     <header class="trainer-topbar">
       <div>
         <span class="trainer-eyebrow">MALLQUI GYM <span aria-hidden="true">/</span> ENTRENADOR</span>
-        <h1>{{tituloVistaGymdashEntrenador}}</h1>
-        <p>{{nombreEntrenador}} <span aria-hidden="true">·</span> Tú preparas rutinas, explicas ejercicios y registras quién asistió a tus clases.</p>
+        <h1 *ngIf="seccion!=='clases'">{{tituloVistaGymdashEntrenador}}</h1>
+        <p *ngIf="seccion!=='clases'">{{nombreEntrenador}} <span aria-hidden="true">·</span> Tú preparas rutinas, explicas ejercicios y registras quién asistió a tus clases.</p>
       </div>
       <div class="trainer-toolbar">
-        <span *ngIf="ultimaActualizacion && !erroresModulos.length" class="trainer-last-sync" role="status"><span class="trainer-sync-dot" aria-hidden="true"></span> Datos actualizados {{ultimaActualizacion}}</span>
-        <button type="button" class="trainer-refresh" (click)="cargar()" [disabled]="cargando || guardandoRutina || guardandoEjercicio || !!actualizandoReservaId" aria-label="Actualizar información del entrenador desde MySQL">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-5L4 8"/><path d="M4 3v5h5M4 13a8 8 0 0 0 14 5l2-2"/><path d="M20 21v-5h-5"/></svg>
-          {{cargando ? 'Actualizando...' : 'Actualizar datos'}}
-        </button>
-        <button type="button" class="trainer-top-exit"
-          (click)="cerrarSesion()"
-          [disabled]="cerrandoSesion || cargando || guardandoRutina || guardandoEjercicio || !!actualizandoReservaId"
-          aria-label="Cerrar sesión" title="Cerrar sesión">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-            <path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"/>
-            <path d="M14 16l4-4-4-4M8 12h10"/>
+        <button type="button" class="trainer-mobile-menu-open" (click)="alternarMenu()"
+          [attr.aria-expanded]="!menuContraido" aria-controls="mallqui-entrenador-menu"
+          [attr.aria-label]="menuContraido ? 'Abrir menú del entrenador' : 'Cerrar menú del entrenador'">☰</button>
+        <button type="button" class="trainer-top-notifications" (click)="cambiar('notificaciones')"
+          [attr.aria-label]="'Ver notificaciones. ' + gdSolicitudesPendientesEntrenador.length + ' solicitudes pendientes'"
+          [attr.aria-current]="seccion==='notificaciones' ? 'page' : null"
+          title="Notificaciones">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+            <path d="M10 21h4"/>
           </svg>
+          <span *ngIf="gdSolicitudesPendientesEntrenador.length > 0" class="trainer-notification-dot" aria-hidden="true"></span>
         </button>
         <button type="button" class="trainer-gd-account" aria-label="Opciones de mi cuenta" [attr.aria-expanded]="gdMenuCuentaAbierto" (click)="gdMenuCuentaAbierto=!gdMenuCuentaAbierto">
-          <span class="trainer-gd-avatar" aria-hidden="true">{{nombreEntrenador.slice(0,1).toUpperCase()}}</span>
+          <span class="trainer-gd-avatar" aria-hidden="true">{{gdInicialesEntrenador}}</span>
           <strong>{{nombreEntrenador}}</strong>
           <span aria-hidden="true">⌄</span>
         </button>
         <div *ngIf="gdMenuCuentaAbierto" class="gd-coach-account-menu" role="region" aria-label="Mi cuenta">
           <button type="button" (click)="gdMenuCuentaAbierto=false;cargar()">Actualizar datos</button>
-          <button type="button" (click)="gdMenuCuentaAbierto=false;cambiar('clases')">Horarios de clases</button>
-          <button type="button" (click)="gdMenuCuentaAbierto=false;cambiar('reservas')">Asistencia a clases</button>
           <button type="button" (click)="gdMenuCuentaAbierto=false;cerrarSesion()">Cerrar sesión</button>
         </div>
       </div>
     </header>
 
-    <section class="trainer-one-task-guide" *ngIf="seccion!=='resumen'" aria-label="Orientación de esta tarea">
+    <section class="trainer-one-task-guide" *ngIf="seccion!=='resumen' && seccion!=='clases'" aria-label="Orientación de esta tarea">
       <div>
         <nav class="trainer-task-location" aria-label="Ubicación actual">Mi panel <span aria-hidden="true">›</span> <strong>{{tituloAyudaEntrenador}}</strong></nav>
         <b>{{tituloAyudaEntrenador}} · ¿Qué hago aquí?</b>
@@ -93,57 +112,7 @@
 
     <ng-container *ngIf="cargadoUnaVez && !hayErrorCritico">
       <section *ngIf="seccion==='resumen'" class="trainer-overview" aria-label="Centro de trabajo del entrenador">
-        <section class="trainer-welcome" aria-label="Acción principal del día">
-          <div class="trainer-welcome-copy">
-            <div class="trainer-hero-kicker">
-              <span class="trainer-live-dot" aria-hidden="true"></span>
-              PANEL DE OPERACIONES
-              <span class="trainer-hero-date">{{fechaDeHoy}}</span>
-            </div>
-            <h2>Tu trabajo, en movimiento.</h2>
-            <p>Encuentra al socio, prepara su rutina y confirma la asistencia a clases. Tú diriges el entrenamiento; cada socio consulta su plan desde su cuenta.</p>
-            <div class="trainer-hero-actions">
-              <button type="button" class="trainer-hero-primary" (click)="abrirTrabajoDeRutinas()">
-                <svg class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span>{{borradoresDeRutina ? 'Continuar rutinas de socios' : 'Preparar rutina para un socio'}}</span><svg class="trainer-btn-icon trainer-btn-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-              </button>
-              <button *ngIf="proximasClases.length" type="button" class="trainer-hero-secondary" (click)="cambiar('reservas')">
-                <svg class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg> Controlar asistencia
-              </button>
-            </div>
-          </div>
-          <div class="trainer-welcome-today" aria-label="Prioridad actual">
-            <span class="trainer-today-label">{{solicitudesRutinaPendientes ? 'SOLICITUDES POR ATENDER' : (borradoresDeRutina ? 'PLANES EN BORRADOR' : 'SOCIOS ASIGNADOS')}}</span>
-            <strong>{{solicitudesRutinaPendientes || borradoresDeRutina || clientes.length}}</strong>
-            <p>{{solicitudesRutinaPendientes ? 'Socios que esperan una rutina.' : (borradoresDeRutina ? 'Planes que puedes terminar y publicar.' : 'Personas disponibles para tu seguimiento.')}}</p>
-            <button type="button" (click)="solicitudesRutinaPendientes ? cambiar('clientes') : (borradoresDeRutina ? abrirTrabajoDeRutinas() : cambiar('clientes'))">
-              {{solicitudesRutinaPendientes ? 'Atender solicitudes' : (borradoresDeRutina ? 'Revisar borradores' : 'Ver mis socios')}}
-              <span aria-hidden="true">↗</span>
-            </button>
-          </div>
-        </section>
 
-        <section class="trainer-friendly-shortcuts" aria-label="Acciones principales">
-          <div class="trainer-friendly-shortcuts-intro">
-            <h2>Tu centro de operaciones</h2><span class="trainer-quicktools-label">TRES ACCIONES, SIN PERDERTE</span>
-          </div>
-          <div class="trainer-friendly-shortcuts-grid">
-            <button type="button" class="trainer-visual-tile trainer-visual-members" (click)="cambiar('clientes')" aria-label="Abrir Socios y atender solicitudes">
-              <span class="trainer-shortcut-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M18 10a3 3 0 0 1 0 6M18 16a4 4 0 0 1 3 4"/></svg></span>
-              <span><span class="trainer-tile-index">01 / ATENCIÓN</span><strong>Ver mis socios</strong><small>Buscar socios y atender solicitudes</small></span>
-              <b aria-hidden="true">→</b>
-            </button>
-            <button type="button" class="trainer-visual-tile trainer-visual-routines" (click)="abrirTrabajoDeRutinas()" [disabled]="gestionRutinasBloqueada" aria-label="Abrir Rutinas para preparar o continuar las rutinas de socios">
-              <span class="trainer-shortcut-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span>
-              <span><span class="trainer-tile-index">02 / ENTRENAMIENTO</span><strong>Preparar una rutina</strong><small>Crear ejercicios o continuar borradores</small></span>
-              <b aria-hidden="true">→</b>
-            </button>
-            <button type="button" class="trainer-visual-tile trainer-visual-attendance" (click)="cambiar('reservas')" aria-label="Abrir Asistencia para registrar la asistencia a clases">
-              <span class="trainer-shortcut-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 12 3 3 5-5M8 7h6"/></svg></span>
-              <span><span class="trainer-tile-index">03 / SEGUIMIENTO</span><strong>Controlar asistencia</strong><small>Revisar reservas y marcar asistencia</small></span>
-              <b aria-hidden="true">→</b>
-            </button>
-          </div>
-        </section>
 
         <div class="trainer-kpis" aria-label="Indicadores del entrenador">
           <article>
@@ -193,7 +162,7 @@
             <ng-template #trainerGdSinActividad>
               <p class="trainer-gd-empty">Todavía no hay rutinas registradas. Utiliza «Preparar rutina» para comenzar.</p>
             </ng-template>
-            <footer><button type="button" (click)="abrirTrabajoDeRutinas()" [disabled]="gestionRutinasBloqueada">Preparar rutina →</button></footer>
+            <footer><button type="button" (click)="abrirTrabajoDeRutinas()" [disabled]="gestionRutinasBloqueada">Revisar rutinas →</button></footer>
           </article>
           <article class="trainer-gd-card trainer-gd-upcoming">
             <header><div><h2>Próximos Eventos</h2><p>Clases asignadas en tu agenda.</p></div>
@@ -216,237 +185,89 @@
           </article>
         </section>
 
-        <div class="trainer-workspace-head">
-          <div><span>SEGUIMIENTO DEL ENTRENAMIENTO</span><h2>Planes de tus socios</h2></div>
-          <p>Rutinas y ejercicios que ya están registrados.</p>
-        </div>
 
-        <div class="trainer-operations-grid">
-          <section class="trainer-card trainer-plans-panel">
-            <header class="trainer-section-head">
-              <div><span>MI TRABAJO</span><h2>Rutinas registradas</h2><p>Accede a tus planes sin volver a buscar al socio.</p></div>
-              <button type="button" class="trainer-link-button" (click)="cambiar('rutinas')">Ver rutinas de socios <span aria-hidden="true">→</span></button>
-            </header>
-            <div class="trainer-plan-list" *ngIf="rutinasSeguimiento.length">
-              <article class="trainer-plan-item" *ngFor="let r of rutinasSeguimiento">
-                <span class="trainer-plan-avatar" aria-hidden="true">{{nombreSocioDeRutina(r).slice(0,1).toUpperCase()}}</span>
-                <div class="trainer-plan-content">
-                  <div class="trainer-plan-meta">
-                    <span>{{nombreSocioDeRutina(r)}}</span>
-                    <span class="trainer-plan-state" [class.active]="r.estado==='Activo'" [class.finished]="r.estado==='Finalizado'">
-                      {{r.estado==='Activo' ? 'Activa' : (r.estado==='Finalizado' ? 'Finalizada' : 'Borrador')}}
-                    </span>
-                  </div>
-                  <h3>{{r.nombre_rutina}}</h3>
-                  <p>{{r.objetivo || 'Objetivo por definir'}} <span aria-hidden="true">·</span> {{r.detalles?.length || 0}} ejercicios</p>
-                </div>
-                <button type="button" class="trainer-plan-action"
-                  [disabled]="r.estado==='Inactivo' && gestionRutinasBloqueada"
-                  (click)="verRutinaDesdeInicio(r)"
-                  [attr.aria-label]="(r.estado==='Inactivo' ? 'Continuar ' : 'Ver ') + r.nombre_rutina">
-                  {{r.estado==='Inactivo' ? 'Continuar' : 'Ver'}} <span aria-hidden="true">→</span>
-                </button>
-              </article>
-            </div>
-            <div *ngIf="!rutinasSeguimiento.length && !erroresModulos.includes('rutinas')" class="trainer-plans-empty">
-              <span aria-hidden="true">▤</span>
-              <div><b>Aún no tienes planes registrados</b><p>Empieza creando una rutina para uno de tus socios.</p></div>
-              <button type="button" (click)="nuevaRutinaDesdeBoton()"><svg class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg> Preparar rutina <svg class="trainer-btn-icon trainer-btn-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
-            </div>
-            <p class="trainer-empty" *ngIf="erroresModulos.includes('rutinas')">No se pudieron consultar las rutinas. Actualiza los datos.</p>
-          </section>
-
-          <section class="trainer-card trainer-plans-breakdown" aria-label="Distribución de rutinas por estado">
-            <header class="trainer-section-head">
-              <div><span>CONTROL DE PLANES</span><h2>Estado de las rutinas</h2><p>Distribución real de tus planes.</p></div>
-            </header>
-            <ng-container *ngIf="!erroresModulos.includes('rutinas'); else trainerChartError">
-              <div class="trainer-analytics-head">
-                <span class="trainer-analytics-live"><span aria-hidden="true"></span> DATOS DEL GIMNASIO</span>
-                <small>Selecciona un estado para ver sus planes</small>
-              </div>
-              <div class="trainer-chart-shell">
-                <div class="trainer-chart-ring" [style.background]="gradienteRutinas" tabindex="0"
-                  role="img" [attr.aria-label]="'Rutinas registradas: '+rutinas.length+'. '+rutinasActivas+' activas, '+borradoresDeRutina+' borradores, '+rutinasFinalizadas+' finalizadas'">
-                  <div class="trainer-chart-center">
-                    <small>TOTAL DE PLANES</small>
-                    <strong>{{rutinas.length}}</strong>
-                    <span>{{rutinas.length===1 ? 'rutina registrada' : 'rutinas registradas'}}</span>
-                  </div>
-                  <div class="trainer-chart-tooltip" aria-hidden="true">
-                    <b>Distribución actual</b>
-                    <span>Activas: <strong>{{rutinasActivas}}</strong></span>
-                    <span>En borrador: <strong>{{borradoresDeRutina}}</strong></span>
-                    <span>Finalizadas: <strong>{{rutinasFinalizadas}}</strong></span>
-                  </div>
-                </div>
-                <div class="trainer-chart-legend" aria-label="Filtrar rutinas desde el gráfico">
-                  <button type="button" class="trainer-chart-filter" (click)="filtrarRutinasDesdeResumen('Activo')"
-                    [disabled]="!rutinasActivas" [title]="'Ver '+rutinasActivas+' rutinas activas'">
-                    <span class="trainer-chart-dot active" aria-hidden="true"></span><span class="trainer-chart-label">Activas <small>{{porcentajeEstadoRutina('Activo')}}% del total</small></span><strong>{{rutinasActivas}}</strong>
-                  </button>
-                  <button type="button" class="trainer-chart-filter" (click)="filtrarRutinasDesdeResumen('Inactivo')"
-                    [disabled]="!borradoresDeRutina" [title]="'Ver '+borradoresDeRutina+' borradores'">
-                    <span class="trainer-chart-dot draft" aria-hidden="true"></span><span class="trainer-chart-label">En borrador <small>{{porcentajeEstadoRutina('Inactivo')}}% del total</small></span><strong>{{borradoresDeRutina}}</strong>
-                  </button>
-                  <button type="button" class="trainer-chart-filter" (click)="filtrarRutinasDesdeResumen('Finalizado')"
-                    [disabled]="!rutinasFinalizadas" [title]="'Ver '+rutinasFinalizadas+' rutinas finalizadas'">
-                    <span class="trainer-chart-dot finished" aria-hidden="true"></span><span class="trainer-chart-label">Finalizadas <small>{{porcentajeEstadoRutina('Finalizado')}}% del total</small></span><strong>{{rutinasFinalizadas}}</strong>
-                  </button>
-                </div>
-              </div>
-              <p class="trainer-chart-caption" *ngIf="rutinas.length">La distribución se actualiza al consultar los datos. Haz clic en una categoría para abrir su historial.</p>
-              <div class="trainer-breakdown-foot">
-                <span aria-hidden="true">ⓘ</span>
-                {{borradoresDeRutina ? 'Los borradores se publican después de registrar ejercicios y activar la rutina.' : 'Las rutinas finalizadas siguen disponibles en el historial.'}}
-              </div>
-            </ng-container>
-            <ng-template #trainerChartError>
-              <div class="trainer-analytics-unavailable" role="status">
-                <strong>No se pudo consultar la distribución de rutinas.</strong>
-                <p>Los indicadores se muestran cuando vuelva la conexión con los datos del gimnasio.</p>
-                <button type="button" class="trainer-secondary" (click)="cargar()" [disabled]="cargando">Actualizar información</button>
-              </div>
-            </ng-template>
-          </section>
-        </div>
-
-        <div class="trainer-workspace-head trainer-next-heading">
-          <div><span>PROGRAMACIÓN Y ATENCIÓN</span><h2>Agenda y solicitudes</h2></div>
-          <p>Sin tareas ficticias ni registros de ejemplo.</p>
-        </div>
-
-        <section class="trainer-day-clear" *ngIf="mostrarEstadoTranquilo" aria-label="Estado de tu agenda">
-          <div class="trainer-clear-symbol" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg>
-          </div>
-          <div class="trainer-clear-copy">
-            <span class="trainer-clear-kicker">AGENDA ACTUAL</span>
-            <h3>Todo listo para tus próximas sesiones</h3>
-            <p>Por ahora no tienes clases próximas ni solicitudes de rutina pendientes. Los nuevos registros aparecerán al actualizar los datos.</p>
-          </div>
-          <div class="trainer-clear-summary" aria-label="No hay tareas pendientes"><div><strong>0</strong><span>Clases próximas</span></div><div><strong>0</strong><span>Solicitudes pendientes</span></div></div>
-        </section>
-
-        <div class="trainer-home-grid" *ngIf="!mostrarEstadoTranquilo"
-             [class.single]="!proximasClases.length || !sociosConSolicitud.length">
-          <section class="trainer-card trainer-agenda-panel" *ngIf="proximasClases.length || erroresModulos.includes('clases')">
-            <header class="trainer-section-head">
-              <div><span>AGENDA DE TRABAJO</span><h2>Próximas clases</h2><p>Horarios configurados por el administrador.</p></div>
-              <button type="button" class="trainer-link-button" (click)="cambiar('clases')">Ver todas <span aria-hidden="true">→</span></button>
-            </header>
-            <div class="trainer-list">
-              <article *ngFor="let c of proximasClases; trackBy: trackClase" class="trainer-list-row">
-                <span class="trainer-agenda-date" aria-hidden="true"><b>{{fechaCorta(c.fechaProxima)}}</b><small>{{c.dia_semana}}</small></span>
-                <div><b>{{c.nombre}}</b><small>{{horaCorta(c.hora_inicio)}} – {{horaCorta(c.hora_fin)}} · {{c.reservas_activas || 0}} reservas</small></div>
-                <button type="button" class="trainer-agenda-action" (click)="irAsistenciaClase(c)"
-                  [disabled]="cargando || erroresModulos.includes('clases') || erroresModulos.includes('reservas')"
-                  [attr.aria-label]="'Ver asistencia de '+c.nombre">Asistencia <span aria-hidden="true">→</span></button>
-              </article>
-            </div>
-            <p *ngIf="erroresModulos.includes('clases')" class="trainer-empty">No se pudo consultar la agenda. Usa Actualizar datos para reintentar.</p>
-          </section>
-
-          <section class="trainer-card trainer-priorities-panel" *ngIf="sociosConSolicitud.length || erroresModulos.includes('clientes')">
-            <header class="trainer-section-head">
-              <div><span>POR ATENDER</span><h2>Solicitudes de rutina</h2><p>Socios que necesitan tu atención.</p></div>
-              <span class="trainer-priority-count">{{solicitudesRutinaPendientes}}</span>
-            </header>
-            <div class="trainer-pending-list">
-              <article *ngFor="let c of sociosConSolicitud" class="trainer-pending-person">
-                <span class="trainer-person-avatar" aria-hidden="true">{{nombre(c).slice(0,1).toUpperCase()}}</span>
-                <div><b>{{nombre(c)}}</b><small>{{c.solicitud_rutina?.asunto || 'Solicita una rutina personalizada'}}</small></div>
-                <button type="button" (click)="prepararRutinaSocio(c)" [disabled]="gestionRutinasBloqueada"
-                  [attr.aria-label]="'Atender solicitud de '+nombre(c)">Atender <span aria-hidden="true">→</span></button>
-              </article>
-            </div>
-            <p *ngIf="erroresModulos.includes('clientes')" class="trainer-empty">No se pudieron consultar las solicitudes. Actualiza los datos.</p>
-            <button type="button" class="trainer-view-members" (click)="cambiar('clientes')">Ver todos mis socios <span aria-hidden="true">→</span></button>
-          </section>
-        </div>
       </section>
 
-      <section *ngIf="seccion==='clientes'" class="trainer-card trainer-section trainer-members-page gd-trainer-members">
-        <div class="gd-trainer-members-toolbar" role="search" aria-label="Buscar socios asignados al entrenador">
-          <label class="gd-trainer-members-search">
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
-            <input type="search" [(ngModel)]="filtroClientes" placeholder="Buscar usuarios..." aria-label="Buscar socios por nombre o DNI">
-          </label>
-          <button type="button" class="gd-trainer-members-filter"
-                  [attr.aria-expanded]="mostrarFiltrosSocios" aria-controls="gd-trainer-members-filter-panel"
-                  (click)="mostrarFiltrosSocios=!mostrarFiltrosSocios">
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16l-6.5 7v6l-3 2v-8L4 5Z"/></svg>
-            Filtros <span *ngIf="filtroEstadoSocios==='Pendientes'" class="gd-trainer-filter-count">1</span>
-          </button>
-          <button type="button" class="gd-trainer-members-action"
-                  [disabled]="gestionRutinasBloqueada"
-                  (click)="abrirRutinasEnBlanco()">
-            <span aria-hidden="true">＋</span> Nueva rutina
-          </button>
-        </div>
-        <div id="gd-trainer-members-filter-panel" *ngIf="mostrarFiltrosSocios" class="gd-trainer-filter-panel">
-          <label>Mostrar
-            <select [(ngModel)]="filtroEstadoSocios" aria-label="Filtrar socios asignados">
-              <option value="Todos">Todos mis socios</option>
-              <option value="Pendientes">Con solicitud pendiente</option>
-            </select>
-          </label>
-          <button type="button" (click)="filtroEstadoSocios='Todos';filtroClientes=''">Limpiar filtros</button>
-          <span>Solicitudes: {{solicitudesRutinaPendientes}}</span>
-        </div>
-        <div class="gd-trainer-members-grid" aria-label="Socios disponibles para seguimiento">
-          <article *ngFor="let c of clientesFiltrados" class="gd-trainer-member-card">
-            <header class="gd-trainer-member-head">
-              <span class="gd-trainer-member-avatar" aria-hidden="true">{{inicialesSocio(c)}}</span>
-              <div class="gd-trainer-member-identity">
-                <h2>{{nombre(c)}}</h2>
-                <small>Socio #{{c.id_cliente}}</small>
-              </div>
-              <button type="button" class="gd-trainer-member-more"
-                      [attr.aria-expanded]="menuSocioActivoId===c.id_cliente"
-                      [attr.aria-label]="'Opciones de '+nombre(c)"
-                      (click)="menuSocioActivoId=menuSocioActivoId===c.id_cliente?null:c.id_cliente">⋯</button>
-            </header>
-            <div class="gd-trainer-member-contacts">
-              <p><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/></svg><span>{{c.correo || 'Correo no registrado'}}</span></p>
-              <p><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8.2 3.5h2l1.2 4-2.1 1.6a15 15 0 0 0 5.4 5.4l1.6-2.1 4 1.2v2a3.3 3.3 0 0 1-3.6 3.3A17 17 0 0 1 5 6.8 3.3 3.3 0 0 1 8.2 3.5Z"/></svg><span>{{c.telefono || 'Teléfono no registrado'}}</span></p>
-            </div>
-            <div class="gd-trainer-member-bottom">
-              <div class="gd-trainer-member-badges">
-                <span class="gd-trainer-member-status" [class.is-inactive]="c.estado && c.estado!=='Activo'">{{c.estado || 'Activo'}}</span>
-                <span class="gd-trainer-member-request" *ngIf="c.solicitud_rutina">Solicitud pendiente</span>
-                <span class="gd-trainer-member-id" *ngIf="!c.solicitud_rutina">DNI: {{c.dni || 'Sin registrar'}}</span>
-              </div>
-              <button type="button" class="gd-trainer-member-prepare"
-                      [disabled]="gestionRutinasBloqueada"
-                      (click)="prepararRutinaSocio(c)">
-                {{c.solicitud_rutina ? 'Atender solicitud' : 'Preparar rutina'}}
-              </button>
-            </div>
-            <div class="gd-trainer-member-menu" *ngIf="menuSocioActivoId===c.id_cliente"
-                 (keydown.escape)="menuSocioActivoId=null">
-              <button type="button" (click)="menuSocioActivoId=null;verRutinasDelSocio(c)">Ver rutinas del socio</button>
-              <button type="button" [disabled]="gestionRutinasBloqueada"
-                      (click)="menuSocioActivoId=null;prepararRutinaSocio(c)">
-                {{c.solicitud_rutina ? 'Atender solicitud de rutina' : 'Preparar nueva rutina'}}
-              </button>
-            </div>
-          </article>
-          <div *ngIf="!clientesFiltrados.length && !erroresModulos.includes('clientes')" class="gd-trainer-members-empty">
-            <strong>No encontramos socios</strong>
-            <p>{{filtroEstadoSocios==='Pendientes' ? 'No hay solicitudes pendientes con ese filtro.' : 'Prueba otro nombre o DNI.'}}</p>
-            <button type="button" (click)="filtroClientes='';filtroEstadoSocios='Todos'">Mostrar todos</button>
-          </div>
-          <div *ngIf="erroresModulos.includes('clientes')" class="gd-trainer-members-empty" role="alert">
-            <strong>No se pudieron consultar los socios</strong>
-            <p>Actualiza los datos para comprobar la conexión con el servidor.</p>
-            <button type="button" (click)="cargar()">Actualizar datos</button>
+      <section *ngIf="seccion==='clientes'" class="gd-students-screen">
+        <div class="gd-students-page-heading">
+          <div class="gd-students-intro">
+            <span>ESTUDIANTES ASIGNADOS</span>
+            <h2>Mis estudiantes</h2>
+            <p>Consulta los estudiantes y gestiona sus rutinas de entrenamiento.</p>
           </div>
         </div>
-        <footer class="gd-trainer-members-footer">
-          <span>Mostrando {{clientesFiltrados.length}} de {{clientes.length}} socios asignados</span>
-          <span>{{solicitudesRutinaPendientes}} solicitudes · {{sociosConRutinaActiva}} con rutina activa</span>
-        </footer>
+        <div class="trainer-card trainer-section trainer-members-page gd-trainer-members gd-students-table-mode">
+          <div class="gd-trainer-members-toolbar gd-students-table-toolbar" role="search" aria-label="Buscar estudiantes asignados">
+            <label class="gd-trainer-members-search gd-students-search">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>
+              </svg>
+              <input type="search" [(ngModel)]="filtroClientes" placeholder="Buscar estudiante..."
+                aria-label="Buscar estudiantes por nombre o DNI">
+            </label>
+            <span class="gd-students-restricted" [title]="gestionRutinasBloqueada ? 'Para modificar rutinas debe estar verificada la sesión de entrenador y la carga de estudiantes' : 'Puedes gestionar las rutinas de tus estudiantes asignados'">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.2 8.5-8 11-4.8-2.5-8-6-8-11V5l8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+              {{gestionRutinasBloqueada ? 'Verificar acceso' : 'Gestión de rutinas'}}
+            </span>
+          </div>
+        <div class="gd-students-table-scroll" *ngIf="clientesFiltrados.length && !erroresModulos.includes('clientes')">
+          <table class="gd-students-table" aria-label="Listado de estudiantes asignados al entrenador">
+            <thead>
+              <tr>
+                <th scope="col">Estudiante</th>
+                <th scope="col">Objetivo</th>
+                <th scope="col">Rutinas</th>
+                <th scope="col">Estado</th>
+                <th scope="col"><span class="gd-sr-only">Acciones</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let c of clientesFiltrados">
+                <td data-label="Estudiante">
+                  <div class="gd-student-person">
+                    <span class="gd-student-avatar" aria-hidden="true">{{inicialesSocio(c)}}</span>
+                    <div><strong>{{nombre(c)}}</strong></div>
+                  </div>
+                </td>
+                <td data-label="Objetivo">
+                  <span class="gd-student-contact">{{objetivoEstudiante(c)}}</span>
+                </td>
+                <td data-label="Rutinas">
+                  <span class="gd-student-count">{{contarRutinasEstudiante(c)}} {{contarRutinasEstudiante(c)===1 ? 'rutina' : 'rutinas'}}</span>
+                </td>
+                <td data-label="Estado">
+                  <div class="gd-student-statuses">
+                    <span class="gd-student-status" [class.is-inactive]="c.estado && c.estado!=='Activo'"
+                      [class.is-assigned]="contarRutinasEstudiante(c)>0">
+                      {{contarRutinasEstudiante(c)>0 ? 'Asignado' : (c.estado || 'Disponible')}}
+                    </span>
+                    <span *ngIf="c.solicitud_rutina" class="gd-student-request">Solicitud pendiente</span>
+                  </div>
+                </td>
+                <td data-label="Acciones" class="gd-student-action-cell">
+                  <button type="button" class="gd-trainer-member-prepare"
+                    [disabled]="guardandoRutina || guardandoEjercicio || !resumen?.entrenador?.id_entrenador || erroresModulos.includes('clientes') || erroresModulos.includes('rutinas')"
+                    [title]="(!resumen?.entrenador?.id_entrenador || erroresModulos.includes('clientes') || erroresModulos.includes('rutinas')) ? 'Actualiza los datos y verifica tu sesión para gestionar rutinas' : 'Gestionar ejercicios de este estudiante sin salir de esta pantalla'"
+                    (click)="gestionarRutinaEstudiante(c)"
+                    [attr.aria-label]="'Gestionar rutina de '+nombre(c)">
+                    {{c.solicitud_rutina ? 'Atender solicitud' : 'Gestionar rutina'}}
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div *ngIf="!clientesFiltrados.length && !erroresModulos.includes('clientes')" class="gd-trainer-members-empty">
+          <strong>{{filtroClientes ? 'No encontramos ese estudiante' : 'No hay estudiantes asignados'}}</strong>
+          <p>{{filtroClientes ? 'Busca con otro nombre o documento.' : 'Los estudiantes que te asignen aparecerán aquí.'}}</p>
+          <button type="button" *ngIf="filtroClientes" (click)="filtroClientes=''">Mostrar todos</button>
+        </div>
+        <div *ngIf="erroresModulos.includes('clientes')" class="gd-trainer-members-empty" role="alert">
+          <strong>No se pudieron consultar los estudiantes</strong>
+          <p>Actualiza la información para comprobar los datos de tu cuenta.</p>
+          <button type="button" (click)="cargar()">Actualizar datos</button>
+        </div>
+        </div>
       </section>
 
       <section *ngIf="seccion==='ejercicios'" class="gd-coach-special gd-coach-exercises" aria-label="Biblioteca de ejercicios asignados">
@@ -464,31 +285,29 @@
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg>
             <input type="search" [(ngModel)]="gdBusquedaEjercicios" placeholder="Buscar por nombre, categoría o rutina..." aria-label="Buscar ejercicios">
           </label>
-          <select [(ngModel)]="gdRutinaEjercicioSeleccionada" aria-label="Rutina donde agregar ejercicio">
-            <option [ngValue]="0">Seleccionar rutina</option>
-            <option *ngFor="let r of rutinas" [ngValue]="r.id_rutina" [disabled]="r.estado==='Finalizado'">{{r.nombre_rutina}}</option>
+          <select [(ngModel)]="gdRutinaEjercicioSeleccionada" aria-label="Filtrar ejercicios por rutina">
+            <option [ngValue]="0">Todas las rutinas</option>
+            <option *ngFor="let r of rutinas" [ngValue]="r.id_rutina">{{r.nombre_rutina}} · {{nombre(r.cliente)}}</option>
           </select>
-          <button type="button" class="gd-coach-special-new" [disabled]="gestionRutinasBloqueada"
-            (click)="gdAbrirEdicionEjercicios()">＋ Nuevo Ejercicio</button>
         </div>
         <div class="gd-coach-exercise-grid">
           <article *ngFor="let e of gdEjerciciosEntrenadorFiltrados" class="gd-coach-exercise-card">
             <header><div><h3>{{e.ejercicio}}</h3><small>{{e.nombre_rutina}}</small></div>
-              <button type="button" [disabled]="gestionRutinasBloqueada || e.estado_rutina==='Finalizado'"
-                (click)="gdEditarEjercicioDesdeBiblioteca(e)" [attr.aria-label]="'Editar '+e.ejercicio">⋯</button></header>
-            <div class="gd-coach-exercise-tags"><span>{{e.zona || 'Entrenamiento'}}</span><span>{{e.estado_rutina}}</span></div>
+              <button type="button" [disabled]="gestionRutinasBloqueada"
+                (click)="revisarCumplimientoDesdeBiblioteca(e)" [attr.aria-label]="'Revisar '+e.ejercicio">⋯</button></header>
+            <div class="gd-coach-exercise-tags"><span>{{e.zona || 'Entrenamiento'}}</span><span>{{e.completado ? '✓ Completado' : 'Pendiente'}}</span></div>
             <p>{{e.observaciones || 'Asignado a '+e.nombre_socio}}</p>
             <div class="gd-coach-exercise-meta">
               <span>{{e.series}} series × {{e.repeticiones}} rep.</span>
               <span>{{e.descanso_segundos??0}} s descanso</span>
             </div>
             <footer><span>{{e.equipo || 'Sin equipo indicado'}}</span>
-              <button type="button" [disabled]="gestionRutinasBloqueada || e.estado_rutina==='Finalizado'"
-                (click)="gdEditarEjercicioDesdeBiblioteca(e)">Editar en Rutinas</button>
+              <button type="button" [disabled]="gestionRutinasBloqueada"
+                (click)="revisarCumplimientoDesdeBiblioteca(e)">Revisar cumplimiento</button>
             </footer>
           </article>
           <div class="gd-coach-special-empty" *ngIf="!gdEjerciciosEntrenadorFiltrados.length">
-            <h3>No hay ejercicios registrados</h3><p>Registra una rutina y añade ejercicios desde el formulario del entrenador.</p>
+            <h3>No hay ejercicios asignados</h3><p>Dashboard asignará los ejercicios para que puedas revisar su cumplimiento.</p>
             <button type="button" (click)="cambiar('rutinas')">Abrir Rutinas</button>
           </div>
         </div>
@@ -561,194 +380,160 @@
       </section>
 
       <ng-container *ngIf="seccion==='rutinas'">
-        <section class="trainer-section-head trainer-heading-outside">
-          <div><span>ENTRENAMIENTO DIRIGIDO POR EL ENTRENADOR</span><h2>Rutinas de mis socios</h2><p>Selecciona una rutina para continuar o crea una nueva. Solo verás el formulario que necesitas.</p></div>
-          <div class="trainer-routine-heading-actions">
-            <strong class="trainer-count">{{rutinas.length}} rutinas</strong>
-            <button type="button" class="trainer-secondary trainer-new-routine"
-              [disabled]="guardandoRutina || guardandoEjercicio"
-              (click)="nuevaRutinaDesdeBoton()" title="Crear otra rutina sin modificar las rutinas guardadas">+ Nueva rutina</button>
-          </div>
-        </section>
-        <div class="trainer-simple-steps" aria-label="Cómo preparar la rutina de un socio">
-          <div><b>1</b><span><strong>Prepara la rutina</strong><small>Selecciona socio y guarda un borrador.</small></span></div>
-          <div><b>2</b><span><strong>Agrega ejercicios</strong><small>Indica series, repeticiones y descansos.</small></span></div>
-          <div><b>3</b><span><strong>Publica la rutina</strong><small>El socio podrá consultarla. Tú le explicarás cómo entrenar.</small></span></div>
-        </div>
-        <div *ngIf="!formularioRutinaVisible && !formularioEjercicioVisible" class="trainer-simple-intro" role="status">
-          <div><strong>¿Qué quieres hacer?</strong><p>Para continuar, busca abajo la rutina del socio y pulsa <b>Agregar ejercicio</b> o <b>Editar datos</b>. Para comenzar desde cero, usa <b>+ Nueva rutina</b>.</p></div>
-        </div>
-        <div class="trainer-forms-grid" *ngIf="formularioRutinaVisible || formularioEjercicioVisible" [class.trainer-forms-single]="!(formularioRutinaVisible && formularioEjercicioVisible)">
-          <section *ngIf="formularioRutinaVisible" class="trainer-card trainer-routine-panel" id="trainer-create-routine">
-            <div class="trainer-section-head"><div><span>PASO 1 · SOCIO Y RUTINA</span><h2>{{rutinaEditandoId ? 'Editar datos de la rutina' : 'Crear rutina nueva'}}</h2></div><span class="trainer-step-status">{{rutinaEditandoId ? 'Editando rutina' : 'Nueva rutina'}}</span></div>
-            <form (ngSubmit)="crearRutina()" #formRutina="ngForm" autocomplete="off" [attr.aria-busy]="guardandoRutina">
-              <label>Socio
-                <select [(ngModel)]="rutinaForm.id_cliente" name="rc" [disabled]="!!rutinaEditandoId || guardandoRutina" required>
-                  <option [ngValue]="0">Seleccionar socio</option>
-                  <option *ngFor="let c of clientes" [ngValue]="c.id_cliente">{{nombre(c)}}</option>
-                </select>
-              </label>
-              <label>Nombre de la rutina<input [(ngModel)]="rutinaForm.nombre_rutina" name="rn" [disabled]="guardandoRutina" maxlength="150" required placeholder="Ej.: Fuerza para principiantes"></label>
-              <label>Objetivo<input [(ngModel)]="rutinaForm.objetivo" name="ro" [disabled]="guardandoRutina" maxlength="150" placeholder="Ej.: Ganar resistencia"></label>
-              <label>Indicaciones generales<textarea [(ngModel)]="rutinaForm.descripcion" name="rd" [disabled]="guardandoRutina" maxlength="1000" rows="3" placeholder="Recomendaciones para el entrenamiento"></textarea></label>
-              <div class="trainer-two">
-                <label>Fecha de inicio<input type="date" [(ngModel)]="rutinaForm.fecha_inicio" name="ri" [disabled]="guardandoRutina" required></label>
-                <label>Fecha de fin<input type="date" [(ngModel)]="rutinaForm.fecha_fin" name="rf" [disabled]="guardandoRutina"></label>
-              </div>
-              <p class="trainer-form-hint" role="note">{{rutinaEditandoId ? 'Guarda los cambios aquí. Para publicar o finalizar la rutina, usa las opciones de su tarjeta.' : 'Guarda la rutina como borrador. Después añade los ejercicios y publícala cuando esté lista.'}}</p>
-              <button class="trainer-primary trainer-form-submit" type="submit" [disabled]="gestionRutinasBloqueada || !rutinaForm.id_cliente || !rutinaForm.nombre_rutina.trim() || !rutinaForm.fecha_inicio">
-                <svg class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h12l4 4v14H3V3h2zM7 3v6h10V3M7 21v-9h10v9"/></svg><span>{{guardandoRutina ? 'Guardando rutina...' : rutinaEditandoId ? 'Guardar cambios de la rutina' : 'Guardar borrador de rutina'}}</span><svg class="trainer-btn-icon trainer-btn-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-              </button>
-              <button type="button" class="trainer-secondary trainer-form-cancel" (click)="cancelarEdicionRutina()" [disabled]="guardandoRutina"><svg class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-1"/></svg> Volver a mis rutinas sin guardar</button>
-            </form>
-          </section>
-          <section *ngIf="formularioEjercicioVisible" class="trainer-card trainer-exercise-panel" id="trainer-add-exercise">
-            <div class="trainer-section-head"><div><span>PASO 2 · EJERCICIOS</span><h2>{{detalleEditandoId ? 'Editar ejercicio' : 'Agregar ejercicio a la rutina'}}</h2></div><span class="trainer-step-status">Rutina seleccionada</span></div>
-            <form (ngSubmit)="agregarEjercicio()" autocomplete="off">
-              <p *ngIf="!rutinas.length && !erroresModulos.includes('rutinas')" class="trainer-form-hint trainer-step-hint">Guarda primero una rutina para poder añadir ejercicios.</p>
-              <p *ngIf="rutinaParaEjercicio as seleccionada" class="trainer-selected-routine" role="status"><span>TRABAJANDO EN</span><b>{{seleccionada.nombre_rutina}}</b><small>Socio: {{nombre(seleccionada.cliente)}}</small></p>
-              <label>Rutina registrada
-                <select [(ngModel)]="detalleForm.id_rutina" name="dr" [disabled]="!!detalleEditandoId || gestionRutinasBloqueada" required>
-                  <option [ngValue]="0">Seleccionar rutina</option>
-                  <option *ngFor="let r of rutinas" [ngValue]="r.id_rutina" [disabled]="r.estado==='Finalizado'">{{r.nombre_rutina}} · {{nombre(r.cliente)}}{{r.estado==='Finalizado' ? ' (finalizada)' : ''}}</option>
-                </select>
-              </label>
-              <label>Nombre del ejercicio<input [(ngModel)]="detalleForm.ejercicio" name="de" [disabled]="!detalleForm.id_rutina || gestionRutinasBloqueada" required maxlength="150" placeholder="Ej.: Sentadilla"></label>
-              <div class="trainer-two">
-                <label>Series<input type="number" min="1" max="20" required [(ngModel)]="detalleForm.series" [disabled]="!detalleForm.id_rutina || gestionRutinasBloqueada" name="ds"></label>
-                <label>Repeticiones<input type="number" min="1" max="200" required [(ngModel)]="detalleForm.repeticiones" [disabled]="!detalleForm.id_rutina || gestionRutinasBloqueada" name="dp"></label>
-              </div>
-              <div class="trainer-two">
-                <label>Peso recomendado (kg)<input type="number" min="0" step="0.5" [(ngModel)]="detalleForm.peso_recomendado" [disabled]="!detalleForm.id_rutina || gestionRutinasBloqueada" name="dw" placeholder="Opcional"></label>
-                <label>Descanso (segundos)<input type="number" min="0" max="3600" required [(ngModel)]="detalleForm.descanso_segundos" [disabled]="!detalleForm.id_rutina || gestionRutinasBloqueada" name="dd"></label>
-              </div>
-              <label>Indicaciones<textarea [(ngModel)]="detalleForm.observaciones" [disabled]="!detalleForm.id_rutina || gestionRutinasBloqueada" name="dob" maxlength="500" rows="3" placeholder="Ej.: Mantener la espalda recta"></textarea></label>
-              <button type="submit" class="trainer-primary trainer-form-submit" [disabled]="gestionRutinasBloqueada || !detalleForm.id_rutina || !detalleForm.ejercicio.trim() || detalleForm.series == null || detalleForm.repeticiones == null || detalleForm.descanso_segundos == null">
-                <svg class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span>{{guardandoEjercicio ? 'Guardando ejercicio...' : detalleEditandoId ? 'Guardar cambios del ejercicio' : 'Guardar ejercicio en la rutina'}}</span><svg class="trainer-btn-icon trainer-btn-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-              </button>
-              <button type="button" class="trainer-secondary trainer-form-cancel" (click)="cancelarEdicionEjercicio()" [disabled]="guardandoEjercicio"><svg class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-1"/></svg> Volver a mis rutinas sin guardar</button>
-            </form>
-          </section>
-        </div>
 
         <section class="trainer-card trainer-section" id="trainer-routines-list">
-          <div class="trainer-section-head"><div><span>PASO 3 · SEGUIMIENTO</span><h2>Mis rutinas registradas</h2><p>Busca al socio y elige una acción. Las rutinas finalizadas solo se consultan.</p></div>
-            <strong class="trainer-count">{{rutinasFiltradas.length}} de {{rutinas.length}} planes</strong>
-          </div>
-          <div class="trainer-routine-summary" aria-label="Estado de las rutinas">
-            <article><span class="trainer-routine-summary-dot draft"></span><div><small>Borradores</small><strong>{{erroresModulos.includes('rutinas') ? '—' : borradoresDeRutina}}</strong></div></article>
-            <article><span class="trainer-routine-summary-dot active"></span><div><small>Activas</small><strong>{{erroresModulos.includes('rutinas') ? '—' : rutinasActivas}}</strong></div></article>
-            <article><span class="trainer-routine-summary-dot finished"></span><div><small>Finalizadas</small><strong>{{erroresModulos.includes('rutinas') ? '—' : rutinasFinalizadas}}</strong></div></article>
-          </div>
-          <div class="trainer-directory-toolbar trainer-routine-toolbar">
-            <div class="trainer-directory-tabs trainer-routine-tabs" role="group" aria-label="Filtrar rutinas por estado">
-              <button type="button" [class.active]="filtroEstadoRutinas==='Todas'" [attr.aria-pressed]="filtroEstadoRutinas==='Todas'" (click)="filtroEstadoRutinas='Todas'">Todas</button>
-              <button type="button" [class.active]="filtroEstadoRutinas==='Inactivo'" [attr.aria-pressed]="filtroEstadoRutinas==='Inactivo'" (click)="filtroEstadoRutinas='Inactivo'">Borradores</button>
-              <button type="button" [class.active]="filtroEstadoRutinas==='Activo'" [attr.aria-pressed]="filtroEstadoRutinas==='Activo'" (click)="filtroEstadoRutinas='Activo'">Activas</button>
-              <button type="button" [class.active]="filtroEstadoRutinas==='Finalizado'" [attr.aria-pressed]="filtroEstadoRutinas==='Finalizado'" (click)="filtroEstadoRutinas='Finalizado'">Finalizadas</button>
+          <div class="trainer-section-head trainer-routines-top">
+            <div><span class="trainer-routines-kicker">SEGUIMIENTO</span><h2>Rutinas de entrenamiento</h2><p>Revisa los ejercicios asignados y confirma el cumplimiento de cada socio.</p></div>
+            <div class="trainer-routines-top-actions">
+              <span class="trainer-routines-total" aria-live="polite">{{rutinasFiltradas.length}} {{gdRutinaDesdeSocioId ? 'rutinas del estudiante' : 'de ' + rutinas.length + ' rutinas'}}</span>
+              <button type="button" class="trainer-primary trainer-new-routine"
+                [disabled]="guardandoRutina || guardandoEjercicio"
+                (click)="nuevaRutinaDesdeBoton()" title="Crear una nueva rutina sin modificar las registradas">
+                <span aria-hidden="true">+</span> Crear rutina
+              </button>
             </div>
-            <label class="trainer-search trainer-directory-search">
-              <span>Buscar rutina</span>
-              <span class="trainer-search-box">
-                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
-                <input type="search" [(ngModel)]="filtroRutinas" placeholder="Nombre, objetivo o socio">
-              </span>
-            </label>
+          </div>
+          <div *ngIf="gdRutinaDesdeSocioId || gdRutinaDesdeInicioId || filtroRutinas || filtroEstadoRutinas!=='Todas'" class="gd-routine-current-selection" role="status">
+            <div>
+              <strong>{{gdRutinaDesdeSocioId ? 'Rutinas de ' + nombreEstudianteGestionado : gdRutinaDesdeInicioId ? 'Rutina seleccionada' : 'Rutinas filtradas'}}</strong>
+              <span>{{gdRutinaDesdeSocioId ? 'Cada plan es independiente. Selecciona el que quieras consultar o editar.' : 'Se muestran únicamente las rutinas seleccionadas.'}}</span>
+            </div>
+            <button type="button" (click)="gdAbrirSeccionMenu('rutinas')">Ver todas las rutinas</button>
           </div>
           <div class="trainer-routines">
-            <article *ngFor="let r of rutinasFiltradas" class="trainer-routine">
+            <article *ngFor="let r of rutinasFiltradas" class="trainer-routine" [class.trainer-routine-empty]="!r.detalles?.length">
               <div class="trainer-routine-title">
-                <div><small>{{nombre(r.cliente)}}</small><h3>{{r.nombre_rutina}}</h3><p>{{r.objetivo || 'Sin objetivo especificado'}}</p></div>
-                <span class="trainer-pill" [class.trainer-pill-muted]="r.estado!=='Activo'">{{r.estado==='Inactivo' ? 'Borrador' : r.estado}}</span>
+                <span class="trainer-routine-emblem" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m6.5 6.5-2 2m13-2 2 2M4 9l6 6m4-6 6 6M9 20l11-11M4 15l5 5"/>
+                  </svg>
+                </span>
+                <button type="button" class="trainer-pill trainer-routine-status-toggle"
+                  [class.trainer-pill-muted]="r.estado!=='Activo'"
+                  (click)="abrirVerificacionRutina(r)"
+                  [attr.aria-label]="'Abrir el ejercicio asignado de '+r.nombre_rutina"
+                  title="Revisar ejercicio asignado">{{r.estado==='Inactivo' ? 'Borrador' : r.estado==='Finalizado' ? 'Finalizada' : 'Activa'}}</button>
               </div>
-              <div class="trainer-routine-meta">
-                <span>Desde {{fechaCorta(r.fecha_inicio)}}</span>
-                <span *ngIf="r.fecha_fin">Hasta {{fechaCorta(r.fecha_fin)}}</span>
-                <span>{{r.detalles?.length || 0}} ejercicios</span>
+              <div class="trainer-routine-main">
+                <h3>{{r.nombre_rutina}}</h3>
+                <p class="trainer-routine-student">{{nombre(r.cliente)}}</p>
+                <small class="trainer-routine-summary">{{diasRutinaResumen(r)}} · {{r.detalles?.length || 0}} {{r.detalles?.length===1 ? 'ejercicio' : 'ejercicios'}} · {{totalEjerciciosCompletados(r)}} completados</small>
               </div>
-              <ul class="trainer-exercises" *ngIf="r.detalles?.length">
-                <li *ngFor="let d of r.detalles">
-                  <div><b>{{d.ejercicio}}</b><small>{{d.series}} series × {{d.repeticiones}} repeticiones · {{d.peso_recomendado != null ? (d.peso_recomendado + ' kg') : 'Sin peso indicado' }} · {{d.descanso_segundos ?? 0}} s de descanso</small><small *ngIf="d.observaciones">{{d.observaciones}}</small></div>
-                  <div class="trainer-actions">
-                    <button *ngIf="r.estado!=='Finalizado'" type="button" class="trainer-secondary trainer-action-small" (click)="editarEjercicio(d)" [disabled]="gestionRutinasBloqueada"><svg class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 5 3 3M4 20l4-.8L19 8a2.1 2.1 0 0 0-3-3L5 16l-1 4Z"/></svg> Editar</button>
-                    <button *ngIf="r.estado!=='Finalizado'" type="button" class="trainer-danger trainer-action-small" (click)="eliminarEjercicio(d)" [disabled]="gestionRutinasBloqueada || (r.estado==='Activo' && r.detalles?.length===1)"
-                        [title]="r.estado==='Activo' && r.detalles?.length===1 ? 'Una rutina activa necesita al menos un ejercicio' : 'Eliminar ejercicio'"><svg class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 10v6M14 10v6"/></svg> Eliminar</button>
-                  </div>
-                </li>
-              </ul>
-              <div *ngIf="!r.detalles?.length" class="trainer-empty trainer-empty-inline">Todavía no tiene ejercicios. Antes de activar el plan, agrega al menos uno.</div>
               <div class="trainer-actions trainer-routine-bottom">
-                <button *ngIf="r.estado!=='Finalizado'" type="button" class="trainer-secondary trainer-routine-add" (click)="seleccionarRutinaParaEjercicios(r)" [disabled]="gestionRutinasBloqueada"><svg class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg> {{r.detalles?.length ? 'Añadir otro ejercicio' : 'Añadir el primer ejercicio'}}</button>
-                <button type="button" class="trainer-primary" *ngIf="r.estado==='Inactivo'" (click)="activarRutina(r)" [disabled]="gestionRutinasBloqueada || !r.detalles?.length"
-                  [title]="!r.detalles?.length ? 'Primero guarda un ejercicio' : 'El socio podrá consultar su rutina después de confirmar'"><svg class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg> {{r.detalles?.length ? 'Publicar para el socio' : 'Primero agrega ejercicios'}}</button>
-                <button *ngIf="r.estado!=='Finalizado'" type="button" class="trainer-secondary trainer-action-edit" (click)="editarRutina(r)" [disabled]="gestionRutinasBloqueada">Editar datos</button>
-                <button *ngIf="r.estado==='Activo'" type="button" class="trainer-secondary trainer-action-finalize" (click)="finalizarRutina(r)" [disabled]="gestionRutinasBloqueada">Finalizar rutina</button>
+                <button type="button" class="trainer-secondary trainer-action-view"
+                  (click)="abrirVerificacionRutina(r)"
+                  [attr.aria-label]="'Revisar cumplimiento de '+nombre(r.cliente)+': '+r.nombre_rutina">
+                  Revisar cumplimiento
+                </button>
               </div>
+                <div class="trainer-actions trainer-routine-bottom trainer-routine-expand-actions" *ngIf="r.estado!=='Finalizado'">
+                  <button type="button" class="trainer-secondary trainer-routine-edit-data"
+                    (click)="editarRutina(r)" [disabled]="gestionRutinasBloqueada">Modificar datos</button>
+                  <button type="button" class="trainer-primary" *ngIf="r.estado==='Inactivo' && r.detalles?.length"
+                    (click)="activarRutina(r)" [disabled]="gestionRutinasBloqueada">Publicar rutina</button>
+                </div>
             </article>
           </div>
           <p *ngIf="!rutinasFiltradas.length && !erroresModulos.includes('rutinas')" class="trainer-empty">
-            {{filtroRutinas || filtroEstadoRutinas!=='Todas' ? 'No encontramos rutinas con esos filtros. Cambia el estado o prueba otra búsqueda.' : 'Todavía no has creado rutinas. Usa «Nueva rutina» para comenzar.'}}
+            {{filtroRutinas || filtroEstadoRutinas!=='Todas' || gdRutinaDesdeInicioId || gdRutinaDesdeSocioId ? 'No hay rutinas para esta selección. Puedes crear una nueva sin modificar las anteriores.' : 'Todavía no has creado rutinas. Usa «Crear rutina» para comenzar.'}}
           </p>
         </section>
       </ng-container>
 
-      <section *ngIf="seccion==='clases'" class="trainer-card trainer-section trainer-classes-page">
-        <div class="trainer-section-head"><div><span>MI AGENDA</span><h2>Clases asignadas</h2><p>Consulta horarios, cupos y reservas antes de pasar asistencia.</p></div><strong class="trainer-count">{{clasesFiltradas.length}} de {{clases.length}} clases</strong></div>
-        <div class="trainer-list-search" role="search" aria-label="Buscar entre mis clases">
-          <label class="trainer-search trainer-list-search-field">
-            <span>Buscar clase</span>
-            <input type="search" [(ngModel)]="busquedaClases"
-              placeholder="Nombre, día u horario" aria-label="Buscar clase por nombre, día u horario" autocomplete="off">
-          </label>
-          <button type="button" *ngIf="busquedaClases" class="trainer-search-clear"
-            (click)="busquedaClases=''" aria-label="Limpiar búsqueda de clases">Limpiar</button>
+      <section *ngIf="seccion==='clases'" class="mg-coach-schedule" aria-label="Horarios y cupos del entrenador">
+        <header class="mg-coach-schedule-intro">
+          <span class="mg-coach-schedule-eyebrow">PROGRAMACIÓN</span>
+          <h2>Horarios y cupos</h2>
+          <p>Configura turnos, espacios y capacidad disponible.</p>
+          <button type="button" class="mg-coach-schedule-create"
+            (click)="abrirFormularioHorario()" [disabled]="hayErrorCritico || guardandoHorario">
+            <span aria-hidden="true">＋</span> Crear horario
+          </button>
+        </header>
+
+        <div class="mg-coach-schedule-surface">
+          <div class="mg-coach-schedule-tools" role="search" aria-label="Buscar horarios de clases">
+            <label class="mg-coach-schedule-search">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <circle cx="10.8" cy="10.8" r="6.4"/><path d="m16 16 4.5 4.5"/>
+              </svg>
+              <span class="mg-coach-sr-only">Buscar horario</span>
+              <input type="search" [(ngModel)]="busquedaClases"
+                placeholder="Buscar horario..." aria-label="Buscar actividad, día u hora"
+                autocomplete="off">
+            </label>
+            <label class="mg-coach-schedule-day">
+              <span class="mg-coach-sr-only">Filtrar horarios por día</span>
+              <select [(ngModel)]="fechaSeleccionadaHorarios" aria-label="Seleccionar fecha de horarios">
+                <option *ngFor="let fecha of opcionesFechasHorarios" [value]="fecha.valor">{{fecha.etiqueta}}</option>
+              </select>
+            </label>
+          </div>
+
+          <p *ngIf="vistaHorarios==='reales' && erroresModulos.includes('clases')" role="alert" class="mg-coach-schedule-notice">
+            No se pudieron consultar las clases. Usa «Actualizar datos» para volver a intentarlo.
+          </p>
+          <p *ngIf="vistaHorarios==='reales' && erroresModulos.includes('reservas') && !erroresModulos.includes('clases')"
+             role="status" class="mg-coach-schedule-notice">
+            Se cargaron los horarios, pero todavía no se puede verificar su ocupación.
+          </p>
+          <div class="mg-coach-schedule-table-wrap" *ngIf="(vistaHorarios==='referencia' || !erroresModulos.includes('clases')) && horariosVistaFiltrados.length">
+            <table class="mg-coach-schedule-table">
+              <thead><tr>
+                <th scope="col">HORARIO</th>
+                <th scope="col">ACTIVIDAD</th>
+                <th scope="col">ESPACIO</th>
+                <th scope="col">OCUPACIÓN</th>
+                <th scope="col">ESTADO</th>
+                <th scope="col"><span class="mg-coach-sr-only">ACCIONES</span></th>
+              </tr></thead>
+              <tbody>
+                <tr *ngFor="let c of horariosVistaFiltrados;trackBy:trackClase">
+                  <td data-label="Horario">
+                    <strong class="mg-coach-time">{{horaCorta(c.hora_inicio)}} – {{horaCorta(c.hora_fin)}}</strong>
+                    <small *ngIf="vistaHorarios==='reales'">{{c.dia_semana}} · {{siguienteFechaHorario(c)}}</small>
+                  </td>
+                  <td data-label="Actividad">{{c.nombre}}</td>
+                  <td data-label="Espacio">{{c.espacio || 'No registrado'}}</td>
+                  <td data-label="Ocupación">
+                    <div class="mg-coach-occupancy" *ngIf="vistaHorarios==='referencia' || ocupacionProximoHorario(c) !== null;else sinOcupacionHorario">
+                      <span class="mg-coach-progress" role="progressbar"
+                        [attr.aria-label]="'Cupos ocupados de '+c.nombre"
+                        [attr.aria-valuenow]="vistaHorarios==='referencia' ? c.ocupados : ocupacionProximoHorario(c)"
+                        aria-valuemin="0" [attr.aria-valuemax]="c.cupo_maximo">
+                        <span [style.width.%]="vistaHorarios==='referencia' ? c.ocupados / c.cupo_maximo * 100 : porcentajeOcupacionSiguiente(c)"></span>
+                      </span>
+                      <span class="mg-coach-occupancy-number">{{vistaHorarios==='referencia' ? c.ocupados : ocupacionProximoHorario(c)}}/{{c.cupo_maximo}}</span>
+                    </div>
+                    <ng-template #sinOcupacionHorario><small>Por verificar</small></ng-template>
+                  </td>
+                  <td data-label="Estado">
+                    <span class="mg-coach-schedule-status"
+                      [class.mg-coach-status-full]="(vistaHorarios==='referencia' ? c.estadoVisible : estadoHorario(c))==='Completo'"
+                      [class.mg-coach-status-inactive]="vistaHorarios==='reales' && estadoHorario(c)==='Inactivo'"
+                      [class.mg-coach-status-unknown]="vistaHorarios==='reales' && estadoHorario(c)==='Por verificar'">
+                      <span aria-hidden="true">●</span> {{vistaHorarios==='referencia' ? c.estadoVisible : estadoHorario(c)}}
+                    </span>
+                  </td>
+                  <td data-label="Acción">
+                    <button *ngIf="vistaHorarios==='referencia'" type="button" class="mg-coach-schedule-action"
+                      (click)="abrirFormularioHorario(c)" title="Usar este ejemplo para crear un horario real">Editar</button>
+                    <button *ngIf="vistaHorarios==='reales'" type="button" class="mg-coach-schedule-action"
+                      [disabled]="cargando || erroresModulos.includes('reservas')"
+                      (click)="irAsistenciaClase(c)">Ver asistencia</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div *ngIf="!cargando && (vistaHorarios==='referencia' || !erroresModulos.includes('clases')) && !horariosVistaFiltrados.length"
+             role="status" class="mg-coach-schedule-empty">
+            <strong>{{vistaHorarios==='referencia' || clases.length ? 'No se encontraron horarios.' : 'No tienes horarios asignados.'}}</strong>
+            <p>{{vistaHorarios==='referencia' || clases.length ? 'Prueba con otra actividad.' : 'Las clases registradas para tu cuenta aparecerán aquí.'}}</p>
+            <button type="button" *ngIf="vistaHorarios==='referencia' || clases.length"
+              (click)="busquedaClases='';filtroDiaHorarios='Todos'">Ver todos los horarios</button>
+          </div>
         </div>
-        <div class="trainer-class-grid">
-          <article *ngFor="let c of clasesFiltradas" class="trainer-class-card">
-            <header class="trainer-class-top">
-              <span class="trainer-class-day">{{c.dia_semana}}</span>
-              <span class="trainer-pill" [class.trainer-pill-muted]="c.estado!=='Activo'">{{c.estado || 'Sin estado'}}</span>
-            </header>
-            <div class="trainer-class-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 15h4"/></svg>
-            </div>
-            <h3>{{c.nombre}}</h3>
-            <p class="trainer-class-hour"><span aria-hidden="true">◷</span> {{horaCorta(c.hora_inicio)}} – {{horaCorta(c.hora_fin)}}</p>
-            <div class="trainer-class-capacity">
-              <div class="trainer-class-capacity-header"><strong>Reservas</strong><span>{{c.reservas_activas || 0}} de {{c.cupo_maximo || '—'}}</span></div>
-              <div *ngIf="c.cupo_maximo && c.cupo_maximo > 0" class="trainer-class-progress" role="progressbar"
-                [attr.aria-label]="'Ocupación de la clase '+c.nombre"
-                [attr.aria-valuenow]="porcentajeOcupacionClase(c)" aria-valuemin="0" aria-valuemax="100">
-                <span [style.width.%]="porcentajeOcupacionClase(c)"></span>
-              </div>
-              <small *ngIf="!c.cupo_maximo || c.cupo_maximo <= 0" class="trainer-capacity-note">El administrador aún no ha definido el cupo.</small>
-            </div>
-            <button type="button" class="trainer-secondary trainer-class-attendance"
-              (click)="irAsistenciaClase(c)" [disabled]="cargando || erroresModulos.includes('clases') || erroresModulos.includes('reservas')"
-              [attr.aria-label]="'Ver asistencia de '+c.nombre">
-              <svg class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/></svg><span>Ver asistencia</span><svg class="trainer-btn-icon trainer-btn-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-            </button>
-          </article>
-        </div>
-        <p *ngIf="clases.length && !clasesFiltradas.length && !erroresModulos.includes('clases')"
-           class="trainer-empty" role="status">
-          No hay clases con ese nombre, día u horario.
-          <button type="button" class="trainer-search-clear" (click)="busquedaClases=''">Ver todas las clases</button>
-        </p>
-        <div *ngIf="!clases.length && !erroresModulos.includes('clases')" class="trainer-empty-state" role="status">
-  <div class="trainer-empty-art" aria-hidden="true">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/><path d="m9 16 2 2 4-4"/>
-    </svg>
-  </div>
-  <div>
-    <strong class="trainer-empty-title">Tu agenda está lista para recibir clases</strong>
-    <p class="trainer-empty-description">Todavía no tienes clases asignadas. El administrador debe indicar el día, horario y cupo. Cuando las registre, se mostrarán aquí con sus reservas reales.</p>
-    <div class="trainer-empty-actions">
-      <button type="button" (click)="cargar()" [disabled]="cargando" aria-label="Consultar nuevamente las clases asignadas">{{cargando ? 'Consultando...' : 'Actualizar mis clases'}} <span aria-hidden="true">↻</span></button>
-    </div>
-  </div>
-</div>
       </section>
 
       <section *ngIf="seccion==='reservas'" class="trainer-card trainer-section trainer-attendance-page">
@@ -830,25 +615,260 @@
     </ng-container>
   </main>
 
+
+  <!-- Misma ventana de ejercicios: los valores se cargan desde Dashboard y son de solo lectura.
+       El entrenador confirma cumplimiento; nunca se crean ejercicios duplicados. -->
+  <div *ngIf="verificacionEjercicioId && rutinaVerificacionActual as rutina"
+       class="trainer-exercise-modal-overlay trainer-verification-overlay"
+       (keydown.escape)="cerrarVerificacionEjercicio()">
+    <section class="trainer-exercise-modal trainer-verification-dialog" role="dialog" aria-modal="true"
+             aria-labelledby="trainer-verification-title" [attr.aria-busy]="verificandoEjercicioId>0">
+      <div class="trainer-exercise-modal-top">
+        <span class="trainer-exercise-modal-mark" aria-hidden="true">✓</span>
+        <button type="button" class="trainer-exercise-modal-close"
+                (click)="cerrarVerificacionEjercicio()" [disabled]="verificandoEjercicioId>0"
+                aria-label="Cerrar formulario de ejercicio" title="Cerrar">×</button>
+      </div>
+      <h2 id="trainer-verification-title">Registrar ejercicio</h2>
+      <p class="trainer-exercise-modal-context">Rutina: <strong>{{rutina.nombre_rutina}}</strong> · {{nombre(rutina.cliente)}}</p>
+      <div class="trainer-exercise-modal-form" *ngIf="ejercicioVerificacionActual as d">
+        <label class="trainer-exercise-modal-label" *ngIf="rutina.detalles?.length > 1">
+          Ejercicio asignado por Dashboard
+          <select [ngModel]="verificacionEjercicioId"
+                  (ngModelChange)="seleccionarEjercicioVerificacion($event)"
+                  [disabled]="verificandoEjercicioId>0" aria-label="Seleccionar ejercicio de la rutina">
+            <option *ngFor="let item of rutina.detalles" [ngValue]="item.id_detalle_rutina">{{item.ejercicio}}</option>
+          </select>
+        </label>
+        <label class="trainer-exercise-modal-label">
+          Nombre del ejercicio
+          <input type="text" [value]="d.ejercicio" readonly
+                 aria-label="Ejercicio registrado por Dashboard"/>
+        </label>
+        <div class="trainer-exercise-modal-three">
+          <label class="trainer-exercise-modal-label">Series
+            <input type="number" [value]="d.series" readonly/>
+          </label>
+          <label class="trainer-exercise-modal-label">Repeticiones
+            <input type="number" [value]="d.repeticiones" readonly/>
+          </label>
+          <label class="trainer-exercise-modal-label">Descanso (seg.)
+            <input type="number" [value]="d.descanso_segundos ?? 0" readonly/>
+          </label>
+        </div>
+        <label class="trainer-exercise-modal-label">Día de entrenamiento
+          <select [ngModel]="d.dia_entrenamiento || ''" disabled>
+            <option value="">Seleccionar día</option>
+            <option *ngFor="let dia of diasEntrenamiento" [value]="dia">{{dia}}</option>
+          </select>
+        </label>
+        <label class="trainer-exercise-modal-label">Observaciones
+          <textarea rows="3" [value]="d.observaciones || ''" readonly
+                    placeholder="Indicaciones técnicas..."></textarea>
+        </label>
+        <div class="trainer-verification-status" role="status">
+          <strong>Estado del ejercicio</strong>
+          <span [class.trainer-compliance-done]="ejercicioCumplido(rutina,d)">
+            {{ejercicioCumplido(rutina,d) ? '✓ Completado' : 'Pendiente'}}
+          </span>
+        </div>
+        <p *ngIf="rutina.estado==='Inactivo'" class="trainer-verification-help">
+          Esta rutina está en borrador. Publícala antes de confirmar que el socio realizó el ejercicio.
+        </p>
+        <p *ngIf="rutina.estado==='Finalizado'" class="trainer-verification-help">
+          Rutina finalizada: los datos se muestran en solo lectura.
+        </p>
+        <p *ngIf="errorCumplimiento" class="trainer-exercise-modal-error" role="alert">{{errorCumplimiento}}</p>
+        <div class="trainer-exercise-modal-footer">
+          <button type="button" class="trainer-exercise-modal-cancel"
+                  (click)="cerrarVerificacionEjercicio()" [disabled]="verificandoEjercicioId>0">
+            Cancelar
+          </button>
+          <button type="button" class="trainer-exercise-modal-save"
+                  [disabled]="rutina.estado!=='Activo' || ejercicioCumplido(rutina,d) ||
+                              verificandoEjercicioId>0 || gestionRutinasBloqueada"
+                  (click)="marcarEjercicioCompletado(rutina,d)">
+            {{verificandoEjercicioId===d.id_detalle_rutina ? 'Guardando…' :
+              ejercicioCumplido(rutina,d) ? 'Completado' : 'Marcar completado'}}
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- El formulario de creación de rutinas permanece independiente de la verificación. -->
+  <div *ngIf="(seccion==='rutinas' || seccion==='clientes') && formularioRutinaVisible" class="trainer-exercise-modal-overlay trainer-routine-modal-overlay">
+    <section id="trainer-create-routine" class="trainer-exercise-modal trainer-routine-modal" role="dialog"
+      aria-modal="true" aria-labelledby="trainer-routine-modal-title"
+      [attr.aria-busy]="guardandoRutina" (keydown.escape)="cerrarModalRutina()">
+      <div class="trainer-exercise-modal-top trainer-routine-modal-top">
+        <button type="button" class="trainer-exercise-modal-close" (click)="cerrarModalRutina()"
+          [disabled]="guardandoRutina" aria-label="Cerrar formulario de rutina" title="Cerrar">×</button>
+      </div>
+      <h2 id="trainer-routine-modal-title">{{rutinaEditandoId ? 'Editar rutina' : 'Registrar rutina'}}</h2>
+      <p *ngIf="rutinaForm.id_cliente" class="trainer-exercise-modal-context trainer-routine-modal-context">
+        Estudiante: <strong>{{nombreEstudianteRutinaActual}}</strong> · {{rutinaEditandoId ? 'Edita este plan sin cambiar los demás.' : 'Este plan se guardará para este estudiante.'}}
+      </p>
+      <form (ngSubmit)="crearRutina()" #formRutina="ngForm" class="trainer-exercise-modal-form trainer-routine-modal-form"
+        autocomplete="off" [attr.aria-busy]="guardandoRutina">
+        <label class="trainer-exercise-modal-label">Estudiante
+          <select [(ngModel)]="rutinaForm.id_cliente" name="rc" required
+            [disabled]="!!rutinaEditandoId || guardandoRutina">
+            <option [ngValue]="0">Seleccionar estudiante</option>
+            <option *ngFor="let c of clientes" [ngValue]="c.id_cliente">{{nombre(c)}}</option>
+          </select>
+        </label>
+        <label class="trainer-exercise-modal-label">Nombre de la rutina
+          <input type="text" [(ngModel)]="rutinaForm.nombre_rutina" name="rn" required maxlength="150"
+            [disabled]="guardandoRutina" placeholder="Ej. Fuerza para principiantes">
+        </label>
+        <label class="trainer-exercise-modal-label">Objetivo
+          <input type="text" [(ngModel)]="rutinaForm.objetivo" name="ro" maxlength="150"
+            [disabled]="guardandoRutina" placeholder="Ej. Ganar resistencia">
+        </label>
+        <div class="trainer-routine-modal-dates">
+          <label class="trainer-exercise-modal-label">Fecha de inicio
+            <input type="date" [(ngModel)]="rutinaForm.fecha_inicio" name="ri" required [disabled]="guardandoRutina">
+          </label>
+          <label class="trainer-exercise-modal-label">Fecha de fin
+            <input type="date" [(ngModel)]="rutinaForm.fecha_fin" name="rf"
+              [attr.min]="rutinaForm.fecha_inicio || null" [disabled]="guardandoRutina">
+          </label>
+        </div>
+        <label class="trainer-exercise-modal-label">Indicaciones generales
+          <textarea [(ngModel)]="rutinaForm.descripcion" name="rd" maxlength="1000" rows="2"
+            [disabled]="guardandoRutina" placeholder="Recomendaciones para el entrenamiento..."></textarea>
+        </label>
+        <p *ngIf="error" class="trainer-exercise-modal-error" role="alert">{{error}}</p>
+        <div class="trainer-exercise-modal-footer">
+          <button type="button" class="trainer-exercise-modal-cancel" (click)="cerrarModalRutina()"
+            [disabled]="guardandoRutina">Cancelar</button>
+          <button type="submit" class="trainer-exercise-modal-save"
+            [disabled]="guardandoRutina || gestionRutinasBloqueada || !formRutina.valid ||
+              !rutinaForm.id_cliente || !rutinaForm.nombre_rutina.trim() ||
+              !rutinaForm.fecha_inicio || (!!rutinaForm.fecha_fin && rutinaForm.fecha_fin < rutinaForm.fecha_inicio)">
+            {{guardandoRutina ? 'Guardando...' : rutinaEditandoId ? 'Guardar cambios' : 'Guardar rutina'}}
+          </button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <!-- Gestionar desde Mis estudiantes: selector de planes dentro de la misma pantalla. -->
+  <div *ngIf="seccion==='clientes' && gestionSocioSelectorAbierto"
+    class="trainer-exercise-modal-overlay trainer-student-plan-overlay"
+    (keydown.escape)="cerrarSelectorRutinasSocio()">
+    <section class="trainer-student-plan-dialog" role="dialog" aria-modal="true"
+      aria-labelledby="trainer-student-plan-title">
+      <header class="trainer-student-plan-heading">
+        <div>
+          <span>ESTUDIANTE SELECCIONADO</span>
+          <h2 id="trainer-student-plan-title">Gestionar rutina</h2>
+          <p>{{nombreEstudianteGestionado}} · Elige el plan que deseas trabajar.</p>
+        </div>
+        <button type="button" (click)="cerrarSelectorRutinasSocio()" aria-label="Cerrar">×</button>
+      </header>
+      <div class="trainer-student-plan-list">
+        <button *ngFor="let r of rutinasGestionSocio" type="button"
+          class="trainer-student-plan-option"
+          (click)="revisarCumplimientoDesdeSocio(r)"
+          [attr.aria-label]="'Revisar cumplimiento en '+r.nombre_rutina">
+          <span>
+            <strong>{{r.nombre_rutina}}</strong>
+            <small>{{r.detalles?.length || 0}} ejercicios · {{r.estado==='Inactivo'?'Borrador':r.estado==='Finalizado'?'Finalizada':'Activa'}}</small>
+          </span>
+          <span>Revisar cumplimiento</span>
+        </button>
+      </div>
+      <footer class="trainer-student-plan-footer">
+        <button type="button" (click)="cerrarSelectorRutinasSocio()">Cancelar</button>
+        <button type="button" (click)="iniciarRutinaDesdeSocio()">+ Nueva rutina</button>
+      </footer>
+    </section>
+  </div>
+
+  <!-- Un horario nuevo se guarda realmente en MySQL, vinculado a la cuenta de entrenador. -->
+  <div *ngIf="formularioHorarioAbierto" class="mg-coach-horario-overlay"
+       (keydown.escape)="cerrarFormularioHorario()">
+    <form class="mg-coach-horario-dialog" (ngSubmit)="guardarHorarioNuevo()"
+          #nuevoHorarioForm="ngForm" role="dialog" aria-modal="true"
+          aria-labelledby="mg-coach-horario-title" autocomplete="off">
+      <header class="mg-coach-horario-heading">
+        <div>
+          <h2 id="mg-coach-horario-title">Crear horario</h2>
+          <p>Registra una clase semanal en tu agenda de entrenador.</p>
+        </div>
+        <button type="button" (click)="cerrarFormularioHorario()" [disabled]="guardandoHorario"
+                class="mg-coach-horario-close" aria-label="Cerrar">×</button>
+      </header>
+      <div class="mg-coach-horario-body">
+        <p *ngIf="horarioDesdeEjemplo" class="mg-coach-horario-note">
+          Usarás estos datos de ejemplo para crear un horario real. No se modificará ningún registro existente.
+        </p>
+        <label>Actividad o nombre de la clase
+          <input name="nombreHorario" type="text" [(ngModel)]="horarioForm.nombre"
+                 maxlength="100" required placeholder="Ej.: Entrenamiento funcional"
+                 [disabled]="guardandoHorario">
+        </label>
+        <label>Día de la semana
+          <select name="diaHorario" [(ngModel)]="horarioForm.dia_semana"
+                  required [disabled]="guardandoHorario">
+            <option *ngFor="let dia of diasEntrenamiento" [value]="dia">{{dia}}</option>
+          </select>
+        </label>
+        <div class="mg-coach-horario-row">
+          <label>Hora de inicio
+            <input name="horaInicioHorario" type="time" [(ngModel)]="horarioForm.hora_inicio"
+                   required [disabled]="guardandoHorario">
+          </label>
+          <label>Hora de fin
+            <input name="horaFinHorario" type="time" [(ngModel)]="horarioForm.hora_fin"
+                   required [disabled]="guardandoHorario">
+          </label>
+        </div>
+        <label>Cupos máximos
+          <input name="cupoHorario" type="number" [(ngModel)]="horarioForm.cupo_maximo"
+                 required min="1" max="200" step="1" [disabled]="guardandoHorario">
+        </label>
+        <label>Descripción (opcional)
+          <textarea name="descripcionHorario" rows="2" [(ngModel)]="horarioForm.descripcion"
+                    maxlength="500" [disabled]="guardandoHorario"></textarea>
+        </label>
+        <p *ngIf="errorHorario" class="mg-coach-horario-error" role="alert">{{errorHorario}}</p>
+      </div>
+      <footer class="mg-coach-horario-footer">
+        <button type="button" class="mg-coach-horario-cancel"
+                (click)="cerrarFormularioHorario()" [disabled]="guardandoHorario">Cancelar</button>
+        <button type="submit" class="mg-coach-horario-save"
+                [disabled]="guardandoHorario || !nuevoHorarioForm.valid">
+          {{guardandoHorario ? 'Guardando...' : 'Guardar horario'}}
+        </button>
+      </footer>
+    </form>
+  </div>
+
   <!-- Diálogo propio de Mallqui Gym: nunca más ventanas genéricas de localhost. -->
   <div *ngIf="confirmacion as c" class="trainer-confirm-overlay">
-    <section class="trainer-confirm-dialog" role="dialog" aria-modal="true"
+    <section class="trainer-confirm-dialog" [class.trainer-confirm-dialog-logout]="c.tipo==='salir'" role="dialog" aria-modal="true"
       aria-labelledby="trainer-confirm-title" aria-describedby="trainer-confirm-description"
       (keydown.escape)="cerrarConfirmacion()">
-      <div class="trainer-confirm-icon" [class.destructive]="c.peligro" aria-hidden="true">
-        {{c.peligro ? '!' : '✓'}}
+      <div class="trainer-confirm-icon" [class.destructive]="c.peligro"
+        [class.trainer-confirm-icon-logout]="c.tipo==='salir'" aria-hidden="true">
+        <ng-container *ngIf="c.tipo==='salir'; else trainerOtherConfirmationIcon"><svg class="mallqui-exit-door-svg" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12.5 3.5H19a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1h-6.5"/><path d="M3.5 12h12"/><path d="m10.5 7 5 5-5 5"/></svg></ng-container>
+        <ng-template #trainerOtherConfirmationIcon>{{c.peligro ? '!' : '✓'}}</ng-template>
       </div>
       <div class="trainer-confirm-copy">
-        <span>CONFIRMAR ACCIÓN</span>
-        <h2 id="trainer-confirm-title">{{c.titulo}}</h2>
-        <p id="trainer-confirm-description">{{c.detalle}}</p>
+        <span *ngIf="c.tipo!=='salir'">CONFIRMAR ACCIÓN</span>
+        <h2 id="trainer-confirm-title">{{c.tipo==='salir' ? '¿Estás seguro de que quieres cerrar sesión?' : c.titulo}}</h2>
+        <p id="trainer-confirm-description">{{c.tipo==='salir' ? 'Tendrás que iniciar sesión nuevamente para continuar.' : c.detalle}}</p>
       </div>
       <div class="trainer-confirm-actions">
         <button type="button" class="trainer-confirm-cancel" autofocus
-          (click)="cerrarConfirmacion()"><svg class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-1"/></svg> Cancelar</button>
+          (click)="cerrarConfirmacion()"><svg *ngIf="c.tipo!=='salir'" class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-1"/></svg> Cancelar</button>
         <button type="button" class="trainer-confirm-submit"
           [class.destructive]="c.peligro" (click)="confirmarOperacion()">
-          <svg class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg> {{c.boton}}
+          <svg *ngIf="c.tipo!=='salir'" class="trainer-btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
+          <svg *ngIf="c.tipo==='salir'" class="trainer-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H18a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-8"/><path d="m13 8 4 4-4 4M17 12H4"/></svg> {{c.boton}}
         </button>
       </div>
     </section>
