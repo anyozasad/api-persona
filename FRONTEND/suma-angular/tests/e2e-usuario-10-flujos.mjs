@@ -117,6 +117,10 @@ try{
       await barra.getByText('PLANES Y PRECIOS',{exact:true}).press('Enter');
       await portada.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
       assert.equal(await portada.evaluate(()=>window.scrollY),0);
+      const bajoElMenu=await portada.evaluate(()=>
+        document.querySelector('.pricing .title').getBoundingClientRect().top >=
+        document.querySelector('.planes-nav').getBoundingClientRect().bottom);
+      assert.ok(bajoElMenu,'El menú debe dejar visible el título de Planes y precios');
       assert.equal(await asunto.inputValue(),'Prueba');
       assert.equal(await elegir.count(),3);
       await portada.screenshot({path:evidence+'/volver-a-planes-'+width+'.png',animations:'disabled'});

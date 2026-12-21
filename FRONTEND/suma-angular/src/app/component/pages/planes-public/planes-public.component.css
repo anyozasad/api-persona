@@ -198,11 +198,30 @@ nav a:hover{
   .plan-grid article.featured{transform:none}
 }
 @media(max-width:620px){
+  /* Mantener los ocho enlaces en cuatro filas sin tapar los títulos al navegar. */
+  .planes-page{--alto-menu:196px}
   .planes-shell{width:calc(100% - 28px)}
-  .nav-inner{min-height:118px;padding:12px 70px 12px 0;justify-content:flex-start}
-  nav{justify-content:flex-start;flex-wrap:wrap}
-  nav a{padding:12px 9px}
-  .pricing{padding-top:150px}
+  .nav-inner{height:var(--alto-menu);padding:10px 70px 10px 0}
+  nav{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-template-rows:repeat(4,1fr);
+    width:100%;
+    height:100%;
+    gap:0;
+  }
+  nav a{
+    display:flex;
+    align-items:center;
+    height:100%;
+    padding:0 3px;
+    white-space:normal;
+    font-size:clamp(11px,3vw,14px);
+    letter-spacing:0;
+  }
+  .login{flex-direction:column;gap:6px;font-size:13px}
+  .pricing{padding-top:calc(var(--alto-menu) + 34px)}
+  .planes-page .planes-contact{scroll-margin-top:var(--alto-menu)}
   .title h1{font-size:48px}
 }
 
