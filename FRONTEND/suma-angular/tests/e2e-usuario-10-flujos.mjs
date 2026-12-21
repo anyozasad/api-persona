@@ -74,8 +74,9 @@ try{
       ].map(([id_clase,nombre,dia_semana,hora_inicio,hora_fin,cupo_maximo])=>
         ({id_clase,nombre,dia_semana,hora_inicio,hora_fin,cupo_maximo,estado:'Activo'}));
       const membresias=[1,2,3].map(m=>({id_membresia:m,nombre:'Plan '+m,precio:50*m,duracion_meses:m}));
-      await portada.route('**/api/informacion-gym',route=>route.fulfill({json:{clases,membresias}}));
-      await portada.route('**/api/disponibilidad-clase/*',route=>route.fulfill({json:{id_clase:4,fechas:[]}}));
+      // El interceptor añade ?_ts=... a cada GET. Comparar solo la ruta.
+      await portada.route(url=>url.pathname==='/api/informacion-gym',route=>route.fulfill({json:{clases,membresias}}));
+      await portada.route(url=>url.pathname==='/api/disponibilidad-clase/4',route=>route.fulfill({json:{id_clase:4,fechas:[]}}));
       if(width===390)await portada.locator('.mq-mobile-toggle').click();
       await portada.locator('.mq-menu a[href="/clases-gym"]').click();
       await portada.waitForURL('**/clases-gym');
@@ -93,7 +94,7 @@ try{
       console.log('OK: Reservar sesión conserva tres tarjetas y abre el turno de las 08:00 a '+width+'px');
 
       // Ningún cobro. Probar la vuelta tras cancelar y una respuesta controlada de la API.
-      await portada.route('**/api/pagos/mercadopago/planes/invitado',route=>
+      await portada.route(url=>url.pathname==='/api/pagos/mercadopago/planes/invitado',route=>
         route.fulfill({status:503,json:{mensaje:'Plan de prueba sin cobro'}}));
       await portada.goto(base+'/planes?compra=12345678-1234-1234-1234-123456789012&estado=fallido',{waitUntil:'domcontentloaded'});
       await portada.waitForURL(base+'/planes');
