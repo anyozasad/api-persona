@@ -111,6 +111,12 @@ try{
       await asunto.fill('Prueba');
       await barra.getByText('PLANES Y PRECIOS',{exact:true}).click();
       await portada.waitForFunction(()=>window.scrollY<=1 && document.querySelector('.plan-grid').getBoundingClientRect().top<innerHeight);
+      // Interrumpir también un desplazamiento que todavía está animándose.
+      await barra.getByText('CONTACTO',{exact:true}).click();
+      await portada.waitForFunction(()=>window.scrollY>50);
+      await barra.getByText('PLANES Y PRECIOS',{exact:true}).press('Enter');
+      await portada.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
+      assert.equal(await portada.evaluate(()=>window.scrollY),0);
       assert.equal(await asunto.inputValue(),'Prueba');
       assert.equal(await elegir.count(),3);
       await portada.screenshot({path:evidence+'/volver-a-planes-'+width+'.png',animations:'disabled'});
