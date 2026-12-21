@@ -22,7 +22,7 @@ import { GymApiService } from '../../../core/services/gym-api.service';
             <a routerLink="/" fragment="victorias">VICTORIAS</a>
             <a routerLink="/" fragment="gimnasio">GIMNASIO</a>
             <a routerLink="/clases-gym">RESERVAR SESIÓN</a>
-            <a routerLink="/planes">PLANES Y PRECIOS</a>
+            <a routerLink="/planes" (click)="irAPlanes($event)">PLANES Y PRECIOS</a>
             <a href="#contacto-planes" (click)="irAContacto($event)">CONTACTO</a>
           </nav>
 
@@ -329,6 +329,18 @@ export class PlanesPublicComponent implements OnInit {
     });
   }
 
+  irAPlanes(event?: MouseEvent): void {
+    if (event && (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0)) return;
+    // El enrutador reutiliza la página cuando se pulsa el enlace desde Contacto.
+    const volverArriba = () => window.scrollTo({top: 0, left: 0, behavior: 'instant'});
+    volverArriba();
+    // Al interrumpir el desplazamiento suave hacia Contacto, el navegador
+    // puede aplicar un último movimiento que ya estaba en curso.
+    if (event) requestAnimationFrame(() => {
+      if (window.scrollY > 0) volverArriba();
+    });
+  }
+
   irAContacto(event: Event): void {
     event.preventDefault();
     document.getElementById('contacto-planes')?.scrollIntoView({behavior:'smooth',block:'start'});
@@ -369,7 +381,7 @@ export class PlanesPublicComponent implements OnInit {
   }
 
   ngOnInit():void {
-    window.scrollTo({top:0,left:0,behavior:'auto'});
+    this.irAPlanes();
     this.cargarPlanes();
     this.procesarRetornoDeMercadoPago();
   }

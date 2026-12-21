@@ -3,11 +3,12 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../auth.service';
+import { DniInputDirective } from '../../../core/ui/dni-input.directive';
 
 @Component({
   selector: 'app-register',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule, RouterLink, DniInputDirective],
   styleUrls: ['../mallqui-register.css'],
   encapsulation: ViewEncapsulation.None,
   template: `
@@ -55,7 +56,7 @@ import { AuthService } from '../../../auth.service';
             <div class="register-row">
               <label>
                 DNI
-                <div class="register-input-wrap"><span aria-hidden="true">▣</span><input name="nuevoDniGym" [(ngModel)]="dni" (ngModelChange)="dni = limpiarDni($event); error=''" placeholder="8 dígitos" inputmode="numeric" autocomplete="off" minlength="8" maxlength="8" pattern="[0-9]{8}" required></div>
+                <div class="register-input-wrap"><span aria-hidden="true">▣</span><input appDni type="text" name="nuevoDniGym" [(ngModel)]="dni" (ngModelChange)="error=''" placeholder="8 dígitos" inputmode="numeric" autocomplete="off" minlength="8" maxlength="8" pattern="[0-9]{8}" required></div>
               </label>
               <label>
                 Correo electrónico
@@ -118,10 +119,6 @@ export class RegisterComponent {
       const valor=String(this.route.snapshot.queryParamMap.get(clave)||'').trim();
       if(valor)this.parametrosRegreso[clave]=valor;
     }
-  }
-
-  limpiarDni(valor: string): string {
-    return String(valor || '').replace(/[^0-9]/g, '').slice(0, 8);
   }
 
   registrar(): void {

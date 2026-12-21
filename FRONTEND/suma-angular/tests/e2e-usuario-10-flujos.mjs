@@ -102,6 +102,25 @@ try{
       await elegir.first().waitFor();
       assert.equal(await elegir.count(),3);
       assert.equal(await portada.locator('.plan-guest-result,.plan-pay-dialog').count(),0);
+      // Contacto y los precios comparten la misma ruta. Pulsar otra vez debe
+      // volver a las tarjetas sin recargar, perder el formulario ni abrir un pago.
+      const barra=portada.locator('.planes-nav nav');
+      await barra.getByText('CONTACTO',{exact:true}).click();
+      await portada.waitForFunction(()=>document.querySelector('#contacto-planes').getBoundingClientRect().top<innerHeight/2);
+      const asunto=portada.locator('#contacto-planes input').first();
+      await asunto.fill('Prueba');
+      await barra.getByText('PLANES Y PRECIOS',{exact:true}).click();
+      await portada.waitForFunction(()=>window.scrollY<=1 && document.querySelector('.plan-grid').getBoundingClientRect().top<innerHeight);
+      // Interrumpir también un desplazamiento que todavía está animándose.
+      await barra.getByText('CONTACTO',{exact:true}).click();
+      await portada.waitForFunction(()=>window.scrollY>50);
+      await barra.getByText('PLANES Y PRECIOS',{exact:true}).press('Enter');
+      await portada.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
+      assert.equal(await portada.evaluate(()=>window.scrollY),0);
+      assert.equal(await asunto.inputValue(),'Prueba');
+      assert.equal(await elegir.count(),3);
+      await portada.screenshot({path:evidence+'/volver-a-planes-'+width+'.png',animations:'disabled'});
+      console.log('OK: Contacto vuelve al inicio de Planes y precios a '+width+'px');
       await elegir.first().click();
       await portada.locator('.plan-payment-error').waitFor();
       assert.ok(await elegir.first().isEnabled());
@@ -113,6 +132,41 @@ try{
       await dni.fill('1234567890');
       assert.equal(await dni.inputValue(),'12345678');
       console.log('OK: Planes, cancelación y límite de ocho dígitos del DNI a '+width+'px');
+
+      // Un doble de la API permite verificar el valor enviado sin buscar una cuenta
+      // real ni generar códigos de recuperación.
+      const enviados=[];
+      await portada.route(url=>url.pathname==='/api/auth/recovery-dni',route=>{
+        enviados.push(route.request().postDataJSON().dni);
+        return route.fulfill({status:422,json:{mensaje:'Prueba local de DNI'}});
+      });
+      await portada.goto(base+'/restablecer',{waitUntil:'domcontentloaded'});
+      const documento=portada.locator('input[name="dni"]');
+      const buscar=portada.getByRole('button',{name:/Buscar mi cuenta/});
+      await documento.waitFor();
+      assert.equal(await documento.getAttribute('maxlength'),'8');
+      await documento.pressSequentially('0a12-3456');
+      assert.equal(await documento.inputValue(),'0123456');
+      assert.ok(await buscar.isDisabled());
+      await documento.press('Enter');
+      assert.equal(enviados.length,0);
+      await documento.pressSequentially('7899');
+      assert.equal(await documento.inputValue(),'01234567');
+      assert.ok(await buscar.isEnabled());
+      await documento.fill('');
+      assert.ok(await buscar.isDisabled());
+      await documento.evaluate(input=>{
+        const data=new DataTransfer();
+        data.setData('text/plain','01 234-56789');
+        input.dispatchEvent(new ClipboardEvent('paste',{clipboardData:data,bubbles:true,cancelable:true}));
+      });
+      assert.equal(await documento.inputValue(),'01234567');
+      assert.ok(await buscar.isEnabled());
+      await portada.screenshot({path:evidence+'/dni-'+width+'.png',animations:'disabled'});
+      await buscar.click();
+      await portada.getByText('Prueba local de DNI').waitFor();
+      assert.deepEqual(enviados,['01234567']);
+      console.log('OK: Recuperación exige 8 dígitos al escribir y pegar a '+width+'px');
     }finally{await portada.close();}
   }
 
