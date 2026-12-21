@@ -1,0 +1,56 @@
+# Mallqui Gym: backend Laravel 12 en Render.
+# Variables sensibles se solicitan al crear el Blueprint; NO subir contraseñas a GitHub.
+services:
+  - type: web
+    name: mallqui-gym-api
+    runtime: docker
+    plan: free
+    region: virginia
+    repo: https://github.com/anyozasad/api-persona
+    branch: main
+    rootDir: BACKEND
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /up
+    autoDeployTrigger: commit
+    envVars:
+      - key: APP_NAME
+        value: Mallqui Gym
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_URL
+        value: https://mallqui-gym-api.onrender.com
+      - key: APP_TIMEZONE
+        value: America/Lima
+      - key: APP_KEY
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: LOG_LEVEL
+        value: warning
+      - key: DB_CONNECTION
+        value: mysql
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: "3306"
+      - key: DB_DATABASE
+        value: gym_system
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+      - key: SESSION_DRIVER
+        value: file
+      - key: CACHE_STORE
+        value: file
+      - key: QUEUE_CONNECTION
+        value: sync
+      - key: MAIL_MAILER
+        value: log

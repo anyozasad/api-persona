@@ -1,0 +1,1054 @@
+:host{
+  display:block;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+.classes-page{
+  --bg:#211f26;
+  --nav:#26232b;
+  --card:#2a262e;
+  --accent:#ff6047;
+  min-height:100vh;
+  background:var(--bg);
+  color:#fff;
+  font-family:"Arial Narrow","Roboto Condensed","Segoe UI",Arial,sans-serif;
+}
+
+.classes-shell{
+  width:min(1180px,calc(100% - 44px));
+  margin:0 auto;
+}
+
+/* =========================================================
+   NAVBAR · MISMO ESTILO DEL PRINCIPAL
+   ========================================================= */
+.classes-nav{
+  position:fixed;
+  z-index:1000;
+  top:0;
+  left:0;
+  right:0;
+  height:92px;
+  background:var(--nav);
+  border-bottom:1px solid rgba(255,255,255,.035);
+}
+
+.classes-shell.nav-inner{
+  position:relative;
+  width:min(1080px,calc(100% - 80px));
+  height:92px;
+  min-height:92px;
+  margin:0 auto;
+  padding:0 120px 0 0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.classes-nav nav{
+  width:860px;
+  max-width:calc(100% - 10px);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:0;
+  flex-wrap:nowrap;
+}
+
+.classes-nav nav a,
+.classes-nav nav a:link,
+.classes-nav nav a:visited,
+.classes-nav nav a:focus{
+  flex:0 0 auto;
+  margin:0;
+  padding:34px 0 32px;
+  color:#d6d1d3;
+  opacity:.92;
+  font-family:"Arial Narrow","Roboto Condensed","Segoe UI",Arial,sans-serif;
+  font-size:15px;
+  font-weight:400;
+  letter-spacing:-.15px;
+  line-height:1;
+  white-space:nowrap;
+  text-decoration:none;
+  text-shadow:none;
+  outline:none;
+  transform:none;
+  animation:none;
+  transition:color .25s ease,opacity .25s ease;
+}
+
+.classes-nav nav a:hover{
+  color:var(--accent);
+  opacity:1;
+}
+
+.classes-nav nav a:active{
+  color:var(--accent);
+  opacity:.78;
+}
+
+.classes-nav nav a::before,
+.classes-nav nav a::after{
+  content:none;
+  display:none;
+}
+
+.login{
+  position:absolute;
+  right:0;
+  top:50%;
+  transform:translateY(-50%);
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:10px;
+  color:var(--accent);
+  opacity:.92;
+  text-decoration:none;
+  font-size:16px;
+  font-weight:400;
+  animation:none;
+  transition:color .25s ease,opacity .25s ease;
+}
+
+.login:hover{
+  color:#ff725e;
+  opacity:1;
+}
+
+.login:active{
+  opacity:.78;
+}
+
+.user-icon{
+  position:relative;
+  width:30px;
+  height:30px;
+  flex:0 0 30px;
+  border-radius:50%;
+  background:var(--accent);
+  transform:none;
+  animation:none;
+  box-shadow:none;
+}
+
+.user-icon i{
+  position:absolute;
+  left:50%;
+  top:6px;
+  width:9px;
+  height:9px;
+  transform:translateX(-50%);
+  border-radius:50%;
+  background:#211f26;
+}
+
+.user-icon b{
+  position:absolute;
+  left:50%;
+  bottom:4px;
+  width:18px;
+  height:10px;
+  transform:translateX(-50%);
+  border-radius:10px 10px 4px 4px;
+  background:#211f26;
+}
+
+/* =========================================================
+   MIS CLASES · COMPOSICIÓN TIPO WIX
+   ========================================================= */
+.classes-main{
+  min-height:100vh;
+  padding:92px 0 0;
+  background:var(--bg);
+}
+
+.classes-content{
+  width:100%;
+  max-width:none;
+  padding:96px 0 98px;
+}
+
+.title{
+  display:block;
+  margin:0 0 160px;
+  text-align:center;
+  opacity:1;
+  transform:none;
+  animation:none;
+}
+
+.title h1{
+  display:inline-block;
+  margin:0;
+  color:#fff;
+  font-family:"Bahnschrift Condensed","Arial Narrow","Roboto Condensed",Arial,sans-serif;
+  font-size:72px;
+  line-height:1;
+  font-weight:600;
+  letter-spacing:.6px;
+  opacity:1;
+  transform:none;
+  animation:none;
+}
+
+.class-grid{
+  width:944px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:repeat(3,292px);
+  gap:34px;
+  align-items:start;
+  justify-content:center;
+}
+
+.class-grid article{
+  width:292px;
+  height:365px;
+  min-height:365px;
+  margin:0;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  background:var(--card);
+  border:1px solid rgba(255,255,255,.04);
+  box-shadow:none;
+  opacity:1;
+  transform:none;
+  filter:none;
+  animation:none;
+  transition:none;
+}
+
+.class-image-wrap{
+  width:100%;
+  height:195px;
+  flex:0 0 195px;
+  overflow:hidden;
+  background:#18171b;
+}
+
+.class-grid img{
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:cover;
+  object-position:center;
+  filter:saturate(.82) contrast(1.03) brightness(.82);
+}
+
+.class-body{
+  height:170px;
+  flex:1;
+  padding:27px 25px 24px;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+}
+
+.class-body h2{
+  min-height:0;
+  margin:0;
+  color:#fff;
+  font-family:"Bahnschrift Condensed","Arial Narrow","Roboto Condensed",Arial,sans-serif;
+  font-size:19px;
+  line-height:1.14;
+  font-weight:600;
+  letter-spacing:.1px;
+}
+
+.class-body p,
+.class-meta{
+  display:none;
+}
+
+.class-price{
+  margin:20px 0 0;
+  color:#fff;
+  font-family:"Bahnschrift Condensed","Arial Narrow","Roboto Condensed",Arial,sans-serif;
+  font-size:14px;
+  font-weight:400;
+}
+
+.class-body>a,
+.class-body>a:link,
+.class-body>a:visited,
+.class-body>a:focus{
+  width:auto;
+  min-width:110px;
+  height:38px;
+  min-height:38px;
+  margin-top:auto;
+  padding:0 15px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border:0;
+  border-radius:0;
+  background:var(--accent);
+  color:#211f26;
+  text-decoration:none;
+  font-family:"Bahnschrift Condensed","Arial Narrow","Roboto Condensed",Arial,sans-serif;
+  font-size:14px;
+  font-weight:400;
+  box-shadow:none;
+  transform:none;
+  animation:none;
+  transition:background .22s ease,color .22s ease;
+}
+
+.class-body>a:hover{
+  background:#ff725e;
+  color:#211f26;
+}
+
+.class-body>a:active{
+  background:#ef553f;
+}
+
+/* =========================================================
+   CONTACTO
+   ========================================================= */
+.classes-contact{
+  margin:0;
+  padding:76px 0 88px;
+  background:var(--accent);
+  color:#211f26;
+}
+
+.classes-contact-inner{
+  width:min(1110px,calc(100% - 44px));
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:.8fr 1.25fr;
+  gap:90px;
+  align-items:start;
+}
+
+.classes-contact-kicker{
+  font-size:38px;
+  line-height:1;
+  letter-spacing:11px;
+  font-weight:500;
+}
+
+.classes-contact-copy h2{
+  margin:70px 0 18px;
+  font-size:30px;
+  line-height:1.1;
+  font-weight:600;
+}
+
+.classes-contact-copy p{
+  max-width:390px;
+  margin:0;
+  font:400 15px/1.6 Arial,sans-serif;
+}
+
+.classes-contact-form{
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+
+.classes-contact-form .form-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+}
+
+.classes-contact-form label{
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+  color:#211f26;
+  font-size:15px;
+  font-weight:400;
+}
+
+.classes-contact-form input,
+.classes-contact-form textarea{
+  width:100%;
+  border:1px solid #211f26;
+  border-radius:0;
+  background:transparent;
+  color:#211f26;
+  padding:12px 13px;
+  outline:none;
+  font:400 15px Arial,sans-serif;
+}
+
+.classes-contact-form input{
+  height:52px;
+}
+
+.classes-contact-form textarea{
+  resize:vertical;
+}
+
+.classes-contact-form button{
+  align-self:flex-start;
+  min-width:138px;
+  height:48px;
+  border:1px solid #211f26;
+  border-radius:0;
+  background:#211f26;
+  color:#fff;
+  cursor:pointer;
+  font-weight:600;
+}
+
+/* =========================================================
+   CHAT FLOTANTE · IGUAL AL BOTÓN PRINCIPAL
+   ========================================================= */
+.chat-link,
+.chat-link:link,
+.chat-link:visited,
+.chat-link:focus{
+  position:fixed;
+  z-index:9999;
+  right:26px;
+  bottom:26px;
+  width:64px;
+  height:64px;
+  display:grid;
+  place-items:center;
+  border:0;
+  border-radius:50%;
+  background:var(--accent);
+  color:#211f26;
+  text-decoration:none;
+  box-shadow:0 12px 32px rgba(0,0,0,.28);
+  cursor:pointer;
+  transform:none;
+  animation:none;
+  transition:transform .2s ease,box-shadow .2s ease,background .2s ease;
+}
+
+.chat-link:hover{
+  transform:translateY(-3px) scale(1.04);
+  background:#ff715c;
+  box-shadow:0 16px 38px rgba(0,0,0,.34);
+}
+
+.chat-link:active{
+  transform:scale(.96);
+}
+
+.chat-link span{
+  position:relative;
+  width:29px;
+  height:24px;
+  display:block;
+  border-radius:14px;
+  background:#211f26;
+  color:transparent;
+  font-size:0;
+  line-height:0;
+}
+
+.chat-link span::before{
+  content:"";
+  position:absolute;
+  top:10px;
+  left:9px;
+  width:4px;
+  height:4px;
+  border-radius:50%;
+  background:var(--accent);
+  box-shadow:8px 0 0 var(--accent);
+}
+
+.chat-link span::after{
+  content:"";
+  position:absolute;
+  left:4px;
+  bottom:-5px;
+  width:10px;
+  height:10px;
+  background:#211f26;
+  clip-path:polygon(0 0,100% 0,0 100%);
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width:1180px) and (min-width:981px){
+  .class-grid{
+    width:900px;
+    grid-template-columns:repeat(3,278px);
+    gap:33px;
+  }
+
+  .class-grid article{
+    width:278px;
+  }
+}
+
+@media (max-width:1059px){
+  .classes-shell.nav-inner{
+    width:calc(100% - 40px);
+    padding-right:92px;
+  }
+
+  .classes-nav nav{
+    overflow-x:auto;
+    justify-content:flex-start;
+    gap:24px;
+    scrollbar-width:none;
+  }
+
+  .classes-nav nav::-webkit-scrollbar{
+    display:none;
+  }
+}
+
+@media (max-width:980px){
+  .classes-nav{
+    height:auto;
+    min-height:92px;
+  }
+
+  .classes-shell.nav-inner{
+    min-height:92px;
+    height:auto;
+    padding:12px 82px 12px 0;
+    justify-content:flex-start;
+  }
+
+  .classes-nav nav{
+    width:100%;
+  }
+
+  .classes-main{
+    padding-top:92px;
+  }
+
+  .classes-content{
+    width:calc(100% - 36px);
+    padding:72px 0 76px;
+  }
+
+  .title{
+    margin-bottom:82px;
+  }
+
+  .title h1{
+    font-size:58px;
+  }
+
+  .class-grid{
+    width:100%;
+    grid-template-columns:1fr;
+    gap:28px;
+  }
+
+  .class-grid article{
+    width:min(520px,100%);
+    height:auto;
+    min-height:0;
+    margin:0 auto;
+  }
+
+  .class-image-wrap{
+    height:250px;
+    flex-basis:250px;
+  }
+
+  .class-body{
+    height:auto;
+    min-height:210px;
+  }
+
+  .classes-contact-inner{
+    grid-template-columns:1fr;
+    gap:48px;
+  }
+}
+
+@media (max-width:620px){
+  .classes-shell.nav-inner{
+    width:calc(100% - 28px);
+  }
+
+  .classes-content{
+    width:calc(100% - 28px);
+  }
+
+  .title{
+    margin-bottom:54px;
+  }
+
+  .title h1{
+    font-size:48px;
+  }
+
+  .class-image-wrap{
+    height:220px;
+    flex-basis:220px;
+  }
+
+  .classes-contact-inner{
+    width:calc(100% - 28px);
+  }
+
+  .classes-contact-form .form-row{
+    grid-template-columns:1fr;
+  }
+
+  .classes-contact-kicker{
+    font-size:30px;
+    letter-spacing:7px;
+  }
+
+  .chat-link{
+    right:16px;
+    bottom:16px;
+    width:60px;
+    height:60px;
+  }
+}
+
+@media (prefers-reduced-motion:reduce){
+  .classes-nav nav a,
+  .login,
+  .class-body>a,
+  .chat-link{
+    transition:none;
+  }
+}
+
+
+/* =========================================================
+   CHAT PANEL FUNCIONAL · MIS CLASES
+   El botón ya no navega a otra ruta: abre/cierra este panel.
+   ========================================================= */
+.classes-chat-panel{
+  position:fixed;
+  z-index:9998;
+  right:26px;
+  bottom:105px;
+  width:365px;
+  height:535px;
+  display:grid;
+  grid-template-rows:auto 1fr auto;
+  overflow:hidden;
+  background:#ffd3cc;
+  border:1px solid rgba(33,31,38,.12);
+  box-shadow:0 20px 60px rgba(0,0,0,.30);
+}
+
+.classes-chat-header{
+  min-height:86px;
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:16px;
+  padding:18px 18px 14px;
+  background:var(--accent);
+  color:#211f26;
+}
+
+.classes-chat-header strong{
+  display:block;
+  margin-bottom:8px;
+  font-size:17px;
+}
+
+.classes-chat-header span{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  font:400 12px/1.35 Arial,sans-serif;
+}
+
+.classes-chat-header span i{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#31c55b;
+}
+
+.classes-chat-header button{
+  width:28px;
+  height:28px;
+  display:grid;
+  place-items:center;
+  padding:0;
+  border:0;
+  background:transparent;
+  color:#211f26;
+  font-size:30px;
+  line-height:1;
+  cursor:pointer;
+}
+
+.classes-chat-messages{
+  overflow-y:auto;
+  padding:18px;
+  background:#ffd3cc;
+}
+
+.classes-chat-welcome{
+  max-width:82%;
+  padding:13px 14px;
+  background:#fff0ed;
+  color:#2a252a;
+  border-radius:14px 14px 14px 4px;
+  box-shadow:0 5px 16px rgba(0,0,0,.06);
+}
+
+.classes-chat-welcome strong{
+  display:block;
+  margin-bottom:6px;
+}
+
+.classes-chat-welcome p{
+  margin:0;
+  font:400 13px/1.5 Arial,sans-serif;
+}
+
+.classes-chat-message{
+  max-width:82%;
+  margin-top:12px;
+  padding:11px 13px;
+  border-radius:14px;
+  font:400 13px/1.45 Arial,sans-serif;
+}
+
+.classes-chat-message.usuario{
+  margin-left:auto;
+  background:#211f26;
+  color:#fff;
+  border-bottom-right-radius:4px;
+}
+
+.classes-chat-message.gym{
+  margin-right:auto;
+  background:#fff0ed;
+  color:#2a252a;
+  border-bottom-left-radius:4px;
+}
+
+.classes-chat-input{
+  min-height:68px;
+  display:grid;
+  grid-template-columns:1fr 44px;
+  align-items:center;
+  gap:8px;
+  padding:10px 12px;
+  background:#fff;
+  border-top:1px solid rgba(33,31,38,.10);
+}
+
+.classes-chat-input input{
+  width:100%;
+  min-height:46px;
+  border:0;
+  outline:none;
+  padding:0 8px;
+  color:#2b272d;
+  background:#fff;
+  font:400 13px Arial,sans-serif;
+}
+
+.classes-chat-input button{
+  width:42px;
+  height:42px;
+  border:0;
+  border-radius:50%;
+  background:var(--accent);
+  color:#211f26;
+  font-size:18px;
+  cursor:pointer;
+}
+
+.chat-link.open{
+  transform:none;
+}
+
+@media(max-width:620px){
+  .classes-chat-panel{
+    left:14px;
+    right:14px;
+    bottom:90px;
+    width:auto;
+    height:min(535px,calc(100vh - 120px));
+  }
+}
+
+
+/* AJUSTE 16:57 · TARJETAS MÁS GRANDES */
+@media (min-width:981px){
+  .class-grid{
+    width:1110px !important;
+    grid-template-columns:repeat(3,340px) !important;
+    gap:45px !important;
+  }
+
+  .class-grid article{
+    width:340px !important;
+    height:420px !important;
+    min-height:420px !important;
+  }
+
+  .class-image-wrap{
+    height:225px !important;
+    flex:0 0 225px !important;
+  }
+
+  .class-body{
+    height:195px !important;
+    padding:30px 28px 26px !important;
+  }
+
+  .class-body h2{
+    font-size:22px !important;
+    line-height:1.15 !important;
+  }
+
+  .class-price{
+    margin-top:22px !important;
+    font-size:16px !important;
+  }
+
+  .class-body>a,
+  .class-body>a:link,
+  .class-body>a:visited,
+  .class-body>a:focus{
+    min-width:130px !important;
+    height:42px !important;
+    min-height:42px !important;
+    padding:0 18px !important;
+    font-size:15px !important;
+  }
+}
+
+@media (max-width:1180px) and (min-width:981px){
+  .class-grid{
+    width:1020px !important;
+    grid-template-columns:repeat(3,320px) !important;
+    gap:30px !important;
+  }
+
+  .class-grid article{
+    width:320px !important;
+  }
+}
+
+
+/* =========================================================
+   ENTRADA PROFESIONAL · RESERVAR SESIÓN
+   ========================================================= */
+.classes-page .title{
+  animation:classesTitleIn .72s .06s cubic-bezier(.22,.8,.22,1) both;
+}
+.classes-page .class-grid article{
+  opacity:0;
+  animation:classesCardIn .68s cubic-bezier(.22,.8,.22,1) forwards !important;
+}
+.classes-page .class-grid article:nth-child(1){animation-delay:.16s !important}
+.classes-page .class-grid article:nth-child(2){animation-delay:.24s !important}
+.classes-page .class-grid article:nth-child(3){animation-delay:.32s !important}
+
+@keyframes classesTitleIn{
+  from{opacity:0;transform:translateY(30px);letter-spacing:.08em}
+  to{opacity:1;transform:translateY(0);letter-spacing:inherit}
+}
+@keyframes classesCardIn{
+  from{opacity:0;transform:translateY(38px) scale(.985)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .classes-page .title,
+  .classes-page .class-grid article{
+    animation:none !important;
+    opacity:1 !important;
+    transform:none !important;
+  }
+}
+
+
+/* NAV SECUNDARIO · ANIMACION COMPLETA TIPO WIX 17:12 */
+.classes-nav nav a,
+.classes-nav nav a:link,
+.classes-nav nav a:visited,
+.classes-nav nav a:focus{
+  position:relative !important;
+  color:#d6d1d3 !important;
+  opacity:.92 !important;
+  transform:translateY(0) !important;
+  animation:classesNavEnter .52s cubic-bezier(.22,.8,.22,1) backwards !important;
+  transition:
+    color .24s ease,
+    opacity .24s ease,
+    transform .24s cubic-bezier(.22,.8,.22,1) !important;
+}
+
+.classes-nav nav a:nth-child(1){animation-delay:.04s !important}
+.classes-nav nav a:nth-child(2){animation-delay:.08s !important}
+.classes-nav nav a:nth-child(3){animation-delay:.12s !important}
+.classes-nav nav a:nth-child(4){animation-delay:.16s !important}
+.classes-nav nav a:nth-child(5){animation-delay:.20s !important}
+.classes-nav nav a:nth-child(6){animation-delay:.24s !important}
+.classes-nav nav a:nth-child(7){animation-delay:.28s !important}
+
+.classes-nav nav a:hover,
+.classes-nav nav a:focus-visible{
+  color:#ff6047 !important;
+  opacity:1 !important;
+  transform:translateY(-2px) !important;
+}
+
+.classes-nav nav a:active{
+  color:#ff6047 !important;
+  opacity:.82 !important;
+  transform:translateY(0) scale(.97) !important;
+}
+
+.classes-nav nav a::before,
+.classes-nav nav a::after{
+  content:none !important;
+  display:none !important;
+}
+
+.classes-nav .login,
+.classes-nav .login:link,
+.classes-nav .login:visited,
+.classes-nav .login:focus{
+  position:absolute !important;
+  overflow:visible !important;
+  color:#ff6047 !important;
+  opacity:.94 !important;
+  transform:translateY(-50%) !important;
+  animation:classesLoginEnter .58s .30s cubic-bezier(.22,.8,.22,1) backwards !important;
+  transition:
+    color .26s ease,
+    opacity .26s ease,
+    filter .26s ease !important;
+}
+
+.classes-nav .login::before{
+  content:"" !important;
+  position:absolute !important;
+  left:-14px !important;
+  right:-14px !important;
+  top:-11px !important;
+  bottom:-11px !important;
+  display:block !important;
+  border:1px solid rgba(255,96,71,0) !important;
+  border-radius:999px !important;
+  background:rgba(255,96,71,0) !important;
+  opacity:0 !important;
+  transform:scale(.88) !important;
+  pointer-events:none !important;
+  transition:
+    opacity .26s ease,
+    transform .30s cubic-bezier(.2,.9,.2,1),
+    border-color .26s ease,
+    background-color .26s ease !important;
+}
+
+.classes-nav .login:hover,
+.classes-nav .login:focus-visible{
+  color:#ff725e !important;
+  opacity:1 !important;
+  filter:brightness(1.06) !important;
+  transform:translateY(-50%) !important;
+}
+
+.classes-nav .login:hover::before,
+.classes-nav .login:focus-visible::before{
+  opacity:1 !important;
+  transform:scale(1) !important;
+  border-color:rgba(255,96,71,.48) !important;
+  background:rgba(255,96,71,.045) !important;
+}
+
+.classes-nav .user-icon{
+  transform:none !important;
+  animation:none !important;
+  transition:
+    transform .28s cubic-bezier(.2,.9,.2,1),
+    box-shadow .28s ease,
+    filter .28s ease !important;
+}
+
+.classes-nav .login:hover .user-icon,
+.classes-nav .login:focus-visible .user-icon{
+  transform:scale(1.09) !important;
+  box-shadow:0 0 0 5px rgba(255,96,71,.10) !important;
+  filter:brightness(1.08) !important;
+}
+
+.classes-nav .login:active .user-icon{
+  transform:scale(.94) !important;
+}
+
+@keyframes classesNavEnter{
+  from{opacity:0;transform:translateY(-8px)}
+  to{opacity:.92;transform:translateY(0)}
+}
+
+@keyframes classesLoginEnter{
+  from{opacity:0;transform:translateY(calc(-50% - 8px)) scale(.96)}
+  to{opacity:.94;transform:translateY(-50%) scale(1)}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .classes-nav nav a,
+  .classes-nav .login,
+  .classes-nav .user-icon,
+  .classes-nav .login::before{
+    animation:none !important;
+    transition:none !important;
+  }
+}
+
+
+/* FIX NAV HOVER 17:23 · liberar propiedades tras animacion */
+/*
+  La animación de entrada usa fill-mode "backwards".
+  Así, al terminar, transform/opacity vuelven al control normal del hover.
+  Evita el bug donde el menú quedaba visualmente "pegado" tras entrar o regresar.
+*/
+
+/* MALLQUI NAV UNIFICADO · HOME / CLASES / PLANES · 2026-11-07 */
+/* El menú de las pantallas secundarias replica la tipografía
+   de Inicio; no modifica navegación, altura ni tarjetas. */
+@media (min-width:1060px){
+  .classes-nav nav a,
+  .classes-nav nav a:link,
+  .classes-nav nav a:visited,
+  .classes-nav nav a:focus{
+    color:#f5f3f4 !important;
+    opacity:1 !important;
+    font-family:"Arial Narrow","Roboto Condensed",Arial,sans-serif !important;
+    font-size:14px !important;
+    font-weight:400 !important;
+    letter-spacing:.45px !important;
+    white-space:nowrap !important;
+    text-decoration:none !important;
+  }
+  .classes-nav nav a:hover,
+  .classes-nav nav a:focus-visible{
+    color:#ff6047 !important;
+    opacity:1 !important;
+  }
+}
+
+
+/* Clases: sesiones publicadas únicamente desde la BD */
+.classes-page .classes-feedback{max-width:920px;margin:24px auto;padding:30px;text-align:center;border:1px solid #ffffff2a;border-radius:17px;background:#ffffff0a;font:500 15px/1.6 Inter,"Segoe UI",Arial,sans-serif}
+.classes-page .classes-feedback h2{font-size:25px;color:#fff}
+.classes-page .classes-feedback p{color:#c6c0c8}
+.classes-page .classes-feedback.classes-error{border-color:#ff746c9e;color:#ffaaa7}
+.classes-page .classes-feedback button{background:#ff6047;border:0;border-radius:9px;padding:12px 20px;color:white;font-weight:800;cursor:pointer}
+.classes-page .class-membership-note{color:#c6bac1;font:500 12px/1.55 Inter,"Segoe UI",Arial,sans-serif;margin:6px 0 14px}
+.classes-page .class-price span{font-size:.85em;color:#dbd3d7}
+.classes-page a:focus-visible,.classes-page button:focus-visible{outline:3px solid #ff9a88;outline-offset:3px}

@@ -1,0 +1,154 @@
+/* Mallqui Gym: interfaz del socio, cabecera táctil compacta.
+   Conserva los botones inferiores y todas las acciones de cuenta. */
+@media(max-width:700px){
+  .member-page .member-topbar.mallqui-apex-header{
+    position:sticky!important;
+    top:0!important;
+    width:100%!important;
+    height:64px!important;
+    min-height:64px!important;
+    max-height:64px!important;
+    padding:0!important;
+    background:#14171c!important;
+    z-index:100!important;
+  }
+  .member-page .mallqui-apex-nav{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) auto!important;
+    align-items:center!important;
+    gap:8px!important;
+    width:100%!important;
+    height:64px!important;
+    min-height:64px!important;
+    max-height:64px!important;
+    padding:0 12px!important;
+    margin:0!important;
+  }
+  .member-page .mallqui-apex-brand{
+    min-width:0!important;
+    max-width:100%!important;
+    padding:0!important;
+    gap:7px!important;
+    overflow:hidden!important;
+  }
+  .member-page .mallqui-apex-brand img{
+    width:34px!important;
+    height:34px!important;
+    flex:0 0 34px!important;
+  }
+  .member-page .mallqui-apex-brand span{
+    display:flex!important;
+    min-width:0!important;
+    flex-direction:column!important;
+  }
+  .member-page .mallqui-apex-brand b{
+    font-size:clamp(13px,4vw,17px)!important;
+    white-space:nowrap!important;
+    letter-spacing:0!important;
+  }
+  .member-page .mallqui-apex-brand small{
+    display:none!important;
+  }
+  .member-page .mallqui-apex-menu{
+    display:none!important;
+  }
+  .member-page .mallqui-apex-user{
+    display:flex!important;
+    grid-column:2!important;
+    grid-row:1!important;
+    align-items:center!important;
+    gap:5px!important;
+    margin-left:auto!important;
+    min-width:0!important;
+    flex-wrap:nowrap!important;
+  }
+  .member-page .mallqui-apex-bell,
+  .member-page .mallqui-apex-profile,
+  .member-page .mallqui-apex-logout{
+    display:grid!important;
+    place-items:center!important;
+    width:44px!important;
+    height:44px!important;
+    min-width:44px!important;
+    min-height:44px!important;
+    max-width:44px!important;
+    padding:0!important;
+    margin:0!important;
+    border-radius:4px!important;
+    box-shadow:none!important;
+  }
+  .member-page .mallqui-apex-profile>div{display:none!important}
+  .member-page .mallqui-apex-profile>span{
+    display:grid!important;
+    place-items:center!important;
+    width:27px!important;
+    height:27px!important;
+    min-width:27px!important;
+    border-radius:4px!important;
+    font-size:13px!important;
+  }
+  .member-page .mallqui-apex-bell svg,
+  .member-page .mallqui-apex-logout svg{
+    width:19px!important;
+    height:19px!important;
+  }
+}
+@media(max-width:360px){
+  .member-page .mallqui-apex-nav{padding:0 8px!important;gap:4px!important}
+  .member-page .mallqui-apex-user{gap:3px!important}
+  .member-page .mallqui-apex-brand img{width:29px!important;height:29px!important;flex-basis:29px!important}
+  .member-page .mallqui-apex-brand b{font-size:12px!important}
+}
+
+/* Ajuste táctil: se conserva la navegación inferior y los módulos existentes. */
+@media(max-width:700px){
+  .member-page .member-topbar.mallqui-apex-header,
+  .member-page .mallqui-apex-nav{box-sizing:border-box!important;}
+  .member-page .mallqui-apex-brand b{display:block!important;overflow:hidden!important;text-overflow:ellipsis!important;}
+  .member-page .mallqui-apex-brand{min-height:44px!important;}
+  .member-page .member-mobile-bottom-nav{box-sizing:border-box!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;}
+  .member-page .member-mobile-bottom-nav button{min-width:0!important;min-height:52px!important;border-radius:4px!important;}
+  .member-page .member-mobile-bottom-nav button span{white-space:normal!important;overflow-wrap:normal!important;font-size:11px!important;line-height:1.15!important;text-align:center!important;}
+}
+
+
+/* ORIENTACIÓN BREVE DEL SOCIO: el entrenador dirige los ejercicios */
+.member-page .member-one-task-guide{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;
+  margin:10px 18px 12px;padding:12px 15px;background:#19242b;
+  border:1px solid #37434b;border-left:3px solid #ee526a;border-radius:3px;
+  color:#f0f3f5;line-height:1.5
+}
+.member-page .member-one-task-guide b{
+  font-size:12px;font-weight:850;letter-spacing:.07em;color:#ff8091
+}
+.member-page .member-one-task-guide span{font-size:13px;color:#e1e7eb;flex:1 1 260px}
+@media(max-width:620px){
+  .member-page .member-one-task-guide{margin:8px 12px;padding:11px}
+  .member-page .member-one-task-guide span{font-size:12px}
+}
+
+/* Ubicación y navegación de regreso: una sola acción útil por pantalla. */
+.member-page .member-main .member-task-path{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px 18px;flex-wrap:wrap;margin:8px 18px 4px;
+  padding:6px 2px 11px;border-bottom:1px solid #37444e;
+}
+.member-page .member-task-breadcrumb{
+  display:inline-flex;flex-wrap:wrap;align-items:center;
+  gap:5px;color:#b8c4cb;font-size:12px;line-height:1.5;
+  font-weight:650;overflow-wrap:anywhere;
+}
+.member-page .member-task-breadcrumb i{color:#ed6479;font-style:normal;padding:0 3px}
+.member-page .member-task-breadcrumb strong{color:#f4f7f8;font-weight:800}
+.member-page .member-task-return{
+  min-height:42px;padding:8px 13px;cursor:pointer;
+  background:#29343c;border:1px solid #53626c;border-radius:4px;
+  color:#f2f5f6;font-size:13px;font-weight:750;
+}
+.member-page .member-task-return:hover{background:#3a4750}
+.member-page .member-task-return:focus-visible{outline:3px solid #f15970;outline-offset:2px}
+@media(max-width:620px){
+  .member-page .member-main .member-task-path{margin:7px 12px 3px;padding-bottom:10px}
+  .member-page .member-task-return{min-height:44px}
+}

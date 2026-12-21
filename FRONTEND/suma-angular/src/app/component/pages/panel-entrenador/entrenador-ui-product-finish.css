@@ -1,0 +1,1995 @@
+/* MALLQUI GYM / ENTRENADOR — sistema visual final.
+   Diseño profesional de trabajo, consistente con el administrador.
+   Las acciones permanecen conectadas a las funciones existentes. */
+.trainer-page{
+  --gym-night:#0c1016;
+  --gym-panel:#1c242e;
+  --gym-panel-raised:#293543;
+  --gym-edge:#435365;
+  --gym-white:#f6f8fb;
+  --gym-muted:#aebdcc;
+  --gym-soft:#d8e1eb;
+  --gym-primary:#e8edf3;
+  --gym-shadow:0 14px 32px rgba(0,0,0,.24);
+  color:var(--gym-white)!important;
+  font-family:Inter,'Segoe UI',system-ui,-apple-system,sans-serif!important;
+  background:radial-gradient(800px 550px at 90% -12%,rgba(100,120,150,.11),transparent 75%),#0d1219!important;
+}
+.trainer-page .trainer-sidebar{
+  background:linear-gradient(180deg,#181f28,#10151d)!important;
+  border-right:1px solid #3b4857!important;
+  box-shadow:12px 0 36px rgba(0,0,0,.25)!important;
+}
+.trainer-page .trainer-sidebar .brand{
+  background:transparent!important;
+  border-bottom:1px solid #354354!important;
+  padding:11px 10px 22px!important;
+}
+.trainer-page .trainer-sidebar .brand :is(b,strong){
+  color:#f7f9fb!important;
+  letter-spacing:-.3px!important;
+  font-size:16px!important;
+  font-weight:880!important;
+}
+.trainer-page .trainer-sidebar .trainer-menu button{
+  min-height:50px!important;
+  color:#c0ccda!important;
+  border-radius:11px!important;
+  border:1px solid transparent!important;
+  background:transparent!important;
+  gap:12px!important;
+  font-size:13px!important;
+  font-weight:730!important;
+  transition:background .18s,border-color .18s!important;
+}
+.trainer-page .trainer-sidebar .trainer-menu button:hover:not(.active){
+  background:#293543!important;
+  border-color:#3d4b5e!important;
+  color:#f7f9fb!important;
+}
+.trainer-page .trainer-sidebar .trainer-menu button.active{
+  background:linear-gradient(105deg,#435265,#313d4d)!important;
+  border:1px solid #76869b!important;
+  box-shadow:inset 3px 0 #f4f7fa,0 8px 22px rgba(0,0,0,.21)!important;
+  color:#fff!important;
+  font-weight:860!important;
+}
+.trainer-page .trainer-sidebar .trainer-menu button :is(svg,span){
+  color:inherit!important;
+}
+.trainer-page .trainer-sidebar .trainer-identity-avatar{
+  color:#1d2937!important;
+  background:#e1e8f0!important;
+  border:1px solid #fff!important;
+}
+.trainer-page .trainer-content{
+  max-width:1540px!important;
+  margin-inline:auto!important;
+  padding-top:26px!important;
+  padding-bottom:60px!important;
+}
+.trainer-page .trainer-topbar{
+  padding:0 0 20px!important;
+  margin:0 0 24px!important;
+  border-bottom:1px solid #3c4959!important;
+}
+.trainer-page .trainer-topbar h1{
+  color:#f7f9fc!important;
+  font-size:clamp(26px,2.8vw,38px)!important;
+  font-weight:880!important;
+  letter-spacing:-1px!important;
+}
+.trainer-page .trainer-topbar p{
+  color:#afbdcc!important;
+  font-size:12.5px!important;
+}
+.trainer-page .trainer-toolbar .trainer-refresh{
+  min-height:43px!important;
+  padding:9px 14px!important;
+  border-radius:10px!important;
+  background:#313e4e!important;
+  border:1px solid #586a80!important;
+  color:#f0f3f7!important;
+  font-size:12px!important;
+  font-weight:790!important;
+}
+.trainer-page .trainer-toolbar .trainer-refresh:hover:not(:disabled){
+  background:#435369!important;
+  border-color:#8193a7!important;
+}
+.trainer-page .trainer-welcome{
+  border:1px solid #59687b!important;
+  border-radius:22px!important;
+  box-shadow:0 22px 49px rgba(0,0,0,.34)!important;
+}
+.trainer-page .trainer-welcome :is(h2,strong,b){
+  color:#fff!important;
+  font-weight:890!important;
+}
+.trainer-page .trainer-welcome p{
+  color:#d0d9e4!important;
+  line-height:1.6!important;
+}
+.trainer-page .trainer-friendly-shortcuts{
+  border:1px solid #3d4c5e!important;
+  border-radius:18px!important;
+  background:#1b232d!important;
+  box-shadow:var(--gym-shadow)!important;
+}
+.trainer-page .trainer-friendly-shortcuts-grid button{
+  border:1px solid #485a70!important;
+  background:linear-gradient(142deg,#2f3b4a,#222d3b)!important;
+  border-radius:14px!important;
+  min-height:91px!important;
+  color:#f3f6fa!important;
+  padding:15px!important;
+  box-shadow:none!important;
+  transition:transform .17s,border-color .17s,background .17s!important;
+}
+.trainer-page .trainer-friendly-shortcuts-grid button:hover:not(:disabled){
+  transform:translateY(-3px)!important;
+  border-color:#9dadc0!important;
+  background:linear-gradient(142deg,#3c4b5d,#2b3849)!important;
+}
+.trainer-page .trainer-friendly-shortcuts-grid button:focus-visible{
+  outline:3px solid #b9c8d9!important;
+  outline-offset:3px!important;
+}
+.trainer-page .trainer-friendly-shortcuts-grid button :is(b,strong){
+  color:#f8fafc!important;
+  font-weight:850!important;
+}
+.trainer-page .trainer-friendly-shortcuts-grid button small{
+  color:#b7c5d3!important;
+}
+.trainer-page .trainer-kpis{
+  gap:14px!important;
+}
+.trainer-page .trainer-kpis article{
+  min-height:128px!important;
+  border:1px solid #4a5b70!important;
+  background:linear-gradient(153deg,#293543,#1f2936)!important;
+  border-radius:17px!important;
+  box-shadow:0 13px 30px rgba(0,0,0,.21)!important;
+  transition:border-color .17s,transform .17s!important;
+}
+.trainer-page .trainer-kpis article:hover{
+  transform:translateY(-2px)!important;
+  border-color:#8498af!important;
+}
+.trainer-page .trainer-kpis article :is(strong,b){
+  color:#fff!important;
+  font-variant-numeric:tabular-nums!important;
+  letter-spacing:-1px!important;
+  font-weight:920!important;
+}
+.trainer-page .trainer-kpis article :is(span,small){
+  color:#b8c6d5!important;
+}
+.trainer-page .trainer-kpi-symbol{
+  background:#3e4e61!important;
+  border:1px solid #6a7f95!important;
+  color:#e1e9f2!important;
+}
+.trainer-page :is(.trainer-workspace-head,.trainer-heading-outside,.trainer-section-head){
+  gap:12px!important;
+}
+.trainer-page :is(.trainer-workspace-head,.trainer-heading-outside,.trainer-section-head) h2{
+  color:#f7f9fc!important;
+  font-size:clamp(19px,1.8vw,25px)!important;
+  letter-spacing:-.6px!important;
+  line-height:1.27!important;
+  font-weight:880!important;
+}
+.trainer-page :is(.trainer-workspace-head,.trainer-heading-outside,.trainer-section-head) p{
+  color:#adbbca!important;
+  font-size:12.5px!important;
+  line-height:1.55!important;
+}
+.trainer-page :is(
+ .trainer-card,.trainer-classes-page .trainer-class-card,.trainer-routine,.trainer-empty-state
+){
+  border:1px solid #45566a!important;
+  border-radius:17px!important;
+  background:linear-gradient(154deg,#25303d,#1c2530)!important;
+  color:#f0f4f8!important;
+  box-shadow:var(--gym-shadow)!important;
+  min-width:0!important;
+}
+.trainer-page .trainer-card{
+  padding:clamp(17px,2vw,26px)!important;
+}
+.trainer-page .trainer-card>.trainer-section-head{
+  padding:0 0 16px!important;
+  margin:0 0 18px!important;
+  border-bottom:1px solid #435266!important;
+  background:transparent!important;
+}
+.trainer-page .trainer-count{
+  display:inline-flex!important;align-items:center!important;
+  min-height:30px!important;
+  padding:6px 12px!important;
+  color:#e4edf7!important;
+  background:#3b4b5e!important;
+  border:1px solid #61768d!important;
+  border-radius:999px!important;
+  font-size:11px!important;
+  font-weight:800!important;
+}
+.trainer-page .trainer-routine{
+  border-left:4px solid #a8b9cd!important;
+  background:linear-gradient(156deg,#293543,#1f2935)!important;
+  box-shadow:0 13px 29px rgba(0,0,0,.22)!important;
+  transition:transform .17s,border-color .17s!important;
+}
+.trainer-page .trainer-routine:hover{
+  transform:translateY(-2px)!important;
+  border-color:#91a5bb!important;
+}
+.trainer-page .trainer-routine :is(h3,strong,b){
+  color:#f7f9fc!important;
+}
+.trainer-page .trainer-routine :is(p,small){
+  color:#b8c6d6!important;
+}
+.trainer-page :is(.trainer-routine-summary article,.trainer-attendance-stats article,.trainer-members-overview article){
+  background:#303e4e!important;
+  border:1px solid #566b82!important;
+  border-radius:12px!important;
+  padding:14px!important;
+}
+.trainer-page :is(.trainer-routine-summary article,.trainer-attendance-stats article,.trainer-members-overview article) :is(strong,b){
+  color:#fff!important;
+  font-variant-numeric:tabular-nums!important;
+}
+.trainer-page :is(.trainer-routine-panel,.trainer-exercise-panel){
+  border-top:3px solid #9db0c5!important;
+}
+.trainer-page .trainer-routine-panel{border-top-color:#d5e1ed!important;}
+.trainer-page .trainer-exercise-panel{border-top-color:#7a90a8!important;}
+.trainer-page .trainer-forms-grid .trainer-card form{
+  gap:15px!important;
+}
+.trainer-page .trainer-forms-grid .trainer-card form label{
+  color:#d3dee9!important;
+  font-size:12.5px!important;
+  font-weight:760!important;
+  line-height:1.5!important;
+}
+.trainer-page .trainer-forms-grid .trainer-card form :is(input,select,textarea){
+  min-height:44px!important;
+  background:#222e3b!important;
+  color:#f7f9fc!important;
+  border:1px solid #52657a!important;
+  border-radius:10px!important;
+  padding:10px 12px!important;
+  font-size:13px!important;
+  line-height:1.45!important;
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.15)!important;
+}
+.trainer-page :is(input,textarea)::placeholder{
+  color:#a3b2c2!important;
+}
+.trainer-page .trainer-forms-grid .trainer-card form :is(input,select,textarea):focus:not(:disabled){
+  outline:0!important;
+  border-color:#a8bad0!important;
+  box-shadow:0 0 0 3px rgba(164,188,214,.22)!important;
+  background:#283849!important;
+}
+.trainer-page .trainer-primary,
+.trainer-page .trainer-hero-primary,
+.trainer-page .trainer-form-submit,
+.trainer-page .trainer-class-attendance,
+.trainer-page .trainer-attendance-yes{
+  min-height:45px!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:8px!important;
+  background:linear-gradient(118deg,#e8eef5,#c4d0df)!important;
+  border:1px solid #f5f8fb!important;
+  color:#1a2633!important;
+  border-radius:10px!important;
+  font-size:12.5px!important;
+  font-weight:850!important;
+  padding:10px 15px!important;
+  box-shadow:0 8px 17px rgba(0,0,0,.20)!important;
+}
+.trainer-page :is(.trainer-primary,.trainer-hero-primary,.trainer-form-submit,.trainer-class-attendance,.trainer-attendance-yes):hover:not(:disabled){
+  background:#fff!important;
+  border-color:#fff!important;
+  color:#192330!important;
+}
+.trainer-page :is(.trainer-primary,.trainer-hero-primary,.trainer-form-submit,.trainer-class-attendance,.trainer-attendance-yes) :is(svg,span){
+  color:inherit!important;
+}
+.trainer-page :is(.trainer-secondary,.trainer-link-button,.trainer-hero-secondary,.trainer-refresh){
+  min-height:43px!important;
+  border-radius:10px!important;
+  background:#344356!important;
+  border:1px solid #65788e!important;
+  color:#edf2f8!important;
+  font-size:12.5px!important;
+  font-weight:780!important;
+  box-shadow:none!important;
+}
+.trainer-page :is(.trainer-secondary,.trainer-link-button,.trainer-hero-secondary,.trainer-refresh):hover:not(:disabled){
+  color:#fff!important;
+  background:#42546a!important;
+  border-color:#8ea3b9!important;
+}
+.trainer-page .trainer-action-finalize{
+  background:#333b47!important;
+  border-color:#74869b!important;
+}
+.trainer-page .trainer-more-actions{
+  border:1px solid #5a6b7e!important;
+  border-radius:10px!important;
+  background:#2a3645!important;
+}
+.trainer-page .trainer-more-actions>summary{
+  color:#e7edf5!important;
+  font-size:12.5px!important;
+  font-weight:750!important;
+  border-radius:10px!important;
+}
+.trainer-page .trainer-more-actions[open]{
+  background:#344254!important;
+}
+.trainer-page .trainer-class-grid{
+  gap:15px!important;
+}
+.trainer-page .trainer-classes-page .trainer-class-card{
+  padding:21px!important;
+  border-top:3px solid #a8bbcf!important;
+  background:linear-gradient(150deg,#2b3745,#202a36)!important;
+  border-radius:16px!important;
+  box-shadow:0 11px 29px rgba(0,0,0,.21)!important;
+}
+.trainer-page .trainer-classes-page .trainer-class-card h3{
+  color:#f9fafc!important;
+  font-size:19px!important;
+  font-weight:880!important;
+  letter-spacing:-.4px!important;
+}
+.trainer-page .trainer-class-progress{
+  overflow:hidden!important;
+  border-radius:999px!important;
+  background:#222d3a!important;
+  border:1px solid #4f637a!important;
+}
+.trainer-page .trainer-class-progress>span{
+  background:linear-gradient(90deg,#7d93ad,#e2eaf3)!important;
+  border-radius:999px!important;
+}
+.trainer-page .trainer-directory-toolbar,
+.trainer-page .trainer-attendance-filters,
+.trainer-page .trainer-list-search{
+  border:1px solid #46596e!important;
+  background:#263341!important;
+  border-radius:13px!important;
+  padding:13px!important;
+  gap:11px!important;
+}
+.trainer-page .trainer-directory-tabs{
+  border-radius:10px!important;
+  border:1px solid #52657b!important;
+  background:#1f2b37!important;
+  padding:4px!important;
+}
+.trainer-page .trainer-directory-tabs button{
+  color:#bac8d9!important;
+  min-height:40px!important;
+  border-radius:8px!important;
+  font-size:12px!important;
+  font-weight:780!important;
+}
+.trainer-page .trainer-directory-tabs button.active{
+  color:#1b2836!important;
+  background:#e9eff5!important;
+  border-color:#fff!important;
+  font-weight:850!important;
+}
+.trainer-page .trainer-table-wrap{
+  background:#222d3a!important;
+  border:1px solid #4b5d72!important;
+  border-radius:13px!important;
+  overflow:auto!important;
+}
+.trainer-page .trainer-table-wrap table{
+  width:100%!important;
+  border-collapse:separate!important;
+  border-spacing:0!important;
+}
+.trainer-page .trainer-table-wrap thead th{
+  background:#344153!important;
+  color:#f3f6fa!important;
+  border-bottom:1px solid #61758b!important;
+  padding:13px!important;
+  font-size:10.5px!important;
+  font-weight:850!important;
+  text-transform:uppercase!important;
+  letter-spacing:.065em!important;
+}
+.trainer-page .trainer-table-wrap tbody td{
+  padding:13px!important;
+  color:#e5edf5!important;
+  background:transparent!important;
+  border-bottom:1px solid #415269!important;
+  font-size:12.5px!important;
+  line-height:1.52!important;
+}
+.trainer-page .trainer-table-wrap tbody tr:nth-child(even){
+  background:#293747!important;
+}
+.trainer-page .trainer-table-wrap tbody tr:hover{
+  background:#34465a!important;
+}
+.trainer-page .trainer-table-wrap tbody td :is(b,strong){
+  color:#f8fafc!important;
+  font-weight:820!important;
+}
+.trainer-page .trainer-table-wrap tbody td :is(small,span.trainer-request-muted){
+  color:#b2c0d1!important;
+}
+.trainer-page .trainer-pill,
+.trainer-page .trainer-request-status,
+.trainer-page .trainer-plan-state{
+  background:#3f5064!important;
+  border:1px solid #71859e!important;
+  color:#eaf1f8!important;
+  border-radius:999px!important;
+  font-size:11px!important;
+  font-weight:780!important;
+  padding:6px 11px!important;
+}
+.trainer-page :is(.trainer-empty-state,.trainer-empty,.trainer-plans-empty){
+  padding:19px!important;
+  background:#263341!important;
+  border:1px dashed #61748a!important;
+  color:#bdcbd9!important;
+  border-radius:13px!important;
+  line-height:1.55!important;
+  font-size:12.5px!important;
+}
+.trainer-page :is(.trainer-empty-state,.trainer-empty,.trainer-plans-empty) :is(h3,b,strong){
+  color:#f2f6fa!important;
+}
+.trainer-page .trainer-chart-center{
+  background:#222e3a!important;
+  border:1px solid #5d7288!important;
+}
+.trainer-page .trainer-chart-center :is(strong,b){
+  color:#f7f9fc!important;
+  font-variant-numeric:tabular-nums!important;
+}
+.trainer-page .trainer-chart-tooltip{
+  background:#243242!important;
+  border:1px solid #647e99!important;
+  color:#f5f7fb!important;
+  border-radius:11px!important;
+  box-shadow:0 12px 29px rgba(0,0,0,.29)!important;
+}
+.trainer-page .trainer-confirm-overlay{
+  background:rgba(3,7,12,.8)!important;
+  backdrop-filter:blur(6px)!important;
+}
+.trainer-page .trainer-confirm-dialog{
+  border:1px solid #73869d!important;
+  border-radius:18px!important;
+  background:#273443!important;
+  box-shadow:0 29px 74px rgba(0,0,0,.55)!important;
+}
+.trainer-page .trainer-confirm-dialog :is(h2,h3){
+  color:#f7f9fc!important;
+  font-weight:880!important;
+}
+.trainer-page .trainer-confirm-dialog p{color:#c0cfe0!important;}
+.trainer-page :is(button,summary,input,select,textarea):focus-visible{
+  outline:3px solid #b3c5d9!important;
+  outline-offset:2px!important;
+}
+.trainer-page :is(button,select,input,textarea):disabled{
+  opacity:.58!important;
+  cursor:not-allowed!important;
+  box-shadow:none!important;
+}
+@media(max-width:1100px){
+  .trainer-page .trainer-content{
+    padding-inline:20px!important;
+  }
+  .trainer-page .trainer-forms-grid{
+    gap:14px!important;
+  }
+  .trainer-page .trainer-friendly-shortcuts-grid{
+    gap:10px!important;
+  }
+}
+@media(max-width:700px){
+  .trainer-page .trainer-content{padding:16px 13px 50px!important;}
+  .trainer-page :is(.trainer-card,.trainer-classes-page .trainer-class-card){
+    padding:15px!important;border-radius:13px!important;
+  }
+  .trainer-page .trainer-topbar{margin-bottom:16px!important;}
+  .trainer-page .trainer-kpis{gap:10px!important;}
+  .trainer-page .trainer-kpis article{min-height:105px!important;padding:15px!important;}
+  .trainer-page .trainer-table-wrap table{min-width:580px!important;}
+  .trainer-page .trainer-table-wrap tbody td{padding:10px!important;}
+}
+@media(prefers-reduced-motion:reduce){
+  .trainer-page :is(button,a,summary){transition:none!important;transform:none!important;}
+}
+
+
+/* MALLQUI: CONFIRMACIONES DEL ENTRENADOR EN TONOS PLOMO */
+.trainer-page .trainer-confirm-overlay{
+  background:rgba(12,16,22,.82)!important;
+}
+.trainer-page .trainer-confirm-dialog{
+  background:#29323e!important;
+  border:1px solid #718092!important;
+  color:#f7f9fc!important;
+}
+.trainer-page .trainer-confirm-icon:not(.destructive){
+  background:#495766!important;
+  color:#f6f8fa!important;
+  border:1px solid #8190a1!important;
+}
+.trainer-page .trainer-confirm-copy>span{
+  color:#cad5df!important;
+}
+.trainer-page .trainer-confirm-copy h2{
+  color:#f8fafc!important;
+}
+.trainer-page .trainer-confirm-copy p{
+  color:#cad5df!important;
+}
+.trainer-page .trainer-confirm-cancel{
+  background:#353f4b!important;
+  color:#eef2f6!important;
+  border:1px solid #738294!important;
+}
+.trainer-page .trainer-confirm-submit:not(.destructive){
+  background:#687889!important;
+  color:#fff!important;
+  border:1px solid #8899aa!important;
+}
+.trainer-page .trainer-confirm-submit:not(.destructive):hover{
+  background:#788a9d!important;
+  border-color:#9aaabb!important;
+}
+.trainer-page .trainer-confirm-dialog button:focus-visible{
+  outline:3px solid #bdc9d5!important;
+  outline-offset:3px!important;
+}
+
+
+/* MALLQUI 2026 · PANELES CUADRADOS SOBRIOS · ENTRENADOR */
+/* Misma geometría del administrador, conservando el tema oscuro del entrenador. */
+.trainer-page .trainer-welcome{
+  border-radius:9px!important;
+  border:1px solid #4d5c6d!important;
+  box-shadow:0 9px 26px rgba(0,0,0,.22)!important;
+  overflow:hidden!important;
+}
+.trainer-page .trainer-welcome-today{
+  border-radius:9px!important;
+  box-shadow:none!important;
+}
+.trainer-page .trainer-friendly-shortcuts{
+  border-radius:10px!important;
+  border:1px solid #3b4857!important;
+  background:#1b242e!important;
+  box-shadow:0 4px 15px rgba(0,0,0,.16)!important;
+}
+.trainer-page .trainer-friendly-shortcuts-grid button{
+  border-radius:9px!important;
+  border:1px solid #475668!important;
+  background:#293543!important;
+  box-shadow:none!important;
+  transition:background .18s,border-color .18s!important;
+}
+.trainer-page .trainer-friendly-shortcuts-grid button:hover:not(:disabled){
+  background:#344354!important;
+  border-color:#67798d!important;
+  box-shadow:none!important;
+  transform:none!important;
+}
+.trainer-page .trainer-friendly-shortcuts-grid .trainer-shortcut-icon{
+  border-radius:9px!important;
+  box-shadow:none!important;
+}
+.trainer-page .trainer-kpis article{
+  border-radius:10px!important;
+  border:1px solid #47566a!important;
+  background:#283441!important;
+  box-shadow:0 5px 15px rgba(0,0,0,.15)!important;
+}
+.trainer-page .trainer-kpis article:hover{
+  border-color:#617286!important;
+  box-shadow:0 7px 19px rgba(0,0,0,.19)!important;
+  transform:none!important;
+}
+.trainer-page :is(
+  .trainer-card,.trainer-classes-page .trainer-class-card,
+  .trainer-routine,.trainer-empty-state,.trainer-plans-empty,
+  .trainer-form-card,.trainer-class-detail,.trainer-table-wrap,
+  .trainer-panel,.trainer-summary-card,.trainer-request-card
+){
+  border-radius:10px!important;
+  border-color:#47576a!important;
+  box-shadow:0 5px 16px rgba(0,0,0,.16)!important;
+}
+/* Acciones y datos sin bordes llamativos; no tocar gráficos circulares. */
+.trainer-page :is(
+  .trainer-hero-primary,.trainer-hero-secondary,.trainer-refresh,
+  .trainer-welcome-today>button,.trainer-card button,.trainer-form button,
+  .trainer-sidebar .trainer-menu button,.trainer-sidebar .logout,
+  .trainer-form input,.trainer-form select,.trainer-form textarea,
+  .trainer-content input,.trainer-content select,.trainer-content textarea,
+  .trainer-pill,.trainer-request-status,.trainer-plan-state
+){
+  border-radius:8px!important;
+}
+.trainer-page :is(input,select,textarea):focus{
+  outline:0!important;
+  border-color:#8091a5!important;
+  box-shadow:0 0 0 2px rgba(156,176,196,.14)!important;
+}
+.trainer-page .trainer-sidebar .trainer-menu button:hover{
+  box-shadow:none!important;
+  transform:none!important;
+}
+.trainer-page .trainer-sidebar .trainer-menu button.active,
+.trainer-page .trainer-sidebar .trainer-menu button[aria-current="page"]{
+  border-color:#718195!important;
+  box-shadow:none!important;
+}
+.trainer-page .trainer-confirm-dialog{
+  border-radius:10px!important;
+  border-color:#617286!important;
+  box-shadow:0 16px 46px rgba(0,0,0,.34)!important;
+}
+.trainer-page .trainer-confirm-icon,
+.trainer-page .trainer-confirm-dialog button{
+  border-radius:8px!important;
+  box-shadow:none!important;
+}
+.trainer-page .trainer-chart-tooltip{
+  border-radius:9px!important;
+  box-shadow:0 8px 22px rgba(0,0,0,.22)!important;
+}
+@media(max-width:700px){
+  .trainer-page :is(.trainer-welcome,.trainer-friendly-shortcuts,.trainer-kpis article,.trainer-card){
+    border-radius:9px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .trainer-page .trainer-friendly-shortcuts-grid button{
+    transition:none!important;
+  }
+}
+
+
+/* MALLQUI · BOTONES RECTANGULARES Y SALIR EN ENTRENADOR · 2026-12 */
+/* Uniformidad con el administrador; conservar tamaños y funciones de cada acción. */
+.trainer-page button{
+  border-radius:6px!important;
+}
+.trainer-page .trainer-topbar .trainer-toolbar{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  flex-wrap:wrap!important;
+  gap:9px!important;
+}
+.trainer-page .trainer-top-exit{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex:0 0 43px!important;
+  width:43px!important;
+  height:43px!important;
+  min-height:43px!important;
+  padding:0!important;
+  border:1px solid #748398!important;
+  border-radius:6px!important;
+  background:#344252!important;
+  color:#eff3f8!important;
+  box-shadow:none!important;
+  cursor:pointer!important;
+  transition:background-color .18s ease,border-color .18s ease!important;
+}
+.trainer-page .trainer-top-exit svg{
+  display:block!important;
+  flex:none!important;
+  width:19px!important;
+  height:19px!important;
+  stroke:currentColor!important;
+}
+.trainer-page .trainer-top-exit:hover:not(:disabled){
+  background:#475769!important;
+  border-color:#9aaabc!important;
+  transform:none!important;
+  box-shadow:none!important;
+}
+.trainer-page .trainer-top-exit:disabled{
+  opacity:.58!important;
+  cursor:not-allowed!important;
+}
+.trainer-page .trainer-top-exit:focus-visible{
+  outline:2px solid #c6d1de!important;
+  outline-offset:2px!important;
+}
+.trainer-page :is(
+  .trainer-confirm-dialog,.trainer-confirm-dialog button,
+  .trainer-form-card,.trainer-table-wrap,.trainer-routine,
+  .trainer-classes-page .trainer-class-card
+){
+  border-radius:8px!important;
+}
+@media (max-width:510px){
+  .trainer-page .trainer-topbar .trainer-toolbar{
+    justify-content:space-between!important;
+  }
+  .trainer-page .trainer-top-exit{
+    width:40px!important;
+    height:40px!important;
+    min-height:40px!important;
+    flex-basis:40px!important;
+  }
+}
+
+
+/* MALLQUI · MENU LATERAL DISCRETO SIN RESALTADOS · ENTRENADOR · 2026-12 */
+/* Mismo criterio de navegación que el dashboard, conservando el tema oscuro. */
+.trainer-page .trainer-sidebar .trainer-menu button,
+.trainer-page .trainer-sidebar .trainer-menu button:not(.active){
+  border:1px solid transparent!important;
+  border-radius:6px!important;
+  background:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+  transform:none!important;
+  filter:none!important;
+  outline:0!important;
+  transition:background-color .15s ease,color .15s ease!important;
+}
+.trainer-page .trainer-sidebar .trainer-menu button:hover:not(.active){
+  background:#202c39!important;
+  background-image:none!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+  transform:none!important;
+}
+.trainer-page .trainer-sidebar .trainer-menu button:is(.active,[aria-current="page"]),
+.trainer-page .trainer-sidebar .trainer-menu button:is(.active,[aria-current="page"]):hover{
+  background:#293644!important;
+  background-image:none!important;
+  border:1px solid transparent!important;
+  border-radius:6px!important;
+  box-shadow:none!important;
+  color:#ecf1f7!important;
+  font-weight:750!important;
+  outline:0!important;
+  transform:none!important;
+}
+.trainer-page .trainer-sidebar .trainer-menu button::before,
+.trainer-page .trainer-sidebar .trainer-menu button::after{
+  box-shadow:none!important;
+}
+.trainer-page .trainer-sidebar .trainer-menu button svg{
+  filter:none!important;
+  transform:none!important;
+}
+.trainer-page .trainer-sidebar .trainer-menu button:focus-visible{
+  outline:2px solid #8699af!important;
+  outline-offset:2px!important;
+}
+
+/* MALLQUI GYM | PANEL ENTRENADOR DE ESQUINAS DISCRETAS | 2026-12-07
+   Solo apariencia; formularios, acciones y navegación siguen intactos. */
+/* No alteramos las esquinas originales del encabezado, del menú,
+   de las secciones o de los gráficos; solo controles interactivos. */
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+:is(button, input:not([type="checkbox"]):not([type="radio"]), select, textarea,
+    [role="button"], [role="tab"]) {
+  border-radius: 4px !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+:is(button, input, select, textarea, [role="button"], [role="tab"]) {
+  border-radius: 3px !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+:is(.trainer-card, .trainer-class-card, .trainer-confirm-dialog,
+    .trainer-empty-state, .trainer-routine-summary article,
+    .trainer-classes-page article, .trainer-members-page article,
+    .trainer-attendance-page article, .kpis article, .card) {
+  border-radius: 6px !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+:is(.trainer-menu button, .trainer-sidebar button, .trainer-directory-tabs button,
+    .trainer-routine-tabs button, .trainer-confirm-actions button) {
+  box-shadow: none !important;
+}
+/* Indicadores circulares reales, gráficos de anillo y avatares. */
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+:is(.trainer-chart-ring, .trainer-chart-center,
+    .trainer-sync-dot, .trainer-live-dot,
+    .trainer-identity-avatar, .trainer-analytics-live > span,
+    [class*="status-dot"], [class*="live-dot"], [class*="-avatar"],
+    input[type="radio"]) {
+  border-radius: 50% !important;
+}
+
+/* ENTRENADOR | CORRECCIÓN DE UNIONES EN TABLAS - 2026-12-07
+   Las celdas nunca deben tener esquinas redondeadas: eliminan
+   las muescas blancas entre encabezados y las filas de datos. */
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page :is(table, thead, tbody, tfoot, tr, th, td) {
+  border-radius: 0 !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page :is(table, thead, tbody, tfoot, tr, th, td)::before,
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page :is(table, thead, tbody, tfoot, tr, th, td)::after {
+  border-radius: 0 !important;
+}
+
+/* ENTRENADOR | REFRESCAR REDONDEADO Y SALIR CIRCULAR | 2026-12-07
+   Exclusivo de los dos controles marcados en la barra superior.
+   Actualizar datos: forma de cápsula. Salir: círculo perfecto.
+   Mantener tamaño, accesibilidad y controladores originales. */
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-topbar .trainer-toolbar > button.trainer-refresh {
+  border-radius: 999px !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-topbar .trainer-toolbar > button.trainer-top-exit {
+  border-radius: 50% !important;
+  aspect-ratio: 1 / 1 !important;
+}
+
+/* ENTRENADOR | ESTADO ACTIVO REDONDO Y BUSCADOR LEGIBLE | 2026-12-07
+   Solo etiqueta de estado del directorio y su campo Buscar socio.
+   Preserva colores plomo y la lógica de filtrado. */
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-members-table td[data-label="Estado"] > .trainer-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: auto !important;
+  min-height: 29px !important;
+  padding: 6px 12px !important;
+  border-radius: 999px !important;
+  white-space: nowrap !important;
+  box-shadow: none !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-directory-toolbar .trainer-directory-search {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  align-content: start !important;
+  align-items: stretch !important;
+  gap: 7px !important;
+  min-width: 230px !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-directory-toolbar .trainer-directory-search > span:first-child {
+  position: static !important;
+  display: block !important;
+  font-size: 11px !important;
+  line-height: 1.35 !important;
+  color: #aebdcb !important;
+  font-weight: 750 !important;
+  white-space: nowrap !important;
+  margin: 0 !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-directory-toolbar .trainer-directory-search .trainer-search-box {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 45px !important;
+  overflow: visible !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-directory-toolbar .trainer-directory-search .trainer-search-box > svg {
+  position: absolute !important;
+  left: 14px !important;
+  top: 50% !important;
+  width: 18px !important;
+  height: 18px !important;
+  transform: translateY(-50%) !important;
+  z-index: 2 !important;
+  flex: none !important;
+  color: #9eacba !important;
+  pointer-events: none !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-directory-toolbar .trainer-directory-search .trainer-search-box > input[type="search"] {
+  display: block !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  height: 45px !important;
+  min-height: 45px !important;
+  padding: 9px 14px 9px 46px !important;
+  margin: 0 !important;
+  text-indent: 0 !important;
+  text-align: left !important;
+  font-size: 13px !important;
+  line-height: 24px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  color: #eef2f7 !important;
+  background: #303c49 !important;
+  border: 1px solid #65768a !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-directory-toolbar .trainer-directory-search .trainer-search-box > input[type="search"]::placeholder {
+  color: #b8c6d5 !important;
+  opacity: 1 !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+}
+@media (max-width: 480px) {
+  .trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+  .trainer-directory-toolbar .trainer-directory-search {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+}
+
+/* ENTRENADOR | CONTADOR SOCIOS LEGIBLE EN MENU LATERAL | 2026-12-07
+   El contador muestra el número de solicitudes pendientes, en un círculo
+   de alto contraste sobre el fondo oscuro del menú lateral. */
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-sidebar .trainer-menu button .trainer-nav-count {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 auto !important;
+  min-width: 25px !important;
+  width: auto !important;
+  height: 25px !important;
+  padding: 0 7px !important;
+  margin-left: auto !important;
+  border-radius: 999px !important;
+  background: #e5ebf2 !important;
+  color: #172231 !important;
+  border: 1px solid #adbbcc !important;
+  font-size: 12px !important;
+  font-weight: 850 !important;
+  line-height: 1 !important;
+  font-variant-numeric: tabular-nums !important;
+  text-shadow: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  box-shadow: none !important;
+}
+
+/* ENTRENADOR | MODO CLARO PROFESIONAL FINAL 2026-12-07
+   Interfaz del entrenador con fondo claro, jerarquía y contraste consistentes.
+   Conserva el menú lateral oscuro, la foto del gimnasio en el encabezado,
+   los botones previamente personalizados y todos los eventos de Angular. */
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page {
+  background: #f2f5f8 !important;
+  color: #263445 !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page .trainer-content {
+  background: #f2f5f8 !important;
+  color: #263445 !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page .trainer-topbar {
+  border-bottom: 1px solid #d4dee8 !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+:is(.trainer-topbar h1,.trainer-heading-outside h2,.trainer-workspace-head h2,.trainer-section-head h2) {
+  color: #1c2938 !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+:is(.trainer-topbar p,.trainer-eyebrow,.trainer-last-sync,.trainer-section-head p,.trainer-workspace-head p,.trainer-heading-outside p) {
+  color: #566577 !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+:is(.trainer-card,.trainer-section,.trainer-routine,.trainer-classes-page .trainer-class-card,
+    .trainer-empty-state,.trainer-friendly-shortcuts,.trainer-agenda-panel,
+    .trainer-priorities-panel,.trainer-plans-panel,.trainer-analytics-unavailable) {
+  background: #fff !important;
+  background-image: none !important;
+  color: #253342 !important;
+  border: 1px solid #d9e1e9 !important;
+  border-radius: 9px !important;
+  box-shadow: 0 3px 14px rgba(38,54,72,.055) !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+:is(.trainer-card,.trainer-routine,.trainer-class-card,.trainer-plans-panel,.trainer-agenda-panel,.trainer-priorities-panel)
+:is(h2,h3,h4,strong,b) {
+  color: #233142 !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+:is(.trainer-card,.trainer-routine,.trainer-class-card,.trainer-plans-panel,.trainer-agenda-panel,.trainer-priorities-panel)
+:is(p,small) {
+  color: #617184 !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+:is(.trainer-members-overview article,.trainer-attendance-stats article,
+    .trainer-routine-summary article,.trainer-kpis article,
+    .trainer-plan-item,.trainer-list-row,.trainer-priority-item) {
+  color: #273647 !important;
+  background: #f7f9fc !important;
+  background-image: none !important;
+  border: 1px solid #dbe3eb !important;
+  box-shadow: none !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+:is(.trainer-members-overview article,.trainer-attendance-stats article,
+    .trainer-routine-summary article,.trainer-kpis article)
+:is(strong,b) {
+  color: #1d2b3a !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+:is(.trainer-members-overview article,.trainer-attendance-stats article,
+    .trainer-routine-summary article,.trainer-kpis article)
+:is(small,p,span:not(.trainer-overview-symbol):not(.trainer-attendance-symbol):not(.trainer-kpi-symbol)) {
+  color: #5c6b7b !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+:is(.trainer-overview-symbol,.trainer-attendance-symbol,.trainer-kpi-symbol,.trainer-shortcut-icon) {
+  color: #35495f !important;
+  background: #e7edf4 !important;
+  border: 1px solid #ccd7e3 !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+:is(.trainer-directory-toolbar,.trainer-attendance-filters,.trainer-list-search,.trainer-routine-toolbar) {
+  background: #f7f9fc !important;
+  background-image: none !important;
+  color: #263647 !important;
+  border: 1px solid #dbe3eb !important;
+  border-radius: 7px !important;
+  box-shadow: none !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+:is(.trainer-directory-tabs,.trainer-routine-tabs) {
+  background: #e8edf3 !important;
+  border: 1px solid #d4dde7 !important;
+  border-radius: 6px !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+:is(.trainer-directory-tabs button,.trainer-routine-tabs button) {
+  background: transparent !important;
+  color: #48586a !important;
+  border-color: transparent !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+:is(.trainer-directory-tabs button.active,.trainer-routine-tabs button.active,
+    .trainer-directory-tabs button[aria-pressed="true"]) {
+  background: #fff !important;
+  color: #263647 !important;
+  border-color: #d5dee8 !important;
+  box-shadow: 0 1px 3px rgba(25,40,60,.07) !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+:is(.trainer-directory-tabs button,.trainer-routine-tabs button) > span {
+  color: #33465d !important;
+  background: #dfe7ef !important;
+  border-radius: 999px !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+:is(.trainer-forms-grid .trainer-card > .trainer-section-head,
+    .trainer-forms-grid .trainer-card:nth-child(2) > .trainer-section-head) {
+  background: #fff !important;
+  background-image: none !important;
+  border-bottom: 1px solid #e1e7ee !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+:is(.trainer-forms-grid .trainer-card form label,.trainer-search,
+    .trainer-directory-search > span:first-child,.trainer-list-search-field,
+    .trainer-attendance-filters label) {
+  color: #36485c !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+:is(.trainer-forms-grid .trainer-card form input,
+    .trainer-forms-grid .trainer-card form select,
+    .trainer-forms-grid .trainer-card form textarea,
+    .trainer-search input,.trainer-search select,
+    .trainer-attendance-filters input,.trainer-attendance-filters select,
+    .trainer-list-search input,.trainer-list-search select,
+    .trainer-directory-toolbar input,.trainer-directory-toolbar select) {
+  background: #fff !important;
+  background-image: none !important;
+  border: 1px solid #cbd6e2 !important;
+  color: #203044 !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+:is(.trainer-forms-grid .trainer-card form input,
+    .trainer-forms-grid .trainer-card form textarea,
+    .trainer-forms-grid .trainer-card form select,
+    .trainer-search input)::placeholder {
+  color: #768597 !important;
+  opacity: 1 !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+:is(.trainer-forms-grid .trainer-card form input,
+    .trainer-forms-grid .trainer-card form select,
+    .trainer-forms-grid .trainer-card form textarea,
+    .trainer-search input):focus-visible {
+  background: #fff !important;
+  color: #1d2b3a !important;
+  border-color: #778fa8 !important;
+  outline: 2px solid #bbcbdc !important;
+  outline-offset: 1px !important;
+  box-shadow: none !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+:is(.trainer-forms-grid .trainer-card form :is(input,select,textarea):disabled,
+    .trainer-search :is(input,select):disabled) {
+  color: #788697 !important;
+  background: #edf1f5 !important;
+  border-color: #dce3eb !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+:is(.trainer-form-hint,.trainer-selected-routine,.trainer-step-hint,.trainer-plans-empty,
+    .trainer-analytics-unavailable,.trainer-empty-inline,.trainer-empty) {
+  background: #f1f5f9 !important;
+  color: #465a70 !important;
+  border-color: #d5dfe9 !important;
+  box-shadow: none !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-table-wrap {
+  background: #fff !important;
+  color: #263445 !important;
+  border: 1px solid #d8e2eb !important;
+  border-radius: 6px !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-table-wrap thead th {
+  background: #e8eef4 !important;
+  color: #2c3c50 !important;
+  border-color: #d2dce7 !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-table-wrap tbody tr,
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-table-wrap tbody tr:nth-child(even) {
+  background: #fff !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-table-wrap tbody tr:nth-child(even) {
+  background: #f7f9fc !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-table-wrap tbody tr:hover {
+  background: #edf3f9 !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-table-wrap tbody td {
+  color: #344457 !important;
+  background: transparent !important;
+  border-color: #e0e7ef !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-table-wrap tbody td :is(strong,b) {
+  color: #233246 !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-table-wrap tbody td :is(small,.trainer-request-muted) {
+  color: #6b7b8f !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+:is(.trainer-members-table td[data-label="Estado"] .trainer-pill,
+    .trainer-pill,.trainer-plan-state) {
+  background: #e7edf3 !important;
+  color: #35495f !important;
+  border: 1px solid #cbd6e2 !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+:is(.trainer-primary,.trainer-form-submit,.trainer-class-attendance,.trainer-attendance-yes,
+    .trainer-action-prepare,.trainer-action-small,.trainer-hero-primary) {
+  background: #34475c !important;
+  background-image: none !important;
+  color: #fff !important;
+  border: 1px solid #34475c !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+:is(.trainer-primary,.trainer-form-submit,.trainer-class-attendance,.trainer-attendance-yes,
+    .trainer-action-prepare,.trainer-action-small):hover:not(:disabled) {
+  background: #26384b !important;
+  border-color: #26384b !important;
+  color: #fff !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+:is(.trainer-secondary,.trainer-link-button,.trainer-form-cancel,.trainer-search-clear,
+    .trainer-view-members,.trainer-more-actions>summary,.trainer-confirm-cancel) {
+  background: #e8edf3 !important;
+  color: #2d3f52 !important;
+  border: 1px solid #d1dce7 !important;
+  box-shadow: none !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+:is(.trainer-secondary,.trainer-link-button,.trainer-form-cancel,.trainer-search-clear,
+    .trainer-view-members):hover:not(:disabled) {
+  background: #dbe4ee !important;
+  border-color: #b8c8d9 !important;
+  color: #223448 !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-classes-page .trainer-class-card h3,
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-routine-title h3 {
+  color: #243447 !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+:is(.trainer-class-day,.trainer-class-hour,.trainer-class-capacity,.trainer-plan-meta,
+    .trainer-routine-meta,.trainer-request-description,.trainer-request-muted) {
+  color: #566b7f !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+:is(.trainer-chart-shell,.trainer-plans-breakdown,.trainer-analytics-unavailable) {
+  background: #f8fafc !important;
+  color: #263445 !important;
+  border: 1px solid #dce4ed !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+:is(.trainer-chart-center,.trainer-chart-label,.trainer-plan-total,
+    .trainer-analytics-head,.trainer-chart-caption,.trainer-breakdown-foot) {
+  color: #32465a !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-confirm-dialog {
+  background: #fff !important;
+  color: #233246 !important;
+  border: 1px solid #d5e0ea !important;
+  border-radius: 7px !important;
+  box-shadow: 0 18px 52px rgba(19,31,44,.22) !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-confirm-dialog :is(h2,h3,strong) {
+  color: #203145 !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-confirm-dialog p {
+  color: #52667a !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-confirm-submit {
+  color: #fff !important;
+  background: #34475c !important;
+  border-color: #34475c !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-confirm-cancel {
+  color: #34475c !important;
+  background: #e9eef4 !important;
+  border-color: #cbd6e2 !important;
+}
+/* El buscador conserva el espacio correcto entre lupa y texto. */
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-directory-toolbar .trainer-directory-search .trainer-search-box > input[type="search"] {
+  padding: 9px 14px 9px 46px !important;
+  background: #fff !important;
+  color: #203044 !important;
+  border-color: #cbd6e2 !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-directory-toolbar .trainer-directory-search > span:first-child {
+  color: #536579 !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-directory-toolbar .trainer-directory-search .trainer-search-box > input[type="search"]::placeholder {
+  color: #79889b !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-directory-toolbar .trainer-directory-search .trainer-search-box > svg {
+  color: #7c8b9e !important;
+}
+/* Fotografía del gimnasio: se mantiene oscura de manera intencionada para
+   legibilidad de sus textos blancos y contraste con las secciones claras. */
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page .trainer-welcome {
+  color: #fff !important;
+  border-color: #657282 !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-welcome :is(h1,h2,h3,strong,.trainer-welcome-copy>p,.trainer-hero-kicker,.trainer-hero-date) {
+  color: #f8fbff !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-welcome-today {
+  background: rgba(21,30,42,.92) !important;
+  color: #fff !important;
+  border-color: #5e6c7e !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-welcome-today :is(h2,h3,strong,p,small,.trainer-today-label) {
+  color: #f3f7fc !important;
+}
+
+/* ENTRENADOR | CONTRASTE LEGIBLE DE RUTINAS Y ESTADISTICAS | 2026-12-07
+   Arregla texto que permaneció blanco/gris pálido después del modo claro.
+   No altera datos, cálculos, navegación ni controles del entrenador. */
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-workspace-head > div > span,
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-plans-panel .trainer-section-head > div > span,
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-plans-breakdown .trainer-section-head > div > span {
+  color: #52647a !important;
+  opacity: 1 !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-plans-panel .trainer-plan-item {
+  background: #f6f8fb !important;
+  color: #25364a !important;
+  border: 1px solid #dbe3ec !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-plans-panel .trainer-plan-item .trainer-plan-meta > span:first-child {
+  color: #526378 !important;
+  opacity: 1 !important;
+  font-weight: 740 !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-plans-panel .trainer-plan-item .trainer-plan-content > h3 {
+  color: #1d2d41 !important;
+  font-weight: 830 !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-plans-panel .trainer-plan-item .trainer-plan-content > p {
+  color: #536579 !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-plans-panel .trainer-plan-item .trainer-plan-state,
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-plans-panel .trainer-plan-item .trainer-plan-state.active,
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-plans-panel .trainer-plan-item .trainer-plan-state.finished {
+  background: #e6edf5 !important;
+  border: 1px solid #c8d5e3 !important;
+  color: #31465d !important;
+  border-radius: 999px !important;
+  opacity: 1 !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-plans-panel .trainer-plan-avatar {
+  background: #e3eaf2 !important;
+  border-color: #cbd8e5 !important;
+  color: #24384d !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-plans-panel .trainer-plan-action {
+  background: #34475c !important;
+  color: #fff !important;
+  border: 1px solid #34475c !important;
+  box-shadow: none !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-plans-panel .trainer-plan-action:hover:not(:disabled) {
+  background: #26384b !important;
+  border-color: #26384b !important;
+  color: #fff !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-plans-breakdown .trainer-analytics-head {
+  background: #f0f4f9 !important;
+  color: #334b63 !important;
+  border: 1px solid #d5e0ea !important;
+  border-radius: 7px !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-plans-breakdown .trainer-analytics-live,
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-plans-breakdown .trainer-analytics-head > small {
+  color: #425972 !important;
+  opacity: 1 !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-plans-breakdown .trainer-analytics-live > span {
+  background: #58728e !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-plans-breakdown .trainer-chart-shell {
+  background: #fff !important;
+  color: #31475f !important;
+  border-color: #e0e7ef !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-plans-breakdown .trainer-chart-center {
+  background: #fff !important;
+  color: #223549 !important;
+  border: 1px solid #dbe4ee !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-plans-breakdown .trainer-chart-center > strong {
+  color: #1f3145 !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-plans-breakdown .trainer-chart-center > small,
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-plans-breakdown .trainer-chart-center > span {
+  color: #5a6e83 !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-plans-breakdown .trainer-chart-filter {
+  background: #f6f8fb !important;
+  color: #2b4056 !important;
+  border: 1px solid #d9e3ec !important;
+  border-radius: 5px !important;
+  box-shadow: none !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-plans-breakdown .trainer-chart-filter:disabled {
+  opacity: 1 !important;
+  cursor: not-allowed !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-plans-breakdown .trainer-chart-filter:hover:not(:disabled) {
+  background: #eaf0f6 !important;
+  border-color: #aabed2 !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-plans-breakdown .trainer-chart-filter .trainer-chart-label,
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-plans-breakdown .trainer-chart-filter > strong {
+  color: #293c52 !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-plans-breakdown .trainer-chart-filter .trainer-chart-label > small {
+  color: #62758a !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-plans-breakdown :is(.trainer-chart-caption,.trainer-breakdown-foot) {
+  color: #52687e !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-kpis article .trainer-kpi-symbol,
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-kpis article .trainer-kpi-symbol svg {
+  color: #435b74 !important;
+}
+
+/* ENTRENADOR | CONTRASTE FINAL CABECERAS FORMULARIOS Y ESTADOS | 2026-12-07
+   Corrige herencia residual del modo oscuro en Socios y Rutinas.
+   Solo presentación: no cambia validaciones, formularios ni datos. */
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-section-head strong.trainer-count,
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-heading-outside strong.trainer-count,
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-routine-heading-actions strong.trainer-count {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: auto !important;
+  min-height: 30px !important;
+  padding: 6px 12px !important;
+  color: #25384c !important;
+  -webkit-text-fill-color: #25384c !important;
+  background: #e8eef5 !important;
+  border: 1px solid #c8d5e4 !important;
+  border-radius: 999px !important;
+  font-size: 11px !important;
+  font-weight: 820 !important;
+  line-height: 1.3 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  opacity: 1 !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-forms-grid .trainer-card .trainer-section-head > div > span,
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-members-page > .trainer-section-head > div > span,
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-heading-outside > div > span {
+  color: #52667b !important;
+  -webkit-text-fill-color: #52667b !important;
+  font-size: 10px !important;
+  font-weight: 840 !important;
+  letter-spacing: 1.1px !important;
+  line-height: 1.4 !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-forms-grid .trainer-card .trainer-section-head > span.trainer-step-status {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 auto !important;
+  padding: 7px 11px !important;
+  min-height: 30px !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  border: 1px solid #c5d2df !important;
+  border-radius: 999px !important;
+  background: #e9eef4 !important;
+  background-image: none !important;
+  color: #2e4157 !important;
+  -webkit-text-fill-color: #2e4157 !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  line-height: 1.3 !important;
+  white-space: normal !important;
+  text-align: center !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-forms-grid .trainer-card > .trainer-section-head {
+  background: #fff !important;
+  background-image: none !important;
+  border-bottom: 1px solid #e0e7ee !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-forms-grid .trainer-card > .trainer-section-head h2 {
+  color: #203248 !important;
+  -webkit-text-fill-color: #203248 !important;
+  opacity: 1 !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-forms-grid .trainer-card form :is(input,select,textarea):disabled,
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-forms-grid .trainer-card form :is(input,select,textarea)[readonly] {
+  background: #edf2f7 !important;
+  color: #4e6176 !important;
+  -webkit-text-fill-color: #4e6176 !important;
+  border: 1px solid #d5e0eb !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+  cursor: not-allowed !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-forms-grid .trainer-card form :is(input,select,textarea):disabled::placeholder {
+  color: #718195 !important;
+  -webkit-text-fill-color: #718195 !important;
+  opacity: 1 !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-forms-grid .trainer-card form :is(input,select,textarea):not(:disabled):not([readonly]) {
+  color: #223348 !important;
+  -webkit-text-fill-color: #223348 !important;
+  opacity: 1 !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-forms-grid .trainer-card form :is(input,select,textarea):not(:disabled)::placeholder {
+  color: #738396 !important;
+  -webkit-text-fill-color: #738396 !important;
+  opacity: 1 !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-forms-grid .trainer-card form button.trainer-form-submit:disabled,
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-routine-heading-actions button:disabled {
+  background: #e0e6ed !important;
+  background-image: none !important;
+  color: #536578 !important;
+  -webkit-text-fill-color: #536578 !important;
+  border: 1px solid #cbd6e1 !important;
+  opacity: 1 !important;
+  box-shadow: none !important;
+  cursor: not-allowed !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-forms-grid .trainer-card form button.trainer-form-submit:disabled :is(svg,span) {
+  color: #536578 !important;
+  -webkit-text-fill-color: #536578 !important;
+  opacity: 1 !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-forms-grid .trainer-card .trainer-form-hint,
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-forms-grid .trainer-card .trainer-selected-routine {
+  background: #f0f4f8 !important;
+  color: #44586e !important;
+  -webkit-text-fill-color: #44586e !important;
+  border: 1px solid #d6e0ea !important;
+  opacity: 1 !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-forms-grid .trainer-card :is(label,.trainer-step-hint) {
+  color: #34475c !important;
+  opacity: 1 !important;
+}
+@media (max-width: 780px) {
+  .trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+  .trainer-forms-grid .trainer-card > .trainer-section-head {
+    align-items: flex-start !important;
+    flex-wrap: wrap !important;
+    gap: 9px !important;
+  }
+}
+
+/* ENTRENADOR | INICIO CLARO SIN TITULOS INVISIBLES NI BARRAS | 2026-12-07
+   Ajuste visual localizado en Inicio del entrenador: títulos legibles sobre blanco,
+   tarjetas KPI limpias y sin rayas decorativas heredadas del tema oscuro.
+   Mantiene las tarjetas de acceso rápido oscuras como contraste intencional. */
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-friendly-shortcuts {
+  background: #fff !important;
+  background-image: none !important;
+  border: 1px solid #dce4ec !important;
+  border-radius: 8px !important;
+  box-shadow: 0 3px 12px rgba(34, 52, 73, .04) !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-friendly-shortcuts .trainer-friendly-shortcuts-intro {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 10px 18px !important;
+  margin-bottom: 15px !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-friendly-shortcuts .trainer-friendly-shortcuts-intro > h2 {
+  color: #223447 !important;
+  -webkit-text-fill-color: #223447 !important;
+  font-size: clamp(17px,1.4vw,21px) !important;
+  font-weight: 850 !important;
+  letter-spacing: -.25px !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-friendly-shortcuts .trainer-friendly-shortcuts-intro > .trainer-quicktools-label {
+  display: inline-block !important;
+  color: #54677d !important;
+  -webkit-text-fill-color: #54677d !important;
+  font-size: 10px !important;
+  letter-spacing: .9px !important;
+  font-weight: 800 !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-friendly-shortcuts-grid > button {
+  background: #293747 !important;
+  background-image: none !important;
+  border: 1px solid #33495e !important;
+  border-radius: 5px !important;
+  color: #f6f9fd !important;
+  box-shadow: none !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-friendly-shortcuts-grid > button:hover:not(:disabled) {
+  background: #35495d !important;
+  border-color: #52718d !important;
+  transform: none !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-friendly-shortcuts-grid > button > span:nth-child(2) > strong {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-friendly-shortcuts-grid > button > span:nth-child(2) > small {
+  color: #c7d3df !important;
+  -webkit-text-fill-color: #c7d3df !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-kpis > article {
+  min-height: 145px !important;
+  padding: 18px 20px 17px !important;
+  background: #fff !important;
+  background-image: none !important;
+  color: #293b4f !important;
+  border: 1px solid #dae3ed !important;
+  border-radius: 7px !important;
+  box-shadow: 0 2px 10px rgba(33, 49, 68, .035) !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-kpis > article::before,
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-kpis > article::after,
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-kpis > article > .trainer-kpi-rule {
+  content: none !important;
+  display: none !important;
+  box-shadow: none !important;
+  background: none !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-kpis > article .trainer-kpi-head > span:first-child {
+  color: #42566b !important;
+  -webkit-text-fill-color: #42566b !important;
+  font-size: 12px !important;
+  font-weight: 780 !important;
+  opacity: 1 !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-kpis > article > strong {
+  color: #1e3044 !important;
+  -webkit-text-fill-color: #1e3044 !important;
+  font-weight: 900 !important;
+  opacity: 1 !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-kpis > article > small {
+  color: #5c7085 !important;
+  -webkit-text-fill-color: #5c7085 !important;
+  font-size: 12px !important;
+  opacity: 1 !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-kpis > article .trainer-kpi-symbol,
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-kpis > article .trainer-kpi-symbol svg {
+  color: #3b536d !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-workspace-head {
+  border-bottom: 1px solid #d8e1e9 !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-workspace-head > div > span {
+  color: #4d6176 !important;
+  -webkit-text-fill-color: #4d6176 !important;
+  opacity: 1 !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-workspace-head > p {
+  color: #52667b !important;
+  -webkit-text-fill-color: #52667b !important;
+}
+@media (max-width: 650px) {
+  .trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+  .trainer-friendly-shortcuts .trainer-friendly-shortcuts-intro {
+    align-items: flex-start !important;
+  }
+  .trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+  .trainer-kpis > article { min-height: 0 !important; }
+}
+
+/* ENTRENADOR | LINEAS DISCRETAS SOCIOS Y BUSQUEDA | 2026-12-07
+   Líneas plomo discretas alrededor de tres indicadores y barra de búsqueda.
+   Únicamente Entrenador > Socios; sin rayas rojas ni cambios funcionales. */
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-members-page .trainer-members-overview > article {
+  position: relative !important;
+  overflow: hidden !important;
+  background: #f7f9fc !important;
+  border: 1px solid #bfcbd8 !important;
+  border-radius: 6px !important;
+  box-shadow: 0 2px 6px rgba(32,49,68,.035) !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-members-page .trainer-members-overview > article::after {
+  content: "" !important;
+  position: absolute !important;
+  display: block !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  height: 3px !important;
+  background: #8c9cae !important;
+  opacity: 1 !important;
+  box-shadow: none !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-members-page .trainer-directory-toolbar {
+  position: relative !important;
+  background: #f7f9fc !important;
+  border: 1px solid #bfcbd8 !important;
+  border-radius: 6px !important;
+  box-shadow: 0 2px 6px rgba(32,49,68,.025) !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-members-page .trainer-directory-toolbar::after {
+  content: "" !important;
+  position: absolute !important;
+  display: block !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  height: 2px !important;
+  background: #a3b1c0 !important;
+  opacity: 1 !important;
+  pointer-events: none !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-members-page .trainer-directory-tabs {
+  border: 1px solid #c0ccd9 !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-members-page .trainer-directory-search .trainer-search-box > input[type="search"] {
+  border: 1px solid #b8c6d4 !important;
+}
+
+/* ENTRENADOR | DIVISORES UNIFORMES EN TODOS LOS MODULOS | 2026-12-07
+   Líneas plomo discretas y consistentes: Inicio, Socios, Rutinas, Mis clases,
+   Asistencia. Solo estilos del componente Entrenador.
+   No se agregan líneas a los botones, etiquetas de estado ni al menú lateral. */
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page {
+  --trainer-panel-line: #9aabba;
+  --trainer-panel-border: #becbd7;
+}
+/* Secciones y tarjetas con línea visible en la base, sin crear pseudo-elementos
+   que podrían tapar contenido o alterar los controles de los formularios. */
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+:is(
+  .trainer-friendly-shortcuts,
+  .trainer-kpis > article,
+  .trainer-operations-grid > .trainer-card,
+  .trainer-compact-state > div,
+  .trainer-agenda-panel,
+  .trainer-priorities-panel,
+  .trainer-members-overview > article,
+  .trainer-directory-toolbar,
+  .trainer-forms-grid > .trainer-card,
+  .trainer-routine-summary > article,
+  .trainer-routine,
+  .trainer-classes-page .trainer-class-card,
+  .trainer-attendance-stats > article,
+  .trainer-attendance-filters,
+  .trainer-list-search,
+  .trainer-routine-toolbar,
+  .trainer-table-wrap,
+  .trainer-empty-state
+) {
+  border: 1px solid var(--trainer-panel-border) !important;
+  border-bottom: 3px solid var(--trainer-panel-line) !important;
+  border-radius: 7px !important;
+  box-shadow: 0 2px 7px rgba(34,51,68,.04) !important;
+}
+/* Paneles principales: conservar un borde fino exterior y separar claramente el contenido. */
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+:is(.trainer-members-page,.trainer-classes-page,.trainer-attendance-page) {
+  border: 1px solid #cbd6e0 !important;
+  border-radius: 8px !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+:is(
+  .trainer-members-page,
+  .trainer-classes-page,
+  .trainer-attendance-page,
+  .trainer-forms-grid > .trainer-card,
+  .trainer-operations-grid > .trainer-card
+) > .trainer-section-head {
+  border-bottom: 1px solid #a9b9c8 !important;
+}
+/* Buscadores y filtros con contornos suaves; no cambiar lógica ni posición del icono. */
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+:is(
+  .trainer-directory-tabs,
+  .trainer-directory-search .trainer-search-box,
+  .trainer-routine-tabs,
+  .trainer-list-search .trainer-search-box
+) {
+  border: 1px solid #bbc9d6 !important;
+  border-radius: 6px !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+:is(
+  .trainer-directory-search input[type="search"],
+  .trainer-list-search input[type="search"],
+  .trainer-attendance-filters input,
+  .trainer-attendance-filters select
+) {
+  border: 1px solid #b7c5d3 !important;
+}
+/* La línea entre filas ayuda a seguir cada registro sin cargar las celdas. */
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-table-wrap tbody td {
+  border-bottom: 1px solid #d6e0e8 !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-table-wrap thead th {
+  border-bottom: 2px solid #97a9ba !important;
+}
+/* Las cuatro tarjetas del Inicio recuperan un divisor discreto:
+   sustituye la raya decorativa oscura anterior por un borde del tema claro. */
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-kpis > article {
+  border-bottom: 3px solid var(--trainer-panel-line) !important;
+}
+/* Los resúmenes de Socios y Asistencia conservan una raya sutil uniforme. */
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-members-overview > article,
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-attendance-stats > article {
+  border-bottom: 3px solid var(--trainer-panel-line) !important;
+}
+/* Mantener limpio el diseño del encabezado con fotografía y el menú lateral. */
+
+/* ENTRENADOR | CONTRASTE AVISO ESTADO RUTINAS | 2026-12-07
+   Caja informativa en modo claro: texto y fondo de contraste coherente.
+   No altera las cifras ni la interacción de los filtros del gráfico. */
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-plans-breakdown .trainer-breakdown-foot {
+  background: #edf2f7 !important;
+  background-image: none !important;
+  color: #34495f !important;
+  -webkit-text-fill-color: #34495f !important;
+  border: 1px solid #cbd8e5 !important;
+  border-left: 3px solid #8498ab !important;
+  border-radius: 5px !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-plans-breakdown .trainer-breakdown-foot > span {
+  color: #52677f !important;
+  -webkit-text-fill-color: #52677f !important;
+  opacity: 1 !important;
+}
+
+
+/* FLUJO DE RUTINAS CLARO | 2026-12-10
+   Los formularios aparecen sólo cuando el entrenador los solicita. */
+.trainer-page .trainer-simple-steps{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;
+  margin:17px 0 19px;width:100%;
+}
+.trainer-page .trainer-simple-steps>div{
+  display:flex;align-items:flex-start;gap:12px;min-width:0;
+  padding:18px 16px;background:#fff;border:1px solid #d9e1e9;
+  border-left:3px solid #7c8795;border-radius:4px;
+  box-shadow:0 2px 8px rgba(21,33,48,.04);
+}
+.trainer-page .trainer-simple-steps>div>b{
+  display:flex;align-items:center;justify-content:center;flex:0 0 31px;
+  height:31px;background:#202b38;color:#fff;font-size:14px;border-radius:3px;
+}
+.trainer-page .trainer-simple-steps span{display:grid;gap:4px;min-width:0}
+.trainer-page .trainer-simple-steps strong{color:#1d2c3b;font-size:14px;line-height:1.3;font-weight:800}
+.trainer-page .trainer-simple-steps small{color:#4b5e71;font-size:12px;line-height:1.5}
+.trainer-page .trainer-simple-intro{
+  padding:20px 23px;background:#edf2f6;border:1px solid #cdd7e1;
+  border-left:4px solid #49596c;border-radius:4px;margin:0 0 20px;
+}
+.trainer-page .trainer-simple-intro strong{font-size:17px;font-weight:800;color:#1e2e3e}
+.trainer-page .trainer-simple-intro p{font-size:14px;line-height:1.65;color:#33485d;margin:7px 0 0}
+.trainer-page .trainer-forms-grid.trainer-forms-single{
+  grid-template-columns:minmax(0,1fr)!important;max-width:880px;width:100%;
+  margin:0 0 22px!important;
+}
+.trainer-page.trainer-page.trainer-page .trainer-forms-grid .trainer-form-cancel{
+  width:100%;min-height:45px;white-space:normal;border-radius:4px!important;
+}
+.trainer-page.trainer-page.trainer-page .trainer-routine-bottom{
+  display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+}
+.trainer-page.trainer-page.trainer-page .trainer-routine-bottom>.trainer-action-edit,
+.trainer-page.trainer-page.trainer-page .trainer-routine-bottom>.trainer-action-finalize{
+  min-height:43px;border-radius:4px!important;padding:9px 15px!important;
+  white-space:normal;
+}
+/* Antes el ejercicio aparecía negro sobre plomo: garantizar legibilidad. */
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-routines .trainer-routine .trainer-exercises{
+  background:#202b37!important;border:1px solid #495b6d!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-routines .trainer-routine .trainer-exercises li{
+  color:#f2f6fa!important;-webkit-text-fill-color:#f2f6fa!important;opacity:1!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-routines .trainer-routine .trainer-exercises li :is(b,small){
+  color:#f2f6fa!important;-webkit-text-fill-color:#f2f6fa!important;
+  opacity:1!important;text-shadow:none!important;font-size:13px!important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-routines .trainer-routine .trainer-exercises li b{
+  font-size:15px!important;font-weight:800!important;
+}
+@media(max-width:950px){
+  .trainer-page .trainer-simple-steps{grid-template-columns:1fr;gap:8px}
+  .trainer-page .trainer-forms-grid.trainer-forms-single{max-width:100%}
+}
+@media(max-width:560px){
+  .trainer-page .trainer-simple-steps>div{padding:12px}
+  .trainer-page .trainer-simple-intro{padding:16px}
+  .trainer-page .trainer-routine-bottom>.trainer-action-edit,
+  .trainer-page .trainer-routine-bottom>.trainer-action-finalize{width:100%}
+}

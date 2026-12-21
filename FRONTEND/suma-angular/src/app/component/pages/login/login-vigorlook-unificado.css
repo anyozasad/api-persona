@@ -1,0 +1,147 @@
+
+/* MALLQUI GYM · LOGIN · VIGORLOOK UNIFICADO
+   Todos los roles entran desde login principal real.
+   Se mantiene fotografía local y validación de AuthService. */
+.mq-login-screen.mq-login-screen {
+ --vg-green:#1d4031;
+ --vg-deep:#102d20;
+ --vg-gold:#c0a064;
+ --vg-paper:#fffefa;
+ --vg-serif:Georgia,'Times New Roman',serif;
+ font-family:Inter,'Segoe UI',system-ui,sans-serif!important;
+}
+.mq-login-screen.mq-login-screen .mq-login-topbar{
+ background:rgba(20,53,35,.92)!important;
+ border-bottom:1px solid #507258!important;
+ box-shadow:none!important;
+}
+.mq-login-screen.mq-login-screen .mq-login-menu a,
+.mq-login-screen.mq-login-screen .mq-login-current{
+ color:#f3f7ed!important;
+ -webkit-text-fill-color:#f3f7ed!important;
+}
+.mq-login-screen.mq-login-screen .mq-login-menu a:hover,
+.mq-login-screen.mq-login-screen .mq-login-menu a:focus-visible{
+ color:#edd4a1!important;
+ -webkit-text-fill-color:#edd4a1!important;
+}
+.mq-login-screen.mq-login-screen .mq-login-hero-overlay{
+ background:linear-gradient(93deg,rgba(9,31,19,.92),rgba(12,41,26,.68),rgba(6,27,16,.47))!important;
+}
+.mq-login-screen.mq-login-screen .mq-login-hero-copy h1 {
+ font-family:var(--vg-serif)!important;
+ font-weight:530!important;
+ letter-spacing:-.049em!important;
+ line-height:1.04!important;
+ text-shadow:0 3px 13px rgba(0,0,0,.20)!important;
+}
+.mq-login-screen.mq-login-screen .mq-login-hero-copy h1 strong,
+.mq-login-screen.mq-login-screen .mq-login-story-eyebrow,
+.mq-login-screen.mq-login-screen .mq-login-story-caption{
+ color:#e3c98e!important;
+ -webkit-text-fill-color:#e3c98e!important;
+}
+.mq-login-screen.mq-login-screen .mq-login-story-line{
+ background:#c9a76d!important;
+}
+.mq-login-screen.mq-login-screen .mq-login-home-button .mq-login-home-icon svg{
+ stroke:#e3c98e!important;
+}
+.mq-login-screen.mq-login-screen #mq-login-reference.mq-login-box{
+ background:rgba(247,246,239,.97)!important;
+ background-image:none!important;
+ border:1px solid #e2dbca!important;
+ border-top:3px solid #c1a16b!important;
+ border-radius:5px!important;
+ box-shadow:0 22px 55px rgba(10,34,19,.24)!important;
+ color:#2e4736!important;
+ backdrop-filter:blur(8px)!important;
+}
+.mq-login-screen.mq-login-screen #mq-login-reference :is(.mq-login-head-text h2,.mq-login-box-head h2){
+ color:#243d2e!important;
+ -webkit-text-fill-color:#243d2e!important;
+ font-family:var(--vg-serif)!important;
+ font-size:clamp(28px,2.8vw,40px)!important;
+ font-weight:530!important;
+ letter-spacing:-.05em!important;
+}
+.mq-login-screen.mq-login-screen #mq-login-reference .mq-login-head-accent{
+ color:#b48d4f!important;
+ -webkit-text-fill-color:#b48d4f!important;
+}
+.mq-login-screen.mq-login-screen #mq-login-reference
+:is(.mq-login-head-text p,.mq-login-head-text>span,.mq-login-content>form>label,.mq-remember>span,.mq-login-register strong,.mq-login-register div>span) {
+ color:#526b58!important;
+ -webkit-text-fill-color:#526b58!important;
+ font-weight:650!important;
+}
+.mq-login-screen.mq-login-screen #mq-login-reference .mq-login-input{
+ background:#fffefa!important;
+ border:1px solid #d9dfd3!important;
+ border-radius:4px!important;
+ box-shadow:none!important;
+}
+.mq-login-screen.mq-login-screen #mq-login-reference .mq-login-input:focus-within{
+ border-color:#af945c!important;
+ box-shadow:0 0 0 3px rgba(177,145,78,.12)!important;
+}
+.mq-login-screen.mq-login-screen #mq-login-reference .mq-login-input input{
+ color:#283e30!important;
+ -webkit-text-fill-color:#283e30!important;
+ background:transparent!important;
+ font-size:14px!important;
+}
+.mq-login-screen.mq-login-screen #mq-login-reference .mq-login-input input::placeholder{
+ color:#879587!important;
+ -webkit-text-fill-color:#879587!important;
+}
+.mq-login-screen.mq-login-screen #mq-login-reference :is(.mq-login-field-icon,.mq-show-password,.mq-forgot){
+ color:#53705a!important;
+}
+.mq-login-screen.mq-login-screen #mq-login-reference button.mq-login-submit{
+ min-height:49px!important;
+ height:auto!important;
+ background:#204936!important;
+ background-image:none!important;
+ color:#fffefa!important;
+ -webkit-text-fill-color:#fffefa!important;
+ border:1px solid #204936!important;
+ border-radius:4px!important;
+ box-shadow:none!important;
+ font-family:Inter,'Segoe UI',sans-serif!important;
+ font-weight:780!important;
+ font-size:14px!important;
+}
+.mq-login-screen.mq-login-screen #mq-login-reference button.mq-login-submit:hover:not(:disabled){
+ background:#35634b!important;
+ border-color:#35634b!important;
+ transform:none!important;
+}
+.mq-login-screen.mq-login-screen #mq-login-reference .mq-login-submit-arrow{
+ background:#35634b!important;
+ color:#fffefa!important;
+ border:1px solid #638571!important;
+ border-radius:4px!important;
+}
+.mq-login-screen.mq-login-screen #mq-login-reference .mq-login-register>a{
+ color:#315a44!important;
+ -webkit-text-fill-color:#315a44!important;
+ font-weight:760!important;
+}
+.mq-login-screen.mq-login-screen :is(a,button,input):focus-visible{
+ outline:3px solid #b38e55!important;outline-offset:2px!important;
+}
+@media(max-width:760px){
+ .mq-login-screen.mq-login-screen #mq-login-reference.mq-login-box{
+  border-radius:5px!important;
+  background:rgba(249,247,240,.97)!important;
+ }
+ .mq-login-screen.mq-login-screen .mq-login-hero-overlay{
+  background:linear-gradient(100deg,rgba(11,34,21,.94),rgba(13,40,25,.83))!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .mq-login-screen.mq-login-screen :is(.mq-login-story-eyebrow,.mq-login-story-line,.mq-login-hero-copy h1,.mq-login-submit,.mq-login-register){
+  animation:none!important;transition:none!important;
+ }
+}

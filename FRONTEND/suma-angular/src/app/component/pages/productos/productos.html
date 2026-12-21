@@ -1,0 +1,261 @@
+<div class="productos-page">
+  <section class="inventario-resumen" aria-label="Resumen del catálogo de productos">
+    <article class="resumen-card">
+      <span class="resumen-icon resumen-blue">▦</span>
+      <div>
+        <small>PRODUCTOS</small>
+        <strong>{{ cargando ? '—' : totalProductos }}</strong>
+        <p>Registrados</p>
+      </div>
+    </article>
+    <article class="resumen-card">
+      <span class="resumen-icon resumen-green">✓</span>
+      <div>
+        <small>ACTIVOS</small>
+        <strong>{{ cargando ? '—' : productosActivos }}</strong>
+        <p>Disponibles para venta</p>
+      </div>
+    </article>
+    <article class="resumen-card">
+      <span class="resumen-icon resumen-red">S/</span>
+      <div>
+        <small>CATEGORÍAS</small>
+        <strong>{{ cargando ? '—' : categorias.length }}</strong>
+        <p>Categorías disponibles</p>
+      </div>
+    </article>
+  </section>
+
+  @if (mensaje) { <div class="mensaje-ok"><span>✓</span>{{ mensaje }}</div> }
+  @if (error) { <div class="mensaje-error"><span>!</span>{{ error }}</div> }
+
+  <!-- Mismo patrón de diálogo centrado de Figma (Notificaciones), con los datos reales del producto. -->
+  <div class="producto-form-overlay" *ngIf="formularioVisible"
+       (click)="cerrarFormulario()" (keydown.escape)="cerrarFormulario()" tabindex="-1">
+    <section class="producto-card producto-form-card producto-form-dialog"
+             id="mallqui-formulario-producto" role="dialog" aria-modal="true"
+             aria-labelledby="mg-producto-modal-titulo" aria-describedby="mg-producto-modal-subtitulo"
+             (click)="$event.stopPropagation()">
+      <header class="card-heading producto-modal-heading">
+        <div>
+          <h3 id="mg-producto-modal-titulo">{{ editando ? 'Editar producto' : 'Crear producto' }}</h3>
+          <p id="mg-producto-modal-subtitulo">{{ editando ? 'Actualiza la información del producto seleccionado.' : 'Agrega un producto para los socios de Mallqui Gym.' }}</p>
+        </div>
+        <button type="button" class="producto-form-cerrar" (click)="cerrarFormulario()"
+          [disabled]="guardando || procesandoImagen" aria-label="Cerrar ventana de producto"
+          title="Cerrar">×</button>
+      </header>
+
+      <form (ngSubmit)="editando ? actualizar() : guardar()" class="producto-form">
+        <div class="producto-modal-fields">
+      <div class="form-section-title span-2">
+        <span>1</span>
+        <div><b>Identificación</b><small>Datos principales del producto</small></div>
+      </div>
+
+      <label *ngIf="!editando">
+        <span class="field-label">Categoría</span>
+        <select name="id_categoria" [(ngModel)]="producto.id_categoria" required>
+          <option [ngValue]="0" disabled>Seleccione una categoría</option>
+          @for (c of categorias; track c.id_categoria) {
+            <option [ngValue]="c.id_categoria">{{ c.nombre_categoria }}</option>
+          }
+        </select>
+      </label>
+
+      <label>
+        <span class="field-label">Código</span>
+        <input name="codigo_producto" [(ngModel)]="producto.codigo_producto" placeholder="Ej. ACC-001" required>
+      </label>
+
+      <label>
+        <span class="field-label">Nombre</span>
+        <input name="nombre_producto" [(ngModel)]="producto.nombre_producto" placeholder="Ej. Guantes de entrenamiento" required>
+      </label>
+
+      <label class="span-2">
+        <span class="field-label">Descripción</span>
+        <input name="descripcion" [(ngModel)]="producto.descripcion" placeholder="Describe brevemente el producto">
+      </label>
+
+      <div class="image-field span-2">
+        <span class="field-label">Imagen del producto</span>
+        <div class="image-uploader" [class.has-image]="fotoFormularioVista">
+          <div class="image-preview">
+            @if (fotoFormularioVista) {
+              <img [src]="fotoFormularioVista" [alt]="'Fotografía de ' + (producto.nombre_producto || 'producto')"
+                   (load)="prepararFondoFotoMarca($event,producto)" (error)="fotoFormularioError($event)">
+            } @else {
+              <span>▧</span>
+              <b>Sin imagen</b>
+              <small>Selecciona una fotografía para identificar este producto.</small>
+            }
+          </div>
+          <div class="image-actions">
+            <label class="image-upload-button" [class.disabled]="procesandoImagen">
+              <input
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                (change)="seleccionarImagen($event)"
+                [disabled]="procesandoImagen">
+              <span>{{ procesandoImagen ? 'Procesando...' : (fotoFormularioVista ? 'Cambiar imagen' : 'Seleccionar imagen') }}</span>
+            </label>
+            @if (producto.foto) {
+              <button type="button" class="image-remove-button" (click)="quitarImagen()">Quitar imagen</button>
+            }
+            @if (fotoNuevaFormulario && producto.foto && !procesandoImagen) {
+              <small class="imagen-lista-para-guardar">✓ Nueva fotografía preparada. Guarda los cambios para actualizarla.</small>
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section-title span-2">
+        <span>2</span>
+        <div><b>Precio y configuración</b><small>Configura el precio, la alerta de existencias y el estado.</small></div>
+      </div>
+
+      <label>
+        <span class="field-label">Precio venta</span>
+        <div class="money-field"><span>S/</span><input type="number" step="0.01" min="0" name="precio_venta" [(ngModel)]="producto.precio_venta" required></div>
+      </label>
+
+      <label>
+        <span class="field-label">Stock mínimo</span>
+        @if (editando) {
+          <input type="number" min="0" step="1" name="stock_catalogo"
+            [(ngModel)]="stockEditable" [disabled]="guardando" required
+            aria-label="Cantidad del catálogo que se guardará">
+        } @else {
+          <input type="number" min="0" step="1" name="stock_minimo"
+            [(ngModel)]="producto.stock_minimo" aria-label="Stock mínimo">
+        }
+        <small class="field-help">{{ editando ? 'Introduce la cantidad para actualizar el catálogo al guardar.' : 'Alerta cuando queden estas unidades.' }}</small>
+      </label>
+
+      <label [class.span-2]="!editando">
+        <span class="field-label">Estado</span>
+        <select name="estado" [(ngModel)]="producto.estado">
+          <option value="Activo">Activo</option>
+          <option value="Inactivo">Inactivo</option>
+        </select>
+      </label>
+
+        </div>
+        <footer class="acciones-form">
+          <button class="boton-principal" type="submit" [disabled]="procesandoImagen || guardando">
+            <span>{{ editando ? '✓' : '+' }}</span>
+            {{ guardando ? 'Guardando...' : (procesandoImagen ? 'Preparando foto...' : (editando ? 'Guardar cambios' : 'Crear producto')) }}
+          </button>
+          <button class="boton-secundario" type="button" (click)="cerrarFormulario()"
+            [disabled]="guardando || procesandoImagen">Cancelar</button>
+        </footer>
+      </form>
+    </section>
+  </div>
+
+  <!-- Catálogo de venta: mismos filtros y presentación de imágenes que Usuario.
+       Se consulta MySQL; no se crean productos, precios ni existencias ficticios. -->
+  <section class="gd-admin-shop" aria-label="Catálogo fotográfico de productos de Mallqui Gym">
+    <header class="gd-admin-shop-head">
+      <div><span>CATÁLOGO FOTOGRÁFICO</span><h3>Productos disponibles para los socios</h3>
+        <p>Busca y filtra los artículos que aparecen en Usuario. Los datos y precios provienen de MySQL.</p></div>
+      <div class="gd-shop-header-actions">
+        <button type="button" class="productos-nuevo-boton"
+          (click)="mostrarFormularioNuevo()" aria-controls="mallqui-formulario-producto"
+          aria-label="Abrir formulario para agregar producto">＋ Nuevo producto</button>
+      </div>
+    </header>
+    <div class="gd-admin-shop-controls">
+      <label class="gd-shop-search"><span>Buscar producto</span>
+        <input type="search" [(ngModel)]="busqueda" placeholder="Nombre, código o categoría" aria-label="Buscar producto en el catálogo">
+      </label>
+      <label class="gd-shop-order"><span>Ordenar por</span>
+        <select [(ngModel)]="ordenGaleria" aria-label="Ordenar catálogo">
+          <option value="disponibilidad">Disponibilidad</option>
+          <option value="precio-asc">Menor precio</option>
+          <option value="precio-desc">Mayor precio</option>
+          <option value="nombre">Nombre</option>
+        </select>
+      </label>
+    </div>
+    <nav class="gd-shop-categories" aria-label="Categorías de productos">
+      <button type="button" [class.active]="categoriaGaleria==='Todas'"
+        [attr.aria-pressed]="categoriaGaleria==='Todas'" (click)="categoriaGaleria='Todas'">Todos</button>
+      <button type="button" *ngFor="let cat of categoriasGaleria"
+        [class.active]="categoriaGaleria===cat" [attr.aria-pressed]="categoriaGaleria===cat"
+        (click)="categoriaGaleria=cat">{{cat}}</button>
+    </nav>
+    <div class="gd-admin-shop-grid" *ngIf="!cargando && productosGaleria.length">
+      <article class="gd-admin-shop-product" *ngFor="let p of productosGaleria; trackBy: trackProductoGaleria">
+        <div class="gd-shop-media">
+          <img [src]="fotoGaleriaUsuario(p)" [alt]="p.nombre_producto"
+               (load)="prepararFondoFotoMarca($event,p)" (error)="fotoGaleriaError($event,p)" loading="lazy" decoding="async">
+        </div>
+        <div class="gd-shop-card-info">
+          <small>{{categoriaVisibleCatalogo(p)}}</small>
+          <h4>{{p.nombre_producto}}</h4>
+          <span class="gd-shop-code">{{p.codigo_producto}}</span>
+          <div class="gd-shop-bottom">
+            <strong>S/ {{p.precio_venta | number:'1.2-2'}}</strong>
+            <span [class.gd-shop-out]="!(p.stock>0 && p.precio_venta>0)">{{p.stock>0 ? ('Stock: '+p.stock) : 'Agotado'}}</span>
+          </div>
+          <button type="button" (click)="editar(p)">Editar producto</button>
+        </div>
+      </article>
+    </div>
+    <p class="gd-admin-shop-empty" *ngIf="!cargando && !productosGaleria.length">
+      {{error ? error : 'No hay productos comerciales para los filtros seleccionados.'}}
+    </p>
+    <p class="gd-admin-shop-empty" *ngIf="cargando">Cargando catálogo de MySQL…</p>
+  </section>
+
+  <!-- Semana 05: galería de fotografías que YA están dentro del proyecto. -->
+  <div class="foto-catalogo-overlay" *ngIf="galeriaProducto as seleccionado"
+       (click)="cerrarGaleriaProducto()">
+    <section class="foto-catalogo-dialog" role="dialog" aria-modal="true"
+             aria-label="Elegir fotografía real del producto"
+             (click)="$event.stopPropagation()">
+      <header class="foto-catalogo-cabecera">
+        <div>
+          <strong>Fotografía del producto</strong>
+          <small>{{seleccionado.codigo_producto}} · {{seleccionado.nombre_producto}}</small>
+        </div>
+        <button type="button" [disabled]="fotoCargandoId !== null"
+                (click)="cerrarGaleriaProducto()" aria-label="Cerrar galería">✕</button>
+      </header>
+      <p class="foto-catalogo-ayuda">
+        Elige la imagen que corresponde a este producto. Son las fotos reales de Mallqui Gym
+        incluidas en el proyecto y funcionan sin Internet. Se guardará en MySQL.
+      </p>
+      <p class="foto-catalogo-ayuda" *ngIf="seleccionado.nombre_producto.startsWith('Producto Prueba')">
+        Este registro tiene nombre de prueba. Revisa el nombre y la categoría para
+        que coincidan con la fotografía antes de presentarlo como inventario real.
+      </p>
+      <div class="foto-catalogo-imagenes">
+        <button *ngFor="let referencia of fotosProductosMallqui" type="button"
+                [disabled]="fotoCargandoId !== null"
+                (click)="seleccionarFotoGaleria(seleccionado, referencia.archivo)"
+                [attr.aria-label]="'Usar fotografía de ' + referencia.descripcion">
+          <img [src]="'assets/mallqui/fotos-reales/' + referencia.archivo"
+               [alt]="referencia.descripcion" loading="lazy">
+          <span>{{referencia.descripcion}}</span>
+        </button>
+      </div>
+      <footer class="foto-catalogo-pie">
+        <label class="foto-catalogo-subir">
+          <input type="file" accept="image/jpeg,image/png,image/webp"
+                 [disabled]="fotoCargandoId !== null"
+                 (change)="seleccionarFotoDirecta($event, seleccionado)">
+          Subir otra fotografía del producto
+        </label>
+        <button type="button" [disabled]="fotoCargandoId !== null"
+                (click)="editarDesdeGaleria(seleccionado)">Editar datos y categoría</button>
+        <span *ngIf="fotoCargandoId !== null">Guardando fotografía en MySQL...</span>
+        <button type="button" (click)="cerrarGaleriaProducto()"
+                [disabled]="fotoCargandoId !== null">Cancelar</button>
+      </footer>
+      <p class="foto-catalogo-error" *ngIf="error">{{error}}</p>
+    </section>
+  </div>
+</div>

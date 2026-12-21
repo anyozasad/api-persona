@@ -1,0 +1,377 @@
+@import './styles/member-actions.css';
+@import './styles/admin-actions.css';
+@import './styles/admin-sidebar.css';
+@import './styles/login-polish.css';
+@import './styles/motion.css';
+
+/* Estilos globales base de Mallqui Gym. */
+html, body {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100%;
+  max-width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
+}
+body { font-family: Inter, Arial, sans-serif; }
+app-root {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+/* Microinteracciones UI/UX compartidas. */
+.primary-button,
+.ghost-button,
+.plan-cards button,
+.member-actions button,
+.coach-card button,
+.card-heading button,
+.admin-nav a,
+.admin-logout,
+.login-submit,
+.register-submit,
+.social-button,
+.create-account-button {
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease, background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+
+.primary-button:hover,
+.plan-cards .primary-button:hover,
+.login-submit:hover,
+.register-submit:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.04);
+}
+
+.ghost-button:hover,
+.plan-cards .ghost-button:hover,
+.member-actions button:hover,
+.coach-card button:hover,
+.card-heading button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(8, 28, 55, .10);
+}
+
+.primary-button:active,
+.ghost-button:active,
+.plan-cards button:active,
+.member-actions button:active,
+.coach-card button:active,
+.social-button:active,
+.create-account-button:active {
+  transform: translateY(0) scale(.98);
+}
+
+.class-cards article,
+.plan-cards article,
+.member-stats article,
+.member-grid article,
+.member-grid aside,
+.admin-kpis article,
+.admin-dashboard-grid article {
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+
+.class-cards article:hover,
+.plan-cards article:hover,
+.member-stats article:hover,
+.member-grid article:hover,
+.member-grid aside:hover,
+.admin-kpis article:hover,
+.admin-dashboard-grid article:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 34px rgba(8, 28, 55, .10);
+}
+
+.landing-nav nav a,
+.footer-layout a,
+.member-topbar nav a {
+  transition: color .2s ease, opacity .2s ease, transform .2s ease;
+}
+
+.landing-nav nav a:hover,
+.footer-layout a:hover,
+.member-topbar nav a:hover {
+  color: #ff3343;
+}
+
+
+/* Páginas públicas: conserva el desplazamiento pero oculta la barra lateral visual. */
+html.mallqui-public-scroll,
+html.mallqui-public-scroll body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+html.mallqui-public-scroll::-webkit-scrollbar,
+html.mallqui-public-scroll body::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+
+/* Confirmación accesible y compartida: usuario y administrador */
+.mallqui-logout-overlay{position:fixed;inset:0;z-index:10020;display:grid;place-items:center;padding:20px;background:rgba(8,17,14,.68);backdrop-filter:blur(5px);animation:mallqui-overlay-in .2s ease both}
+.mallqui-logout-dialog{box-sizing:border-box;width:min(100%,420px);padding:28px;background:#fff;color:#1b3023;border:1px solid #e2ebdc;border-radius:18px;box-shadow:0 30px 100px rgba(0,0,0,.28);text-align:left;animation:mallqui-dialog-in .23s ease both}
+.mallqui-logout-icon{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;color:#356020;background:#eaf5d4;font-size:27px;font-weight:800}
+.mallqui-logout-dialog h2{font-size:23px;line-height:1.2;margin:18px 0 8px;font-weight:800}
+.mallqui-logout-dialog p{font-size:15px;line-height:1.55;margin:0 0 24px;color:#58665b}
+.mallqui-logout-buttons{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.mallqui-logout-buttons button{border-radius:10px;min-height:45px;padding:11px 16px;font:inherit;font-size:14px;font-weight:750;cursor:pointer;transition:transform .18s,background-color .18s,box-shadow .18s}
+.mallqui-logout-cancel{border:1px solid #d8e2d4;background:#fff;color:#263d2b}
+.mallqui-logout-accept{border:1px solid #a8d755;background:#b7e75e;color:#1b2c12}
+.mallqui-logout-buttons button:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 17px rgba(20,30,20,.09)}
+.mallqui-logout-buttons button:disabled{opacity:.55;cursor:wait}
+.mallqui-logout-dialog :focus-visible{outline:3px solid #87bc47;outline-offset:3px}
+@keyframes mallqui-overlay-in{from{opacity:0}to{opacity:1}}
+@keyframes mallqui-dialog-in{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+/* Animaciones discretas del dashboard, sin alterar datos, acciones ni layout */
+.admin-shell .mg-efsrt-kpis article,.admin-shell .mg-efsrt-dashboard article,.admin-shell .admin-dashboard-grid article{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;animation:mallqui-card-arrive .33s ease both}
+.admin-shell .mg-efsrt-kpis article:nth-child(2){animation-delay:.05s}
+.admin-shell .mg-efsrt-kpis article:nth-child(3){animation-delay:.1s}
+.admin-shell .mg-efsrt-kpis article:nth-child(4){animation-delay:.15s}
+.admin-shell .mg-efsrt-kpis article:hover,.admin-shell .admin-dashboard-grid article:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(14,46,22,.09)}
+.admin-shell button:focus-visible,.member-page button:focus-visible{outline:3px solid #93c34b;outline-offset:2px}
+@keyframes mallqui-card-arrive{from{opacity:.5;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@media (max-width:440px){.mallqui-logout-dialog{padding:22px}.mallqui-logout-buttons{flex-direction:column-reverse}.mallqui-logout-buttons button{width:100%}}
+@media (prefers-reduced-motion:reduce){.mallqui-logout-overlay,.mallqui-logout-dialog,.admin-shell .mg-efsrt-kpis article,.admin-shell .mg-efsrt-dashboard article,.admin-shell .admin-dashboard-grid article{animation:none!important;transition:none!important}}
+
+
+/* Tabla de tarifas: más espacio para los nombres, precios y estados */
+.admin-shell .mg-plan-page.management-grid{grid-template-columns:minmax(325px,.92fr) minmax(570px,1.4fr)!important;align-items:start;gap:22px}
+.admin-shell .mg-plan-page .admin-list-card,.admin-shell .mg-plan-page .admin-form-card{min-width:0}
+.admin-shell .mg-plan-page .table-wrap{max-width:100%;overflow-x:auto}
+.admin-shell .mg-plan-page .management-table{width:100%;min-width:620px}
+.admin-shell .mg-plan-page .management-table th:nth-child(n+2),.admin-shell .mg-plan-page .management-table td:nth-child(n+2){white-space:nowrap}
+.admin-shell .mg-plan-page .mg-plan-error{padding:12px 14px;border-radius:10px;line-height:1.5;font-size:14px}
+.admin-shell .mg-backup-help{display:grid;gap:6px;line-height:1.5;font-size:13px}
+.admin-shell .mg-backup-help strong{font-weight:800}
+.admin-shell .mg-backup-help details{margin-top:5px}
+.admin-shell .mg-backup-help summary{cursor:pointer;text-decoration:underline;font-weight:700}
+.admin-shell .mg-backup-help details p{margin:5px 0;overflow-wrap:anywhere}
+@media(max-width:1360px){
+ .admin-shell .mg-plan-page.management-grid{grid-template-columns:minmax(0,1fr)!important}
+}
+
+
+/* ==========================================================
+   MALLQUI GYM: PRESENTACION MOVIL | 03-12-2026
+   Solo pantallas estrechas. En escritorio se conserva el
+   diseño original carbón / rosa y sus botones funcionales.
+   Los selectores tienen especificidad suficiente para ganar
+   a los estilos antiguos del componente (encapsulation None).
+   ========================================================== */
+@media (max-width: 850px) {
+  .member-page.member-page {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow-x: clip !important;
+  }
+  .member-page.member-page .member-main {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow-x: clip !important;
+  }
+  .member-page.member-page .mallqui-apex-nav {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 70px !important;
+    padding: 10px 14px !important;
+  }
+  .member-page.member-page .mallqui-apex-brand {
+    min-width: 0 !important;
+    max-width: calc(100% - 146px) !important;
+    flex: 1 1 auto !important;
+    overflow: hidden !important;
+  }
+  .member-page.member-page .mallqui-apex-brand span {
+    min-width: 0 !important;
+  }
+  .member-page.member-page .mallqui-apex-brand b {
+    font-size: clamp(14px, 3.8vw, 19px) !important;
+    white-space: nowrap !important;
+  }
+  .member-page.member-page .mallqui-apex-menu {
+    display: none !important;
+  }
+  .member-page.member-page .mallqui-apex-user {
+    display: flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    min-width: 0 !important;
+    flex: 0 0 auto !important;
+  }
+  .member-page.member-page .mallqui-apex-profile > div {
+    display: none !important;
+  }
+  .member-page.member-page .mallqui-apex-profile {
+    width: 42px !important;
+    min-width: 42px !important;
+    min-height: 42px !important;
+    padding: 3px !important;
+  }
+  .member-page.member-page .mallqui-apex-bell,
+  .member-page.member-page .mallqui-apex-logout {
+    min-width: 40px !important;
+    width: 40px !important;
+    height: 42px !important;
+  }
+  .member-page.member-page.mg-black-interiors .member-wellbeing-page {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 14px 12px 104px !important;
+    overflow-x: clip !important;
+  }
+  .member-page.member-page.mg-black-interiors .member-wellbeing-page > .mg-subpage-heading {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    padding: 26px 18px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 18px !important;
+    background-position: center !important;
+  }
+  .member-page.member-page.mg-black-interiors .member-wellbeing-page > .mg-subpage-heading > div {
+    flex: 0 1 auto !important;
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+  .member-page.member-page.mg-black-interiors .member-wellbeing-page > .mg-subpage-heading h1 {
+    font-size: clamp(27px, 7.5vw, 38px) !important;
+    line-height: 1.12 !important;
+    overflow-wrap: break-word !important;
+  }
+  .member-page.member-page.mg-black-interiors .member-wellbeing-page > .mg-subpage-heading p {
+    max-width: 100% !important;
+    font-size: 14px !important;
+  }
+  .member-page.member-page.mg-black-interiors .member-wellbeing-page > .mg-subpage-heading > button {
+    align-self: flex-start !important;
+    min-height: 46px !important;
+  }
+  .member-page.member-page.mg-black-interiors .member-wellbeing-page
+    :is(.mallqui-focus-section,.mallqui-wellbeing-section) {
+    box-sizing: border-box !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    padding: 18px 14px !important;
+  }
+  .member-page.member-page.mg-black-interiors .member-wellbeing-page
+    :is(.mallqui-focus-head,.mallqui-wellbeing-head) {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+    margin-bottom: 20px !important;
+  }
+  .member-page.member-page.mg-black-interiors .member-wellbeing-page
+    :is(.mallqui-focus-head,.mallqui-wellbeing-head) > div {
+    flex: 0 1 auto !important;
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+  .member-page.member-page.mg-black-interiors .member-wellbeing-page
+    :is(.mallqui-focus-head,.mallqui-wellbeing-head) p {
+    flex: 0 1 auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .member-page.member-page.mg-black-interiors .member-wellbeing-page
+    :is(.mallqui-focus-grid,.mallqui-wellbeing-grid) {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 15px !important;
+    width: 100% !important;
+  }
+  .member-page.member-page.mg-black-interiors .member-wellbeing-page
+    :is(.mallqui-focus-grid,.mallqui-wellbeing-grid) > article {
+    box-sizing: border-box !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    padding: 15px !important;
+  }
+  .member-page.member-page.mg-black-interiors .member-wellbeing-page
+    :is(.mallqui-focus-grid,.mallqui-wellbeing-grid)
+    :is(.focus-icon.focus-photo,.wellbeing-icon.wellbeing-photo) {
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 16 / 10 !important;
+  }
+  .member-page.member-page.mg-black-interiors .member-wellbeing-page
+    :is(.mallqui-focus-grid,.mallqui-wellbeing-grid)
+    :is(.focus-icon.focus-photo,.wellbeing-icon.wellbeing-photo) > img {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+  }
+  .member-page.member-page.mg-black-interiors .member-wellbeing-page .mallqui-wellbeing-grid > article > button {
+    min-height: 48px !important;
+    white-space: normal !important;
+  }
+  .member-page.member-page.mg-black-interiors .member-wellbeing-page .mallqui-wellbeing-note {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    padding: 16px !important;
+    overflow-wrap: break-word !important;
+  }
+  .member-page.member-page .member-mobile-bottom-nav {
+    max-width: 100vw !important;
+    box-sizing: border-box !important;
+    padding-bottom: env(safe-area-inset-bottom) !important;
+  }
+  .member-page.member-page .mg-offline-notice {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin: 12px auto;
+    padding: 12px 15px;
+    width: calc(100% - 24px);
+    border: 1px solid #795261;
+    border-left: 3px solid #ff7891;
+    border-radius: 10px;
+    background: #1b2931;
+    color: #f2f6f8;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .member-page.member-page .mg-offline-notice strong {
+    color: #ff9bad;
+  }
+}
+@media (min-width: 851px) {
+  .member-page.member-page .mg-offline-notice {
+    display: flex;
+    gap: 12px;
+    margin: 12px auto;
+    padding: 12px 18px;
+    width: min(95%, 1400px);
+    border: 1px solid #795261;
+    border-left: 3px solid #ff7891;
+    border-radius: 10px;
+    background: #1b2931;
+    color: #f2f6f8;
+    font-size: 13px;
+  }
+  .member-page.member-page .mg-offline-notice strong {color:#ff9bad}
+}

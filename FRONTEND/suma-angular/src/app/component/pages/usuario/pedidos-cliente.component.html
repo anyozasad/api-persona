@@ -1,0 +1,164 @@
+<section class="mg-orders" aria-labelledby="mg-orders-title">
+  <header class="mg-orders-hero">
+    <div class="mg-orders-intro">
+      <span class="mg-orders-kicker">MI CUENTA · MALLQUI GYM</span>
+      <h1 id="mg-orders-title">Mis <strong>pedidos.</strong></h1>
+      <p>Revisa los productos solicitados, las respuestas de recepción y tus compras registradas. Todo en un solo lugar.</p>
+      <button type="button" class="mg-orders-refresh" (click)="actualizar()" [disabled]="cargando">
+        <span aria-hidden="true">↻</span> {{cargando ? 'Actualizando…' : 'Actualizar mis pedidos'}}
+      </button>
+    </div>
+  </header>
+  <section class="mg-orders-summary" aria-label="Resumen de pedidos">
+      <div><small>SOLICITUDES ENVIADAS</small><b>{{solicitudes.length}}</b></div>
+      <div><small>PENDIENTES EN RECEPCIÓN</small><b>{{pendientes}}</b></div>
+      <div><small>COMPRAS REGISTRADAS</small><b>{{compras.length}}</b></div>
+  </section>
+
+  <div class="mg-orders-workspace">
+    <div class="mg-orders-heading">
+      <div><span>SEGUIMIENTO DE PEDIDOS</span><h2>Tu historial de movimientos</h2><p>Consulta cada solicitud y su estado, o revisa tus compras confirmadas.</p></div>
+      <button type="button" class="mg-orders-secondary" (click)="verProductos.emit()">Explorar productos <span aria-hidden="true">→</span></button>
+    </div>
+
+    <div class="mg-orders-tabs" role="group" aria-label="Tipo de historial">
+      <button type="button" [class.active]="vista==='solicitudes'" [attr.aria-pressed]="vista==='solicitudes'" (click)="vista='solicitudes'">
+        Pedidos a recepción <b>{{solicitudes.length}}</b>
+      </button>
+      <button type="button" [class.active]="vista==='compras'" [attr.aria-pressed]="vista==='compras'" (click)="vista='compras'">
+        Compras realizadas <b>{{compras.length}}</b>
+      </button>
+    </div>
+
+    <p *ngIf="cargando" class="mg-orders-message" role="status">Consultando tus registros en el sistema…</p>
+    <div *ngIf="!cargando && error" class="mg-orders-error" role="alert">
+      <p>{{error}}</p>
+      <button type="button" (click)="actualizar()">Reintentar</button>
+    </div>
+
+    <ng-container *ngIf="!cargando && !error">
+      <p *ngIf="avisoCompras && vista==='compras'" class="mg-orders-message" role="status">{{avisoCompras}}</p>
+      <ng-container *ngIf="vista==='solicitudes'">
+        <article class="mg-orders-card" *ngFor="let pedido of solicitudes">
+          <div class="mg-orders-card-icon" aria-hidden="true">▧</div>
+          <div class="mg-orders-card-body">
+            <div class="mg-orders-card-top">
+              <small>PEDIDO #{{pedido.id_pedido}} · {{pedido.fecha | date:'dd/MM/yyyy HH:mm'}}</small>
+              <span class="mg-orders-status" [class.pending]="esPendiente(pedido.estado)">{{estadoVisible(pedido.estado)}}</span>
+            </div>
+            <h3>{{pedido.producto}}</h3>
+            <div class="mg-order-line-items" *ngIf="pedido.items?.length" aria-label="Artículos de esta solicitud">
+              <p *ngFor="let linea of pedido.items"><strong>{{linea.nombre_producto}}</strong>
+                · {{linea.cantidad}} × S/ {{linea.precio_unitario | number:'1.2-2'}}
+                · S/ {{linea.subtotal | number:'1.2-2'}}</p>
+            </div>
+            <p><ng-container *ngIf="pedido.cantidad">Cantidad: {{pedido.cantidad}} unidad(es)</ng-container><ng-container *ngIf="pedido.total_referencial !== null && pedido.total_referencial !== undefined"> · Total referencial: S/ {{pedido.total_referencial | number:'1.2-2'}}</ng-container></p>
+            <p *ngIf="pedido.respuesta" class="mg-orders-response"><strong>Respuesta de recepción:</strong> {{pedido.respuesta}}</p>
+            <p *ngIf="!pedido.respuesta" class="mg-orders-help">Pedido enviado. El personal confirmará la disponibilidad, el cobro y la entrega en recepción.</p>
+          </div>
+          <button type="button" class="mg-orders-card-action" (click)="verAyuda.emit()">Consultar <span aria-hidden="true">→</span></button>
+        </article>
+        <div *ngIf="!solicitudes.length" class="mg-orders-empty">
+          <span aria-hidden="true">▧</span>
+          <h3>Aún no has enviado pedidos</h3>
+          <p>Cuando solicites un producto, aquí aparecerán su número y el estado registrado por recepción.</p>
+          <button type="button" (click)="verProductos.emit()">Ver productos disponibles <span aria-hidden="true">→</span></button>
+        </div>
+      </ng-container>
+
+      <ng-container *ngIf="vista==='compras'">
+        <p *ngIf="avisoComprobante" class="mg-orders-message" role="status">{{avisoComprobante}}</p>
+        <article class="mg-orders-card mg-orders-sale" *ngFor="let compra of compras">
+          <div class="mg-orders-card-icon" aria-hidden="true">✓</div>
+          <div class="mg-orders-card-body">
+            <div class="mg-orders-card-top">
+              <small>VENTA #{{compra.id_venta}} · {{compra.fecha_venta | date:'dd/MM/yyyy'}}</small>
+              <span class="mg-orders-status">{{estadoVisible(compra.estado)}}</span>
+            </div>
+            <h3>Compra registrada · {{compra.numero_comprobante || ('VTA-'+compra.id_venta)}}</h3>
+            <p *ngFor="let item of compra.detalles">{{item.producto?.nombre_producto || 'Producto'}} · {{item.cantidad}} × S/ {{item.precio_unitario | number:'1.2-2'}}</p>
+            <p class="mg-orders-total"><span>Total registrado</span> <strong>S/ {{compra.total | number:'1.2-2'}}</strong></p>
+          </div>
+          <button type="button" class="mg-orders-card-action" (click)="verComprobante(compra)"
+                  [disabled]="consultandoComprobanteId>0">
+            {{consultandoComprobanteId===compra.id_venta ? 'Consultando…' : 'Consultar boleta electrónica'}} <span aria-hidden="true">→</span>
+          </button>
+        </article>
+        <div *ngIf="!compras.length" class="mg-orders-empty">
+          <span aria-hidden="true">◷</span>
+          <h3>Todavía no hay compras registradas</h3>
+          <p>Los pedidos a recepción no se muestran como compras pagadas hasta que el personal registre la venta real.</p>
+          <button type="button" (click)="vista='solicitudes'">Ver pedidos a recepción <span aria-hidden="true">→</span></button>
+        </div>
+      </ng-container>
+    </ng-container>
+
+    <footer class="mg-orders-disclaimer">
+      <span aria-hidden="true">i</span>
+      Solicitar un producto no realiza un pago ni descuenta stock automáticamente. La compra se confirma en recepción.
+    </footer>
+  </div>
+
+  <div *ngIf="comprobanteSeleccionado as c" class="mg-orders-cpe-overlay" role="presentation"
+       (keydown.escape)="cerrarComprobante()">
+    <section class="mg-orders-cpe-dialog" role="dialog" aria-modal="true"
+             aria-labelledby="mg-orders-cpe-heading" tabindex="-1">
+      <header class="mg-orders-cpe-toolbar">
+        <strong>COMPROBANTE DE LA COMPRA</strong>
+        <button type="button" (click)="cerrarComprobante()" aria-label="Cerrar boleta">×</button>
+      </header>
+      <div id="mg-orders-cpe-document" class="mg-orders-cpe-paper">
+        <div class="mg-orders-cpe-head">
+          <small>REPRESENTACIÓN IMPRESA DEL COMPROBANTE ELECTRÓNICO</small>
+          <h2 id="mg-orders-cpe-heading">{{c.tipo_comprobante}}</h2>
+          <b>{{c.numero}}</b>
+          <h3>{{c.razon_social}}</h3>
+          <p>RUC: {{c.ruc}} · {{c.direccion}}</p>
+        </div>
+        <div class="mg-orders-cpe-meta">
+          <div><small>CLIENTE</small><strong>{{c.cliente}}</strong></div>
+          <div><small>{{c.tipo_documento==='01' ? 'RUC DEL COMPRADOR' : 'DOCUMENTO DEL COMPRADOR'}}</small><strong>{{c.numero_documento_cliente}}</strong></div>
+          <div><small>FECHA DE EMISIÓN</small><strong>{{c.fecha_emision | date:'dd/MM/yyyy HH:mm'}}</strong></div>
+          <div><small>ESTADO DEL EMISOR</small><strong>{{c.estado_emisor}}</strong></div>
+        </div>
+        <table class="mg-orders-cpe-items">
+          <thead><tr><th>Producto</th><th>Cant.</th><th>Precio</th><th>Importe</th></tr></thead>
+          <tbody>
+            <tr *ngFor="let item of c.items">
+              <td>{{item.nombre}}</td>
+              <td>{{item.cantidad}}</td>
+              <td>S/ {{item.precio_unitario | number:'1.2-2'}}</td>
+              <td>S/ {{item.subtotal | number:'1.2-2'}}</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="mg-orders-cpe-total">
+          <p>Gravadas: S/ {{c.subtotal || 0 | number:'1.2-2'}}</p>
+          <p *ngIf="c.exoneradas">Exoneradas: S/ {{c.exoneradas | number:'1.2-2'}}</p>
+          <p *ngIf="c.inafectas">Inafectas: S/ {{c.inafectas | number:'1.2-2'}}</p>
+          <p>IGV: S/ {{c.igv || 0 | number:'1.2-2'}}</p>
+          <strong>TOTAL: S/ {{c.total | number:'1.2-2'}}</strong>
+        </div>
+        <div class="mg-orders-cpe-fiscal">
+          <small>CDR informado por el emisor: {{c.cdr_codigo}} · Resumen: {{c.valor_resumen}}</small>
+          <div class="mg-orders-cpe-qr" *ngIf="qrFiscal as qr">
+            <svg class="mg-orders-cpe-qr-svg" [attr.viewBox]="'0 0 '+qr.size+' '+qr.size"
+                 role="img" aria-label="Código QR fiscal del comprobante">
+              <rect x="0" y="0" [attr.width]="qr.size" [attr.height]="qr.size" fill="#fff"></rect>
+              <path [attr.d]="qr.path" fill="#000"></path>
+            </svg>
+            <small>QR generado con los datos fiscales suministrados por el emisor.</small>
+          </div>
+          <p>{{c.verificado_directamente_sunat ? 'Validación SUNAT registrada.' : 'Emisión declarada por el proveedor. Verifica su registro y validez en SUNAT.'}}</p>
+          <p>Consulta con RUC, serie, número, fecha e importe.</p>
+        </div>
+      </div>
+      <footer class="mg-orders-cpe-actions">
+        <a href="https://ww3.sunat.gob.pe/ol-ti-itconsvalicpe/ConsValiCpe.htm"
+           target="_blank" rel="noopener noreferrer">Consultar validez en SUNAT</a>
+        <button type="button" (click)="imprimirComprobante()">Imprimir / guardar PDF</button>
+        <button type="button" (click)="cerrarComprobante()">Cerrar</button>
+      </footer>
+    </section>
+  </div>
+</section>

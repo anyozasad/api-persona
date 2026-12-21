@@ -1,0 +1,638 @@
+:host{display:block}
+.booking-page{
+  min-height:100vh;
+  background:#211f26;
+  color:#fff;
+  font-family:"Arial Narrow","Roboto Condensed",Arial,sans-serif;
+}
+.booking-topbar{
+  min-height:112px;
+  border-bottom:1px solid rgba(255,255,255,.05);
+  background:#211f26;
+}
+.booking-nav-shell{
+  position:relative;
+  width:min(1180px,calc(100% - 44px));
+  min-height:112px;
+  margin:0 auto;
+  padding:0 130px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.booking-topbar nav{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:14px;
+  flex-wrap:nowrap;
+}
+.booking-topbar nav a{
+  padding:16px 13px;
+  color:#d4ced2;
+  text-decoration:none;
+  font-size:16px;
+  font-weight:700;
+  letter-spacing:.45px;
+  white-space:nowrap;
+}
+.booking-topbar nav a:hover{color:#ff6047}
+.booking-topbar .login-link{
+  position:absolute;
+  right:0;
+  top:50%;
+  transform:translateY(-50%);
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:#ff6047;
+  text-decoration:none;
+  font-size:18px;
+  font-weight:600;
+}
+.booking-user-icon{
+  position:relative;
+  width:42px;
+  height:42px;
+  flex:0 0 42px;
+  border-radius:50%;
+  background:#ff6047;
+}
+.booking-user-head{
+  position:absolute;
+  left:50%;
+  top:9px;
+  width:12px;
+  height:12px;
+  transform:translateX(-50%);
+  border-radius:50%;
+  background:#211f26;
+}
+.booking-user-body{
+  position:absolute;
+  left:50%;
+  bottom:6px;
+  width:24px;
+  height:13px;
+  transform:translateX(-50%);
+  border-radius:12px 12px 5px 5px;
+  background:#211f26;
+}
+
+.booking-shell{
+  width:min(1020px,calc(100% - 40px));
+  margin:0 auto;
+  padding:36px 0 70px;
+}
+.back-link{
+  display:inline-block;
+  margin-bottom:54px;
+  color:#fff;
+  text-decoration:none;
+  font-size:14px;
+}
+.booking-heading h1{
+  margin:0;
+  font-size:42px;
+  line-height:1;
+}
+.booking-heading p{
+  margin:20px 0 0;
+  color:#c6c0c5;
+  font:400 15px/1.5 Arial,sans-serif;
+}
+.booking-layout{
+  display:grid;
+  grid-template-columns:1.25fr .9fr .9fr;
+  gap:34px;
+  margin-top:66px;
+}
+.calendar-panel,
+.availability-panel,
+.service-panel{
+  min-width:0;
+}
+.calendar-title-row,
+.service-panel>h2{
+  padding-bottom:10px;
+  border-bottom:1px solid rgba(255,255,255,.45);
+}
+.calendar-title-row{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:14px;
+}
+.calendar-title-row h2,
+.service-panel>h2{
+  margin:0;
+  font-size:19px;
+}
+.calendar-title-row span{
+  color:#b5afb4;
+  font-size:10px;
+}
+.calendar-controls{
+  display:grid;
+  grid-template-columns:40px 1fr 40px;
+  align-items:center;
+  margin:22px 0;
+}
+.calendar-controls strong{
+  text-align:center;
+  font-size:14px;
+  font-weight:500;
+}
+.calendar-controls button{
+  width:36px;height:36px;
+  border:0;
+  background:transparent;
+  color:#fff;
+  font-size:32px;
+  cursor:pointer;
+}
+.calendar-controls button:hover{color:#ff6047}
+.calendar-grid{
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+}
+.weekdays span{
+  padding:6px 0 12px;
+  text-align:center;
+  color:#bcb5ba;
+  font-size:11px;
+}
+.days{gap:5px}
+.days>span{height:42px}
+.days button{
+  height:42px;
+  border:0;
+  background:transparent;
+  color:#d8d2d6;
+  cursor:pointer;
+  font-size:12px;
+}
+.days button:hover:not(:disabled),
+.days button.selected{
+  background:#ff6047;
+  color:#211f26;
+}
+.days button.today{box-shadow:inset 0 0 0 1px #ff6047}
+.days button:disabled{
+  color:#5f5a60;
+  cursor:not-allowed;
+}
+.availability-panel{
+  padding-top:46px;
+}
+.availability-copy{
+  min-height:178px;
+  color:#d8d2d6;
+}
+.availability-copy>span{
+  display:block;
+  color:#aaa3a9;
+  font-size:11px;
+}
+.availability-copy>strong{
+  display:block;
+  margin-top:9px;
+  color:#fff;
+  font-size:15px;
+}
+.availability-copy p{
+  color:#aaa3a9;
+  font:400 13px/1.5 Arial,sans-serif;
+}
+.time-slot{
+  margin-top:22px;
+  padding:16px;
+  border:1px solid rgba(255,255,255,.16);
+  background:#29262d;
+}
+.time-slot b{display:block;color:#fff}
+.time-slot small{display:block;margin-top:7px;color:#aaa3a9}
+.next-available{
+  width:100%;
+  min-height:44px;
+  border:0;
+  background:#ff6047;
+  color:#211f26;
+  cursor:pointer;
+  font-weight:700;
+}
+.next-available:hover{background:#ff765f}
+.service-panel{
+  padding-top:0;
+}
+.service-details{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  padding:22px 0 28px;
+  color:#d6d0d4;
+}
+.service-details strong{
+  color:#fff;
+  font-size:15px;
+}
+.service-details span{
+  font:400 12px/1.5 Arial,sans-serif;
+}
+.booking-next{
+  width:100%;
+  min-height:46px;
+  border:0;
+  background:#ff6047;
+  color:#211f26;
+  font-weight:700;
+  cursor:pointer;
+}
+.booking-next:disabled{
+  background:#9c989c;
+  color:#554f54;
+  cursor:not-allowed;
+}
+.booking-error{
+  padding:11px 12px;
+  background:rgba(255,96,71,.12);
+  color:#ff8d7a;
+  font:400 12px/1.4 Arial,sans-serif;
+}
+.booking-success{
+  padding:11px 12px;
+  background:rgba(63,194,112,.12);
+  color:#72df9b;
+  font:400 12px/1.4 Arial,sans-serif;
+}
+.booking-empty,
+.booking-loading{
+  min-height:60vh;
+  display:grid;
+  place-items:center;
+  align-content:center;
+  text-align:center;
+  gap:16px;
+}
+.booking-empty h1{margin:0;font-size:40px}
+.booking-empty p{color:#c6c0c5}
+.booking-empty a{color:#ff6047}
+@media(max-width:1050px){
+  .booking-nav-shell{padding:0 92px}
+  .booking-topbar nav{gap:3px}
+  .booking-topbar nav a{padding:14px 8px;font-size:12px}
+}
+@media(max-width:900px){
+  .booking-nav-shell{
+    min-height:126px;
+    padding:14px 82px 14px 0;
+    justify-content:flex-start;
+  }
+  .booking-topbar nav{
+    justify-content:flex-start;
+    gap:2px;
+    flex-wrap:wrap;
+  }
+  .booking-topbar .login-link{right:0}
+  .booking-layout{grid-template-columns:1fr 1fr}
+  .service-panel{grid-column:1/-1}
+}
+@media(max-width:620px){
+  .booking-nav-shell{width:calc(100% - 28px);padding-right:66px}
+  .booking-topbar nav a{font-size:10px;padding:9px 6px}
+  .booking-topbar .login-link{font-size:0;gap:0}
+  .booking-shell{width:calc(100% - 28px)}
+  .booking-heading h1{font-size:34px}
+  .booking-layout{grid-template-columns:1fr;margin-top:42px}
+  .service-panel{grid-column:auto}
+  .calendar-title-row{align-items:flex-start;flex-direction:column}
+  .availability-panel{padding-top:0}
+}
+
+
+/* =========================================================
+   NAVBAR RESERVA IGUAL AL PRINCIPAL
+   Misma altura, distribución, tipografía, icono y animación
+   suave que la barra principal de Mallqui Gym.
+   ========================================================= */
+@media (min-width:1060px){
+  .booking-topbar{
+    min-height:92px !important;
+    height:92px !important;
+    background:#26232b !important;
+    border-bottom:1px solid rgba(255,255,255,.035) !important;
+  }
+
+  .booking-nav-shell{
+    width:min(1080px,calc(100% - 80px)) !important;
+    min-height:92px !important;
+    height:92px !important;
+    margin:0 auto !important;
+    padding:0 120px 0 0 !important;
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+  }
+
+  .booking-topbar nav{
+    width:860px !important;
+    max-width:calc(100% - 10px) !important;
+    display:flex !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+    gap:0 !important;
+    flex-wrap:nowrap !important;
+  }
+
+  .booking-topbar nav a,
+  .booking-topbar nav a:link,
+  .booking-topbar nav a:visited,
+  .booking-topbar nav a:focus{
+    flex:0 0 auto !important;
+    margin:0 !important;
+    padding:34px 0 32px !important;
+    color:#d6d1d3 !important;
+    font-family:"Arial Narrow","Roboto Condensed",Arial,sans-serif !important;
+    font-size:15px !important;
+    font-weight:400 !important;
+    letter-spacing:-.15px !important;
+    line-height:1 !important;
+    white-space:nowrap !important;
+    text-decoration:none !important;
+    text-shadow:none !important;
+    outline:none !important;
+    opacity:.92 !important;
+    transform:none !important;
+    animation:none !important;
+    transition:
+      color .28s ease,
+      opacity .28s ease !important;
+  }
+
+  .booking-topbar nav a:hover{
+    color:#ff6047 !important;
+    opacity:1 !important;
+    transform:none !important;
+  }
+
+  .booking-topbar nav a:active{
+    color:#ff6047 !important;
+    opacity:.78 !important;
+    transform:none !important;
+  }
+
+  .booking-topbar nav a::before,
+  .booking-topbar nav a::after{
+    content:none !important;
+    display:none !important;
+  }
+
+  .booking-topbar .login-link,
+  .booking-topbar .login-link:link,
+  .booking-topbar .login-link:visited,
+  .booking-topbar .login-link:focus{
+    position:absolute !important;
+    right:0 !important;
+    top:50% !important;
+    transform:translateY(-50%) !important;
+    display:flex !important;
+    align-items:center !important;
+    gap:10px !important;
+    color:#ff6047 !important;
+    font-size:16px !important;
+    font-weight:400 !important;
+    text-decoration:none !important;
+    opacity:.92 !important;
+    animation:none !important;
+    transition:
+      color .28s ease,
+      opacity .28s ease !important;
+  }
+
+  .booking-topbar .login-link:hover{
+    color:#ff725e !important;
+    opacity:1 !important;
+    transform:translateY(-50%) !important;
+  }
+
+  .booking-topbar .login-link:active{
+    opacity:.78 !important;
+  }
+
+  .booking-user-icon{
+    width:30px !important;
+    height:30px !important;
+    flex:0 0 30px !important;
+    transform:none !important;
+    animation:none !important;
+    box-shadow:none !important;
+  }
+
+  .booking-user-head{
+    top:6px !important;
+    width:9px !important;
+    height:9px !important;
+  }
+
+  .booking-user-body{
+    bottom:4px !important;
+    width:18px !important;
+    height:10px !important;
+  }
+}
+
+
+/* =========================================================
+   ENTRADA PROFESIONAL · PROGRAMAR SERVICIO
+   ========================================================= */
+.booking-page .back-link{
+  animation:bookingFadeIn .45s .04s ease both;
+}
+.booking-page .booking-heading{
+  animation:bookingHeadingIn .66s .08s cubic-bezier(.22,.8,.22,1) both;
+}
+.booking-page .calendar-panel,
+.booking-page .availability-panel,
+.booking-page .service-panel{
+  opacity:0;
+  animation:bookingPanelIn .68s cubic-bezier(.22,.8,.22,1) forwards;
+}
+.booking-page .calendar-panel{animation-delay:.18s}
+.booking-page .availability-panel{animation-delay:.26s}
+.booking-page .service-panel{animation-delay:.34s}
+
+@keyframes bookingFadeIn{
+  from{opacity:0}
+  to{opacity:1}
+}
+@keyframes bookingHeadingIn{
+  from{opacity:0;transform:translateY(28px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes bookingPanelIn{
+  from{opacity:0;transform:translateY(34px) scale(.988)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .booking-page .back-link,
+  .booking-page .booking-heading,
+  .booking-page .calendar-panel,
+  .booking-page .availability-panel,
+  .booking-page .service-panel{
+    animation:none !important;
+    opacity:1 !important;
+    transform:none !important;
+  }
+}
+
+
+/* NAV RESERVA · ANIMACION COMPLETA TIPO WIX 17:12 */
+@media(min-width:901px){
+  .booking-topbar nav a,
+  .booking-topbar nav a:link,
+  .booking-topbar nav a:visited,
+  .booking-topbar nav a:focus{
+    position:relative !important;
+    color:#d6d1d3 !important;
+    opacity:.92 !important;
+    transform:translateY(0) !important;
+    animation:bookingNavEnter .52s cubic-bezier(.22,.8,.22,1) backwards !important;
+    transition:
+      color .24s ease,
+      opacity .24s ease,
+      transform .24s cubic-bezier(.22,.8,.22,1) !important;
+  }
+
+  .booking-topbar nav a:nth-child(1){animation-delay:.04s !important}
+  .booking-topbar nav a:nth-child(2){animation-delay:.08s !important}
+  .booking-topbar nav a:nth-child(3){animation-delay:.12s !important}
+  .booking-topbar nav a:nth-child(4){animation-delay:.16s !important}
+  .booking-topbar nav a:nth-child(5){animation-delay:.20s !important}
+  .booking-topbar nav a:nth-child(6){animation-delay:.24s !important}
+  .booking-topbar nav a:nth-child(7){animation-delay:.28s !important}
+
+  .booking-topbar nav a:hover,
+  .booking-topbar nav a:focus-visible{
+    color:#ff6047 !important;
+    opacity:1 !important;
+    transform:translateY(-2px) !important;
+  }
+
+  .booking-topbar nav a:active{
+    opacity:.82 !important;
+    transform:translateY(0) scale(.97) !important;
+  }
+
+  .booking-topbar .login-link,
+  .booking-topbar .login-link:link,
+  .booking-topbar .login-link:visited,
+  .booking-topbar .login-link:focus{
+    overflow:visible !important;
+    color:#ff6047 !important;
+    opacity:.94 !important;
+    transform:translateY(-50%) !important;
+    animation:bookingLoginEnter .58s .30s cubic-bezier(.22,.8,.22,1) backwards !important;
+    transition:
+      color .26s ease,
+      opacity .26s ease,
+      filter .26s ease !important;
+  }
+
+  .booking-topbar .login-link::before{
+    content:"" !important;
+    position:absolute !important;
+    left:-14px !important;
+    right:-14px !important;
+    top:-11px !important;
+    bottom:-11px !important;
+    display:block !important;
+    border:1px solid rgba(255,96,71,0) !important;
+    border-radius:999px !important;
+    background:rgba(255,96,71,0) !important;
+    opacity:0 !important;
+    transform:scale(.88) !important;
+    pointer-events:none !important;
+    transition:
+      opacity .26s ease,
+      transform .30s cubic-bezier(.2,.9,.2,1),
+      border-color .26s ease,
+      background-color .26s ease !important;
+  }
+
+  .booking-topbar .login-link:hover,
+  .booking-topbar .login-link:focus-visible{
+    color:#ff725e !important;
+    opacity:1 !important;
+    filter:brightness(1.06) !important;
+  }
+
+  .booking-topbar .login-link:hover::before,
+  .booking-topbar .login-link:focus-visible::before{
+    opacity:1 !important;
+    transform:scale(1) !important;
+    border-color:rgba(255,96,71,.48) !important;
+    background:rgba(255,96,71,.045) !important;
+  }
+
+  .booking-user-icon{
+    transform:none !important;
+    animation:none !important;
+    transition:
+      transform .28s cubic-bezier(.2,.9,.2,1),
+      box-shadow .28s ease,
+      filter .28s ease !important;
+  }
+
+  .booking-topbar .login-link:hover .booking-user-icon,
+  .booking-topbar .login-link:focus-visible .booking-user-icon{
+    transform:scale(1.09) !important;
+    box-shadow:0 0 0 5px rgba(255,96,71,.10) !important;
+    filter:brightness(1.08) !important;
+  }
+}
+
+@keyframes bookingNavEnter{
+  from{opacity:0;transform:translateY(-8px)}
+  to{opacity:.92;transform:translateY(0)}
+}
+
+@keyframes bookingLoginEnter{
+  from{opacity:0;transform:translateY(calc(-50% - 8px)) scale(.96)}
+  to{opacity:.94;transform:translateY(-50%) scale(1)}
+}
+
+
+/* FIX NAV HOVER 17:23 · liberar propiedades tras animacion */
+/*
+  La animación de entrada usa fill-mode "backwards".
+  Así, al terminar, transform/opacity vuelven al control normal del hover.
+  Evita el bug donde el menú quedaba visualmente "pegado" tras entrar o regresar.
+*/
+
+
+/* Reservas reales: jerarquía, confirmación y estados legibles */
+.booking-page .booking-kicker{color:#ff7865;font:800 11px/1.4 Inter,"Segoe UI",Arial,sans-serif;letter-spacing:1.7px}
+.booking-page .booking-heading h1{font-family:Inter,"Segoe UI",Arial,sans-serif;font-weight:800;letter-spacing:-1.4px}
+.booking-page .booking-heading p{font-size:15px;line-height:1.7;max-width:650px}
+.booking-page .booking-cup-message{margin:10px 0 0;color:#b9c9d2;font:600 12px/1.5 Inter,"Segoe UI",Arial,sans-serif}
+.booking-page .booking-cup-message.booking-error{color:#ff9e9e}
+.booking-page .calendar-grid.days button.selected{outline:2px solid #ff8d79;outline-offset:2px}
+.booking-page .calendar-grid.days button:disabled{opacity:.33;cursor:not-allowed}
+.booking-page .booking-review{margin:18px 0;padding:19px;border-radius:14px;background:#ffffff0a;border:1px solid #ffffff29;font-family:Inter,"Segoe UI",Arial,sans-serif}
+.booking-page .booking-review h3{font-size:19px;margin:0 0 14px;color:#fff}
+.booking-page .booking-review p{font-size:13px;color:#e0dfe3;line-height:1.55;margin:8px 0}
+.booking-page .booking-review small{display:block;color:#aeb7be;font-size:12px;line-height:1.6;margin:14px 0}
+.booking-page .booking-edit{min-height:43px;cursor:pointer;border:1px solid #ffffff4a;border-radius:10px;background:transparent;color:#fff;padding:12px 17px;font:700 13px Inter,"Segoe UI",Arial,sans-serif}
+.booking-page .booking-edit:hover{background:#ffffff15}
+.booking-page .booking-complete{max-width:670px;margin:30px auto;padding:45px 30px;text-align:center;background:linear-gradient(145deg,#302a34,#201f26);border:1px solid #ffffff21;border-radius:22px;font-family:Inter,"Segoe UI",Arial,sans-serif}
+.booking-page .booking-complete>span{display:grid;place-items:center;width:66px;height:66px;margin:0 auto 18px;border-radius:50%;background:#246a50;color:#fff;font-size:32px}
+.booking-page .booking-complete h1{font-size:clamp(30px,4vw,43px);letter-spacing:-1.4px;margin:0 0 12px}
+.booking-page .booking-complete p{font-size:15px;line-height:1.65;color:#dad9df}
+.booking-page .booking-complete>div{background:#ffffff0b;border-radius:12px;padding:17px;margin:22px 0}
+.booking-page .booking-complete>div b{font-size:19px}
+.booking-page .booking-complete .booking-next{width:100%;margin-bottom:13px}
+.booking-page .booking-next:disabled{opacity:.42;cursor:not-allowed}
+.booking-page button:focus-visible,.booking-page a:focus-visible{outline:3px solid #ff9a81;outline-offset:3px}
+@media(max-width:730px){.booking-page .booking-heading h1{font-size:32px}.booking-page .booking-complete{padding:30px 20px}}
+@media(prefers-reduced-motion:reduce){.booking-page *{scroll-behavior:auto!important;transition:none!important}}

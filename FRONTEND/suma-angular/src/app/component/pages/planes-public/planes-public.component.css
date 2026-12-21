@@ -1,0 +1,1467 @@
+:host{display:block}
+*{box-sizing:border-box}
+.planes-page{
+  --bg:#211f26;
+  --panel:#2b272e;
+  --accent:#ff6047;
+  min-height:100vh;
+  background:var(--bg);
+  color:#fff;
+  font-family:"Arial Narrow","Roboto Condensed",Arial,sans-serif;
+}
+.planes-shell{width:min(1180px,calc(100% - 44px));margin:0 auto}
+.planes-nav{
+  position:fixed;
+  z-index:1000;
+  top:0;left:0;right:0;
+  background:#211f26;
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.nav-inner{
+  position:relative;
+  min-height:112px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:0 130px;
+}
+nav{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+}
+nav a{
+  position:relative;
+  padding:16px 13px;
+  color:#d4d0d2;
+  text-decoration:none;
+  font-size:16px;
+  font-weight:700;
+  letter-spacing:.45px;
+  white-space:nowrap;
+}
+nav a,
+nav a:visited,
+nav a:active,
+nav a.active{
+  color:#d4d0d2;
+}
+nav a:hover{
+  color:var(--accent);
+}
+
+.login{
+  position:absolute;
+  right:0;
+  top:50%;
+  transform:translateY(-50%);
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:11px;
+  color:var(--accent);
+  text-decoration:none;
+  font-size:18px;
+  font-weight:600;
+}
+.user-icon{
+  position:relative;
+  width:42px;height:42px;
+  flex:0 0 42px;
+  border-radius:50%;
+  background:var(--accent);
+}
+.user-icon i{
+  position:absolute;left:50%;top:9px;
+  width:12px;height:12px;
+  transform:translateX(-50%);
+  border-radius:50%;background:#211f26;
+}
+.user-icon b{
+  position:absolute;left:50%;bottom:6px;
+  width:24px;height:13px;
+  transform:translateX(-50%);
+  border-radius:10px 10px 4px 4px;
+  background:#211f26;
+}
+.pricing{
+  min-height:100vh;
+  padding:150px 0 90px;
+  background:#211f26;
+}
+.title{text-align:center;margin-bottom:68px}
+.title p{
+  margin:0 0 20px;
+  color:var(--accent);
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:7px;
+}
+.title h1{
+  margin:0;
+  color:#fff;
+  font-size:clamp(60px,6vw,92px);
+  font-weight:500;
+  line-height:1;
+  letter-spacing:3px;
+}
+.plan-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:22px;
+  max-width:1000px;
+  margin:0 auto;
+}
+.plan-grid article{
+  position:relative;
+  min-height:500px;
+  display:flex;
+  flex-direction:column;
+  padding:44px 32px 32px;
+  background:var(--accent);
+  color:#211f26;
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.plan-grid article.featured{
+  transform:translateY(-12px);
+  background:#f3d2cf;
+  box-shadow:0 22px 60px rgba(0,0,0,.20);
+}
+.plan-grid article:hover{
+  transform:translateY(-9px);
+  box-shadow:0 25px 55px rgba(0,0,0,.24);
+}
+.plan-grid article.featured:hover{transform:translateY(-18px)}
+.badge{
+  position:absolute;
+  top:-16px;left:50%;
+  transform:translateX(-50%);
+  padding:9px 16px;
+  background:var(--accent);
+  font-size:9px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+.plan-grid h2{margin:16px 0 0;font-size:23px}
+.price{display:flex;align-items:flex-end;margin:32px 0 0}
+.price small{font-size:18px;margin:0 5px 8px 0}
+.price strong{font-size:68px;line-height:.9}
+.duration{margin-top:12px;font-size:12px;color:#4d474c}
+.plan-grid ul{
+  margin:34px 0 34px;
+  padding:0;
+  list-style:none;
+}
+.plan-grid li{
+  margin:14px 0;
+  color:#2c282d;
+  font:400 13px/1.35 Arial,sans-serif;
+}
+.plan-grid article>.plan-select-action{
+  border:0;
+  width:100%;
+  cursor:pointer;
+  font:inherit;
+  font-weight:700;
+  position:relative;
+  min-height:54px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-top:auto;
+  overflow:hidden;
+  background:#211f26;
+  color:var(--accent);
+  text-decoration:none;
+  font-weight:700;
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.plan-grid article>.plan-select-action:after{
+  content:'';
+  position:absolute;
+  left:50%;bottom:0;
+  width:0;height:3px;
+  transform:translateX(-50%);
+  background:var(--accent);
+  transition:width .25s ease;
+}
+.plan-grid article>.plan-select-action:hover{
+  transform:translateY(-3px);
+  box-shadow:0 12px 26px rgba(0,0,0,.22);
+}
+.plan-grid article>.plan-select-action:hover:after{width:100%}
+@media(max-width:980px){
+  .nav-inner{padding:0 90px}
+  nav{overflow-x:auto;justify-content:flex-start}
+  .plan-grid{grid-template-columns:1fr;max-width:560px}
+  .plan-grid article.featured{transform:none}
+}
+@media(max-width:620px){
+  /* Mantener los ocho enlaces en cuatro filas sin tapar los títulos al navegar. */
+  .planes-page{--alto-menu:196px}
+  .planes-shell{width:calc(100% - 28px)}
+  .nav-inner{height:var(--alto-menu);padding:10px 70px 10px 0}
+  nav{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-template-rows:repeat(4,1fr);
+    width:100%;
+    height:100%;
+    gap:0;
+  }
+  nav a{
+    display:flex;
+    align-items:center;
+    height:100%;
+    padding:0 3px;
+    white-space:normal;
+    font-size:clamp(11px,3vw,14px);
+    letter-spacing:0;
+  }
+  .login{flex-direction:column;gap:6px;font-size:13px}
+  .pricing{padding-top:calc(var(--alto-menu) + 34px)}
+  .planes-page .planes-contact{scroll-margin-top:var(--alto-menu)}
+  .title h1{font-size:48px}
+}
+
+/* Animación elegante de entrada de Planes y Precios */
+.pricing{
+  animation:pricingPageFade .38s ease-out both;
+}
+.title p{
+  opacity:0;
+  animation:pricingEyebrowIn .48s .06s ease-out forwards;
+}
+.title h1{
+  opacity:0;
+  animation:pricingHeadingIn .58s .12s cubic-bezier(.22,.8,.22,1) forwards;
+}
+.plan-grid article{
+  opacity:0;
+  animation:pricingCardIn .58s cubic-bezier(.22,.8,.22,1) forwards;
+}
+.plan-grid article:nth-child(1){animation-delay:.20s}
+.plan-grid article:nth-child(2){animation-delay:.30s}
+.plan-grid article:nth-child(3){animation-delay:.40s}
+.plan-grid article.featured{
+  animation-name:pricingFeaturedCardIn;
+}
+
+@keyframes pricingPageFade{
+  from{opacity:.45}
+  to{opacity:1}
+}
+@keyframes pricingEyebrowIn{
+  from{opacity:0;letter-spacing:11px}
+  to{opacity:1;letter-spacing:7px}
+}
+@keyframes pricingHeadingIn{
+  from{opacity:0;transform:translateY(18px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes pricingCardIn{
+  from{opacity:0;transform:translateY(26px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes pricingFeaturedCardIn{
+  from{opacity:0;transform:translateY(14px)}
+  to{opacity:1;transform:translateY(-12px)}
+}
+@media (prefers-reduced-motion: reduce){
+  .pricing,.title p,.title h1,.plan-grid article{
+    animation:none !important;
+    opacity:1 !important;
+  }
+  .plan-grid article{transform:none !important}
+  .plan-grid article.featured{transform:translateY(-12px) !important}
+}
+
+
+/* =========================================================
+   ANIMACIÓN FINAL · PLANES Y PRECIOS
+   Misma entrada visual que la pantalla principal.
+   ========================================================= */
+@media (min-width:621px){
+  .planes-nav{
+    animation:planesNavEnter .52s cubic-bezier(.22,.8,.22,1) both;
+  }
+
+  .planes-nav nav a{
+    opacity:0;
+    animation:planesNavItemIn .40s ease-out forwards;
+  }
+
+  .planes-nav nav a:nth-child(1){animation-delay:.08s}
+  .planes-nav nav a:nth-child(2){animation-delay:.12s}
+  .planes-nav nav a:nth-child(3){animation-delay:.16s}
+  .planes-nav nav a:nth-child(4){animation-delay:.20s}
+  .planes-nav nav a:nth-child(5){animation-delay:.24s}
+  .planes-nav nav a:nth-child(6){animation-delay:.28s}
+  .planes-nav nav a:nth-child(7){animation-delay:.32s}
+  .planes-nav nav a:nth-child(8){animation-delay:.36s}
+
+  .planes-nav .login{
+    opacity:0;
+    animation:planesLoginIn .44s ease-out .28s forwards;
+  }
+
+  .pricing{
+    animation:planesScreenIn .52s ease-out both !important;
+  }
+
+  .title p{
+    opacity:0;
+    animation:planesEyebrowIn .46s ease-out .12s forwards !important;
+  }
+
+  .title h1{
+    opacity:0;
+    animation:planesHeadingIn .68s cubic-bezier(.22,.8,.22,1) .18s forwards !important;
+  }
+
+  .plan-grid article{
+    opacity:0;
+    animation:planesCardReveal .62s cubic-bezier(.22,.8,.22,1) forwards !important;
+  }
+
+  .plan-grid article:nth-child(1){animation-delay:.30s !important}
+  .plan-grid article:nth-child(2){
+    animation-name:planesFeaturedReveal !important;
+    animation-delay:.40s !important;
+  }
+  .plan-grid article:nth-child(3){animation-delay:.50s !important}
+}
+
+@keyframes planesNavEnter{
+  from{opacity:0;transform:translateY(-18px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes planesNavItemIn{
+  from{opacity:0;transform:translateY(-8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes planesLoginIn{
+  from{opacity:0;transform:translateY(-50%) translateX(12px)}
+  to{opacity:1;transform:translateY(-50%) translateX(0)}
+}
+
+@keyframes planesScreenIn{
+  from{opacity:.35}
+  to{opacity:1}
+}
+
+@keyframes planesEyebrowIn{
+  from{opacity:0;transform:translateY(12px);letter-spacing:12px}
+  to{opacity:1;transform:translateY(0);letter-spacing:7px}
+}
+
+@keyframes planesHeadingIn{
+  from{
+    opacity:0;
+    transform:translateY(22px) scale(.97);
+    letter-spacing:9px;
+  }
+  to{
+    opacity:1;
+    transform:translateY(0) scale(1);
+    letter-spacing:3px;
+  }
+}
+
+@keyframes planesCardReveal{
+  from{
+    opacity:0;
+    transform:translateY(34px) scale(.97);
+    filter:blur(2px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0) scale(1);
+    filter:blur(0);
+  }
+}
+
+@keyframes planesFeaturedReveal{
+  from{
+    opacity:0;
+    transform:translateY(22px) scale(.97);
+    filter:blur(2px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(-12px) scale(1);
+    filter:blur(0);
+  }
+}
+
+
+/* =========================================================
+   NAVBAR UNIFICADO CON LA PANTALLA PRINCIPAL
+   Misma altura, tipografía, espacios, icono y Login.
+   ========================================================= */
+@media (min-width:981px){
+  .planes-nav{
+    height:92px !important;
+    background:#26232b !important;
+    border-bottom:1px solid rgba(255,255,255,.035) !important;
+    box-shadow:none !important;
+  }
+
+  .planes-shell.nav-inner{
+    width:min(1080px,calc(100% - 80px)) !important;
+    min-height:92px !important;
+    height:92px !important;
+    padding:0 120px 0 0 !important;
+  }
+
+  .planes-nav nav{
+    gap:25px !important;
+    overflow:visible !important;
+  }
+
+  .planes-nav nav a{
+    padding:34px 0 32px !important;
+    color:#d6d1d3 !important;
+    font-family:"Arial Narrow","Roboto Condensed",Arial,sans-serif !important;
+    font-size:15px !important;
+    font-weight:400 !important;
+    letter-spacing:-.15px !important;
+    line-height:1 !important;
+    white-space:nowrap !important;
+    text-shadow:none !important;
+  }
+
+  .planes-nav nav a::before,
+  .planes-nav nav a::after{
+    content:none !important;
+    display:none !important;
+  }
+
+  .planes-nav nav a:hover{
+    color:#ff6047 !important;
+    transform:translateY(-2px) scale(1.035) !important;
+  }
+
+  .planes-nav .login{
+    right:0 !important;
+    gap:10px !important;
+    color:#ff6047 !important;
+    font-size:16px !important;
+    font-weight:400 !important;
+  }
+
+  .planes-nav .user-icon{
+    width:30px !important;
+    height:30px !important;
+    flex:0 0 30px !important;
+    box-shadow:none !important;
+  }
+
+  .planes-nav .user-icon i{
+    top:6px !important;
+    width:9px !important;
+    height:9px !important;
+  }
+
+  .planes-nav .user-icon b{
+    bottom:4px !important;
+    width:18px !important;
+    height:10px !important;
+  }
+
+  .pricing{
+    padding-top:125px !important;
+  }
+}
+
+
+/* =========================================================
+   NAVBAR EXACTO Y UNIFORME · CORRECCIÓN DE ESPACIADO
+   Misma distribución en Inicio, Mis Clases y Planes.
+   Corrige la separación visual entre RESERVAR SESIÓN
+   y PLANES Y PRECIOS sin mover Login.
+   ========================================================= */
+@media (min-width:1060px){
+  .planes-shell.nav-inner{
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    padding-right:120px !important;
+  }
+
+  .planes-nav nav{
+    width:860px !important;
+    max-width:calc(100% - 10px) !important;
+    display:flex !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+    gap:0 !important;
+    flex-wrap:nowrap !important;
+  }
+
+  .planes-nav nav a{
+    flex:0 0 auto !important;
+    margin:0 !important;
+    white-space:nowrap !important;
+  }
+
+  .planes-nav nav a::before,
+  .planes-nav nav a::after{
+    content:none !important;
+    display:none !important;
+  }
+
+  .planes-nav .login{
+    right:0 !important;
+  }
+}
+
+
+/* =========================================================
+   MISMA ANIMACIÓN DE BOTONES QUE EL HOME
+   Todos los botones, incluidos RESERVAR SESIÓN y
+   PLANES Y PRECIOS, reaccionan igual que en la pantalla principal.
+   ========================================================= */
+@media (min-width:821px){
+  .planes-nav nav a{
+    position:relative !important;
+    transition:
+      color .24s ease,
+      transform .24s cubic-bezier(.22,.8,.22,1),
+      letter-spacing .24s ease,
+      opacity .24s ease !important;
+    transform-origin:center !important;
+  }
+
+  .planes-nav nav a:hover{
+    color:#ff6047 !important;
+    transform:translateY(-2px) scale(1.035) !important;
+    letter-spacing:.18px !important;
+  }
+
+  .planes-nav nav a:active{
+    transform:translateY(0) scale(.96) !important;
+    transition-duration:.08s !important;
+  }
+
+  .planes-nav nav a::before,
+  .planes-nav nav a:hover::before,
+  .planes-nav nav a::after,
+  .planes-nav nav a:hover::after{
+    content:none !important;
+    display:none !important;
+    width:0 !important;
+    height:0 !important;
+    opacity:0 !important;
+  }
+
+  .planes-nav .login{
+    transition:
+      color .24s ease,
+      transform .24s cubic-bezier(.22,.8,.22,1) !important;
+  }
+
+  .planes-nav .login:hover{
+    color:#ff725e !important;
+    transform:translateY(-50%) scale(1.035) !important;
+  }
+
+  .planes-nav .login:active{
+    transform:translateY(-50%) scale(.96) !important;
+  }
+
+  .planes-nav .user-icon{
+    transition:
+      transform .24s cubic-bezier(.22,.8,.22,1),
+      box-shadow .24s ease !important;
+  }
+
+  .planes-nav .login:hover .user-icon{
+    transform:rotate(5deg) scale(1.08) !important;
+    box-shadow:0 0 0 5px rgba(255,96,71,.11) !important;
+  }
+}
+
+@media (prefers-reduced-motion:reduce){
+  .planes-nav nav a,
+  .planes-nav .login,
+  .planes-nav .user-icon{
+    transition:none !important;
+  }
+}
+
+
+/* =========================================================
+   QUITAR ANIMACIÓN COMPLETA DE RUTA · PLANES
+   La navegación queda igual al menú principal:
+   solo hover/click del botón, sin animar toda la pantalla.
+   ========================================================= */
+.planes-nav,
+.planes-nav nav a,
+.planes-nav .login,
+.pricing,
+.title p,
+.title h1,
+.plan-grid article{
+  animation:none !important;
+}
+
+.planes-nav nav a,
+.planes-nav .login,
+.title p,
+.title h1,
+.plan-grid article{
+  opacity:1 !important;
+}
+
+.planes-nav nav a{
+  transform:none;
+}
+
+.planes-nav .login{
+  transform:translateY(-50%) !important;
+}
+
+.title p,
+.title h1,
+.plan-grid article{
+  filter:none !important;
+}
+
+.plan-grid article{
+  transform:none !important;
+}
+
+.plan-grid article.featured{
+  transform:translateY(-12px) !important;
+}
+
+/* Mantener únicamente la animación normal de botón, igual al home */
+@media (min-width:821px){
+  .planes-nav nav a{
+    transition:
+      color .24s ease,
+      transform .24s cubic-bezier(.22,.8,.22,1),
+      letter-spacing .24s ease !important;
+  }
+
+  .planes-nav nav a:hover{
+    color:#ff6047 !important;
+    transform:translateY(-2px) scale(1.035) !important;
+  }
+
+  .planes-nav nav a:active{
+    transform:translateY(0) scale(.96) !important;
+  }
+}
+
+
+/* =========================================================
+   BOTÓN DE RUTA ACTUAL SIN ANIMACIÓN
+   El botón de la página actual no se mueve ni hace zoom.
+   Queda visualmente igual a los botones principales.
+   ========================================================= */
+.planes-nav nav a[href="/planes"],
+.planes-nav nav a[href="/planes"]:hover,
+.planes-nav nav a[href="/planes"]:active,
+.planes-nav nav a[href="/planes"]:focus{
+  transform:none !important;
+  animation:none !important;
+  letter-spacing:-.15px !important;
+  text-shadow:none !important;
+}
+
+.planes-nav nav a[href="/planes"]::before,
+.planes-nav nav a[href="/planes"]::after,
+.planes-nav nav a[href="/planes"]:hover::before,
+.planes-nav nav a[href="/planes"]:hover::after{
+  content:none !important;
+  display:none !important;
+  width:0 !important;
+  height:0 !important;
+  opacity:0 !important;
+}
+
+
+/* =========================================================
+   CONTACTO Y REGRESO UNIFORMES
+   Todos los enlaces que regresan al home, incluido CONTACTO,
+   quedan con el mismo comportamiento visual que los demás.
+   ========================================================= */
+.planes-nav nav a,
+.planes-nav nav a:visited,
+.planes-nav nav a:focus,
+.planes-nav nav a:hover,
+.planes-nav nav a:active{
+  text-decoration:none !important;
+  outline:none !important;
+}
+
+.planes-nav nav a[href="/#contacto"],
+.planes-nav nav a[href="/#contacto"]:visited,
+.planes-nav nav a[href="/#contacto"]:focus{
+  color:#d6d1d3 !important;
+  transform:none !important;
+  animation:none !important;
+  letter-spacing:-.15px !important;
+  text-shadow:none !important;
+}
+
+@media (min-width:821px){
+  .planes-nav nav a[href="/#contacto"]:hover{
+    color:#ff6047 !important;
+    transform:translateY(-2px) scale(1.035) !important;
+  }
+
+  .planes-nav nav a[href="/#contacto"]:active{
+    transform:translateY(0) scale(.96) !important;
+  }
+}
+
+
+/* =========================================================
+   ENLACES DE REGRESO SIN ANIMACION
+   INICIO, ENTRENAMIENTO, SOBRE MÍ, VICTORIAS, GIMNASIO
+   y CONTACTO no deben animarse cuando sirven para regresar
+   desde una pantalla secundaria.
+   ========================================================= */
+.planes-nav nav a.home-return-link,
+.planes-nav nav a.home-return-link:link,
+.planes-nav nav a.home-return-link:visited,
+.planes-nav nav a.home-return-link:focus,
+.planes-nav nav a.home-return-link:hover,
+.planes-nav nav a.home-return-link:active{
+  color:#d6d1d3 !important;
+  transform:none !important;
+  animation:none !important;
+  transition:none !important;
+  letter-spacing:-.15px !important;
+  text-shadow:none !important;
+  text-decoration:none !important;
+  outline:none !important;
+}
+
+.planes-nav nav a.home-return-link::before,
+.planes-nav nav a.home-return-link::after,
+.planes-nav nav a.home-return-link:hover::before,
+.planes-nav nav a.home-return-link:hover::after,
+.planes-nav nav a.home-return-link:focus::before,
+.planes-nav nav a.home-return-link:focus::after,
+.planes-nav nav a.home-return-link:active::before,
+.planes-nav nav a.home-return-link:active::after{
+  content:none !important;
+  display:none !important;
+  width:0 !important;
+  height:0 !important;
+  opacity:0 !important;
+}
+
+
+/* =========================================================
+   NAVBAR TOTALMENTE ESTATICO · SIN ANIMACION
+   Corrección definitiva:
+   todos los botones del menú quedan estáticos al entrar,
+   al regresar, al pasar el mouse, al enfocar y al hacer clic.
+   ========================================================= */
+.planes-nav nav a,
+.planes-nav nav a:link,
+.planes-nav nav a:visited,
+.planes-nav nav a:focus,
+.planes-nav nav a:hover,
+.planes-nav nav a:active{
+  animation:none !important;
+  transition:none !important;
+  transform:none !important;
+  color:#d6d1d3 !important;
+  letter-spacing:-.15px !important;
+  text-shadow:none !important;
+  text-decoration:none !important;
+  outline:none !important;
+  opacity:1 !important;
+}
+
+.planes-nav nav a::before,
+.planes-nav nav a::after,
+.planes-nav nav a:hover::before,
+.planes-nav nav a:hover::after,
+.planes-nav nav a:focus::before,
+.planes-nav nav a:focus::after,
+.planes-nav nav a:active::before,
+.planes-nav nav a:active::after{
+  content:none !important;
+  display:none !important;
+  width:0 !important;
+  height:0 !important;
+  opacity:0 !important;
+  animation:none !important;
+  transition:none !important;
+}
+
+.planes-nav .login,
+.planes-nav .login:link,
+.planes-nav .login:visited,
+.planes-nav .login:focus,
+.planes-nav .login:hover,
+.planes-nav .login:active{
+  animation:none !important;
+  transition:none !important;
+  transform:translateY(-50%) !important;
+  color:#ff6047 !important;
+  text-shadow:none !important;
+  outline:none !important;
+  opacity:1 !important;
+}
+
+.planes-nav .user-icon,
+.planes-nav .login:hover .planes-nav .user-icon{
+  animation:none !important;
+  transition:none !important;
+  transform:none !important;
+  box-shadow:none !important;
+}
+
+
+/* =========================================================
+   ANIMACION UNIFORME TIPO WIX · SIN MOVER BOTONES
+   Todos los botones se comportan igual:
+   cambio suave de color y opacidad, sin zoom, sin subir,
+   sin subrayados y sin animación residual al regresar.
+   ========================================================= */
+.planes-nav nav a,
+.planes-nav nav a:link,
+.planes-nav nav a:visited,
+.planes-nav nav a:focus{
+  color:#d6d1d3 !important;
+  opacity:.92 !important;
+  transform:none !important;
+  animation:none !important;
+  transition:
+    color .28s ease,
+    opacity .28s ease !important;
+  text-decoration:none !important;
+  text-shadow:none !important;
+  outline:none !important;
+}
+
+.planes-nav nav a:hover{
+  color:#ff6047 !important;
+  opacity:1 !important;
+  transform:none !important;
+  animation:none !important;
+}
+
+.planes-nav nav a:active{
+  color:#ff6047 !important;
+  opacity:.78 !important;
+  transform:none !important;
+  animation:none !important;
+}
+
+.planes-nav nav a::before,
+.planes-nav nav a::after,
+.planes-nav nav a:hover::before,
+.planes-nav nav a:hover::after,
+.planes-nav nav a:focus::before,
+.planes-nav nav a:focus::after,
+.planes-nav nav a:active::before,
+.planes-nav nav a:active::after{
+  content:none !important;
+  display:none !important;
+  width:0 !important;
+  height:0 !important;
+  opacity:0 !important;
+}
+
+.planes-nav .login,
+.planes-nav .login:link,
+.planes-nav .login:visited,
+.planes-nav .login:focus{
+  color:#ff6047 !important;
+  opacity:.92 !important;
+  animation:none !important;
+  transition:
+    color .28s ease,
+    opacity .28s ease !important;
+}
+
+.planes-nav .login:hover{
+  color:#ff725e !important;
+  opacity:1 !important;
+  animation:none !important;
+}
+
+.planes-nav .login:active{
+  opacity:.78 !important;
+}
+
+.planes-nav .user-icon,
+.planes-nav .login:hover .planes-nav .user-icon,
+.planes-nav .login:active .planes-nav .user-icon{
+  transform:none !important;
+  animation:none !important;
+  transition:opacity .28s ease !important;
+  box-shadow:none !important;
+}
+
+
+/* =========================================================
+   CONTINUACIÓN TIPO WIX · CONTACTO EN PLANES
+   Continúa debajo de las tarjetas, como en la referencia.
+   ========================================================= */
+.planes-contact{
+  scroll-margin-top:92px;
+  background:#ff6047;
+  color:#211f26;
+  padding:74px 0 88px;
+}
+
+.planes-contact-inner{
+  width:min(1030px,calc(100% - 44px));
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:.82fr 1.18fr;
+  gap:100px;
+  align-items:start;
+}
+
+.planes-contact-kicker{
+  margin:0 0 66px;
+  font-family:"Bahnschrift Condensed","Arial Narrow","Roboto Condensed",Arial,sans-serif;
+  font-size:37px;
+  line-height:1;
+  font-weight:500;
+  letter-spacing:11px;
+}
+
+.planes-contact-copy h2{
+  margin:0 0 26px;
+  font-family:"Bahnschrift Condensed","Arial Narrow","Roboto Condensed",Arial,sans-serif;
+  font-size:30px;
+  line-height:1.2;
+  font-weight:600;
+}
+
+.planes-contact-copy a,
+.planes-contact-copy p{
+  display:block;
+  margin:8px 0;
+  color:#211f26;
+  text-decoration:none;
+  font-family:"Bahnschrift Condensed","Arial Narrow","Roboto Condensed",Arial,sans-serif;
+  font-size:24px;
+  line-height:1.2;
+}
+
+.planes-contact-copy p{
+  margin-top:18px;
+  font-size:16px;
+}
+
+.planes-contact-form{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+.planes-form-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+
+.planes-contact-form label{
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  color:#211f26;
+  font-family:"Bahnschrift Condensed","Arial Narrow","Roboto Condensed",Arial,sans-serif;
+  font-size:16px;
+  font-weight:400;
+}
+
+.planes-contact-form input,
+.planes-contact-form textarea{
+  width:100%;
+  border:2px solid #211f26;
+  border-radius:0;
+  background:transparent;
+  color:#211f26;
+  outline:none;
+  padding:10px 12px;
+  font:400 15px Arial,sans-serif;
+}
+
+.planes-contact-form input{
+  height:50px;
+}
+
+.planes-contact-form textarea{
+  min-height:100px;
+  resize:vertical;
+}
+
+.planes-contact-form button{
+  align-self:flex-end;
+  width:145px;
+  height:50px;
+  margin-top:0;
+  border:0;
+  border-radius:0;
+  background:#211f26;
+  color:#ff6047;
+  cursor:pointer;
+  font-family:"Bahnschrift Condensed","Arial Narrow","Roboto Condensed",Arial,sans-serif;
+  font-size:17px;
+  transition:background .2s ease,color .2s ease;
+}
+
+.planes-contact-form button:hover{
+  background:#151319;
+  color:#ff725e;
+}
+
+/* Chat flotante funcional, igual al de la principal */
+.planes-chat-float{
+  position:fixed;
+  z-index:9999;
+  right:26px;
+  bottom:26px;
+  width:64px;
+  height:64px;
+  display:grid;
+  place-items:center;
+  border:0;
+  border-radius:50%;
+  background:#ff6047;
+  box-shadow:0 12px 32px rgba(0,0,0,.28);
+  cursor:pointer;
+  transition:transform .2s ease,box-shadow .2s ease,background .2s ease;
+}
+
+.planes-chat-float:hover{
+  transform:translateY(-3px) scale(1.04);
+  background:#ff715c;
+  box-shadow:0 16px 38px rgba(0,0,0,.34);
+}
+
+.planes-chat-float:active{
+  transform:scale(.96);
+}
+
+.planes-chat-float span{
+  position:relative;
+  width:29px;
+  height:24px;
+  display:block;
+  border-radius:14px;
+  background:#211f26;
+}
+
+.planes-chat-float span::before{
+  content:"";
+  position:absolute;
+  top:10px;
+  left:9px;
+  width:4px;
+  height:4px;
+  border-radius:50%;
+  background:#ff6047;
+  box-shadow:8px 0 0 #ff6047;
+}
+
+.planes-chat-float span::after{
+  content:"";
+  position:absolute;
+  left:4px;
+  bottom:-5px;
+  width:10px;
+  height:10px;
+  background:#211f26;
+  clip-path:polygon(0 0,100% 0,0 100%);
+}
+
+.planes-chat-panel{
+  position:fixed;
+  z-index:9998;
+  right:26px;
+  bottom:105px;
+  width:365px;
+  height:535px;
+  display:grid;
+  grid-template-rows:auto 1fr auto;
+  overflow:hidden;
+  background:#ffd3cc;
+  border:1px solid rgba(33,31,38,.12);
+  box-shadow:0 20px 60px rgba(0,0,0,.30);
+}
+
+.planes-chat-header{
+  min-height:86px;
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:16px;
+  padding:18px 18px 14px;
+  background:#ff6047;
+  color:#211f26;
+}
+
+.planes-chat-header strong{
+  display:block;
+  margin-bottom:8px;
+  font-size:17px;
+}
+
+.planes-chat-header span{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  font:400 12px/1.35 Arial,sans-serif;
+}
+
+.planes-chat-header span i{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#31c55b;
+}
+
+.planes-chat-header button{
+  width:28px;
+  height:28px;
+  display:grid;
+  place-items:center;
+  padding:0;
+  border:0;
+  background:transparent;
+  color:#211f26;
+  font-size:30px;
+  line-height:1;
+  cursor:pointer;
+}
+
+.planes-chat-messages{
+  overflow-y:auto;
+  padding:18px;
+  background:#ffd3cc;
+}
+
+.planes-chat-welcome{
+  max-width:82%;
+  padding:13px 14px;
+  background:#fff0ed;
+  color:#2a252a;
+  border-radius:14px 14px 14px 4px;
+}
+
+.planes-chat-welcome strong{
+  display:block;
+  margin-bottom:6px;
+}
+
+.planes-chat-welcome p{
+  margin:0;
+  font:400 13px/1.5 Arial,sans-serif;
+}
+
+.planes-chat-message{
+  max-width:82%;
+  margin-top:12px;
+  padding:11px 13px;
+  border-radius:14px;
+  font:400 13px/1.45 Arial,sans-serif;
+}
+
+.planes-chat-message.usuario{
+  margin-left:auto;
+  background:#211f26;
+  color:#fff;
+  border-bottom-right-radius:4px;
+}
+
+.planes-chat-message.gym{
+  margin-right:auto;
+  background:#fff0ed;
+  color:#2a252a;
+  border-bottom-left-radius:4px;
+}
+
+.planes-chat-input{
+  min-height:68px;
+  display:grid;
+  grid-template-columns:1fr 44px;
+  align-items:center;
+  gap:8px;
+  padding:10px 12px;
+  background:#fff;
+  border-top:1px solid rgba(33,31,38,.10);
+}
+
+.planes-chat-input input{
+  width:100%;
+  min-height:46px;
+  border:0;
+  outline:none;
+  padding:0 8px;
+  background:#fff;
+  color:#2b272d;
+  font:400 13px Arial,sans-serif;
+}
+
+.planes-chat-input button{
+  width:42px;
+  height:42px;
+  border:0;
+  border-radius:50%;
+  background:#ff6047;
+  color:#211f26;
+  font-size:18px;
+  cursor:pointer;
+}
+
+.planes-toast{
+  position:fixed;
+  z-index:10000;
+  left:50%;
+  bottom:28px;
+  transform:translateX(-50%);
+  max-width:min(520px,calc(100% - 32px));
+  padding:12px 18px;
+  background:#211f26;
+  color:#fff;
+  box-shadow:0 12px 30px rgba(0,0,0,.28);
+  font:400 13px/1.4 Arial,sans-serif;
+}
+
+@media(max-width:760px){
+  .planes-contact-inner{
+    grid-template-columns:1fr;
+    gap:48px;
+  }
+
+  .planes-form-row{
+    grid-template-columns:1fr;
+  }
+
+  .planes-contact-kicker{
+    margin-bottom:40px;
+  }
+
+  .planes-chat-panel{
+    left:14px;
+    right:14px;
+    bottom:90px;
+    width:auto;
+    height:min(535px,calc(100vh - 120px));
+  }
+
+  .planes-chat-float{
+    right:16px;
+    bottom:16px;
+    width:60px;
+    height:60px;
+  }
+}
+
+
+/* =========================================================
+   ENTRADA PROFESIONAL · PLANES Y PRECIOS
+   ========================================================= */
+.planes-page .pricing .title{
+  animation:plansTitleIn .72s .06s cubic-bezier(.22,.8,.22,1) both;
+}
+.planes-page .plan-grid article{
+  opacity:0;
+  animation:plansCardIn .70s cubic-bezier(.22,.8,.22,1) forwards;
+}
+.planes-page .plan-grid article:nth-child(1){animation-delay:.16s}
+.planes-page .plan-grid article:nth-child(2){animation-delay:.24s}
+.planes-page .plan-grid article:nth-child(3){animation-delay:.32s}
+
+@keyframes plansTitleIn{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes plansCardIn{
+  from{opacity:0;transform:translateY(42px) scale(.975)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .planes-page .pricing .title,
+  .planes-page .plan-grid article{
+    animation:none !important;
+    opacity:1 !important;
+    transform:none !important;
+  }
+}
+
+
+/* NAV PLANES · ANIMACION COMPLETA TIPO WIX 17:12 */
+.planes-nav nav a,
+.planes-nav nav a:link,
+.planes-nav nav a:visited,
+.planes-nav nav a:focus{
+  position:relative !important;
+  color:#d6d1d3 !important;
+  opacity:.92 !important;
+  transform:translateY(0) !important;
+  animation:planesNavEnter .52s cubic-bezier(.22,.8,.22,1) backwards !important;
+  transition:
+    color .24s ease,
+    opacity .24s ease,
+    transform .24s cubic-bezier(.22,.8,.22,1) !important;
+}
+
+.planes-nav nav a:nth-child(1){animation-delay:.04s !important}
+.planes-nav nav a:nth-child(2){animation-delay:.08s !important}
+.planes-nav nav a:nth-child(3){animation-delay:.12s !important}
+.planes-nav nav a:nth-child(4){animation-delay:.16s !important}
+.planes-nav nav a:nth-child(5){animation-delay:.20s !important}
+.planes-nav nav a:nth-child(6){animation-delay:.24s !important}
+.planes-nav nav a:nth-child(7){animation-delay:.28s !important}
+
+.planes-nav nav a:hover,
+.planes-nav nav a:focus-visible{
+  color:#ff6047 !important;
+  opacity:1 !important;
+  transform:translateY(-2px) !important;
+}
+
+.planes-nav nav a:active{
+  opacity:.82 !important;
+  transform:translateY(0) scale(.97) !important;
+}
+
+.planes-nav nav a::before,
+.planes-nav nav a::after{
+  content:none !important;
+  display:none !important;
+}
+
+.planes-nav .login,
+.planes-nav .login:link,
+.planes-nav .login:visited,
+.planes-nav .login:focus{
+  position:absolute !important;
+  overflow:visible !important;
+  color:#ff6047 !important;
+  opacity:.94 !important;
+  transform:translateY(-50%) !important;
+  animation:planesLoginEnter .58s .30s cubic-bezier(.22,.8,.22,1) backwards !important;
+  transition:
+    color .26s ease,
+    opacity .26s ease,
+    filter .26s ease !important;
+}
+
+.planes-nav .login::before{
+  content:"" !important;
+  position:absolute !important;
+  left:-14px !important;
+  right:-14px !important;
+  top:-11px !important;
+  bottom:-11px !important;
+  display:block !important;
+  border:1px solid rgba(255,96,71,0) !important;
+  border-radius:999px !important;
+  background:rgba(255,96,71,0) !important;
+  opacity:0 !important;
+  transform:scale(.88) !important;
+  pointer-events:none !important;
+  transition:
+    opacity .26s ease,
+    transform .30s cubic-bezier(.2,.9,.2,1),
+    border-color .26s ease,
+    background-color .26s ease !important;
+}
+
+.planes-nav .login:hover,
+.planes-nav .login:focus-visible{
+  color:#ff725e !important;
+  opacity:1 !important;
+  filter:brightness(1.06) !important;
+}
+
+.planes-nav .login:hover::before,
+.planes-nav .login:focus-visible::before{
+  opacity:1 !important;
+  transform:scale(1) !important;
+  border-color:rgba(255,96,71,.48) !important;
+  background:rgba(255,96,71,.045) !important;
+}
+
+.planes-nav .user-icon{
+  transform:none !important;
+  animation:none !important;
+  transition:
+    transform .28s cubic-bezier(.2,.9,.2,1),
+    box-shadow .28s ease,
+    filter .28s ease !important;
+}
+
+.planes-nav .login:hover .user-icon,
+.planes-nav .login:focus-visible .user-icon{
+  transform:scale(1.09) !important;
+  box-shadow:0 0 0 5px rgba(255,96,71,.10) !important;
+  filter:brightness(1.08) !important;
+}
+
+@keyframes planesNavEnter{
+  from{opacity:0;transform:translateY(-8px)}
+  to{opacity:.92;transform:translateY(0)}
+}
+
+@keyframes planesLoginEnter{
+  from{opacity:0;transform:translateY(calc(-50% - 8px)) scale(.96)}
+  to{opacity:.94;transform:translateY(-50%) scale(1)}
+}
+
+
+/* FIX NAV HOVER 17:23 · liberar propiedades tras animacion */
+/*
+  La animación de entrada usa fill-mode "backwards".
+  Así, al terminar, transform/opacity vuelven al control normal del hover.
+  Evita el bug donde el menú quedaba visualmente "pegado" tras entrar o regresar.
+*/
+
+/* MALLQUI NAV UNIFICADO · HOME / CLASES / PLANES · 2026-11-07 */
+/* El menú de las pantallas secundarias replica la tipografía
+   de Inicio; no modifica navegación, altura ni tarjetas. */
+@media (min-width:1060px){
+  .planes-nav nav a,
+  .planes-nav nav a:link,
+  .planes-nav nav a:visited,
+  .planes-nav nav a:focus{
+    color:#f5f3f4 !important;
+    opacity:1 !important;
+    font-family:"Arial Narrow","Roboto Condensed",Arial,sans-serif !important;
+    font-size:14px !important;
+    font-weight:400 !important;
+    letter-spacing:.45px !important;
+    white-space:nowrap !important;
+    text-decoration:none !important;
+  }
+  .planes-nav nav a:hover,
+  .planes-nav nav a:focus-visible{
+    color:#ff6047 !important;
+    opacity:1 !important;
+  }
+}
+
+
+/* Planes: estados de datos reales y prevención de precios de muestra */
+.planes-page .planes-feedback{max-width:900px;margin:20px auto;padding:34px;text-align:center;border:1px solid #ffffff30;border-radius:18px;background:#ffffff0b;color:#f4f1f3;font:500 15px/1.6 Inter,"Segoe UI",Arial,sans-serif}
+.planes-page .planes-feedback h2{font-size:23px;color:white;margin:0 0 9px}
+.planes-page .planes-feedback p{color:#c0babf;line-height:1.7}
+.planes-page .planes-feedback.planes-error{border-color:#f27a7380}
+.planes-page .planes-feedback button{min-height:42px;padding:12px 20px;background:#ff6047;color:white;border:0;border-radius:10px;font-weight:800;cursor:pointer}
+.planes-page a:focus-visible,.planes-page button:focus-visible{outline:3px solid #ffd2c5;outline-offset:3px}
+
+/* Pago oficial de membresías: avisos solo en el plan seleccionado. */
+.plan-grid article>.plan-select-action:disabled{opacity:.72;cursor:progress;transform:none}
+.plan-grid article>.plan-select-action:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.plan-grid article>.plan-payment-error{margin:12px 0 0;color:#301419;background:#ffe6e0;padding:10px 12px;font:600 12px/1.45 Arial,sans-serif}

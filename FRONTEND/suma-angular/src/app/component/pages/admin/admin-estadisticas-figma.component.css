@@ -1,0 +1,404 @@
+
+:host {display:block;width:100%;min-width:0}
+.fs-stats {display:flex;flex-direction:column;gap:25px;width:100%;min-width:0;font-family:Inter,"Segoe UI",Arial,sans-serif;color:#171b24}
+.fs-kpis {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.fs-kpi {display:flex;align-items:center;justify-content:space-between;gap:14px;min-width:0;min-height:134px;padding:24px;background:#fff;border:1px solid #f0f1f4;border-radius:18px;box-shadow:0 3px 7px rgba(23,31,47,.08)}
+.fs-kpi>div:first-child {display:flex;min-width:0;flex-direction:column;gap:7px;align-items:flex-start}
+.fs-kpi span {font-size:14px;font-weight:400;color:#6a707a}
+.fs-kpi strong {font-size:26px;font-weight:650;line-height:1.12;color:#11131b;white-space:nowrap}
+.fs-kpi small {font-size:12px;line-height:1.4;min-height:14px}
+.fs-kpi .fs-good {color:#17a562}.fs-kpi .fs-down {color:#d83253}.fs-kpi .fs-muted {color:#9296a0}
+.fs-icon {width:52px;height:52px;flex:0 0 52px;border-radius:12px;display:grid;place-items:center}
+.fs-icon svg {width:27px;height:27px}.fs-blue{color:#176bdb;background:#dfecff}.fs-green{color:#13a869;background:#dcfbee}.fs-purple{color:#9838e8;background:#f1e5ff}.fs-orange{color:#f57b16;background:#fff0da}
+.fs-primary {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.fs-secondary {display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,1fr);gap:24px}
+.fs-panel {min-width:0;overflow:hidden;background:#fff;border:1px solid #f1f2f4;border-radius:18px;padding:27px 25px 25px;box-shadow:0 3px 7px rgba(23,31,47,.085)}
+.fs-panel header {display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin:0;padding:0;background:transparent;border:0;position:static}
+.fs-panel header h3 {font-size:19px;line-height:1.3;font-weight:650;margin:0;color:#171a21}
+.fs-panel header small {font-size:11px;color:#9297a0;line-height:1.4}
+.fs-growth {display:grid;grid-template-columns:55px minmax(0,1fr);gap:4px;margin-top:23px;height:288px}
+.fs-ticks {height:245px;display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;color:#7c818b;font-size:13px;padding-right:9px}
+.fs-bars-space {position:relative;min-width:0;height:279px}
+.fs-lines {position:absolute;left:0;right:0;top:0;height:245px;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+.fs-lines i {border-top:1px dashed #edf0f5;width:100%;height:0}
+.fs-bars {position:relative;display:flex;align-items:stretch;justify-content:space-around;gap:8px;height:279px}
+.fs-bar-group {position:relative;flex:1;min-width:0;height:279px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:34px}
+.fs-bar-group:after {content:'';position:absolute;bottom:34px;width:100%;border-bottom:1px solid #b9bcc3}
+.fs-bar {position:relative;z-index:1;width:80%;max-width:70px;background:#3a80ef;border-radius:5px 5px 0 0;min-height:0;flex:none}
+.fs-bar-group span {position:absolute;bottom:8px;font-size:13px;color:#80858e;white-space:nowrap;text-align:center;max-width:100%;overflow:hidden}
+.fs-donut-box {min-height:282px;display:flex;align-items:center;justify-content:center}
+.fs-donut {display:grid;place-items:center;position:relative;width:min(240px,75%);aspect-ratio:1;border-radius:50%;background:#e7e9ed}
+.fs-donut-hole {width:56%;aspect-ratio:1;background:#fff;border-radius:50%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;position:relative;z-index:1}
+.fs-donut-hole strong {font-weight:650;font-size:20px;color:#303742}
+.fs-donut-hole small {font-size:11px;color:#858a93}
+.fs-legend {margin:4px auto 0;display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.fs-legend span {font-size:12px;color:#676d77;display:flex;gap:6px;align-items:center;white-space:nowrap}
+.fs-legend i {width:12px;height:12px;border-radius:50%;display:inline-block}
+.fs-line-graph {width:100%;height:auto;max-height:298px;display:block;margin-top:16px}
+.fs-grid line {stroke:#edf0f4;stroke-width:1;stroke-dasharray:4 5}
+.fs-axis text {fill:#747b85;font-size:14px}
+.fs-hour-label {font-size:14px;fill:#777d88}
+.fs-exercises {display:flex;flex-direction:column;gap:22px;margin-top:30px}
+.fs-exercise>div {display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:9px}
+.fs-exercise span {font-size:14px;color:#191c24;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
+.fs-exercise small {font-size:12px;color:#8b919b}
+.fs-track {height:8px;background:#e8e8eb;border-radius:99px;overflow:hidden}
+.fs-track i {display:block;height:100%;background:#2376ef;border-radius:99px}
+.fs-empty {text-align:center;font-size:12px;color:#9a9da5;line-height:1.5;margin:10px 0 0}
+.fs-source-note {margin:0;text-align:center;font-size:12px;color:#878d96}
+.fs-state {padding:12px 18px;text-align:center;background:#fff;border:1px solid #eee;border-radius:10px;color:#5a6270;font-size:13px}
+.fs-state button {padding:4px 12px;color:#fff;background:#0c1020;border:0;border-radius:7px;cursor:pointer}
+@media(max-width:1240px) {.fs-kpis{gap:13px}.fs-kpi{padding:18px}.fs-primary,.fs-secondary{gap:16px}}
+@media(max-width:980px) {.fs-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.fs-primary,.fs-secondary{grid-template-columns:minmax(0,1fr)}.fs-panel{padding:22px}.fs-donut-box{min-height:252px}}
+@media(max-width:550px) {.fs-stats{gap:15px}.fs-kpis{gap:9px}.fs-kpi{min-height:115px;padding:14px 11px}.fs-kpi span{font-size:12px}.fs-kpi strong{font-size:21px}.fs-kpi small{font-size:10px}.fs-icon{width:37px;height:37px;flex-basis:37px}.fs-icon svg{width:21px;height:21px}.fs-panel{padding:17px 13px}.fs-panel header h3{font-size:17px}.fs-growth{grid-template-columns:37px minmax(0,1fr)}.fs-legend{gap:7px}.fs-legend span{font-size:10px}}
+
+/* Prioridad visual: el Dashboard antiguo contiene estilos globales que no deben
+   convertir las tarjetas y gráficos de esta pantalla en rectángulos cuadrados. */
+:host .fs-stats .fs-kpi, :host .fs-stats .fs-panel {
+  border-radius:18px!important;
+  border:1px solid #f1f2f4!important;
+  box-shadow:0 3px 7px rgba(23,31,47,.085)!important;
+  background:#fff!important;
+}
+:host .fs-stats .fs-icon {border-radius:12px!important}
+:host .fs-stats .fs-track, :host .fs-stats .fs-track i {border-radius:99px!important}
+:host .fs-stats .fs-donut, :host .fs-stats .fs-donut-hole {border-radius:50%!important}
+
+/* AJUSTE FIEL DE ESTADÍSTICAS · 11/DIC/2026 */
+/* Tamaños medidos de las capturas: 4 KPIs, gráficos 1:1, segunda fila 2:1.
+   Estos selectores no afectan a Usuario, Entrenador ni a otros módulos. */
+:host .fs-stats { gap:25px!important; }
+:host .fs-stats .fs-kpis { gap:24px!important; grid-template-columns:repeat(4,minmax(0,1fr))!important; }
+:host .fs-stats .fs-kpi {
+  min-height:134px!important;height:134px!important;box-sizing:border-box!important;
+  padding:24px!important;border-radius:17px!important;
+  box-shadow:0 3px 7px rgba(18,28,44,.10)!important;
+  align-items:center!important;
+}
+:host .fs-stats .fs-kpi strong {font-size:25px!important;font-weight:650!important;letter-spacing:-.025em!important}
+:host .fs-stats .fs-kpi span {font-size:14px!important}
+:host .fs-stats .fs-icon {width:52px!important;height:52px!important;flex:0 0 52px!important;border-radius:12px!important}
+:host .fs-stats .fs-primary {grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:24px!important;align-items:stretch!important}
+:host .fs-stats .fs-secondary {grid-template-columns:minmax(0,2fr) minmax(280px,1fr)!important;gap:24px!important;align-items:stretch!important}
+:host .fs-stats .fs-panel {
+  padding:30px 25px 25px!important;border-radius:17px!important;
+  box-shadow:0 3px 7px rgba(18,28,44,.10)!important;
+}
+:host .fs-stats .fs-primary>.fs-panel {min-height:468px!important;box-sizing:border-box!important}
+:host .fs-stats .fs-secondary>.fs-panel {min-height:433px!important;box-sizing:border-box!important}
+:host .fs-stats .fs-panel header {background:transparent!important;box-shadow:none!important;padding:0!important;margin:0!important;border:0!important;min-height:25px!important}
+:host .fs-stats .fs-panel header h3 {font-size:19px!important;font-weight:600!important;line-height:25px!important;letter-spacing:-.025em!important;color:#171b23!important}
+:host .fs-stats .fs-panel header small {
+  position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;
+  clip-path:inset(50%)!important;white-space:nowrap!important;
+}
+:host .fs-stats .fs-growth {margin-top:34px!important;height:323px!important;grid-template-columns:65px minmax(0,1fr)!important}
+:host .fs-stats .fs-ticks {height:285px!important;font-size:14px!important;padding-right:10px!important;color:#7c818c!important}
+:host .fs-stats .fs-bars-space,:host .fs-stats .fs-bars,:host .fs-stats .fs-bar-group {height:323px!important}
+:host .fs-stats .fs-lines {height:285px!important}
+:host .fs-stats .fs-bar-group {padding-bottom:38px!important}
+:host .fs-stats .fs-bar-group:after {bottom:38px!important}
+:host .fs-stats .fs-bar-group span {bottom:8px!important;font-size:14px!important}
+:host .fs-stats .fs-bar {border-radius:4px 4px 0 0!important;max-width:68px!important;width:84%!important;background:#3b82f6!important}
+:host .fs-stats .fs-donut-box {min-height:370px!important;height:370px!important}
+:host .fs-stats .fs-donut {width:220px!important;max-width:74%!important;aspect-ratio:1!important;border-radius:50%!important}
+:host .fs-stats .fs-donut-hole {width:59%!important;border-radius:50%!important}
+:host .fs-stats .fs-donut-hole strong,:host .fs-stats .fs-donut-hole small {display:none!important}
+:host .fs-stats .fs-legend {gap:15px!important;margin-top:3px!important}
+:host .fs-stats .fs-legend span {font-size:12px!important}
+:host .fs-stats .fs-line-graph {margin-top:16px!important;max-height:none!important;height:auto!important;display:block!important}
+:host .fs-stats .fs-exercises {margin-top:35px!important;gap:24px!important}
+:host .fs-stats .fs-exercise>div {margin-bottom:9px!important}
+:host .fs-stats .fs-track {height:8px!important;border-radius:99px!important}
+:host .fs-stats .fs-track i {border-radius:99px!important;background:#2478f4!important}
+@media(max-width:1240px) {
+  :host .fs-stats .fs-kpis {gap:14px!important}
+  :host .fs-stats .fs-primary,:host .fs-stats .fs-secondary {gap:16px!important}
+  :host .fs-stats .fs-kpi {padding:17px!important}
+}
+@media(max-width:980px) {
+  :host .fs-stats .fs-kpis {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  :host .fs-stats .fs-primary,:host .fs-stats .fs-secondary {grid-template-columns:1fr!important}
+  :host .fs-stats .fs-panel {padding:24px 20px!important}
+}
+@media(max-width:550px) {
+  :host .fs-stats {gap:16px!important}
+  :host .fs-stats .fs-kpis {gap:10px!important}
+  :host .fs-stats .fs-kpi {height:112px!important;min-height:112px!important;padding:12px!important}
+  :host .fs-stats .fs-kpi span {font-size:12px!important}
+  :host .fs-stats .fs-kpi strong {font-size:20px!important}
+  :host .fs-stats .fs-icon {width:36px!important;height:36px!important;flex:0 0 36px!important}
+  :host .fs-stats .fs-panel {padding:20px 14px!important}
+  :host .fs-stats .fs-growth {grid-template-columns:40px minmax(0,1fr)!important}
+  :host .fs-stats .fs-panel header h3 {font-size:17px!important}
+}
+
+/* GRÁFICOS SVG CLAROS · Figma */
+:host .fs-stats .fs-growth-svg-wrap {
+  margin-top:21px!important;
+  height:335px!important;
+  width:100%!important;
+  min-width:0!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  overflow:hidden!important;
+}
+:host .fs-stats .fs-growth-svg {
+  width:100%!important;
+  height:auto!important;
+  max-height:330px!important;
+  display:block!important;
+  overflow:visible!important;
+}
+:host .fs-stats .fs-growth-grid line {
+  stroke:#eef0f4!important;
+  stroke-width:1!important;
+  stroke-dasharray:4 5!important;
+}
+:host .fs-stats .fs-growth-grid text {
+  fill:#777e89!important;
+  font-family:Inter,"Segoe UI",Arial,sans-serif!important;
+  font-size:16px!important;
+  font-weight:400!important;
+}
+:host .fs-stats .fs-growth-bar {
+  fill:#3c82f3!important;
+}
+:host .fs-stats .fs-month-label {
+  fill:#737a85!important;
+  font-family:Inter,"Segoe UI",Arial,sans-serif!important;
+  font-weight:400!important;
+  font-size:16px!important;
+  text-transform:none!important;
+  letter-spacing:0!important;
+}
+:host .fs-stats .fs-primary>.fs-panel {
+  overflow:hidden!important;
+}
+:host .fs-stats .fs-line-graph {
+  overflow:visible!important;
+}
+@media(max-width:550px) {
+  :host .fs-stats .fs-growth-svg-wrap { height:260px!important; }
+  :host .fs-stats .fs-growth-svg { max-height:260px!important; }
+}
+
+
+/* ENTRADAS Y TOOLTIP INTERACTIVOS — ESTADÍSTICAS */
+/* Se respetan los valores de la base de datos: solo se anima su presentación. */
+@keyframes fs-rise-in {
+  from {opacity:0;transform:translateY(19px) scale(.985)}
+  to   {opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes fs-bars-in {
+  from {transform:scaleY(.025);opacity:.35}
+  to   {transform:scaleY(1);opacity:1}
+}
+@keyframes fs-ring-in {
+  from {opacity:0;transform:scale(.79) rotate(-17deg)}
+  to   {opacity:1;transform:scale(1) rotate(0deg)}
+}
+@keyframes fs-draw-line {
+  from {stroke-dashoffset:1100;opacity:.5}
+  to   {stroke-dashoffset:0;opacity:1}
+}
+@keyframes fs-progress-enter {
+  from {transform:scaleX(0)}
+  to   {transform:scaleX(1)}
+}
+@keyframes fs-tooltip-enter {
+  from {opacity:0;transform:translateY(5px)}
+  to   {opacity:1;transform:translateY(0)}
+}
+/* Las tarjetas de resumen y los paneles son estáticos: solo se animan LOS DATOS dentro de los gráficos. */
+:host .fs-stats .fs-kpi,
+:host .fs-stats .fs-panel,
+:host .fs-stats .fs-kpi:hover,
+:host .fs-stats .fs-panel:hover {
+  animation:none!important;
+  transition:none!important;
+  transform:none!important;
+  will-change:auto!important;
+}
+:host .fs-stats .fs-kpi strong,
+:host .fs-stats .fs-kpi span,
+:host .fs-stats .fs-kpi small,
+:host .fs-stats .fs-kpi .fs-icon,
+:host .fs-stats .fs-kpi .fs-icon svg {
+  animation:none!important;
+  transition:none!important;
+  transform:none!important;
+}
+:host .fs-stats .fs-growth-bar {
+  transform-box:fill-box;
+  transform-origin:50% 100%;
+  animation:fs-bars-in .92s cubic-bezier(.18,.87,.24,1) backwards;
+  transition:filter .18s ease,opacity .18s ease;
+}
+:host .fs-stats .fs-bar-hit {cursor:pointer;outline:none}
+:host .fs-stats .fs-bar-hit-target {pointer-events:all}
+:host .fs-stats .fs-bar-hit:hover .fs-growth-bar,
+:host .fs-stats .fs-bar-hit:focus .fs-growth-bar,
+:host .fs-stats .fs-growth-bar.fs-data-active {
+  filter:brightness(1.12) drop-shadow(0 0 5px rgba(59,130,246,.22));
+}
+:host .fs-stats .fs-bar-hit:focus-visible .fs-growth-bar {
+  stroke:#0d4ca8;
+  stroke-width:2px;
+}
+:host .fs-stats .fs-svg-tooltip {pointer-events:none}
+:host .fs-stats .fs-svg-tooltip rect {
+  fill:#111827;
+  stroke:rgba(255,255,255,.1);
+  stroke-width:1;
+  filter:drop-shadow(0 3px 5px rgba(0,0,0,.15));
+}
+:host .fs-stats .fs-svg-tooltip text {
+  font:500 12px Inter,"Segoe UI",Arial,sans-serif;
+  fill:#ffffff;
+}
+:host .fs-stats .fs-donut-box {position:relative!important}
+:host .fs-stats .fs-donut {background:transparent!important}
+:host .fs-stats .fs-donut-svg {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  overflow:visible;
+  transform-origin:center;
+  animation:fs-ring-in .95s cubic-bezier(.16,1,.3,1) .3s backwards;
+}
+:host .fs-stats .fs-slice-hit {outline:none;cursor:pointer}
+:host .fs-stats .fs-slice {
+  transition:stroke-width .23s ease,filter .23s ease,opacity .23s ease;
+}
+:host .fs-stats .fs-slice-hit:hover .fs-slice,
+:host .fs-stats .fs-slice-hit:focus .fs-slice,
+:host .fs-stats .fs-slice.fs-slice-active {
+  stroke-width:49px;
+  filter:drop-shadow(0 1px 3px rgba(0,0,0,.2));
+}
+:host .fs-stats .fs-slice-hit:focus-visible .fs-slice {
+  stroke-width:51px;
+}
+:host .fs-stats .fs-donut-hole {
+  z-index:2;
+  pointer-events:none;
+  transition:background-color .2s ease;
+}
+:host .fs-stats .fs-donut-hole.fs-donut-details strong,
+:host .fs-stats .fs-donut-hole.fs-donut-details small {
+  display:block!important;
+  color:#202635!important;
+}
+:host .fs-stats .fs-donut-hole.fs-donut-details small {color:#717b8b!important}
+:host .fs-stats .fs-donut-tooltip {
+  position:absolute;
+  z-index:5;
+  left:50%;
+  top:0;
+  transform:translate(-50%,-4px);
+  padding:8px 12px;
+  max-width:90%;
+  background:#111827;
+  color:white;
+  border-radius:9px;
+  font-size:12px;
+  font-weight:550;
+  text-align:center;
+  white-space:normal;
+  pointer-events:none;
+  box-shadow:0 4px 12px rgba(0,0,0,.15);
+}
+:host .fs-stats .fs-legend-item {
+  border:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  color:#676d77!important;
+  font-size:12px;
+  white-space:nowrap;
+  font-weight:400;
+  border-radius:8px!important;
+  padding:3px 4px;
+  cursor:pointer;
+  transition:background-color .2s ease,color .2s ease;
+}
+:host .fs-stats .fs-legend-item i {width:12px;height:12px;flex:0 0 12px;border-radius:50%}
+:host .fs-stats .fs-legend-item:hover,
+:host .fs-stats .fs-legend-item.fs-legend-active,
+:host .fs-stats .fs-legend-item:focus-visible {
+  background:#eff4ff!important;
+  color:#1b2638!important;
+  outline:2px solid transparent;
+}
+:host .fs-stats .fs-line-graph path[stroke="#397ef1"] {
+  stroke-dasharray:1100;
+  stroke-dashoffset:0;
+  animation:fs-draw-line 1.7s ease-out .55s backwards;
+}
+:host .fs-stats .fs-hour-hit {outline:none;cursor:pointer}
+:host .fs-stats .fs-hour-dot {
+  transition:r .2s ease,filter .2s ease,opacity .2s ease;
+}
+:host .fs-stats .fs-hour-hit:hover .fs-hour-dot,
+:host .fs-stats .fs-hour-hit:focus .fs-hour-dot {
+  filter:drop-shadow(0 0 5px rgba(37,99,235,.38));
+}
+:host .fs-stats .fs-hour-hit:focus-visible .fs-hour-dot {stroke:#163b7b;stroke-width:2}
+:host .fs-stats .fs-exercise {
+  position:relative;
+  cursor:pointer;
+  outline:none;
+  border-radius:8px;
+  transition:background-color .2s ease,transform .2s ease;
+}
+:host .fs-stats .fs-exercise:hover,
+:host .fs-stats .fs-exercise:focus,
+:host .fs-stats .fs-exercise.fs-exercise-active {
+  background:rgba(59,130,246,.035);
+}
+:host .fs-stats .fs-exercise:focus-visible {outline:2px solid #7cabf3;outline-offset:4px}
+:host .fs-stats .fs-track i {
+  transform-origin:left center;
+  animation:fs-progress-enter 1s cubic-bezier(.16,1,.3,1) backwards;
+  transition:filter .22s ease,background-color .22s ease;
+}
+:host .fs-stats .fs-exercise:hover .fs-track i,
+:host .fs-stats .fs-exercise.fs-exercise-active .fs-track i {
+  background-color:#1358d5!important;
+  filter:drop-shadow(0 0 4px rgba(59,130,246,.25));
+}
+:host .fs-stats .fs-exercise-tooltip {
+  position:absolute;
+  right:0;
+  bottom:calc(100% + 6px);
+  background:#111827;
+  color:#fff;
+  font-size:12px;
+  font-weight:550;
+  padding:6px 9px;
+  border-radius:8px;
+  white-space:nowrap;
+  z-index:5;
+  pointer-events:none;
+  animation:fs-tooltip-enter .18s ease-out both;
+}
+@media(max-width:550px) {
+  :host .fs-stats .fs-legend-item {font-size:10px}
+  :host .fs-stats .fs-donut-tooltip {font-size:11px}
+}
+@media(prefers-reduced-motion:reduce) {
+  :host .fs-stats *,
+  :host .fs-stats *::before,
+  :host .fs-stats *::after {
+    animation:none!important;
+    transition:none!important;
+    scroll-behavior:auto!important;
+  }
+  :host .fs-stats .fs-kpi:hover,
+  :host .fs-stats .fs-panel:hover {transform:none}
+}

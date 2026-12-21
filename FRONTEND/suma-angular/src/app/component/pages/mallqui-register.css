@@ -1,0 +1,682 @@
+/*
+ * MALLQUI GYM · REGISTRO PROFESIONAL
+ * Una sola familia visual con el login /login:
+ * Fotografía + titular a la izquierda, formulario sobrio a la derecha.
+ * Los estilos solo afectan a /registro; no alteran dashboards ni autenticación.
+ */
+
+.register-page{
+  --rg-text:#f5f7fa;
+  --rg-secondary:#b9c3d1;
+  --rg-muted:#939eaf;
+  --rg-coral:#e69a87;
+  --rg-panel:#222833;
+  position:relative;
+  isolation:isolate;
+  box-sizing:border-box;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(610px,47%);
+  width:100%;
+  min-height:100svh;
+  height:auto;
+  overflow-x:hidden;
+  overflow-y:auto;
+  color:var(--rg-text);
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  background:#131820;
+}
+.register-page::before{
+  content:"";
+  position:absolute;
+  z-index:0;
+  inset:0;
+  background:
+    linear-gradient(92deg,rgba(7,10,15,.85) 0%,rgba(9,13,18,.57) 44%,rgba(9,12,17,.37) 64%,rgba(10,14,20,.53) 100%),
+    linear-gradient(0deg,rgba(4,6,10,.48),transparent 35%,transparent 72%,rgba(5,8,13,.30)),
+    url('https://images.unsplash.com/photo-1728486145245-d4cb0c9c3470?auto=format&fit=crop&w=2400&q=90') center/cover no-repeat;
+  pointer-events:none;
+}
+.register-page::after{
+  content:"";
+  position:absolute;
+  z-index:0;
+  inset:0;
+  background:radial-gradient(circle at 24% 70%,rgba(230,141,115,.045),transparent 35%);
+  pointer-events:none;
+}
+
+/* Botón regresar discreto, idéntico en jerarquía al login. */
+.register-back{
+  position:absolute;
+  z-index:9;
+  top:26px;
+  left:clamp(28px,5vw,88px);
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  width:max-content;
+  min-height:42px;
+  padding:6px 9px;
+  border:0;
+  border-radius:8px;
+  background:transparent;
+  color:#e9edf4;
+  text-decoration:none;
+  font-size:12px;
+  font-weight:750;
+  line-height:1.4;
+  box-shadow:none;
+  transition:background .18s ease;
+}
+.register-back-arrow{
+  display:grid;
+  place-items:center;
+  width:20px;
+  height:20px;
+  color:var(--rg-coral);
+  font-size:19px;
+  font-weight:500;
+  line-height:1;
+}
+.register-back:hover{
+  background:rgba(255,255,255,.055);
+}
+.register-back:focus-visible,
+.register-page :is(a,button,input):focus-visible{
+  outline:2px solid #efb19f;
+  outline-offset:3px;
+}
+
+/* El bloque fotográfico ocupa toda la altura sin recuadros decorativos. */
+.register-visual{
+  position:relative;
+  z-index:2;
+  display:flex;
+  align-items:center;
+  min-width:0;
+  min-height:100svh;
+  padding:108px clamp(28px,5vw,110px) 56px;
+  box-sizing:border-box;
+  background:transparent;
+}
+.register-overlay,
+.register-brand{display:none;}
+.register-message{
+  position:relative;
+  width:100%;
+  max-width:660px;
+  margin:0;
+  padding:0;
+  text-align:left;
+}
+.register-kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:11px;
+  flex-wrap:wrap;
+  color:#eab2a2;
+  font-size:11px;
+  line-height:1.6;
+  font-weight:850;
+  letter-spacing:2.15px;
+}
+.register-kicker::before{
+  content:"";
+  width:36px;
+  height:2px;
+  background:#da907f;
+}
+.register-kicker span{opacity:.6;}
+.register-message h1{
+  color:#fff;
+  font-size:clamp(48px,4.9vw,82px);
+  font-weight:900;
+  letter-spacing:-.055em;
+  line-height:.99;
+  margin:26px 0 27px;
+  text-shadow:0 5px 28px rgba(0,0,0,.25);
+}
+.register-message h1 strong{
+  display:inline;
+  color:#ef8b75;
+  font-weight:900;
+  white-space:normal;
+}
+.register-message p{
+  max-width:485px;
+  margin:0;
+  color:#d0d5df;
+  font-size:15px;
+  font-weight:460;
+  line-height:1.85;
+}
+.register-message-signature{
+  display:block;
+  margin-top:32px;
+  color:#aeb4be;
+  letter-spacing:2.5px;
+  font-size:10px;
+  font-weight:780;
+}
+
+/* Panel continuo plomo, con transición de sombra suave a la fotografía. */
+.register-panel{
+  z-index:3;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  justify-content:center;
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  min-height:100svh;
+  height:auto;
+  padding:36px clamp(28px,3.7vw,68px);
+  border:0;
+  border-left:1px solid rgba(193,205,220,.085);
+  border-radius:0;
+  background:linear-gradient(154deg,#282e39 0%,#232934 46%,#1b222c 100%);
+  box-shadow:-16px 0 40px rgba(6,9,14,.24);
+}
+.register-panel::before{
+  content:"";
+  position:absolute;
+  z-index:1;
+  top:0;
+  bottom:0;
+  left:0;
+  width:24px;
+  background:linear-gradient(90deg,rgba(5,8,13,.16),transparent);
+  pointer-events:none;
+}
+#register-reference{
+  position:relative;
+  z-index:2;
+  box-sizing:border-box;
+  width:100%;
+  max-width:660px;
+  min-width:0;
+  margin:auto;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  backdrop-filter:none;
+  overflow:visible;
+  scrollbar-width:auto;
+  animation:registerReveal .45s cubic-bezier(.2,.7,.2,1) both;
+}
+.register-heading{
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  justify-content:flex-start;
+  text-align:left;
+  width:100%;
+  margin:0 0 24px;
+  padding:0;
+  gap:17px;
+}
+.register-icon{
+  display:grid;
+  place-items:center;
+  flex:0 0 68px;
+  width:68px;
+  height:68px;
+  padding:5px;
+  border-radius:14px;
+  background:rgba(13,18,27,.22);
+  border:1px solid rgba(216,225,237,.12);
+  box-shadow:none;
+}
+.register-icon img{
+  display:block;
+  width:57px;
+  height:57px;
+  object-fit:contain;
+}
+.register-heading>div{
+  display:flex;
+  flex:1;
+  min-width:0;
+  align-items:flex-start;
+  flex-direction:column;
+}
+.register-welcome{
+  margin:0 0 5px;
+  color:#d2a99e;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:2.1px;
+}
+.register-heading h2{
+  margin:0;
+  color:#f8fafc;
+  font-size:clamp(27px,2.4vw,38px);
+  font-weight:850;
+  line-height:1.08;
+  letter-spacing:-1.2px;
+}
+.register-heading-dot{color:#e8a18e;}
+.register-subtitle{
+  display:block;
+  margin-top:7px;
+  color:#b9c3d1;
+  font-size:12px;
+  font-weight:500;
+  line-height:1.6;
+}
+.register-card form{
+  display:flex;
+  flex-direction:column;
+  width:100%;
+  margin:0;
+  gap:16px;
+}
+.register-row{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:14px;
+}
+.register-row label{
+  display:block;
+  min-width:0;
+  color:#e6ebf1;
+  font-size:12px;
+  font-weight:760;
+  line-height:1.5;
+}
+.register-input-wrap{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  min-height:53px;
+  height:53px;
+  padding:0 13px;
+  margin-top:8px;
+  box-sizing:border-box;
+  background:rgba(15,21,30,.7);
+  border:1px solid #566272;
+  border-radius:11px;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.09);
+  transition:background .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.register-input-wrap:hover{border-color:#738094;}
+.register-input-wrap:focus-within{
+  border-color:#da9786;
+  background:#1b222d;
+  box-shadow:0 0 0 3px rgba(221,143,122,.12);
+}
+.register-input-wrap>span{
+  display:grid;
+  place-items:center;
+  flex:0 0 15px;
+  width:15px;
+  color:#a6b1bf;
+  font-size:13px;
+  line-height:1;
+}
+.register-input-wrap input{
+  display:block;
+  flex:1;
+  min-width:0;
+  width:100%;
+  height:100%;
+  border:0;
+  outline:0;
+  background:transparent;
+  color:#f4f6fa;
+  font-size:12px;
+  font-weight:520;
+  font-family:inherit;
+  padding:0;
+  caret-color:#e7a18e;
+}
+.register-input-wrap input::placeholder{color:#8996a9;opacity:1;}
+.register-input-wrap input:-webkit-autofill,
+.register-input-wrap input:-webkit-autofill:hover,
+.register-input-wrap input:-webkit-autofill:focus{
+  -webkit-text-fill-color:#f4f6fa;
+  -webkit-box-shadow:0 0 0 1000px #1b222d inset;
+  transition:background-color 9999s ease-in-out;
+}
+.register-options{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:9px 15px;
+  min-height:32px;
+  margin:0;
+}
+.terms{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  color:#bec7d5;
+  font-size:11px;
+  line-height:1.5;
+  font-weight:600;
+  cursor:pointer;
+}
+.terms input{
+  width:15px;
+  height:15px;
+  margin:0;
+  accent-color:#d48978;
+}
+.show-register-password{
+  display:inline-flex;
+  align-items:center;
+  min-height:32px;
+  padding:0;
+  border:0;
+  background:transparent;
+  color:#dda596;
+  font-size:11px;
+  font-weight:700;
+  cursor:pointer;
+}
+.show-register-password:hover{color:#f3c6b8;}
+.register-error,
+.register-success{
+  margin:0;
+  padding:11px 13px;
+  border-radius:9px;
+  font-size:12px;
+  line-height:1.5;
+}
+.register-error{
+  color:#ffdcd5;
+  background:rgba(213,70,57,.12);
+  border:1px solid rgba(255,123,107,.34);
+}
+.register-success{
+  color:#edf2f8;
+  background:rgba(122,141,165,.16);
+  border:1px solid rgba(168,182,203,.35);
+}
+.register-error-help{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:5px;
+}
+.register-error-help b{font-weight:750;}
+.register-error-help a{
+  color:#f3b9aa;
+  font-weight:790;
+  text-decoration:underline;
+}
+.register-submit{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  height:54px;
+  min-height:54px;
+  padding:0 48px 0 20px;
+  border:1px solid rgba(246,178,159,.34);
+  border-radius:11px;
+  background:linear-gradient(100deg,#d98473,#e79782);
+  color:#202530;
+  box-shadow:0 9px 22px rgba(131,62,52,.12),inset 0 1px rgba(255,255,255,.14);
+  font-size:13px;
+  font-weight:850;
+  line-height:1.3;
+  font-family:inherit;
+  cursor:pointer;
+  transition:background .18s ease,box-shadow .18s ease,transform .18s ease;
+}
+.register-submit>span{
+  position:absolute;
+  display:grid;
+  place-items:center;
+  width:34px;
+  height:34px;
+  right:10px;
+  top:9px;
+  border-radius:8px;
+  background:rgba(35,40,50,.09);
+  font-size:18px;
+}
+.register-submit:hover:not(:disabled){
+  background:linear-gradient(100deg,#e39a87,#efab97);
+  transform:translateY(-1px);
+  box-shadow:0 11px 25px rgba(132,65,56,.17);
+}
+.register-submit:disabled{
+  opacity:.72;
+  background:#727c89;
+  border-color:rgba(255,255,255,.13);
+  box-shadow:none;
+  cursor:wait;
+}
+.register-login-link{
+  margin:22px 0 0;
+  padding:20px 0 0;
+  border-top:1px solid rgba(217,226,239,.15);
+  color:#b9c3d1;
+  font-size:12px;
+  text-align:center;
+}
+.register-login-link a{
+  color:#e8af9f;
+  font-weight:790;
+  text-decoration:none;
+}
+.register-login-link a:hover{text-decoration:underline;}
+@keyframes registerReveal{
+  from{opacity:0;transform:translateY(12px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* Pantallas medianas: sin cortes ni formulario diminuto. */
+@media (max-width:1250px){
+  .register-page{grid-template-columns:minmax(0,1fr) minmax(580px,52%);}
+  .register-visual{padding-left:35px;padding-right:27px;}
+  .register-message h1{font-size:clamp(42px,4.3vw,62px);}
+  .register-panel{padding:35px clamp(20px,2.5vw,40px);}
+  .register-row{gap:11px;}
+}
+
+/* Tablet: conservar foto de fondo con formulario en un solo panel centrado. */
+@media (max-width:1050px){
+  .register-page{
+    display:flex;
+    flex-direction:column;
+    min-height:100svh;
+    height:auto;
+  }
+  .register-visual{display:none;}
+  .register-panel{
+    min-height:100svh;
+    height:auto;
+    padding:90px 28px 42px;
+    background:linear-gradient(160deg,rgba(37,42,53,.95),rgba(24,28,38,.96));
+    box-shadow:none;
+    border:0;
+  }
+  #register-reference{max-width:660px;}
+  .register-back{top:23px;left:26px;}
+}
+/* Celular: campos en una columna, visibles incluso con teclado abierto. */
+@media (max-width:620px){
+  .register-page{overflow-y:auto;}
+  .register-panel{padding:80px 16px 30px;}
+  .register-back{top:16px;left:16px;font-size:11px;}
+  .register-heading{gap:12px;margin-bottom:19px;}
+  .register-icon{flex-basis:55px;width:55px;height:55px;padding:4px;border-radius:12px;}
+  .register-icon img{width:47px;height:47px;}
+  .register-heading h2{font-size:27px;}
+  .register-welcome{font-size:9px;letter-spacing:1.4px;}
+  .register-subtitle{font-size:11px;}
+  .register-row{grid-template-columns:minmax(0,1fr);gap:13px;}
+  .register-card form{gap:13px;}
+  .register-input-wrap{height:50px;min-height:50px;}
+  .register-options{align-items:flex-start;}
+  .register-submit{height:53px;}
+  .register-login-link{margin-top:20px;padding-top:17px;}
+}
+@media (prefers-reduced-motion:reduce){
+  #register-reference,.register-back,.register-submit{animation:none;transition:none;}
+}
+
+
+/* MALLQUI GYM · REGISTRO TRANSPARENTE Y RECTANGULAR · 2026-12-07 */
+/* Mismo lenguaje visual del login, foto visible detrás del panel derecho. */
+.register-page .register-panel{
+  background:linear-gradient(155deg,rgba(21,26,34,.68),rgba(20,26,35,.59) 58%,rgba(16,21,30,.67)) !important;
+  backdrop-filter:blur(1.5px) saturate(107%) !important;
+  -webkit-backdrop-filter:blur(1.5px) saturate(107%) !important;
+  border-left:1px solid rgba(214,226,239,.10) !important;
+  box-shadow:-5px 0 22px rgba(6,10,16,.14) !important;
+}
+.register-page .register-panel::before{
+  width:16px !important;
+  background:linear-gradient(90deg,rgba(5,8,13,.12),transparent) !important;
+}
+.register-page #register-reference{
+  border-radius:0 !important;
+  background:transparent !important;
+  border:0 !important;
+  box-shadow:none !important;
+}
+.register-page .register-icon{
+  border-radius:7px !important;
+  background:rgba(13,17,25,.16) !important;
+  border-color:rgba(235,238,244,.10) !important;
+  box-shadow:none !important;
+}
+.register-page .register-input-wrap{
+  border-radius:5px !important;
+  border:1px solid rgba(193,206,223,.30) !important;
+  background:rgba(12,18,26,.55) !important;
+  box-shadow:none !important;
+}
+.register-page .register-input-wrap:hover{
+  border-color:rgba(204,214,227,.49) !important;
+}
+.register-page .register-input-wrap:focus-within{
+  border-color:rgba(215,184,172,.64) !important;
+  background:rgba(17,23,32,.68) !important;
+  box-shadow:0 0 0 1px rgba(220,194,185,.09) !important;
+}
+/* No dibujar un segundo rectángulo alrededor del input al enfocar. */
+.register-page .register-input-wrap input,
+.register-page .register-input-wrap input:focus,
+.register-page .register-input-wrap input:focus-visible{
+  outline:0 !important;
+  outline-offset:0 !important;
+  border:0 !important;
+  box-shadow:none !important;
+  background:transparent !important;
+}
+.register-page .register-submit{
+  border-radius:5px !important;
+  border:1px solid rgba(224,185,171,.38) !important;
+  background:linear-gradient(105deg,#e58570 0%,#eea088 100%) !important;
+  box-shadow:none !important;
+}
+.register-page .register-submit:hover:not(:disabled){
+  background:linear-gradient(105deg,#ec9079 0%,#f2ad96 100%) !important;
+  box-shadow:none !important;
+  transform:none !important;
+}
+.register-page .register-submit>span{
+  border-radius:3px !important;
+  background:transparent !important;
+}
+.register-page .show-register-password{
+  box-shadow:none !important;
+}
+.register-page .register-error,
+.register-page .register-success{
+  border-radius:6px !important;
+}
+/* Dispositivos pequeños: más contraste, sin perder la fotografía. */
+@media (max-width:1050px){
+  .register-page .register-panel{
+    background:linear-gradient(145deg,rgba(26,31,40,.77),rgba(19,24,33,.81)) !important;
+    backdrop-filter:blur(2px) saturate(105%) !important;
+    -webkit-backdrop-filter:blur(2px) saturate(105%) !important;
+    border:0 !important;
+    box-shadow:none !important;
+  }
+  .register-page .register-panel::before{display:none !important;}
+}
+
+
+/* MALLQUI GYM / REGISTRO · ANIMACION DE ENTRADA PROFESIONAL · 2026-12-08 */
+/* Entrada escalonada: mantiene intactos el formulario, la fotografía y el flujo de registro. */
+@keyframes mgRegisterHeroEnter {
+  0% { opacity:0; transform:translate3d(-26px,13px,0); filter:blur(4px); }
+  65% { filter:blur(0); }
+  100% { opacity:1; transform:translate3d(0,0,0); filter:blur(0); }
+}
+@keyframes mgRegisterFormEnter {
+  from { opacity:0; transform:translate3d(18px,14px,0); }
+  to { opacity:1; transform:translate3d(0,0,0); }
+}
+@keyframes mgRegisterSoftEnter {
+  from { opacity:0; transform:translate3d(0,14px,0); }
+  to { opacity:1; transform:translate3d(0,0,0); }
+}
+
+/* Mensaje editorial a la izquierda. */
+.register-page .register-message .register-kicker {
+  animation:mgRegisterSoftEnter .65s cubic-bezier(.18,.78,.22,1) .07s both;
+}
+.register-page .register-message h1 {
+  animation:mgRegisterHeroEnter .94s cubic-bezier(.18,.82,.22,1) .22s both;
+}
+.register-page .register-message > p {
+  animation:mgRegisterSoftEnter .75s cubic-bezier(.18,.78,.22,1) .49s both;
+}
+.register-page .register-message-signature {
+  animation:mgRegisterSoftEnter .7s cubic-bezier(.18,.78,.22,1) .65s both;
+}
+
+/* Formulario: encabezado, campos en tres filas, opciones, acción y acceso. */
+.register-page #register-reference .register-heading {
+  animation:mgRegisterFormEnter .72s cubic-bezier(.18,.78,.22,1) .27s both;
+}
+.register-page #register-reference form > .register-row:nth-of-type(1) {
+  animation:mgRegisterFormEnter .68s cubic-bezier(.18,.78,.22,1) .41s both;
+}
+.register-page #register-reference form > .register-row:nth-of-type(2) {
+  animation:mgRegisterFormEnter .68s cubic-bezier(.18,.78,.22,1) .53s both;
+}
+.register-page #register-reference form > .register-row:nth-of-type(3) {
+  animation:mgRegisterFormEnter .68s cubic-bezier(.18,.78,.22,1) .65s both;
+}
+.register-page #register-reference .register-options {
+  animation:mgRegisterSoftEnter .63s cubic-bezier(.18,.78,.22,1) .74s both;
+}
+.register-page #register-reference .register-submit {
+  animation:mgRegisterSoftEnter .72s cubic-bezier(.18,.78,.22,1) .83s both;
+}
+.register-page #register-reference .register-login-link {
+  animation:mgRegisterSoftEnter .68s cubic-bezier(.18,.78,.22,1) .94s both;
+}
+/* Errores que aparecen después de enviar el formulario. */
+.register-page #register-reference :is(.register-error,.register-success) {
+  animation:mgRegisterSoftEnter .25s ease-out both;
+}
+@media (prefers-reduced-motion:reduce) {
+  .register-page .register-message :is(.register-kicker,h1,p,.register-message-signature),
+  .register-page #register-reference .register-heading,
+  .register-page #register-reference form > .register-row,
+  .register-page #register-reference .register-options,
+  .register-page #register-reference .register-submit,
+  .register-page #register-reference .register-login-link,
+  .register-page #register-reference :is(.register-error,.register-success) {
+    animation:none !important;
+    opacity:1 !important;
+    transform:none !important;
+    filter:none !important;
+  }
+}

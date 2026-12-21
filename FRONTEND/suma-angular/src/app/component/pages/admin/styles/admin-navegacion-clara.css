@@ -1,0 +1,2197 @@
+
+/* Navegacion clara: una sola lista de tareas por area y un catalogo para extras.
+   Conserva la paleta original de Mallqui Gym (oscuro, blanco y lima). */
+.admin-shell.admin-home-redesign .mg-clear-navigation .mg-nav-caption {
+  display:block;
+  margin:14px 16px 8px;
+  font-size:10px;
+  font-weight:750;
+  letter-spacing:.09em;
+}
+.admin-shell.admin-home-redesign .mg-clear-navigation .mg-nav-section-separator {
+  margin-top:21px;
+  padding-top:12px;
+  border-top:1px solid rgba(255,255,255,.08);
+}
+.admin-shell.admin-home-redesign .mg-clear-navigation button {
+  min-height:42px;
+  text-align:left;
+}
+.admin-shell.admin-home-redesign .mg-clear-navigation button:focus-visible,
+.admin-shell.admin-home-redesign .mg-catalogo-funciones button:focus-visible {
+  outline:3px solid #cacdd2;
+  outline-offset:2px;
+}
+.admin-shell.admin-home-redesign .mg-clear-navigation .mg-clear-submenu {
+  margin-top:1px;
+  margin-bottom:9px;
+}
+.admin-shell.admin-home-redesign .mg-clear-navigation .mg-clear-submenu button {
+  min-height:41px;
+  font-size:12px;
+  line-height:1.35;
+}
+.admin-shell.admin-home-redesign .mg-clear-navigation .mg-catalogo-acceso {
+  border:1px solid rgba(202,205,210,.22);
+  border-radius:10px;
+  margin:5px 8px 8px;
+  width:calc(100% - 16px);
+}
+.admin-shell.admin-home-redesign .mg-clear-navigation .mg-catalogo-acceso.active {
+  background:#3b3c3d;
+  color:#d6d9de;
+}
+.admin-shell.admin-home-redesign .mg-catalogo-funciones {
+  padding:6px 0 24px;
+  max-width:1150px;
+  margin:0 auto;
+}
+.admin-shell.admin-home-redesign .mg-catalogo-intro {
+  background:#fff;
+  border:1px solid #dde0e5;
+  border-radius:14px;
+  padding:22px 24px;
+  margin-bottom:17px;
+}
+.admin-shell.admin-home-redesign .mg-catalogo-intro h2 {
+  font-size:22px;
+  line-height:1.3;
+  margin:0 0 5px;
+  color:#232424;
+}
+.admin-shell.admin-home-redesign .mg-catalogo-intro p {
+  margin:0;
+  color:#67686a;
+  line-height:1.6;
+  font-size:13px;
+}
+.admin-shell.admin-home-redesign .mg-catalogo-categorias {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+}
+.admin-shell.admin-home-redesign .mg-catalogo-categoria {
+  padding:18px;
+  background:#fff;
+  border:1px solid #dcdfe4;
+  border-radius:13px;
+}
+.admin-shell.admin-home-redesign .mg-catalogo-categoria h3 {
+  color:#272829;
+  font-size:15px;
+  margin:0 0 13px;
+  font-weight:750;
+}
+.admin-shell.admin-home-redesign .mg-catalogo-enlaces {
+  display:grid;
+  gap:5px;
+}
+.admin-shell.admin-home-redesign .mg-catalogo-enlaces button {
+  border:0;
+  border-radius:8px;
+  background:#f7f9f5;
+  padding:10px 12px;
+  color:#3a3b3c;
+  font:inherit;
+  font-size:13px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:9px;
+  cursor:pointer;
+  text-align:left;
+  min-height:40px;
+}
+.admin-shell.admin-home-redesign .mg-catalogo-enlaces button:hover {
+  background:#e5e8ed;
+  color:#252526;
+}
+.admin-shell.admin-home-redesign .mg-catalogo-enlaces button span:last-child {
+  font-size:19px;
+}
+.admin-shell.admin-home-redesign .mg-efsrt-work {
+  margin-top:8px;
+  margin-bottom:16px;
+}
+.admin-shell.admin-home-redesign .mg-efsrt-work .mg-efsrt-heading h3 {
+  font-size:19px;
+  color:#2d2d2e;
+}
+@media(max-width:900px){
+  .admin-shell.admin-home-redesign .mg-catalogo-categorias{grid-template-columns:1fr}
+}
+
+
+/* UX 2026-11-14: navegación legible y analítica compacta, sin módulos duplicados */
+/* Nombres completos: el usuario no debe adivinar "Clases y entrenami..." */
+.admin-shell.admin-home-redesign:not(.mg-mantis-collapsed) .mg-clear-navigation .cf-nav-group-head {
+  height:auto!important;
+  min-height:46px!important;
+  padding-block:10px!important;
+  align-items:center!important;
+}
+.admin-shell.admin-home-redesign:not(.mg-mantis-collapsed) .mg-clear-navigation .cf-nav-group-head > span:nth-child(2),
+.admin-shell.admin-home-redesign:not(.mg-mantis-collapsed) .mg-clear-navigation .mg-direct-home > span:last-child,
+.admin-shell.admin-home-redesign:not(.mg-mantis-collapsed) .mg-clear-navigation .cf-nav-children button > span:last-child {
+  flex:1 1 auto!important;
+  min-width:0!important;
+  white-space:normal!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+  overflow-wrap:break-word!important;
+  line-height:1.35!important;
+}
+.admin-shell.admin-home-redesign:not(.mg-mantis-collapsed) .mg-clear-navigation .cf-nav-group-head > i {
+  flex:none!important;
+}
+.admin-shell.admin-home-redesign .mg-clear-navigation .cf-nav-children button {
+  height:auto!important;
+  min-height:39px!important;
+}
+
+/* Resumen primero, gráficos a continuación: ningún bloque vacío ocupa una pantalla entera. */
+.admin-shell.admin-home-redesign .mg-efsrt-dashboard > .mg-efsrt-optional {
+  margin:0 0 18px!important;
+}
+.admin-shell.admin-home-redesign .mg-efsrt-dashboard .mg-premium-analytics {
+  padding:13px 15px!important;
+}
+.admin-shell.admin-home-redesign .mg-efsrt-dashboard .mg-premium-analytics-head {
+  align-items:center!important;
+  margin-bottom:11px!important;
+}
+.admin-shell.admin-home-redesign .mg-efsrt-dashboard .mg-premium-analytics-head h2 {
+  font-size:18px!important;
+}
+.admin-shell.admin-home-redesign .mg-efsrt-dashboard .mg-premium-analytics-grid {
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:11px!important;
+  align-items:stretch!important;
+}
+.admin-shell.admin-home-redesign .mg-efsrt-dashboard .mg-premium-card {
+  padding:14px!important;
+  min-height:255px!important;
+  box-shadow:none!important;
+}
+.admin-shell.admin-home-redesign .mg-efsrt-dashboard .mg-revenue-card {
+  grid-row:auto!important;
+  min-height:255px!important;
+}
+.admin-shell.admin-home-redesign .mg-efsrt-dashboard .mg-revenue-overview {
+  margin:12px 0 7px!important;
+}
+.admin-shell.admin-home-redesign .mg-efsrt-dashboard .mg-revenue-overview strong {
+  font-size:25px!important;
+}
+.admin-shell.admin-home-redesign .mg-efsrt-dashboard .mg-revenue-chart {
+  flex:0 0 auto!important;
+  margin:4px 0 10px!important;
+}
+.admin-shell.admin-home-redesign .mg-efsrt-dashboard .mg-revenue-chart svg {
+  height:139px!important;
+}
+.admin-shell.admin-home-redesign .mg-efsrt-dashboard .mg-no-chart-data {
+  min-height:72px!important;
+  padding:14px 6px!important;
+  font-size:12px!important;
+  line-height:1.45!important;
+}
+.admin-shell.admin-home-redesign .mg-efsrt-dashboard .mg-premium-card > footer {
+  margin-top:auto!important;
+  padding-top:9px!important;
+}
+.admin-shell.admin-home-redesign .mg-efsrt-dashboard .mg-premium-analytics-head > button {
+  min-height:34px!important;
+  font-size:11px!important;
+}
+@media(max-width:1199px){
+  .admin-shell.admin-home-redesign .mg-efsrt-dashboard .mg-premium-analytics-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+}
+@media(max-width:990px){
+  .admin-shell.admin-home-redesign .mg-efsrt-dashboard .mg-premium-analytics-grid {
+    grid-template-columns:1fr!important;
+  }
+}
+
+
+/* Menú progresivo: se muestran primero tareas reales y las demás aparecen al pedirlas. */
+.admin-shell.admin-home-redesign .mg-clear-navigation .mg-clear-submenu button:not(.mg-nav-show-more) {
+  min-height:55px!important;
+  height:auto!important;
+  align-items:center!important;
+  padding:8px 10px!important;
+}
+.admin-shell.admin-home-redesign .mg-clear-navigation .mg-nav-action-copy {
+  display:flex!important;
+  flex:1 1 auto!important;
+  min-width:0!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  gap:2px!important;
+  white-space:normal!important;
+  text-align:left!important;
+}
+.admin-shell.admin-home-redesign .mg-clear-navigation .mg-nav-action-copy strong {
+  display:block!important;
+  font-size:12px!important;
+  font-weight:700!important;
+  line-height:1.25!important;
+  color:inherit!important;
+  white-space:normal!important;
+}
+.admin-shell.admin-home-redesign .mg-clear-navigation .mg-nav-action-copy small {
+  display:block!important;
+  width:100%!important;
+  font-size:10px!important;
+  font-weight:450!important;
+  line-height:1.4!important;
+  color:#a9abaf!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+}
+.admin-shell.admin-home-redesign .mg-clear-navigation .cf-nav-children button.active .mg-nav-action-copy small {
+  color:#dbdee3!important;
+}
+.admin-shell.admin-home-redesign .mg-clear-navigation .mg-clear-submenu .mg-nav-show-more {
+  display:flex!important;
+  align-items:center!important;
+  gap:9px!important;
+  width:100%!important;
+  margin:3px 0 4px!important;
+  min-height:39px!important;
+  padding:8px 10px!important;
+  border:1px dashed rgba(214,217,222,.25)!important;
+  border-radius:9px!important;
+  background:rgba(214,217,222,.055)!important;
+  color:#cccfd3!important;
+  font-size:11px!important;
+  font-weight:650!important;
+  cursor:pointer!important;
+}
+.admin-shell.admin-home-redesign .mg-clear-navigation .mg-clear-submenu .mg-nav-show-more:hover {
+  background:rgba(214,217,222,.12)!important;
+  color:#d6d9de!important;
+}
+.admin-shell.admin-home-redesign .mg-clear-navigation .mg-clear-submenu .mg-nav-show-more>span:first-child {
+  color:#d6d9de!important;
+}
+
+
+/* Mallqui Gym: navegación por tareas, basada en la jerarquía de TEC-SGI.
+   Solo Inicio + 6 accesos de operación quedan visibles de forma predeterminada.
+   Los módulos restantes conservan sus rutas dentro de "Más módulos". */
+.admin-shell.admin-home-redesign .mg-tec-order .mg-nav-primary,
+.admin-shell.admin-home-redesign .mg-tec-order .mg-nav-advanced-toggle {
+  width:calc(100% - 16px);
+  margin:3px 8px;
+  padding:9px 11px;
+  border:0;
+  border-radius:9px;
+  color:#d9dce1;
+  background:transparent;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  text-align:left;
+  cursor:pointer;
+  font-size:13px;
+  line-height:1.35;
+  transition:background-color .16s ease, color .16s ease;
+}
+.admin-shell.admin-home-redesign .mg-tec-order .mg-nav-primary {
+  min-height:52px;
+}
+.admin-shell.admin-home-redesign .mg-tec-order .mg-nav-primary .admin-main-nav-icon,
+.admin-shell.admin-home-redesign .mg-tec-order .mg-nav-advanced-toggle .admin-main-nav-icon {
+  flex:0 0 22px;
+  font-size:17px;
+  text-align:center;
+  color:#bbbec2;
+}
+.admin-shell.admin-home-redesign .mg-tec-order .mg-nav-primary .mg-nav-action-copy {
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  align-items:flex-start;
+  gap:2px;
+}
+.admin-shell.admin-home-redesign .mg-tec-order .mg-nav-primary strong {
+  font-size:13px;
+  line-height:1.4;
+}
+.admin-shell.admin-home-redesign .mg-tec-order .mg-nav-primary small {
+  font-size:11px;
+  font-weight:400;
+  color:#a7aaad;
+  white-space:normal;
+  text-align:left;
+  line-height:1.3;
+}
+.admin-shell.admin-home-redesign .mg-tec-order .mg-nav-primary:hover,
+.admin-shell.admin-home-redesign .mg-tec-order .mg-nav-advanced-toggle:hover {
+  color:#edf1f6;
+  background:#313233;
+}
+.admin-shell.admin-home-redesign .mg-tec-order .mg-nav-primary.active {
+  color:#dadde2;
+  background:#393a3b;
+  font-weight:650;
+}
+.admin-shell.admin-home-redesign .mg-tec-order .mg-nav-primary.active .admin-main-nav-icon,
+.admin-shell.admin-home-redesign .mg-tec-order .mg-nav-primary.active small {
+  color:#dadde2;
+}
+.admin-shell.admin-home-redesign .mg-tec-order .mg-nav-advanced-toggle {
+  min-height:45px;
+  border:1px solid rgba(213,216,221,.13);
+}
+.admin-shell.admin-home-redesign .mg-tec-order .mg-nav-advanced-toggle > span:nth-child(2) {
+  flex:1;
+  font-weight:650;
+}
+.admin-shell.admin-home-redesign .mg-tec-order .mg-nav-advanced-content {
+  padding:2px 0 10px;
+}
+.admin-shell.admin-home-redesign .mg-tec-order .mg-nav-advanced-content .cf-nav-group-head {
+  margin-left:12px;
+  width:calc(100% - 24px);
+  padding-block:8px!important;
+  min-height:41px!important;
+  font-size:12px;
+}
+.admin-shell.admin-home-redesign .mg-tec-order .mg-nav-advanced-content .mg-clear-submenu {
+  margin-left:7px;
+}
+.admin-shell.admin-home-redesign .mg-tec-order .mg-nav-primary:focus-visible,
+.admin-shell.admin-home-redesign .mg-tec-order .mg-nav-advanced-toggle:focus-visible {
+  outline:2px solid #dadde2;
+  outline-offset:2px;
+}
+
+/* Los tres gráficos se muestran a continuación de los KPI; no hay que buscar
+   un panel plegado al fondo ni pulsar un control de demostración. */
+.admin-shell.admin-home-redesign .mg-efsrt-dashboard > .mg-efsrt-charts-first {
+  display:block!important;
+  margin:13px 0 15px!important;
+}
+.admin-shell.admin-home-redesign .mg-efsrt-dashboard > .mg-efsrt-charts-first .mg-premium-analytics {
+  padding:14px!important;
+}
+.admin-shell.admin-home-redesign .mg-efsrt-dashboard > .mg-efsrt-charts-first .mg-premium-analytics-grid {
+  gap:12px!important;
+}
+@media (max-width:900px) {
+  .admin-shell.admin-home-redesign .mg-tec-order .mg-nav-primary {
+    min-height:46px;
+  }
+}
+
+
+/* Vista operativa: seis tareas y dos herramientas en el menú, sin repetir botones en Inicio. */
+.admin-shell.admin-home-redesign .mg-tec-order .mg-nav-primary {
+  min-height:48px!important;
+  padding:7px 11px!important;
+}
+.admin-shell.admin-home-redesign .mg-tec-order .mg-nav-primary small {
+  display:none!important;
+}
+.admin-shell.admin-home-redesign .mg-efsrt-dashboard .mg-efsrt-pulse-items .mg-pulse-item {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-height:60px;
+  min-width:0;
+  padding:10px 12px;
+  background:#fafbf8;
+  border:1px solid #dcdfe4;
+  border-radius:9px;
+  cursor:default;
+  text-align:left;
+  color:#363738;
+}
+.admin-shell.admin-home-redesign .mg-efsrt-dashboard .mg-efsrt-pulse-items .mg-pulse-item strong {
+  font-size:23px;
+  font-weight:800;
+  min-width:22px;
+  color:#a66a24;
+}
+.admin-shell.admin-home-redesign .mg-efsrt-dashboard .mg-efsrt-pulse-items .mg-pulse-item span {
+  font-size:12px;
+  font-weight:700;
+  line-height:1.3;
+}
+.admin-shell.admin-home-redesign .mg-efsrt-dashboard .mg-efsrt-pulse-items .mg-pulse-item small {
+  display:block;
+  margin-top:3px;
+  color:#76787a;
+  font-size:10px;
+  font-weight:400;
+}
+.admin-shell.admin-home-redesign .mg-operational-help {
+  margin:8px 0 0;
+  font-size:12px;
+  line-height:1.5;
+  color:#a05227;
+}
+.admin-shell.admin-home-redesign .mg-efsrt-dashboard .mg-premium-analytics-head > div {
+  max-width:100%;
+}
+
+
+/* Análisis avanzado trasladado del Inicio a la pantalla de Reportes. */
+.admin-shell.admin-home-redesign .mg-current-workspace > .mg-advanced-tools-shell {
+  border:1px solid #dde0e5;
+  border-radius:14px;
+  padding:18px;
+  margin:16px 0;
+  background:#fff;
+  color:#363738;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace > .mg-advanced-tools-shell .mg-advanced-tools-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-bottom:12px;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace > .mg-advanced-tools-shell .mg-advanced-tools-head small {
+  color:#6b6c6f;
+  letter-spacing:.06em;
+  font-size:11px;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace > .mg-advanced-tools-shell .mg-advanced-tools-head h3 {
+  margin:3px 0 4px;
+  font-size:18px;
+  color:#2d2e2f;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace > .mg-advanced-tools-shell .mg-advanced-tools-head p {
+  margin:0;
+  color:#6f7073;
+  font-size:12px;
+}
+
+/* Un solo selector de módulos secundarios evita saturar el menú con botones. */
+.admin-shell.admin-home-redesign .mg-tec-order .mg-nav-picker {
+  margin:5px 6px 13px;
+  padding:12px;
+  border:1px solid rgba(216,219,224,.4);
+  border-radius:12px;
+  background:rgba(26,27,27,.16);
+}
+.admin-shell.admin-home-redesign .mg-tec-order .mg-nav-picker label {
+  display:block;
+  margin-bottom:7px;
+  font-size:12px;
+  font-weight:700;
+  color:#e5e9ee;
+}
+.admin-shell.admin-home-redesign .mg-tec-order .mg-nav-picker select {
+  display:block;
+  box-sizing:border-box;
+  width:100%;
+  min-height:42px;
+  padding:9px 11px;
+  border:1px solid #bfc2c6;
+  border-radius:9px;
+  background:#fff;
+  color:#303132;
+  font-size:13px;
+  font-weight:600;
+  cursor:pointer;
+}
+.admin-shell.admin-home-redesign .mg-tec-order .mg-nav-picker select:focus-visible {
+  outline:3px solid #dadde2;
+  outline-offset:2px;
+}
+.admin-shell.admin-home-redesign .mg-tec-order .mg-nav-picker small {
+  display:block;
+  margin-top:8px;
+  color:#e1e5ea;
+  font-size:11px;
+  line-height:1.45;
+}
+
+/* Organización por tareas como TEC-SGI: enlaces directos, agrupados por área. */
+.admin-shell.admin-home-redesign .mg-tec-order .mg-nav-administration {
+  min-height:48px!important;
+}
+.admin-shell.admin-home-redesign .mg-current-sidebar .mg-sidebar-account {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:15px 17px;
+  border-top:1px solid #414244;
+}
+.admin-shell.admin-home-redesign .mg-sidebar-account-avatar {
+  display:grid;
+  place-items:center;
+  flex:0 0 38px;
+  width:38px;
+  height:38px;
+  border-radius:9px;
+  background:#bcbfc3;
+  color:#1d1d1e;
+  font-size:15px;
+  font-weight:800;
+}
+.admin-shell.admin-home-redesign .mg-sidebar-account-copy {
+  display:grid;
+  gap:3px;
+  min-width:0;
+}
+.admin-shell.admin-home-redesign .mg-sidebar-account-copy strong {
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  font-size:12px;
+  color:#f4f6f4;
+}
+.admin-shell.admin-home-redesign .mg-sidebar-account-copy small {
+  font-size:11px;
+  color:#b1b4b7;
+}
+
+/* Guía visual: un título por pantalla y ruta secundaria sin ruido. */
+.admin-shell.admin-home-redesign .mg-current-workspace > .mg-module-shell-head {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  padding:10px 16px!important;
+  margin-bottom:14px!important;
+  border-radius:10px!important;
+}
+.admin-shell.admin-home-redesign .mg-module-shell-head .mg-module-shell-copy p {
+  margin:0!important;
+  font-size:13px!important;
+  line-height:1.45;
+}
+.admin-shell.admin-home-redesign .mg-module-shell-head .mg-module-state {
+  font-size:11px;
+  white-space:normal;
+}
+.admin-shell.admin-home-redesign .mg-module-shell-head .mg-back-home {
+  white-space:nowrap;
+}
+.admin-shell.admin-home-redesign .mg-tec-order .mg-nav-section-separator {
+  margin-top:10px!important;
+}
+.admin-shell.admin-home-redesign .mg-tec-order .mg-nav-primary {
+  min-height:43px!important;
+}
+@media (min-width:1024px) {
+  .admin-shell.admin-home-redesign .mg-mantis-nav-toggle {
+    display:none!important;
+  }
+}
+@media (max-width:700px) {
+  .admin-shell.admin-home-redesign .mg-current-workspace > .mg-module-shell-head {
+    flex-wrap:wrap;
+    padding:10px 12px!important;
+  }
+  .admin-shell.admin-home-redesign .mg-module-shell-head .mg-module-shell-actions {
+    width:100%;
+    justify-content:space-between;
+  }
+}
+
+/* Navegación enfocada: ocho acciones útiles y un solo selector de las 38 restantes. */
+.admin-shell.admin-home-redesign .mg-current-sidebar .mg-brand {
+  cursor:default!important;
+  user-select:none;
+}
+.admin-shell.admin-home-redesign .mg-tec-order .mg-nav-current-extra {
+  margin:6px 9px 14px;
+  padding:10px 12px;
+  border-radius:10px;
+  border-left:3px solid #cdd0d5;
+  background:rgba(255,255,255,.09);
+  color:#e9edf2;
+  line-height:1.45;
+  font-size:12px;
+  overflow-wrap:anywhere;
+}
+.admin-shell.admin-home-redesign .mg-tec-order .mg-nav-current-extra strong {
+  display:block;
+  font-weight:700;
+  font-size:13px;
+  color:#ffffff;
+}
+.admin-shell.admin-home-redesign .mg-tec-order .mg-nav-primary small {
+  line-height:1.25;
+}
+@media (max-width:700px) {
+  .admin-shell.admin-home-redesign .mg-tec-order .mg-nav-current-extra {
+    margin:6px 8px 12px;
+  }
+}
+
+/* Legibilidad en exposición: texto mínimo 14 px en controles y 15 px en datos.
+   No cambiar la paleta ni esconder módulos o funcionalidades. */
+.admin-shell.admin-home-redesign .mg-current-topbar .mg-top-greeting h1{
+  font-size:clamp(22px,2vw,28px)!important;
+}
+.admin-shell.admin-home-redesign .mg-current-topbar .mg-top-greeting span,
+.admin-shell.admin-home-redesign .mg-current-topbar input,
+.admin-shell.admin-home-redesign .mg-tec-order .mg-nav-caption,
+.admin-shell.admin-home-redesign .mg-tec-order .mg-nav-primary strong,
+.admin-shell.admin-home-redesign .mg-tec-order .mg-direct-home,
+.admin-shell.admin-home-redesign .mg-tec-order .mg-nav-advanced-toggle,
+.admin-shell.admin-home-redesign .mg-tec-order .mg-nav-picker label,
+.admin-shell.admin-home-redesign .mg-tec-order .mg-nav-picker select,
+.admin-shell.admin-home-redesign .mg-tec-order .mg-nav-picker small{
+  font-size:14px!important;
+  line-height:1.5!important;
+}
+.admin-shell.admin-home-redesign .mg-tec-order .mg-nav-primary{
+  min-height:50px!important;
+}
+.admin-shell.admin-home-redesign .mg-tec-order .mg-nav-primary small{
+  font-size:12px!important;
+  line-height:1.4!important;
+}
+.admin-shell.admin-home-redesign .mg-efsrt-hero p,
+.admin-shell.admin-home-redesign .mg-efsrt-kpis article span,
+.admin-shell.admin-home-redesign .mg-efsrt-kpis article small,
+.admin-shell.admin-home-redesign .mg-premium-analytics p,
+.admin-shell.admin-home-redesign .mg-efsrt-heading p,
+.admin-shell.admin-home-redesign .mg-efsrt-panel p,
+.admin-shell.admin-home-redesign .mg-efsrt-panel span,
+.admin-shell.admin-home-redesign .mg-catalog-preview p,
+.admin-shell.admin-home-redesign .mg-catalog-preview small,
+.admin-shell.admin-home-redesign .mg-efsrt-data-status p,
+.admin-shell.admin-home-redesign .mg-efsrt-data-status small{
+  font-size:14px!important;
+  line-height:1.55!important;
+}
+.admin-shell.admin-home-redesign .mg-efsrt-heading h3,
+.admin-shell.admin-home-redesign .mg-premium-card h3,
+.admin-shell.admin-home-redesign .mg-catalog-preview h2{
+  font-size:19px!important;
+  line-height:1.35!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace input,
+.admin-shell.admin-home-redesign .mg-current-workspace select,
+.admin-shell.admin-home-redesign .mg-current-workspace textarea,
+.admin-shell.admin-home-redesign .mg-current-workspace button,
+.admin-shell.admin-home-redesign .mg-current-workspace table{
+  font-size:14px;
+  line-height:1.5;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace label,
+.admin-shell.admin-home-redesign .mg-current-workspace td,
+.admin-shell.admin-home-redesign .mg-current-workspace th{
+  font-size:14px;
+  line-height:1.5;
+}
+@media(max-width:700px){
+  .admin-shell.admin-home-redesign .mg-efsrt-kpis article{
+    padding:15px!important;
+  }
+  .admin-shell.admin-home-redesign .mg-tec-order .mg-nav-primary{
+    min-height:48px!important;
+  }
+}
+
+/* UX 2026: jerarquía visual y lectura clara sin alterar rutas ni datos. */
+.admin-shell.admin-home-redesign .mg-current-workspace {
+  min-width:0;
+}
+.admin-shell.admin-home-redesign .mg-efsrt-hero {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:18px;
+}
+.admin-shell.admin-home-redesign .mg-efsrt-hero h2 {
+  font-size:clamp(26px,2.6vw,36px)!important;
+  line-height:1.2!important;
+  letter-spacing:-.025em;
+}
+.admin-shell.admin-home-redesign .mg-efsrt-hero p {
+  max-width:66ch;
+  color:#5d5e60;
+}
+.admin-shell.admin-home-redesign .mg-efsrt-kpis {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:16px;
+}
+.admin-shell.admin-home-redesign .mg-efsrt-kpis article {
+  min-width:0;
+  padding:20px!important;
+  border-radius:14px!important;
+}
+.admin-shell.admin-home-redesign .mg-efsrt-kpis article strong {
+  font-size:clamp(26px,2.3vw,34px)!important;
+  line-height:1.2!important;
+  font-variant-numeric:tabular-nums;
+}
+.admin-shell.admin-home-redesign .mg-premium-analytics-grid {
+  gap:16px!important;
+}
+.admin-shell.admin-home-redesign .mg-premium-card {
+  min-width:0;
+  border-radius:14px!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace button,
+.admin-shell.admin-home-redesign .mg-tec-order button,
+.admin-shell.admin-home-redesign .mg-tec-order select {
+  cursor:pointer;
+}
+.admin-shell.admin-home-redesign button:focus-visible,
+.admin-shell.admin-home-redesign a:focus-visible,
+.admin-shell.admin-home-redesign input:focus-visible,
+.admin-shell.admin-home-redesign select:focus-visible,
+.admin-shell.admin-home-redesign textarea:focus-visible {
+  outline:3px solid #bcbfc3!important;
+  outline-offset:3px;
+}
+.admin-shell.admin-home-redesign .mg-tec-order .mg-nav-primary,
+.admin-shell.admin-home-redesign .mg-tec-order .mg-nav-advanced-toggle {
+  transition:background-color .15s ease,transform .15s ease;
+}
+@media (hover:hover) {
+  .admin-shell.admin-home-redesign .mg-tec-order .mg-nav-primary:hover,
+  .admin-shell.admin-home-redesign .mg-tec-order .mg-nav-advanced-toggle:hover {
+    transform:translateX(2px);
+  }
+}
+@media(max-width:1200px) {
+  .admin-shell.admin-home-redesign .mg-efsrt-kpis {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+@media(max-width:650px) {
+  .admin-shell.admin-home-redesign .mg-efsrt-kpis {
+    grid-template-columns:minmax(0,1fr);
+    gap:12px;
+  }
+  .admin-shell.admin-home-redesign .mg-efsrt-hero h2 {
+    font-size:27px!important;
+  }
+  .admin-shell.admin-home-redesign .mg-efsrt-kpis article {
+    padding:16px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .admin-shell.admin-home-redesign .mg-tec-order .mg-nav-primary,
+  .admin-shell.admin-home-redesign .mg-tec-order .mg-nav-advanced-toggle {
+    transition:none!important;
+    transform:none!important;
+  }
+}
+
+/* Menú por áreas: dos listas cortas en vez de un desplegable de 40 elementos. */
+.admin-shell.admin-home-redesign .mg-tec-order .mg-nav-picker .mg-nav-picker-step {
+  margin-top:12px;
+}
+.admin-shell.admin-home-redesign .mg-tec-order .mg-nav-picker select {
+  max-width:100%;
+  min-width:0;
+  font-size:14px!important;
+  line-height:1.4;
+  text-overflow:ellipsis;
+}
+.admin-shell.admin-home-redesign .mg-tec-order .mg-nav-picker small {
+  margin-top:12px;
+  font-size:12px!important;
+}
+.admin-shell.admin-home-redesign .mg-reserva-prerequisito {
+  margin:0 0 16px;
+  padding:14px 16px;
+  border:1px solid #d7dadf;
+  border-left:4px solid #b5b8bc;
+  border-radius:10px;
+  background:#eef2f7;
+  color:#2f3031;
+}
+.admin-shell.admin-home-redesign .mg-reserva-prerequisito strong {
+  font-size:15px;
+}
+.admin-shell.admin-home-redesign .mg-reserva-prerequisito p {
+  margin:7px 0 12px;
+  font-size:14px;
+  line-height:1.5;
+}
+.admin-shell.admin-home-redesign .mg-reserva-prerequisito button {
+  min-height:40px;
+  padding-inline:14px;
+}
+.admin-shell.admin-home-redesign .mg-reserva-prerequisito button:focus-visible {
+  outline:3px solid #b5b8bc;
+  outline-offset:2px;
+}
+
+/* Respuesta visible para registro y acceso de socios: sin mensajes ocultos. */
+.admin-shell.admin-home-redesign .mg-action-feedback {
+  margin:0 0 16px;
+  padding:14px 18px;
+  border:1px solid #d8dce0;
+  border-left:4px solid #b2b5b9;
+  border-radius:11px;
+  background:#eef1f6;
+  color:#363738;
+  font-size:14px;
+  line-height:1.5;
+}
+.admin-shell.admin-home-redesign .mg-action-feedback.error,
+.admin-shell.admin-home-redesign .client-editor-error {
+  background:#fff5f2;
+  color:#8c2b20;
+  border:1px solid #f2c5bb;
+  border-left:4px solid #d65a4d;
+}
+.admin-shell.admin-home-redesign .client-editor-error {
+  display:block;
+  padding:13px 16px;
+  margin:14px 0 10px;
+  border-radius:10px;
+  font-size:14px;
+  line-height:1.5;
+}
+.admin-shell.admin-home-redesign .client-editor-error strong {
+  font-size:15px;
+  font-weight:750;
+}
+.admin-shell.admin-home-redesign .client-editor-error p {
+  margin:5px 0;
+}
+.admin-shell.admin-home-redesign .client-editor-error small,
+.admin-shell.admin-home-redesign .client-editor-help {
+  display:block;
+  font-size:13px;
+  line-height:1.55;
+}
+.admin-shell.admin-home-redesign .client-editor-help {
+  margin:0 0 12px;
+  color:#5f6062;
+}
+.admin-shell.admin-home-redesign .mg-new-client-access {
+  padding:18px 20px;
+  margin-bottom:18px;
+  border:1px solid #d1d4d9;
+  border-left:4px solid #b2b5b9;
+  background:#eef1f6;
+  border-radius:12px;
+  color:#323334;
+  font-size:14px;
+  line-height:1.6;
+}
+.admin-shell.admin-home-redesign .mg-new-client-access strong {
+  font-size:16px;
+}
+.admin-shell.admin-home-redesign .mg-new-client-access p {
+  margin:8px 0;
+}
+.admin-shell.admin-home-redesign .mg-new-client-access button {
+  margin-top:8px;
+  padding:9px 16px;
+  border:1px solid #9c9ea1;
+  border-radius:8px;
+  background:white;
+  color:#363738;
+  cursor:pointer;
+  font-size:14px;
+}
+
+/* El interruptor de acceso usa verde al activarse (no rojo de error). */
+.admin-shell.admin-home-redesign .client-editor-switch>input:checked + .switch-ui {
+  background:#babdc1!important;
+}
+.admin-shell.admin-home-redesign .client-editor-switch>input:focus-visible + .switch-ui {
+  outline:3px solid #9ea0a3;
+  outline-offset:3px;
+}
+.admin-shell.admin-home-redesign .client-editor-switch b {
+  font-size:14px!important;
+  color:#2e2f30;
+}
+.admin-shell.admin-home-redesign .client-editor-switch small {
+  font-size:12px!important;
+  line-height:1.45;
+  color:#5a5b5d;
+}
+.admin-shell.admin-home-redesign .client-editor-form label {
+  font-size:14px!important;
+  line-height:1.45;
+}
+.admin-shell.admin-home-redesign .client-editor-form input,
+.admin-shell.admin-home-redesign .client-editor-form select {
+  font-size:14px!important;
+  min-height:44px;
+}
+
+/* El botón Registrar cliente debe explicar qué dato impide continuar. */
+.admin-shell.admin-home-redesign .client-editor-validation-note {
+  margin:12px 0;
+  padding:13px 16px;
+  background:#f6f8f3;
+  border:1px solid #d8dbe0;
+  border-left:4px solid #b3b6ba;
+  border-radius:10px;
+  color:#353536;
+  line-height:1.45;
+  font-size:14px;
+}
+.admin-shell.admin-home-redesign .client-editor-validation-note strong {
+  display:block;
+  margin-bottom:5px;
+  font-size:14px;
+  font-weight:700;
+}
+.admin-shell.admin-home-redesign .client-editor-validation-note ul {
+  margin:7px 0 0;
+  padding-left:20px;
+}
+.admin-shell.admin-home-redesign .client-editor-validation-note li + li {
+  margin-top:5px;
+}
+.admin-shell.admin-home-redesign .client-editor-footer button.save:disabled {
+  opacity:.65;
+  cursor:not-allowed;
+}
+
+/* Identidad real del gimnasio y campana accesible, sin iconos de relleno. */
+.admin-shell.admin-home-redesign .mg-current-sidebar .mg-brand {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  min-height:72px;
+}
+.admin-shell.admin-home-redesign .mg-current-sidebar .mg-brand-logo {
+  display:block;
+  width:44px;
+  height:44px;
+  max-width:44px;
+  min-width:44px;
+  object-fit:contain;
+  border-radius:9px;
+  background:#fff;
+  padding:3px;
+  box-sizing:border-box;
+  flex-shrink:0;
+}
+.admin-shell.admin-home-redesign .mg-mantis-top-actions .mg-mantis-bell {
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  line-height:1;
+}
+.admin-shell.admin-home-redesign .mg-mantis-top-actions .mg-notification-icon {
+  display:block;
+  height:21px;
+  width:21px;
+  stroke:currentColor;
+  flex-shrink:0;
+}
+.admin-shell.admin-home-redesign .mg-mantis-top-actions .mg-mantis-bell:focus-visible,
+.admin-shell.admin-home-redesign .mg-mantis-top-actions .mg-mantis-bell:hover {
+  outline-color:#aeb1b5;
+  color:#393a3b;
+}
+
+/* Otras funciones: enlaces compactos, sin un segundo combo desplegable. */
+.admin-shell.admin-home-redesign .mg-tec-order .mg-secondary-links {
+  margin-top:10px;
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+  max-height:236px;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  padding:2px 4px 4px 0;
+  scrollbar-width:thin;
+}
+.admin-shell.admin-home-redesign .mg-tec-order .mg-secondary-link {
+  display:flex;
+  width:100%;
+  min-height:36px;
+  box-sizing:border-box;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:8px 10px;
+  border:0;
+  border-radius:7px;
+  text-align:left;
+  font-size:13px;
+  line-height:1.35;
+  font-weight:500;
+  background:transparent;
+  color:#d8dbe0;
+  cursor:pointer;
+  transition:background-color .15s ease;
+}
+.admin-shell.admin-home-redesign .mg-tec-order .mg-secondary-link .mg-secondary-chevron {
+  color:#b1b3b7;
+  font-size:17px;
+}
+.admin-shell.admin-home-redesign .mg-tec-order .mg-secondary-link:hover,
+.admin-shell.admin-home-redesign .mg-tec-order .mg-secondary-link:focus-visible {
+  background:#3a3b3c;
+  color:#fff;
+}
+.admin-shell.admin-home-redesign .mg-tec-order .mg-secondary-link.active {
+  background:#3d3d3f;
+  color:#d7dadf;
+  font-weight:650;
+}
+.admin-shell.admin-home-redesign .mg-tec-order .mg-secondary-link:focus-visible {
+  outline:2px solid #b8babe;
+  outline-offset:1px;
+}
+@media(prefers-reduced-motion:reduce) {
+  .admin-shell.admin-home-redesign .mg-tec-order .mg-secondary-link { transition:none; }
+}
+
+
+/* Mallqui Gym | Corrección de pantallas operativas (Planes, Membresías y Ficha 360)
+   Normaliza controles sin agregar botones ni cambiar la identidad verde/negro/blanco. */
+.admin-shell.admin-home-redesign .mg-ux-section{
+  grid-template-columns:minmax(310px,.83fr) minmax(0,1.4fr)!important;
+  gap:18px!important;
+  align-items:start!important;
+}
+.admin-shell.admin-home-redesign .mg-ux-section>*{
+  min-width:0!important;
+  box-sizing:border-box!important;
+}
+.admin-shell.admin-home-redesign .mg-ux-section .admin-form-card,
+.admin-shell.admin-home-redesign .mg-ux-section .admin-list-card{
+  padding:20px 21px!important;
+  border-radius:13px!important;
+  border:1px solid #dde0e5!important;
+  box-shadow:0 5px 20px rgba(32,32,33,.035)!important;
+  background:#fff!important;
+}
+.admin-shell.admin-home-redesign .mg-ux-section .management-heading h2{
+  font-size:17px!important;
+  line-height:1.35!important;
+  font-weight:750!important;
+}
+.admin-shell.admin-home-redesign .mg-ux-section .management-heading p{
+  font-size:12.5px!important;
+  line-height:1.5!important;
+}
+.admin-shell.admin-home-redesign .mg-ux-section form>label,
+.admin-shell.admin-home-redesign .mg-ux-section .form-row>label{
+  font-size:12.5px!important;
+  line-height:1.4!important;
+  color:#2e2f30!important;
+  font-weight:650!important;
+}
+.admin-shell.admin-home-redesign .mg-ux-section form input:not([type="checkbox"]),
+.admin-shell.admin-home-redesign .mg-ux-section form select,
+.admin-shell.admin-home-redesign .mg-ux-section form textarea{
+  width:100%!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+  min-height:42px!important;
+  padding:10px 12px!important;
+  border:1px solid #d5d8dd!important;
+  border-radius:9px!important;
+  background:#fff!important;
+  color:#2c2c2d!important;
+  font-size:13.5px!important;
+  font-weight:500!important;
+  line-height:1.35!important;
+}
+.admin-shell.admin-home-redesign .mg-ux-section form textarea{
+  min-height:86px!important;
+  resize:vertical!important;
+}
+.admin-shell.admin-home-redesign .mg-plan-page .mg-plan-reservas{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:10px!important;
+  width:100%!important;
+  margin:10px 0!important;
+  padding:9px 0!important;
+  font-size:13px!important;
+  line-height:1.35!important;
+  white-space:normal!important;
+}
+.admin-shell.admin-home-redesign .mg-plan-page .mg-plan-reservas input[type="checkbox"]{
+  display:inline-block!important;
+  appearance:auto!important;
+  -webkit-appearance:checkbox!important;
+  width:18px!important;
+  height:18px!important;
+  min-width:18px!important;
+  max-width:18px!important;
+  min-height:18px!important;
+  max-height:18px!important;
+  flex:0 0 18px!important;
+  padding:0!important;
+  margin:0!important;
+  border-radius:3px!important;
+  box-shadow:none!important;
+  transform:none!important;
+  accent-color:#abaeb1!important;
+  cursor:pointer!important;
+}
+.admin-shell.admin-home-redesign .mg-ux-section .admin-primary,
+.admin-shell.admin-home-redesign .mg-ux-section .admin-secondary,
+.admin-shell.admin-home-redesign .mg-ux-section .table-action,
+.admin-shell.admin-home-redesign .mg-ux-section .table-danger{
+  width:auto!important;
+  min-width:112px!important;
+  min-height:40px!important;
+  padding:9px 14px!important;
+  border-radius:9px!important;
+  font-size:12.5px!important;
+  font-weight:700!important;
+  line-height:1.4!important;
+  text-align:center!important;
+  white-space:normal!important;
+  vertical-align:middle!important;
+  box-shadow:none!important;
+}
+.admin-shell.admin-home-redesign .mg-ux-section .admin-primary{
+  color:#272828!important;
+  background:#c2c5c9!important;
+  border:1px solid #b7babe!important;
+}
+.admin-shell.admin-home-redesign .mg-ux-section .admin-secondary{
+  color:#48494b!important;
+  background:#fff!important;
+  border:1px solid #d4d8dc!important;
+}
+.admin-shell.admin-home-redesign .mg-ux-section .admin-primary:disabled{
+  opacity:.55!important;
+  cursor:not-allowed!important;
+}
+.admin-shell.admin-home-redesign .mg-ux-section .mg-plan-actions{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  gap:10px!important;
+}
+.admin-shell.admin-home-redesign .mg-ux-section .mg-plan-actions button{
+  flex:1 1 165px!important;
+}
+.admin-shell.admin-home-redesign .mg-ux-section .table-wrap{
+  overflow-x:auto!important;
+  width:100%!important;
+  max-width:100%!important;
+  border:1px solid #dde0e5!important;
+  border-radius:9px!important;
+}
+.admin-shell.admin-home-redesign .mg-ux-section .management-table{
+  width:100%!important;
+  min-width:0!important;
+  border-collapse:collapse!important;
+  table-layout:auto!important;
+}
+.admin-shell.admin-home-redesign .mg-ux-section .management-table th{
+  font-size:11.5px!important;
+  padding:12px 10px!important;
+  white-space:normal!important;
+  color:#67696b!important;
+}
+.admin-shell.admin-home-redesign .mg-ux-section .management-table td{
+  font-size:12.5px!important;
+  padding:13px 10px!important;
+  line-height:1.5!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+}
+.admin-shell.admin-home-redesign .mg-ux-section .management-table td .table-action,
+.admin-shell.admin-home-redesign .mg-ux-section .management-table td .table-danger{
+  min-width:0!important;
+  min-height:34px!important;
+  padding:6px 10px!important;
+  font-size:12px!important;
+  margin:2px 3px 2px 0!important;
+}
+.admin-shell.admin-home-redesign .client360-panel{
+  background:#f7f9f6!important;
+  max-width:100vw!important;
+}
+.admin-shell.admin-home-redesign .client360-error,
+.admin-shell.admin-home-redesign .client360-warning{
+  display:block!important;
+  padding:15px 17px!important;
+  border-radius:11px!important;
+  font-size:13px!important;
+  line-height:1.5!important;
+  margin:12px 0!important;
+  overflow-wrap:anywhere!important;
+}
+.admin-shell.admin-home-redesign .client360-error{
+  background:#fff4f2!important;
+  border:1px solid #efb7ab!important;
+  color:#8d3529!important;
+}
+.admin-shell.admin-home-redesign .client360-warning{
+  background:#ecf0f5!important;
+  border:1px solid #d0d3d8!important;
+  color:#454648!important;
+}
+.admin-shell.admin-home-redesign .client360-error strong,
+.admin-shell.admin-home-redesign .client360-warning strong{
+  display:block!important;
+  font-size:14px!important;
+  margin-bottom:5px!important;
+}
+.admin-shell.admin-home-redesign .client360-error p,
+.admin-shell.admin-home-redesign .client360-warning p{
+  font-size:12.5px!important;
+  line-height:1.5!important;
+  margin:5px 0!important;
+}
+.admin-shell.admin-home-redesign .client360-warning ul{
+  margin:7px 0 0!important;
+  padding-left:19px!important;
+  font-size:12px!important;
+}
+.admin-shell.admin-home-redesign .client360-error button{
+  padding:9px 13px!important;
+  min-height:36px!important;
+  border-radius:8px!important;
+  font-size:12px!important;
+  font-weight:650!important;
+  background:#fff!important;
+  color:#8d3529!important;
+  border:1px solid #e7b2a7!important;
+}
+@media(max-width:1050px){
+  .admin-shell.admin-home-redesign .mg-ux-section{
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+}
+@media(max-width:620px){
+  .admin-shell.admin-home-redesign .mg-ux-section .admin-form-card,
+  .admin-shell.admin-home-redesign .mg-ux-section .admin-list-card{padding:15px!important}
+  .admin-shell.admin-home-redesign .mg-ux-section .management-table{min-width:560px!important}
+  .admin-shell.admin-home-redesign .mg-ux-section .admin-primary,
+  .admin-shell.admin-home-redesign .mg-ux-section .admin-secondary{min-width:0!important;width:100%!important}
+}
+
+
+/* Mallqui Gym · navegación corregida 22/11
+   El menú avanzado debe ocupar el espacio real del panel:
+   nunca dividir cada nombre en palabras sueltas ni comprimir la flecha. */
+.admin-shell.admin-home-redesign:not(.mg-mantis-collapsed) .mg-current-sidebar .mg-nav-advanced-content.mg-nav-picker{
+  box-sizing:border-box!important;
+  width:calc(100% - 10px)!important;
+  max-width:none!important;
+  min-width:0!important;
+  margin:7px 5px 12px!important;
+  padding:10px 8px!important;
+  background:#252526!important;
+  border:1px solid #515254!important;
+  border-radius:11px!important;
+  box-shadow:none!important;
+}
+.admin-shell.admin-home-redesign:not(.mg-mantis-collapsed) .mg-current-sidebar .mg-nav-picker>label{
+  display:block!important;
+  margin:0 3px 7px!important;
+  color:#ced1d5!important;
+  font-size:12px!important;
+  letter-spacing:.01em!important;
+  font-weight:700!important;
+}
+.admin-shell.admin-home-redesign:not(.mg-mantis-collapsed) .mg-current-sidebar .mg-nav-picker #mg-area-selector{
+  box-sizing:border-box!important;
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  height:43px!important;
+  min-height:43px!important;
+  margin:0!important;
+  padding:8px 28px 8px 10px!important;
+  font-size:13px!important;
+  font-weight:650!important;
+  color:#323234!important;
+  background:#fff!important;
+  border:1px solid #cfd2d7!important;
+  border-radius:8px!important;
+  text-align:left!important;
+  letter-spacing:normal!important;
+}
+.admin-shell.admin-home-redesign:not(.mg-mantis-collapsed) .mg-current-sidebar .mg-nav-picker .mg-secondary-links{
+  display:flex!important;
+  flex-direction:column!important;
+  gap:3px!important;
+  width:100%!important;
+  min-width:0!important;
+  max-height:260px!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  box-sizing:border-box!important;
+  margin:9px 0 0!important;
+  padding:0 2px!important;
+}
+.admin-shell.admin-home-redesign:not(.mg-mantis-collapsed) .mg-current-sidebar .mg-nav-picker .mg-secondary-link{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) 14px!important;
+  align-items:center!important;
+  column-gap:8px!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  min-height:39px!important;
+  height:auto!important;
+  margin:0!important;
+  padding:9px 8px!important;
+  border:0!important;
+  border-radius:8px!important;
+  background:transparent!important;
+  color:#e3e6eb!important;
+  font-size:13px!important;
+  font-weight:550!important;
+  line-height:1.3!important;
+  text-align:left!important;
+  overflow:visible!important;
+  word-break:normal!important;
+  white-space:normal!important;
+}
+.admin-shell.admin-home-redesign:not(.mg-mantis-collapsed) .mg-current-sidebar .mg-nav-picker .mg-secondary-link > span:first-child{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  flex:none!important;
+  margin:0!important;
+  padding:0!important;
+  color:inherit!important;
+  font-size:13px!important;
+  line-height:1.3!important;
+  font-weight:inherit!important;
+  text-align:left!important;
+  word-break:normal!important;
+  overflow-wrap:normal!important;
+  white-space:normal!important;
+  text-overflow:clip!important;
+}
+.admin-shell.admin-home-redesign:not(.mg-mantis-collapsed) .mg-current-sidebar .mg-nav-picker .mg-secondary-link > .mg-secondary-chevron{
+  display:block!important;
+  width:14px!important;
+  min-width:14px!important;
+  max-width:14px!important;
+  margin:0!important;
+  padding:0!important;
+  font-size:18px!important;
+  line-height:1!important;
+  color:#c4c7cb!important;
+  text-align:center!important;
+  justify-self:end!important;
+  white-space:nowrap!important;
+}
+.admin-shell.admin-home-redesign:not(.mg-mantis-collapsed) .mg-current-sidebar .mg-nav-picker .mg-secondary-link:hover,
+.admin-shell.admin-home-redesign:not(.mg-mantis-collapsed) .mg-current-sidebar .mg-nav-picker .mg-secondary-link:focus-visible{
+  background:#3e3f40!important;
+  color:#fff!important;
+}
+.admin-shell.admin-home-redesign:not(.mg-mantis-collapsed) .mg-current-sidebar .mg-nav-picker .mg-secondary-link.active{
+  background:#434445!important;
+  color:#e0e4e9!important;
+}
+
+
+/* Mallqui Gym | navegación simplificada: eliminar indicadores rojos heredados.
+   Los módulos y sus acciones siguen funcionando; solo cambia la presentación. */
+.admin-shell.admin-home-redesign .mg-current-sidebar .mg-tec-order > button.active::before,
+.admin-shell.admin-home-redesign .mg-current-sidebar .mg-tec-order > button.active::after,
+.admin-shell.admin-home-redesign .mg-current-sidebar .mg-tec-order .mg-secondary-link.active::before,
+.admin-shell.admin-home-redesign .mg-current-sidebar .mg-tec-order .mg-secondary-link.active::after {
+  content:none!important;
+  display:none!important;
+  width:0!important;
+  border:0!important;
+  background:none!important;
+  box-shadow:none!important;
+}
+
+/* Una línea por operación: los detalles siguen accesibles en el título
+   del botón y en la pantalla, no se repiten debajo de cada enlace. */
+.admin-shell.admin-home-redesign .mg-current-sidebar .mg-tec-order > .mg-nav-primary,
+.admin-shell.admin-home-redesign .mg-current-sidebar .mg-tec-order > .mg-direct-home,
+.admin-shell.admin-home-redesign .mg-current-sidebar .mg-tec-order > .mg-nav-advanced-toggle {
+  box-sizing:border-box!important;
+  width:calc(100% - 12px)!important;
+  margin:2px 6px!important;
+  min-height:44px!important;
+  padding:10px 12px!important;
+  gap:11px!important;
+  display:flex!important;
+  align-items:center!important;
+  text-align:left!important;
+  border:1px solid transparent!important;
+  border-radius:9px!important;
+  background:transparent!important;
+  color:#dee1e6!important;
+  font-size:13.5px!important;
+  font-weight:620!important;
+  line-height:1.35!important;
+  box-shadow:none!important;
+  transform:none!important;
+}
+.admin-shell.admin-home-redesign .mg-current-sidebar .mg-tec-order > .mg-nav-primary .mg-nav-action-copy {
+  flex:1 1 auto!important;
+  min-width:0!important;
+  display:block!important;
+  line-height:1.35!important;
+}
+.admin-shell.admin-home-redesign .mg-current-sidebar .mg-tec-order > .mg-nav-primary .mg-nav-action-copy strong {
+  display:block!important;
+  color:inherit!important;
+  font-size:13.5px!important;
+  font-weight:650!important;
+  line-height:1.35!important;
+  white-space:normal!important;
+  overflow-wrap:normal!important;
+  word-break:normal!important;
+}
+.admin-shell.admin-home-redesign .mg-current-sidebar .mg-tec-order > .mg-nav-primary .mg-nav-action-copy small {
+  display:none!important;
+}
+.admin-shell.admin-home-redesign .mg-current-sidebar .mg-tec-order > button .admin-main-nav-icon {
+  flex:0 0 24px!important;
+  width:24px!important;
+  min-width:24px!important;
+  height:25px!important;
+  font-size:19px!important;
+  color:#c0c2c7!important;
+  background:transparent!important;
+}
+.admin-shell.admin-home-redesign .mg-current-sidebar .mg-tec-order > button:hover,
+.admin-shell.admin-home-redesign .mg-current-sidebar .mg-tec-order > button:focus-visible {
+  color:#fff!important;
+  background:#353537!important;
+  border-color:transparent!important;
+  transform:none!important;
+}
+.admin-shell.admin-home-redesign .mg-current-sidebar .mg-tec-order > button.active,
+.admin-shell.admin-home-redesign .mg-current-sidebar .mg-tec-order > button[aria-current="page"] {
+  color:#e1e4e9!important;
+  background:#414243!important;
+  border-color:#6b6d6f!important;
+  box-shadow:none!important;
+}
+.admin-shell.admin-home-redesign .mg-current-sidebar .mg-tec-order > button.active .admin-main-nav-icon,
+.admin-shell.admin-home-redesign .mg-current-sidebar .mg-tec-order > button[aria-current="page"] .admin-main-nav-icon {
+  color:#e1e4e9!important;
+  background:transparent!important;
+}
+.admin-shell.admin-home-redesign .mg-current-sidebar .mg-tec-order .mg-nav-advanced-toggle > i {
+  margin-left:auto!important;
+  color:#c7cace!important;
+  font-size:15px!important;
+}
+.admin-shell.admin-home-redesign .mg-current-sidebar .mg-tec-order > button:focus-visible,
+.admin-shell.admin-home-redesign .mg-current-sidebar .mg-nav-picker .mg-secondary-link:focus-visible {
+  outline:2px solid #d5d8dd!important;
+  outline-offset:2px!important;
+}
+
+/* Se marca solo el botón real seleccionado. El selector de módulos no
+   parece activo cuando está cerrado y la cabecera indica dónde estás. */
+.admin-shell.admin-home-redesign .mg-current-sidebar .mg-tec-order > .mg-nav-advanced-toggle[aria-expanded="false"]:not(.active) {
+  color:#dee1e6!important;
+  border-color:rgba(255,255,255,.12)!important;
+}
+
+/* El botón Volver permanece visible también en escritorio;
+   ocultarlo hacía perder un acceso que el usuario necesita. */
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-module-shell-actions > .mg-back-home {
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
+@media(max-width:700px) {
+  .admin-shell.admin-home-redesign .mg-current-sidebar .mg-tec-order > .mg-nav-primary,
+  .admin-shell.admin-home-redesign .mg-current-sidebar .mg-tec-order > .mg-direct-home,
+  .admin-shell.admin-home-redesign .mg-current-sidebar .mg-tec-order > .mg-nav-advanced-toggle {
+    min-height:46px!important;
+    padding:11px 12px!important;
+  }
+}
+
+
+/* 2026-11-23: UI/UX accesible y consistente en los módulos administrativos.
+   No alterar barra lateral, navegación superior ni botones de otras vistas. */
+.admin-shell.admin-home-redesign .mg-current-workspace .admin-primary,
+.admin-shell.admin-home-redesign .mg-current-workspace .admin-secondary,
+.admin-shell.admin-home-redesign .mg-current-workspace .table-danger{
+  min-height:44px!important;
+  padding:9px 16px!important;
+  border-radius:10px!important;
+  font-size:14px!important;
+  line-height:1.35!important;
+  font-weight:720!important;
+  white-space:normal!important;
+  cursor:pointer;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .admin-primary:not(:disabled){
+  background:#c9ccd0!important;color:#323334!important;
+  border:1px solid #b3b5b9!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .admin-primary:not(:disabled):hover{
+  background:#d8dbe0!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .admin-secondary:not(:disabled){
+  background:#fff!important;color:#464748!important;
+  border:1px solid #d2d5da!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .admin-secondary:not(:disabled):hover{
+  background:#edf0f6!important;border-color:#b8babe!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace button:disabled{
+  opacity:.55!important;cursor:not-allowed!important;transform:none!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace button:focus-visible{
+  outline:2px solid #97999c!important;outline-offset:3px!important;
+}
+
+/* VENTAS: agregar, revisar, cobrar. Sin controles diminutos. */
+.admin-shell.admin-home-redesign .mg-current-workspace .sales-pos-layout{
+  grid-template-columns:minmax(340px,.87fr) minmax(0,1.13fr)!important;
+  gap:18px!important;align-items:stretch!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .sales-entry-card,
+.admin-shell.admin-home-redesign .mg-current-workspace .sales-cart-card,
+.admin-shell.admin-home-redesign .mg-current-workspace .sales-checkout-card{
+  min-width:0!important;padding:22px!important;
+  border:1px solid #d8dce0!important;border-radius:14px!important;
+  background:#fff!important;box-shadow:0 3px 14px rgba(41,41,42,.04)!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .sales-checkout-card{
+  grid-column:1/-1!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .sales-pos-layout .management-heading{
+  display:flex!important;align-items:center!important;gap:14px!important;
+  margin:0 0 18px!important;padding:0 0 16px!important;
+  border-bottom:1px solid #dde1e5!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .sales-pos-layout .management-heading h2{
+  display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:9px!important;
+  margin:0!important;font-size:20px!important;line-height:1.3!important;
+  color:#353637!important;font-weight:800!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .sales-pos-layout .management-heading p{
+  margin:6px 0 0!important;font-size:14px!important;line-height:1.5!important;
+  color:#67696b!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .sales-step-label{
+  display:inline-flex;align-items:center;min-height:27px;
+  padding:3px 10px;border-radius:7px;
+  font-size:12px!important;line-height:1.35!important;
+  font-weight:800!important;white-space:nowrap;
+  background:#e7eaf0;color:#5f6062;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .management-heading>.sales-step-icon{
+  width:40px!important;height:40px!important;min-width:40px!important;
+  font-size:18px!important;color:#626365!important;
+  background:#e8ebf0!important;border-radius:10px!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .sales-pos-form label{
+  display:flex!important;flex-direction:column!important;
+  gap:8px!important;min-width:0!important;margin:0 0 12px!important;
+  color:#404143!important;font-size:14px!important;font-weight:740!important;
+  line-height:1.4!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .sales-pos-form input,
+.admin-shell.admin-home-redesign .mg-current-workspace .sales-pos-form select{
+  display:block!important;box-sizing:border-box!important;width:100%!important;
+  min-height:48px!important;padding:10px 14px!important;
+  border:1px solid #d3d6db!important;border-radius:10px!important;
+  font-size:15px!important;line-height:1.35!important;
+  color:#303132!important;background:#fff!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .sales-pos-form input:focus-visible,
+.admin-shell.admin-home-redesign .mg-current-workspace .sales-pos-form select:focus-visible{
+  outline:2px solid #96989b!important;outline-offset:1px!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .sales-product-row{
+  display:grid!important;grid-template-columns:minmax(0,1fr) 126px!important;gap:13px!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .sales-field-hint,
+.admin-shell.admin-home-redesign .mg-current-workspace .sales-checkout-note{
+  margin:2px 0 14px!important;font-size:13px!important;
+  line-height:1.5!important;color:#66686a!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .sales-inline-link{
+  border:0!important;background:none!important;padding:0 2px!important;
+  color:#525355!important;font-size:inherit!important;
+  font-weight:780!important;text-decoration:underline!important;
+  text-underline-offset:3px;cursor:pointer!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .sales-add-button{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;min-height:49px!important;margin:4px 0 0!important;
+  background:#e6eaef!important;color:#434445!important;
+  border:1px solid #c2c5c9!important;font-size:15px!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .sales-add-button:not(:disabled):hover{
+  background:#dfe2e7!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .sales-entry-help{
+  display:flex!important;align-items:center!important;gap:12px!important;
+  margin-top:16px!important;padding:13px 15px!important;
+  border:1px solid #dde0e5!important;border-radius:11px!important;
+  background:#fafcf7!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .sales-entry-help>span{
+  width:34px!important;height:34px!important;flex:0 0 34px!important;
+  display:grid!important;place-items:center!important;
+  background:#e3e6eb!important;color:#5c5d5f!important;
+  border-radius:50%!important;font-size:16px!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .sales-entry-help b{
+  display:block!important;font-size:14px!important;line-height:1.4!important;
+  color:#414143!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .sales-entry-help small{
+  display:block!important;font-size:12px!important;line-height:1.45!important;
+  color:#6a6c6e!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .sales-cart-empty{
+  min-height:175px!important;padding:20px!important;
+  border:1px dashed #d2d5d9!important;border-radius:12px!important;
+  background:#fafcf9!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .sales-cart-empty>span{
+  font-size:35px!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .sales-cart-empty b{
+  font-size:18px!important;color:#38393a!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .sales-cart-empty p{
+  font-size:14px!important;line-height:1.5!important;color:#696a6c!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .sales-cart-table{
+  overflow:auto!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .sales-cart-table .management-table{
+  min-width:610px!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .sales-cart-table .management-table th{
+  font-size:12px!important;padding:12px!important;line-height:1.4!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .sales-cart-table .management-table td{
+  font-size:14px!important;padding:12px!important;line-height:1.4!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .sales-checkout-content{
+  display:grid!important;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;
+  gap:18px!important;align-items:start!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .sales-totals{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:10px!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .sales-totals>article{
+  display:flex!important;flex-direction:column!important;justify-content:center!important;
+  min-height:112px!important;padding:13px!important;
+  border:1px solid #d9dce1!important;border-radius:11px!important;background:#fff!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .sales-totals>article p{
+  font-size:12px!important;line-height:1.4!important;color:#636467!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .sales-totals>article h2{
+  font-size:clamp(17px,1.5vw,24px)!important;line-height:1.3!important;
+  color:#39393b!important;overflow-wrap:anywhere;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .sales-totals>article.sales-total-main{
+  border-color:#cbced2!important;background:#eceff5!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .sales-totals>article.sales-total-main h2{
+  color:#4d4e4f!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .sales-payment-fields{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:12px!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .sales-checkout-actions{
+  display:flex!important;align-items:center!important;justify-content:flex-end!important;
+  grid-column:1/-1!important;gap:16px!important;padding-top:8px!important;
+  border-top:1px solid #dfe2e7!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .sales-checkout-actions .sales-checkout-note{
+  flex:1;margin:0!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .sales-charge-button{
+  flex:0 1 340px!important;width:100%!important;min-height:52px!important;
+  margin:0!important;font-size:15px!important;font-weight:800!important;
+  border-radius:11px!important;white-space:normal!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .sales-charge-button:disabled{
+  background:#e2e5ea!important;color:#6d6e71!important;border:1px solid #d7dadf!important;
+}
+@media(max-width:1220px){
+  .admin-shell.admin-home-redesign .mg-current-workspace .sales-pos-layout{
+    grid-template-columns:1fr!important;
+  }
+  .admin-shell.admin-home-redesign .mg-current-workspace .sales-checkout-content{
+    grid-template-columns:1fr!important;
+  }
+}
+@media(max-width:720px){
+  .admin-shell.admin-home-redesign .mg-current-workspace .sales-entry-card,
+  .admin-shell.admin-home-redesign .mg-current-workspace .sales-cart-card,
+  .admin-shell.admin-home-redesign .mg-current-workspace .sales-checkout-card{
+    padding:16px!important;
+  }
+  .admin-shell.admin-home-redesign .mg-current-workspace .sales-product-row,
+  .admin-shell.admin-home-redesign .mg-current-workspace .sales-payment-fields{
+    grid-template-columns:1fr!important;
+  }
+  .admin-shell.admin-home-redesign .mg-current-workspace .sales-checkout-actions{
+    flex-direction:column!important;align-items:stretch!important;
+  }
+  .admin-shell.admin-home-redesign .mg-current-workspace .sales-charge-button{
+    flex:none!important;width:100%!important;
+  }
+  .admin-shell.admin-home-redesign .mg-current-workspace .sales-totals{
+    grid-template-columns:1fr!important;
+  }
+  .admin-shell.admin-home-redesign .mg-current-workspace .sales-totals>article{
+    min-height:76px!important;
+  }
+}
+
+
+/* Navegación simple: una sola área abierta, opciones con tamaño táctil legible. */
+.admin-shell.admin-home-redesign .mg-simple-groups {
+  display:flex!important;
+  flex-direction:column!important;
+  gap:6px!important;
+  padding:0 2px 12px!important;
+  min-width:0!important;
+}
+.admin-shell.admin-home-redesign .mg-simple-group {
+  min-width:0!important;
+  border:1px solid transparent!important;
+  border-radius:12px!important;
+  background:transparent!important;
+  overflow:visible!important;
+}
+.admin-shell.admin-home-redesign .mg-simple-group-open {
+  background:rgba(190,193,197,.075)!important;
+  border-color:rgba(210,213,218,.22)!important;
+}
+.admin-shell.admin-home-redesign .mg-simple-group-toggle {
+  display:flex!important;align-items:center!important;
+  width:100%!important;min-height:48px!important;
+  gap:10px!important;padding:11px 12px!important;
+  border:0!important;border-radius:10px!important;
+  background:transparent!important;color:#e7ebf0!important;
+  font-size:14px!important;font-weight:700!important;line-height:1.4!important;
+  text-align:left!important;white-space:normal!important;cursor:pointer!important;
+}
+.admin-shell.admin-home-redesign .mg-simple-group-toggle:hover,
+.admin-shell.admin-home-redesign .mg-simple-group-open>.mg-simple-group-toggle {
+  background:rgba(204,207,211,.13)!important;color:#fff!important;
+}
+.admin-shell.admin-home-redesign .mg-simple-group-icon {
+  display:inline-flex!important;align-items:center!important;
+  justify-content:center!important;flex:0 0 23px!important;
+  font-size:18px!important;
+}
+.admin-shell.admin-home-redesign .mg-simple-group-chevron {
+  margin-left:auto!important;flex:0 0 auto!important;font-size:16px!important;
+}
+.admin-shell.admin-home-redesign .mg-simple-group-links {
+  display:flex!important;flex-direction:column!important;
+  gap:3px!important;padding:3px 8px 10px 13px!important;
+}
+.admin-shell.admin-home-redesign .mg-simple-group-links .mg-secondary-link {
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  width:100%!important;min-height:42px!important;
+  padding:10px 12px!important;margin:0!important;
+  border:0!important;border-radius:8px!important;
+  background:transparent!important;color:#dfe3e8!important;
+  font-size:13px!important;font-weight:600!important;line-height:1.35!important;
+  text-align:left!important;white-space:normal!important;
+  overflow-wrap:break-word!important;cursor:pointer!important;
+}
+.admin-shell.admin-home-redesign .mg-simple-group-links .mg-secondary-link:hover {
+  background:rgba(203,206,211,.14)!important;color:#fff!important;
+}
+.admin-shell.admin-home-redesign .mg-simple-group-links .mg-secondary-link.active,
+.admin-shell.admin-home-redesign .mg-simple-group-links .mg-secondary-link[aria-current="page"] {
+  background:#414244!important;color:#e5e8ed!important;font-weight:800!important;
+  box-shadow:inset 3px 0 #c9ccd1!important;
+}
+.admin-shell.admin-home-redesign .mg-simple-group-toggle:focus-visible,
+.admin-shell.admin-home-redesign .mg-simple-group-links .mg-secondary-link:focus-visible {
+  outline:2px solid #cdd0d5!important;outline-offset:2px!important;
+}
+
+/* Ajuste de colocación: menú único, columnas y controles alineados. */
+.admin-shell.admin-home-redesign:not(.mg-mantis-collapsed) .mg-current-sidebar .mg-tec-order {
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  min-width:0!important;
+  padding-left:12px!important;
+  padding-right:12px!important;
+  box-sizing:border-box!important;
+}
+.admin-shell.admin-home-redesign:not(.mg-mantis-collapsed) .mg-current-sidebar .mg-tec-order > .mg-direct-home {
+  width:100%!important;
+  margin:2px 0!important;
+  flex:0 0 auto!important;
+}
+.admin-shell.admin-home-redesign:not(.mg-mantis-collapsed) .mg-current-sidebar .mg-tec-order > .mg-nav-caption {
+  margin-left:8px!important;
+  margin-right:8px!important;
+  width:auto!important;
+}
+.admin-shell.admin-home-redesign:not(.mg-mantis-collapsed) .mg-current-sidebar .mg-simple-groups {
+  display:flex!important;
+  flex-direction:column!important;
+  flex:0 0 auto!important;
+  width:100%!important;
+  min-width:0!important;
+  padding:0!important;
+  margin:0!important;
+  gap:4px!important;
+  box-sizing:border-box!important;
+}
+.admin-shell.admin-home-redesign:not(.mg-mantis-collapsed) .mg-current-sidebar .mg-simple-group {
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  box-sizing:border-box!important;
+}
+.admin-shell.admin-home-redesign:not(.mg-mantis-collapsed) .mg-current-sidebar .mg-simple-group-toggle {
+  display:grid!important;
+  grid-template-columns:24px minmax(0,1fr) 16px!important;
+  column-gap:10px!important;
+  align-items:center!important;
+  width:100%!important;
+  min-height:48px!important;
+  margin:0!important;
+  padding:11px 10px!important;
+  box-sizing:border-box!important;
+  white-space:normal!important;
+  overflow-wrap:normal!important;
+  text-overflow:clip!important;
+  border-radius:9px!important;
+}
+.admin-shell.admin-home-redesign:not(.mg-mantis-collapsed) .mg-current-sidebar .mg-simple-group-toggle > span:nth-child(2) {
+  display:block!important;
+  min-width:0!important;
+  line-height:1.4!important;
+  text-align:left!important;
+}
+.admin-shell.admin-home-redesign:not(.mg-mantis-collapsed) .mg-current-sidebar .mg-simple-group-chevron {
+  margin:0!important;
+  justify-self:center!important;
+  text-align:center!important;
+}
+.admin-shell.admin-home-redesign:not(.mg-mantis-collapsed) .mg-current-sidebar .mg-simple-group-links {
+  width:100%!important;
+  padding:4px 6px 9px 16px!important;
+  box-sizing:border-box!important;
+  min-width:0!important;
+  max-height:none!important;
+  overflow:visible!important;
+}
+.admin-shell.admin-home-redesign:not(.mg-mantis-collapsed) .mg-current-sidebar .mg-simple-group-links > .mg-secondary-link {
+  width:100%!important;
+  min-width:0!important;
+  min-height:44px!important;
+  margin:0!important;
+  box-sizing:border-box!important;
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) 14px!important;
+  gap:8px!important;
+  align-items:center!important;
+  text-align:left!important;
+  white-space:normal!important;
+}
+.admin-shell.admin-home-redesign:not(.mg-mantis-collapsed) .mg-current-sidebar .mg-simple-group-links > .mg-secondary-link > span:first-child {
+  min-width:0!important;
+  display:block!important;
+  white-space:normal!important;
+  overflow-wrap:break-word!important;
+}
+.admin-shell.admin-home-redesign:not(.mg-mantis-collapsed) .mg-current-sidebar .mg-simple-group-links > .mg-secondary-link > span:last-child {
+  justify-self:end!important;
+  margin:0!important;
+}
+
+/* Menú de tareas principales: máximo seis controles visibles en escritorio. */
+.admin-shell.admin-home-redesign:not(.mg-mantis-collapsed) .mg-current-sidebar .mg-quick-sidebar{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  gap:6px!important;padding:12px 14px!important;min-width:0!important;
+  box-sizing:border-box!important;
+}
+.admin-shell.admin-home-redesign:not(.mg-mantis-collapsed) .mg-current-sidebar .mg-quick-sidebar>.mg-nav-caption{
+  margin:6px 8px 11px!important;padding:0!important;border:0!important;
+  color:#b1b4b8!important;font-size:12px!important;letter-spacing:.07em!important;
+}
+.admin-shell.admin-home-redesign:not(.mg-mantis-collapsed) .mg-current-sidebar .mg-quick-sidebar>.mg-quick-link{
+  display:grid!important;grid-template-columns:28px minmax(0,1fr) auto!important;
+  align-items:center!important;column-gap:12px!important;width:100%!important;
+  min-height:51px!important;margin:0!important;padding:12px!important;
+  box-sizing:border-box!important;border:1px solid transparent!important;
+  border-radius:10px!important;background:transparent!important;
+  color:#e7eaef!important;box-shadow:none!important;
+  font-size:15px!important;font-weight:650!important;line-height:1.35!important;
+  text-align:left!important;white-space:normal!important;cursor:pointer!important;
+}
+.admin-shell.admin-home-redesign:not(.mg-mantis-collapsed) .mg-current-sidebar .mg-quick-sidebar>.mg-quick-link:hover{
+  background:#353536!important;
+}
+.admin-shell.admin-home-redesign:not(.mg-mantis-collapsed) .mg-current-sidebar .mg-quick-sidebar>.mg-quick-link.active{
+  background:#434445!important;border-color:#727376!important;color:#e9ecf1!important;
+}
+.admin-shell.admin-home-redesign:not(.mg-mantis-collapsed) .mg-current-sidebar .mg-quick-sidebar .mg-quick-icon{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:28px!important;height:28px!important;font-size:20px!important;
+  color:inherit!important;
+}
+.admin-shell.admin-home-redesign:not(.mg-mantis-collapsed) .mg-current-sidebar .mg-quick-sidebar .mg-quick-all{
+  margin-top:12px!important;border:1px solid rgba(199,202,207,.30)!important;
+  background:rgba(202,205,209,.08)!important;
+}
+.admin-shell.admin-home-redesign:not(.mg-mantis-collapsed) .mg-current-sidebar .mg-quick-sidebar .mg-quick-tail{
+  justify-self:end!important;
+}
+.admin-shell.admin-home-redesign .mg-catalog-overlay{
+  position:fixed!important;inset:0!important;z-index:9900!important;
+  display:flex!important;justify-content:center!important;align-items:center!important;
+  padding:18px!important;background:rgba(22,22,22,.66)!important;
+  box-sizing:border-box!important;
+}
+.admin-shell.admin-home-redesign .mg-catalog-dialog{
+  width:min(720px,100%)!important;max-height:min(760px,92vh)!important;
+  display:flex!important;flex-direction:column!important;overflow:hidden!important;
+  background:#fff!important;border-radius:16px!important;
+  box-shadow:0 25px 80px rgba(0,0,0,.25)!important;
+  color:#333435!important;padding:22px!important;box-sizing:border-box!important;
+}
+.admin-shell.admin-home-redesign .mg-catalog-head{
+  display:flex!important;align-items:flex-start!important;justify-content:space-between!important;gap:12px!important;
+}
+.admin-shell.admin-home-redesign .mg-catalog-head h2{
+  margin:0!important;font-size:23px!important;line-height:1.3!important;
+}
+.admin-shell.admin-home-redesign .mg-catalog-head p{
+  margin:6px 0 16px!important;font-size:14px!important;color:#6c6d70!important;
+}
+.admin-shell.admin-home-redesign .mg-catalog-close{
+  flex:0 0 42px!important;height:42px!important;border-radius:9px!important;
+  border:1px solid #d7dadf!important;background:#fff!important;color:#373839!important;
+  font-size:26px!important;cursor:pointer!important;
+}
+.admin-shell.admin-home-redesign .mg-catalog-search-label{
+  display:block!important;margin:0 0 7px!important;font-size:13px!important;font-weight:700!important;
+}
+.admin-shell.admin-home-redesign #mg-busqueda-funciones{
+  width:100%!important;min-height:48px!important;padding:11px 14px!important;
+  border:1px solid #bec1c5!important;border-radius:9px!important;
+  background:#fff!important;color:#323334!important;font-size:15px!important;
+}
+.admin-shell.admin-home-redesign .mg-catalog-scroll{
+  overflow-y:auto!important;overscroll-behavior:contain!important;
+  margin-top:13px!important;padding:2px 6px 4px 0!important;
+}
+.admin-shell.admin-home-redesign .mg-catalog-section{
+  margin:0 0 16px!important;
+}
+.admin-shell.admin-home-redesign .mg-catalog-section h3{
+  margin:8px 0!important;color:#5c5d5f!important;font-size:13px!important;font-weight:800!important;
+}
+.admin-shell.admin-home-redesign .mg-catalog-section button{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  width:100%!important;min-height:45px!important;margin:3px 0!important;
+  padding:10px 14px!important;text-align:left!important;
+  border:1px solid #dee1e6!important;border-radius:8px!important;
+  background:#fafcf9!important;color:#393a3b!important;
+  font-size:14px!important;cursor:pointer!important;
+}
+.admin-shell.admin-home-redesign .mg-catalog-section button:hover,
+.admin-shell.admin-home-redesign .mg-catalog-section button.active{
+  background:#e6e9ee!important;border-color:#b8bbbf!important;
+}
+.admin-shell.admin-home-redesign .mg-catalog-empty{
+  padding:18px!important;color:#5d5e60!important;font-size:14px!important;
+}
+@media(max-width:600px){
+  .admin-shell.admin-home-redesign .mg-catalog-dialog{padding:15px!important;}
+  .admin-shell.admin-home-redesign .mg-catalog-head h2{font-size:20px!important;}
+}
+
+/* Áreas reales del gimnasio: una sección expandida y cero menús duplicados. */
+.admin-shell.admin-home-redesign:not(.mg-mantis-collapsed) .mg-current-sidebar .mg-direct-areas{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  padding:14px 12px 18px!important;gap:5px!important;
+  box-sizing:border-box!important;width:100%!important;min-width:0!important;
+}
+.admin-shell.admin-home-redesign:not(.mg-mantis-collapsed) .mg-current-sidebar .mg-direct-areas>.mg-direct-home{
+  display:flex!important;align-items:center!important;width:100%!important;
+  margin:0 0 8px!important;padding:12px!important;
+  min-height:48px!important;flex:0 0 auto!important;box-sizing:border-box!important;
+}
+.admin-shell.admin-home-redesign:not(.mg-mantis-collapsed) .mg-current-sidebar .mg-direct-areas>.mg-nav-caption{
+  margin:6px 8px 7px!important;padding:9px 0 0!important;
+  border-top:1px solid rgba(255,255,255,.10)!important;
+  font-size:11px!important;
+}
+.admin-shell.admin-home-redesign:not(.mg-mantis-collapsed) .mg-current-sidebar .mg-direct-areas>.mg-simple-group{
+  display:block!important;flex:0 0 auto!important;
+  width:100%!important;min-width:0!important;margin:0!important;
+  box-sizing:border-box!important;
+}
+.admin-shell.admin-home-redesign:not(.mg-mantis-collapsed) .mg-current-sidebar .mg-direct-areas>.mg-simple-group>.mg-simple-group-toggle{
+  display:grid!important;grid-template-columns:24px minmax(0,1fr) 16px!important;
+  align-items:center!important;gap:10px!important;width:100%!important;
+  padding:11px 10px!important;min-height:48px!important;box-sizing:border-box!important;
+  margin:0!important;white-space:normal!important;text-overflow:clip!important;
+  font-size:14px!important;text-align:left!important;
+}
+.admin-shell.admin-home-redesign:not(.mg-mantis-collapsed) .mg-current-sidebar .mg-direct-areas .mg-simple-group-links{
+  display:flex!important;flex-direction:column!important;
+  gap:3px!important;width:100%!important;min-width:0!important;
+  max-height:none!important;overflow:visible!important;
+  padding:4px 5px 10px 15px!important;box-sizing:border-box!important;
+}
+.admin-shell.admin-home-redesign:not(.mg-mantis-collapsed) .mg-current-sidebar .mg-direct-areas .mg-simple-group-links>.mg-secondary-link{
+  display:grid!important;grid-template-columns:minmax(0,1fr) 14px!important;
+  align-items:center!important;gap:9px!important;width:100%!important;
+  min-height:43px!important;padding:10px 12px!important;margin:0!important;
+  box-sizing:border-box!important;font-size:13px!important;
+  text-align:left!important;white-space:normal!important;
+}
+
+
+/* Navegación definitiva: seis áreas directas, sin submenús en el lateral. */
+.admin-shell.admin-home-redesign .mg-current-sidebar .mg-focus-sidebar {
+  display:flex!important; flex-direction:column!important; align-items:stretch!important;
+  gap:6px!important; width:100%!important; min-width:0!important;
+  box-sizing:border-box!important; padding:16px 12px!important;
+}
+.admin-shell.admin-home-redesign .mg-current-sidebar .mg-focus-sidebar>.mg-focus-nav-button {
+  display:grid!important; grid-template-columns:27px minmax(0,1fr)!important;
+  align-items:center!important; gap:12px!important;
+  flex:0 0 auto!important; width:100%!important; min-height:53px!important;
+  margin:0!important; padding:12px!important; box-sizing:border-box!important;
+  background:transparent!important; color:#e4e7ec!important;
+  border:1px solid transparent!important; border-radius:10px!important;
+  text-align:left!important; font-size:15px!important; font-weight:680!important;
+  line-height:1.45!important; white-space:normal!important;
+  box-shadow:none!important; cursor:pointer!important;
+}
+.admin-shell.admin-home-redesign .mg-current-sidebar .mg-focus-sidebar>.mg-focus-nav-button::before,
+.admin-shell.admin-home-redesign .mg-current-sidebar .mg-focus-sidebar>.mg-focus-nav-button::after {
+  display:none!important; content:none!important;
+}
+.admin-shell.admin-home-redesign .mg-current-sidebar .mg-focus-sidebar .mg-focus-nav-icon {
+  display:flex!important; justify-content:center!important; align-items:center!important;
+  width:27px!important; min-width:27px!important; height:27px!important;
+  font-size:20px!important; color:inherit!important;
+}
+.admin-shell.admin-home-redesign .mg-current-sidebar .mg-focus-sidebar>.mg-focus-nav-button>span:last-child {
+  display:block!important; min-width:0!important; overflow-wrap:normal!important;
+  white-space:normal!important; text-overflow:clip!important; text-align:left!important;
+}
+.admin-shell.admin-home-redesign .mg-current-sidebar .mg-focus-sidebar>.mg-focus-nav-button:hover {
+  background:#393a3b!important; color:#fff!important;
+}
+.admin-shell.admin-home-redesign .mg-current-sidebar .mg-focus-sidebar>.mg-focus-nav-button.active,
+.admin-shell.admin-home-redesign .mg-current-sidebar .mg-focus-sidebar>.mg-focus-nav-button[aria-current="page"] {
+  background:#414243!important; border-color:#7c7e81!important; color:#e1e4e9!important;
+}
+.admin-shell.admin-home-redesign .mg-current-sidebar .mg-focus-sidebar>.mg-focus-nav-button:focus-visible {
+  outline:2px solid #d2d5da!important; outline-offset:2px!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-focus-taskbar {
+  display:flex!important; flex-direction:column!important; gap:13px!important;
+  min-width:0!important; padding:19px 22px!important; margin:0 0 20px!important;
+  border:1px solid #dbdfe3!important; background:#fff!important;
+  border-radius:13px!important; box-shadow:0 3px 14px rgba(45,46,47,.04)!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-focus-taskbar-intro>span {
+  display:block!important; color:#3f4042!important; font-size:17px!important;
+  font-weight:500!important; line-height:1.4!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-focus-taskbar-intro strong {
+  font-weight:800!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-focus-taskbar-intro p {
+  margin:4px 0 0!important; font-size:13px!important; color:#6f7173!important;
+  line-height:1.5!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-focus-task-tabs {
+  display:flex!important; flex-wrap:wrap!important; gap:9px!important;
+  align-items:center!important; min-width:0!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-focus-task-tabs>button {
+  display:inline-flex!important; align-items:center!important; justify-content:center!important;
+  min-height:43px!important; min-width:108px!important; padding:10px 15px!important;
+  margin:0!important; border:1px solid #d5d8dd!important;
+  border-radius:9px!important; background:#f8fbf5!important;
+  color:#414243!important; font-size:14px!important; font-weight:650!important;
+  cursor:pointer!important; line-height:1.3!important; white-space:normal!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-focus-task-tabs>button:hover {
+  border-color:#b1b4b8!important; background:#e7eaef!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-focus-task-tabs>button.active {
+  border-color:#6c6d70!important; background:#e1e4e9!important;
+  color:#3a3b3d!important; font-weight:800!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-focus-task-tabs>button:focus-visible {
+  outline:2px solid #888a8d!important; outline-offset:2px!important;
+}
+@media (max-width:720px) {
+  .admin-shell.admin-home-redesign .mg-current-workspace .mg-focus-taskbar{
+    padding:15px!important;
+  }
+  .admin-shell.admin-home-redesign .mg-current-workspace .mg-focus-task-tabs{
+    display:grid!important; grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+  .admin-shell.admin-home-redesign .mg-current-workspace .mg-focus-task-tabs>button{
+    width:100%!important; min-width:0!important;
+  }
+}
+
+
+/* Interacciones coherentes: una acción principal por fila y avisos únicamente cuando son posibles. */
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-renewal-row-actions {
+  display:flex!important; flex-wrap:wrap!important; align-items:center!important;
+  gap:8px!important; min-width:0!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-renewal-row-actions button {
+  width:auto!important; min-height:42px!important; margin:0!important;
+  padding:9px 12px!important; border-radius:9px!important;
+  font-size:13px!important; line-height:1.35!important;
+  font-weight:700!important; white-space:normal!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-renewal-row-actions .mg-renewal-contact-hint {
+  display:block!important; font-size:12px!important; line-height:1.45!important;
+  max-width:220px!important; color:#75562b!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-business-actions button:disabled {
+  opacity:.52!important; cursor:not-allowed!important;
+}
+/* La barra de tareas se mantiene visible al navegar dentro del área en escritorio. */
+@media(min-width:1025px) {
+  .admin-shell.admin-home-redesign .mg-current-topbar .mg-mantis-nav-toggle {
+    display:none!important;
+  }
+  .admin-shell.admin-home-redesign .mg-current-workspace .mg-focus-taskbar {
+    position:sticky!important; top:0!important; z-index:7!important;
+  }
+}
+@media(max-width:740px) {
+  .admin-shell.admin-home-redesign .mg-current-workspace .mg-renewal-row-actions{
+    display:flex!important; flex-direction:column!important; align-items:stretch!important;
+  }
+  .admin-shell.admin-home-redesign .mg-current-workspace .mg-renewal-row-actions button {
+    width:100%!important;
+  }
+}

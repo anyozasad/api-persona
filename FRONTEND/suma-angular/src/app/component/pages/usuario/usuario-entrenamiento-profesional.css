@@ -1,0 +1,452 @@
+/* Mallqui Gym · Entrenar (cliente)
+   Alcance deliberado: solo el módulo Entrenar, sin modificar la portada.
+   Rojo del portal #F0445E, superficies azul carbón y tipografía legible. */
+.member-page .module-training-v34{
+  --train-accent:#F0445E;
+  --train-accent-hover:#E33852;
+  --train-ink:#F9FAFC;
+  --train-muted:#C6D1DA;
+  --train-card:#111A23;
+  --train-line:#2A3947;
+  padding:clamp(20px,3vw,44px)!important;
+  background:#09131B!important;
+  color:var(--train-ink)!important;
+}
+.member-page .module-training-v34 .train-premium-shell{
+  max-width:1520px;margin:0 auto 24px;
+  display:grid;gap:18px;
+}
+.member-page .module-training-v34 .train-premium-hero{
+  display:grid;grid-template-columns:minmax(0,1.15fr) minmax(350px,.85fr);
+  position:relative;isolation:isolate;overflow:hidden;
+  min-height:395px;border-radius:22px;
+  background:linear-gradient(132deg,#18232D 0%,#101A24 65%,#09121B 100%);
+  border:1px solid #364550;box-shadow:0 16px 48px rgba(0,0,0,.20);
+}
+.member-page .module-training-v34 .train-premium-hero-copy{
+  position:relative;z-index:1;display:flex;flex-direction:column;
+  justify-content:center;align-items:flex-start;min-width:0;
+  padding:clamp(30px,3.5vw,58px);
+}
+.member-page .module-training-v34 .train-premium-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  color:#FF8FA1;font-weight:850;font-size:11px;
+  line-height:1.4;letter-spacing:1.7px;
+}
+.member-page .module-training-v34 .train-premium-eyebrow>span{
+  width:8px;height:8px;flex:none;border-radius:50%;
+  background:#F0445E;box-shadow:0 0 0 5px rgba(240,68,94,.12);
+}
+.member-page .module-training-v34 .train-premium-phase{
+  display:inline-flex;align-items:center;margin-top:20px;
+  border:1px solid #6B4D5D;border-radius:999px;
+  padding:7px 12px;background:rgba(240,68,94,.1);
+  color:#FFD8E0;font-weight:750;font-size:12px;line-height:1.3;
+}
+.member-page .module-training-v34 .train-premium-hero h1{
+  margin:14px 0 14px;color:#fff;
+  font-size:clamp(35px,3.9vw,60px);
+  line-height:1.07;letter-spacing:-1.8px;
+  font-weight:850;max-width:720px;
+  text-wrap:balance;
+}
+.member-page .module-training-v34 .train-premium-hero h1 strong{
+  color:#FF6179;font-weight:850;
+}
+.member-page .module-training-v34 .train-premium-hero-copy>p{
+  margin:0;max-width:560px;color:#D4DEE6;
+  font-size:clamp(14px,1.08vw,16px);line-height:1.65;
+}
+.member-page .module-training-v34 .train-premium-hero-actions{
+  display:flex;align-items:center;flex-wrap:wrap;
+  gap:10px;margin:25px 0 0;
+}
+.member-page .module-training-v34 .train-premium-hero-actions button{
+  min-height:51px;border-radius:11px;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;
+  gap:11px;padding:12px 17px;
+  font-family:inherit;font-size:14px;line-height:1.35;
+  font-weight:800;transition:background .16s,border-color .16s,transform .16s;
+}
+.member-page .module-training-v34 .train-premium-main-action{
+  background:var(--train-accent)!important;border:1px solid var(--train-accent)!important;
+  color:#fff!important;box-shadow:0 8px 22px rgba(240,68,94,.16)!important;
+}
+.member-page .module-training-v34 .train-premium-main-action:hover:not(:disabled){
+  background:var(--train-accent-hover)!important;border-color:var(--train-accent-hover)!important;
+  transform:translateY(-1px);
+}
+.member-page .module-training-v34 .train-premium-main-action:disabled{
+  opacity:.56!important;cursor:wait!important;
+}
+.member-page .module-training-v34 .train-premium-main-action>span:last-child{
+  margin-left:8px;font-size:18px;
+}
+.member-page .module-training-v34 .train-premium-action-icon{
+  display:grid;place-items:center;width:26px;height:26px;
+  background:rgba(255,255,255,.13);border-radius:8px;font-size:15px;
+}
+.member-page .module-training-v34 .train-premium-secondary-action{
+  border:1px solid #556470!important;background:#222E38!important;
+  color:#F5F7FA!important;
+}
+.member-page .module-training-v34 .train-premium-secondary-action:hover{
+  background:#2D3A45!important;border-color:#FF879A!important;
+}
+.member-page .module-training-v34 .train-premium-hero-trust{
+  display:flex;gap:7px 17px;flex-wrap:wrap;
+  margin-top:23px;color:#AABBC7;font-size:11px;line-height:1.5;
+}
+.member-page .module-training-v34 .train-premium-hero-trust>span{
+  white-space:normal;
+}
+.member-page .module-training-v34 .train-premium-hero-media{
+  position:relative;min-width:0;overflow:hidden;
+  background:#141F28;
+}
+.member-page .module-training-v34 .train-premium-hero-media::before{
+  content:"";position:absolute;inset:0;z-index:1;
+  background:linear-gradient(90deg,#111B24 0%,rgba(17,27,36,.23) 24%,rgba(8,14,19,.1) 60%),
+    linear-gradient(0deg,rgba(5,12,19,.92) 0%,transparent 55%);
+  pointer-events:none;
+}
+.member-page .module-training-v34 .train-premium-hero-media img{
+  display:block;width:100%;height:100%;min-height:395px;
+  object-fit:cover;object-position:center;filter:saturate(.92) contrast(1.04);
+}
+.member-page .module-training-v34 .train-premium-media-label{
+  position:absolute;z-index:2;bottom:26px;left:25px;right:25px;
+  display:grid;gap:5px;
+}
+.member-page .module-training-v34 .train-premium-media-label span{
+  color:#FF9CAC;font-size:11px;font-weight:850;letter-spacing:1.4px;
+}
+.member-page .module-training-v34 .train-premium-media-label strong{
+  max-width:260px;color:#fff;font-size:19px;line-height:1.3;font-weight:800;
+}
+.member-page .module-training-v34 .train-premium-snapshot{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;
+}
+.member-page .module-training-v34 .train-premium-snapshot-card{
+  min-width:0;min-height:221px;display:flex;flex-direction:column;
+  background:#121D27!important;border:1px solid #2F404D!important;
+  border-radius:17px!important;padding:22px 23px!important;
+  box-shadow:0 6px 22px rgba(0,0,0,.07);
+}
+.member-page .module-training-v34 .train-premium-card-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-bottom:18px;
+}
+.member-page .module-training-v34 .train-premium-card-icon{
+  display:grid;place-items:center;width:42px;height:42px;flex:none;
+  border:1px solid #445260;border-radius:12px;
+  background:#23303D;color:#FF8599;font-size:21px;
+}
+.member-page .module-training-v34 .train-premium-state{
+  display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid #52606B;border-radius:999px;
+  padding:6px 10px;color:#C9D7E0;background:#26333E;
+  font-size:11px;line-height:1.3;font-weight:750;text-align:center;
+}
+.member-page .module-training-v34 .train-premium-state.is-ready{
+  background:rgba(240,68,94,.13);color:#FFE4E9;border-color:#D85A71;
+}
+.member-page .module-training-v34 .train-premium-snapshot-card>small{
+  color:#FF8599;font-size:10px;letter-spacing:1.5px;
+  line-height:1.5;font-weight:850;
+}
+.member-page .module-training-v34 .train-premium-snapshot-card h2{
+  color:#fff;margin:7px 0 7px;
+  font-size:clamp(17px,1.6vw,22px);font-weight:800;line-height:1.3;
+  overflow-wrap:anywhere;
+}
+.member-page .module-training-v34 .train-premium-snapshot-card>p{
+  color:#B7C7D3;margin:0 0 19px;
+  font-size:13px;line-height:1.56;
+}
+.member-page .module-training-v34 .train-premium-snapshot-card>button{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-top:auto;width:100%;min-height:42px;padding:10px 12px;
+  color:#F2F5F8;background:#202E3A;border:1px solid #465969;
+  border-radius:10px;font-size:13px;font-weight:750;cursor:pointer;
+}
+.member-page .module-training-v34 .train-premium-snapshot-card>button:hover{
+  background:#2A3A48;border-color:#FF637B;
+}
+.member-page .module-training-v34 .train-premium-snapshot-card>button span{
+  color:#FF8197;font-size:18px;
+}
+.member-page .module-training-v34 .train-premium-journey{
+  padding:22px clamp(18px,2.5vw,30px);
+  background:#111B25;border:1px solid #2A3947;
+  border-radius:17px;
+}
+.member-page .module-training-v34 .train-premium-journey-head{
+  display:flex;align-items:end;justify-content:space-between;gap:12px 20px;
+  flex-wrap:wrap;margin-bottom:19px;
+}
+.member-page .module-training-v34 .train-premium-journey-head span{
+  color:#FF8094;font-size:10px;letter-spacing:1.4px;font-weight:850;
+}
+.member-page .module-training-v34 .train-premium-journey-head h2{
+  margin:6px 0 0;font-size:clamp(19px,2vw,25px);
+  line-height:1.25;font-weight:820;color:#fff;letter-spacing:-.45px;
+}
+.member-page .module-training-v34 .train-premium-journey-head p{
+  color:#AABBC7;font-size:12px;margin:0 0 3px;
+}
+.member-page .module-training-v34 .train-premium-steps{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;
+}
+.member-page .module-training-v34 .train-premium-step{
+  display:flex;gap:12px;align-items:center;min-height:77px;min-width:0;
+  padding:13px 16px;background:#1C2934;border:1px solid #384956;
+  border-radius:12px;
+}
+.member-page .module-training-v34 .train-premium-step.is-current{
+  border-color:#A65A6C;background:#292635;
+}
+.member-page .module-training-v34 .train-premium-step.is-complete{
+  border-color:#705363;
+}
+.member-page .module-training-v34 .train-premium-step-number{
+  display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;
+  border-radius:10px;background:#33414D;border:1px solid #52616C;
+  color:#E0E7EC;font-size:14px;font-weight:800;
+}
+.member-page .module-training-v34 .train-premium-step.is-current .train-premium-step-number,
+.member-page .module-training-v34 .train-premium-step.is-complete .train-premium-step-number{
+  background:#F0445E;border-color:#F0445E;color:#fff;
+}
+.member-page .module-training-v34 .train-premium-step>div{display:grid;gap:4px;min-width:0}
+.member-page .module-training-v34 .train-premium-step strong{
+  color:#F9FAFC;font-size:13px;line-height:1.35;font-weight:800;
+}
+.member-page .module-training-v34 .train-premium-step small{
+  color:#B4C1CB;font-size:12px;line-height:1.4;
+}
+/* The optional panels are independent cards rather than oversized full-width bars. */
+.member-page .module-training-v34 :is(.training-profile-guide,.membership-unlocked-panel,.train-more-steps){
+  display:block;max-width:1520px;margin:0 auto 13px!important;
+  padding:0!important;overflow:hidden;
+  background:#111B25!important;border:1px solid #344451!important;
+  border-radius:16px!important;box-shadow:none!important;
+}
+.member-page .module-training-v34 :is(.training-profile-guide,.membership-unlocked-panel,.train-more-steps)>summary{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  flex-wrap:wrap!important;gap:8px 22px!important;position:relative;
+  margin:0!important;padding:20px 24px!important;
+  min-height:71px;list-style:none!important;cursor:pointer;
+  background:#131F29!important;border:0!important;
+  color:#fff!important;font-size:15px!important;font-weight:800!important;
+}
+.member-page .module-training-v34 :is(.training-profile-guide,.membership-unlocked-panel,.train-more-steps)>summary::-webkit-details-marker{
+  display:none!important;
+}
+.member-page .module-training-v34 :is(.training-profile-guide,.membership-unlocked-panel,.train-more-steps)>summary::after{
+  content:"⌄";margin-left:auto;color:#FF7189;font-size:24px;
+  line-height:1;transition:transform .2s ease;
+}
+.member-page .module-training-v34 :is(.training-profile-guide,.membership-unlocked-panel,.train-more-steps)[open]>summary::after{
+  transform:rotate(180deg);
+}
+.member-page .module-training-v34 :is(.training-profile-guide,.membership-unlocked-panel,.train-more-steps)>summary:hover{
+  background:#1D2A35!important;
+}
+.member-page .module-training-v34 :is(.training-profile-guide,.membership-unlocked-panel,.train-more-steps)>summary>span{
+  display:flex;align-items:center;gap:11px;
+  color:#F8FAFC!important;font-size:15px!important;line-height:1.4;
+}
+.member-page .module-training-v34 :is(.training-profile-guide,.membership-unlocked-panel,.train-more-steps)>summary i{
+  display:grid;place-items:center;width:35px;height:35px;flex:none;
+  background:#2B3541;color:#FF8195;border:1px solid #4B5260;
+  border-radius:10px;font-size:12px;font-style:normal;font-weight:850;
+}
+.member-page .module-training-v34 :is(.training-profile-guide,.membership-unlocked-panel,.train-more-steps)>summary small{
+  margin-left:auto;color:#B8C6D0!important;
+  font-weight:500!important;font-size:12px!important;line-height:1.5;
+}
+.member-page .module-training-v34 :is(.training-profile-guide,.membership-unlocked-panel,.train-more-steps)[open]>summary{
+  border-bottom:1px solid #344451!important;
+}
+.member-page .module-training-v34 .training-profile-guide{
+  scroll-margin-top:120px;
+}
+.member-page .module-training-v34 .training-profile-guide-head{
+  padding:22px 24px!important;
+}
+.member-page .module-training-v34 .training-profile-guide-head h2{
+  color:#fff!important;font-size:clamp(23px,2.5vw,30px)!important;line-height:1.24;
+}
+.member-page .module-training-v34 .training-profile-guide-head p{
+  color:#C2CDD5!important;font-size:13px!important;line-height:1.65!important;
+}
+.member-page .module-training-v34 .train-premium-goals{
+  padding:8px 24px 7px;
+}
+.member-page .module-training-v34 .train-premium-goals>span{
+  display:block;margin-bottom:12px;color:#FF8195;
+  font-size:11px;font-weight:850;letter-spacing:1.3px;
+}
+.member-page .module-training-v34 .train-premium-goals>div{
+  display:flex;flex-wrap:wrap;gap:9px;
+}
+.member-page .module-training-v34 .train-premium-goals button{
+  min-height:43px;border:1px solid #52616E;
+  border-radius:10px;background:#1E2B36;color:#E1EAF0;
+  font-size:13px;font-weight:750;padding:10px 14px;
+  cursor:pointer;
+}
+.member-page .module-training-v34 .train-premium-goals button.active{
+  background:#F0445E;color:#fff;border-color:#F0445E;
+}
+.member-page .module-training-v34 .train-premium-goals button:hover:not(:disabled):not(.active){
+  border-color:#FF7B91;background:#2A3946;
+}
+.member-page .module-training-v34 .train-premium-goals button:disabled{
+  opacity:.55;cursor:wait;
+}
+.member-page .module-training-v34 .training-level-selector{
+  margin:7px 24px 10px!important;padding:14px 0!important;
+}
+.member-page .module-training-v34 .training-level-selector>span{
+  color:#FF8195!important;font-size:11px!important;letter-spacing:1.3px!important;
+}
+.member-page .module-training-v34 .training-level-selector button{
+  background:#1E2B36!important;color:#E0E9F0!important;
+  border:1px solid #52616E!important;border-radius:10px!important;
+  min-height:43px!important;padding:9px 14px!important;
+  font-size:13px!important;font-weight:750!important;
+}
+.member-page .module-training-v34 .training-level-selector button.active{
+  background:#F0445E!important;border-color:#F0445E!important;color:#fff!important;
+}
+.member-page .module-training-v34 .training-profile-cards{
+  margin:10px 24px 0;display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:11px;border:0!important;
+}
+.member-page .module-training-v34 .training-profile-cards article{
+  min-height:125px!important;padding:16px!important;
+  background:#1B2935!important;border:1px solid #374653!important;
+  border-radius:12px!important;
+}
+.member-page .module-training-v34 .training-profile-cards small{color:#FF899A!important;font-size:10px!important}
+.member-page .module-training-v34 .training-profile-cards b{
+  margin:9px 0 5px!important;color:#fff!important;line-height:1.35!important;
+}
+.member-page .module-training-v34 .training-profile-cards p{
+  color:#B2C0CA!important;line-height:1.5!important;font-size:12px!important;
+}
+.member-page .module-training-v34 .training-exercise-preview{
+  margin:16px 24px 0!important;background:#15212B!important;
+  border:1px solid #354451!important;border-radius:13px!important;overflow:hidden;
+}
+.member-page .module-training-v34 .training-exercise-preview-title{padding:18px!important}
+.member-page .module-training-v34 .training-reference-exercise{
+  background:#17242F!important;border-color:#354451!important;
+}
+.member-page .module-training-v34 .training-profile-actions{
+  margin:18px 24px 0!important;display:flex!important;
+  flex-wrap:wrap;align-items:stretch;gap:10px!important;
+}
+.member-page .module-training-v34 .training-profile-primary{
+  flex:1 1 260px;min-height:56px!important;
+  border-radius:11px!important;background:#F0445E!important;
+  border:1px solid #F0445E!important;color:#fff!important;
+}
+.member-page .module-training-v34 .training-profile-primary:hover:not(:disabled){
+  background:#E33852!important;border-color:#E33852!important;
+}
+.member-page .module-training-v34 .training-profile-primary b{color:#fff!important;font-size:14px!important}
+.member-page .module-training-v34 .training-profile-primary small{color:#FFEEF1!important;font-size:12px!important}
+.member-page .module-training-v34 .training-profile-secondary{
+  border-radius:11px!important;border:1px solid #52616E!important;
+  background:#24313E!important;color:#fff!important;
+}
+.member-page .module-training-v34 .training-profile-note{
+  margin:13px 24px 23px!important;color:#AEBEC8!important;font-size:12px!important;
+}
+.member-page .module-training-v34 .membership-unlocked-head,
+.member-page .module-training-v34 .membership-unlocked-summary,
+.member-page .module-training-v34 .membership-unlocked-actions,
+.member-page .module-training-v34 .membership-upcoming-card,
+.member-page .module-training-v34 .gym-session-flow{
+  margin:17px 24px!important;
+}
+.member-page .module-training-v34 .home-training-alert{
+  max-width:1520px;margin:14px auto!important;
+}
+.member-page .module-training-v34 .gym-assigned-routine{
+  max-width:1520px;margin:16px auto!important;
+}
+/* Mobile: no overflowing panels or repeated giant CTA bars. */
+@media(max-width:1120px){
+  .member-page .module-training-v34 .train-premium-hero{grid-template-columns:minmax(0,1fr) 36%}
+  .member-page .module-training-v34 .train-premium-hero h1{font-size:clamp(33px,4.7vw,51px)}
+  .member-page .module-training-v34 .train-premium-snapshot{gap:11px}
+  .member-page .module-training-v34 .train-premium-snapshot-card{padding:20px!important}
+}
+@media(max-width:850px){
+  .member-page .module-training-v34 .train-premium-hero{grid-template-columns:1fr}
+  .member-page .module-training-v34 .train-premium-hero-copy{padding:31px}
+  .member-page .module-training-v34 .train-premium-hero-media{height:230px}
+  .member-page .module-training-v34 .train-premium-hero-media img{min-height:230px}
+  .member-page .module-training-v34 .train-premium-snapshot{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .member-page .module-training-v34 .train-premium-snapshot-card:last-child{grid-column:1/-1;min-height:175px}
+  .member-page .module-training-v34 .train-premium-steps{grid-template-columns:1fr}
+  .member-page .module-training-v34 .train-premium-step{min-height:65px}
+  .member-page .module-training-v34 .training-profile-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:580px){
+  .member-page .module-training-v34{padding:16px 12px 34px!important}
+  .member-page .module-training-v34 .train-premium-shell{gap:12px;margin-bottom:15px}
+  .member-page .module-training-v34 .train-premium-hero{border-radius:16px}
+  .member-page .module-training-v34 .train-premium-hero-copy{padding:25px 19px}
+  .member-page .module-training-v34 .train-premium-hero h1{font-size:clamp(33px,9vw,44px);letter-spacing:-1.25px}
+  .member-page .module-training-v34 .train-premium-hero-copy>p{font-size:13px}
+  .member-page .module-training-v34 .train-premium-phase{margin-top:15px}
+  .member-page .module-training-v34 .train-premium-hero-actions{width:100%;gap:8px;margin-top:20px}
+  .member-page .module-training-v34 .train-premium-hero-actions button{width:100%;justify-content:space-between}
+  .member-page .module-training-v34 .train-premium-hero-media{height:190px}
+  .member-page .module-training-v34 .train-premium-hero-media img{min-height:190px}
+  .member-page .module-training-v34 .train-premium-media-label{bottom:15px;left:17px;right:17px}
+  .member-page .module-training-v34 .train-premium-media-label strong{font-size:16px}
+  .member-page .module-training-v34 .train-premium-snapshot{grid-template-columns:1fr;gap:10px}
+  .member-page .module-training-v34 .train-premium-snapshot-card,
+  .member-page .module-training-v34 .train-premium-snapshot-card:last-child{
+    grid-column:auto;min-height:0;padding:18px!important;border-radius:13px!important;
+  }
+  .member-page .module-training-v34 .train-premium-card-head{margin-bottom:11px}
+  .member-page .module-training-v34 .train-premium-snapshot-card>p{margin-bottom:13px}
+  .member-page .module-training-v34 .train-premium-journey{padding:18px;border-radius:13px}
+  .member-page .module-training-v34 .train-premium-journey-head p{font-size:11px}
+  .member-page .module-training-v34 :is(.training-profile-guide,.membership-unlocked-panel,.train-more-steps)>summary{
+    min-height:69px!important;padding:15px 13px!important;
+  }
+  .member-page .module-training-v34 :is(.training-profile-guide,.membership-unlocked-panel,.train-more-steps)>summary>span{
+    font-size:13px!important;
+  }
+  .member-page .module-training-v34 :is(.training-profile-guide,.membership-unlocked-panel,.train-more-steps)>summary small{
+    margin-left:45px;font-size:11px!important;
+  }
+  .member-page .module-training-v34 .training-profile-guide-head{padding:18px!important}
+  .member-page .module-training-v34 .train-premium-goals{padding:7px 18px}
+  .member-page .module-training-v34 .training-level-selector{margin:7px 18px 9px!important}
+  .member-page .module-training-v34 .training-profile-cards{
+    margin:10px 18px 0;grid-template-columns:1fr!important;
+  }
+  .member-page .module-training-v34 .training-profile-cards article{min-height:0!important}
+  .member-page .module-training-v34 .training-exercise-preview{margin:16px 18px 0!important}
+  .member-page .module-training-v34 .training-exercise-preview-list{grid-template-columns:1fr!important}
+  .member-page .module-training-v34 .training-reference-exercise{grid-template-columns:87px minmax(0,1fr)!important}
+  .member-page .module-training-v34 .training-reference-photo{width:87px!important;height:70px!important}
+  .member-page .module-training-v34 .training-profile-actions{margin:18px 18px 0!important}
+  .member-page .module-training-v34 .training-profile-note{margin:12px 18px 20px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .member-page .module-training-v34 .train-premium-hero-actions button,
+  .member-page .module-training-v34 .train-premium-hero-media img{
+    transition:none!important;transform:none!important;
+  }
+}

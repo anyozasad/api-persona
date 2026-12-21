@@ -1,0 +1,232 @@
+/* Mallqui Gym · entrada progresiva al portal Usuario.
+   Se conserva el carrusel, fondo, fotografías reales y posiciones existentes. */
+@keyframes mgMemberEntrada {
+  from { opacity:0; translate:0 15px; }
+  to   { opacity:1; translate:0 0; }
+}
+@keyframes mgMemberCabecera {
+  from { opacity:0; translate:0 -8px; }
+  to   { opacity:1; translate:0 0; }
+}
+/* Cada módulo con *ngIf aparece nuevamente al abrirlo desde el menú. */
+#mallqui-mobile-member .member-main > section:not(
+  .member-loading-inline,[role="dialog"],[role="alertdialog"]
+) {
+  animation:mgMemberEntrada .46s cubic-bezier(.2,.75,.25,1) both;
+}
+#mallqui-mobile-member .member-main > .member-task-path {
+  animation:mgMemberCabecera .37s cubic-bezier(.2,.7,.25,1) both;
+}
+#mallqui-mobile-member .mallqui-apex-home .mallqui-apex-copy :is(h1,h2) {
+  animation:mgMemberEntrada .56s .08s cubic-bezier(.2,.75,.25,1) both;
+}
+#mallqui-mobile-member .mg-overview-home .mg-overview-heading {
+  animation:mgMemberEntrada .44s .12s cubic-bezier(.2,.75,.25,1) both;
+}
+#mallqui-mobile-member .mg-overview-home .mg-overview-grid > article {
+  animation:mgMemberEntrada .5s cubic-bezier(.2,.75,.25,1) both;
+}
+#mallqui-mobile-member .mg-overview-home .mg-overview-grid > article:nth-child(1) { animation-delay:.10s; }
+#mallqui-mobile-member .mg-overview-home .mg-overview-grid > article:nth-child(2) { animation-delay:.17s; }
+#mallqui-mobile-member .mg-overview-home .mg-overview-grid > article:nth-child(3) { animation-delay:.24s; }
+#mallqui-mobile-member .mg-overview-home .mg-overview-grid > article:nth-child(4) { animation-delay:.31s; }
+/* No animar imágenes, filas de listas ni botones durante la compra o el pago. */
+@media (prefers-reduced-motion:reduce) {
+  #mallqui-mobile-member .member-main > section,
+  #mallqui-mobile-member .member-main > .member-task-path,
+  #mallqui-mobile-member .mallqui-apex-home .mallqui-apex-copy :is(h1,h2),
+  #mallqui-mobile-member .mg-overview-home .mg-overview-heading,
+  #mallqui-mobile-member .mg-overview-home .mg-overview-grid > article {
+    animation:none!important;opacity:1!important;translate:none!important;
+  }
+}
+/* Entrada inicial visible del portal Usuario, sin modificar el diseño. */
+@keyframes mgMemberVistaInicio2026 {
+  from { opacity:0; }
+  to   { opacity:1; }
+}
+@keyframes mgMemberBarraInicio2026 {
+  from { opacity:0; translate:0 -10px; }
+  to   { opacity:1; translate:0 0; }
+}
+#mallqui-mobile-member.member-page {
+  animation:mgMemberVistaInicio2026 .42s ease-out both;
+}
+#mallqui-mobile-member > .member-topbar {
+  animation:mgMemberBarraInicio2026 .50s cubic-bezier(.2,.75,.25,1) both;
+}
+#mallqui-mobile-member .member-main > section.member-enter-up {
+  animation-duration:.52s;
+}
+#mallqui-mobile-member .member-main > .member-one-task-guide {
+  animation:mgMemberEntrada .38s cubic-bezier(.2,.75,.25,1) both;
+}
+@media (prefers-reduced-motion:reduce) {
+  #mallqui-mobile-member.member-page,
+  #mallqui-mobile-member > .member-topbar,
+  #mallqui-mobile-member .member-main > .member-one-task-guide {
+    animation:none!important;
+    opacity:1!important;
+    translate:none!important;
+  }
+}
+
+
+/* AJUSTE_RESPONSIVO_TRES_PANTALLAS_20261215 */
+/* Usuario: mantener imágenes Wix y fondo; mejorar lectura y pulsación en móvil. */
+@media(max-width:900px){
+  #mallqui-mobile-member#mallqui-mobile-member#mallqui-mobile-member .member-main,
+  #mallqui-mobile-member#mallqui-mobile-member#mallqui-mobile-member
+  :is(.mallqui-apex-home,.mallqui-apex-dashboard,.member-workspace,
+      .member-products-section,.member-shop-page,.member-profile-content) {
+    min-width:0!important;
+    max-width:100%!important;
+    box-sizing:border-box!important;
+  }
+  #mallqui-mobile-member#mallqui-mobile-member#mallqui-mobile-member
+  .member-main :is(.mg-overview-grid,.mallqui-apex-grid,.mallqui-products-home-grid) > * {
+    min-width:0!important;
+    max-width:100%!important;
+    box-sizing:border-box!important;
+  }
+  #mallqui-mobile-member#mallqui-mobile-member#mallqui-mobile-member
+  :is(.member-table-wrap,.member-table-scroll,.member-payments-table,
+    .member-history-wrap,.mg-table-responsive,.member-responsive-table) {
+    max-width:100%!important;
+    overflow-x:auto!important;
+    -webkit-overflow-scrolling:touch!important;
+  }
+  #mallqui-mobile-member#mallqui-mobile-member#mallqui-mobile-member
+  :is(.mallqui-apex-actions button,.member-mobile-bottom-nav button) {
+    min-height:44px!important;
+    max-width:100%!important;
+    box-sizing:border-box!important;
+  }
+}
+@media(max-width:620px){
+  #mallqui-mobile-member#mallqui-mobile-member#mallqui-mobile-member
+  :is(.mg-overview-grid,.mallqui-apex-grid,.mallqui-products-home-grid) {
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:13px!important;
+  }
+  #mallqui-mobile-member#mallqui-mobile-member#mallqui-mobile-member .member-main {
+    padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))!important;
+  }
+  #mallqui-mobile-member#mallqui-mobile-member#mallqui-mobile-member
+  .member-main :is(input:not([type="radio"]):not([type="checkbox"]),select,textarea) {
+    max-width:100%!important;
+    min-width:0!important;
+    font-size:16px!important;
+    box-sizing:border-box!important;
+  }
+  #mallqui-mobile-member#mallqui-mobile-member#mallqui-mobile-member
+  .member-mobile-bottom-nav {
+    padding-bottom:env(safe-area-inset-bottom,0px)!important;
+  }
+}
+
+
+/* ANIMACION_CONFIRMACION_CERRAR_SESION_TRES_PANELES_20261215 */
+@keyframes mgCerrarSesionBackdrop2026 {
+  from { opacity:0; }
+  to { opacity:1; }
+}
+@keyframes mgCerrarSesionVentana2026 {
+  from { opacity:0; transform:translate3d(0,16px,0) scale(.967); }
+  to { opacity:1; transform:translate3d(0,0,0) scale(1); }
+}
+@keyframes mgCerrarSesionPuerta2026 {
+  from { opacity:0; transform:translate3d(0,9px,0) scale(.81); }
+  72% { opacity:1; transform:translate3d(0,-2px,0) scale(1.025); }
+  to { opacity:1; transform:translate3d(0,0,0) scale(1); }
+}
+@keyframes mgCerrarSesionTexto2026 {
+  from { opacity:0; transform:translate3d(0,8px,0); }
+  to { opacity:1; transform:translate3d(0,0,0); }
+}
+
+/* Portal Usuario: se respetan su propia paleta e imagen; solo animación. */
+#mallqui-mobile-member#mallqui-mobile-member#mallqui-mobile-member
+ .mallqui-logout-overlay {
+  animation:mgCerrarSesionBackdrop2026 .25s ease-out both!important;
+}
+#mallqui-mobile-member#mallqui-mobile-member#mallqui-mobile-member
+ .mallqui-logout-overlay .mallqui-logout-dialog {
+  animation:mgCerrarSesionVentana2026 .38s cubic-bezier(.2,.76,.24,1) both!important;
+  transform-origin:50% 52%!important;
+}
+#mallqui-mobile-member#mallqui-mobile-member#mallqui-mobile-member
+ .mallqui-logout-dialog .mallqui-logout-icon {
+  animation:mgCerrarSesionPuerta2026 .48s .08s cubic-bezier(.2,.76,.24,1) both!important;
+}
+#mallqui-mobile-member#mallqui-mobile-member#mallqui-mobile-member
+ .mallqui-logout-dialog :is(h2#mallqui-logout-titulo,p#mallqui-logout-descripcion) {
+  animation:mgCerrarSesionTexto2026 .35s .10s ease-out both!important;
+}
+#mallqui-mobile-member#mallqui-mobile-member#mallqui-mobile-member
+ .mallqui-logout-dialog .mallqui-logout-buttons {
+  animation:mgCerrarSesionTexto2026 .35s .16s ease-out both!important;
+}
+#mallqui-mobile-member#mallqui-mobile-member#mallqui-mobile-member
+ .mallqui-logout-dialog .mallqui-logout-buttons button:not(:disabled) {
+  transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease!important;
+}
+@media(prefers-reduced-motion:reduce) {
+  #mallqui-mobile-member#mallqui-mobile-member#mallqui-mobile-member
+  :is(.mallqui-logout-overlay,.mallqui-logout-dialog),
+  #mallqui-mobile-member#mallqui-mobile-member#mallqui-mobile-member
+  .mallqui-logout-dialog :is(.mallqui-logout-icon,h2#mallqui-logout-titulo,p#mallqui-logout-descripcion,.mallqui-logout-buttons) {
+    animation:none!important;opacity:1!important;transform:none!important;
+  }
+  #mallqui-mobile-member#mallqui-mobile-member#mallqui-mobile-member
+  .mallqui-logout-dialog .mallqui-logout-buttons button {
+    transition:none!important;
+  }
+}
+
+/* ANIMACIONES_BOTONES_ACCION_TRES_PANTALLAS_20261215 */
+@keyframes mgBotonAccionAparece2026{
+  from{opacity:.6;transform:translate3d(0,9px,0)}
+  to{opacity:1;transform:translate3d(0,0,0)}
+}
+
+/* Usuario: botones principales en Inicio, reservas, planes y productos.
+   El diseño y las imágenes permanecen sin cambios. */
+#mallqui-mobile-member#mallqui-mobile-member
+ .member-main button:not(:disabled):not([aria-label*="Cerrar"]){
+  transition:translate .23s cubic-bezier(.2,.75,.28,1),scale .16s ease,
+    box-shadow .23s ease,background-color .2s ease,border-color .2s ease,
+    color .2s ease!important;
+}
+#mallqui-mobile-member#mallqui-mobile-member
+ .member-main :is(.mg-booking-submit,.mallqui-order-confirm,
+     .member-primary,.mg-primary,.mg-home-shortcuts-grid>button,
+     .mallqui-apex-actions>button,.member-shop-buy,
+     .mg-calendar-retry,.member-sync-retry) {
+  animation:mgBotonAccionAparece2026 .4s cubic-bezier(.2,.75,.28,1) both!important;
+}
+@media(hover:hover) and (pointer:fine){
+  #mallqui-mobile-member#mallqui-mobile-member
+  .member-main button:not(:disabled):not([aria-label*="Cerrar"]):hover{
+    translate:0 -2px!important;
+  }
+  #mallqui-mobile-member#mallqui-mobile-member
+  .member-main :is(.mg-booking-submit,.mallqui-order-confirm,
+      .member-primary,.mg-primary,.mg-home-shortcuts-grid>button,
+      .mallqui-apex-actions>button,.member-shop-buy):not(:disabled):hover{
+    box-shadow:0 9px 20px rgba(13,21,35,.16)!important;
+    filter:brightness(1.045)!important;
+  }
+}
+#mallqui-mobile-member#mallqui-mobile-member
+ .member-main button:not(:disabled):not([aria-label*="Cerrar"]):active{
+  translate:0 0!important;scale:.977!important;filter:brightness(.97)!important;
+  transition-duration:.095s!important;
+}
+@media(prefers-reduced-motion:reduce){
+  #mallqui-mobile-member#mallqui-mobile-member
+  .member-main button{
+    animation:none!important;transition:none!important;
+    translate:none!important;scale:none!important;filter:none!important;
+  }
+}

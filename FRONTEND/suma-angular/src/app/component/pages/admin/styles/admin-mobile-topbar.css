@@ -1,0 +1,296 @@
+/* Mallqui Gym: cabecera de ADMIN en pantallas táctiles.
+   No modifica botones, eventos o módulos. */
+@media (max-width:700px){
+  .admin-shell.admin-home-redesign{
+    --mg-topbar:118px!important;
+    max-width:100%!important;
+    overflow-x:clip!important;
+  }
+  .admin-shell.admin-home-redesign > .mg-current-topbar{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) auto!important;
+    grid-template-rows:44px 44px!important;
+    align-items:center!important;
+    align-content:center!important;
+    column-gap:8px!important;
+    row-gap:6px!important;
+    width:100%!important;
+    height:118px!important;
+    min-height:118px!important;
+    max-height:118px!important;
+    padding:8px 10px!important;
+    overflow:visible!important;
+  }
+  .admin-shell.admin-home-redesign .mg-mantis-identity{
+    grid-column:1!important;
+    grid-row:1!important;
+    min-width:0!important;
+    display:flex!important;
+    align-items:center!important;
+    gap:8px!important;
+    margin:0!important;
+  }
+  .admin-shell.admin-home-redesign .mg-top-greeting{
+    min-width:0!important;
+    max-width:100%!important;
+  }
+  .admin-shell.admin-home-redesign .mg-top-greeting h1{
+    font-size:clamp(14px,4vw,18px)!important;
+    white-space:nowrap!important;
+    overflow:hidden!important;
+    text-overflow:ellipsis!important;
+    margin:0!important;
+  }
+  .admin-shell.admin-home-redesign .mg-top-greeting span{
+    display:block!important;
+    font-size:10px!important;
+    white-space:nowrap!important;
+    overflow:hidden!important;
+    text-overflow:ellipsis!important;
+  }
+  .admin-shell.admin-home-redesign .mg-mantis-top-actions{
+    grid-column:2!important;
+    grid-row:1!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:flex-end!important;
+    flex-wrap:nowrap!important;
+    gap:3px!important;
+    min-width:0!important;
+    margin:0!important;
+  }
+  .admin-shell.admin-home-redesign .mg-mantis-identity .mg-mantis-nav-toggle,
+  .admin-shell.admin-home-redesign .mg-mantis-top-actions > :is(button.mg-mantis-icon-button,button.mg-mantis-profile-button){
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    flex:0 0 44px!important;
+    width:44px!important;
+    height:44px!important;
+    min-height:44px!important;
+    max-height:44px!important;
+    padding:0!important;
+    margin:0!important;
+    border-radius:4px!important;
+    box-shadow:none!important;
+  }
+  .admin-shell.admin-home-redesign .mg-mantis-search-wrap{
+    grid-column:1/-1!important;
+    grid-row:2!important;
+    width:100%!important;
+    min-width:0!important;
+    margin:0!important;
+  }
+  .admin-shell.admin-home-redesign .mg-mantis-search-wrap>.admin-wix-search{
+    display:flex!important;
+    width:100%!important;
+    height:44px!important;
+    min-height:44px!important;
+    margin:0!important;
+    padding:0 12px!important;
+    border-radius:4px!important;
+  }
+  .admin-shell.admin-home-redesign .mg-mantis-search-wrap input{
+    width:100%!important;
+    min-width:0!important;
+    font-size:16px!important;
+    border-radius:0!important;
+  }
+  .admin-shell.admin-home-redesign .mg-mantis-search-wrap kbd{
+    display:none!important;
+  }
+  .admin-shell.admin-home-redesign .mg-current-content,
+  .admin-shell.admin-home-redesign .mg-current-workspace{
+    min-width:0!important;
+    max-width:100%!important;
+  }
+  .admin-shell.admin-home-redesign :is(.mg-mantis-dropdown,.mg-mantis-search-results){
+    max-width:calc(100vw - 24px)!important;
+  }
+}
+@media (max-width:375px){
+  .admin-shell.admin-home-redesign .mg-mantis-top-actions{gap:2px!important}
+  .admin-shell.admin-home-redesign .mg-mantis-top-actions > :is(button.mg-mantis-icon-button,button.mg-mantis-profile-button){
+    flex-basis:44px!important;width:44px!important;height:44px!important;min-height:44px!important;
+  }
+}
+
+/* Encabezado móvil: medidas exteriores y controles táctiles consistentes. */
+@media(max-width:700px){
+  .admin-shell.admin-home-redesign > .mg-current-topbar,
+  .admin-shell.admin-home-redesign .mg-mantis-search-wrap>.admin-wix-search{box-sizing:border-box!important;}
+  .admin-shell.admin-home-redesign .mg-top-greeting{flex:1 1 0!important;}
+  .admin-shell.admin-home-redesign .mg-mantis-identity{gap:5px!important;}
+  .admin-shell.admin-home-redesign .mg-mantis-top-actions > button svg{width:20px!important;height:20px!important;flex-shrink:0!important;}
+  .admin-shell.admin-home-redesign :is(.mg-mantis-dropdown,.mg-mantis-search-results){box-sizing:border-box!important;max-height:65dvh!important;overflow-y:auto!important;}
+  .admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-lista{max-width:100%!important;min-width:0!important;overflow-x:auto!important;}
+}
+@media(max-width:375px){
+  .admin-shell.admin-home-redesign > .mg-current-topbar{padding-inline:6px!important;column-gap:4px!important;}
+  .admin-shell.admin-home-redesign .mg-top-greeting h1{font-size:13px!important;}
+}
+
+/* El panel inicial conserva su imagen y libera espacio para los indicadores. */
+.admin-shell.admin-home-redesign .mg-efsrt-dashboard > .mg-efsrt-hero{
+  box-sizing:border-box!important;
+  min-height:112px!important;
+  height:auto!important;
+  padding:14px 22px!important;
+  gap:10px!important;
+}
+.admin-shell.admin-home-redesign .mg-efsrt-dashboard > .mg-efsrt-hero > div:first-child{
+  flex:1 1 300px!important;
+  min-width:0!important;
+}
+.admin-shell.admin-home-redesign .mg-efsrt-dashboard > .mg-efsrt-hero h2{
+  margin:4px 0 5px!important;
+  font-size:clamp(23px,2.2vw,30px)!important;
+  line-height:1.12!important;
+}
+.admin-shell.admin-home-redesign .mg-efsrt-dashboard > .mg-efsrt-hero p{
+  font-size:13px!important;
+  line-height:1.4!important;
+  margin:0!important;
+}
+@media(max-width:700px){
+  .admin-shell.admin-home-redesign .mg-efsrt-dashboard > .mg-efsrt-hero{
+    padding:14px 12px!important;
+    min-height:0!important;
+  }
+  .admin-shell.admin-home-redesign .mg-efsrt-dashboard > .mg-efsrt-hero > div:first-child{
+    flex:1 1 100%!important;
+  }
+}
+
+
+/* AYUDA POR TAREA Y NAVEGACIÓN SIMPLE - Mallqui Gym */
+.admin-shell .mg-role-task-guide {
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin:0 0 16px;padding:12px 16px;border:1px solid #d7dee6;
+  border-left:3px solid #45576c;border-radius:4px;background:#f7f9fb;
+  color:#27394b;
+}
+.admin-shell .mg-role-task-guide>div{min-width:0;flex:1}
+.admin-shell .mg-role-task-guide b{display:block;font-size:12px;letter-spacing:.025em;font-weight:800;color:#26384a}
+.admin-shell .mg-role-task-guide p{margin:5px 0 0;font-size:13px;line-height:1.5;color:#43576c}
+.admin-shell .mg-role-howto {flex:0 0 auto;position:relative;max-width:100%}
+.admin-shell .mg-role-howto summary,
+.admin-shell .mg-role-extra-tabs summary{
+  min-height:40px;display:flex;align-items:center;justify-content:center;
+  padding:8px 12px;cursor:pointer;border:1px solid #bdc8d3;
+  background:#fff;color:#26394b;font-size:12px;font-weight:750;
+  border-radius:4px;white-space:nowrap;list-style:none;
+}
+.admin-shell .mg-role-howto summary::after,
+.admin-shell .mg-role-extra-tabs summary::after{content:"⌄";margin-left:7px}
+.admin-shell .mg-role-howto[open] summary::after,
+.admin-shell .mg-role-extra-tabs[open] summary::after{content:"⌃"}
+.admin-shell .mg-role-howto summary::-webkit-details-marker,
+.admin-shell .mg-role-extra-tabs summary::-webkit-details-marker{display:none}
+.admin-shell .mg-role-howto[open]{flex:1 1 100%;width:100%}
+.admin-shell .mg-role-howto ol{margin:10px 0 0;padding:9px 12px 9px 30px;background:#fff;
+  border:1px solid #d7dee6;font-size:13px;line-height:1.6;color:#2e4357}
+.admin-shell .mg-role-extra-tabs{display:inline-block;vertical-align:middle;position:relative}
+.admin-shell .mg-role-extra-tabs .mg-role-extra-list{
+  display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+  padding:10px;background:#fff;border:1px solid #cbd5df;border-radius:4px;
+}
+.admin-shell .mg-role-extra-list button{
+  padding:10px 13px!important;min-height:38px;border:1px solid #d0dae4!important;
+  border-radius:3px!important;background:#f2f5f8!important;color:#26394c!important;
+  font-weight:700!important
+}
+.admin-shell .mg-role-extra-list button.active{background:#243241!important;color:#fff!important}
+.admin-shell .mg-role-nav .mg-focus-task-tabs{flex-wrap:wrap;align-items:center;gap:8px}
+.admin-shell .mg-role-task-guide:has(.mg-role-howto[open]){flex-wrap:wrap}
+@media(max-width:660px){
+  .admin-shell .mg-role-task-guide{padding:11px;display:block}
+  .admin-shell .mg-role-howto{margin-top:10px}
+  .admin-shell .mg-role-howto summary{justify-content:flex-start}
+  .admin-shell .mg-role-nav .mg-focus-task-tabs{gap:6px}
+}
+
+/* CIERRE DASHBOARD: Reservas debe ser legible incluso con las capas CSS
+   heredadas. Este archivo se importa al final del panel administrativo. */
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui
+.admin-form-card form > label {
+  font-size: 15px !important;
+  line-height: 1.5 !important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui
+.admin-form-card form .mg-reserva-label {
+  font-size: 15px !important;
+  line-height: 1.45 !important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui
+.admin-form-card form select,
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui
+.admin-form-card form input[type="date"] {
+  font-size: 16px !important;
+  min-height: 48px !important;
+  line-height: 1.4 !important;
+  border-radius: 4px !important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui
+:is(.mg-reservas-lista,.admin-list-card) .management-table :is(th,td) {
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui
+.mg-reservas-lista .management-table thead th {
+  font-size: 13px !important;
+  white-space: normal !important;
+  overflow-wrap: normal !important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui
+:is(.mg-reserva-submit,.mg-reserva-edit-btn,.mg-reserva-row-actions button,
+  .mg-reserva-row-actions summary) {
+  border-radius: 4px !important;
+}
+@media(max-width:650px) {
+  .admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui
+  .admin-form-card form select {
+    font-size: 16px !important;
+  }
+  .admin-shell.admin-home-redesign .mg-current-workspace .mg-reservas-ui
+  .mg-reservas-lista .management-table {
+    min-width: 735px !important;
+  }
+}
+
+/* Dashboard: navegación lateral con tamaño legible; ninguna acción cambia. */
+.admin-shell.admin-home-redesign .mg-current-sidebar
+nav.mg-focus-sidebar.mg-clear-navigation > button.mg-focus-nav-button {
+  font-size: 15px !important;
+  line-height: 1.4 !important;
+  border-radius: 4px !important;
+}
+.admin-shell.admin-home-redesign .mg-current-sidebar
+nav.mg-focus-sidebar.mg-clear-navigation > button.mg-focus-nav-button > span:last-child {
+  font-size: 16px !important;
+  line-height: 1.4 !important;
+}
+.admin-shell.admin-home-redesign .mg-current-sidebar
+nav.mg-focus-sidebar.mg-clear-navigation > button.mg-focus-nav-button > .mg-focus-nav-icon {
+  font-size: 21px !important;
+}
+
+/* Ubicación y salida inequívoca para cada tarea administrativa. */
+.admin-shell .mg-role-task-guide .mg-task-location{
+  display:block;margin-bottom:5px;font-size:12px;font-weight:650;
+  line-height:1.35;color:#526272;overflow-wrap:anywhere;
+}
+.admin-shell .mg-role-task-guide .mg-task-return{
+  flex:0 0 auto;min-height:42px;padding:9px 13px;
+  border:1px solid #313e4e;border-radius:4px;background:#293644;
+  color:#fff;font-size:13px;font-weight:750;cursor:pointer;white-space:nowrap;
+}
+.admin-shell .mg-role-task-guide .mg-task-return:focus-visible{
+  outline:3px solid #c43a53;outline-offset:2px;
+}
+.admin-shell .mg-role-task-guide .mg-task-return:hover{background:#1d2935}
+@media(max-width:660px){
+  .admin-shell .mg-role-task-guide .mg-task-return{
+    margin-top:10px;width:100%;white-space:normal;text-align:center;
+  }
+}

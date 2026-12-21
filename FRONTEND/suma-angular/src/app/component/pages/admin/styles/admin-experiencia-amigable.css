@@ -1,0 +1,677 @@
+/* Mallqui Gym · Dashboard de administración
+   Lenguaje visual negro y gris plomo. Solo mejora presentación y orientación;
+   no modifica navegación, datos ni permisos. */
+.admin-shell.admin-home-redesign {
+  --mg-friendly-green:#56585c;
+  --mg-friendly-green-dark:#313337;
+  --mg-friendly-ink:#22272d;
+  --mg-friendly-muted:#58626e;
+  --mg-friendly-line:#e2e5e9;
+  --mg-friendly-soft:#f4f5f7;
+  --mg-friendly-shadow:0 8px 28px rgba(25,32,42,.065);
+}
+.admin-shell.admin-home-redesign .mg-current-content {
+  background:linear-gradient(180deg,#f7f8fa 0%,#f1f3f5 100%)!important;
+}
+.admin-shell.admin-home-redesign .mg-current-sidebar {
+  background:linear-gradient(180deg,#22252b 0%,#15171c 100%)!important;
+  border-right:1px solid #3b3f47!important;
+  box-shadow:8px 0 28px rgba(19,21,27,.10)!important;
+}
+.admin-shell.admin-home-redesign .mg-brand {
+  color:#fff!important;
+}
+.admin-shell.admin-home-redesign .mg-brand b {
+  color:#c2c4c8!important;
+}
+.admin-shell.admin-home-redesign .mg-focus-sidebar .mg-focus-nav-button {
+  min-height:48px!important;
+  padding:12px 14px!important;
+  border:1px solid transparent!important;
+  border-radius:12px!important;
+  font-size:13.5px!important;
+  font-weight:740!important;
+  letter-spacing:0!important;
+  color:#e9ebef!important;
+  transition:background .18s,border-color .18s,transform .18s!important;
+}
+.admin-shell.admin-home-redesign .mg-focus-sidebar .mg-focus-nav-button:not(.active):hover {
+  background:rgba(255,255,255,.075)!important;
+  transform:translateX(2px);
+}
+.admin-shell.admin-home-redesign .mg-focus-sidebar .mg-focus-nav-button.active {
+  color:white!important;
+  background:linear-gradient(100deg,#56585c,#313337)!important;
+  border-color:rgba(255,255,255,.12)!important;
+  box-shadow:0 7px 22px rgba(146,18,38,.20)!important;
+}
+.admin-shell.admin-home-redesign .mg-focus-nav-icon {
+  display:grid!important;
+  place-items:center!important;
+  width:26px!important;
+  min-width:26px!important;
+  color:inherit!important;
+}
+.admin-shell.admin-home-redesign .mg-current-topbar {
+  background:rgba(255,255,255,.95)!important;
+  border-bottom:1px solid #e5e7eb!important;
+  box-shadow:0 2px 12px rgba(23,30,40,.025)!important;
+}
+.admin-shell.admin-home-redesign .mg-top-greeting h1 {
+  color:#20242b!important;
+  font-weight:820!important;
+}
+.admin-shell.admin-home-redesign .mg-top-greeting span {color:#737c86!important;}
+.admin-shell.admin-home-redesign .mg-current-workspace {
+  max-width:1600px;
+  margin-inline:auto;
+}
+.admin-shell.admin-home-redesign .mg-efsrt-hero {
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(113deg,#282b31 3%,#414148 70%,#313337 100%)!important;
+  color:#fff!important;
+  border:1px solid rgba(255,255,255,.1)!important;
+  border-radius:18px!important;
+  padding:26px 29px!important;
+  box-shadow:0 13px 30px rgba(28,31,38,.12)!important;
+}
+.admin-shell.admin-home-redesign .mg-efsrt-hero:before {
+  content:"";
+  position:absolute;right:-95px;top:-145px;
+  width:380px;height:380px;
+  border-radius:50%;border:1px solid rgba(255,255,255,.11);
+  box-shadow:0 0 0 45px rgba(255,255,255,.025),0 0 0 90px rgba(255,255,255,.015);
+  pointer-events:none;
+}
+.admin-shell.admin-home-redesign .mg-efsrt-hero :is(h2,p,.mg-efsrt-eyebrow) {
+  position:relative;
+  color:#fff!important;
+}
+.admin-shell.admin-home-redesign .mg-efsrt-hero h2 {
+  font-size:clamp(24px,2.2vw,34px)!important;
+  font-weight:850!important;
+  letter-spacing:-.6px;
+}
+.admin-shell.admin-home-redesign .mg-efsrt-hero p {
+  color:#e7e9ec!important;
+  line-height:1.6!important;
+  max-width:730px;
+  font-size:14px!important;
+}
+.admin-shell.admin-home-redesign .mg-first-steps,
+.admin-shell.admin-home-redesign .mg-efsrt-panel,
+.admin-shell.admin-home-redesign .mg-premium-card,
+.admin-shell.admin-home-redesign .mg-focus-taskbar,
+.admin-shell.admin-home-redesign .mg-ux-steps,
+.admin-shell.admin-home-redesign .admin-form-card,
+.admin-shell.admin-home-redesign .admin-list-card,
+.admin-shell.admin-home-redesign .clients-v3-card {
+  border-radius:16px!important;
+  border:1px solid var(--mg-friendly-line)!important;
+  background:#fff!important;
+  box-shadow:var(--mg-friendly-shadow)!important;
+}
+.admin-shell.admin-home-redesign .mg-efsrt-kpis article {
+  background:#fff!important;
+  border:1px solid #e2e5e9!important;
+  border-radius:15px!important;
+  box-shadow:var(--mg-friendly-shadow)!important;
+  padding:20px!important;
+  min-height:112px!important;
+}
+.admin-shell.admin-home-redesign .mg-efsrt-kpis article span {
+  color:#56606a!important;
+  font-size:13px!important;
+  font-weight:730!important;
+}
+.admin-shell.admin-home-redesign .mg-efsrt-kpis article strong {
+  color:#232830!important;
+  font-size:clamp(25px,2.3vw,33px)!important;
+}
+.admin-shell.admin-home-redesign .mg-efsrt-kpis article small {
+  color:#6d7580!important;
+  line-height:1.45!important;
+}
+.admin-shell.admin-home-redesign .mg-first-steps {
+  padding:20px!important;
+  margin:14px 0!important;
+}
+.admin-shell.admin-home-redesign .mg-first-steps-heading :is(h3,p),
+.admin-shell.admin-home-redesign .mg-focus-taskbar-intro :is(p,span),
+.admin-shell.admin-home-redesign .mg-ux-steps-heading h3 {
+  color:#252b33!important;
+}
+.admin-shell.admin-home-redesign .mg-first-step {
+  min-height:83px!important;
+  border:1px solid #e1e4e9!important;
+  border-radius:14px!important;
+  background:#f8f9fb!important;
+  color:#252b33!important;
+  transition:transform .18s,box-shadow .18s,border-color .18s!important;
+}
+.admin-shell.admin-home-redesign .mg-first-step:hover,
+.admin-shell.admin-home-redesign .mg-first-step:focus-visible {
+  transform:translateY(-2px);
+  border-color:#c2c4c8!important;
+  box-shadow:0 10px 25px rgba(140,25,44,.10)!important;
+}
+.admin-shell.admin-home-redesign .mg-first-step-num {
+  color:#56585c!important;
+  background:#e6e8ec!important;
+  border-radius:10px!important;
+}
+.admin-shell.admin-home-redesign .mg-first-step-info strong {color:#252b33!important;}
+.admin-shell.admin-home-redesign .mg-first-step-info small {color:#596371!important;}
+.admin-shell.admin-home-redesign .mg-focus-taskbar {
+  padding:16px 18px!important;
+  margin-bottom:13px!important;
+}
+.admin-shell.admin-home-redesign .mg-focus-task-tabs button {
+  min-height:41px!important;
+  border-radius:10px!important;
+  font-size:13px!important;
+  font-weight:760!important;
+}
+.admin-shell.admin-home-redesign .mg-focus-task-tabs button.active {
+  background:#56585c!important;
+  border-color:#56585c!important;
+  color:#fff!important;
+}
+.admin-shell.admin-home-redesign .mg-ux-steps {margin-top:10px!important;padding:18px 20px!important;border-left:4px solid #56585c!important;}
+.admin-shell.admin-home-redesign .mg-ux-steps-heading h3 {font-size:16px!important;}
+.admin-shell.admin-home-redesign .mg-ux-steps-heading p {color:#64707a!important;font-size:12px!important;}
+.admin-shell.admin-home-redesign .mg-ux-steps-list {gap:12px!important;}
+.admin-shell.admin-home-redesign .mg-ux-steps-list li {
+  border:1px solid #e3e6ea!important;
+  border-radius:12px!important;
+  background:#f7f8fa!important;
+  color:#313943!important;
+  padding:13px 14px!important;
+  font-size:13px!important;
+  line-height:1.5!important;
+}
+.admin-shell.admin-home-redesign .mg-ux-return,
+.admin-shell.admin-home-redesign .mg-back-home {
+  border-color:#dee2e6!important;background:white!important;
+  color:#343d47!important;min-height:41px!important;
+  font-size:13px!important;
+}
+.admin-shell.admin-home-redesign :is(.mg-simple-wizard,.mg-reserva-progress) button:focus-visible,
+.admin-shell.admin-home-redesign :is(button,input,select,textarea):focus-visible {
+  outline:3px solid rgba(184,32,55,.58)!important;
+  outline-offset:2px!important;
+}
+.admin-shell.admin-home-redesign .mg-simple-wizard button {
+  border-radius:12px!important;
+  min-height:62px!important;
+  color:#29323a!important;
+  background:#f8f9fa!important;
+  font-size:13px!important;
+}
+.admin-shell.admin-home-redesign .mg-simple-wizard button.active {
+  background:#e6e8ec!important;
+  border-color:#56585c!important;
+}
+.admin-shell.admin-home-redesign .mg-wizard-screen h3 {font-size:18px!important;color:#252b33!important;}
+.admin-shell.admin-home-redesign .mg-wizard-screen .mg-wizard-tip {color:#5b6872!important;font-size:13px!important;}
+.admin-shell.admin-home-redesign .mg-wizard-summary {
+  background:#f6f8fa!important;border:1px solid #e0e5e9!important;
+  border-radius:12px!important;padding:16px!important;
+  color:#26323b!important;
+}
+.admin-shell.admin-home-redesign .admin-primary,
+.admin-shell.admin-home-redesign .clients-v3-new,
+.admin-shell.admin-home-redesign .mg-reservas-ui .admin-primary {
+  background:linear-gradient(105deg,#56585c,#56585c)!important;
+  color:#fff!important;
+  border:1px solid #56585c!important;
+  border-radius:10px!important;
+  box-shadow:0 5px 13px rgba(174,26,51,.13)!important;
+  font-weight:790!important;
+}
+.admin-shell.admin-home-redesign .admin-primary:hover:not(:disabled),
+.admin-shell.admin-home-redesign .clients-v3-new:hover:not(:disabled) {
+  background:#313337!important;transform:translateY(-1px);
+}
+.admin-shell.admin-home-redesign :is(input,select,textarea) {
+  accent-color:#56585c;
+}
+.admin-shell.admin-home-redesign :is(.admin-form-card,.admin-list-card) input,
+.admin-shell.admin-home-redesign :is(.admin-form-card,.admin-list-card) select,
+.admin-shell.admin-home-redesign :is(.admin-form-card,.admin-list-card) textarea {
+  min-height:43px;
+  border-radius:10px!important;
+  border:1px solid #cdd4dc!important;
+  color:#2a303a!important;
+  font-size:14px!important;
+}
+.admin-shell.admin-home-redesign :is(.admin-form-card,.admin-list-card) input::placeholder {color:#8b929d!important;}
+.admin-shell.admin-home-redesign .management-table th {
+  background:#f3f5f7!important;
+  color:#4b5867!important;
+  letter-spacing:.02em!important;
+  font-size:12px!important;
+}
+.admin-shell.admin-home-redesign .management-table td {
+  color:#303740!important;
+  border-bottom-color:#e9ecef!important;
+  font-size:13px!important;
+}
+.admin-shell.admin-home-redesign .management-table tbody tr:hover {background:#e6e8ec!important;}
+.admin-shell.admin-home-redesign .audit-hero {
+  background:linear-gradient(112deg,#252932,#3b353b)!important;
+  border-color:#45464e!important;
+  border-radius:16px!important;
+}
+.admin-shell.admin-home-redesign .audit-hero h2 {color:#fff!important;font-size:clamp(23px,2vw,30px)!important;}
+.admin-shell.admin-home-redesign .audit-hero p {color:#e4e6e9!important;}
+.admin-shell.admin-home-redesign .audit-explainer > div {
+  border-color:#e2e5e9!important;background:#f9fafb!important;
+}
+.admin-shell.admin-home-redesign .audit-apply,
+.admin-shell.admin-home-redesign .audit-export {
+  color:#fff!important;background:#56585c!important;border-color:#56585c!important;
+}
+.admin-shell.admin-home-redesign .audit-mode.active {
+  color:#fff!important;background:#313337!important;border-color:#313337!important;
+}
+.admin-shell.admin-home-redesign .audit-guide {background:#f8f9fb!important;border-color:#e0e4e9!important;color:#45515e!important;}
+@media(max-width:1050px){
+  .admin-shell.admin-home-redesign .mg-efsrt-hero{padding:22px!important;}
+  .admin-shell.admin-home-redesign .mg-ux-steps-list{grid-template-columns:1fr!important;}
+}
+@media(max-width:680px){
+  .admin-shell.admin-home-redesign .mg-efsrt-hero{padding:18px!important;}
+  .admin-shell.admin-home-redesign .mg-efsrt-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+  .admin-shell.admin-home-redesign .mg-efsrt-kpis article{padding:13px!important;}
+  .admin-shell.admin-home-redesign .mg-ux-steps{padding:13px!important;}
+  .admin-shell.admin-home-redesign .mg-focus-taskbar{padding:12px!important;}
+  .admin-shell.admin-home-redesign .mg-simple-wizard{grid-template-columns:1fr!important;}
+}
+@media(prefers-reduced-motion:reduce){
+ .admin-shell.admin-home-redesign .mg-first-step,
+ .admin-shell.admin-home-redesign .mg-focus-nav-button{transition:none!important;transform:none!important;}
+}
+
+/* Verde sobrio para la identidad del gimnasio; texto de alto contraste. */
+.admin-shell.admin-home-redesign {
+  --mg-friendly-green:#313337;
+  --mg-friendly-green-dark:#1d1f23;
+}
+.admin-shell.admin-home-redesign .mg-efsrt-hero{
+ background:linear-gradient(116deg,#1d1f23 0%,#313337 63%,#313337 100%)!important;
+}
+.admin-shell.admin-home-redesign .mg-focus-sidebar .mg-focus-nav-button.active{
+ background:linear-gradient(103deg,#313337,#1d1f23)!important;
+ border-color:#56585c!important;
+ box-shadow:inset 3px 0 #c2c4c8,0 7px 21px rgba(38,39,41,.24)!important;
+}
+.admin-shell.admin-home-redesign .mg-brand b{color:#c2c4c8!important;}
+.admin-shell.admin-home-redesign .mg-first-step-num{
+ color:#313337!important;background:#e6e8ec!important;
+}
+.admin-shell.admin-home-redesign .mg-ux-steps{
+ border-left:4px solid #313337!important;
+}
+.admin-shell.admin-home-redesign .mg-ux-step-num,
+.admin-shell.admin-home-redesign .mg-simple-wizard button.active span,
+.admin-shell.admin-home-redesign .mg-simple-wizard button.done span{
+ background:#313337!important;color:white!important;
+}
+.admin-shell.admin-home-redesign .mg-focus-task-tabs button.active,
+.admin-shell.admin-home-redesign .admin-primary,
+.admin-shell.admin-home-redesign .clients-v3-new,
+.admin-shell.admin-home-redesign .mg-reservas-ui .admin-primary{
+ background:linear-gradient(112deg,#313337,#313337)!important;
+ border-color:#313337!important;color:white!important;
+}
+.admin-shell.admin-home-redesign .admin-primary:hover:not(:disabled),
+.admin-shell.admin-home-redesign .clients-v3-new:hover:not(:disabled){
+ background:#1d1f23!important;color:white!important;
+}
+.admin-shell.admin-home-redesign .mg-ux-steps-list li{
+ background:#e6e8ec!important;border-color:#e6e8ec!important;
+}
+.admin-shell.admin-home-redesign .mg-simple-wizard button.active{
+ background:#e6e8ec!important;border-color:#313337!important;
+}
+.admin-shell.admin-home-redesign .mg-wizard-summary{background:#e6e8ec!important;}
+.admin-shell.admin-home-redesign .mg-efsrt-kpis article strong{color:#1d1f23!important;}
+.admin-shell.admin-home-redesign .audit-hero{
+ background:linear-gradient(112deg,#1d1f23,#313337)!important;
+}
+.admin-shell.admin-home-redesign .audit-apply,
+.admin-shell.admin-home-redesign .audit-export{
+ background:#313337!important;color:#fff!important;border-color:#313337!important;
+}
+.admin-shell.admin-home-redesign .audit-mode.active{
+ background:#313337!important;color:#fff!important;border-color:#313337!important;
+}
+.admin-shell.admin-home-redesign .audit-status.error{color:#922f2f!important;}
+
+/* Historial: búsqueda simple visible, términos técnicos ocultos salvo que se necesiten. */
+.admin-shell.admin-home-redesign .mg-historial-filtros-simples {
+  display:grid!important;
+  grid-template-columns:minmax(210px,2fr) repeat(3,minmax(135px,1fr))!important;
+  gap:12px!important;
+  align-items:end!important;
+}
+.admin-shell.admin-home-redesign .mg-historial-filtros-simples .audit-search-field {
+  grid-column:1 / 2!important;
+}
+.admin-shell.admin-home-redesign .mg-historial-filtros-simples .audit-filter-actions{
+  grid-column:1 / -1!important;
+  justify-content:flex-start!important;
+  flex-wrap:wrap;
+}
+.admin-shell.admin-home-redesign .mg-historial-filtros-avanzados {
+  grid-column:1/-1;
+  border:1px solid #e6e8ec;
+  border-radius:11px;
+  background:#e6e8ec;
+  overflow:hidden;
+}
+.admin-shell.admin-home-redesign .mg-historial-filtros-avanzados summary {
+  cursor:pointer;
+  padding:13px 15px;
+  min-height:44px;
+  font-size:13px;
+  font-weight:750;
+  color:#313337;
+}
+.admin-shell.admin-home-redesign .mg-historial-filtros-avanzados summary:hover{
+  background:#e6e8ec;
+}
+.admin-shell.admin-home-redesign .mg-historial-filtros-avanzados-campos{
+  display:grid;
+  grid-template-columns:minmax(150px,.75fr) minmax(230px,1.5fr);
+  gap:12px;
+  padding:0 15px 15px;
+}
+.admin-shell.admin-home-redesign .mg-historial-filtros-avanzados-campos label{
+  min-width:0;
+  display:grid;
+  gap:7px;
+  color:#313337;
+  font-size:12px;
+}
+.admin-shell.admin-home-redesign .mg-historial-filtros-avanzados-campos input,
+.admin-shell.admin-home-redesign .mg-historial-filtros-avanzados-campos select{
+  min-height:43px;
+  min-width:0;
+  border:1px solid #c2c4c8;
+  border-radius:9px;
+  background:white;
+  padding:9px 12px;
+  color:#1d1f23;
+}
+.admin-shell.admin-home-redesign .audit-detail-btn{
+  min-height:40px!important;
+  border-radius:10px!important;
+  font-weight:760!important;
+  background:#e6e8ec!important;
+  color:#313337!important;
+  border:1px solid #c2c4c8!important;
+}
+.admin-shell.admin-home-redesign .audit-detail-btn:hover{
+  background:#e6e8ec!important;
+  border-color:#929498!important;
+}
+@media(max-width:1080px){
+  .admin-shell.admin-home-redesign .mg-historial-filtros-simples {
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+  .admin-shell.admin-home-redesign .mg-historial-filtros-simples .audit-search-field{
+    grid-column:1/-1!important;
+  }
+}
+@media(max-width:650px){
+  .admin-shell.admin-home-redesign .mg-historial-filtros-simples {
+    grid-template-columns:1fr!important;
+  }
+  .admin-shell.admin-home-redesign .mg-historial-filtros-simples .audit-search-field{
+    grid-column:1!important;
+  }
+  .admin-shell.admin-home-redesign .mg-historial-filtros-avanzados-campos{
+    grid-template-columns:1fr!important;
+  }
+}
+
+/* Identidad definitiva Mallqui Gym: NEGRO + GRIS PLOMO (sin verde). */
+.admin-shell.admin-home-redesign{
+ --mg-friendly-graphite:#20242b;
+ --mg-friendly-plomo:#343941;
+ --mg-friendly-silver:#e5e8ed;
+ --mg-friendly-ink:#282d36;
+}
+.admin-shell.admin-home-redesign .mg-current-sidebar{
+ background:linear-gradient(180deg,#191c21,#0e1014)!important;
+ border-right-color:#3b414a!important;
+}
+.admin-shell.admin-home-redesign .mg-focus-sidebar .mg-focus-nav-button.active{
+ background:linear-gradient(110deg,#545962,#383c45)!important;
+ border-color:#858a95!important;
+ box-shadow:inset 4px 0 #f0f1f4,0 8px 22px #0e111526!important;
+}
+.admin-shell.admin-home-redesign .mg-brand b{color:#e9edf3!important;}
+.admin-shell.admin-home-redesign .mg-efsrt-hero{
+ background:linear-gradient(115deg,#1c2026,#343942 69%,#484d56)!important;
+ border-color:#545a63!important;
+}
+.admin-shell.admin-home-redesign .mg-efsrt-hero :is(h2,p,.mg-efsrt-eyebrow){color:#f2f3f6!important;}
+.admin-shell.admin-home-redesign .mg-current-content{
+ background:linear-gradient(180deg,#eff0f3,#e4e6ea)!important;
+}
+.admin-shell.admin-home-redesign .mg-efsrt-kpis article,
+.admin-shell.admin-home-redesign :is(.admin-list-card,.admin-form-card,.mg-ux-steps,.mg-first-steps){
+ background:#f9fafb!important;border-color:#d6dae0!important;
+ box-shadow:0 10px 25px #18202b12!important;
+}
+.admin-shell.admin-home-redesign .mg-efsrt-kpis article :is(strong,span){color:#242a33!important;}
+.admin-shell.admin-home-redesign .mg-ux-steps{
+ border-left:4px solid #545b66!important;
+}
+.admin-shell.admin-home-redesign .mg-ux-step-num,
+.admin-shell.admin-home-redesign .mg-simple-wizard button.active span,
+.admin-shell.admin-home-redesign .mg-simple-wizard button.done span{
+ background:#454b55!important;color:white!important;
+}
+.admin-shell.admin-home-redesign .mg-ux-steps-list li{background:#f0f2f5!important;border-color:#d8dce1!important;}
+.admin-shell.admin-home-redesign .mg-first-step-num{
+ background:#e4e7ec!important;color:#353c46!important;
+}
+.admin-shell.admin-home-redesign .mg-focus-task-tabs button.active,
+.admin-shell.admin-home-redesign .admin-primary,
+.admin-shell.admin-home-redesign .clients-v3-new,
+.admin-shell.admin-home-redesign .mg-reservas-ui .admin-primary{
+ background:linear-gradient(110deg,#454b56,#2d323b)!important;
+ border-color:#535c68!important;color:#fff!important;
+}
+.admin-shell.admin-home-redesign .admin-primary:hover:not(:disabled),
+.admin-shell.admin-home-redesign .clients-v3-new:hover:not(:disabled){
+ background:#202630!important;color:#fff!important;
+}
+.admin-shell.admin-home-redesign .mg-simple-wizard button.active{background:#e6e8ed!important;border-color:#525964!important;}
+.admin-shell.admin-home-redesign .mg-wizard-summary{background:#eff1f4!important;color:#272c36!important;}
+.admin-shell.admin-home-redesign .audit-hero{
+ background:linear-gradient(110deg,#20242b,#3c414a)!important;
+ border-color:#565b64!important;
+}
+.admin-shell.admin-home-redesign .audit-apply,
+.admin-shell.admin-home-redesign .audit-export{
+ background:#454c55!important;border-color:#5c636c!important;color:white!important;
+}
+.admin-shell.admin-home-redesign .audit-mode.active{
+ background:#353b44!important;color:white!important;border-color:#4f5660!important;
+}
+.admin-shell.admin-home-redesign .mg-historial-filtros-avanzados{
+ background:#f0f2f4!important;border-color:#d5d9df!important;
+}
+.admin-shell.admin-home-redesign .mg-historial-filtros-avanzados summary{
+ color:#363e49!important;
+}
+.admin-shell.admin-home-redesign .mg-historial-filtros-avanzados summary:hover{background:#e4e7eb!important;}
+.admin-shell.admin-home-redesign .audit-detail-btn{
+ background:#e8eaf0!important;color:#303741!important;border-color:#c7cbd4!important;
+}
+.admin-shell.admin-home-redesign .audit-detail-btn:hover{
+ background:#d7dbe3!important;border-color:#9ba2ad!important;
+}
+.admin-shell.admin-home-redesign :is(button,input,select,textarea):focus-visible{
+ outline:3px solid #747b87!important;outline-offset:2px!important;
+}
+
+/* Botón principal explicado sin llenar la pantalla de opciones. */
+.admin-shell.admin-home-redesign .mg-accion-principal {
+  display:flex;align-items:flex-start;gap:13px;
+  margin:14px 0 13px;
+  padding:15px 17px;
+  border:1px solid #cdd2d9;
+  border-left:4px solid #69717d;
+  border-radius:12px;
+  background:#f2f4f7;
+  color:#2b323c;
+  max-width:100%;
+}
+.admin-shell.admin-home-redesign .mg-accion-principal-num {
+  display:grid;place-items:center;flex:none;
+  width:33px;height:33px;
+  border-radius:10px;
+  background:#464c56;color:#fff;
+  font-weight:800;font-size:14px;
+}
+.admin-shell.admin-home-redesign .mg-accion-principal>div {min-width:0;flex:1;}
+.admin-shell.admin-home-redesign .mg-accion-principal small {
+  display:block;margin-bottom:5px;
+  color:#69717c;
+  font-size:10px;font-weight:850;letter-spacing:.7px;
+}
+.admin-shell.admin-home-redesign .mg-accion-principal strong {
+  display:block;color:#242a32;
+  font-size:15px;font-weight:850;
+  line-height:1.35;
+}
+.admin-shell.admin-home-redesign .mg-accion-principal p {
+  margin:5px 0 0;color:#505964;
+  font-size:12.5px;line-height:1.55;
+}
+.admin-shell.admin-home-redesign .mg-button-guide {
+  border:1px solid #d7dbe1!important;
+  border-radius:10px!important;
+  background:#f9fafb!important;
+  overflow:hidden;
+}
+.admin-shell.admin-home-redesign .mg-button-guide summary {
+  padding:11px 13px!important;
+  min-height:43px;
+  color:#3d4651!important;
+  font-size:12.5px!important;
+  font-weight:780!important;
+  cursor:pointer;
+}
+.admin-shell.admin-home-redesign .mg-button-guide summary:hover {
+  background:#eceff3!important;
+}
+.admin-shell.admin-home-redesign .mg-button-guide-list{
+  display:grid;gap:8px!important;
+  padding:12px 14px 13px!important;
+}
+.admin-shell.admin-home-redesign .mg-button-guide-list>div{
+  background:#f2f4f6!important;
+  border:1px solid #e0e3e8!important;
+  border-radius:10px!important;
+  padding:11px 13px!important;
+}
+.admin-shell.admin-home-redesign .mg-button-guide-list strong{color:#252b33!important;}
+.admin-shell.admin-home-redesign .mg-button-guide-list span{color:#59636e!important;}
+.admin-shell.admin-home-redesign .mg-focus-task-tabs button {
+  white-space:normal!important;
+  text-align:center!important;
+  min-height:44px!important;
+  line-height:1.35!important;
+}
+@media(max-width:680px){
+ .admin-shell.admin-home-redesign .mg-accion-principal {padding:13px;}
+}
+
+/* Evitar botones misteriosamente deshabilitados: explicar primero qué dato falta. */
+.admin-shell.admin-home-redesign .mg-boton-bloqueado-explicacion {
+  margin:12px 0 6px;
+  padding:11px 13px;
+  border:1px solid #d0d5dd;
+  border-left:3px solid #777f8a;
+  border-radius:9px;
+  background:#f0f1f4;
+  color:#37404b;
+  font-size:12.5px;
+  line-height:1.5;
+  font-weight:650;
+}
+.admin-shell.admin-home-redesign .mg-wizard-actions button:disabled{
+  opacity:.55!important;
+  cursor:not-allowed!important;
+  box-shadow:none!important;
+}
+
+/* Panel de trabajo sin tutoriales ni grandes bloques explicativos. */
+.admin-shell.admin-home-redesign .mg-focus-taskbar.mg-compact-modules {
+  display:block!important;
+  padding:13px 17px!important;
+  margin:0 0 17px!important;
+  min-height:0!important;
+  border-radius:13px!important;
+  background:#f8f9fa!important;
+  border:1px solid #dadfe6!important;
+  box-shadow:0 4px 15px #1419210b!important;
+}
+.admin-shell.admin-home-redesign .mg-compact-modules .mg-focus-task-tabs {
+  display:flex!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:8px!important;
+  margin:0!important;
+  padding:0!important;
+}
+.admin-shell.admin-home-redesign .mg-compact-modules .mg-focus-task-tabs button {
+  min-height:42px!important;
+  padding:9px 16px!important;
+  border-radius:10px!important;
+}
+.admin-shell.admin-home-redesign .mg-home-shortcuts {
+  padding:15px 19px!important;
+  margin-bottom:19px!important;
+  border-radius:14px!important;
+}
+.admin-shell.admin-home-redesign .mg-home-shortcuts .mg-first-steps-heading {
+  margin:0 0 12px!important;
+  padding:0!important;
+}
+.admin-shell.admin-home-redesign .mg-home-shortcuts .mg-first-steps-heading h3 {
+  margin:0!important;
+  font-size:16px!important;
+  font-weight:830!important;
+  color:#282d36!important;
+}
+.admin-shell.admin-home-redesign .mg-home-shortcuts .mg-first-step {
+  min-height:75px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:9px!important;
+  padding:13px 16px!important;
+  border-radius:12px!important;
+}
+.admin-shell.admin-home-redesign .mg-home-shortcuts .mg-first-step-info strong {
+  font-size:13px!important;
+}
+.admin-shell.admin-home-redesign .mg-home-shortcuts .mg-first-step-info small {
+  font-size:11px!important;
+}
+@media(max-width:700px) {
+  .admin-shell.admin-home-redesign .mg-focus-taskbar.mg-compact-modules{padding:10px!important;}
+  .admin-shell.admin-home-redesign .mg-compact-modules .mg-focus-task-tabs{gap:6px!important;}
+  .admin-shell.admin-home-redesign .mg-compact-modules .mg-focus-task-tabs button{
+    padding:9px 11px!important;flex:1 1 auto!important;
+  }
+}

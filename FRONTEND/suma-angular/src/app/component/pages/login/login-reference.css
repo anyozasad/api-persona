@@ -1,0 +1,1254 @@
+/*
+ * MALLQUI GYM · LOGIN PREMIUM 2026
+ * Únicamente /login: se conserva fotografía y lógica; se mejora presentación.
+ * Hoja final coherente: reemplaza los parches previos para evitar conflictos.
+ */
+
+.mq-login-screen {
+  min-height:100svh !important;
+  background:#15171c !important;
+  color:#fff !important;
+  overflow-x:hidden !important;
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif !important;
+}
+
+/* Esta pantalla tiene su propio acceso y botón de volver; no necesita dos menús. */
+.mq-login-screen .mq-login-topbar {display:none !important;}
+
+.mq-login-screen .mq-login-hero {
+  min-height:100svh !important;
+  height:auto !important;
+  width:100% !important;
+  box-sizing:border-box !important;
+  position:relative !important;
+  isolation:isolate;
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) minmax(430px,510px) !important;
+  align-items:center !important;
+  justify-content:center !important;
+  column-gap:clamp(42px,6vw,116px) !important;
+  padding:78px clamp(32px,6.5vw,108px) 42px !important;
+  overflow:hidden !important;
+  /* La fotografía se hereda de mallqui-login.css: no sustituir. */
+}
+
+.mq-login-screen .mq-login-hero-overlay {
+  position:absolute !important;
+  inset:0 !important;
+  background:
+    linear-gradient(96deg,rgba(8,10,15,.83) 0%,rgba(9,11,16,.67) 40%,rgba(9,11,16,.36) 67%,rgba(8,10,14,.58) 100%),
+    linear-gradient(0deg,rgba(4,5,9,.60),transparent 24%,transparent 75%,rgba(3,5,9,.27)) !important;
+  pointer-events:none !important;
+}
+
+.mq-login-screen .mq-login-hero::before {
+  content:"" !important;
+  position:absolute !important;
+  inset:0 !important;
+  z-index:1 !important;
+  background:radial-gradient(circle at 78% 47%,rgba(255,103,76,.13),transparent 36%),
+             radial-gradient(circle at 18% 78%,rgba(255,255,255,.045),transparent 34%) !important;
+  pointer-events:none !important;
+}
+
+/* Volver siempre sigue siendo una única acción visible. */
+.mq-login-screen .mq-login-home-button {
+  position:absolute !important;
+  z-index:8 !important;
+  top:26px !important;
+  left:clamp(28px,5vw,88px) !important;
+  margin:0 !important;
+  min-height:44px !important;
+  padding:0 18px !important;
+  gap:11px !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  border-radius:999px !important;
+  background:rgba(19,22,28,.72) !important;
+  border:1px solid rgba(230,234,239,.22) !important;
+  color:#f4f6f8 !important;
+  box-shadow:0 7px 27px rgba(0,0,0,.20) !important;
+  text-decoration:none !important;
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+}
+.mq-login-screen .mq-login-home-button b {font-size:12px !important;letter-spacing:0!important;}
+.mq-login-screen .mq-login-home-button span {color:#ff7660 !important;font-size:19px !important;}
+.mq-login-screen .mq-login-home-button:hover {
+  transform:translateY(-2px) !important;
+  border-color:rgba(255,118,94,.65) !important;
+  background:rgba(34,36,44,.86) !important;
+}
+
+/* Narrativa editorial a la izquierda, con servicios reales del sistema. */
+.mq-login-screen .mq-login-hero-copy {
+  position:relative !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:flex-start !important;
+  justify-content:center !important;
+  z-index:3 !important;
+  left:auto !important;
+  right:auto !important;
+  bottom:auto !important;
+  top:auto !important;
+  width:100% !important;
+  max-width:690px !important;
+  padding:0 !important;
+  margin:0 !important;
+  opacity:1 !important;
+  text-align:left !important;
+  transform:none !important;
+}
+
+.mq-login-screen .mq-login-story-eyebrow {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:11px;
+  color:#f3b09f;
+  font-size:11px;
+  font-weight:850;
+  letter-spacing:2.2px;
+  text-transform:uppercase;
+}
+.mq-login-screen .mq-login-story-line {
+  width:36px;
+  height:2px;
+  flex:0 0 36px;
+  background:#ff7159;
+}
+.mq-login-screen .mq-login-story-eyebrow-dot {
+  width:4px;
+  height:4px;
+  border-radius:50%;
+  background:rgba(255,255,255,.55);
+}
+.mq-login-screen .mq-login-hero-copy h1 {
+  margin:24px 0 24px !important;
+  color:#fff !important;
+  font-size:clamp(46px,5vw,82px) !important;
+  font-weight:900 !important;
+  line-height:.97 !important;
+  letter-spacing:-.057em !important;
+  white-space:normal !important;
+  text-shadow:0 6px 30px rgba(0,0,0,.27);
+}
+.mq-login-screen .mq-login-hero-copy h1 strong {
+  color:#ff7258 !important;
+  font-weight:900 !important;
+  white-space:nowrap !important;
+}
+.mq-login-screen .mq-login-hero-copy p.mq-login-story-lead {
+  display:block !important;
+  max-width:505px !important;
+  margin:0 !important;
+  font-size:16px !important;
+  line-height:1.85 !important;
+  letter-spacing:0 !important;
+  font-weight:450 !important;
+  color:#d5d8e0 !important;
+}
+.mq-login-screen .mq-login-story-features {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:10px;
+  margin-top:32px;
+}
+.mq-login-screen .mq-login-story-features span {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  min-height:36px;
+  padding:0 13px;
+  background:rgba(20,25,34,.56);
+  border:1px solid rgba(255,255,255,.19);
+  border-radius:10px;
+  color:#f3f5f8;
+  font-weight:680;
+  font-size:12px;
+  backdrop-filter:blur(10px);
+}
+.mq-login-screen .mq-login-story-features b {
+  color:#ff826c;
+  font-size:15px;
+  font-weight:900;
+}
+.mq-login-screen .mq-login-story-caption {
+  display:block;
+  margin-top:26px;
+  color:rgba(247,247,250,.60);
+  font-weight:760;
+  letter-spacing:3px;
+  font-size:10px;
+}
+
+/* Tarjeta única: sin colores verdes, sin ornamentos de plantilla. */
+.mq-login-screen #mq-login-reference {
+  position:relative !important;
+  z-index:5 !important;
+  top:auto !important;
+  right:auto !important;
+  left:auto !important;
+  bottom:auto !important;
+  transform:none !important;
+  box-sizing:border-box !important;
+  width:100% !important;
+  max-width:510px !important;
+  min-width:0 !important;
+  height:auto !important;
+  max-height:calc(100svh - 32px) !important;
+  min-height:0 !important;
+  margin:0 !important;
+  padding:33px 36px 23px !important;
+  display:flex !important;
+  flex-direction:column !important;
+  justify-content:flex-start !important;
+  gap:0 !important;
+  overflow-y:auto !important;
+  overflow-x:hidden !important;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(255,255,255,.14) transparent;
+  border-radius:25px !important;
+  border:1px solid rgba(218,223,231,.23) !important;
+  outline:none !important;
+  background:linear-gradient(146deg,rgba(38,41,49,.94),rgba(24,27,35,.97)) !important;
+  box-shadow:0 28px 85px rgba(0,0,0,.48),0 0 0 1px rgba(0,0,0,.08),
+             inset 0 1px 0 rgba(255,255,255,.08) !important;
+  backdrop-filter:blur(24px) saturate(125%) !important;
+  -webkit-backdrop-filter:blur(24px) saturate(125%) !important;
+  animation:mqLoginPremiumCard .55s cubic-bezier(.2,.8,.2,1) both !important;
+}
+.mq-login-screen #mq-login-reference::before {
+  content:"" !important;
+  display:block !important;
+  position:absolute !important;
+  left:36px !important;
+  top:0 !important;
+  right:36px !important;
+  height:3px !important;
+  background:linear-gradient(90deg,rgba(255,112,87,.13),#ff7359,rgba(255,112,87,.13)) !important;
+  border-radius:0 0 99px 99px;
+}
+.mq-login-screen #mq-login-reference::after {
+  content:"" !important;
+  display:block !important;
+  position:absolute !important;
+  z-index:1 !important;
+  top:22px !important;
+  right:0 !important;
+  bottom:22px !important;
+  left:auto !important;
+  width:4px !important;
+  height:auto !important;
+  border-radius:999px 0 0 999px !important;
+  background:linear-gradient(180deg,
+    rgba(255,116,88,0),
+    rgba(255,116,88,.90) 18%,
+    #ff795e 50%,
+    rgba(255,116,88,.90) 82%,
+    rgba(255,116,88,0)) !important;
+  box-shadow:-5px 0 22px rgba(255,116,88,.21) !important;
+  pointer-events:none !important;
+}
+
+.mq-login-screen #mq-login-reference .mq-login-box-head {
+  position:relative;
+  width:100% !important;
+  margin:0 0 23px !important;
+  padding:0 !important;
+  max-width:none !important;
+  display:flex !important;
+  flex-direction:row !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  text-align:left !important;
+  gap:17px !important;
+}
+.mq-login-screen #mq-login-reference .mq-login-logo {
+  width:75px !important;
+  height:75px !important;
+  min-width:75px !important;
+  flex:0 0 75px !important;
+  display:grid !important;
+  place-items:center !important;
+  margin:0 !important;
+  padding:7px !important;
+  border-radius:19px !important;
+  border:1px solid rgba(255,255,255,.14) !important;
+  background:rgba(14,17,23,.45) !important;
+  box-shadow:inset 0 1px rgba(255,255,255,.07),0 8px 20px rgba(0,0,0,.14) !important;
+}
+.mq-login-screen #mq-login-reference .mq-login-logo img {
+  width:61px !important;
+  height:61px !important;
+  object-fit:contain !important;
+}
+.mq-login-screen #mq-login-reference .mq-login-head-text {min-width:0;flex:1;}
+.mq-login-screen #mq-login-reference .mq-login-box-head p {
+  margin:0 0 6px !important;
+  color:#ff9c86 !important;
+  font-size:10px !important;
+  font-weight:900 !important;
+  letter-spacing:2.5px !important;
+  line-height:1.45 !important;
+}
+.mq-login-screen #mq-login-reference .mq-login-box-head h2 {
+  margin:0 !important;
+  color:#fdfdff !important;
+  font-size:clamp(28px,2.5vw,37px) !important;
+  font-weight:900 !important;
+  letter-spacing:-1.25px !important;
+  line-height:1.04 !important;
+}
+.mq-login-screen #mq-login-reference .mq-login-head-accent {color:#ff7259 !important;}
+.mq-login-screen #mq-login-reference .mq-login-box-head div>span:not(.mq-login-head-accent) {
+  display:block !important;
+  margin-top:7px !important;
+  color:#bec4cf !important;
+  font-size:12px !important;
+  letter-spacing:0 !important;
+  font-weight:500 !important;
+  line-height:1.55 !important;
+}
+
+.mq-login-screen #mq-login-reference .mq-login-access-band {
+  position:relative;
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:9px;
+  min-height:42px;
+  padding:10px 12px;
+  margin:0 0 24px;
+  border:1px solid rgba(196,204,217,.12);
+  border-radius:11px;
+  background:rgba(3,7,13,.28);
+  color:#c6cbd4;
+  font-size:10px;
+  line-height:1.35;
+}
+.mq-login-screen #mq-login-reference .mq-login-access-band>span:nth-child(2){
+  font-weight:870;
+  letter-spacing:1.1px;
+  color:#e7ebf3;
+  white-space:nowrap;
+}
+.mq-login-screen #mq-login-reference .mq-login-access-pulse {
+  width:7px;
+  height:7px;
+  flex:0 0 7px;
+  border-radius:50%;
+  background:#ff826a;
+  box-shadow:0 0 0 4px rgba(255,111,86,.13);
+}
+.mq-login-screen #mq-login-reference .mq-login-access-separator {
+  width:1px;
+  height:14px;
+  background:rgba(255,255,255,.17);
+}
+
+/* Campos claros y amplios; la fotografía no interfiere con su lectura. */
+.mq-login-screen #mq-login-reference form {
+  width:100% !important;
+  max-width:none !important;
+  margin:0 !important;
+  display:flex !important;
+  flex-direction:column !important;
+  gap:15px !important;
+}
+.mq-login-screen #mq-login-reference form>label {
+  display:block !important;
+  margin:0 !important;
+  color:#f0f1f5 !important;
+  font-size:12px !important;
+  line-height:1.55 !important;
+  font-weight:780 !important;
+  letter-spacing:.15px !important;
+}
+.mq-login-screen #mq-login-reference .mq-login-input {
+  display:flex !important;
+  align-items:center !important;
+  gap:13px !important;
+  height:55px !important;
+  min-height:55px !important;
+  margin-top:8px !important;
+  padding:0 14px !important;
+  border:1px solid #49515f !important;
+  border-radius:12px !important;
+  background:#151922 !important;
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.15) !important;
+  transition:border-color .18s ease,box-shadow .18s ease,background .18s ease !important;
+}
+.mq-login-screen #mq-login-reference .mq-login-input:hover {
+  border-color:#717d8f !important;
+}
+.mq-login-screen #mq-login-reference .mq-login-input:focus-within {
+  border-color:#ff826b !important;
+  background:#191e27 !important;
+  box-shadow:0 0 0 3px rgba(255,112,85,.17),inset 0 1px 3px rgba(0,0,0,.1) !important;
+}
+.mq-login-screen #mq-login-reference .mq-login-field-icon {
+  width:19px;
+  height:19px;
+  flex:0 0 19px;
+  color:#aeb8c8;
+}
+.mq-login-screen #mq-login-reference .mq-login-input:focus-within .mq-login-field-icon {color:#ff9e87;}
+.mq-login-screen #mq-login-reference .mq-login-input input {
+  display:block;
+  min-width:0;
+  flex:1;
+  height:100%;
+  padding:0 !important;
+  background:transparent !important;
+  border:0 !important;
+  outline:0 !important;
+  font-size:13px !important;
+  color:#fefeff !important;
+  caret-color:#ff8c76 !important;
+}
+.mq-login-screen #mq-login-reference .mq-login-input input::placeholder {
+  opacity:1 !important;
+  color:#8993a4 !important;
+}
+.mq-login-screen #mq-login-reference .mq-show-password {
+  min-width:47px;
+  min-height:33px;
+  padding:0 10px !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  border:1px solid rgba(255,255,255,.13) !important;
+  border-radius:8px !important;
+  background:rgba(255,255,255,.055) !important;
+  color:#ffc1af !important;
+  font-size:11px !important;
+  font-weight:760 !important;
+}
+.mq-login-screen #mq-login-reference .mq-show-password:hover {
+  background:rgba(255,110,83,.13) !important;
+  border-color:rgba(255,140,120,.5) !important;
+}
+
+.mq-login-screen #mq-login-reference .mq-login-options {
+  display:flex !important;
+  align-items:center !important;
+  flex-direction:row !important;
+  justify-content:space-between !important;
+  flex-wrap:wrap !important;
+  gap:8px 14px !important;
+  margin:0 !important;
+  min-height:30px !important;
+}
+.mq-login-screen #mq-login-reference .mq-remember {
+  display:inline-flex !important;
+  align-items:center !important;
+  gap:8px !important;
+  color:#d2d7df !important;
+  font-size:11px !important;
+  line-height:1.4;
+  font-weight:650 !important;
+  cursor:pointer;
+}
+.mq-login-screen #mq-login-reference .mq-remember input {
+  width:15px;
+  height:15px;
+  accent-color:#ff765e !important;
+}
+.mq-login-screen #mq-login-reference .mq-forgot {
+  display:inline-flex !important;
+  align-items:center !important;
+  border:0 !important;
+  background:transparent !important;
+  color:#ffa48f !important;
+  font-size:11px !important;
+  font-weight:750 !important;
+  min-height:30px !important;
+  padding:0 !important;
+}
+.mq-login-screen #mq-login-reference .mq-forgot:hover {color:#ffe1d6 !important;}
+
+/* Retroalimentación visible, sin bloquear el botón sin explicar el motivo. */
+.mq-login-screen #mq-login-reference .mq-login-error,
+.mq-login-screen #mq-login-reference .mq-login-success {
+  display:block;
+  margin:0 !important;
+  padding:11px 13px !important;
+  border-radius:9px !important;
+  font-size:12px !important;
+  line-height:1.5 !important;
+}
+.mq-login-screen #mq-login-reference .mq-login-error {
+  color:#ffdcd5 !important;
+  background:rgba(213,70,57,.12) !important;
+  border:1px solid rgba(255,123,107,.36) !important;
+}
+.mq-login-screen #mq-login-reference .mq-login-success {
+  color:#edf2f8 !important;
+  background:rgba(122,141,165,.16) !important;
+  border:1px solid rgba(168,182,203,.35) !important;
+}
+
+.mq-login-screen #mq-login-reference .mq-login-submit {
+  width:100% !important;
+  height:58px !important;
+  min-height:58px !important;
+  margin:5px 0 0 !important;
+  padding:0 8px 0 21px !important;
+  position:relative;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:14px !important;
+  background:linear-gradient(105deg,#ff684f 0%,#ff8066 100%) !important;
+  border:1px solid rgba(255,164,140,.65) !important;
+  border-radius:12px !important;
+  box-shadow:0 11px 30px rgba(255,94,69,.19),inset 0 1px rgba(255,255,255,.22) !important;
+  color:#1b2029 !important;
+  font-size:14px !important;
+  font-weight:900 !important;
+  letter-spacing:.1px;
+  cursor:pointer !important;
+  transition:transform .18s ease,box-shadow .18s ease,filter .18s ease !important;
+}
+.mq-login-screen #mq-login-reference .mq-login-submit:hover:not(:disabled) {
+  transform:translateY(-2px) !important;
+  filter:brightness(1.06);
+  box-shadow:0 15px 38px rgba(255,94,69,.27) !important;
+}
+.mq-login-screen #mq-login-reference .mq-login-submit:active:not(:disabled){
+  transform:translateY(0) !important;
+}
+.mq-login-screen #mq-login-reference .mq-login-submit:disabled {
+  opacity:.69 !important;
+  cursor:wait !important;
+  background:#78828f !important;
+  color:#fff !important;
+  border-color:#8e9aa7 !important;
+  box-shadow:none !important;
+  transform:none !important;
+}
+.mq-login-screen #mq-login-reference .mq-login-submit-arrow {
+  position:absolute;
+  right:9px;
+  top:8px;
+  display:grid;
+  place-items:center;
+  width:40px;
+  height:40px;
+  border-radius:9px;
+  background:rgba(25,28,36,.12);
+  font-size:23px;
+  line-height:1;
+  transition:transform .18s ease;
+}
+.mq-login-screen #mq-login-reference .mq-login-submit:hover:not(:disabled) .mq-login-submit-arrow{
+  transform:translate(2px,-2px);
+}
+
+.mq-login-screen #mq-login-reference .mq-login-register {
+  width:100% !important;
+  max-width:none !important;
+  margin:23px 0 0 !important;
+  padding:20px 0 0 !important;
+  border-top:1px solid rgba(234,239,246,.13) !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:13px !important;
+}
+.mq-login-screen #mq-login-reference .mq-login-register>div {
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:flex-start !important;
+  min-width:0;
+  gap:5px !important;
+}
+.mq-login-screen #mq-login-reference .mq-login-register strong {
+  color:#f4f6fa !important;
+  font-size:12px !important;
+  font-weight:790 !important;
+  line-height:1.4 !important;
+}
+.mq-login-screen #mq-login-reference .mq-login-register div>span {
+  color:#abb3c1 !important;
+  font-size:11px !important;
+  line-height:1.55 !important;
+}
+.mq-login-screen #mq-login-reference .mq-login-register>a {
+  flex:0 0 auto;
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:8px;
+  min-height:43px !important;
+  padding:0 15px !important;
+  background:rgba(255,118,93,.07) !important;
+  border:1px solid rgba(255,125,102,.55) !important;
+  border-radius:10px !important;
+  color:#ffab97 !important;
+  font-size:11px !important;
+  font-weight:800 !important;
+  text-decoration:none !important;
+  white-space:nowrap !important;
+}
+.mq-login-screen #mq-login-reference .mq-login-register>a:hover {
+  transform:translateY(-2px) !important;
+  background:#ff755c !important;
+  color:#1d2026 !important;
+  box-shadow:0 7px 18px rgba(255,113,88,.18) !important;
+}
+.mq-login-screen #mq-login-reference .mq-login-register>a span {font-size:15px;}
+
+.mq-login-screen #mq-login-reference .mq-login-card-bottom {
+  margin:23px 0 0 !important;
+  padding:0 !important;
+  color:#7f8997 !important;
+  font-size:9px !important;
+  font-weight:780 !important;
+  letter-spacing:1.65px !important;
+  text-align:center !important;
+}
+.mq-login-screen #mq-login-reference .mq-login-card-bottom span {color:#ff947d;}
+
+.mq-login-screen #mq-login-reference :is(a,button,input):focus-visible,
+.mq-login-screen .mq-login-home-button:focus-visible {
+  outline:3px solid #ff9e89 !important;
+  outline-offset:3px !important;
+}
+
+@keyframes mqLoginPremiumCard {
+  from {opacity:0;transform:translateY(19px) scale(.985);}
+  to {opacity:1;transform:translateY(0) scale(1);}
+}
+
+/* Viewports medianos: login centrado; la bienvenida editorial no estorba. */
+@media (max-width:1150px) {
+  .mq-login-screen .mq-login-hero{
+    grid-template-columns:minmax(0,1fr) minmax(400px,510px) !important;
+    gap:28px !important;
+    padding-inline:35px !important;
+  }
+  .mq-login-screen .mq-login-hero-copy h1 {font-size:clamp(38px,4.5vw,56px) !important;}
+  .mq-login-screen .mq-login-hero-copy p.mq-login-story-lead {font-size:13px !important;}
+  .mq-login-screen .mq-login-story-features span {font-size:11px !important;padding:0 10px;}
+}
+@media (max-width:1000px){
+  .mq-login-screen .mq-login-hero{
+    grid-template-columns:minmax(0,510px) !important;
+    justify-items:center !important;
+    padding:88px 20px 28px !important;
+  }
+  .mq-login-screen .mq-login-hero-copy{display:none !important;}
+  .mq-login-screen #mq-login-reference{max-width:510px !important;}
+}
+
+/* Menores de 760px: el formulario usa scroll normal, no se corta. */
+@media (max-width:760px){
+  .mq-login-screen{overflow-y:auto !important;}
+  .mq-login-screen .mq-login-hero{
+    min-height:100svh !important;
+    height:auto !important;
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:center !important;
+    justify-content:center !important;
+    overflow:visible !important;
+    padding:82px 16px 26px !important;
+  }
+  .mq-login-screen .mq-login-home-button{
+    top:18px !important;
+    left:18px !important;
+    min-height:40px !important;
+  }
+  .mq-login-screen #mq-login-reference{
+    width:100% !important;
+    max-width:510px !important;
+    max-height:none !important;
+    margin:0 auto !important;
+    padding:29px 24px 21px !important;
+    overflow:visible !important;
+  }
+  .mq-login-screen #mq-login-reference::before{left:24px !important;right:24px !important;}
+}
+@media (max-width:480px) {
+  .mq-login-screen .mq-login-hero{padding:74px 11px 15px !important;}
+  .mq-login-screen #mq-login-reference{border-radius:19px !important;padding:24px 18px 18px !important;}
+  .mq-login-screen #mq-login-reference::before{left:18px !important;right:18px !important;}
+  .mq-login-screen #mq-login-reference .mq-login-box-head{gap:12px !important;margin-bottom:18px !important;}
+  .mq-login-screen #mq-login-reference .mq-login-logo{height:57px !important;width:57px !important;min-width:57px !important;flex-basis:57px !important;padding:4px !important;border-radius:14px !important;}
+  .mq-login-screen #mq-login-reference .mq-login-logo img{width:48px !important;height:48px !important;}
+  .mq-login-screen #mq-login-reference .mq-login-box-head h2{font-size:27px !important;}
+  .mq-login-screen #mq-login-reference .mq-login-box-head p{font-size:9px !important;letter-spacing:1.5px !important;}
+  .mq-login-screen #mq-login-reference .mq-login-access-band{margin-bottom:20px;gap:6px;font-size:9px;}
+  .mq-login-screen #mq-login-reference .mq-login-access-separator{display:none;}
+  .mq-login-screen #mq-login-reference .mq-login-input{height:50px !important;min-height:50px !important;}
+  .mq-login-screen #mq-login-reference .mq-login-options{align-items:flex-start !important;flex-direction:column !important;}
+  .mq-login-screen #mq-login-reference .mq-login-register{flex-direction:column !important;align-items:stretch !important;gap:12px !important;}
+  .mq-login-screen #mq-login-reference .mq-login-register>a{width:100% !important;}
+  .mq-login-screen #mq-login-reference .mq-login-card-bottom{font-size:8px !important;}
+}
+@media (max-height:760px) and (min-width:1001px) {
+  .mq-login-screen .mq-login-hero{padding-block:45px 26px !important;}
+  .mq-login-screen #mq-login-reference{max-height:calc(100svh - 20px) !important;padding-top:23px !important;padding-bottom:15px !important;}
+  .mq-login-screen #mq-login-reference .mq-login-box-head{margin-bottom:13px !important;}
+  .mq-login-screen #mq-login-reference .mq-login-access-band{margin-bottom:13px !important;}
+  .mq-login-screen #mq-login-reference form{gap:10px !important;}
+  .mq-login-screen #mq-login-reference .mq-login-register{margin-top:13px !important;padding-top:12px !important;}
+  .mq-login-screen #mq-login-reference .mq-login-card-bottom{margin-top:12px !important;}
+}
+@media (prefers-reduced-motion:reduce){
+  .mq-login-screen #mq-login-reference,
+  .mq-login-screen .mq-login-home-button,
+  .mq-login-screen #mq-login-reference button,
+  .mq-login-screen #mq-login-reference a{animation:none !important;transition:none !important;}
+}
+
+/* Limpieza final del login: los tres accesos decorativos no forman parte del formulario. */
+.mq-login-screen .mq-login-story-features{display:none !important;}
+
+
+
+
+/* ==========================================================
+   MALLQUI GYM /LOGIN · FORMULARIO EDITORIAL REFINADO
+   Una sola superficie integrada y sin brillos, franjas ni doble tarjeta.
+   Especificidad local: no cambia paginas, dashboard ni entrenador.
+   ========================================================== */
+
+/* Panel derecho completo y unión lateral de bajo contraste. */
+@media (min-width:1001px){
+  .mq-login-screen .mq-login-hero{
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) minmax(460px,43vw) !important;
+    column-gap:clamp(28px,4.4vw,84px) !important;
+    align-items:stretch !important;
+    justify-content:stretch !important;
+    min-height:100svh !important;
+    height:auto !important;
+    padding:0 0 0 clamp(28px,6.5vw,108px) !important;
+  }
+  .mq-login-screen .mq-login-hero-copy{
+    align-self:center !important;
+    padding:58px 0 36px !important;
+  }
+  .mq-login-screen #mq-login-reference{
+    position:relative !important;
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:stretch !important;
+    justify-content:center !important;
+    box-sizing:border-box !important;
+    width:100% !important;
+    min-width:0 !important;
+    max-width:none !important;
+    height:100svh !important;
+    min-height:100svh !important;
+    max-height:100svh !important;
+    margin:0 !important;
+    padding:38px clamp(36px,4vw,73px) !important;
+    border:0 !important;
+    border-radius:0 !important;
+    background:linear-gradient(155deg,rgba(21,26,34,.68) 0%,rgba(20,26,35,.59) 58%,rgba(16,21,30,.67) 100%) !important;
+    backdrop-filter:blur(1.5px) saturate(107%) !important;
+    -webkit-backdrop-filter:blur(1.5px) saturate(107%) !important;
+    box-shadow:-5px 0 22px rgba(6,10,16,.14) !important;
+    overflow-x:hidden !important;
+    overflow-y:auto !important;
+    animation:none !important;
+  }
+  .mq-login-screen #mq-login-reference::before,
+  .mq-login-screen #mq-login-reference::after{
+    content:none !important;
+    display:none !important;
+    background:none !important;
+    border:0 !important;
+    box-shadow:none !important;
+  }
+}
+
+/* Contenedor de alineación invisible, nunca una tarjeta sobre otra. */
+.mq-login-screen #mq-login-reference .mq-login-content{
+  position:relative !important;
+  z-index:2 !important;
+  box-sizing:border-box !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:stretch !important;
+  flex:0 0 auto !important;
+  width:100% !important;
+  min-width:0 !important;
+  max-width:510px !important;
+  margin:auto !important;
+  padding:0 !important;
+  background:transparent !important;
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+}
+
+/* Cabecera: identidad visible, texto directo y jerarquia firme. */
+.mq-login-screen #mq-login-reference .mq-login-content > .mq-login-box-head{
+  display:flex !important;
+  align-items:center !important;
+  gap:18px !important;
+  width:100% !important;
+  max-width:none !important;
+  margin:0 0 37px !important;
+}
+.mq-login-screen #mq-login-reference .mq-login-logo{
+  display:grid !important;
+  place-items:center !important;
+  flex:0 0 65px !important;
+  width:65px !important;
+  height:65px !important;
+  padding:4px !important;
+  border:1px solid rgba(235,238,244,.10) !important;
+  border-radius:7px !important;
+  background:rgba(13,17,25,.16) !important;
+  box-shadow:inset 0 1px rgba(255,255,255,.055) !important;
+}
+.mq-login-screen #mq-login-reference .mq-login-logo img{
+  width:55px !important;
+  height:55px !important;
+  object-fit:contain !important;
+}
+.mq-login-screen #mq-login-reference .mq-login-box-head p{
+  margin:0 0 7px !important;
+  color:#cea69a !important;
+  font-size:10px !important;
+  font-weight:820 !important;
+  letter-spacing:2px !important;
+}
+.mq-login-screen #mq-login-reference .mq-login-box-head h2{
+  margin:0 !important;
+  font-size:clamp(32px,2.7vw,40px) !important;
+  line-height:1.07 !important;
+  font-weight:850 !important;
+  letter-spacing:-1.35px !important;
+  color:#f7f9fc !important;
+}
+.mq-login-screen #mq-login-reference .mq-login-head-accent{color:#d9a08f !important;}
+.mq-login-screen #mq-login-reference .mq-login-box-head div>span:not(.mq-login-head-accent){
+  display:block !important;
+  margin-top:8px !important;
+  color:#c4ccd8 !important;
+  font-size:12px !important;
+  line-height:1.55 !important;
+  font-weight:470 !important;
+}
+
+/* La franja redundante ya se elimino del HTML; ocultar estilos heredados. */
+.mq-login-screen #mq-login-reference .mq-login-access-band{
+  display:none !important;
+}
+
+.mq-login-screen #mq-login-reference .mq-login-content>form{
+  display:flex !important;
+  flex-direction:column !important;
+  gap:20px !important;
+  width:100% !important;
+  max-width:none !important;
+  margin:0 !important;
+}
+.mq-login-screen #mq-login-reference form>label{
+  color:#e6ebf3 !important;
+  font-size:12px !important;
+  font-weight:750 !important;
+  line-height:1.5 !important;
+  letter-spacing:.1px !important;
+}
+.mq-login-screen #mq-login-reference .mq-login-input{
+  display:flex !important;
+  align-items:center !important;
+  gap:13px !important;
+  height:56px !important;
+  min-height:56px !important;
+  margin-top:9px !important;
+  padding:0 15px !important;
+  border:1px solid rgba(193,206,223,.30) !important;
+  border-radius:5px !important;
+  background:rgba(12,18,26,.55) !important;
+  box-shadow:none !important;
+  transition:border-color .18s ease,background .18s ease,box-shadow .18s ease !important;
+}
+.mq-login-screen #mq-login-reference .mq-login-input:hover{
+  border-color:rgba(192,204,220,.52) !important;
+}
+.mq-login-screen #mq-login-reference .mq-login-input:focus-within{
+  border-color:rgba(215,184,172,.64) !important;
+  background:rgba(17,23,32,.68) !important;
+  box-shadow:0 0 0 1px rgba(220,194,185,.09) !important;
+}
+.mq-login-screen #mq-login-reference .mq-login-field-icon{
+  width:19px !important;
+  height:19px !important;
+  flex-basis:19px !important;
+  color:#aeb8c7 !important;
+}
+.mq-login-screen #mq-login-reference .mq-login-input input{
+  color:#f5f7fa !important;
+  font-size:13px !important;
+  outline:0 !important;
+  outline-offset:0 !important;
+  border:0 !important;
+  box-shadow:none !important;
+  background:transparent !important;
+}
+.mq-login-screen #mq-login-reference .mq-login-input input:focus,
+.mq-login-screen #mq-login-reference .mq-login-input input:focus-visible{
+  outline:0 !important;
+  outline-offset:0 !important;
+  box-shadow:none !important;
+  border:0 !important;
+  background:transparent !important;
+}
+.mq-login-screen #mq-login-reference .mq-login-input input::placeholder{
+  color:#9ba7b8 !important;
+}
+.mq-login-screen #mq-login-reference .mq-show-password{
+  border:0 !important;
+  background:transparent !important;
+  color:#e0b0a2 !important;
+  border-radius:4px !important;
+  font-weight:740 !important;
+  font-size:11px !important;
+  padding:0 8px !important;
+  box-shadow:none !important;
+}
+.mq-login-screen #mq-login-reference .mq-show-password:hover{
+  background:rgba(255,255,255,.06) !important;
+}
+.mq-login-screen #mq-login-reference .mq-login-options{
+  min-height:30px !important;
+  margin:0 !important;
+  gap:12px !important;
+}
+.mq-login-screen #mq-login-reference .mq-remember{
+  font-size:11px !important;
+  color:#c1cad7 !important;
+  font-weight:600 !important;
+}
+.mq-login-screen #mq-login-reference .mq-remember input{
+  accent-color:#d19a8a !important;
+}
+.mq-login-screen #mq-login-reference .mq-forgot{
+  font-size:11px !important;
+  color:#e4b2a2 !important;
+  font-weight:700 !important;
+}
+
+/* CTA visible pero no chillón: acabado salmón mate. */
+.mq-login-screen #mq-login-reference .mq-login-submit{
+  position:relative !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  width:100% !important;
+  min-height:54px !important;
+  height:54px !important;
+  margin:3px 0 0 !important;
+  padding:0 42px 0 20px !important;
+  border-radius:5px !important;
+  border:1px solid rgba(224,185,171,.38) !important;
+  background:linear-gradient(105deg,#e58570 0%,#eea088 100%) !important;
+  box-shadow:none !important;
+  color:#262a32 !important;
+  font-size:13px !important;
+  font-weight:830 !important;
+  cursor:pointer !important;
+  transition:background .16s ease,transform .16s ease,box-shadow .16s ease !important;
+}
+.mq-login-screen #mq-login-reference .mq-login-submit:hover:not(:disabled){
+  background:linear-gradient(105deg,#ec9079 0%,#f2ad96 100%) !important;
+  transform:none !important;
+  box-shadow:none !important;
+}
+.mq-login-screen #mq-login-reference .mq-login-submit-arrow{
+  top:10px !important;
+  right:13px !important;
+  width:32px !important;
+  height:32px !important;
+  border:0 !important;
+  border-radius:3px !important;
+  background:transparent !important;
+  color:#3e414a !important;
+  font-size:20px !important;
+  box-shadow:none !important;
+}
+.mq-login-screen #mq-login-reference .mq-login-submit:disabled{
+  background:#707b89 !important;
+  color:#fff !important;
+  box-shadow:none !important;
+  border-color:rgba(255,255,255,.12) !important;
+  cursor:wait !important;
+}
+
+/* Registro: enlace secundario sin otro botón con borde. */
+.mq-login-screen #mq-login-reference .mq-login-content>.mq-login-register{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:16px !important;
+  width:100% !important;
+  max-width:none !important;
+  margin:27px 0 0 !important;
+  padding:23px 0 0 !important;
+  border-top:1px solid rgba(219,229,242,.12) !important;
+}
+.mq-login-screen #mq-login-reference .mq-login-register strong{
+  font-size:12px !important;
+  color:#e8ebf1 !important;
+  font-weight:760 !important;
+}
+.mq-login-screen #mq-login-reference .mq-login-register div>span{
+  font-size:11px !important;
+  color:#b7c0cd !important;
+}
+.mq-login-screen #mq-login-reference .mq-login-register>a{
+  display:inline-flex !important;
+  align-items:center !important;
+  gap:5px !important;
+  padding:6px 0 !important;
+  min-height:34px !important;
+  background:transparent !important;
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  color:#e8b8a9 !important;
+  font-size:12px !important;
+  font-weight:770 !important;
+  text-decoration:none !important;
+  white-space:nowrap !important;
+  transition:color .16s ease !important;
+}
+.mq-login-screen #mq-login-reference .mq-login-register>a:hover{
+  color:#ffdecf !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  transform:none !important;
+  text-decoration:underline !important;
+  text-underline-offset:4px !important;
+}
+.mq-login-screen #mq-login-reference .mq-login-content>.mq-login-card-bottom{
+  display:none !important;
+}
+
+/* La accion de regresar no toma protagonismo del acceso. */
+.mq-login-screen .mq-login-home-button{
+  display:inline-flex !important;
+  align-items:center !important;
+  gap:8px !important;
+  min-height:42px !important;
+  padding:7px 9px !important;
+  border:0 !important;
+  border-radius:4px !important;
+  background:transparent !important;
+  color:#f0f2f6 !important;
+  box-shadow:none !important;
+  backdrop-filter:none !important;
+  animation:none !important;
+  text-decoration:none !important;
+}
+.mq-login-screen .mq-login-home-button .mq-login-home-icon{
+  display:grid !important;
+  place-items:center !important;
+  width:19px !important;
+  height:19px !important;
+  flex:0 0 19px !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  color:#dba596 !important;
+  box-shadow:none !important;
+}
+.mq-login-screen .mq-login-home-button .mq-login-home-icon svg{
+  display:block !important;
+  width:18px !important;
+  height:18px !important;
+  stroke:#dba596 !important;
+}
+.mq-login-screen .mq-login-home-button b{
+  color:#f1f3f7 !important;
+  font-size:12px !important;
+  font-weight:740 !important;
+}
+.mq-login-screen .mq-login-home-button:hover{
+  background:rgba(255,255,255,.05) !important;
+  border:0 !important;
+  box-shadow:none !important;
+  transform:none !important;
+}
+.mq-login-screen :is(a,button,input):focus-visible{
+  outline:2px solid #e4b2a2 !important;
+  outline-offset:3px !important;
+}
+
+/* Control real de altura y teclado para móviles. */
+@media (min-width:1001px) and (max-height:760px){
+  .mq-login-screen #mq-login-reference{
+    justify-content:flex-start !important;
+    padding-block:24px !important;
+  }
+  .mq-login-screen #mq-login-reference .mq-login-content{
+    margin:auto !important;
+  }
+  .mq-login-screen #mq-login-reference .mq-login-content>.mq-login-box-head{
+    margin-bottom:20px !important;
+  }
+  .mq-login-screen #mq-login-reference .mq-login-content>form{
+    gap:13px !important;
+  }
+  .mq-login-screen #mq-login-reference .mq-login-content>.mq-login-register{
+    margin-top:20px !important;
+    padding-top:17px !important;
+  }
+}
+@media (max-width:1000px){
+  .mq-login-screen #mq-login-reference .mq-login-content{
+    max-width:510px !important;
+    margin:auto !important;
+  }
+  .mq-login-screen #mq-login-reference::after{
+    display:none !important;
+  }
+}
+@media (max-width:480px){
+  .mq-login-screen #mq-login-reference .mq-login-logo{
+    width:56px !important;
+    height:56px !important;
+    min-width:56px !important;
+    flex-basis:56px !important;
+  }
+  .mq-login-screen #mq-login-reference .mq-login-logo img{
+    width:47px !important;
+    height:47px !important;
+  }
+  .mq-login-screen #mq-login-reference .mq-login-content>.mq-login-box-head{
+    gap:12px !important;
+    margin-bottom:22px !important;
+  }
+  .mq-login-screen #mq-login-reference .mq-login-content>form{
+    gap:15px !important;
+  }
+  .mq-login-screen #mq-login-reference .mq-login-content>.mq-login-register{
+    flex-direction:column !important;
+    align-items:flex-start !important;
+    gap:10px !important;
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  .mq-login-screen .mq-login-home-button,
+  .mq-login-screen #mq-login-reference .mq-login-submit{
+    animation:none !important;
+    transition:none !important;
+  }
+}
+
+/* En tabletas y celulares conservar transparencia sin sacrificar contraste. */
+@media (max-width:1000px){
+  .mq-login-screen #mq-login-reference{
+    background:linear-gradient(145deg,rgba(26,31,40,.77),rgba(19,24,33,.81)) !important;
+    backdrop-filter:blur(2px) saturate(105%) !important;
+    -webkit-backdrop-filter:blur(2px) saturate(105%) !important;
+    border-radius:8px !important;
+    border:1px solid rgba(218,228,241,.16) !important;
+    box-shadow:0 9px 25px rgba(0,0,0,.17) !important;
+  }
+  .mq-login-screen #mq-login-reference::before,
+  .mq-login-screen #mq-login-reference::after{
+    content:none !important;
+    display:none !important;
+  }
+}
+
+
+/* MALLQUI GYM /LOGIN · ENTRADA CINEMATOGRAFICA ACCESIBLE · 2026-12-08 */
+/*
+ * Secuencia ligera de entrada. Solo afecta a /login; conserva el fondo,
+ * el formulario y las funciones originales. Se animan elementos interiores
+ * porque el panel lateral ocupa todo el alto en escritorio.
+ */
+@keyframes mqLoginWelcomeReveal {
+  0%   { opacity:0; transform:translate3d(-27px,14px,0); filter:blur(5px); }
+  55%  { filter:blur(0); }
+  100% { opacity:1; transform:translate3d(0,0,0); filter:blur(0); }
+}
+@keyframes mqLoginDetailReveal {
+  0%   { opacity:0; transform:translate3d(0,18px,0); }
+  100% { opacity:1; transform:translate3d(0,0,0); }
+}
+@keyframes mqLoginFormReveal {
+  0%   { opacity:0; transform:translate3d(18px,12px,0); }
+  100% { opacity:1; transform:translate3d(0,0,0); }
+}
+@keyframes mqLoginLineReveal {
+  from { opacity:0; transform:scaleX(.12); }
+  to   { opacity:1; transform:scaleX(1); }
+}
+
+/* Texto principal, de izquierda a derecha, sin alterar tamaños ni posiciones. */
+.mq-login-screen .mq-login-story-eyebrow {
+  animation:mqLoginDetailReveal .65s cubic-bezier(.18,.75,.26,1) .08s both;
+}
+.mq-login-screen .mq-login-story-line {
+  transform-origin:left center;
+  animation:mqLoginLineReveal .8s cubic-bezier(.18,.75,.26,1) .29s both;
+}
+.mq-login-screen .mq-login-hero-copy h1 {
+  animation:mqLoginWelcomeReveal .98s cubic-bezier(.18,.82,.22,1) .23s both;
+}
+.mq-login-screen .mq-login-hero-copy .mq-login-story-lead {
+  animation:mqLoginDetailReveal .75s cubic-bezier(.18,.75,.26,1) .50s both;
+}
+.mq-login-screen .mq-login-hero-copy .mq-login-story-caption {
+  animation:mqLoginDetailReveal .7s cubic-bezier(.18,.75,.26,1) .67s both;
+}
+
+/* Secuencia del acceso: logotipo, datos, acciones y registro. */
+.mq-login-screen #mq-login-reference .mq-login-content > .mq-login-box-head {
+  animation:mqLoginFormReveal .75s cubic-bezier(.18,.75,.26,1) .30s both;
+}
+.mq-login-screen #mq-login-reference .mq-login-content > form > label:nth-of-type(1) {
+  animation:mqLoginFormReveal .7s cubic-bezier(.18,.75,.26,1) .45s both;
+}
+.mq-login-screen #mq-login-reference .mq-login-content > form > label:nth-of-type(2) {
+  animation:mqLoginFormReveal .7s cubic-bezier(.18,.75,.26,1) .57s both;
+}
+.mq-login-screen #mq-login-reference .mq-login-content > form > .mq-login-options {
+  animation:mqLoginFormReveal .65s cubic-bezier(.18,.75,.26,1) .68s both;
+}
+.mq-login-screen #mq-login-reference .mq-login-content > form > .mq-login-submit {
+  animation:mqLoginDetailReveal .74s cubic-bezier(.18,.75,.26,1) .78s both;
+}
+.mq-login-screen #mq-login-reference .mq-login-content > .mq-login-register {
+  animation:mqLoginDetailReveal .72s cubic-bezier(.18,.75,.26,1) .92s both;
+}
+
+/* Los mensajes de validación aparecen con suavidad si se muestran después. */
+.mq-login-screen #mq-login-reference .mq-login-content :is(.mq-login-error,.mq-login-success) {
+  animation:mqLoginDetailReveal .24s ease-out both;
+}
+
+/* Evita mareos y respeta ajustes de accesibilidad del dispositivo. */
+@media (prefers-reduced-motion:reduce) {
+  .mq-login-screen .mq-login-story-eyebrow,
+  .mq-login-screen .mq-login-story-line,
+  .mq-login-screen .mq-login-hero-copy h1,
+  .mq-login-screen .mq-login-hero-copy .mq-login-story-lead,
+  .mq-login-screen .mq-login-hero-copy .mq-login-story-caption,
+  .mq-login-screen #mq-login-reference .mq-login-content > .mq-login-box-head,
+  .mq-login-screen #mq-login-reference .mq-login-content > form > label,
+  .mq-login-screen #mq-login-reference .mq-login-content > form > .mq-login-options,
+  .mq-login-screen #mq-login-reference .mq-login-content > form > .mq-login-submit,
+  .mq-login-screen #mq-login-reference .mq-login-content > .mq-login-register,
+  .mq-login-screen #mq-login-reference .mq-login-content :is(.mq-login-error,.mq-login-success) {
+    animation:none !important;
+    filter:none !important;
+    opacity:1 !important;
+    transform:none !important;
+  }
+}

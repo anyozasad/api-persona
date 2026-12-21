@@ -1,0 +1,73 @@
+/*
+ * Mallqui Gym: restauración del esquema solicitado antes de Mantis.
+ * Esta capa no cambia posiciones, tamaños, rutas ni componentes.
+ * Blanco/gris suave + sidebar carbón + acentos verde lima.
+ * Solo se aplica a la interfaz en modo claro.
+ */
+.admin-shell.admin-home-redesign.mg-mantis-green {
+  --mg-mantis-accent:#babdc1;
+  --mg-mantis-accent-soft:#e8ebf0;
+  --mg-mantis-page:#f7f9f8;
+  --mg-mantis-ink:#272829;
+}
+.admin-shell.admin-home-redesign.mg-mantis-green:not(.mg-mantis-dark)>.mg-current-content{
+  background:#f7f9f8!important;
+}
+.admin-shell.admin-home-redesign.mg-mantis-green:not(.mg-mantis-dark)>.mg-current-sidebar{
+  background:#171d1e!important;
+  border-right:1px solid #30383b!important;
+  box-shadow:1px 0 10px rgba(0,0,0,.12)!important;
+}
+.admin-shell.admin-home-redesign.mg-mantis-green:not(.mg-mantis-dark) .mg-current-sidebar .mg-brand{
+  border-bottom-color:#30383b!important;
+}
+.admin-shell.admin-home-redesign.mg-mantis-green:not(.mg-mantis-dark) .mg-current-sidebar .mg-brand strong{
+  color:#f8f9f5!important;
+}
+.admin-shell.admin-home-redesign.mg-mantis-green:not(.mg-mantis-dark) .mg-current-sidebar .mg-brand b{
+  color:#cdd0d4!important;
+}
+.admin-shell.admin-home-redesign.mg-mantis-green:not(.mg-mantis-dark) .mg-current-sidebar .mg-brand-icon{
+  background:#cdd0d4!important;
+  color:#1b1c1c!important;
+}
+.admin-shell.admin-home-redesign.mg-mantis-green:not(.mg-mantis-dark) .mg-current-sidebar .mg-nav-caption{
+  color:#9faeb0!important;
+}
+.admin-shell.admin-home-redesign.mg-mantis-green:not(.mg-mantis-dark) .mg-current-sidebar .crossfit-sidebar-nav button{
+  color:#d0d3d8!important;
+}
+.admin-shell.admin-home-redesign.mg-mantis-green:not(.mg-mantis-dark) .mg-current-sidebar .crossfit-sidebar-nav button .admin-main-nav-icon{
+  color:#c2c5c9!important;
+}
+.admin-shell.admin-home-redesign.mg-mantis-green:not(.mg-mantis-dark) .mg-current-sidebar .crossfit-sidebar-nav button:hover{
+  color:#fff!important;
+  background:#353637!important;
+}
+.admin-shell.admin-home-redesign.mg-mantis-green:not(.mg-mantis-dark) .mg-current-sidebar .crossfit-sidebar-nav button.active{
+  color:#d5d8dd!important;
+  background:#373739!important;
+}
+.admin-shell.admin-home-redesign.mg-mantis-green:not(.mg-mantis-dark) .mg-current-sidebar .crossfit-sidebar-nav button.active .admin-main-nav-icon{
+  color:#d5d8dd!important;
+}
+.admin-shell.admin-home-redesign.mg-mantis-green:not(.mg-mantis-dark) .mg-current-sidebar .cf-nav-children{
+  border-left-color:#414243!important;
+}
+.admin-shell.admin-home-redesign.mg-mantis-green:not(.mg-mantis-dark) .mg-current-sidebar .mg-sidebar-bottom{
+  border-top-color:#30383b!important;
+}
+.admin-shell.admin-home-redesign.mg-mantis-green:not(.mg-mantis-dark) .mg-current-sidebar .mg-sidebar-bottom button{
+  color:#d0d3d8!important;
+}
+.admin-shell.admin-home-redesign.mg-mantis-green:not(.mg-mantis-dark) .mg-current-sidebar .mg-sidebar-bottom button:hover{
+  background:#353637!important;
+}
+.admin-shell.admin-home-redesign.mg-mantis-green:not(.mg-mantis-dark) .mg-mantis-breadcrumb button:hover{
+  color:#5a5b5d!important;
+}
+/* Texto verde oscuro sobre blanco: contraste suficiente en los enlaces. */
+.admin-shell.admin-home-redesign.mg-mantis-green:not(.mg-mantis-dark) .mg-current-content a,
+.admin-shell.admin-home-redesign.mg-mantis-green:not(.mg-mantis-dark) .mg-current-content .mg-advanced-tools-head small{
+  color:#545658;
+}

@@ -1,0 +1,287 @@
+/* Mallqui Gym - ajustes finales de claridad sin alterar la lógica de persistencia */
+.admin-shell.admin-home-redesign .mg-class-page{
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:24px!important;
+}
+.admin-shell.admin-home-redesign .mg-class-page>.mg-clarity-intro{
+  margin:0;color:#415366;font-size:16px;line-height:1.5;
+}
+.admin-shell.admin-home-redesign .mg-class-page>.mg-class-editor{width:100%;max-width:840px;box-sizing:border-box;}
+.admin-shell.admin-home-redesign .mg-class-list{width:100%;min-width:0;}
+.admin-shell.admin-home-redesign .mg-class-table{width:100%!important;min-width:0!important;table-layout:auto;}
+.admin-shell.admin-home-redesign .mg-class-table th,
+.admin-shell.admin-home-redesign .mg-class-table td{padding:16px 12px!important;font-size:14px!important;line-height:1.45!important;vertical-align:middle!important;white-space:normal!important;}
+.admin-shell.admin-home-redesign .mg-class-table th{font-size:12px!important;white-space:nowrap!important;}
+.admin-shell.admin-home-redesign .mg-cell-name{min-width:160px;overflow-wrap:anywhere;}
+.admin-shell.admin-home-redesign .mg-cell-name b{display:block;font-size:15px;line-height:1.45;}
+.admin-shell.admin-home-redesign .mg-cell-name small{display:block;font-size:12px;line-height:1.5;margin-top:5px;color:#667781;}
+.admin-shell.admin-home-redesign .mg-cell-time{min-width:116px;font-weight:650;font-variant-numeric:tabular-nums;}
+.admin-shell.admin-home-redesign .mg-table-actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center;}
+.admin-shell.admin-home-redesign .mg-table-actions button{min-height:39px!important;font-size:13px!important;padding:9px 13px!important;white-space:nowrap;}
+.admin-shell.admin-home-redesign .mg-readable-status{display:inline-flex;align-items:center;padding:7px 11px;border-radius:100px;background:#f1f3f5;color:#566573;font-weight:700;font-size:13px!important;white-space:nowrap;}
+.admin-shell.admin-home-redesign .mg-readable-status.is-active{background:#e7eaef;color:#58595b;}
+.admin-shell.admin-home-redesign .mg-required-cta{align-items:start;grid-column:1/-1;}
+.admin-shell.admin-home-redesign .mg-required-cta button{display:block;margin-top:12px;font-size:14px;min-height:42px;}
+.admin-shell.admin-home-redesign .mg-plan-page .admin-form-card,
+.admin-shell.admin-home-redesign .mg-plan-page .admin-list-card{min-width:0;}
+.admin-shell.admin-home-redesign .mg-plan-page .management-heading h2{font-size:23px!important;line-height:1.25;}
+.admin-shell.admin-home-redesign .mg-published-plans{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;}
+.admin-shell.admin-home-redesign .mg-published-plan{border:1px solid #d9dce1;border-radius:16px;background:#fff;padding:18px;box-shadow:0 3px 12px rgba(37,38,39,.035);}
+.admin-shell.admin-home-redesign .mg-plan-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
+.admin-shell.admin-home-redesign .mg-plan-card-top h3{font-size:19px!important;line-height:1.3;margin:0 0 8px;color:#213343;}
+.admin-shell.admin-home-redesign .mg-published-plan>p{margin:4px 0 14px;font-size:14px;line-height:1.5;color:#586a75;}
+.admin-shell.admin-home-redesign .mg-plan-card-details{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:12px 0;margin-bottom:12px;border-top:1px solid #e6e9ee;}
+.admin-shell.admin-home-redesign .mg-plan-card-details span{font-size:14px;color:#42566a;}
+.admin-shell.admin-home-redesign .mg-plan-card-details b{font-size:25px;color:#323334;white-space:nowrap;}
+.admin-shell.admin-home-redesign .mg-plan-publication-warning,
+.admin-shell.admin-home-redesign .mg-empty-public-plans{margin:10px 0 18px;padding:14px;border-radius:12px;background:#eef1f7;color:#745213;font-size:14px;line-height:1.55;}
+.admin-shell.admin-home-redesign .mg-other-plans{margin-top:22px;border:1px solid #e2e7eb;border-radius:13px;padding:12px 15px;}
+.admin-shell.admin-home-redesign .mg-other-plans .mg-other-plan-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;padding:10px 12px;border:0;border-radius:10px;background:#e9ecf1;color:#3f4042;text-align:left;font-size:15px!important;font-weight:750;cursor:pointer;}
+.admin-shell.admin-home-redesign .mg-other-plans .mg-other-plan-toggle:hover{background:#e0e4e9;}
+.admin-shell.admin-home-redesign .mg-other-plans .mg-other-plan-toggle:focus-visible{outline:3px solid #aeb1b4;outline-offset:2px;}
+.admin-shell.admin-home-redesign .mg-other-plans>summary{font-weight:750;cursor:pointer;min-height:40px;display:list-item;font-size:15px;line-height:40px;color:#3f4042;}
+.admin-shell.admin-home-redesign .mg-other-plans>p{font-size:13px;color:#667783;line-height:1.5;}
+.admin-shell.admin-home-redesign .mg-legacy-plan-table{min-width:680px;}
+.admin-shell.admin-home-redesign .mg-legacy-plan-table th,
+.admin-shell.admin-home-redesign .mg-legacy-plan-table td{font-size:13px!important;line-height:1.5!important;padding:12px!important;vertical-align:middle!important;}
+.admin-shell.admin-home-redesign .routine-management{align-items:start;gap:24px!important;}
+.admin-shell.admin-home-redesign .routine-editor-card .management-heading h2{font-size:24px!important;}
+.admin-shell.admin-home-redesign .routine-editor-card .management-heading p{font-size:14px!important;line-height:1.5!important;}
+.admin-shell.admin-home-redesign .mg-routine-step{display:flex;align-items:center;gap:11px;margin:20px 0 14px;font-size:18px!important;line-height:1.35;color:#323334;}
+.admin-shell.admin-home-redesign .mg-routine-step>span{display:grid;place-items:center;width:32px;height:32px;min-width:32px;border-radius:50%;background:#e4e7ec;color:#444547;font-weight:850;font-size:15px;}
+.admin-shell.admin-home-redesign .routine-profile-helper{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin:18px 0;padding:16px!important;}
+.admin-shell.admin-home-redesign .routine-profile-helper>*{min-width:0;}
+.admin-shell.admin-home-redesign .routine-profile-helper strong{display:block;font-size:16px!important;line-height:1.4;}
+.admin-shell.admin-home-redesign .routine-profile-helper small{display:block;font-size:13px!important;line-height:1.5;margin-top:5px;}
+.admin-shell.admin-home-redesign .routine-profile-helper button{white-space:normal!important;min-height:44px!important;font-size:14px!important;}
+.admin-shell.admin-home-redesign .routine-management input,
+.admin-shell.admin-home-redesign .routine-management select,
+.admin-shell.admin-home-redesign .routine-management textarea{font-size:15px!important;}
+.admin-shell.admin-home-redesign .routine-management label{font-size:13px!important;line-height:1.4;}
+.admin-shell.admin-home-redesign .mg-class-page .mg-clarity-form input,
+.admin-shell.admin-home-redesign .mg-class-page .mg-clarity-form select{font-size:15px!important;min-height:44px;}
+@media(max-width:1000px){
+  .admin-shell.admin-home-redesign .mg-plan-page{grid-template-columns:minmax(0,1fr)!important;}
+  .admin-shell.admin-home-redesign .mg-class-table{min-width:800px!important;}
+  .admin-shell.admin-home-redesign .mg-class-list .table-wrap{overflow-x:auto;}
+  .admin-shell.admin-home-redesign .routine-management{grid-template-columns:minmax(0,1fr)!important;}
+}
+@media(max-width:650px){
+ .admin-shell.admin-home-redesign .mg-class-page,
+ .admin-shell.admin-home-redesign .mg-plan-page{gap:16px!important;}
+ .admin-shell.admin-home-redesign .mg-class-page .form-row{grid-template-columns:minmax(0,1fr)!important;}
+ .admin-shell.admin-home-redesign .mg-published-plan{padding:15px;}
+ .admin-shell.admin-home-redesign .mg-plan-card-top{flex-wrap:wrap;}
+ .admin-shell.admin-home-redesign .mg-table-actions button{flex:1 1 auto;}
+ .admin-shell.admin-home-redesign .mg-routine-first-row{display:grid!important;grid-template-columns:minmax(0,1fr)!important;}
+}
+/* Buscador contextual de Membresías. No modifica los estilos del resto del panel. */
+.admin-shell.admin-home-redesign .mg-membership-search{
+  display:flex;align-items:center;flex-wrap:wrap;gap:10px;
+  margin:8px 0 14px;padding:11px 12px;
+  border:1px solid #dcdfe4;border-radius:12px;background:#f7faf6;
+}
+.admin-shell.admin-home-redesign .mg-membership-search-input{
+  display:flex;align-items:center;gap:9px;flex:1 1 260px;min-width:0;
+  border:1px solid #d0d3d7;border-radius:9px;background:#fff;
+  padding:0 12px;min-height:44px;color:#57585a;
+}
+.admin-shell.admin-home-redesign .mg-membership-search-input:focus-within{
+  border-color:#85878a;outline:3px solid rgba(179,182,186,.27);
+}
+.admin-shell.admin-home-redesign .mg-membership-search-input>span{
+  font-size:23px;line-height:1;flex:0 0 auto;color:#595a5c;
+}
+.admin-shell.admin-home-redesign .mg-membership-search-input>input{
+  width:100%;min-width:0;min-height:42px;border:0!important;box-shadow:none!important;
+  outline:none!important;background:transparent!important;color:#2b2c2d!important;
+  font-size:14px!important;
+}
+.admin-shell.admin-home-redesign .mg-membership-search-input>input::placeholder{
+  color:#727477!important;opacity:1;
+}
+.admin-shell.admin-home-redesign .mg-membership-search-clear{
+  border:1px solid #d3d7db;border-radius:8px;background:#fff;color:#414243;
+  padding:10px 14px;min-height:42px;font-size:13px;font-weight:750;cursor:pointer;
+}
+.admin-shell.admin-home-redesign .mg-membership-search-clear:hover{background:#e6e9ee;}
+.admin-shell.admin-home-redesign .mg-membership-search-count{
+  margin-left:auto;color:#525455;font-size:12px;font-weight:750;white-space:nowrap;
+}
+.admin-shell.admin-home-redesign .mg-membership-search-empty{
+  text-align:center;color:#5c5d5f;padding:24px 12px!important;line-height:1.55;
+}
+.admin-shell.admin-home-redesign .mg-membership-search-empty button{
+  display:inline-flex;margin:7px 0 0 9px;padding:8px 12px;border:0;border-radius:6px;
+  background:#e5e9ee;color:#47484a;font-weight:750;cursor:pointer;
+}
+@media(max-width:680px){
+  .admin-shell.admin-home-redesign .mg-membership-search{padding:10px;}
+  .admin-shell.admin-home-redesign .mg-membership-search-input{flex-basis:100%;}
+  .admin-shell.admin-home-redesign .mg-membership-search-count{margin-left:0;}
+}
+
+/* Reservas: contador legible; corrige altura fija heredada del estilo general.
+   Evita que “11 reservas” desborde el fondo verde de 32 px. */
+.admin-shell.admin-home-redesign .mg-current-workspace
+.mg-reservas-ui .management-heading > .mg-reserva-total {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 auto !important;
+  width: max-content !important;
+  min-width: max-content !important;
+  max-width: 100% !important;
+  height: auto !important;
+  min-height: 36px !important;
+  box-sizing: border-box !important;
+  padding: 8px 14px !important;
+  border-radius: 999px !important;
+  font-size: 13px !important;
+  font-weight: 750 !important;
+  line-height: 1.3 !important;
+  letter-spacing: 0 !important;
+  white-space: nowrap !important;
+  background: #e8ebf0 !important;
+  color: #373839 !important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace
+.mg-reservas-ui .management-heading:has(> .mg-reserva-total) {
+  flex-wrap: wrap !important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace
+.mg-reservas-ui .management-heading:has(> .mg-reserva-total) > div {
+  min-width: 0 !important;
+  flex: 1 1 230px !important;
+}
+
+/* Búsquedas por módulo: igual estilo que Membresías y Reservas, sin cambiar formularios. */
+.admin-shell.admin-home-redesign .mg-context-search{
+  margin:12px 0 14px!important;
+  width:100%;
+  box-sizing:border-box;
+}
+.admin-shell.admin-home-redesign .mg-context-search .mg-membership-search-input{
+  min-width:180px;max-width:100%;
+}
+.admin-shell.admin-home-redesign .mg-context-empty{
+  margin:0 0 12px;padding:13px 15px;border:1px solid #dcdfe4;
+  border-radius:9px;background:#f7faf5;color:#5d5e60;font-size:13px;
+  line-height:1.55;
+}
+.admin-shell.admin-home-redesign .mg-context-empty button{
+  margin-left:8px;min-height:34px;padding:6px 10px;border:1px solid #c9cbd0;
+  border-radius:8px;background:#fff;color:#4a4b4d;font-weight:750;cursor:pointer;
+}
+@media(max-width:650px){
+  .admin-shell.admin-home-redesign .mg-context-search .mg-membership-search-input{
+    flex-basis:100%;min-width:0;
+  }
+  .admin-shell.admin-home-redesign .mg-context-search .mg-membership-search-count{
+    white-space:normal;
+  }
+}
+/* Orientación para el administrador: guías claras sin cambiar los módulos existentes. */
+.admin-shell.admin-home-redesign .mg-tarea-ayuda{
+  margin:5px 0 0!important;font-size:13px!important;
+  line-height:1.55!important;color:#5a5b5d!important;
+}
+.admin-shell.admin-home-redesign .mg-tarea-ayuda strong{color:#353637!important;}
+.admin-shell.admin-home-redesign .mg-first-steps{
+  margin:0 0 18px;padding:18px 20px;border:1px solid #d8dbe0;
+  border-radius:16px;background:#fff;box-shadow:0 3px 14px rgba(42,42,43,.035);
+}
+.admin-shell.admin-home-redesign .mg-first-steps-heading span{
+  display:block;color:#6c6e70;font-size:11px;font-weight:850;letter-spacing:.08em;
+}
+.admin-shell.admin-home-redesign .mg-first-steps-heading h3{
+  margin:5px 0 5px;color:#2f3031;font-size:21px;font-weight:850;line-height:1.25;
+}
+.admin-shell.admin-home-redesign .mg-first-steps-heading p{
+  margin:0 0 14px;font-size:13px;line-height:1.5;color:#5f6062;
+}
+.admin-shell.admin-home-redesign .mg-first-steps-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;
+}
+.admin-shell.admin-home-redesign .mg-first-step{
+  display:flex;align-items:center;gap:12px;min-height:80px;
+  padding:13px;border:1px solid #d7dadf;border-radius:11px;
+  background:#f8fbf6;color:#323334;cursor:pointer;text-align:left;
+  font:inherit;min-width:0;transition:border-color .15s,background .15s;
+}
+.admin-shell.admin-home-redesign .mg-first-step:hover{
+  background:#e9ecf1;border-color:#abadb1;
+}
+.admin-shell.admin-home-redesign .mg-first-step:focus-visible{
+  outline:3px solid #b1b3b7;outline-offset:2px;
+}
+.admin-shell.admin-home-redesign .mg-first-step-num{
+  display:grid;place-items:center;flex:0 0 36px;height:36px;
+  background:#e0e3e8;border-radius:9px;color:#56585a;font-weight:850;font-size:14px;
+}
+.admin-shell.admin-home-redesign .mg-first-step-info{
+  display:flex;flex-direction:column;gap:4px;min-width:0;flex:1;
+}
+.admin-shell.admin-home-redesign .mg-first-step-info strong{
+  color:#2f3031;font-size:14px;line-height:1.3;font-weight:850;
+}
+.admin-shell.admin-home-redesign .mg-first-step-info small{
+  color:#67696b;font-size:12px;line-height:1.4;
+}
+.admin-shell.admin-home-redesign .mg-first-step-go{
+  flex:0 0 auto;color:#5b5c5e;font-size:20px;font-weight:800;
+}
+.admin-shell.admin-home-redesign .mg-first-steps-note{
+  margin:13px 0 0;color:#67696b;font-size:12px;line-height:1.55;
+}
+@media(max-width:980px){
+  .admin-shell.admin-home-redesign .mg-first-steps-grid{
+    grid-template-columns:1fr;
+  }
+  .admin-shell.admin-home-redesign .mg-first-step{min-height:62px;}
+}
+@media(max-width:600px){
+  .admin-shell.admin-home-redesign .mg-first-steps{padding:15px 13px;}
+  .admin-shell.admin-home-redesign .mg-first-steps-heading h3{font-size:18px;}
+}
+/* Ayuda de botones en cada módulo: cerrada por defecto para evitar saturación. */
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-button-guide{
+  margin:0!important;padding:0!important;border:1px solid #dde0e5!important;
+  border-radius:10px!important;background:#f9fbf7!important;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-button-guide>summary{
+  display:list-item;cursor:pointer;list-style-position:inside;
+  padding:11px 14px;color:#454647;font-size:13px;font-weight:780;
+  line-height:1.4;border-radius:10px;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-button-guide>summary:hover{
+  background:#e8ecf1;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-button-guide>summary:focus-visible{
+  outline:2px solid #888a8d;outline-offset:2px;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-button-guide[open]>summary{
+  border-bottom:1px solid #dde0e5;border-radius:10px 10px 0 0;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-button-guide-list{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;padding:12px 14px;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-button-guide-list>div{
+  min-width:0;display:flex;flex-direction:column;gap:4px;
+  padding:12px;border:1px solid #dfe2e7;border-radius:9px;background:#fff;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-button-guide-list strong{
+  font-size:13px;color:#393a3b;line-height:1.45;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-button-guide-list span{
+  font-size:12px;line-height:1.55;color:#5b5c5e;
+}
+.admin-shell.admin-home-redesign .mg-current-workspace .mg-button-guide-note{
+  margin:0!important;padding:0 14px 12px!important;color:#6f7173!important;
+  font-size:12px!important;line-height:1.5!important;
+}
+@media(max-width:720px){
+  .admin-shell.admin-home-redesign .mg-current-workspace .mg-button-guide-list{
+    grid-template-columns:1fr;
+  }
+}

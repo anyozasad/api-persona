@@ -1,0 +1,39 @@
+{
+  "name": "mallqui-gym-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "ng serve",
+    "build": "ng build",
+    "test": "ng test",
+    "reparar:clientes": "powershell -NoProfile -ExecutionPolicy Bypass -File ..\\..\\scripts\\INICIAR_DASHBOARD.ps1 -RepararClientes",
+    "reparar:membresias": "powershell -NoProfile -ExecutionPolicy Bypass -File ..\\..\\scripts\\INICIAR_DASHBOARD.ps1 -RepararMembresias",
+    "reparar:sistema": "powershell -NoProfile -ExecutionPolicy Bypass -File ..\\..\\scripts\\INICIAR_DASHBOARD.ps1 -Migrar",
+    "reparar:progreso": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"Set-Location ..\\\\..\\\\BACKEND; & C:\\\\xampp\\\\php\\\\php.exe artisan db:asegurar-progreso; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; & C:\\\\xampp\\\\php\\\\php.exe artisan optimize:clear\""
+  },
+  "dependencies": {
+    "@angular/common": "^20.0.0",
+    "@angular/compiler": "^20.0.0",
+    "@angular/core": "^20.0.0",
+    "@angular/forms": "^20.0.0",
+    "@angular/platform-browser": "^20.0.0",
+    "@angular/router": "^20.0.0",
+    "@vercel/functions": "4.0.6",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.8.0",
+    "zone.js": "~0.15.0"
+  },
+  "devDependencies": {
+    "@angular-devkit/build-angular": "^20.0.0",
+    "@angular/cli": "^20.0.0",
+    "@angular/compiler-cli": "^20.0.0",
+    "typescript": "~5.8.0",
+    "@types/jasmine": "~5.1.0",
+    "jasmine-core": "~5.7.0",
+    "karma": "~6.4.0",
+    "karma-chrome-launcher": "~3.2.0",
+    "karma-coverage": "~2.2.0",
+    "karma-jasmine": "~5.1.0",
+    "karma-jasmine-html-reporter": "~2.1.0"
+  }
+}

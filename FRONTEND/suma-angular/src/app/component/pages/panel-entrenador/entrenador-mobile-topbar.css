@@ -1,0 +1,209 @@
+/* Mallqui Gym: entrenador usable en teléfonos; sin cambiar la lógica. */
+@media(max-width:700px){
+  .trainer-page,
+  .trainer-page .trainer-content{
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    overflow-x:clip!important;
+  }
+  .trainer-page .trainer-content{
+    padding:16px 12px 52px!important;
+  }
+  .trainer-page .trainer-topbar{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    align-items:start!important;
+    gap:12px!important;
+    padding:0 0 14px!important;
+    margin:0 0 17px!important;
+  }
+  .trainer-page .trainer-topbar>div:first-child{
+    min-width:0!important;
+    max-width:100%!important;
+  }
+  .trainer-page .trainer-topbar h1{
+    font-size:clamp(22px,6vw,28px)!important;
+    line-height:1.18!important;
+    letter-spacing:-.45px!important;
+    margin:5px 0!important;
+    overflow-wrap:anywhere!important;
+  }
+  .trainer-page .trainer-topbar p{
+    font-size:12px!important;
+    line-height:1.45!important;
+    max-width:100%!important;
+    overflow-wrap:anywhere!important;
+  }
+  .trainer-page .trainer-topbar .trainer-toolbar{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) 44px!important;
+    align-items:center!important;
+    gap:8px!important;
+    width:100%!important;
+    min-width:0!important;
+    margin:0!important;
+  }
+  .trainer-page .trainer-topbar .trainer-last-sync{
+    grid-column:1/-1!important;
+    white-space:normal!important;
+    font-size:11px!important;
+    min-width:0!important;
+    margin-bottom:1px!important;
+  }
+  .trainer-page .trainer-topbar .trainer-refresh{
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    height:44px!important;
+    min-height:44px!important;
+    padding:8px 12px!important;
+    border-radius:4px!important;
+    white-space:nowrap!important;
+    font-size:12px!important;
+  }
+  .trainer-page .trainer-topbar .trainer-top-exit{
+    display:inline-flex!important;
+    width:44px!important;
+    height:44px!important;
+    min-height:44px!important;
+    flex-basis:44px!important;
+    margin:0!important;
+    padding:0!important;
+    align-items:center!important;
+    justify-content:center!important;
+    border-radius:4px!important;
+    aspect-ratio:auto!important;
+    box-shadow:none!important;
+  }
+  .trainer-page .trainer-sidebar{
+    min-width:0!important;
+    max-width:100%!important;
+    overflow-x:hidden!important;
+  }
+  .trainer-page .trainer-sidebar .trainer-menu{
+    display:flex!important;
+    flex-wrap:nowrap!important;
+    justify-content:flex-start!important;
+    overflow-x:auto!important;
+    overscroll-behavior-inline:contain!important;
+    gap:5px!important;
+    padding-bottom:4px!important;
+    scrollbar-width:thin!important;
+  }
+  .trainer-page .trainer-sidebar .trainer-menu button{
+    flex:0 0 auto!important;
+    min-height:44px!important;
+    border-radius:4px!important;
+    white-space:nowrap!important;
+    margin:0!important;
+    box-shadow:none!important;
+  }
+}
+@media(max-width:360px){
+  .trainer-page .trainer-topbar .trainer-toolbar{grid-template-columns:minmax(0,1fr) 44px!important;}
+  .trainer-page .trainer-topbar .trainer-top-exit{width:44px!important;height:44px!important;min-height:44px!important}
+}
+
+/* Controles cómodos y contenedores ajustados al ancho del teléfono. */
+@media(max-width:700px){
+  .trainer-page .trainer-content,
+  .trainer-page .trainer-topbar,
+  .trainer-page .trainer-topbar .trainer-toolbar{box-sizing:border-box!important;}
+  .trainer-page .trainer-topbar .trainer-toolbar .trainer-refresh{font-size:14px!important;gap:8px!important;}
+  .trainer-page .trainer-topbar .trainer-toolbar .trainer-top-exit svg{width:22px!important;height:22px!important;flex-shrink:0!important;}
+  .trainer-page .trainer-sidebar .trainer-menu button{min-height:44px!important;}
+  .trainer-page .trainer-table-wrap{min-width:0!important;max-width:100%!important;overflow-x:auto!important;}
+}
+
+
+/* GUÍA COMPACTA POR TAREA DEL ENTRENADOR */
+.trainer-page .trainer-one-task-guide{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  margin:14px 24px 10px;padding:12px 17px;border:1px solid #d7dfe8;
+  border-left:3px solid #43576d;background:#f5f7fa;border-radius:4px;
+}
+.trainer-page .trainer-one-task-guide div{min-width:0}
+.trainer-page .trainer-one-task-guide b{font-size:13px;color:#1f3041}
+.trainer-page .trainer-one-task-guide p{font-size:13px;color:#42576b;line-height:1.5;margin:5px 0 0}
+.trainer-page .trainer-one-task-guide details{flex:0 0 auto;max-width:100%}
+.trainer-page .trainer-one-task-guide summary{
+  display:block;cursor:pointer;padding:9px 13px;background:#e4eaf0;
+  border:1px solid #c7d1dc;color:#25374a;border-radius:3px;font-size:12px;font-weight:800;
+}
+.trainer-page .trainer-one-task-guide ol{padding:10px 10px 10px 27px;margin:8px 0 0;
+  color:#26394a;background:#fff;border:1px solid #dbe2e9;font-size:12px;line-height:1.6}
+@media(max-width:720px){
+  .trainer-page .trainer-one-task-guide{margin:9px 12px;padding:12px;display:block}
+  .trainer-page .trainer-one-task-guide details{margin-top:10px}
+}
+
+/* CIERRE ENTRENADOR: los controles de trabajo mantienen esquinas rectas
+   en escritorio y móvil. Se respetan solo los círculos de indicadores y fotos. */
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-topbar .trainer-toolbar > button.trainer-refresh,
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-topbar .trainer-toolbar > button.trainer-top-exit {
+  border-radius: 4px !important;
+  aspect-ratio: auto !important;
+  box-shadow: none !important;
+}
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-sidebar .trainer-menu button,
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-friendly-shortcuts-grid button,
+.trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+.trainer-confirm-actions button {
+  border-radius: 4px !important;
+  box-shadow: none !important;
+}
+.trainer-page .trainer-card form :is(input,select,textarea) {
+  min-height: 44px;
+  font-size: 16px !important;
+  line-height: 1.4 !important;
+}
+.trainer-page .trainer-card form label {
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+}
+@media(max-width:700px){
+  .trainer-page.trainer-page.trainer-page.trainer-page.trainer-page
+  .trainer-topbar .trainer-toolbar > button.trainer-top-exit {
+    width:44px !important;
+    height:44px !important;
+    min-width:44px !important;
+    border-radius:4px !important;
+  }
+}
+
+/* Orientación visible del entrenador: dónde estoy y cómo regreso. */
+.trainer-page .trainer-one-task-guide .trainer-task-location{
+  display:block;margin-bottom:6px;color:#465c6c;
+  font-size:12px;font-weight:600;line-height:1.35;
+}
+.trainer-page .trainer-one-task-guide .trainer-task-location strong{
+  font-weight:750;color:#253849;
+}
+.trainer-page .trainer-one-task-guide .trainer-task-location span{
+  padding:0 6px;color:#a82c46;
+}
+.trainer-page .trainer-one-task-guide .trainer-task-return{
+  flex:0 0 auto;min-height:44px;padding:10px 14px;
+  border:1px solid #64717b;border-radius:4px;background:#2b343b;
+  color:#f5f6f7;font-size:13px;font-weight:750;cursor:pointer;
+  white-space:nowrap;box-shadow:none;
+}
+.trainer-page .trainer-one-task-guide .trainer-task-return:hover{
+  background:#414c56;
+}
+.trainer-page .trainer-one-task-guide .trainer-task-return:focus-visible{
+  outline:3px solid #e43b5a;outline-offset:2px;
+}
+@media(max-width:700px){
+  .trainer-page .trainer-one-task-guide .trainer-task-return{
+    width:100%;white-space:normal;text-align:center;margin-top:10px;
+  }
+}

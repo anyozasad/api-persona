@@ -1,0 +1,198 @@
+/* MALLQUI GYM | Cabecera móvil real: 1 sola fila, navegación desplegable.
+   Solo se aplica a teléfono/tablet: el diseño desktop y las fotos quedan intactos. */
+.mq-mobile-brand,
+.mq-mobile-toggle{display:none}
+
+@media (max-width:820px){
+  .mq-public-home{
+    --mq-shell:calc(100% - 32px);
+    padding-top:64px!important;
+  }
+  .mq-public-home .mq-topbar{
+    position:fixed!important;
+    top:0!important;
+    left:0!important;
+    right:0!important;
+    width:100%!important;
+    height:64px!important;
+    min-height:64px!important;
+    padding:0!important;
+    background:#17171c!important;
+    box-shadow:0 3px 18px rgba(0,0,0,.26)!important;
+    border-bottom:1px solid #34333b!important;
+    z-index:2500!important;
+  }
+  .mq-public-home .mq-topbar .mq-shell.mq-nav{
+    position:relative!important;
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) 44px 44px!important;
+    gap:8px!important;
+    align-items:center!important;
+    justify-content:initial!important;
+    width:calc(100% - 32px)!important;
+    height:64px!important;
+    min-height:64px!important;
+    max-height:64px!important;
+    padding:0!important;
+    margin:0 auto!important;
+  }
+  .mq-public-home .mq-mobile-brand{
+    display:flex!important;
+    align-items:center!important;
+    min-width:0!important;
+    gap:5px!important;
+    text-decoration:none!important;
+    color:#fff!important;
+    font-family:Inter,Arial,sans-serif!important;
+    font-weight:850!important;
+    font-size:clamp(16px,4.7vw,21px)!important;
+    line-height:1.05!important;
+    letter-spacing:.25px!important;
+    white-space:nowrap!important;
+  }
+  .mq-public-home .mq-mobile-brand b{
+    color:#f05548!important;
+    font-weight:900!important;
+  }
+  .mq-public-home .mq-mobile-toggle{
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:center!important;
+    justify-content:center!important;
+    justify-self:center!important;
+    width:44px!important;
+    height:44px!important;
+    min-height:44px!important;
+    padding:0!important;
+    border:1px solid #55525a!important;
+    border-radius:4px!important;
+    background:#24232b!important;
+    color:#fff!important;
+    cursor:pointer!important;
+    box-shadow:none!important;
+    gap:5px!important;
+  }
+  .mq-public-home .mq-mobile-toggle span{
+    display:block!important;
+    width:19px!important;
+    height:2px!important;
+    min-height:2px!important;
+    background:currentColor!important;
+    border-radius:1px!important;
+  }
+  .mq-public-home .mq-mobile-toggle[aria-expanded="true"]{
+    background:#3b3036!important;
+    border-color:#f05548!important;
+  }
+  .mq-public-home .mq-topbar .mq-menu{
+    display:none!important;
+    position:absolute!important;
+    top:calc(100% + 1px)!important;
+    left:-1px!important;
+    right:-1px!important;
+    z-index:2501!important;
+    grid-column:1/-1!important;
+    order:initial!important;
+    width:calc(100% + 2px)!important;
+    max-height:calc(100dvh - 72px)!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    overscroll-behavior:contain!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    justify-content:flex-start!important;
+    flex-wrap:nowrap!important;
+    gap:2px!important;
+    padding:10px!important;
+    margin:0!important;
+    background:#1d1c23!important;
+    border:1px solid #413e46!important;
+    border-top:0!important;
+    border-radius:0 0 5px 5px!important;
+    box-shadow:0 18px 32px rgba(0,0,0,.38)!important;
+  }
+  .mq-public-home .mq-topbar .mq-menu.mq-menu-open{
+    display:flex!important;
+  }
+  .mq-public-home .mq-topbar .mq-menu a{
+    display:flex!important;
+    align-items:center!important;
+    width:100%!important;
+    min-height:46px!important;
+    margin:0!important;
+    padding:12px 14px!important;
+    border-radius:3px!important;
+    color:#f1eef1!important;
+    font-size:13px!important;
+    font-weight:650!important;
+    letter-spacing:.5px!important;
+    line-height:1.25!important;
+    white-space:normal!important;
+    text-align:left!important;
+    text-decoration:none!important;
+  }
+  .mq-public-home .mq-topbar .mq-menu a:hover,
+  .mq-public-home .mq-topbar .mq-menu a:focus-visible{
+    color:#fff!important;
+    background:#302c35!important;
+  }
+  .mq-public-home .mq-topbar .mq-login,
+  .mq-public-home .mq-topbar .mq-login:link,
+  .mq-public-home .mq-topbar .mq-login:visited{
+    position:static!important;
+    top:auto!important;
+    right:auto!important;
+    left:auto!important;
+    transform:none!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    justify-self:end!important;
+    width:44px!important;
+    height:44px!important;
+    min-height:44px!important;
+    margin:0!important;
+    padding:0!important;
+    font-size:0!important;
+    text-decoration:none!important;
+    animation:none!important;
+  }
+  .mq-public-home .mq-topbar .mq-login::before{
+    content:none!important;
+    display:none!important;
+  }
+  .mq-public-home .mq-topbar .mq-login>span:last-child{display:none!important}
+  .mq-public-home .mq-topbar .mq-login .mq-user-icon{
+    width:35px!important;
+    height:35px!important;
+    flex:0 0 35px!important;
+    margin:0!important;
+    transform:none!important;
+    box-shadow:none!important;
+  }
+  .mq-public-home .mq-topbar .mq-user-head{
+    width:10px!important;
+    height:10px!important;
+    top:7px!important;
+  }
+  .mq-public-home .mq-topbar .mq-user-body{
+    width:20px!important;
+    height:12px!important;
+    bottom:6px!important;
+  }
+  .mq-public-home #inicio.mq-hero{scroll-margin-top:64px!important}
+  .mq-public-home :is(#entrenamiento,#entrenador,#victorias,#gimnasio,#contacto){
+    scroll-margin-top:70px!important;
+  }
+}
+@media (max-width:350px){
+  .mq-public-home .mq-mobile-brand{font-size:15px!important}
+  .mq-public-home .mq-topbar .mq-shell.mq-nav{
+    width:calc(100% - 20px)!important;
+    grid-template-columns:minmax(0,1fr) 42px 42px!important;
+    gap:4px!important;
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  .mq-public-home .mq-mobile-toggle{transition:none!important}
+}
