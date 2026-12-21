@@ -63,6 +63,56 @@ try{
       assert.ok(ancho>=1200,'El fondo de Victorias debe cargar en alta resolución');
       await portada.screenshot({path:evidence+'/victorias-'+width+'.png',animations:'disabled'});
       console.log('OK: Nuestras victorias a '+width+'px, fondo de '+ancho+'px');
+
+      // El listado público debe conservar los enlaces, el orden y la foto de cada
+      // clase al ocultar el segundo turno de Entrenamiento inicial.
+      const clases=[
+        [4,'Entrenamiento inicial','Lunes','08:00','09:00',15],
+        [1,'Entrenamiento inicial','Lunes','18:00','19:00',20],
+        [2,'Fuerza y masa muscular','Miércoles','18:00','19:00',20],
+        [3,'Acondicionamiento avanzado','Viernes','19:00','20:00',20]
+      ].map(([id_clase,nombre,dia_semana,hora_inicio,hora_fin,cupo_maximo])=>
+        ({id_clase,nombre,dia_semana,hora_inicio,hora_fin,cupo_maximo,estado:'Activo'}));
+      const membresias=[1,2,3].map(m=>({id_membresia:m,nombre:'Plan '+m,precio:50*m,duracion_meses:m}));
+      // El interceptor añade ?_ts=... a cada GET. Comparar solo la ruta.
+      await portada.route(url=>url.pathname==='/api/informacion-gym',route=>route.fulfill({json:{clases,membresias}}));
+      await portada.route(url=>url.pathname==='/api/disponibilidad-clase/4',route=>route.fulfill({json:{id_clase:4,fechas:[]}}));
+      if(width===390)await portada.locator('.mq-mobile-toggle').click();
+      await portada.locator('.mq-menu a[href="/clases-gym"]').click();
+      await portada.waitForURL('**/clases-gym');
+      const tarjetas=portada.locator('.class-grid article');
+      await tarjetas.first().waitFor();
+      assert.deepEqual(await tarjetas.locator('h2').allTextContents(),[clases[0].nombre,clases[2].nombre,clases[3].nombre]);
+      assert.match(await tarjetas.first().innerText(),/08:00/);
+      assert.match(await tarjetas.nth(1).locator('img').getAttribute('src'),/photo-1583454110551/);
+      assert.deepEqual(await tarjetas.locator('a').evaluateAll(links=>links.map(a=>new URL(a.href).searchParams.get('clase'))),['4','2','3']);
+      await tarjetas.first().scrollIntoViewIfNeeded();
+      await portada.screenshot({path:evidence+'/clases-publicas-'+width+'.png',animations:'disabled'});
+      await tarjetas.first().locator('a').click();
+      await portada.locator('.service-details').waitFor();
+      assert.match(await portada.locator('.service-details').textContent(),/08:00/);
+      console.log('OK: Reservar sesión conserva tres tarjetas y abre el turno de las 08:00 a '+width+'px');
+
+      // Ningún cobro. Probar la vuelta tras cancelar y una respuesta controlada de la API.
+      await portada.route(url=>url.pathname==='/api/pagos/mercadopago/planes/invitado',route=>
+        route.fulfill({status:503,json:{mensaje:'Plan de prueba sin cobro'}}));
+      await portada.goto(base+'/planes?compra=12345678-1234-1234-1234-123456789012&estado=fallido',{waitUntil:'domcontentloaded'});
+      await portada.waitForURL(base+'/planes');
+      const elegir=portada.locator('.plan-select-action');
+      await elegir.first().waitFor();
+      assert.equal(await elegir.count(),3);
+      assert.equal(await portada.locator('.plan-guest-result,.plan-pay-dialog').count(),0);
+      await elegir.first().click();
+      await portada.locator('.plan-payment-error').waitFor();
+      assert.ok(await elegir.first().isEnabled());
+      assert.equal(portada.url(),base+'/planes');
+      await portada.goto(base+'/registro',{waitUntil:'domcontentloaded'});
+      const dni=portada.locator('input[name="nuevoDniGym"]');
+      await dni.waitFor();
+      assert.equal(await dni.getAttribute('maxlength'),'8');
+      await dni.fill('1234567890');
+      assert.equal(await dni.inputValue(),'12345678');
+      console.log('OK: Planes, cancelación y límite de ocho dígitos del DNI a '+width+'px');
     }finally{await portada.close();}
   }
 

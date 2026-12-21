@@ -55,7 +55,7 @@ import { AuthService } from '../../../auth.service';
             <div class="register-row">
               <label>
                 DNI
-                <div class="register-input-wrap"><span aria-hidden="true">▣</span><input name="nuevoDniGym" [(ngModel)]="dni" (input)="error=''" placeholder="Número de documento" inputmode="numeric" autocomplete="off" maxlength="15" required></div>
+                <div class="register-input-wrap"><span aria-hidden="true">▣</span><input name="nuevoDniGym" [(ngModel)]="dni" (ngModelChange)="dni = limpiarDni($event); error=''" placeholder="8 dígitos" inputmode="numeric" autocomplete="off" minlength="8" maxlength="8" pattern="[0-9]{8}" required></div>
               </label>
               <label>
                 Correo electrónico
@@ -114,10 +114,14 @@ export class RegisterComponent {
 
   constructor(private router: Router, private auth: AuthService, private route: ActivatedRoute) {
     // La inscripción no debe perder el plan o la clase seleccionada antes del registro.
-    for(const clave of ['plan','destino','clase','fecha','servicio']){
+    for(const clave of ['plan','destino','clase','fecha','servicio','compra','payment_id']){
       const valor=String(this.route.snapshot.queryParamMap.get(clave)||'').trim();
       if(valor)this.parametrosRegreso[clave]=valor;
     }
+  }
+
+  limpiarDni(valor: string): string {
+    return String(valor || '').replace(/[^0-9]/g, '').slice(0, 8);
   }
 
   registrar(): void {
@@ -127,6 +131,10 @@ export class RegisterComponent {
 
     if (!this.nombre.trim() || !this.apellido.trim() || !this.dni.trim()) {
       this.error = 'Completa tus nombres, apellidos y DNI.';
+      return;
+    }
+    if (!/^[0-9]{8}$/.test(this.dni)) {
+      this.error = 'El DNI debe tener exactamente 8 números.';
       return;
     }
     if (!this.terminos) {
@@ -173,6 +181,21 @@ export class RegisterComponent {
               if(this.parametrosRegreso[clave])queryParams[clave]=this.parametrosRegreso[clave];
             }
             void this.router.navigate(['/reservar'],{queryParams});
+            return;
+          }
+          if(destino==='checkout-invitado' && /^[0-9a-f-]{36}$/i.test(this.parametrosRegreso['compra']||'')){
+            void this.router.navigate(['/planes'],{
+              queryParams:{
+                compra:this.parametrosRegreso['compra'],
+                payment_id:this.parametrosRegreso['payment_id']||''
+              }
+            });
+            return;
+          }
+          if(destino==='checkout-plan' && /^\d+$/.test(this.parametrosRegreso['plan']||'')){
+            void this.router.navigate(['/planes'],{
+              queryParams:{plan:this.parametrosRegreso['plan'],checkout:'1'}
+            });
             return;
           }
           const queryParams:Record<string,string>={};

@@ -24,12 +24,13 @@ import { GymApiService } from '../../../core/services/gym-api.service';
             <h1>{{ autenticadoCliente ? 'Revisa tu plan antes de pagar' : 'Tu plan está listo para revisar' }}</h1>
             <p>
               {{ autenticadoCliente
-                ? 'Elige después la fecha de inicio y tu método de pago. Tu membresía se registra según la confirmación de la operación.'
-                : 'Inicia sesión para personalizar tu fecha de inicio y registrar el pago en tu cuenta de Mallqui Gym.' }}
+                ? 'Paga con Mercado Pago. Allí seleccionarás el medio de pago que prefieras; tu membresía se activará tras la confirmación real.'
+                : 'Inicia sesión para acceder al pago seguro de esta membresía en Mercado Pago.' }}
             </p>
 
-            <button type="button" class="checkout-primary" (click)="continuar()">
-              {{ autenticadoCliente ? 'Continuar al pago' : 'Iniciar sesión' }}
+            <p *ngIf="errorPago" role="alert" style="color:#ff8197;font-weight:600">{{errorPago}}</p>
+            <button type="button" class="checkout-primary" [disabled]="procesandoPago" (click)="continuar()">
+              {{ procesandoPago ? 'Abriendo Mercado Pago...' : (autenticadoCliente ? 'Pagar en Mercado Pago' : 'Iniciar sesión') }}
             </button>
 
             <a routerLink="/" fragment="planes" class="checkout-secondary">← Cambiar plan</a>
@@ -67,7 +68,7 @@ import { GymApiService } from '../../../core/services/gym-api.service';
             <p class="total"><span>Total</span><b>S/ {{plan.precio | number:'1.2-2'}}</b></p>
           </div>
 
-          <div class="checkout-secure">La fecha de inicio, el método y la confirmación del pago se gestionan dentro de tu cuenta. Aquí no se realiza ningún cobro.</div>
+          <div class="checkout-secure">El cobro se realiza en la página segura de Mercado Pago. No se activa el plan ni se emite una boleta hasta confirmar el pago real.</div>
         </aside>
       </main>
 
@@ -81,6 +82,8 @@ export class CheckoutComponent implements OnInit {
   cargando = true;
   plan: any = null;
   planParametro = '';
+  procesandoPago=false;
+  errorPago='';
 
   constructor(
     private route: ActivatedRoute,
@@ -126,8 +129,31 @@ export class CheckoutComponent implements OnInit {
       return;
     }
 
-    void this.router.navigate(['/usuario'], {
-      queryParams: { modulo: 'pagos', plan }
+    if(this.procesandoPago)return;
+    this.procesandoPago=true;
+    this.errorPago='';
+    this.api.checkoutMembresiaMercadoPago({
+      id_membresia:Number(this.plan.id_membresia)
+    }).subscribe({
+      next:(respuesta:any)=>{
+        const url=String(respuesta?.url_pago||'');
+        let destino:URL|null=null;
+        try{destino=new URL(url);}catch{}
+        const host=destino?.hostname.toLowerCase()||'';
+        if(destino?.protocol==='https:' &&
+          (host==='mercadopago.com.pe'||host==='mercadopago.com'||
+           host.endsWith('.mercadopago.com.pe')||host.endsWith('.mercadopago.com'))){
+          window.location.assign(destino.href);
+          return;
+        }
+        this.procesandoPago=false;
+        this.errorPago='Mercado Pago no devolvió un enlace de cobro válido. No se realizó ningún pago.';
+      },
+      error:(e:any)=>{
+        this.procesandoPago=false;
+        this.errorPago=String(e?.error?.mensaje||e?.error?.message||
+          'El pago en línea no está disponible. No se realizó ningún cobro.');
+      }
     });
   }
 }

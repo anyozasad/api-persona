@@ -1,7 +1,9 @@
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Component, OnInit } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Observable } from 'rxjs';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { AuthService } from '../../../auth.service';
 import { GymApiService } from '../../../core/services/gym-api.service';
 
 @Component({
@@ -24,9 +26,9 @@ import { GymApiService } from '../../../core/services/gym-api.service';
             <a href="#contacto-planes" (click)="irAContacto($event)">CONTACTO</a>
           </nav>
 
-          <a routerLink="/login" class="login">
+          <a [routerLink]="auth.estaAutenticado() && auth.rol==='Cliente' ? '/usuario' : '/login'" class="login">
             <span class="user-icon"><i></i><b></b></span>
-            <span>Login</span>
+            <span>{{auth.estaAutenticado() && auth.rol==='Cliente' ? 'Mi cuenta' : 'Login'}}</span>
           </a>
         </div>
       </header>
@@ -37,6 +39,17 @@ import { GymApiService } from '../../../core/services/gym-api.service';
             <div class="title">
               <p>ENTRENA A TU RITMO</p>
               <h1>PLANES Y PRECIOS</h1>
+            </div>
+
+            <div *ngIf="codigoCompraInvitado" class="planes-feedback plan-guest-result" role="status">
+              <strong>Tu compra de membresía</strong>
+              <p>{{avisoCompraInvitado}}</p>
+              <a *ngIf="!auth.estaAutenticado()" routerLink="/login"
+                 [queryParams]="{destino:'checkout-invitado',compra:codigoCompraInvitado,payment_id:idPagoCompraInvitado}">
+                Iniciar sesión para vincular el pago →
+              </a>
+              <button *ngIf="auth.estaAutenticado() && !procesandoVinculacion"
+                      type="button" (click)="revisarEstadoPago()">Verificar pago con Mercado Pago</button>
             </div>
 
             <div *ngIf="cargandoPlanes" class="planes-feedback" role="status">Consultando membresías y precios reales...</div>
@@ -60,9 +73,14 @@ import { GymApiService } from '../../../core/services/gym-api.service';
                   <li *ngFor="let item of p.items">✓ {{item}}</li>
                 </ul>
 
-                <a routerLink="/checkout" [queryParams]="{plan:p.id_membresia || p.nombre}">
-                  Elegir plan
-                </a>
+                <button type="button" class="plan-select-action"
+                        [disabled]="procesandoPlanId!==null"
+                        (click)="elegirPlan(p)"
+                        [attr.aria-label]="'Elegir '+p.nombre+' para pagar con Mercado Pago'">
+                  {{procesandoPlanId===p.id_membresia ? 'Abriendo Mercado Pago...' : 'Elegir plan'}}
+                </button>
+                <p *ngIf="errorPago && errorPagoPlanId===p.id_membresia"
+                   class="plan-payment-error" role="alert">{{errorPago}}</p>
               </article>
             </div>
             <div *ngIf="!cargandoPlanes && !errorPlanes && !planes.length" class="planes-feedback" role="status">
@@ -170,8 +188,146 @@ export class PlanesPublicComponent implements OnInit {
   planes:any[] = [];
   cargandoPlanes = true;
   errorPlanes = '';
+  procesandoPlanId:number|null=null;
+  errorPago='';
+  errorPagoPlanId=0;
+  codigoCompraInvitado='';
+  idPagoCompraInvitado='';
+  avisoCompraInvitado='';
+  procesandoVinculacion=false;
 
-  constructor(private api:GymApiService){}
+  constructor(
+    private api:GymApiService,
+    public auth:AuthService,
+    private router:Router,
+    private route:ActivatedRoute
+  ){}
+
+  /** Elegir plan abre directamente Checkout Pro de Mercado Pago, sin modales. */
+  elegirPlan(plan:any):void{
+    if(this.procesandoPlanId!==null)return;
+    const id=Number(plan?.id_membresia||0);
+    if(!Number.isInteger(id)||id<=0)return;
+    this.errorPagoPlanId=id;
+    this.errorPago='';
+
+    if(this.auth.estaAutenticado() && this.auth.rol!=='Cliente'){
+      this.errorPago='Para adquirir una membresía debes entrar con una cuenta de socio.';
+      return;
+    }
+    this.procesandoPlanId=id;
+    const sesionSocio=this.auth.estaAutenticado() && this.auth.rol==='Cliente';
+    const solicitud:Observable<any>=sesionSocio
+      ? this.api.checkoutMembresiaMercadoPago({id_membresia:id})
+      : this.api.checkoutPlanInvitado(id);
+    solicitud.subscribe({
+      next:(r:any)=>{
+        this.procesandoPlanId=null;
+        const raw=String(r?.url_pago||'');
+        let destino:URL|null=null;
+        try{destino=new URL(raw);}catch{}
+        const host=destino?.hostname.toLowerCase()||'';
+        const oficial=destino?.protocol==='https:' &&
+          (host==='mercadopago.com.pe'||host==='mercadopago.com'||
+           host.endsWith('.mercadopago.com.pe')||host.endsWith('.mercadopago.com'));
+        if(!destino||!oficial){
+          this.errorPago='El proveedor no entregó un enlace oficial de Mercado Pago. No se realizó ningún cobro.';
+          return;
+        }
+        if(!sesionSocio){
+          const codigo=String(r?.codigo||'');
+          const clave=String(r?.clave||'');
+          if(!/^[0-9a-f-]{36}$/i.test(codigo)||!/^[a-f0-9]{64}$/i.test(clave)){
+            this.errorPago='No se pudo guardar la referencia segura de tu pago. No se realizó ningún cobro.';
+            return;
+          }
+          try{
+            sessionStorage.setItem('mallqui_mp_invitado_'+codigo,clave);
+          }catch{
+            this.errorPago='El navegador bloquea el almacenamiento necesario para vincular tu membresía. No se realizó ningún cobro.';
+            return;
+          }
+        }
+        // No abrir una ventana propia. Ir a la página real del proveedor.
+        window.location.assign(destino.href);
+      },
+      error:(e:any)=>{
+        this.procesandoPlanId=null;
+        this.errorPago=e?.name==='TimeoutError'
+          ? 'La conexión tardó demasiado. Intenta de nuevo.'
+          : String(e?.error?.mensaje||e?.error?.message||
+            'No se pudo abrir Mercado Pago. No se realizó ningún cobro.');
+      }
+    });
+  }
+
+  /** Retorno de Mercado Pago: NO representa un pago aprobado por sí solo. */
+  private procesarRetornoDeMercadoPago():void{
+    const codigo=String(this.route.snapshot.queryParamMap.get('compra')||'');
+    if(!/^[0-9a-f-]{36}$/i.test(codigo))return;
+    const estado=String(this.route.snapshot.queryParamMap.get('estado')||'').toLowerCase();
+    const estadoMp=String(this.route.snapshot.queryParamMap.get('status')||'').toLowerCase();
+    if(estado==='fallido' || estadoMp==='failure' || estadoMp==='rejected' || estadoMp==='cancelled'){
+      // No mostrar acciones de pago ni avisos de compra al regresar de una cancelación.
+      // Un nuevo clic en «Elegir plan» iniciará un checkout nuevo.
+      this.codigoCompraInvitado='';
+      this.idPagoCompraInvitado='';
+      this.avisoCompraInvitado='';
+      void this.router.navigate(['/planes'], {replaceUrl:true});
+      return;
+    }
+    this.codigoCompraInvitado=codigo;
+    const id=String(this.route.snapshot.queryParamMap.get('payment_id')||
+      this.route.snapshot.queryParamMap.get('collection_id')||'');
+    this.idPagoCompraInvitado=/^\d{1,30}$/.test(id)?id:'';
+    this.avisoCompraInvitado='Estamos verificando tu pago. Inicia sesión con tu cuenta de socio para asociar la membresía después de la confirmación oficial.';
+    if(this.auth.estaAutenticado() && this.auth.rol==='Cliente'){
+      this.revisarEstadoPago();
+    }
+  }
+
+  revisarEstadoPago():void{
+    if(this.procesandoVinculacion||!this.codigoCompraInvitado)return;
+    if(!this.auth.estaAutenticado()){
+      void this.router.navigate(['/login'],{
+        queryParams:{
+          destino:'checkout-invitado',
+          compra:this.codigoCompraInvitado,
+          payment_id:this.idPagoCompraInvitado
+        }
+      });
+      return;
+    }
+    if(this.auth.rol!=='Cliente'){
+      this.avisoCompraInvitado='Inicia sesión como socio para vincular una compra de membresía.';
+      return;
+    }
+    let clave='';
+    try{clave=String(sessionStorage.getItem('mallqui_mp_invitado_'+this.codigoCompraInvitado)||'');}
+    catch{}
+    if(!/^[a-f0-9]{64}$/i.test(clave)){
+      this.avisoCompraInvitado='No se encontró la clave privada de esta compra en este navegador. Conserva el comprobante de Mercado Pago y solicita al gimnasio que identifique la operación.';
+      return;
+    }
+    this.procesandoVinculacion=true;
+    this.avisoCompraInvitado='Verificando el cobro directamente con Mercado Pago...';
+    this.api.reclamarPlanInvitado({
+      codigo:this.codigoCompraInvitado,clave,
+      ...(this.idPagoCompraInvitado?{payment_id:this.idPagoCompraInvitado}:{})
+    }).subscribe({
+      next:()=>{
+        this.procesandoVinculacion=false;
+        try{sessionStorage.removeItem('mallqui_mp_invitado_'+this.codigoCompraInvitado);}catch{}
+        void this.router.navigate(['/usuario'],{queryParams:{modulo:'pagos'}});
+      },
+      error:(e:any)=>{
+        this.procesandoVinculacion=false;
+        this.avisoCompraInvitado=e?.error?.codigo==='PAGO_PENDIENTE'
+          ? 'Mercado Pago todavía no confirmó el cobro. No se activó tu plan. Puedes verificar nuevamente cuando el pago sea aprobado.'
+          : String(e?.error?.mensaje||'No pudimos verificar este pago. Conserva tu comprobante oficial.');
+      }
+    });
+  }
 
   irAContacto(event: Event): void {
     event.preventDefault();
@@ -215,6 +371,22 @@ export class PlanesPublicComponent implements OnInit {
   ngOnInit():void {
     window.scrollTo({top:0,left:0,behavior:'auto'});
     this.cargarPlanes();
+    this.procesarRetornoDeMercadoPago();
+  }
+
+  /** Recuperar el plan exacto que escogió antes de iniciar sesión. */
+  private continuarPlanTrasLogin():void{
+    if(this.route.snapshot.queryParamMap.get('checkout')!=='1')return;
+    const id=Number(this.route.snapshot.queryParamMap.get('plan')||0);
+    const seleccionado=this.planes.find(p=>Number(p.id_membresia)===id);
+    // Evitar volver a lanzar una solicitud si se refresca la página de retorno.
+    void this.router.navigate([],{
+      relativeTo:this.route,
+      queryParams:{checkout:null},
+      queryParamsHandling:'merge',
+      replaceUrl:true
+    });
+    if(seleccionado)this.elegirPlan(seleccionado);
   }
 
   cargarPlanes():void {
@@ -242,6 +414,7 @@ export class PlanesPublicComponent implements OnInit {
               ]
           }));
         this.cargandoPlanes=false;
+        this.continuarPlanTrasLogin();
       },
       error:()=>{
         this.planes=[];
