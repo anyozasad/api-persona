@@ -197,7 +197,13 @@ class UsuarioCuentaAceptacionTest extends TestCase
     public function test_recuperacion_por_dni_valida_el_codigo_y_no_permite_reutilizarlo(): void
     {
         $datos = $this->datosSocio();
+        $datos['dni'] = '0'.random_int(1000000, 9999999);
         $this->postJson('/api/auth/register', $datos)->assertCreated();
+
+        foreach (['1234567', '123456789', '123456789012345', '12A45678', '12-34567'] as $invalido) {
+            $this->postJson('/api/auth/recovery-dni', ['dni' => $invalido])
+                ->assertUnprocessable()->assertJsonValidationErrors('dni');
+        }
 
         $peticion = $this->postJson('/api/auth/recovery-dni', [
             'dni' => $datos['dni'],

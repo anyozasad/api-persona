@@ -3,11 +3,12 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../auth.service';
+import { DniInputDirective } from '../../../core/ui/dni-input.directive';
 
 @Component({
   selector: 'app-reset-password',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule, RouterLink, DniInputDirective],
   styleUrls: ['../mallqui-login.css', './reset-reference.css'],
   encapsulation: ViewEncapsulation.None,
   template: `
@@ -58,12 +59,16 @@ import { AuthService } from '../../../auth.service';
                 <span>▣</span>
                 <input
                   type="text"
+                  appDni
                   name="dni"
                   [(ngModel)]="dni"
+                  (ngModelChange)="error=''"
                   inputmode="numeric"
-                  maxlength="15"
+                  minlength="8"
+                  maxlength="8"
+                  pattern="[0-9]{8}"
                   autocomplete="off"
-                  placeholder="Ingresa tu DNI"
+                  placeholder="Ingresa los 8 dígitos de tu DNI"
                   required>
               </div>
             </label>
@@ -75,7 +80,7 @@ import { AuthService } from '../../../auth.service';
 
             <p *ngIf="error" class="login-error">{{error}}</p>
 
-            <button class="login-submit" type="submit" [disabled]="dniForm.invalid || cargando">
+            <button class="login-submit" type="submit" [disabled]="dni.length !== 8 || dniForm.invalid || cargando">
               <span>{{cargando ? 'Buscando cuenta...' : 'Buscar mi cuenta'}}</span><b>→</b>
             </button>
           </form>
@@ -184,13 +189,13 @@ export class ResetPasswordComponent {
   constructor(private router: Router, private auth: AuthService) {}
 
   buscarCuenta(): void {
+    if (this.cargando) return;
     this.error = '';
     this.mensaje = '';
 
-    const dni = this.dni.replace(/\D/g, '');
-
-    if (dni.length < 8) {
-      this.error = 'Ingresa un DNI válido.';
+    const dni = this.dni;
+    if (!/^[0-9]{8}$/.test(dni)) {
+      this.error = 'El DNI debe tener exactamente 8 números.';
       return;
     }
 

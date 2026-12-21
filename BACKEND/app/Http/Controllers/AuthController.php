@@ -322,11 +322,10 @@ class AuthController extends Controller
     public function recoveryByDni(Request $request)
     {
         $datos = $request->validate([
-            'dni' => ['required', 'string', 'min:8', 'max:15', 'regex:/^[0-9]+$/'],
+            'dni' => ['required', 'string', 'regex:/^[0-9]{8}$/'],
         ], [
             'dni.required' => 'Ingresa tu DNI.',
-            'dni.regex' => 'El DNI solo debe contener números.',
-            'dni.min' => 'El DNI ingresado no es válido.',
+            'dni.regex' => 'El DNI debe tener exactamente 8 números.',
         ]);
 
         $dni = trim($datos['dni']);

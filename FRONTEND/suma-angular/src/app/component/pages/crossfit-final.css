@@ -1006,23 +1006,6 @@ html,body{
   color:#616264!important;
 }
 
-/* Extra component has local !important rules, so raise specificity here. */
-.admin-home-redesign app-admin-crossfit-extras .cfx-page{
-  font-family:inherit!important;
-}
-.admin-home-redesign app-admin-crossfit-extras .cfx-card.cfx-card{
-  border:1px solid #eceeea!important;
-  border-radius:10px!important;
-  background:#fff!important;
-  box-shadow:0 2px 8px rgba(23,25,31,.025)!important;
-}
-.admin-home-redesign app-admin-crossfit-extras .cfx-card button.primary,
-.admin-home-redesign app-admin-crossfit-extras button.primary{
-  background:#111311!important;
-  color:var(--mg-lime)!important;
-  border-color:#111311!important;
-}
-
 /* ===== TOAST ===== */
 .admin-toast{
   position:fixed!important;
